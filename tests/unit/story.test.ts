@@ -8,6 +8,8 @@ import en from '../../src/locales/en.json';
 const LINES: Record<string, NarrationLine> = {
   must: { must: true },
   must2: { must: true },
+  fact: { must: true, yields: true },
+  fact2: { must: true, yields: true },
   plain: {},
   plain2: {},
   again: { must: true, each: true, every: 40 },
@@ -41,6 +43,22 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('plain');
     run(narration, 6.05);
     expect(narration.current?.key).toBe('must');
+  });
+
+  it("lets the moment's own must lines go ahead of a waiting fact (D48)", () => {
+    const narration = queue();
+    narration.say('plain');
+    narration.say('fact');
+    narration.say('fact2');
+    narration.say('must');
+    narration.say('must2');
+    const order: string[] = [];
+    for (let t = 0; t < 40; t += 0.1) {
+      narration.step(0.1);
+      const key = narration.current?.key;
+      if (key && order[order.length - 1] !== key) order.push(key);
+    }
+    expect(order).toEqual(['plain', 'must', 'must2', 'fact', 'fact2']);
   });
 
   it('drops any other line within 20 s of the last, and lets it try again later', () => {

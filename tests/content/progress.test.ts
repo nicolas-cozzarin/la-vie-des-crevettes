@@ -10,7 +10,7 @@ import { CHALLENGES, CHALLENGE_TARGETS, CHAPTERS } from '../../src/data/challeng
 import { DISCOVERIES, DISCOVERY_IDS } from '../../src/data/discoveries';
 import { DRIFT_AREA } from '../../src/data/drift';
 import { CARDS, SOURCES } from '../../src/data/journal';
-import { STORY_STEPS } from '../../src/data/story';
+import { NARRATION_LINES, STORY_STEPS } from '../../src/data/story';
 import en from '../../src/locales/en.json';
 import fr from '../../src/locales/fr.json';
 
@@ -126,17 +126,40 @@ describe('the cards of What shrimp feel', () => {
     }
   });
 
-  it('are released only when every source has been read', () => {
+  it('are released when every source has been read, or when the author released them (D48)', () => {
     for (const card of CARDS.filter((one) => one.released)) {
       expect(card.sources.length, card.id).toBeGreaterThan(0);
-      for (const key of card.sources) expect(SOURCES[key], `${card.id}: ${key}`).toBe('read');
+      for (const key of card.sources) {
+        // Released by the author: each source is at least read about, never from memory.
+        if (card.byAuthor) expect(SOURCES[key], `${card.id}: ${key}`).not.toBe('memory');
+        else expect(SOURCES[key], `${card.id}: ${key}`).toBe('read');
+      }
     }
-    // The two cards doc 07 marks "to check" stay back.
-    expect(CARDS.find((one) => one.id === 'tailflip')?.released).toBe(false);
-    expect(CARDS.find((one) => one.id === 'molt')?.released).toBe(false);
-    // Two of "Among humans" wait for a paper read in full (T124).
-    expect(CARDS.find((one) => one.id === 'wildVirus')?.released).toBe(false);
-    expect(CARDS.find((one) => one.id === 'oneEye')?.released).toBe(false);
+    // The author released every card on 2026-11-28 (D48). Those not read in full say so.
+    expect(CARDS.filter((one) => !one.released).map((one) => one.id)).toEqual([]);
+    expect(CARDS.filter((one) => one.byAuthor).map((one) => one.id)).toEqual([
+      'wary',
+      'grooming',
+      'balance',
+    ]);
+  });
+
+  it('each have a fact, said short by the narrator when the card comes (D48)', () => {
+    for (const card of CARDS) {
+      const key = `fact.${card.id}`;
+      both(key);
+      expect(NARRATION_LINES[key], key).toEqual({ must: true, yields: true });
+      const words = (en as Record<string, string>)[key]?.split(/\s+/).length ?? 0;
+      expect(words, key).toBeLessThanOrEqual(18);
+      // A fact is said plainly: no "in a study" (the author, 2026-11-28).
+      expect((en as Record<string, string>)[key], key).not.toMatch(/stud(y|ies)|researchers/i);
+      expect((en as Record<string, string>)[`card.${card.id}.text`], card.id).not.toMatch(
+        /in a \d{4} study|researchers|according to|by one estimate/i,
+      );
+      expect((fr as Record<string, string>)[`card.${card.id}.text`], card.id).not.toMatch(
+        /dans une étude|chercheurs|selon une estimation|selon rethink/i,
+      );
+    }
   });
 
   it('are the cards of doc 12 that are built, with no other', () => {

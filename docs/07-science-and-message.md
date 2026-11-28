@@ -6,16 +6,17 @@ The full script, with every narration line and its key, is in [13-script.md](13-
 
 ## How the game carries its message
 
-- Play says nothing. The player feels hungry, afraid, relieved and accompanied as a shrimp. That is the message (D3).
-- Facts live in the journal, one or two sentences each, unlocked by doing the thing they describe.
+- The player feels hungry, afraid, relieved and accompanied as a shrimp. That is the message (D3).
+- Facts are unlocked by doing the thing they describe. The narrator says each one in short when it comes, and the journal holds it in full, with its source (D48, the author, 2026-11-28). A player who never opens the journal still hears them all.
+- Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing (D48).
 - There is no closing card and no call to action in the game.
 - The About page lists the sources and the credits. The game is a personal project and names no organisation (D5).
 
 ## Rules for every journal text
 
 1. It describes shrimp. It never addresses the player and never says what anyone should do.
-2. No moral words: cruel, worst, suffering, victim, innocent.
-3. It says what was observed and who observed it. It does not argue.
+2. No moral words: cruel, worst, victim, innocent. "Suffer" and "suffering" may be used where a source supports them (D48).
+3. It states the fact plainly, without "in a 2008 study" or "researchers found": the source line under the card says who observed it (D48). It does not argue.
 4. Two sentences at most. A third only for a source.
 5. It never says shrimp eat only plants. It is silent on diet beyond what the game shows (D7, D8).
 6. It names the animal a study used when that animal is not a whiteleg shrimp.
@@ -26,18 +27,21 @@ The full script, with every narration line and its key, is in [13-script.md](13-
 | Key | Reference | Link | Status |
 |-----|-----------|------|--------|
 | LSE2021 | Birch, Burn, Schnell, Browning, Crump (2021). *Review of the Evidence of Sentience in Cephalopod Molluscs and Decapod Crustaceans.* London School of Economics, for the UK government | lse.ac.uk/News/News-Assets/PDFs/2021/Sentience-in-Cephalopod-Molluscs-and-Decapod-Crustaceans-Final-Report-November-2021.pdf | Checked: over 300 studies reviewed, recommends treating all decapods as sentient |
-| BARR2008 | Barr, Laming, Dick, Elwood (2008). Nociception or pain in a decapod crustacean? *Animal Behaviour* | doi.org/10.1016/j.anbehav.2007.07.004 | Reference confirmed. Study animal: the prawn *Palaemon elegans*. Read the paper before release |
+| BARR2008 | Barr, Laming, Dick, Elwood (2008). Nociception or pain in a decapod crustacean? *Animal Behaviour* | doi.org/10.1016/j.anbehav.2007.07.004 | Read at second hand on 2026-11-28, as BARR2024 tells it. The paper itself was not opened. Released by the author (D48) |
 | RP2023 | Waldhorn, Autric (2023). *Shrimp: The animals most commonly used and killed for food production.* Rethink Priorities | doi.org/10.31219/osf.io/b8n3t | Checked: about 440 billion farmed shrimp killed a year (range 300 to 620 billion), about 230 billion alive on farms at any time |
 | FAO | FAO species fact sheet, *Penaeus vannamei* | fao.org/fishery/docs/CDrom/aquaculture/I1129m/file/en/en_whitelegshrimp.htm | Checked: range, life cycle, egg numbers, hatching time, age at maturity, colour |
 | UK2022 | Animal Welfare (Sentience) Act 2022, United Kingdom | legislation.gov.uk/ukpga/2022/22 | Checked 2026-11-14: section 5 defines "animal" as any vertebrate other than a human, any cephalopod mollusc and any decapod crustacean |
-| FOSSAT2014 | Fossat, Bacqué-Cazenave, De Deurwaerdère, Delbecque, Cattaert (2014). Anxiety-like behavior in crayfish is controlled by serotonin. *Science* 344, 1293 to 1297 | doi.org/10.1126/science.1248811 | Read at second hand on 2026-11-16, in a press release about the paper: stressed crayfish kept to the dark arms of a maze, the state wore off after about an hour, and a benzodiazepine, a drug that eases anxiety in people, stopped it. The paper itself could not be opened. Read it before release |
-| ELWOOD2009 | Elwood, Appel (2009). Pain experience in hermit crabs? *Animal Behaviour* 77(5), 1243 to 1246 | doi.org/10.1016/j.anbehav.2009.01.028 | Reference confirmed 2026-11-14. Study animal: the hermit crab *Pagurus bernhardus*. Crabs given small shocks inside their shell left it, and fewer left a shell of the kind they prefer. Read the paper before release |
-| ARNOTT1998 | Arnott, Neil, Ansell (1998). Tail-flip mechanism and size-dependent kinematics of escape swimming in the brown shrimp *Crangon crangon*. *Journal of Experimental Biology* 201(11), 1771 to 1784 | journals.biologists.com/jeb | Reference confirmed 2026-11-14. Study animal: the brown shrimp. Covers the tail flip itself, not a comparison with hunters |
+| FOSSAT2014 | Fossat, Bacqué-Cazenave, De Deurwaerdère, Delbecque, Cattaert (2014). Anxiety-like behavior in crayfish is controlled by serotonin. *Science* 344, 1293 to 1297 | doi.org/10.1126/science.1248811 | Read at second hand, in two reports of the paper (2026-11-16 and 2026-11-28): stress for thirty minutes, the dark arms of a maze, "about one hour", chlordiazepoxide, a drug for anxiety in people, let them explore the lit arms again. The paper itself could not be opened. Released by the author (D48) |
+| ELWOOD2009 | Elwood, Appel (2009). Pain experience in hermit crabs? *Animal Behaviour* 77(5), 1243 to 1246 | doi.org/10.1016/j.anbehav.2009.01.028 | Abstract read 2026-11-28. Hermit crab *Pagurus bernhardus*. "Only crabs given shocks evacuated their shells", and "fewer crabs evacuated from a preferred species of shell". "Consistent with the idea of pain" |
+| ARNOTT1998 | Arnott, Neil, Ansell (1998). Tail-flip mechanism and size-dependent kinematics of escape swimming in the brown shrimp *Crangon crangon*. *Journal of Experimental Biology* 201(11), 1771 to 1784 | journals.biologists.com/jeb | Abstract read 2026-11-28. Brown shrimp. Up to 90 mm per flip in large shrimp, top speed 1.8 m a second for shrimp of 50 to 60 mm. Nothing on tiring or on hunters, so the card says neither |
 | MAGEE2013 | Magee, Elwood (2013). Shock avoidance by discrimination learning in the shore crab (*Carcinus maenas*) is consistent with a key criterion for pain. *Journal of Experimental Biology* 216(3), 353 to 358 | journals.biologists.com/jeb | Text read 2026-11-16. Study animal: the shore crab. Given two dark shelters, crabs learned to avoid the one where they were shocked. The authors call it consistent with a key criterion for pain, and say it does not prove pain alone. The source for "learn to avoid a place" in card 3 |
 | CHEMO2020 | Eap, Correa, Ngo-Vu, Derby (2020). Chemosensory basis of feeding behavior in Pacific white shrimp, *Litopenaeus vannamei*. *The Biological Bulletin* 239(2) | doi.org/10.1086/710337 | Read 2026-11-16, abstract and results. The short antennae lead the search for food. Once food is held, sensors on the mouthparts and legs control how much is eaten. Same paper as EAP2020 in doc 18 |
 | PONTES2006 | Pontes (2006). Displacement pattern of marine shrimp *Litopenaeus vannamei* in light and dark phases during a 24-hour period. *Revista Brasileira de Zoologia* 23(1), 223 to 227 | doi.org/10.1590/S0101-81752006000100015 | Read 2026-11-16, abstract. Juveniles moved more, and swam more, in the dark phase. Replaces the key ACTIVITY, whose title could not be found as written |
 | SANTOS2013 | Santos, Freire, Pontes (2013). Shrimp behavior in different substrates in light and dark phases of the day. *Pesquisa Agropecuária Brasileira* 48(8) | scielo.br/j/pab | Read 2026-11-16, abstract. Whiteleg shrimp buried themselves mostly in the light phase and swam mostly in the dark. They preferred fine and very fine sand. Replaces the key SUBSTRATE |
-| MACIAS2014 | Macías-Rodríguez and others (2014). Prevalence of viral pathogens WSSV and IHHNV in wild organisms at the Pacific Coast of Mexico. *Journal of Invertebrate Pathology* | | Read 2026-11-16, abstract. Around shrimp farms, IHHNV was found in 344 of 1,736 wild animals and WSSV in 65, among them crabs and shrimp. The abstract's percentages do not match its counts: use the counts, and read the paper before release |
+| BARR2024 | Barr, Elwood (2024). The effects of caustic soda and benzocaine on directed grooming to the eyestalk in the glass prawn, *Palaemon elegans*, are consistent with the idea of pain in decapods. *Animals* 14(3), 364 | mdpi.com/2076-2615/14/3/364 | Read 2026-11-28. Caustic soda on one eyestalk: a tail flick, then grooming directed at it, less after benzocaine. Its introduction tells the 2008 study: an irritant on one antenna, "a marked increase in grooming of the specific antenna", reduced by a local anaesthetic, "consistent with the idea of pain" |
+| SCHAFER | Schafer. The determination of some stages of the molting cycle of *Penaeus duorarum*, by microscopic examination of the setae of the endopodites of pleopods. *Proceedings of the World Scientific Conference on the Biology and Culture of Shrimps and Prawns*, FAO | fao.org/4/ac740t/AC740T21.htm | Read 2026-11-28. Pink shrimp. Stage A1: "very soft exoskeleton". "The postmolt period was about three days." The year is not on the page |
+| FINLEY2000 | Finley, MacMillan (2000). The structure and growth of the statocyst in the Australian crayfish *Cherax destructor*. *Biological Bulletin*, 251 to 256 | archive.org/details/biostor-11020 | Read 2026-11-28. "A statolith composed of fused sand grains sits in the depression." It does not say the grains are lost at the molt: that is Kreidl's, known at second hand |
+| MACIAS2014 | Macías-Rodríguez and others (2014). Prevalence of viral pathogens WSSV and IHHNV in wild organisms at the Pacific Coast of Mexico. *Journal of Invertebrate Pathology* | Abstract read 2026-11-16 and again 2026-11-28: around shrimp farms, IHHNV in 344 of 1,736 wild animals and WSSV in 65, among them crabs and blue, white and brown shrimp. The abstract gives 19.5% where its counts make 19.8%: the card uses the counts |
 
 More from the FAO fact sheet, read on 2026-11-14: the larva passes through six nauplius stages, three protozoea stages and three mysis stages. The nauplii do not feed and live on their yolk. This supports the first seconds of Drift (T42). The sheet also lists what later stages eat, which is why rule 5 stands: the game is silent on diet beyond what it shows.
 
@@ -66,7 +70,7 @@ Evidence is stronger for some decapods, such as crabs, than for shrimp, which ha
 
 ## Journal cards: "What shrimp feel"
 
-Draft texts in both languages. Each unlocks from the event listed.
+First drafts in both languages. Each unlocks from the event listed. Doc 13 holds the texts the game shows, changed on 2026-11-28 to state each fact plainly and to say only what its source supports (D48).
 
 **1. Scent / L'odorat.** Unlocks: first use of Sense. Sources: CHEMO2020 for food, GUTIERREZ2024 (doc 18) for the second half. The author chose this wording on 2026-11-16: no study shows a trail to another shrimp, and GUTIERREZ2024 shows males knowing a female by touch.
 - EN: A shrimp's antennae are covered in sensors that taste the water. They lead it to food in the dark, and in a 2024 study they let males know a female by the taste of her shell.
@@ -133,6 +137,7 @@ Second person, present tense, from inside the body. French uses "tu". The player
 Rules:
 - Twelve words at most. One line at a time. At least 20 seconds between lines. Lines have two weights (T33): a "must" line waits its turn, any other is dropped if a line showed in the last 20 seconds. Doc 13 lists them.
 - Senses and body first. No facts, no numbers, no opinions.
+- Facts are the narrator's other voice (D48): when a card comes, its fact is said in short, a must line of 18 words at most, third person, present tense, with numbers where the card has them. Doc 13, "Facts, said short".
 - Never the word "shrimp" as a category. The narration does not know it is a shrimp.
 
 Samples. The whole script is in doc 13, and its wording wins over these lines:
@@ -160,7 +165,7 @@ Samples. The whole script is in doc 13, and its wording wins over these lines:
 | shrimp, crevette | seafood, fruits de mer, gambas as a dish |
 | she, they, the name. In French, elle | it |
 | animals | stock, product, harvest, catch as a noun |
-| can feel, ressentir | suffer, victim, cruel |
+| can feel, ressentir. Suffer, souffrir, where a source supports it (D48) | victim, cruel |
 | eat, graze | any cooking or kitchen word |
 
 ## What goes in and what stays out

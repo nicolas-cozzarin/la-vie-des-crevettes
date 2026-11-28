@@ -252,8 +252,8 @@ describe('cards', () => {
       kind: 'card',
       id: 'inPonds',
     });
-    // The survey around the farms waits for its paper to be read in full.
-    expect(p.record.cards.has('wildVirus')).toBe(false);
+    // The survey around the farms comes with the wall, released by the author (D48).
+    expect(p.record.cards.has('wildVirus')).toBe(true);
     expect(p.hear({ kind: 'step', id: 's4.net' })).toContainEqual({ kind: 'card', id: 'fromSea' });
     expect(p.hear({ kind: 'step', id: 's4.shoal' })).toContainEqual({
       kind: 'card',
@@ -271,11 +271,23 @@ describe('cards', () => {
   });
 
   it('a card still to check unlocks only for the author, with ?debug', () => {
-    const p = progress();
+    // Every card of the game is released now (D48), so one held back is made here.
+    const held = {
+      ...PROGRESS_DEFS,
+      cards: [{ id: 'held', when: { count: { stat: 'molts' }, atLeast: 1 }, released: false }],
+    };
+    const p = new Progress(held, newRecord());
     p.hear({ kind: 'molt', molts: 1 });
-    expect(p.record.cards.has('molt')).toBe(false);
-    const author = progress(true);
-    expect(author.hear({ kind: 'molt', molts: 1 })).toContainEqual({ kind: 'card', id: 'molt' });
+    expect(p.record.cards.has('held')).toBe(false);
+    const author = new Progress(held, newRecord(), true);
+    expect(author.hear({ kind: 'molt', molts: 1 })).toContainEqual({ kind: 'card', id: 'held' });
+  });
+
+  it('releases the molt card now that its source is read (D48)', () => {
+    expect(progress().hear({ kind: 'molt', molts: 1 })).toContainEqual({
+      kind: 'card',
+      id: 'molt',
+    });
   });
 });
 

@@ -865,6 +865,17 @@ test.describe('the story', () => {
     });
   });
 
+  test("the yolk's end brings its card, and the narrator says its fact in short (D48)", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await openTitle(page);
+    await startDrift(page);
+    await page.waitForFunction(() => window.__lvdc?.drift()?.narration === 'fact.toLight', null, {
+      timeout: 90_000,
+    });
+  });
+
   test('with ?debug, F8 brings the molt: sheltered, the shrimp molts, is soft, and grows', async ({
     page,
   }) => {

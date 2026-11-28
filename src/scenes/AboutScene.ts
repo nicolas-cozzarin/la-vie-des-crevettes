@@ -1,7 +1,7 @@
 import Phaser from 'phaser';
 import { COLORS, FONTS, GAME_WIDTH, TINTS } from '../config';
 import { CREDITS_SHOWN } from '../data/credits';
-import { SOURCES } from '../data/journal';
+import { CARDS, SOURCES } from '../data/journal';
 import { t } from '../i18n';
 import { Button } from '../ui/Button';
 import { onMenuKey } from '../ui/menuKeys';
@@ -42,8 +42,9 @@ export class AboutScene extends Phaser.Scene {
       .text(centerX, 205, t('about.personal'), textStyle(32, COLORS.ink, FONTS.title))
       .setOrigin(0.5);
 
-    // Only the sources that were read: a card is shown only once its sources are (doc 07).
-    const sources = Object.entries(SOURCES).filter(([, standing]) => standing === 'read');
+    // The sources of the cards players can see: those read, and those the author released (D48).
+    const cited = new Set(CARDS.filter((card) => card.released).flatMap((card) => card.sources));
+    const sources = Object.entries(SOURCES).filter(([key]) => cited.has(key));
     // The lines close up as the lists grow, so that both fit above Back (T124).
     const headings = CREDITS_SHOWN.length > 0 ? 2 : 1;
     const lines = sources.length + CREDITS_SHOWN.length;

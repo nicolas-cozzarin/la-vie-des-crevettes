@@ -42,7 +42,7 @@ If code and docs disagree, stop and ask which is right. If a decision in `docs/0
 
 1. **No animal is eaten.** No shrimp, no other animal and no animal product is consumed by any character, in play, images, text or sound. `FoodKind` is a closed list of algae and plants. Do not add to it.
 2. **No death or injury on screen.** Nobody is caught on screen, by a predator or by the net. Named companions always escape. Unnamed shrimp of the shoal, and larvae of the Drift, can go missing off-screen, never shown and never explained (D42, T54). A sting may hurt for a few seconds and leaves no wound (D46). The pond life ends in a cut to white before anything is shown (D39).
-3. **No preaching.** No text tells the player what to think or do. No moral words. Facts appear only in the journal, worded by the rules in doc 07.
+3. **No preaching.** No text tells the player what to think or do. No appeals and no moral words such as cruel or victim. Facts are said in short by the narrator when their card comes, and in full in the journal with their source, worded by the rules in doc 07 (D48). "Suffering" may be said where a source supports it.
 4. **No unsourced facts.** A journal card needs a source key from doc 07. Do not write new facts from memory. Propose them with a source, marked "to check".
 5. **Never say shrimp eat only plants.** The game shows plant foods and is silent on the rest.
 6. **Assets are original, CC0 or CC BY.** Each third-party file gets a row in `CREDITS.md` in the same commit. No AI-generated music.

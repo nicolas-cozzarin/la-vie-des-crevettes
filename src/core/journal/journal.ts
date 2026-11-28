@@ -14,6 +14,7 @@ export const JOURNAL_PAGES = [
   'discoveries',
   'companions',
   'feel',
+  'humans',
   'challenges',
   'achievements',
 ] as const;
@@ -26,6 +27,14 @@ export interface JournalCursor {
 }
 
 /**
+ * The pages the journal has now. "Among humans" does not exist until its
+ * first card unlocks (doc 12, "Journal cards and what unlocks them").
+ */
+export function journalPages(counts: Readonly<Record<JournalPage, number>>): JournalPage[] {
+  return JOURNAL_PAGES.filter((page) => page !== 'humans' || counts.humans > 0);
+}
+
+/**
  * Left and Right turn the page, Up and Down move through its entries
  * (doc 12, "Keys"). Both wrap round. `counts` is how many entries each
  * page has now.
@@ -35,10 +44,11 @@ export function moveCursor(
   key: MenuKey,
   counts: Readonly<Record<JournalPage, number>>,
 ): JournalCursor {
-  const pages = JOURNAL_PAGES.length;
-  const at = JOURNAL_PAGES.indexOf(cursor.page);
+  const shown = journalPages(counts);
+  const pages = shown.length;
+  const at = Math.max(0, shown.indexOf(cursor.page));
   if (key === 'left' || key === 'right') {
-    const page = JOURNAL_PAGES[(at + (key === 'left' ? pages - 1 : 1)) % pages] ?? 'discoveries';
+    const page = shown[(at + (key === 'left' ? pages - 1 : 1)) % pages] ?? 'discoveries';
     return { page, index: 0 };
   }
   const count = counts[cursor.page];

@@ -217,6 +217,8 @@ export interface PondDef {
   plume: { from: { x: number; y: number }; to: { x: number; y: number }; width: number };
   /** How many shapes pass behind the mesh. */
   crowd: number;
+  /** What the journal finds once the player has come up to the gate or into its water. */
+  discovery?: string;
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */
@@ -278,6 +280,11 @@ export interface AreaDef {
    * here has scattered it, and waits to be found (doc 12, `s4.shoal`; T121).
    */
   regroup?: string;
+  /**
+   * The named zone where other adults, strangers, are gathered when the
+   * place opens, and stay, loosely together (doc 11, `shrimp.adult`; T123).
+   */
+  gathering?: string;
   /**
    * Small groups of strangers pass along the journey, from beyond its start
    * to beyond its end (doc 11, `shrimp.traveller`; T114). Needs a journey.

@@ -10,6 +10,10 @@ import { textStyle } from '../ui/text';
 const PANEL = { x: 360, y: 34, w: 1200, h: 1012 };
 const LIST_X = 460;
 const LINE_GAP = 40;
+/** Where the lists start, and the lowest a line may sit, above the Back button. */
+const LIST_TOP = 300;
+const LIST_BOTTOM = 925;
+const HEADING_GAP = 52;
 
 /**
  * About, from the title (doc 07, "About page"): a personal project, the
@@ -38,23 +42,31 @@ export class AboutScene extends Phaser.Scene {
       .text(centerX, 205, t('about.personal'), textStyle(32, COLORS.ink, FONTS.title))
       .setOrigin(0.5);
 
-    let y = 300;
+    // Only the sources that were read: a card is shown only once its sources are (doc 07).
+    const sources = Object.entries(SOURCES).filter(([, standing]) => standing === 'read');
+    // The lines close up as the lists grow, so that both fit above Back (T124).
+    const headings = CREDITS_SHOWN.length > 0 ? 2 : 1;
+    const lines = sources.length + CREDITS_SHOWN.length;
+    const room = LIST_BOTTOM - LIST_TOP - headings * HEADING_GAP - 24;
+    const gap = Math.min(LINE_GAP, room / Math.max(1, lines));
+    const size = Math.min(24, Math.round(gap * 0.62));
+    let y = LIST_TOP;
     const heading = (key: string) => {
       this.add.text(LIST_X, y, t(key), textStyle(26, COLORS.inkSoft)).setOrigin(0, 0.5);
-      y += 52;
+      y += HEADING_GAP;
     };
     const line = (text: string) => {
       this.add
-        .text(LIST_X, y, text, { ...textStyle(24, COLORS.ink), wordWrap: { width: PANEL.w - 200 } })
+        .text(LIST_X, y, text, {
+          ...textStyle(size, COLORS.ink),
+          wordWrap: { width: PANEL.w - 200 },
+        })
         .setOrigin(0, 0.5);
-      y += LINE_GAP;
+      y += gap;
     };
 
-    // Only the sources that were read: a card is shown only once its sources are (doc 07).
     heading('about.sources');
-    for (const [key, standing] of Object.entries(SOURCES)) {
-      if (standing === 'read') line(t(`source.${key}`));
-    }
+    for (const [key] of sources) line(t(`source.${key}`));
 
     if (CREDITS_SHOWN.length > 0) {
       y += 24;

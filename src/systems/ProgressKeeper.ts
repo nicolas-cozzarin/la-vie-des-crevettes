@@ -5,6 +5,7 @@ import { SmallLines, type SmallLine } from '../core/progress/SmallLines';
 import type { Life } from '../core/progress/life';
 import type { AreaId } from '../core/world/kinds';
 import { CHALLENGES } from '../data/challenges';
+import { CARDS } from '../data/journal';
 import { PROGRESS_DEFS } from '../data/progress';
 import { SMALL_LINE } from '../data/tuning';
 import { debugState } from '../debug';
@@ -187,7 +188,8 @@ export class ProgressKeeper {
         this.line({
           id: `card.${one.id}`,
           text: t('line.card', { name: t(`card.${one.id}.name`) }),
-          icon: 'icon.tab.feel',
+          // The tab of the page it is on.
+          icon: `icon.tab.${CARDS.find((card) => card.id === one.id)?.page ?? 'feel'}`,
           bells: 1,
         });
       }

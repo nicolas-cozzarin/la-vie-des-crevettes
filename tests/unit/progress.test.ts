@@ -241,6 +241,35 @@ describe('cards', () => {
     expect([...p.record.cards]).toEqual(['toLight', 'shapes', 'rideTide', 'scent', 'heart']);
   });
 
+  it('unlock "Among humans" on the moments of doc 18: the lagoon, the wall, the net, the shoal (T124)', () => {
+    const p = progress();
+    expect(p.hear({ kind: 'area', area: 'lagoon' })).toContainEqual({
+      kind: 'card',
+      id: 'whereMangrove',
+    });
+    p.hear({ kind: 'area', area: 'channel' });
+    expect(p.hear({ kind: 'discovery', id: 'place.wall', area: 'channel' })).toContainEqual({
+      kind: 'card',
+      id: 'inPonds',
+    });
+    // The survey around the farms waits for its paper to be read in full.
+    expect(p.record.cards.has('wildVirus')).toBe(false);
+    expect(p.hear({ kind: 'step', id: 's4.net' })).toContainEqual({ kind: 'card', id: 'fromSea' });
+    expect(p.hear({ kind: 'step', id: 's4.shoal' })).toContainEqual({
+      kind: 'card',
+      id: 'withThem',
+    });
+  });
+
+  it('unlock "In ponds" on reaching the open sea too, for a player who never passed the wall', () => {
+    const p = progress();
+    expect(p.record.cards.has('inPonds')).toBe(false);
+    expect(p.hear({ kind: 'area', area: 'openSea' })).toContainEqual({
+      kind: 'card',
+      id: 'inPonds',
+    });
+  });
+
   it('a card still to check unlocks only for the author, with ?debug', () => {
     const p = progress();
     p.hear({ kind: 'molt', molts: 1 });

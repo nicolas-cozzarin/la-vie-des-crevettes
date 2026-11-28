@@ -445,7 +445,7 @@ The Discoveries page of the journal holds these. An entry appears as an outline 
 | `thing.glowingPlankton` | Glowing plankton | In it for 3 s at night | Lagoon | Draft in doc 07 |
 | `thing.crackle` | The crackle | In zone D for 3 s | Lagoon | Draft in doc 07 |
 | `thing.eggs` | The next ones | Spawning | Open sea | Card 9 covers it |
-| `place.wall` | The wall | Passing the pond's gate | Channel | A drawing and a name. No text (D39) |
+| `place.wall` | The wall | Passing the pond's gate | Channel | A drawing and a name. No text (D39). Its drawing is the gate, `pond.outlet` (T124) |
 | `place.tank`, `place.bag`, `place.pond`, `place.gate` | The tank, the bag, the pond, the gate | Living each part | The pond life | Drawings and names. No text (D39, T52) |
 
 Twenty-eight entries from the first design. The ones added below bring it to thirty-nine. The long coast adds many more (doc 17).

@@ -4,7 +4,7 @@ import { ensureTexture } from '../art/TextureFactory';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import type { MenuKey } from '../core/input/menuKeys';
 import {
-  JOURNAL_PAGES,
+  journalPages,
   challengeLines,
   chaptersReached,
   companionLines,
@@ -25,7 +25,7 @@ import { AREA_IDS, type AreaId } from '../core/world/kinds';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
 import { DISCOVERIES, DISCOVERY_GROUPS, type DiscoveryEntry } from '../data/discoveries';
-import { CARDS } from '../data/journal';
+import { CARDS, type CardPage } from '../data/journal';
 import { PROGRESS_DEFS } from '../data/progress';
 import { COMPANIONS, type CompanionId } from '../data/shrimp';
 import { debugState } from '../debug';
@@ -76,7 +76,8 @@ interface Row {
 
 /**
  * "Le carnet" (doc 12, "The journal"): an open field notebook on the dimmed
- * game, five pages with tabs down the right edge. Play pauses behind it.
+ * game, five pages with tabs down the right edge, and a sixth, "Among
+ * humans", once its first card unlocks (D39). Play pauses behind it.
  * Menu keys only, so it follows the player's bindings.
  */
 export class JournalScene extends Phaser.Scene {
@@ -92,6 +93,7 @@ export class JournalScene extends Phaser.Scene {
     discoveries: 0,
     companions: 0,
     feel: 0,
+    humans: 0,
     challenges: 0,
     achievements: 0,
   };
@@ -204,7 +206,8 @@ export class JournalScene extends Phaser.Scene {
     return {
       discoveries: DISCOVERIES.length,
       companions: this.companions().length,
-      feel: this.cards().length,
+      feel: this.cards('feel').length,
+      humans: this.cards('humans').length,
       challenges: this.challengeLines().length,
       achievements: ACHIEVEMENTS.length,
     };
@@ -217,7 +220,8 @@ export class JournalScene extends Phaser.Scene {
       case 'companions':
         return this.companions();
       case 'feel':
-        return this.cards();
+      case 'humans':
+        return this.cards(page);
       case 'challenges':
         return this.challengeLines().map((line) => line.id);
       case 'achievements':
@@ -230,9 +234,11 @@ export class JournalScene extends Phaser.Scene {
     return COMPANION_IDS.filter((id) => companionMet(id, this.life));
   }
 
-  /** The cards in the order they were unlocked. */
-  private cards(): string[] {
-    return [...this.life.cards].filter((id) => CARDS.some((card) => card.id === id));
+  /** The cards of a page in the order they were unlocked. */
+  private cards(page: CardPage): string[] {
+    return [...this.life.cards].filter((id) =>
+      CARDS.some((card) => card.id === id && card.page === page),
+    );
   }
 
   private challengeLines(): ChallengeLine[] {
@@ -245,10 +251,11 @@ export class JournalScene extends Phaser.Scene {
   }
 
   private isNew(page: JournalPage, id: string): boolean {
+    const cards = page === 'feel' || page === 'humans';
     const mark =
       page === 'discoveries'
         ? `d:${id}`
-        : page === 'feel'
+        : cards
           ? `c:${id}`
           : page === 'achievements'
             ? `a:${id}`
@@ -257,7 +264,7 @@ export class JournalScene extends Phaser.Scene {
     const unlocked =
       page === 'discoveries'
         ? this.life.discoveries.has(id)
-        : page === 'feel'
+        : cards
           ? this.life.cards.has(id)
           : this.life.achievements.has(id);
     return unlocked && !this.seen.has(mark);
@@ -307,7 +314,8 @@ export class JournalScene extends Phaser.Scene {
         this.drawCompanions();
         break;
       case 'feel':
-        this.drawCards();
+      case 'humans':
+        this.drawCards(this.cursor.page);
         break;
       case 'challenges':
         this.drawChallenges();
@@ -319,7 +327,7 @@ export class JournalScene extends Phaser.Scene {
   }
 
   private drawTabs(): void {
-    JOURNAL_PAGES.forEach((page, index) => {
+    journalPages(this.counts()).forEach((page, index) => {
       const y = TAB.top + index * (TAB.h + TAB.gap);
       const chosen = page === this.cursor.page;
       const tab = this.keep(this.add.graphics());
@@ -562,9 +570,11 @@ export class JournalScene extends Phaser.Scene {
     }
   }
 
-  private drawCards(): void {
-    const cards = this.cards();
-    const total = CARDS.filter((card) => card.released || this.unreleased).length;
+  private drawCards(page: CardPage): void {
+    const cards = this.cards(page);
+    const total = CARDS.filter(
+      (card) => card.page === page && (card.released || this.unreleased),
+    ).length;
     const remaining = Math.max(0, total - cards.length);
     if (remaining > 0) this.count(t('journal.remaining', { n: remaining }));
     const rows: Row[] = cards.map((_, index) => ({ height: 64, entries: [index] }));
@@ -578,7 +588,7 @@ export class JournalScene extends Phaser.Scene {
           .text(LEFT.left + INNER + 24, y + 32, t(`card.${id}.name`), textStyle(28, COLORS.ink))
           .setOrigin(0, 0.5),
       );
-      if (this.isNew('feel', id)) this.dot(LEFT.right - INNER - 20, y + 32);
+      if (this.isNew(page, id)) this.dot(LEFT.right - INNER - 20, y + 32);
       const zone = this.add.zone((LEFT.left + LEFT.right) / 2, y + 32, LEFT.right - LEFT.left, 60);
       this.chooseOnClick(this.keep(zone), index);
     }

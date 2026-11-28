@@ -134,6 +134,9 @@ describe('the cards of What shrimp feel', () => {
     // The two cards doc 07 marks "to check" stay back.
     expect(CARDS.find((one) => one.id === 'tailflip')?.released).toBe(false);
     expect(CARDS.find((one) => one.id === 'molt')?.released).toBe(false);
+    // Two of "Among humans" wait for a paper read in full (T124).
+    expect(CARDS.find((one) => one.id === 'wildVirus')?.released).toBe(false);
+    expect(CARDS.find((one) => one.id === 'oneEye')?.released).toBe(false);
   });
 
   it('are the cards of doc 12 that are built, with no other', () => {
@@ -172,6 +175,7 @@ describe('discoveries', () => {
       ]) {
         if (thing.discovery) found.add(thing.discovery);
       }
+      if (area.pond?.discovery) found.add(area.pond.discovery);
     }
     expect(DRIFT_AREA.id).toBe('drift');
     for (const id of found) expect(DISCOVERY_IDS, id).toContain(id);

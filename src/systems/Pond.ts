@@ -122,6 +122,12 @@ export class Pond {
     return [{ id: POND_ONE, x: one.x, y: one.y }];
   }
 
+  /** One of them is at the mesh, and the player is near it, as near as brought it there. */
+  facing(x: number, y: number): boolean {
+    const near = Math.hypot(x - this.mesh.x, y - this.mesh.y) <= POND.near * this.bl;
+    return near && this.greetable.length > 0;
+  }
+
   /** Where the one at the mesh is, for the player's antennae. */
   where(id: string): Point | null {
     const one = this.crowd.atMesh;

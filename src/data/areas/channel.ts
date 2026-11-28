@@ -103,6 +103,7 @@ export const channel: AreaDef = {
     gate: { x: 5600, y: 340, width: 420 },
     plume: { from: { x: 5600, y: 420 }, to: { x: 4350, y: 960 }, width: 420 },
     crowd: 14,
+    discovery: 'place.wall',
   },
 
   cover: [

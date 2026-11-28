@@ -337,6 +337,42 @@ const tabFeel = icon(64, 23, (pen) => {
   pen.arc(0.1, -0.15, 0.55, -1.5, 0.9, 0.7);
 });
 
+/** Among humans: a square of mesh, the straight lines no shore has (D39). */
+const tabHumans = icon(64, 26, (pen) => {
+  const edge = 0.58;
+  // Points all along each side, so the smoothed line stays straight.
+  const corners: Point[] = [];
+  for (const [fx, fy, tx, ty] of [
+    [-1, -1, 1, -1],
+    [1, -1, 1, 1],
+    [1, 1, -1, 1],
+    [-1, 1, -1, -1],
+  ] as const) {
+    for (let step = 0; step < 6; step++) {
+      const along = step / 6;
+      corners.push({ x: edge * (fx + (tx - fx) * along), y: edge * (fy + (ty - fy) * along) });
+    }
+  }
+  pen.wash(corners, WASH.life, 0.4);
+  for (const at of [-edge / 2, 0, edge / 2]) {
+    pen.line(
+      [
+        { x: at, y: -edge },
+        { x: at, y: edge },
+      ],
+      0.6,
+    );
+    pen.line(
+      [
+        { x: -edge, y: at },
+        { x: edge, y: at },
+      ],
+      0.6,
+    );
+  }
+  pen.line(corners, 1, true);
+});
+
 const tabChallenges = icon(64, 24, (pen) => {
   pen.washDisc(0, 0, 0.5, WASH.escape, 0.4);
   pen.spiral(0, 0, 0.66, 2.6);
@@ -729,6 +765,7 @@ export const iconPainters: Record<string, Painter> = {
   'icon.tab.discoveries': tabDiscoveries,
   'icon.tab.companions': tabCompanions,
   'icon.tab.feel': tabFeel,
+  'icon.tab.humans': tabHumans,
   'icon.tab.challenges': tabChallenges,
   'icon.tab.achievements': tabAchievements,
   'icon.bond.stranger': bond(31, 0.42, false),

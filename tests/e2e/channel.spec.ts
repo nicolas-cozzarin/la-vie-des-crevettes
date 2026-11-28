@@ -127,6 +127,48 @@ test.describe('chapter 3, the channel', () => {
     expect(errors).toEqual([]);
   });
 
+  test("at the pond's gate the water tastes wrong, others are behind the mesh, and they do not follow (T124)", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await continueLife(
+      page,
+      lifeAt('channel', 5600, 800, {
+        stepsDone: [...CHAPTER_2_DONE, 's3.tide'],
+        placesSeen: ['drift', 'mangrove', 'lagoon', 'channel'],
+        narrated: [...lifeAt('channel', 0, 0).narrated, 'narr.c3.start', 'narr.c3.pool'],
+      }),
+      'channel',
+    );
+    // Up into the pond's water, and on to the mesh.
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.c3.taste', null, {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.player()?.pond?.atMesh === true, null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ArrowUp');
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.c3.many', null, {
+      timeout: 30_000,
+    });
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.discoveries).toContain('place.wall');
+    expect(progress?.cards).toContain('inPonds');
+    // Away from the gate: the tide pulls, and the one at the mesh stays.
+    await page.keyboard.down('ArrowDown');
+    await page.waitForFunction(() => window.__lvdc?.player()?.pond?.water === false, null, {
+      timeout: 20_000,
+    });
+    await page.waitForTimeout(2000);
+    await page.keyboard.up('ArrowDown');
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.c3.stay', null, {
+      timeout: 45_000,
+    });
+    expect(errors).toEqual([]);
+  });
+
   test('the bar stays closed until the fish has gone twice; then it leads out over the bar to the shadow', async ({
     page,
   }) => {

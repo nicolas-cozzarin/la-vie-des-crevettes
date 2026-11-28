@@ -29,7 +29,7 @@ There are more lines here than a life has room for, on purpose. Lines are of two
 - **Must** lines carry the story or name a mood for the first time. They wait their turn and always show.
 - Every other line is dropped if another line showed in the last 20 s. A dropped line gets another chance the next time its event happens.
 
-The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.dusk`, `narr.c2.lean`, `narr.c3.start`, `narr.c4.sound`, `narr.c4.after`, `narr.c4.all`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.spawn`, the six `narr.mood.*` lines and `narr.cornered`.
+The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.dusk`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay` (T124), `narr.c4.sound`, `narr.c4.hull` (the author, 2026-11-28), `narr.c4.after`, `narr.c4.all`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.spawn`, `narr.c5.one` (T123), the six `narr.mood.*` lines and `narr.cornered`.
 
 ### Chapter 0. Drift
 
@@ -97,6 +97,11 @@ The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.sens
 | `narr.c3.narrows` | The walls come close. The water runs. | Les parois se resserrent. L'eau file. | Entering the narrows |
 | `narr.c3.pool` | Here the water rests. So can you. | Ici l'eau se repose. Toi aussi. | `s3.tide` done |
 | `narr.c3.bar` | Moonlight on the sand. Beyond it, something wide. | La lune sur le sable. Au-delà, quelque chose de vaste. | Reaching the bar |
+| `narr.c3.taste` | The water tastes wrong here. | L'eau a mauvais goût ici. | In the pond's water. doc 18, "Level 3" |
+| `narr.c3.many` | Others, like you. So many. | D'autres, comme toi. Tant d'autres. | At the pond's mesh, one of them there |
+| `narr.c3.stay` | They do not follow. | Elles ne suivent pas. | Leaving the mesh once the tide pulls |
+
+The pond's three lines come from doc 18, "Level 3". The author was asked about them and their French, and they stand as proposed (T124).
 
 ### Chapter 4. The shadow
 
@@ -224,6 +229,7 @@ With "Name feelings on screen" on.
 | `name.place.lagoon` | The lagoon | La lagune |
 | `name.place.seagrass` | The seagrass | L'herbier |
 | `name.place.channel` | The channel | Le chenal |
+| `name.place.wall` | The wall | Le mur |
 | `name.place.shadow` | The shadow | L'ombre |
 | `name.place.openSea` | The open sea | Le large |
 | `name.place.deep` | The deep | Le fond |
@@ -371,6 +377,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.tab.discoveries` | Discoveries | Découvertes |
 | `journal.tab.companions` | Companions | Compagnes |
 | `journal.tab.feel` | What shrimp feel | Ce que ressentent les crevettes |
+| `journal.tab.humans` | Among humans | Parmi les humains |
 | `journal.tab.challenges` | Challenges | Défis |
 | `journal.tab.achievements` | Achievements | Succès |
 | `journal.group.foods` | Foods | Nourritures |
@@ -428,6 +435,25 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.howMany.name` | How many | Combien |
 | `card.howMany.text` | According to Rethink Priorities, shrimp are the animals most often killed for food: about 440 billion farmed shrimp each year. | Selon Rethink Priorities, les crevettes sont les animaux les plus tués pour l'alimentation : environ 440 milliards de crevettes d'élevage chaque année. |
 
+### Among humans
+
+The cards of the page "Among humans" (D39), copied word for word from doc 18, "Level 2". "How many", above, is on this page too. Doc 18 gives no titles but "From the sea" and "What comes up with them" (its pacing table), and no French title for the page: the others, and every French title, are proposed, for the author to confirm (T124).
+
+| Key | English | Français |
+|-----|---------|----------|
+| `card.whereMangrove.name` | Where the mangrove was | Là où était la mangrove |
+| `card.whereMangrove.text` | In eight countries studied, about half of the mangrove has gone. Ponds for aquaculture account for 28% of that loss. | Dans huit pays étudiés, environ la moitié de la mangrove a disparu. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
+| `card.inPonds.name` | In ponds | Dans les bassins |
+| `card.inPonds.text` | At any moment about 230 billion shrimp are alive in farm ponds, by one estimate. | À tout moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage, selon une estimation. |
+| `card.wildVirus.name` | Around the farms | Autour des élevages |
+| `card.wildVirus.text` | In 2014, around shrimp farms on the Pacific coast of Mexico, a survey found a shrimp virus in 344 of 1,736 wild animals, among them crabs and shrimp. | En 2014, autour d'élevages de crevettes de la côte pacifique du Mexique, une étude a trouvé un virus de crevette chez 344 animaux sauvages sur 1 736, dont des crabes et des crevettes. |
+| `card.fromSea.name` | From the sea | De la mer |
+| `card.fromSea.text` | By one estimate, about 25 trillion wild shrimp were caught in 2020. Most belong to one very small species. | Selon une estimation, environ 25 000 milliards de crevettes sauvages ont été pêchées en 2020. La plupart appartiennent à une seule espèce, très petite. |
+| `card.withThem.name` | What comes up with them | Ce qui remonte avec elles |
+| `card.withThem.text` | Shrimp trawls bring up more than shrimp. In a count made for the United Nations in 2005, 62% of what they caught was thrown back into the sea. | Les chaluts à crevettes ne remontent pas que des crevettes. D'après un bilan dressé en 2005 pour les Nations unies, 62 % de ce qu'ils prenaient était rejeté à la mer. |
+| `card.oneEye.name` | One eye | Un seul œil |
+| `card.oneEye.text` | In many hatcheries one eyestalk is removed from each breeding female, because her eggs then ripen sooner. In 2019 a study on a working farm bred females that kept both. | Dans beaucoup d'écloseries, on retire un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. En 2019, une étude menée dans un élevage a fait se reproduire des femelles qui gardaient les deux. |
+
 ## Sources shown
 
 The line under a card, `journal.source`, names its sources. Each is `source.<key>`, with the keys of doc 07 and doc 18. Several are joined with "; ".
@@ -448,6 +474,12 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.CRIALES2011` | Criales and others (2011), Journal of Crustacean Biology | Criales et al. (2011), Journal of Crustacean Biology |
 | `source.SCHAPKER2002` | Schapker and others (2002), Comparative Biochemistry and Physiology | Schapker et al. (2002), Comparative Biochemistry and Physiology |
 | `source.KREIDL1893` | Kreidl (1893) | Kreidl (1893) |
+| `source.KELLEHER2005` | Kelleher (2005), FAO Fisheries Technical Paper 470 | Kelleher (2005), FAO Fisheries Technical Paper 470 |
+| `source.HAMILTON2013` | Hamilton (2013), Bulletin of Marine Science | Hamilton (2013), Bulletin of Marine Science |
+| `source.MACIAS2014` | Macías-Rodríguez and others (2014), Journal of Invertebrate Pathology | Macías-Rodríguez et al. (2014), Journal of Invertebrate Pathology |
+| `source.GSA2024` | Nicholls (2024), Global Seafood Alliance | Nicholls (2024), Global Seafood Alliance |
+| `source.ZACARIAS2019` | Zacarias and others (2019), Aquaculture | Zacarias et al. (2019), Aquaculture |
+| `source.RPW2023` | McKay, McAuliffe and Waldhorn (2023), Rethink Priorities | McKay, McAuliffe et Waldhorn (2023), Rethink Priorities |
 
 ## Menus and settings
 
@@ -496,7 +528,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `notice.saved` | Kept. | Gardé. |
 | `end.continued` | The rest of the life is being made. Stay here as long as you like. | La suite de la vie est en préparation. Reste ici autant que tu veux. |
 
-`end.continued` stands at the last way out that leads nowhere yet: the creek mouth in release 0.1, the lagoon's pass from release 0.2 until the channel exists (T100), the channel's bar until the shadow's story exists, and the shadow's edge toward the open sea until the open sea exists (T121).
+`end.continued` stands at the last way out that leads nowhere yet: the creek mouth in release 0.1, the lagoon's pass from release 0.2 until the channel exists (T100), the channel's bar until the shadow's story exists, and the shadow's edge toward the open sea until the open sea exists (T121). With the open sea's story (T123) every way out leads on, and the life goes on as the next generation, so the line waits for a place that leads nowhere yet.
 
 ## Counts
 

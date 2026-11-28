@@ -24,19 +24,31 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   CRIALES2011: 'read',
   SCHAPKER2002: 'read',
   KREIDL1893: 'memory',
+  KELLEHER2005: 'read',
+  HAMILTON2013: 'read',
+  MACIAS2014: 'read',
+  GSA2024: 'read',
+  ZACARIAS2019: 'title',
+  RPW2023: 'read',
 };
+
+/** The two pages of cards: "What shrimp feel", and "Among humans" (D39). */
+export type CardPage = 'feel' | 'humans';
 
 interface CardSpec {
   id: string;
   when: Condition;
   sources: readonly string[];
+  /** "Among humans" (doc 18, "Level 2"). Otherwise "What shrimp feel". */
+  humans?: true;
   /** A line of the card is marked "to check" in doc 07 or doc 18. */
   toCheck?: true;
 }
 
 /**
- * The cards of "What shrimp feel" built so far: the eleven of doc 07 and
- * five of doc 18 that chapters 0 and 1 can unlock. Each card's title and
+ * The cards built so far: on "What shrimp feel", the eleven of doc 07 and
+ * five of doc 18 that chapters 0 and 1 can unlock; on "Among humans", those
+ * of doc 18's level 2 that the story reaches (T124). Each card's title and
  * text are `card.<id>.name` and `card.<id>.text` (doc 13). Some read stats
  * that later steps send.
  */
@@ -86,17 +98,68 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { step: 's2.molt' }, atLeast: 1 },
     sources: ['LSE2021', 'UK2022'],
   },
-  { id: 'howMany', when: { count: { stat: 'spawned' }, atLeast: 1 }, sources: ['RP2023'] },
+  // Among humans, each on a moment the player has just lived (doc 18, "Level 2").
+  {
+    id: 'whereMangrove',
+    when: { count: { stat: 'reached.lagoon' }, atLeast: 1 },
+    sources: ['HAMILTON2013'],
+    humans: true,
+  },
+  {
+    id: 'inPonds',
+    when: {
+      any: [
+        { count: { discovery: 'place.wall' }, atLeast: 1 },
+        { count: { stat: 'reached.openSea' }, atLeast: 1 },
+      ],
+    },
+    sources: ['RP2023'],
+    humans: true,
+  },
+  {
+    id: 'wildVirus',
+    when: { count: { discovery: 'place.wall' }, atLeast: 1 },
+    sources: ['MACIAS2014'],
+    humans: true,
+    // Its abstract's percentages do not match its counts: the paper is to read in full (doc 07).
+    toCheck: true,
+  },
+  {
+    id: 'fromSea',
+    when: { count: { step: 's4.net' }, atLeast: 1 },
+    sources: ['RP2023'],
+    humans: true,
+  },
+  {
+    id: 'withThem',
+    when: { count: { step: 's4.shoal' }, atLeast: 1 },
+    sources: ['KELLEHER2005'],
+    humans: true,
+  },
+  {
+    id: 'howMany',
+    when: { count: { stat: 'spawned' }, atLeast: 1 },
+    sources: ['RP2023'],
+    humans: true,
+  },
+  {
+    id: 'oneEye',
+    when: { count: { stat: 'spawned' }, atLeast: 1 },
+    sources: ['GSA2024', 'ZACARIAS2019', 'RPW2023'],
+    humans: true,
+  },
 ];
 
 export interface Card extends CardDef {
   sources: readonly string[];
+  page: CardPage;
 }
 
 export const CARDS: readonly Card[] = CARD_SPECS.map((spec) => ({
   id: spec.id,
   when: spec.when,
   sources: spec.sources,
+  page: spec.humans ? 'humans' : 'feel',
   released:
     spec.toCheck !== true &&
     spec.sources.length > 0 &&

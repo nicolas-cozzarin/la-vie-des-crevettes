@@ -4,6 +4,7 @@ import {
   chaptersReached,
   companionLines,
   companionMet,
+  journalPages,
   moveCursor,
   pinChallenge,
   unlockedMarks,
@@ -18,6 +19,7 @@ const COUNTS: Record<JournalPage, number> = {
   discoveries: 4,
   companions: 3,
   feel: 0,
+  humans: 0,
   challenges: 2,
   achievements: 5,
 };
@@ -34,6 +36,23 @@ describe('the journal', () => {
       page: 'feel',
       index: 0,
     });
+  });
+
+  it('has the page "Among humans" only once its first card unlocks, after What shrimp feel (D39)', () => {
+    const feel = { page: 'feel' as const, index: 0 };
+    expect(journalPages(COUNTS)).not.toContain('humans');
+    expect(moveCursor(feel, 'right', COUNTS).page).toBe('challenges');
+    const one = { ...COUNTS, humans: 1 };
+    expect(journalPages(one)).toEqual([
+      'discoveries',
+      'companions',
+      'feel',
+      'humans',
+      'challenges',
+      'achievements',
+    ]);
+    expect(moveCursor(feel, 'right', one).page).toBe('humans');
+    expect(moveCursor({ page: 'challenges', index: 0 }, 'left', one).page).toBe('humans');
   });
 
   it('shows the challenges of the chapters reached, and nothing of the others', () => {

@@ -31,7 +31,9 @@ export type Count =
 export type Condition =
   | { count: Count; atLeast: number }
   | { count: Count; atMost: number }
-  | { all: readonly Condition[] };
+  | { all: readonly Condition[] }
+  /** Any one of them, as a card that two moments can unlock (doc 18, `card.inPonds`). */
+  | { any: readonly Condition[] };
 
 export type ChallengeType = 'taste' | 'reach' | 'watch' | 'escape' | 'meet' | 'find';
 
@@ -352,6 +354,7 @@ export class Progress {
 
   private meets(when: Condition): boolean {
     if ('all' in when) return when.all.every((one) => this.meets(one));
+    if ('any' in when) return when.any.some((one) => this.meets(one));
     const value = this.read(when.count);
     return 'atLeast' in when ? value >= when.atLeast : value <= when.atMost;
   }

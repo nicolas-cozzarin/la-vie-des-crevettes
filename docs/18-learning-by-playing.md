@@ -290,6 +290,7 @@ Rules, on top of those of doc 07:
 - Each card unlocks on a moment the player has just lived, so the fact arrives beside its feeling.
 - The page is the last in the journal before the challenges. The game never opens it.
 - Every card is a draft until the author says yes to its text (`CLAUDE.md`, "Ask before").
+- Built in release 0.3 (T124): every card below that the story reaches, except `pondWater`, which waits for thin water. `wildVirus` and `oneEye` stay back until their papers are read.
 
 | Id | Unlocks on | Source | English | Français |
 |----|-----------|--------|---------|----------|
@@ -328,7 +329,7 @@ What happens, with the tide carrying the shoal past:
 
 Nobody is hurt and nothing is explained. The place gets a journal entry with a drawing and a name, "The wall", and no words, as "The shadow" has. The card `card.inPonds` unlocks here.
 
-Checked on 2026-11-16: the ponds of extensive and semi-intensive farms are drained through a gate on their outlet, at low tide where the tide allows it (FAO). Still to check: that ponds stand behind mangrove and lagoon shores on this coast and let water out into channels, that their outlets are screened, and that paddle wheels run at night on such farms. FAO says aeration in semi-intensive ponds is "at best minimal". The three lines above are new text and wait for a yes before they go into doc 13.
+Checked on 2026-11-16: the ponds of extensive and semi-intensive farms are drained through a gate on their outlet, at low tide where the tide allows it (FAO). Still to check: that ponds stand behind mangrove and lagoon shores on this coast and let water out into channels, that their outlets are screened, and that paddle wheels run at night on such farms. FAO says aeration in semi-intensive ponds is "at best minimal". The three lines above were put to the author with their French, and are in doc 13 (T124).
 
 ### Level 4: the other life
 

@@ -104,6 +104,10 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c3.narrows': {},
   'narr.c3.pool': {},
   'narr.c3.bar': {},
+  // The pond's gate: a short scene, each line within 20 s of the one before (T124).
+  'narr.c3.taste': { must: true },
+  'narr.c3.many': { must: true },
+  'narr.c3.stay': { must: true },
   'narr.c4.sound': { must: true },
   // Shown every time: the sound's line comes less than 20 s before it (the author, 2026-11-28).
   'narr.c4.hull': { must: true },

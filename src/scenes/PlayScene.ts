@@ -774,6 +774,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.threats.draw(frame);
     this.loaded.update(frame, this.motion.x, this.motion.y);
     this.pond?.update(frame, this.motion);
+    // Passing the pond's gate finds its place in the journal (doc 11, `place.wall`).
+    const passed = this.area.pond?.discovery;
+    if (passed && (this.shoal.gateStage ?? 'before') !== 'before' && this.discovery.add(passed)) {
+      this.found(passed);
+    }
     // Walking up to a hermit crab without sending it into its shell (doc 12, "Slowly").
     if (this.creatures.update(frame, this.motion) > 0) this.keeper.count('gentle.hermitCrab');
     this.watchTurtle();
@@ -1061,6 +1066,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         netCue: this.threats.director.kind === 'net' && this.threats.director.stage === 'cue',
         underHull: (this.threats.director.net?.gapToHull(x, y) ?? Infinity) === 0,
         stillFor: this.stillFor,
+        pond: this.pond
+          ? {
+              water: this.inPondWater,
+              atMesh: this.pond.facing(x, y),
+              moment: this.shoal.gateStage,
+            }
+          : undefined,
       });
       if (teller.takeMoltDue()) this.answerMolt(this.molting.signal());
     }

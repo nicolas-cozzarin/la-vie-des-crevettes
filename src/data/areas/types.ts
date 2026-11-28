@@ -217,6 +217,8 @@ export interface PondDef {
   plume: { from: { x: number; y: number }; to: { x: number; y: number }; width: number };
   /** How many shapes pass behind the mesh. */
   crowd: number;
+  /** What the journal finds once the player has come up to the gate or into its water. */
+  discovery?: string;
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */

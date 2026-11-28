@@ -372,6 +372,10 @@ test.describe('explore', () => {
     });
     // The shoal passing stops at the gate: Brise to the mesh, Nacre short of the water.
     expect((await player(page)).pond?.moment).toBe('at');
+    // Passing the gate finds the wall, in explore mode too (T124).
+    expect((await page.evaluate(() => window.__lvdc?.progress()))?.discoveries).toContain(
+      'place.wall',
+    );
     await page.waitForFunction(() => window.__lvdc?.player()?.pond?.atMesh === true, null, {
       timeout: 30_000,
     });

@@ -2,6 +2,7 @@ import type { EventBus } from '../core/events';
 import type { Mood } from '../core/feelings/mood';
 import type { DayPhase } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
+import type { GateMomentStage } from '../core/pond/moment';
 import { Story, type StoryEvent } from '../core/progress/Story';
 import type { Life } from '../core/progress/life';
 import type { AreaId, FoodKind } from '../core/world/kinds';
@@ -49,6 +50,11 @@ export interface StoryFrame {
   underHull?: boolean;
   /** Seconds with no key held (doc 12, `s5.spawn`). */
   stillFor?: number;
+  /**
+   * A pond's gate (doc 18, "Level 3"): the player is in its water, or near
+   * its mesh with one of them there, and where the shoal is in passing it.
+   */
+  pond?: { water: boolean; atMesh: boolean; moment: GateMomentStage | null };
 }
 
 const PLAYER = 'player';
@@ -113,6 +119,8 @@ export class StoryTeller {
   private sinceNet: number | null = null;
   /** Someone of the shoal has gone missing in this place: it is not "every one" (T121). */
   private lostHere: boolean;
+  /** The player has been at the pond's mesh, with one of them there (doc 13, `narr.c3.many`). */
+  private sawOthers = false;
 
   constructor(
     private readonly bus: EventBus<GameEvents>,
@@ -307,6 +315,17 @@ export class StoryTeller {
       this.hear({ kind: 'still', area: this.area, zones, seconds: frame.stillFor });
     }
     if (this.chapter === 3 && frame.seaweedNear) this.narrator.say('narr.c3.food');
+    // The pond's gate: its water, the others behind the mesh, and leaving them there (T124).
+    const pond = frame.pond;
+    if (pond) {
+      if (pond.water) this.narrator.say('narr.c3.taste');
+      if (pond.atMesh) {
+        this.sawOthers = true;
+        this.narrator.say('narr.c3.many');
+      } else if (this.sawOthers && pond.moment === 'after') {
+        this.narrator.say('narr.c3.stay');
+      }
+    }
     const zoneLines = ZONE_LINES[this.chapter];
     for (const zone of frame.zones ?? []) {
       const line = zoneLines?.[zone];

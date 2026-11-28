@@ -177,7 +177,7 @@ An open field notebook on the dimmed game. Off-white paper `#F6F1E4`, ink `#2A2A
 | Left page | x 240 to 940, y 120 to 960 |
 | Right page | x 980 to 1680, y 120 to 960 |
 | Spine | A soft shadow at x 960 |
-| Tabs | 5, each 70 by 120, at x 1690, from y 150 down |
+| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. A sixth, "Among humans", after the third once its first card unlocks (T124) |
 | Help line | y 1020, centred, 22 px, at 70% |
 | Page title | Fraunces 44 px |
 | Entry name | Fraunces 34 px |
@@ -204,6 +204,7 @@ The mouse can click tabs and entries. It is never required.
 | 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if one exists. Where it was found |
 | 2 | Companions | Three small portraits from above, each with its marking | The chosen companion: see below |
 | 3 | What shrimp feel | The titles of the cards, in the order they were unlocked | The chosen card: title, one or two sentences, source |
+| | Among humans | As What shrimp feel, with its own cards. Only once the first unlocks (D39, T124) | As What shrimp feel |
 | 4 | Challenges | By chapter. Each line: a type icon, the name, "2/3". A pin mark on the pinned one | The chosen challenge: its sentence, and where it stands |
 | 5 | Achievements | A grid of stamps, 5 across | The chosen stamp, large. Its name. How it is earned, if that can be shown yet |
 
@@ -276,7 +277,7 @@ From doc 07, with ids for the code.
 | `card.feel` | Able to feel | Finishing chapter 2 |
 | `card.howMany` | How many | Spawning. Optional, the author to keep or cut (T17) |
 
-The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2". The page sits after "What shrimp feel", and does not exist until its first card unlocks. The pond life adds its four places to Discoveries (doc 11).
+The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2". The page sits after "What shrimp feel", and does not exist until its first card unlocks. "How many" is on it (T124). The pond life adds its four places to Discoveries (doc 11).
 
 ## Icons
 
@@ -286,7 +287,7 @@ One hand for all of them: a dark pencil-ink line of even weight, slightly wobbly
 |-----|-------|------|-------|
 | Achievement stamps | 24 | 160 px | Round. A double ring like a rubber stamp. Wash colour by group: life green-grey, company amber, taste green, escape violet-grey, curiosity blue |
 | Challenge types | 6 | 48 px | Taste: a round patch with a bite out. Reach: a small arrow to a dot. Watch: two antennae pointing one way. Escape: a tail fan with a motion line. Meet: two antennae touching. Find: a spiral |
-| Journal tabs | 5 | 56 px | Discoveries: a leaf. Companions: three small shrimp. What shrimp feel: an antenna tip with ripples. Challenges: a spiral. Achievements: a stamp ring |
+| Journal tabs | 6 | 56 px | Discoveries: a leaf. Companions: three small shrimp. What shrimp feel: an antenna tip with ripples. Among humans: a square of mesh (T124). Challenges: a spiral. Achievements: a stamp ring |
 | Bond stages | 4 | 64 px | Two shrimp, further apart to closer. At Close they touch |
 | Small-line icons | 3 | 48 px | Discovery: a spiral. Challenge: its type icon. Achievement: a stamp ring |
 

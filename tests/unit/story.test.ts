@@ -61,6 +61,16 @@ describe('narration', () => {
     expect(order).toEqual(['plain', 'must', 'must2', 'fact', 'fact2']);
   });
 
+  it('lets a must line said in the same moment go ahead of a fact said just before it', () => {
+    const narration = queue();
+    narration.say('fact');
+    narration.say('must');
+    narration.step(0.1);
+    expect(narration.current?.key).toBe('must');
+    run(narration, 6);
+    expect(narration.current?.key).toBe('fact');
+  });
+
   it('drops any other line within 20 s of the last, and lets it try again later', () => {
     const narration = queue();
     narration.say('must');

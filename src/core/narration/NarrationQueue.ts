@@ -75,7 +75,9 @@ export class NarrationQueue {
         : this.waiting.findIndex((other) => this.lines[other]?.yields === true);
       if (behind < 0) this.waiting.push(key);
       else this.waiting.splice(behind, 0, key);
-      this.next();
+      // A line that yields begins at the next step at the soonest, so that a
+      // line of the same moment, said just after it, still goes first.
+      if (!line.yields) this.next();
       return true;
     }
     const busy = this.showing !== null || this.waiting.length > 0;

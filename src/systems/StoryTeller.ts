@@ -152,6 +152,7 @@ export class StoryTeller {
       if (to === 'content' && !life.narrated.has('narr.c0.taste')) return;
       if (to !== 'calm') this.narrator.say(`narr.mood.${to}`);
     });
+    on('card:unlocked', ({ id }) => this.narrator.fact(id));
     on('food:eaten', ({ who, kind, first, full, cleared }) => {
       if (who !== PLAYER) return;
       this.hear({

@@ -11,10 +11,10 @@ To build: copy a key and its two texts into `src/locales/en.json` and `fr.json`.
 From doc 07 and `CLAUDE.md`. They apply to every line below.
 
 - Short. Plain. Present tense. No exclamation marks.
-- Narration: second person, from inside the body. Twelve words at most. One line at a time. Senses and body first. No facts, no numbers, no opinions.
+- Narration: second person, from inside the body. Twelve words at most. One line at a time. Senses and body first. No facts, no numbers, no opinions. Facts are the narrator's other voice, below (D48).
 - The narration never says "shrimp". It does not know it is one.
 - French says "tu". The player's shrimp is female, and so are the three companions: "elle", "toute petite", "seule".
-- Nothing tells the player what to think or do outside the game. No moral words.
+- Nothing tells the player what to think or do outside the game. No appeals. "Suffering" may be said where it is true (D48); "cruel", "victim" and "innocent" are not.
 - Prompts always show the player's own key through `{key}`.
 - Goals are worded as things a shrimp does. French uses the infinitive: "Saluer trois crevettes".
 
@@ -394,9 +394,38 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.later` | Later in the life | Plus tard dans la vie |
 | `journal.help` | Arrows to move. {pin} to pin. {close} to close. | Flèches pour se déplacer. {pin} pour épingler. {close} pour fermer. |
 
+### Facts, said short
+
+Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says its fact in short, as a must line that lets the moment's own must lines go first, with the tab of the card's page on a paper disc beside it. The long version, with its reference, is the card in the carnet. A fact is one or two plain sentences, 18 words at most, present tense, with no "in a study". It names the animal the fact was seen in when that is not a whiteleg shrimp. Proposed in the doc of 2026-11-28; the author reads the French.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `fact.toLight` | Newly hatched, a shrimp lives on its yolk and swims toward the light. | À peine éclose, une crevette vit sur ses réserves et nage vers la lumière. |
+| `fact.shapes` | Twelve stages in three forms, before a larva looks like a shrimp. | Douze stades en trois formes, avant qu'une larve ressemble à une crevette. |
+| `fact.rideTide` | Young shrimp rise on the incoming tide and rest when it runs out. | Les jeunes crevettes montent avec la marée qui rentre et se posent quand elle repart. |
+| `fact.scent` | Shrimp taste the water with their antennae, and know a female by the taste of her shell. | Les crevettes goûtent l'eau avec leurs antennes, et reconnaissent une femelle au goût de sa carapace. |
+| `fact.heart` | Startled, a crayfish's heart slows for a few beats, then races. | Quand on surprend une écrevisse, son cœur ralentit quelques battements, puis s'emballe. |
+| `fact.fear` | Crabs avoid the place where they were hurt, even if it means leaving a good shelter. | Les crabes évitent l'endroit où ils ont eu mal, quitte à abandonner un bon abri. |
+| `fact.wary` | After a fright, crayfish stay anxious for about an hour. A human anxiety drug calms them. | Après une frayeur, les écrevisses restent anxieuses environ une heure. Un anxiolytique pour humains les apaise. |
+| `fact.tailflip` | One snap of the tail throws a brown shrimp backward at almost 2 metres a second. | Un coup de queue projette une crevette grise en arrière à près de 2 mètres par seconde. |
+| `fact.grooming` | An irritant on one antenna, and a prawn rubs it for a long time. Numbed, far less. | Un irritant sur une antenne, et une crevette la frotte longtemps. Anesthésiée, beaucoup moins. |
+| `fact.molt` | To grow, a shrimp leaves its shell behind. The new one takes days to harden. | Pour grandir, une crevette quitte sa carapace. La nouvelle met des jours à durcir. |
+| `fact.balance` | Grains of sand in a pocket by the antennae tell a crayfish which way is down. | Des grains de sable près des antennules disent à l'écrevisse où est le bas. |
+| `fact.seeThrough` | A whiteleg shrimp is almost see-through. Its tint follows the ground. | La crevette à pattes blanches est presque transparente. Sa teinte suit le fond. |
+| `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
+| `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
+| `fact.feel` | Shrimp, crabs and lobsters can feel pain and suffer. British law has said so since 2022. | Crevettes, crabes et homards peuvent ressentir la douleur et souffrir. La loi britannique le reconnaît depuis 2022. |
+| `fact.whereMangrove` | In eight countries, half the mangrove is gone, more than a quarter of it to farm ponds. | Dans huit pays, la moitié de la mangrove a disparu, plus d'un quart pour des bassins d'élevage. |
+| `fact.inPonds` | Right now, about 230 billion shrimp are living in farm ponds. | En ce moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
+| `fact.wildVirus` | Around shrimp farms, one wild animal in five carried a shrimp virus. | Autour des élevages, un animal sauvage sur cinq portait un virus de crevette. |
+| `fact.fromSea` | About 25 trillion wild shrimp were caught in 2020 alone. | Rien qu'en 2020, environ 25 000 milliards de crevettes sauvages ont été pêchées. |
+| `fact.withThem` | Of all that shrimp trawls bring up, about 62% is thrown back into the sea. | De tout ce que remontent les chaluts à crevettes, environ 62 % est rejeté à la mer. |
+| `fact.howMany` | About 440 billion farmed shrimp are killed each year. No animal is killed more often. | Environ 440 milliards de crevettes d'élevage sont tuées chaque année. Aucun animal ne l'est plus souvent. |
+| `fact.oneEye` | In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner. | Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite. |
+
 ## Journal cards
 
-The cards of "What shrimp feel" built so far, copied word for word from doc 07 and from doc 18's drafts. `card.<id>.name` is the title and `card.<id>.text` the card. What unlocks each, and its sources, are in doc 12 and `src/data/journal.ts`. A card is shown to players only when all its sources are read (doc 07, "Before release"). With `?debug` all of them unlock, for the author to read (T88).
+The cards of "What shrimp feel" built so far, first copied from doc 07 and from doc 18's drafts. On 2026-11-28 the author asked for each fact to be said plainly, without "in a 2008 study" and the like, and the texts below were changed to match (D48). Some were changed again to say only what their source supports: the tail flip, the new shell and the grain of sand. `card.<id>.name` is the title and `card.<id>.text` the card. What unlocks each, and its sources, are in doc 12 and `src/data/journal.ts`. Every card is shown to players: the author released those whose sources were not all read in full (D48). With `?debug` all of them unlock, for the author to read (T88).
 
 The titles of the five cards from doc 18 are proposed: doc 18 gives English names only, and the French titles are new, for the author to confirm (T88).
 
@@ -407,23 +436,23 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.shapes.name` | Twelve stages | Douze stades |
 | `card.shapes.text` | Before it looks like a shrimp, a larva passes through twelve stages: six as a nauplius, three as a protozoea, three as a mysis. | Avant de ressembler à une crevette, la larve passe par douze stades : six de nauplius, trois de protozoé, trois de mysis. |
 | `card.rideTide.name` | Carried in | Portée par la marée |
-| `card.rideTide.text` | Young pink shrimp in Florida rose into the water at night when the tide ran toward the coast, and rested near the bottom when it ran back. The tide did the travelling. | En Floride, de jeunes crevettes roses montaient dans l'eau, la nuit, quand la marée portait vers la côte, et se posaient près du fond quand elle repartait. C'est la marée qui faisait le voyage. |
+| `card.rideTide.text` | Young pink shrimp rise into the water at night when the tide runs toward the coast, and rest near the bottom when it runs back. The tide does the travelling. | De jeunes crevettes roses montent dans l'eau, la nuit, quand la marée porte vers la côte, et se posent près du fond quand elle repart. C'est la marée qui fait le voyage. |
 | `card.scent.name` | Scent | L'odorat |
-| `card.scent.text` | A shrimp's antennae are covered in sensors that taste the water. They lead it to food in the dark, and in a 2024 study they let males know a female by the taste of her shell. | Les antennes d'une crevette sont couvertes de capteurs qui goûtent l'eau. Elles la guident vers sa nourriture dans le noir, et dans une étude de 2024, elles permettaient aux mâles de reconnaître une femelle au goût de sa carapace. |
+| `card.scent.text` | A shrimp's antennae are covered in sensors that taste the water. They lead it to food in the dark, and let a male know a female by the taste of her shell. | Les antennes d'une crevette sont couvertes de capteurs qui goûtent l'eau. Elles la guident vers sa nourriture dans le noir, et permettent au mâle de reconnaître une femelle au goût de sa carapace. |
 | `card.heart.name` | A skipped beat | Un battement manqué |
-| `card.heart.text` | When something startles a crayfish, its heart slows for a few beats, then races. Researchers read the heart to know that an animal has noticed something, even when it does not move. | Quand quelque chose surprend une écrevisse, son cœur ralentit le temps de quelques battements, puis s'emballe. Les chercheurs lisent le cœur pour savoir qu'un animal a remarqué quelque chose, même s'il ne bouge pas. |
+| `card.heart.text` | When something startles a crayfish, its heart slows for a few beats, then races. The heart shows that an animal has noticed something, even when it does not move. | Quand quelque chose surprend une écrevisse, son cœur ralentit le temps de quelques battements, puis s'emballe. Le cœur montre qu'un animal a remarqué quelque chose, même s'il ne bouge pas. |
 | `card.fear.name` | Fear | La peur |
 | `card.fear.text` | Crabs and hermit crabs learn to avoid a place where something hurt them, and will give up a good shelter to stay away from it. | Les crabes et les bernard-l'ermite apprennent à éviter un endroit où quelque chose leur a fait mal, quitte à abandonner un bon abri. |
 | `card.wary.name` | Still wary | Encore inquiète |
-| `card.wary.text` | After a bad moment, crayfish keep to dark corners for a while. Given a medicine that eases anxiety in people, they go exploring again. | Après un mauvais moment, les écrevisses restent un temps dans les coins sombres. Avec un médicament qui calme l'anxiété chez l'humain, elles repartent explorer. |
+| `card.wary.text` | After a bad moment, crayfish keep to dark corners for about an hour. Given a medicine that eases anxiety in people, they go exploring again. | Après un mauvais moment, les écrevisses restent environ une heure dans les coins sombres. Avec un médicament qui calme l'anxiété chez l'humain, elles repartent explorer. |
 | `card.tailflip.name` | The tail flip | Le coup de queue |
-| `card.tailflip.text` | One snap of the tail throws a shrimp backward faster than most hunters can follow. It is tiring, so it is kept for emergencies. | D'un coup de queue, une crevette se projette en arrière plus vite que la plupart des chasseurs. C'est épuisant, alors elle le garde pour les urgences. |
+| `card.tailflip.text` | One snap of the tail throws a shrimp backward. A large brown shrimp travels up to 9 cm in one flip, at almost 2 metres a second. | D'un coup de queue, une crevette se projette en arrière. Une grande crevette grise parcourt jusqu'à 9 cm en un coup, à près de 2 mètres par seconde. |
 | `card.grooming.name` | Grooming | La toilette |
-| `card.grooming.text` | Shrimp clean their antennae often. In a 2008 study, prawns rubbed and groomed one antenna for a long time after an irritant touched it, and far less when given a local anaesthetic. | Les crevettes nettoient souvent leurs antennes. Dans une étude de 2008, des crevettes ont longuement frotté et nettoyé une antenne touchée par un produit irritant, et beaucoup moins sous anesthésique local. |
+| `card.grooming.text` | Shrimp clean their antennae often. Prawns touched on one antenna by an irritant groom and rub it for a long time, and far less under a local anaesthetic. | Les crevettes nettoient souvent leurs antennes. Touchées à une antenne par un produit irritant, des crevettes la nettoient et la frottent longuement, et beaucoup moins sous anesthésique local. |
 | `card.molt.name` | A new shell | Une nouvelle carapace |
-| `card.molt.text` | To grow, a shrimp leaves its shell behind. The new one is soft for a few hours, and the shrimp hides until it hardens. | Pour grandir, une crevette quitte sa carapace. La nouvelle reste molle quelques heures, et la crevette se cache le temps qu'elle durcisse. |
+| `card.molt.text` | To grow, a shrimp leaves its shell behind. In pink shrimp the new one is very soft at first, and takes about three days to harden. | Pour grandir, une crevette quitte sa carapace. Chez la crevette rose, la nouvelle est très molle au début, et met environ trois jours à durcir. |
 | `card.balance.name` | A grain of sand | Un grain de sable |
-| `card.balance.text` | A shrimp keeps its balance with grains of sand held in a small pocket at the base of its short antennae. They leave with the old shell and are put back after each molt. | Une crevette tient son équilibre grâce à des grains de sable logés dans une petite poche à la base de ses antennules. Ils partent avec l'ancienne carapace et sont remis après chaque mue. |
+| `card.balance.text` | Crayfish keep their balance with grains of sand held in a small pocket at the base of the short antennae. The grains leave with the old shell, and new ones are put in after each molt. | Les écrevisses tiennent leur équilibre grâce à des grains de sable logés dans une petite poche à la base des antennules. Ils partent avec l'ancienne carapace, et de nouveaux sont remis après chaque mue. |
 | `card.seeThrough.name` | See-through | Presque transparente |
 | `card.seeThrough.text` | A whiteleg shrimp is nearly transparent. Its tint shifts with the ground beneath it and the water around it. | La crevette à pattes blanches est presque transparente. Sa teinte change selon le fond et l'eau qui l'entoure. |
 | `card.journey.name` | The journey | Le voyage |
@@ -431,9 +460,9 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.nextOnes.name` | The next ones | Les suivantes |
 | `card.nextOnes.text` | A female releases between 100,000 and 250,000 eggs at a time. They hatch about sixteen hours later. | Une femelle libère entre 100 000 et 250 000 œufs à la fois. Ils éclosent environ seize heures plus tard. |
 | `card.feel.name` | Able to feel | Capable de ressentir |
-| `card.feel.text` | In 2021, researchers in London reviewed more than 300 studies and found strong evidence that decapods, the group that includes shrimp, crabs and lobsters, can feel. The United Kingdom wrote this into law the next year. | En 2021, des chercheurs londoniens ont passé en revue plus de 300 études et trouvé des preuves solides que les décapodes, le groupe des crevettes, des crabes et des homards, peuvent ressentir. Le Royaume-Uni l'a inscrit dans sa loi l'année suivante. |
+| `card.feel.text` | Decapods, the group of shrimp, crabs and lobsters, can feel. The evidence of pain and distress is strong, and British law has recognised it since 2022. | Les décapodes, le groupe des crevettes, des crabes et des homards, peuvent ressentir. Les preuves de douleur et de détresse sont solides, et la loi britannique le reconnaît depuis 2022. |
 | `card.howMany.name` | How many | Combien |
-| `card.howMany.text` | According to Rethink Priorities, shrimp are the animals most often killed for food: about 440 billion farmed shrimp each year. | Selon Rethink Priorities, les crevettes sont les animaux les plus tués pour l'alimentation : environ 440 milliards de crevettes d'élevage chaque année. |
+| `card.howMany.text` | Shrimp are the animals most often killed for food: about 440 billion farmed shrimp each year. | Les crevettes sont les animaux les plus tués pour l'alimentation : environ 440 milliards de crevettes d'élevage chaque année. |
 
 ### Among humans
 
@@ -442,17 +471,17 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | Key | English | Français |
 |-----|---------|----------|
 | `card.whereMangrove.name` | Where the mangrove was | Là où était la mangrove |
-| `card.whereMangrove.text` | In eight countries studied, about half of the mangrove has gone. Ponds for aquaculture account for 28% of that loss. | Dans huit pays étudiés, environ la moitié de la mangrove a disparu. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
+| `card.whereMangrove.text` | About half of the mangrove of eight countries has gone. Ponds for aquaculture account for 28% of that loss. | Dans huit pays, environ la moitié de la mangrove a disparu. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
 | `card.inPonds.name` | In ponds | Dans les bassins |
-| `card.inPonds.text` | At any moment about 230 billion shrimp are alive in farm ponds, by one estimate. | À tout moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage, selon une estimation. |
+| `card.inPonds.text` | About 230 billion shrimp are alive in farm ponds at any moment. | À tout moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
 | `card.wildVirus.name` | Around the farms | Autour des élevages |
-| `card.wildVirus.text` | In 2014, around shrimp farms on the Pacific coast of Mexico, a survey found a shrimp virus in 344 of 1,736 wild animals, among them crabs and shrimp. | En 2014, autour d'élevages de crevettes de la côte pacifique du Mexique, une étude a trouvé un virus de crevette chez 344 animaux sauvages sur 1 736, dont des crabes et des crevettes. |
+| `card.wildVirus.text` | Around shrimp farms on the Pacific coast of Mexico, a shrimp virus was found in 344 of 1,736 wild animals, among them crabs and shrimp. | Autour d'élevages de crevettes de la côte pacifique du Mexique, un virus de crevette a été trouvé chez 344 animaux sauvages sur 1 736, dont des crabes et des crevettes. |
 | `card.fromSea.name` | From the sea | De la mer |
-| `card.fromSea.text` | By one estimate, about 25 trillion wild shrimp were caught in 2020. Most belong to one very small species. | Selon une estimation, environ 25 000 milliards de crevettes sauvages ont été pêchées en 2020. La plupart appartiennent à une seule espèce, très petite. |
+| `card.fromSea.text` | About 25 trillion wild shrimp were caught in 2020. Most belong to one very small species. | Environ 25 000 milliards de crevettes sauvages ont été pêchées en 2020. La plupart appartiennent à une seule espèce, très petite. |
 | `card.withThem.name` | What comes up with them | Ce qui remonte avec elles |
-| `card.withThem.text` | Shrimp trawls bring up more than shrimp. In a count made for the United Nations in 2005, 62% of what they caught was thrown back into the sea. | Les chaluts à crevettes ne remontent pas que des crevettes. D'après un bilan dressé en 2005 pour les Nations unies, 62 % de ce qu'ils prenaient était rejeté à la mer. |
+| `card.withThem.text` | Shrimp trawls bring up more than shrimp. In 2005, 62% of what they caught was thrown back into the sea. | Les chaluts à crevettes ne remontent pas que des crevettes. En 2005, 62 % de ce qu'ils prenaient était rejeté à la mer. |
 | `card.oneEye.name` | One eye | Un seul œil |
-| `card.oneEye.text` | In many hatcheries one eyestalk is removed from each breeding female, because her eggs then ripen sooner. In 2019 a study on a working farm bred females that kept both. | Dans beaucoup d'écloseries, on retire un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. En 2019, une étude menée dans un élevage a fait se reproduire des femelles qui gardaient les deux. |
+| `card.oneEye.text` | In hatcheries worldwide, one eyestalk is usually removed from each breeding female, because her eggs then ripen sooner. Females that keep both have bred in a commercial hatchery, and their young grew as well. | Dans les écloseries du monde entier, on retire en général un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. Des femelles qui gardent les deux se sont reproduites dans une écloserie commerciale, et leurs petits ont grandi aussi bien. |
 
 ## Sources shown
 
@@ -480,6 +509,9 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.GSA2024` | Nicholls (2024), Global Seafood Alliance | Nicholls (2024), Global Seafood Alliance |
 | `source.ZACARIAS2019` | Zacarias and others (2019), Aquaculture | Zacarias et al. (2019), Aquaculture |
 | `source.RPW2023` | McKay, McAuliffe and Waldhorn (2023), Rethink Priorities | McKay, McAuliffe et Waldhorn (2023), Rethink Priorities |
+| `source.BARR2024` | Barr and Elwood (2024), Animals | Barr et Elwood (2024), Animals |
+| `source.SCHAFER` | Schafer, World Scientific Conference on the Biology and Culture of Shrimps and Prawns, FAO | Schafer, conférence mondiale sur la biologie et l'élevage des crevettes, FAO |
+| `source.FINLEY2000` | Finley and MacMillan (2000), Biological Bulletin | Finley et MacMillan (2000), Biological Bulletin |
 
 ## Menus and settings
 

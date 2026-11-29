@@ -4,12 +4,15 @@
  * is dropped if a line is showing, waiting, or began less than `gap` seconds
  * ago; it gets another chance the next time its moment comes. A line shows
  * once in a life unless it is marked to show each time, and then no more
- * often than its `every`.
+ * often than its `every`. A must line that yields, such as a card's fact
+ * (D48), lets any other must line that comes while it waits go first.
  */
 
 export interface NarrationLine {
   /** Waits its turn and always shows. */
   must?: boolean;
+  /** A must line that lets other must lines go ahead of it while it waits. */
+  yields?: boolean;
   /** Shows each time its moment comes, not once in a life. */
   each?: boolean;
   /** Seconds that must pass before a line shown each time may show again. */
@@ -66,8 +69,15 @@ export class NarrationQueue {
       if (this.time - last < line.every) return false;
     }
     if (line.must) {
-      this.waiting.push(key);
-      this.next();
+      // A line that does not yield goes ahead of the lines that do.
+      const behind = line.yields
+        ? -1
+        : this.waiting.findIndex((other) => this.lines[other]?.yields === true);
+      if (behind < 0) this.waiting.push(key);
+      else this.waiting.splice(behind, 0, key);
+      // A line that yields begins at the next step at the soonest, so that a
+      // line of the same moment, said just after it, still goes first.
+      if (!line.yields) this.next();
       return true;
     }
     const busy = this.showing !== null || this.waiting.length > 0;

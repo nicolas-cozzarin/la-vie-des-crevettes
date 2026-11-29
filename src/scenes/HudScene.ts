@@ -20,6 +20,8 @@ const CAPTION_ALPHA = 0.85;
 const PROMPT_Y = HINT_Y - 72;
 /** The narration sits above the prompt (T82). */
 const NARRATION_Y = PROMPT_Y - 100;
+/** The carnet's mark beside a fact the narrator says (D48). */
+const MARK_SIZE = 44;
 /** A place's name, alone, high in the view. */
 const PLACE_Y = 300;
 /** The small line's right edge and middle (doc 12, "What shows over play"). */
@@ -52,6 +54,8 @@ export class HudScene extends Phaser.Scene {
   private promptText!: Phaser.GameObjects.Text;
   private promptPlate!: Phaser.GameObjects.Graphics;
   private narration!: Phaser.GameObjects.Text;
+  private narrationPlate!: Phaser.GameObjects.Graphics;
+  private narrationMark!: Phaser.GameObjects.Image;
   private captionText!: Phaser.GameObjects.Text;
   private place!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
@@ -136,6 +140,10 @@ export class HudScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setShadow(0, 2, '#000000', 10, false, true)
       .setAlpha(0);
+    this.narrationPlate = this.add.graphics().setAlpha(0);
+    this.narrationMark = this.add
+      .image(0, NARRATION_Y, ensureTexture(this, 'icon.tab.feel'))
+      .setAlpha(0);
     this.captionText = this.add
       .text(centerX, CAPTION_Y, '', textStyle(26 * this.textScale, COLORS.paper))
       .setOrigin(0.5)
@@ -207,11 +215,35 @@ export class HudScene extends Phaser.Scene {
     this.wordHold = seconds;
   }
 
-  /** The line of narration, or null, and how visible it is. The narrator decides when. */
-  narrate(text: string | null, alpha: number): void {
+  /**
+   * The line of narration, or null, and how visible it is. The narrator
+   * decides when. A fact comes with `mark`, the tab of its page, on a paper
+   * disc to its left: the long version is in the carnet (D48).
+   */
+  narrate(text: string | null, alpha: number, mark: string | null = null): void {
     if (!this.ready) return;
-    if (text !== null && text !== this.narration.text) this.narration.setText(text);
-    this.narration.setAlpha(text === null ? 0 : alpha);
+    const changed = text !== null && text !== this.narration.text;
+    if (changed) this.narration.setText(text);
+    const shown = text === null ? 0 : alpha;
+    this.narration.setAlpha(shown);
+    if (mark === null || text === null) {
+      this.narrationPlate.setAlpha(0);
+      this.narrationMark.setAlpha(0);
+      return;
+    }
+    if (changed || this.narrationMark.texture.key !== mark) {
+      const size = MARK_SIZE * this.textScale;
+      const x = GAME_WIDTH / 2 - this.narration.width / 2 - 20 - size / 2;
+      this.narrationPlate.clear();
+      this.narrationPlate.fillStyle(TINTS.paper, 0.85);
+      this.narrationPlate.fillCircle(x, NARRATION_Y, size * 0.66);
+      this.narrationMark
+        .setTexture(ensureTexture(this, mark))
+        .setDisplaySize(size, size)
+        .setPosition(x, NARRATION_Y);
+    }
+    this.narrationPlate.setAlpha(shown);
+    this.narrationMark.setAlpha(shown);
   }
 
   /** The caption of a sound that carries meaning, or null, and how visible it is. */

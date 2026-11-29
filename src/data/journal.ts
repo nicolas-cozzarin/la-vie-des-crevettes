@@ -4,32 +4,36 @@ import type { CardDef, Condition } from '../core/progress/Progress';
  * How far each source has been read, from the tables of doc 07 and doc 18.
  * `read`: the text or its abstract was read. `secondHand`: read about in
  * another text. `title`: only the reference is confirmed. `memory`: neither.
- * A card is released only when all its sources are `read` (doc 07, "Before
- * release"). The citation shown under a card is `source.<key>` (doc 13).
+ * A card is released when all its sources are `read` (doc 07, "Before
+ * release"), or when the author released it before then (D48). The citation
+ * shown under a card is `source.<key>` (doc 13).
  */
 export type Standing = 'read' | 'secondHand' | 'title' | 'memory';
 
 export const SOURCES: Readonly<Record<string, Standing>> = {
   LSE2021: 'read',
-  BARR2008: 'title',
+  BARR2008: 'secondHand',
   RP2023: 'read',
   FAO: 'read',
   UK2022: 'read',
   FOSSAT2014: 'secondHand',
-  ELWOOD2009: 'title',
-  ARNOTT1998: 'title',
+  ELWOOD2009: 'read',
+  ARNOTT1998: 'read',
   MAGEE2013: 'read',
   CHEMO2020: 'read',
   GUTIERREZ2024: 'read',
   CRIALES2011: 'read',
   SCHAPKER2002: 'read',
-  KREIDL1893: 'memory',
+  KREIDL1893: 'secondHand',
   KELLEHER2005: 'read',
   HAMILTON2013: 'read',
   MACIAS2014: 'read',
   GSA2024: 'read',
-  ZACARIAS2019: 'title',
+  ZACARIAS2019: 'read',
   RPW2023: 'read',
+  BARR2024: 'read',
+  SCHAFER: 'read',
+  FINLEY2000: 'read',
 };
 
 /** The two pages of cards: "What shrimp feel", and "Among humans" (D39). */
@@ -43,6 +47,8 @@ interface CardSpec {
   humans?: true;
   /** A line of the card is marked "to check" in doc 07 or doc 18. */
   toCheck?: true;
+  /** Released by the author before every source was read in full (D48, 2026-11-28). */
+  byAuthor?: true;
 }
 
 /**
@@ -71,20 +77,32 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'frightsEased' }, atLeast: 1 },
     sources: ['LSE2021', 'ELWOOD2009', 'MAGEE2013'],
   },
-  { id: 'wary', when: { count: { stat: 'waryLeft' }, atLeast: 1 }, sources: ['FOSSAT2014'] },
+  // The paper itself could not be opened: two reports of it were read (D48).
+  {
+    id: 'wary',
+    when: { count: { stat: 'waryLeft' }, atLeast: 1 },
+    sources: ['FOSSAT2014'],
+    byAuthor: true,
+  },
   {
     id: 'tailflip',
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },
     sources: ['ARNOTT1998'],
-    toCheck: true,
   },
-  { id: 'grooming', when: { count: { stat: 'grooms' }, atLeast: 1 }, sources: ['BARR2008'] },
-  { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: [], toCheck: true },
+  // The 2008 study as a 2024 paper by the same group tells it (D48).
+  {
+    id: 'grooming',
+    when: { count: { stat: 'grooms' }, atLeast: 1 },
+    sources: ['BARR2008', 'BARR2024'],
+    byAuthor: true,
+  },
+  { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
+  // The sand is read; Kreidl's grains after the molt are known at second hand (D48).
   {
     id: 'balance',
     when: { count: { stat: 'afterMolt' }, atLeast: 1 },
-    sources: ['KREIDL1893'],
-    toCheck: true,
+    sources: ['FINLEY2000', 'KREIDL1893'],
+    byAuthor: true,
   },
   {
     id: 'seeThrough',
@@ -120,9 +138,8 @@ const CARD_SPECS: readonly CardSpec[] = [
     id: 'wildVirus',
     when: { count: { discovery: 'place.wall' }, atLeast: 1 },
     sources: ['MACIAS2014'],
+    // Its abstract's percentages do not match its counts: the card uses the counts (doc 07).
     humans: true,
-    // Its abstract's percentages do not match its counts: the paper is to read in full (doc 07).
-    toCheck: true,
   },
   {
     id: 'fromSea',
@@ -153,6 +170,8 @@ const CARD_SPECS: readonly CardSpec[] = [
 export interface Card extends CardDef {
   sources: readonly string[];
   page: CardPage;
+  /** Released by the author before every source was read in full (D48). */
+  byAuthor: boolean;
 }
 
 export const CARDS: readonly Card[] = CARD_SPECS.map((spec) => ({
@@ -160,8 +179,9 @@ export const CARDS: readonly Card[] = CARD_SPECS.map((spec) => ({
   when: spec.when,
   sources: spec.sources,
   page: spec.humans ? 'humans' : 'feel',
+  byAuthor: spec.byAuthor === true,
   released:
     spec.toCheck !== true &&
     spec.sources.length > 0 &&
-    spec.sources.every((key) => SOURCES[key] === 'read'),
+    (spec.byAuthor === true || spec.sources.every((key) => SOURCES[key] === 'read')),
 }));

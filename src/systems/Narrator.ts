@@ -1,5 +1,6 @@
 import { NarrationQueue } from '../core/narration/NarrationQueue';
 import type { AreaId } from '../core/world/kinds';
+import { CARDS } from '../data/journal';
 import { NARRATION_LINES } from '../data/story';
 import { NARRATION, PLACE_NAME } from '../data/tuning';
 import { t } from '../i18n';
@@ -34,6 +35,11 @@ export class Narrator {
     // The line on screen keeps the words it began with.
     if (params && this.showing !== key) this.params.set(key, params);
     return this.queue.say(key);
+  }
+
+  /** A card has come: its fact is said, short, with the carnet's mark (D48). */
+  fact(card: string): boolean {
+    return this.say(`fact.${card}`);
   }
 
   /** The key of the line on screen, or null. */
@@ -71,7 +77,11 @@ export class Narrator {
     }
     this.queue.step(dt);
     const current = this.queue.current;
-    hud?.narrate(current ? this.text(current.key) : null, current?.alpha ?? 0);
+    hud?.narrate(
+      current ? this.text(current.key) : null,
+      current?.alpha ?? 0,
+      current ? markOf(current.key) : null,
+    );
   }
 
   private text(key: string): string {
@@ -83,4 +93,11 @@ export class Narrator {
     this.hud()?.narrate(null, 0);
     this.hud()?.placeName(null, 0);
   }
+}
+
+/** The tab of a fact's page, for its mark; null for any other line. */
+function markOf(key: string): string | null {
+  if (!key.startsWith('fact.')) return null;
+  const card = CARDS.find((one) => one.id === key.slice('fact.'.length));
+  return `icon.tab.${card?.page ?? 'feel'}`;
 }

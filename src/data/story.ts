@@ -1,5 +1,6 @@
 import type { NarrationLine } from '../core/narration/NarrationQueue';
 import type { StoryStep } from '../core/progress/Story';
+import { CARDS } from './journal';
 
 /** The story steps: chapters 0 to 5 (doc 12, "Story steps"). */
 export const STORY_STEPS: readonly StoryStep[] = [
@@ -136,4 +137,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.tooFast': {},
   'narr.cornered': { must: true, each: true },
   'end.continued': { must: true, each: true, every: 40 },
+  // Each card's fact, said short when the card comes (D48). Must lines, since a
+  // card comes on a moment that has its own line; they yield, so that the
+  // moment's own lines come first.
+  ...Object.fromEntries(CARDS.map((card) => [`fact.${card.id}`, { must: true, yields: true }])),
 };

@@ -523,6 +523,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       }
       narrator.enter(this.areaId);
       this.teller.arrive();
+      // Cards that arriving unlocked: their facts follow the place's first line (D48).
+      for (const id of this.keeper.cardsOnArrival) narrator.fact(id);
       if (this.day) this.teller.dayPhase(this.day.phase, false);
     }
     this.answerDay([]);

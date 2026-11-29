@@ -40,6 +40,8 @@ export class ProgressKeeper {
   private readonly stops: (() => void)[] = [];
   private lineNow: SmallLine | null = null;
   private readonly ring: ((bells: 1 | 2) => void) | undefined;
+  /** Cards unlocked while the keeper was made, before a teller could hear them. */
+  private readonly early: string[] | null = [];
 
   constructor(
     private readonly bus: EventBus<GameEvents>,
@@ -107,6 +109,8 @@ export class ProgressKeeper {
     on('bond:changed', ({ with: id, value }) => hear({ kind: 'bond', with: id, value }));
 
     if (options.arrived) hear({ kind: 'area', area });
+    this.cardsOnArrival = this.early ?? [];
+    this.early = null;
 
     debugState.progress = () => ({
       challenges: { ...life.challenges },
@@ -118,6 +122,9 @@ export class ProgressKeeper {
       line: this.lineNow?.id ?? null,
     });
   }
+
+  /** The cards that arriving unlocked, such as "The journey" at the open sea: their facts are said after the place's first line (D48). */
+  readonly cardsOnArrival: readonly string[];
 
   /** A count with no event of its own, such as the yolk ending or landfall. */
   count(stat: string): void {
@@ -185,6 +192,7 @@ export class ProgressKeeper {
         });
       } else {
         this.bus.emit('card:unlocked', { id: one.id });
+        this.early?.push(one.id);
         this.line({
           id: `card.${one.id}`,
           text: t('line.card', { name: t(`card.${one.id}.name`) }),

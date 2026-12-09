@@ -544,3 +544,52 @@ test.describe("a companion's molt", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('thin water', () => {
+  test('at dawn the weed bank is short of breath, and leaving it finds two cards', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    // A life in zone I, the weed bank, moved on to dawn: the water is thin (doc 18, T126).
+    await page.goto('./?debug');
+    await waitForScene(page, 'Title');
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), {
+      ...AT_THE_CREEK,
+      ...IN_CHAPTER_2,
+      area: 'lagoon',
+      at: { x: 1400, y: 4400 },
+    });
+    await page.reload();
+    await waitForScene(page, 'Title');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'lagoon');
+    expect((await player(page))?.breathless).toBe(false);
+    for (const phase of ['dusk', 'night', 'dawn']) {
+      await page.keyboard.press('F7');
+      await page.waitForFunction((want) => window.__lvdc?.day()?.phase === want, phase);
+    }
+    await page.waitForFunction(() => window.__lvdc?.player()?.breathless === true);
+    expect((await player(page))?.prompt).not.toBe('prompt.graze');
+    // Up and out of the weed bank while the water is still thin.
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => window.__lvdc?.player()?.breathless === false, null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ArrowUp');
+    expect((await day(page))?.phase).toBe('dawn');
+    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
+    expect(progress?.stats.thinWaterLeft).toBe(1);
+    expect(progress?.cards).toContain('thinWater');
+    expect(progress?.cards).toContain('pondWater');
+    // The narrator says the card's fact in short, after the lines before it.
+    await page.waitForFunction(
+      () => window.__lvdc?.player()?.narration === 'fact.thinWater',
+      null,
+      {
+        timeout: 60_000,
+      },
+    );
+    expect(errors).toEqual([]);
+  });
+});

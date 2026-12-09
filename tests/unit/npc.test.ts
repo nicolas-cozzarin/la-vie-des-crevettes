@@ -378,6 +378,23 @@ describe('the mind of another shrimp', () => {
     expect(nacre.step(1 / 30, world({ time: 0.2 })).dart).toBe(false);
   });
 
+  it('stung, flips away from the anemone, rubs, then steers clear of it (T127)', () => {
+    const nacre = mind();
+    nacre.step(1 / 30, world());
+    nacre.stung({ id: 'a', x: 1060, y: 0 }, 2, 2);
+    const flip = nacre.step(1 / 30, world({ time: 0.1 }));
+    expect(flip.dart).toBe(true);
+    expect(flip.axis.x).toBeLessThan(-0.9);
+    const rub = nacre.step(1 / 30, world({ time: 0.2 }));
+    expect(rub.grooming).toBe(true);
+    expect(nacre.rubbing).toBe(true);
+    for (let index = 0; index < 75; index++) nacre.step(1 / 30, world({ time: 0.3 + index / 30 }));
+    expect(nacre.rubbing).toBe(false);
+    // Asked to go on past it, it keeps only the part of its way that does not lead in.
+    const going = nacre.step(1 / 30, world({ time: 3, journey: { x: 2000, y: 0 } }));
+    expect(going.axis.x).toBeCloseTo(0, 5);
+  });
+
   it('travels with the tide toward where the shoal makes for, and stays there once arrived (T113)', () => {
     const nacre = mind();
     const travelling = world({ journey: { x: 200, y: 0 } });

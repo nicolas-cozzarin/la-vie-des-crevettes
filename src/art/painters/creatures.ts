@@ -832,6 +832,162 @@ const crabPellets: Painter = {
   },
 };
 
+/**
+ * The pale anemone (doc 11, `creature.anemone`; T127), seen from above: a
+ * glassy brown crown of slender tentacles round a small disc. The crown and
+ * the disc are separate so that the game can fold the tentacles in when it is
+ * brushed, and sway them a little; shut, only a small round knob shows.
+ */
+const ANEMONE: Rgb = [168, 140, 104];
+const ANEMONE_PALE: Rgb = [232, 222, 196];
+const ANEMONE_DARK: Rgb = [92, 72, 50];
+
+/** One tentacle from (x, y) out along `angle`, bending a little, tapering to its tip. */
+function tentacle(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  angle: number,
+  length: number,
+  base: number,
+  bend: number,
+  alpha: number,
+): void {
+  const points: Point[] = [];
+  for (let index = 0; index <= 4; index++) {
+    const share = index / 4;
+    const a = angle + bend * share * share;
+    const r = length * share;
+    points.push({ x: x + Math.cos(a) * r, y: y + Math.sin(a) * r });
+  }
+  const line = sampleCurve(points, 16);
+  traceRibbon(ctx, line, (t) => base * (1 - 0.75 * t));
+  const tip = line[line.length - 1] as Point;
+  const fill = ctx.createLinearGradient(x, y, tip.x, tip.y);
+  fill.addColorStop(0, rgba(ANEMONE_DARK, 0.55 * alpha));
+  fill.addColorStop(0.35, rgba(ANEMONE, 0.6 * alpha));
+  fill.addColorStop(1, rgba(ANEMONE_PALE, 0.7 * alpha));
+  ctx.fillStyle = fill;
+  ctx.fill();
+  // A pale line down each, as in the glassy anemones of mangrove roots.
+  ctx.strokeStyle = rgba(ANEMONE_PALE, 0.35 * alpha);
+  ctx.lineWidth = Math.max(1, base * 0.18);
+  ctx.lineCap = 'round';
+  ctx.beginPath();
+  const from = line[2] as Point;
+  ctx.moveTo(from.x, from.y);
+  for (const point of line.slice(3, -2)) ctx.lineTo(point.x, point.y);
+  ctx.stroke();
+}
+
+const anemoneCrown: Painter = {
+  width: 256,
+  height: 256,
+  paint(ctx, width, height) {
+    const random = seededRandom(4127);
+    const cx = width / 2;
+    const cy = height / 2;
+    glow(ctx, cx + 6, cy + 8, 120, ANEMONE_DARK, 0.18, 0.3);
+    // Two rings: long outer tentacles under shorter inner ones.
+    const rings = [
+      { count: 26, from: 22, length: [78, 104], base: 6.5, alpha: 0.85 },
+      { count: 18, from: 14, length: [44, 64], base: 6, alpha: 1 },
+    ];
+    for (const ring of rings) {
+      for (let index = 0; index < ring.count; index++) {
+        const angle = (index / ring.count) * TAU + random() * 0.18;
+        const [short, long] = ring.length as [number, number];
+        const length = short + (long - short) * random();
+        const bend = (random() - 0.5) * 0.7;
+        tentacle(
+          ctx,
+          cx + Math.cos(angle) * ring.from,
+          cy + Math.sin(angle) * ring.from,
+          angle,
+          length,
+          ring.base * (0.85 + random() * 0.3),
+          bend,
+          ring.alpha,
+        );
+      }
+    }
+  },
+};
+
+const anemoneDisc: Painter = {
+  width: 96,
+  height: 96,
+  paint(ctx, width, height) {
+    const cx = width / 2;
+    const cy = height / 2;
+    const r = 34;
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    softFill(
+      ctx,
+      litWash(ctx, cx, cy, r, ANEMONE_PALE, ANEMONE, ANEMONE_DARK),
+      ANEMONE_DARK,
+      5,
+      0.4,
+    );
+    // Pale lines from the middle to each tentacle's root.
+    ctx.strokeStyle = rgba(ANEMONE_PALE, 0.4);
+    ctx.lineWidth = 1.6;
+    for (let index = 0; index < 18; index++) {
+      const angle = (index / 18) * TAU;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * 9, cy + Math.sin(angle) * 9);
+      ctx.lineTo(cx + Math.cos(angle) * (r - 3), cy + Math.sin(angle) * (r - 3));
+      ctx.stroke();
+    }
+    // The mouth: a short slit.
+    ctx.strokeStyle = rgba(ANEMONE_DARK, 0.75);
+    ctx.lineWidth = 3;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cx - 6, cy + 1);
+    ctx.lineTo(cx + 6, cy - 1);
+    ctx.stroke();
+  },
+};
+
+const anemoneShut: Painter = {
+  width: 96,
+  height: 96,
+  paint(ctx, width, height) {
+    const random = seededRandom(4128);
+    const cx = width / 2;
+    const cy = height / 2;
+    const r = 30;
+    glow(ctx, cx + 4, cy + 5, r * 1.3, ANEMONE_DARK, 0.25, 0.5);
+    ctx.beginPath();
+    ctx.arc(cx, cy, r, 0, TAU);
+    softFill(
+      ctx,
+      litWash(ctx, cx, cy, r, ANEMONE_PALE, ANEMONE, ANEMONE_DARK),
+      ANEMONE_DARK,
+      6,
+      0.5,
+    );
+    // Drawn in: folds running into a small pucker at the top.
+    ctx.strokeStyle = rgba(ANEMONE_DARK, 0.35);
+    ctx.lineWidth = 1.5;
+    for (let index = 0; index < 12; index++) {
+      const angle = (index / 12) * TAU + random() * 0.2;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * 5, cy + Math.sin(angle) * 5);
+      ctx.quadraticCurveTo(
+        cx + Math.cos(angle + 0.25) * r * 0.6,
+        cy + Math.sin(angle + 0.25) * r * 0.6,
+        cx + Math.cos(angle + 0.1) * (r - 4),
+        cy + Math.sin(angle + 0.1) * (r - 4),
+      );
+      ctx.stroke();
+    }
+    glow(ctx, cx, cy, 6, ANEMONE_DARK, 0.6);
+  },
+};
+
 export const creaturePainters: Record<string, Painter> = {
   'crab.body': crabBody,
   'crab.claw': crabClaw,
@@ -846,6 +1002,9 @@ export const creaturePainters: Record<string, Painter> = {
   barnacle,
   'hermit.legs': hermitLegs,
   'thing.crabPellets': crabPellets,
+  'anemone.crown': anemoneCrown,
+  'anemone.disc': anemoneDisc,
+  'anemone.shut': anemoneShut,
 };
 
 void mix;

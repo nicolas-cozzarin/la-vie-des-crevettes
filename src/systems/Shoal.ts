@@ -21,7 +21,10 @@ import type { ShoalMember } from '../core/npc/shoal';
 import { GateMoment, type GateMomentStage } from '../core/pond/moment';
 import { seededRandom, seedOf } from '../core/random';
 import type { ShrimpSource } from '../core/scent/ribbons';
+import { inThin, wayOut } from '../core/world/thinWater';
+import type { Anemone } from '../core/creatures/anemone';
 import type { FoodKind, LifeStage } from '../core/world/kinds';
+import { inRect, type Rect } from '../core/world/zones';
 import type { AreaDef, ShrimpSpawnDef } from '../data/areas/types';
 import { COMPANIONS, UNNAMED, type ShrimpKind } from '../data/shrimp';
 import {
@@ -38,6 +41,8 @@ import {
   PASSING,
   POND,
   SHOAL,
+  THIN_WATER,
+  STING,
   STEER,
 } from '../data/tuning';
 import { NpcShrimp } from '../entities/NpcShrimp';
@@ -116,6 +121,9 @@ export interface ShrimpSnapshot {
   leading: boolean;
   /** A stranger passing through, not one of the shoal (T114). */
   traveller: boolean;
+  /** Stung by an anemone in this visit, and rubbing its antenna now (T127). */
+  stung: boolean;
+  rubbing: boolean;
 }
 
 const PLAYER = 'player';
@@ -168,6 +176,12 @@ export class Shoal {
   private readonly underGrid = new Set<string>();
   /** The time of day, where the place has one. By day in the lagoon the shoal rests in the sand. */
   dayPhase: DayPhase | null = null;
+  /** Where the water is thin now: those in it make their way out and do not graze (doc 18, `thinWater`). */
+  thin: Rect[] = [];
+  /** The place's sea anemones, which sting a shrimp of the shoal as they sting the player (T127). */
+  anemones: readonly Anemone[] = [];
+  /** Who has been stung in this visit, by id. For the browser test. */
+  private readonly stungIds = new Set<string>();
   /** The shrimp that took fright during the threat under way (doc 02, bonds). */
   private frightened = new Set<string>();
   /** The player's own molt is under way: those at Close come and stay (doc 10). */
@@ -719,8 +733,11 @@ export class Shoal {
         busy: other.activity.name !== 'free' && other.activity.name !== 'greeting',
       });
     }
+    this.stingOne(npc);
     const values = npc.feelings.values;
     const restBeside = this.restBesideFor(npc, player);
+    const breathless = inThin(this.thin, npc.x, npc.y) ? this.wayOutOfThin(npc) : null;
+    const foods = breathless ? [] : this.options.foods;
     npc.motion.bed = overBed(this.options.area.bed, npc.x, npc.y);
     const result = npc.step(
       dt,
@@ -736,7 +753,7 @@ export class Shoal {
         activity: npc.activity.name,
         tucked: npc.activity.tucked,
         covers: this.options.covers,
-        foods: this.options.foods,
+        foods,
         others,
         cue: this.threat?.cue ?? false,
         // Called, or, at Close, through the player's molt (doc 10, "Toward the player").
@@ -752,12 +769,12 @@ export class Shoal {
         molting: npc.moltStage,
         leading: this.leading?.id === npc.id ? this.leading.food : null,
         restBeside,
-        journey: npc.traveller
-          ? this.travellersGoal
-          : (this.gate?.goalFor(npc.id, npc) ?? this.goal),
+        journey:
+          breathless ??
+          (npc.traveller ? this.travellersGoal : (this.gate?.goalFor(npc.id, npc) ?? this.goal)),
       },
       this.options.covers,
-      this.options.foods,
+      foods,
       others,
       this.movers.get(npc) ?? ((x, y) => ({ x, y })),
       {
@@ -782,6 +799,33 @@ export class Shoal {
     }
     if (result.greeted) this.greetingDone(npc, result.greeted, time);
     if (result.molt) this.moltPhases(npc, result.molt);
+  }
+
+  /** Brushing an anemone's open tentacles: stung, it flips away, rubs, and keeps away (doc 18). */
+  private stingOne(npc: NpcShrimp): void {
+    if (npc.mind.rubbing || npc.moltStage !== 'none') return;
+    const heading = npc.motion.heading;
+    const anemone = this.anemones.find((one) =>
+      one.touchedBy(npc.x, npc.y, heading, npc.bodyLengthPx),
+    );
+    if (!anemone) return;
+    anemone.brushed();
+    npc.feelings.stimulus('sting');
+    npc.mind.stung(anemone, STING.touch + STING.rub, STING.near);
+    this.stungIds.add(npc.id);
+  }
+
+  /** Out of thin water by its nearest open edge (doc 18, `thinWater`). */
+  private wayOutOfThin(npc: NpcShrimp): Point {
+    const place = this.thin.find((one) => inRect(npc.x, npc.y, one));
+    if (!place) return { x: npc.x, y: npc.y };
+    return wayOut(
+      place,
+      npc.x,
+      npc.y,
+      THIN_WATER.wayOut * npc.bodyLengthPx,
+      this.options.area.size,
+    );
   }
 
   /** The water carries it as it carries the player: all off the bed, a share on it, none tucked (T110). */
@@ -1030,6 +1074,8 @@ export class Shoal {
       molt: npc.moltStage,
       leading: this.leading?.id === npc.id,
       traveller: npc.traveller,
+      stung: this.stungIds.has(npc.id),
+      rubbing: npc.mind.rubbing,
     }));
   }
 

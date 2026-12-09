@@ -27,7 +27,9 @@ import type { DayPhase } from '../core/feelings/types';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { CHALLENGE_TARGETS } from '../data/challenges';
 import { FOOD_KINDS, type FoodKind } from '../core/world/kinds';
-import { inRect, ZoneTracker } from '../core/world/zones';
+import { inThin, thinPlaces } from '../core/world/thinWater';
+import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
+import { inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { lifeAfter, newLife, type Life } from '../core/progress/life';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
 import { ACTIONS } from '../core/input/actions';
@@ -70,6 +72,7 @@ import {
   SPAWN,
   STORY,
   CURRENT,
+  STING,
 } from '../data/tuning';
 import { debugState } from '../debug';
 import { SandLid } from '../entities/SandLid';
@@ -90,6 +93,7 @@ import { StoryTeller } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
 import { ScentField } from '../systems/ScentField';
 import { SandVolcanoes } from '../systems/SandVolcanoes';
+import { Anemones } from '../systems/Anemones';
 import { ShedShells } from '../systems/ShedShells';
 import { DriftingFoods } from '../systems/DriftingFoods';
 import { Streaks } from '../systems/Streaks';
@@ -149,6 +153,9 @@ function discoverables(area: AreaDef): Discoverable[] {
   for (const shell of area.shedShells ?? []) {
     things.push({ id: 'thing.shedShell', kind: 'thing', x: shell.x, y: shell.y });
   }
+  for (const anemone of area.anemones ?? []) {
+    things.push({ id: 'creature.anemone', kind: 'creature', x: anemone.x, y: anemone.y });
+  }
   for (const cover of area.cover ?? []) {
     if (cover.discovery) {
       things.push({ id: cover.discovery, kind: 'thing', x: cover.x, y: cover.y, under: cover.r });
@@ -185,6 +192,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private discovery!: DiscoveryTracker;
   private things: Discoverable[] = [];
   private pull: Pull = { value: 0, target: null };
+  /** Where the water is thin now, and whether the player is in it (doc 18, `thinWater`; T126). */
+  private thin: Rect[] = [];
+  private breathless = false;
   private presenter!: MoodPresenter;
   private audio!: AudioDirector;
 
@@ -222,6 +232,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** The crabs, snails and fish that move, and the pale rim on what the shrimp is curious about. */
   private creatures!: Creatures;
   private volcanoes!: SandVolcanoes;
+  /** The sea anemones, and the sting on the player (doc 18, "One item apart: the sting"; T127). */
+  private anemones!: Anemones;
+  private stung!: Stung;
+  /** The player steered on the last step, which pauses the rubbing. */
+  private steering = false;
+  /** This sting's rubbing has begun: grooming is counted once a sting. */
+  private rubbedThisSting = false;
+  /** Just stung: the way the flip goes, straight away from the anemone, whatever is steered. */
+  private flinchAway: { x: number; y: number } | null = null;
   private shells!: ShedShells;
   private drifting!: DriftingFoods;
   private streaks!: Streaks;
@@ -295,6 +314,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.bodyLengthPx = this.loaded.bodyLengthPx;
     this.creatures = new Creatures(this, area, this.bodyLengthPx);
     this.volcanoes = new SandVolcanoes(this, area, this.bodyLengthPx);
+    this.anemones = new Anemones(this, area, this.bodyLengthPx);
+    this.stung = new Stung(STING);
+    this.steering = false;
+    this.rubbedThisSting = false;
+    this.flinchAway = null;
     this.shells = new ShedShells(this, area, this.bodyLengthPx);
     this.drifting = new DriftingFoods(this, area, this.bodyLengthPx);
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
@@ -325,6 +349,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       ? new SandLid(this, area.ground, this.bodyLengthPx, DEPTH.bedAnimals + 1)
       : null;
     this.calmTucked = 0;
+    this.thin = [];
+    this.breathless = false;
     this.lastFlip = -Infinity;
     this.restingToDusk = false;
     this.restBegunNow = false;
@@ -410,6 +436,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         .filter((key) => key.startsWith(`led.${area.id}.`))
         .map((key) => key.slice(`led.${area.id}.`.length)),
     });
+    this.shoal.anemones = this.anemones.all;
     this.travellers = area.travellers
       ? new Travellers(this, this.shoal, area, this.bodyLengthPx, obstacles, bounds)
       : null;
@@ -547,6 +574,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       narration: this.narrator?.showing ?? null,
       leaving: this.leavingTo,
       prompt: this.promptNow,
+      breathless: this.feelings.has('breathless'),
+      sting: this.stung.phase,
       pond: this.pond
         ? {
             water: this.inPondWater,
@@ -571,6 +600,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       animals: this.creatures.snapshot,
       rim: this.rim.snapshot,
       puffing: this.volcanoes.puffing,
+      anemones: this.anemones.openness,
       drifting: this.drifting.places,
     });
     debugState.threat = () => this.threats.snapshot;
@@ -663,7 +693,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     // No key held: in the gathering, the spawning comes of it (doc 12, `s5.spawn`).
     const anyKey = axisNow.x !== 0 || axisNow.y !== 0 || ACTIONS.some((one) => actions.isDown(one));
     this.stillFor = locked || anyKey ? 0 : this.stillFor + frame;
-    const own = locked ? { x: 0, y: 0 } : { x: axisNow.x * slow, y: axisNow.y * slow };
+    // Stung: slower until the rubbing is done, and slow to go back to where it hurt (doc 18).
+    const sting = locked
+      ? 1
+      : this.stung.speed *
+        this.stung.keep(this.motion.x, this.motion.y, axisNow, this.bodyLengthPx);
+    const own = locked
+      ? { x: 0, y: 0 }
+      : { x: axisNow.x * slow * sting, y: axisNow.y * slow * sting };
     const tailFlip = !locked && actions.justPressed('tailFlip');
     let dart = tailFlip;
     if (sequence.flip) dart = this.flipAway();
@@ -697,6 +734,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     while (remaining > 1e-6) {
       const dt = Math.min(remaining, FRAME.step);
       this.clock += dt;
+      // Brushing an anemone's open tentacles: it stings, and the body flips away by itself.
+      if (!locked && this.stung.mayBeStung) {
+        const anemone = this.anemones.touching(this.motion.x, this.motion.y, this.motion.heading);
+        if (anemone) dart = this.stungBy(anemone);
+      }
       // Hiding and grazing walk the body by themselves; otherwise the player's own direction.
       const before = this.activity.name;
       const result = this.activity.update(
@@ -721,6 +763,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         this.feelings.stimulus('alarm');
         this.alarmedBy(alarm.from);
       }
+      this.stepSting(dt, own.x !== 0 || own.y !== 0);
       this.stepFeelings(dt, axis.x !== 0 || axis.y !== 0 || dart);
       this.shoal.playerMolting = this.molting.molt.guarded;
       this.shoal.step(dt, this.clock, {
@@ -744,7 +787,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       }
       // Beyond the bed, in open water, the shrimp only swims (T122).
       this.motion.bed = overBed(this.area.bed, this.motion.x, this.motion.y);
-      const moved = this.motion.step(dt, { x: axis.x, y: axis.y, dart }, this.mover);
+      // A flip goes the way the player steers; stung, it goes away from the anemone.
+      const way = this.flinchAway ?? axis;
+      this.flinchAway = null;
+      const moved = this.motion.step(dt, { x: way.x, y: way.y, dart }, this.mover);
       this.drift(dt);
       this.stepMolt(dt);
       if (moved.darted) {
@@ -785,6 +831,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     if (this.creatures.update(frame, this.motion) > 0) this.keeper.count('gentle.hermitCrab');
     this.watchTurtle();
     this.volcanoes.update(frame);
+    this.anemones.update(frame);
     this.shells.update(frame);
     this.eatOnTheMove();
     this.drifting.update(frame);
@@ -884,9 +931,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     return this.pond?.tainted(this.motion.x, this.motion.y) ?? false;
   }
 
-  /** The food the player may graze: none while in the pond's water (doc 18, "Level 3"). */
+  /**
+   * The food the player may graze: none while in the pond's water (doc 18,
+   * "Level 3"), or in thin water (doc 18, `thinWater`).
+   */
   private get edible(): FoodPatch[] {
-    return this.inPondWater ? [] : this.patches;
+    return this.inPondWater || this.breathless ? [] : this.patches;
   }
 
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
@@ -1135,6 +1185,52 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     }
   }
 
+  /**
+   * Thin water at the end of the night (doc 18, `thinWater`; T126). Swimming
+   * out of it while it is still thin brings comfort back at once, a warm
+   * note, and its cards. Thin water that the day ends brings nothing.
+   */
+  private stepThinWater(): void {
+    const day = this.day;
+    this.thin = day ? thinPlaces(this.area.thinWater ?? [], day.phase, day.along) : [];
+    this.shoal.thin = this.thin;
+    const now = inThin(this.thin, this.motion.x, this.motion.y);
+    if (this.breathless && !now && this.thin.length > 0) {
+      this.feelings.breatheEasy();
+      this.audio.breatheEasy();
+      this.keeper.count('thinWaterLeft');
+    }
+    this.breathless = now;
+  }
+
+  /**
+   * Stung (doc 18, "One item apart: the sting"; T127). The anemone folds shut,
+   * fear jumps, and the tail flips by itself, straight away from the anemone.
+   * Returns true: the flip.
+   */
+  private stungBy(anemone: Anemone): boolean {
+    const { x, y } = this.motion;
+    anemone.brushed();
+    this.stung.start(anemone, sideToward(x, y, this.motion.heading, anemone));
+    this.rubbedThisSting = false;
+    this.feelings.stimulus('sting');
+    this.keeper.count('stings');
+    const length = Math.hypot(x - anemone.x, y - anemone.y) || 1;
+    this.flinchAway = { x: (x - anemone.x) / length, y: (y - anemone.y) / length };
+    return true;
+  }
+
+  /** The sting's steps: the rubbing waits while the player steers. */
+  private stepSting(dt: number, steering: boolean): void {
+    this.steering = steering;
+    this.stung.step(dt, steering);
+    if (this.stung.rubbing(steering) && !this.rubbedThisSting) {
+      this.rubbedThisSting = true;
+      this.bus.emit('groomed', { who: PLAYER });
+      this.keeper.count('stingRubs');
+    }
+  }
+
   /** One step of the feelings, in the same loop as the motion (doc 15, "One clock"). */
   private stepFeelings(dt: number, moving: boolean): void {
     const { x, y } = this.motion;
@@ -1161,6 +1257,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       threat: this.threats.view(x, y, true),
       inCurrent: inCurrent(this.area.currents ?? [], x, y),
       dayPhase: this.day?.phase ?? null,
+      breathless: this.breathless,
+      sore: this.stung.sore,
     };
     this.report(this.feelings.step(dt, context));
   }
@@ -1334,6 +1432,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const drawn = this.dayNight;
     if (!day || !drawn) return;
     this.shoal.dayPhase = day.phase;
+    this.stepThinWater();
     // Calm, tucked or dug in, for "Rest until dusk".
     const calm = this.activity.tucked && this.feelings.values.fear < REST.fear;
     this.calmTucked = calm ? this.calmTucked + frame : 0;
@@ -1582,6 +1681,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       arch: this.molting.molt.arch,
       scratch: this.molting.molt.scratching,
       downstream: has('inCurrent') ? this.downstream() : null,
+      breathless: has('breathless'),
+      rubbing: this.stung.rubbing(this.steering) ? this.stung.side : null,
+      sore: this.stung.phase === 'sore' ? this.stung.side : null,
     };
   }
 

@@ -45,6 +45,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'creature.bird', group: 'creatures', image: 'bird.shadow.body' },
   { id: 'creature.hermitCrab', group: 'creatures', image: 'hermit.legs' },
   { id: 'creature.barnacles', group: 'creatures', image: 'barnacle' },
+  { id: 'creature.anemone', group: 'creatures', image: 'anemone.crown' },
   { id: 'creature.turtle', group: 'creatures', image: 'turtle.shell' },
   { id: 'creature.pistolAndGoby', group: 'creatures', image: 'pistol.body' },
   { id: 'creature.huntingFish', group: 'creatures', image: 'fish.hunter.body' },

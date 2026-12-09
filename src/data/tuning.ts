@@ -362,6 +362,8 @@ export const FEAR = {
     startle: 0.2,
     engine: 0.2,
     netGrid: 0.15,
+    /** An anemone's tentacles, brushed (doc 18, "One item apart: the sting"). */
+    sting: 0.35,
   },
   cap: 0.6,
   cornered: 0.9,
@@ -375,6 +377,48 @@ export const FEAR = {
   startleTime: 0.35,
   freezeFear: 0.3,
   freezeAfter: 1,
+  /** While the stung antenna is rubbed and then held low, fear stays at least this (doc 18). */
+  sore: 0.2,
+};
+
+/**
+ * Thin water (doc 18, `thinWater`; T126). Other shrimp in it make for a point
+ * this many BL beyond its nearest open edge: more than `NPC.travel.arrive`,
+ * so that even one at the edge sets off.
+ */
+export const THIN_WATER = { wayOut: 5 };
+
+/**
+ * The sting (doc 18, "One item apart: the sting"; D46, T127). A shrimp that
+ * brushes an anemone's tentacles flips away, rubs the touched antenna, then
+ * holds it low; for the rest of the visit it is slow to go back.
+ */
+export const STING = {
+  /** Seconds of the flinch: one tail flip, by itself. */
+  touch: 0.25,
+  /** Seconds of rubbing, counted only while the shrimp is not walking. */
+  rub: 8,
+  /** Share of its speed the shrimp keeps while it still has rubbing to do. */
+  rubSpeed: 0.7,
+  /** Seconds the touched antenna is held low after the rubbing. */
+  sore: 20,
+  /** BL. Within this of an anemone that stung it, steering toward it is slowed. */
+  near: 2,
+  /** Share of speed taken off when steered straight at it. */
+  slow: 1 / 3,
+};
+
+/** The anemone itself (doc 11, `creature.anemone`; T127). */
+export const ANEMONE = {
+  /** BL from its middle that the open tentacles reach. */
+  reach: 0.45,
+  /** BL ahead of a shrimp's middle at which its head and antennae brush. */
+  head: 0.4,
+  /** Seconds it stays shut after a touch. */
+  shut: 12,
+  /** Seconds to close, and to open again. */
+  close: 0.3,
+  open: 3,
 };
 
 /** Comfort follows a target made from the other feelings. */
@@ -389,6 +433,9 @@ export const COMFORT = {
   rise: 8,
   fall: 2,
   discovery: 0.1,
+  /** Thin water lowers the target, and leaving it gives comfort back at once (doc 18, `thinWater`). */
+  breathless: 0.2,
+  breatheEasy: 0.15,
 };
 
 /** Curiosity, and how things are found. */

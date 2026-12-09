@@ -34,10 +34,15 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   BARR2024: 'read',
   SCHAFER: 'read',
   FINLEY2000: 'read',
+  TYLER2009: 'read',
+  WANNAMAKER2000: 'read',
+  STICKLE1989: 'read',
+  LEVINE1980: 'read',
+  CRAWFORD1992: 'secondHand',
 };
 
-/** The two pages of cards: "What shrimp feel", and "Among humans" (D39). */
-export type CardPage = 'feel' | 'humans';
+/** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
+export type CardPage = 'feel' | 'wild' | 'humans';
 
 interface CardSpec {
   id: string;
@@ -45,6 +50,8 @@ interface CardSpec {
   sources: readonly string[];
   /** "Among humans" (doc 18, "Level 2"). Otherwise "What shrimp feel". */
   humans?: true;
+  /** "A wild life": the hard parts of a life in the wild, each on its moment (T126). */
+  wild?: true;
   /** A line of the card is marked "to check" in doc 07 or doc 18. */
   toCheck?: true;
   /** Released by the author before every source was read in full (D48, 2026-11-28). */
@@ -53,8 +60,9 @@ interface CardSpec {
 
 /**
  * The cards built so far: on "What shrimp feel", the eleven of doc 07 and
- * five of doc 18 that chapters 0 and 1 can unlock; on "Among humans", those
- * of doc 18's level 2 that the story reaches (T124). Each card's title and
+ * five of doc 18 that chapters 0 and 1 can unlock; on "A wild life", thin
+ * water (T126); on "Among humans", those of doc 18's level 2 that the story
+ * reaches (T124). Each card's title and
  * text are `card.<id>.name` and `card.<id>.text` (doc 13). Some read stats
  * that later steps send.
  */
@@ -89,11 +97,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },
     sources: ['ARNOTT1998'],
   },
-  // The 2008 study as a 2024 paper by the same group tells it (D48).
+  // The sting's first two steps, each in the animal it was seen in (D46, T127): an
+  // anemone shrimp stung, and the 2008 study as a 2024 paper by the same group tells it (D48).
+  // It unlocks when the player first rubs an antenna after a sting, not on any grooming.
   {
     id: 'grooming',
-    when: { count: { stat: 'grooms' }, atLeast: 1 },
-    sources: ['BARR2008', 'BARR2024'],
+    when: { count: { stat: 'stingRubs' }, atLeast: 1 },
+    sources: ['LEVINE1980', 'CRAWFORD1992', 'BARR2008', 'BARR2024'],
     byAuthor: true,
   },
   { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
@@ -115,6 +125,14 @@ const CARD_SPECS: readonly CardSpec[] = [
     id: 'feel',
     when: { count: { step: 's2.molt' }, atLeast: 1 },
     sources: ['LSE2021', 'UK2022'],
+  },
+  // A wild life, each on the hard moment it belongs to (T126).
+  {
+    id: 'thinWater',
+    when: { count: { stat: 'thinWaterLeft' }, atLeast: 1 },
+    // The 1986 paper itself could not be opened: the 1989 paper tells it.
+    sources: ['TYLER2009', 'WANNAMAKER2000', 'STICKLE1989'],
+    wild: true,
   },
   // Among humans, each on a moment the player has just lived (doc 18, "Level 2").
   {
@@ -165,6 +183,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['GSA2024', 'ZACARIAS2019', 'RPW2023'],
     humans: true,
   },
+  // Just after the player has felt short of breath in the wild (doc 18, "Level 2").
+  {
+    id: 'pondWater',
+    when: { count: { stat: 'thinWaterLeft' }, atLeast: 1 },
+    sources: ['RPW2023'],
+    humans: true,
+  },
 ];
 
 export interface Card extends CardDef {
@@ -178,7 +203,7 @@ export const CARDS: readonly Card[] = CARD_SPECS.map((spec) => ({
   id: spec.id,
   when: spec.when,
   sources: spec.sources,
-  page: spec.humans ? 'humans' : 'feel',
+  page: spec.humans ? 'humans' : spec.wild ? 'wild' : 'feel',
   byAuthor: spec.byAuthor === true,
   released:
     spec.toCheck !== true &&

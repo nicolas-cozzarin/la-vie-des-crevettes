@@ -17,6 +17,7 @@ import {
 } from './behaviours';
 import { shoalMiddle, shoalPull, type ShoalMember, type ShoalTuning } from './shoal';
 import { isClear, steer, type Axis, type SteerTuning } from './steer';
+import { steerClear } from '../creatures/anemone';
 
 /**
  * The mind of another shrimp: every half second it weighs what it could do
@@ -164,6 +165,10 @@ export class NpcMind {
   private heldGraze = false;
   /** A sidestep asked for, to dart on the next step. */
   private dodge: Axis | null = null;
+  /** Stung (doc 18, the sting): seconds of rubbing left, and the anemones it keeps away from. */
+  private rubLeft = 0;
+  private readonly hurtAt = new Map<string, { x: number; y: number }>();
+  private keepAway = 0;
 
   constructor(
     private readonly setup: NpcSetup,
@@ -219,6 +224,26 @@ export class NpcMind {
     this.dodge = axis;
   }
 
+  /**
+   * An anemone stung it (doc 18, "One item apart: the sting"): it flips away at
+   * once, rubs the touched antenna for `rub` seconds, and from then on keeps
+   * `near` BL from that anemone.
+   */
+  stung(anemone: { id: string; x: number; y: number }, rub: number, near: number): void {
+    const dx = this.at.x - anemone.x;
+    const dy = this.at.y - anemone.y;
+    const length = Math.hypot(dx, dy) || 1;
+    this.dodge = { x: dx / length, y: dy / length };
+    this.rubLeft = rub;
+    this.keepAway = near;
+    this.hurtAt.set(anemone.id, { x: anemone.x, y: anemone.y });
+  }
+
+  /** Rubbing an antenna after a sting. For the browser test. */
+  get rubbing(): boolean {
+    return this.rubLeft > 0;
+  }
+
   /** The player called. It starts to come at its next choice. */
   hearCall(time: number): void {
     this.nextChoice = Math.min(this.nextChoice, time);
@@ -230,6 +255,24 @@ export class NpcMind {
   }
 
   step(dt: number, world: NpcWorld): NpcIntent {
+    this.at = { x: world.x, y: world.y };
+    const intent = this.decide(dt, world);
+    if (this.hurtAt.size === 0) return intent;
+    const axis = steerClear(
+      [...this.hurtAt.values()],
+      world.x,
+      world.y,
+      intent.axis,
+      this.setup.bodyLengthPx,
+      this.keepAway,
+    );
+    return { ...intent, axis };
+  }
+
+  /** Where it was on its last step. */
+  private at = { x: 0, y: 0 };
+
+  private decide(dt: number, world: NpcWorld): NpcIntent {
     const npc = this.tuning.npc;
     // Through a molt it does nothing else (doc 10, "Molt: scripted").
     if (world.molting && world.molting !== 'none') {
@@ -248,6 +291,15 @@ export class NpcMind {
       this.dodge = null;
       this.lastDart = world.time;
       return { ...NOTHING, axis, dart: true };
+    }
+    // Stung: it stays and rubs the antenna, unless fear sends it off.
+    if (this.rubLeft > 0) {
+      this.rubLeft = Math.max(0, this.rubLeft - dt);
+      if (world.feelings.fear < this.fleeLevel) {
+        this.dt = dt;
+        this.pulse += dt;
+        return { ...NOTHING, grooming: true };
+      }
     }
     // Leading the player to its favourite, unless something frightens it.
     if (world.leading && !this.ledThere && world.feelings.fear < npc.hide.fear) {

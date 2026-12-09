@@ -146,12 +146,21 @@ export class FeelingsModel {
         this.gain(amount ?? t.fear.gains.startle);
         this.waryLeft = Math.max(this.waryLeft, t.wary.afterStartle);
         return;
+      case 'sting':
+        this.gain(t.fear.gains.sting * (amount ?? 1));
+        this.waryLeft = Math.max(this.waryLeft, t.wary.afterStartle);
+        return;
       case 'engine':
         this.gain(amount ?? t.fear.gains.engine);
         return;
       default:
         this.gain(t.fear.gains[kind] * (amount ?? 1));
     }
+  }
+
+  /** Out of thin water: comfort comes back at once (doc 18, `thinWater`). */
+  breatheEasy(): void {
+    this.feelings.comfort = clamp(this.feelings.comfort + this.tuning.comfort.breatheEasy);
   }
 
   /** Eating takes hunger away, a little on every step of a graze. */
@@ -241,6 +250,7 @@ export class FeelingsModel {
       this.feelings.fear = Math.max(this.feelings.fear, t.chase);
     }
     if (present && threat.within8) this.feelings.fear = Math.max(this.feelings.fear, t.near);
+    if (context.sore === true) this.feelings.fear = Math.max(this.feelings.fear, t.sore);
   }
 
   private stepCuriosity(dt: number, context: FeelingsContext): void {
@@ -271,7 +281,8 @@ export class FeelingsModel {
         t.company * f.company +
         t.settled * settled +
         light -
-        t.fear * f.fear,
+        t.fear * f.fear -
+        (context.breathless === true ? t.breathless : 0),
     );
     f.comfort = clamp(follow(f.comfort, target, dt, t.rise, t.fall));
   }
@@ -303,6 +314,7 @@ export class FeelingsModel {
     set('wary', this.waryLeft > 0);
     set('soft', this.softLeft > 0);
     set('inCurrent', context.inCurrent);
+    set('breathless', context.breathless === true);
   }
 
   /** Seconds of wariness left. For the screen, which fades the afraid edges over it. */

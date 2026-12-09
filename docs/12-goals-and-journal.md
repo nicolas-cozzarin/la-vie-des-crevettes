@@ -137,7 +137,9 @@ Being "followed" for `nose`: Sense showed a food ribbon to a patch, and the play
 | `released.<area>.<threat>` | Visits of a threat that reached release in an area, so the story counts them across a save (T115) |
 | `ribbonsFollowed` | See `nose` |
 | `nightMeals` | Full grazes at night |
-| `grooms` | Completed grooming bouts |
+| `grooms` | Completed grooming bouts. A sting's rubbing counts as one (T127) |
+| `stings` | Times stung by an anemone (T127) |
+| `stingRubs` | Times the stung antenna was rubbed, once a sting (T127) |
 | `chases.<area>` | Chases begun in an area, this visit |
 | `mealsSinceMolt` | For molts in the free life |
 | `tasted.<food>` | 1 once tasted |
@@ -177,7 +179,7 @@ An open field notebook on the dimmed game. Off-white paper `#F6F1E4`, ink `#2A2A
 | Left page | x 240 to 940, y 120 to 960 |
 | Right page | x 980 to 1680, y 120 to 960 |
 | Spine | A soft shadow at x 960 |
-| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. A sixth, "Among humans", after the third once its first card unlocks (T124) |
+| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. "A wild life" (T126) and "Among humans" (T124) after the third, each once its first card unlocks. Seven tabs share the room of six, each about 101 high |
 | Help line | y 1020, centred, 22 px, at 70% |
 | Page title | Fraunces 44 px |
 | Entry name | Fraunces 34 px |
@@ -204,6 +206,7 @@ The mouse can click tabs and entries. It is never required.
 | 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if one exists. Where it was found |
 | 2 | Companions | Three small portraits from above, each with its marking | The chosen companion: see below |
 | 3 | What shrimp feel | The titles of the cards, in the order they were unlocked | The chosen card: title, one or two sentences, source |
+| | A wild life | As What shrimp feel, with its own cards: the hard parts of a wild life. Only once the first unlocks (T126) | As What shrimp feel |
 | | Among humans | As What shrimp feel, with its own cards. Only once the first unlocks (D39, T124) | As What shrimp feel |
 | 4 | Challenges | By chapter. Each line: a type icon, the name, "2/3". A pin mark on the pinned one | The chosen challenge: its sentence, and where it stands |
 | 5 | Achievements | A grid of stamps, 5 across | The chosen stamp, large. Its name. How it is earned, if that can be shown yet |
@@ -269,13 +272,15 @@ From doc 07, with ids for the code.
 | `card.tailflip` | The tail flip | Third tail flip |
 | `card.fear` | Fear | The first time the afraid mood ends |
 | `card.wary` | Still wary | Leaving cover while wary after a chase |
-| `card.grooming` | Grooming | The first completed grooming bout |
+| `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
 | `card.molt` | A new shell | First molt |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |
 | `card.journey` | The journey | Reaching the open sea |
 | `card.nextOnes` | The next ones | Spawning |
 | `card.feel` | Able to feel | Finishing chapter 2 |
 | `card.howMany` | How many | Spawning. Optional, the author to keep or cut (T17) |
+
+The page "A wild life" sits between "What shrimp feel" and "Among humans", and does not exist until its first card unlocks. Its card "Short of breath" (`card.thinWater`) unlocks on swimming out of thin water while it is still thin, and so does "Pond water" (`card.pondWater`) on "Among humans" (T126).
 
 The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2". The page sits after "What shrimp feel", and does not exist until its first card unlocks. "How many" is on it (T124). The pond life adds its four places to Discoveries (doc 11).
 
@@ -287,7 +292,7 @@ One hand for all of them: a dark pencil-ink line of even weight, slightly wobbly
 |-----|-------|------|-------|
 | Achievement stamps | 24 | 160 px | Round. A double ring like a rubber stamp. Wash colour by group: life green-grey, company amber, taste green, escape violet-grey, curiosity blue |
 | Challenge types | 6 | 48 px | Taste: a round patch with a bite out. Reach: a small arrow to a dot. Watch: two antennae pointing one way. Escape: a tail fan with a motion line. Meet: two antennae touching. Find: a spiral |
-| Journal tabs | 6 | 56 px | Discoveries: a leaf. Companions: three small shrimp. What shrimp feel: an antenna tip with ripples. Among humans: a square of mesh (T124). Challenges: a spiral. Achievements: a stamp ring |
+| Journal tabs | 7 | 56 px | Discoveries: a leaf. Companions: three small shrimp. What shrimp feel: an antenna tip with ripples. A wild life: faint rings of eggs round one washed and inked (T126). Among humans: a square of mesh (T124). Challenges: a spiral. Achievements: a stamp ring |
 | Bond stages | 4 | 64 px | Two shrimp, further apart to closer. At Close they touch |
 | Small-line icons | 3 | 48 px | Discovery: a spiral. Challenge: its type icon. Achievement: a stamp ring |
 

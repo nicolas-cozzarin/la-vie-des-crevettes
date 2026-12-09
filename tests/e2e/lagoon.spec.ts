@@ -544,3 +544,94 @@ test.describe("a companion's molt", () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('thin water', () => {
+  test('at dawn the weed bank is short of breath, and leaving it finds two cards', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    // A life in zone I, the weed bank, moved on to dawn: the water is thin (doc 18, T126).
+    await page.goto('./?debug');
+    await waitForScene(page, 'Title');
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), {
+      ...AT_THE_CREEK,
+      ...IN_CHAPTER_2,
+      area: 'lagoon',
+      at: { x: 1400, y: 4400 },
+    });
+    await page.reload();
+    await waitForScene(page, 'Title');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'lagoon');
+    expect((await player(page))?.breathless).toBe(false);
+    for (const phase of ['dusk', 'night', 'dawn']) {
+      await page.keyboard.press('F7');
+      await page.waitForFunction((want) => window.__lvdc?.day()?.phase === want, phase);
+    }
+    await page.waitForFunction(() => window.__lvdc?.player()?.breathless === true);
+    expect((await player(page))?.prompt).not.toBe('prompt.graze');
+    // Up and out of the weed bank while the water is still thin.
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => window.__lvdc?.player()?.breathless === false, null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ArrowUp');
+    expect((await day(page))?.phase).toBe('dawn');
+    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
+    expect(progress?.stats.thinWaterLeft).toBe(1);
+    expect(progress?.cards).toContain('thinWater');
+    expect(progress?.cards).toContain('pondWater');
+    // The narrator says the card's fact in short, after the lines before it.
+    await page.waitForFunction(
+      () => window.__lvdc?.player()?.narration === 'fact.thinWater',
+      null,
+      {
+        timeout: 60_000,
+      },
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('the sting', () => {
+  test('brushing an anemone stings: a flip, the antenna rubbed while still, held low, a card', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    // Below the anemone beside the second film in the rock garden (doc 11, T127).
+    await openLagoon(page, '&at=3945,4550');
+    const anemones = () => page.evaluate(() => window.__lvdc?.creatures()?.anemones ?? {});
+    expect((await anemones())['anemone.film']).toBe(1);
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => window.__lvdc?.player()?.sting !== 'none', null, {
+      timeout: 20_000,
+    });
+    await page.keyboard.up('ArrowUp');
+    expect(
+      (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
+    ).toBeGreaterThan(0.2);
+    // It folds shut.
+    await page.waitForFunction(
+      () => (window.__lvdc?.creatures()?.anemones?.['anemone.film'] ?? 1) < 0.1,
+    );
+    // Kept still, it rubs the antenna: the card comes with the first rubbing.
+    await page.waitForFunction(() => window.__lvdc?.player()?.sting === 'rub');
+    await page.waitForFunction(
+      () => (window.__lvdc?.progress()?.stats.stingRubs ?? 0) === 1,
+      null,
+      { timeout: 10_000 },
+    );
+    expect(await page.evaluate(() => window.__lvdc?.progress()?.cards)).toContain('grooming');
+    expect(await page.evaluate(() => window.__lvdc?.progress()?.stats.stings)).toBe(1);
+    // After 8 s of rubbing, the antenna is held low, and fear stays at 0.2 or more.
+    await page.waitForFunction(() => window.__lvdc?.player()?.sting === 'sore', null, {
+      timeout: 30_000,
+    });
+    expect(
+      (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
+    ).toBeGreaterThanOrEqual(0.2 - 1e-6);
+    expect(errors).toEqual([]);
+  });
+});

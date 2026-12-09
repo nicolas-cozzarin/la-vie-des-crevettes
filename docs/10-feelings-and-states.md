@@ -105,6 +105,7 @@ Gains. Each is multiplied by the shrimp's **sensitivity**, and one stimulus neve
 | A sudden harmless event: seed pod, squall, gust of current | +0.15 to +0.25 | See "Startles" |
 | A loud low sound: the engine | +0.20, then +0.05 per second while it grows | |
 | Being under the net's grid | +0.15 per second | |
+| Stung by an anemone (doc 18, the sting; T127) | +0.35 | Wary after, as after a harmless startle. While the antenna is rubbed and then held low, fear stays at 0.2 or more |
 | Cornered | set to 0.90 | |
 
 Sensitivity is 1, times 2 while soft after a molt, times 1.5 while wary. For other shrimp it is also multiplied by `1.3 - 0.6 * boldness`.
@@ -210,6 +211,7 @@ Company moves toward the target with a time of 2 s when rising and 20 s when fal
 | `premolt` | From the molt signal until the molt begins | Fidgeting. Scratching at the shell |
 | `soft` | For 30 s after a molt | Half speed. Sensitivity times 2. Paler. No threat may start |
 | `inCurrent` | Standing in a current zone | Antennae and tail fan trail downstream |
+| `breathless` | In thin water, where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126) | Comfort target 0.2 lower. Nothing can be eaten and the Eat prompt does not show. Swimming out while it is still thin gives 0.15 comfort at once |
 
 ### Wary
 
@@ -280,7 +282,9 @@ Conditions add to the mood's look:
 | premolt | A scratch at the carapace with a back leg every 3 to 5 s. Small shudders |
 | soft | Body 15% more see-through and paler. Movements slower. Antennae held low |
 | inCurrent | Antennae, legs and fan lean 25 degrees downstream |
+| breathless | The sides of the shell flutter, 2.6 times a second, the carapace swelling 4.5% across. The swimmerets beat at least at half their swimming beat. The body rides 0.3 higher, so its shadow slides off a little (T126) |
 | grooming | One antenna is drawn down through the front legs, 2.5 s, then the other |
+| stung (T127) | One tail flip by itself, away from the anemone. Then the touched antenna only is drawn through the front legs, again and again, while the shrimp keeps still: 8 s in all, paused while it walks, and walking is at 0.7 of its speed until they are done. Then that antenna is held low, swept back along the side and still, for 20 s. For the rest of the visit, steering at that anemone within 2 BL is up to a third slower. Other shrimp do the same and steer clear of it after |
 
 Body colour never shows mood. It follows the ground (doc 04).
 

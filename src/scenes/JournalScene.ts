@@ -4,6 +4,7 @@ import { ensureTexture } from '../art/TextureFactory';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import type { MenuKey } from '../core/input/menuKeys';
 import {
+  isCardPage,
   journalPages,
   challengeLines,
   chaptersReached,
@@ -51,6 +52,8 @@ const LEFT = { left: 240, right: 940, top: 120, bottom: 960 };
 const RIGHT = { left: 980, right: 1680, top: 120, bottom: 960 };
 const INNER = 30;
 const TAB = { x: 1690, top: 150, w: 70, h: 120, gap: 10, icon: 56 };
+/** The height six tabs take. With seven, each is shorter, so they all fit beside the paper (T126). */
+const TAB_ROOM = 6 * TAB.h + 5 * TAB.gap;
 const HELP_Y = 1020;
 const LIST_TOP = 230;
 const LIST_BOTTOM = 930;
@@ -76,8 +79,9 @@ interface Row {
 
 /**
  * "Le carnet" (doc 12, "The journal"): an open field notebook on the dimmed
- * game, five pages with tabs down the right edge, and a sixth, "Among
- * humans", once its first card unlocks (D39). Play pauses behind it.
+ * game, five pages with tabs down the right edge, and "A wild life" (T126)
+ * and "Among humans" (D39), each once its first card unlocks. Play pauses
+ * behind it.
  * Menu keys only, so it follows the player's bindings.
  */
 export class JournalScene extends Phaser.Scene {
@@ -93,6 +97,7 @@ export class JournalScene extends Phaser.Scene {
     discoveries: 0,
     companions: 0,
     feel: 0,
+    wild: 0,
     humans: 0,
     challenges: 0,
     achievements: 0,
@@ -207,6 +212,7 @@ export class JournalScene extends Phaser.Scene {
       discoveries: DISCOVERIES.length,
       companions: this.companions().length,
       feel: this.cards('feel').length,
+      wild: this.cards('wild').length,
       humans: this.cards('humans').length,
       challenges: this.challengeLines().length,
       achievements: ACHIEVEMENTS.length,
@@ -220,6 +226,7 @@ export class JournalScene extends Phaser.Scene {
       case 'companions':
         return this.companions();
       case 'feel':
+      case 'wild':
       case 'humans':
         return this.cards(page);
       case 'challenges':
@@ -251,7 +258,7 @@ export class JournalScene extends Phaser.Scene {
   }
 
   private isNew(page: JournalPage, id: string): boolean {
-    const cards = page === 'feel' || page === 'humans';
+    const cards = isCardPage(page);
     const mark =
       page === 'discoveries'
         ? `d:${id}`
@@ -314,6 +321,7 @@ export class JournalScene extends Phaser.Scene {
         this.drawCompanions();
         break;
       case 'feel':
+      case 'wild':
       case 'humans':
         this.drawCards(this.cursor.page);
         break;
@@ -327,19 +335,21 @@ export class JournalScene extends Phaser.Scene {
   }
 
   private drawTabs(): void {
-    journalPages(this.counts()).forEach((page, index) => {
-      const y = TAB.top + index * (TAB.h + TAB.gap);
+    const pages = journalPages(this.counts());
+    const h = Math.min(TAB.h, (TAB_ROOM - (pages.length - 1) * TAB.gap) / pages.length);
+    pages.forEach((page, index) => {
+      const y = TAB.top + index * (h + TAB.gap);
       const chosen = page === this.cursor.page;
       const tab = this.keep(this.add.graphics());
       tab.fillStyle(chosen ? TINTS.paper : PAPER_SHADE, 1);
       // The chosen tab joins the page it opens.
       const from = chosen ? TAB.x - 24 : TAB.x;
-      tab.fillRoundedRect(from, y, TAB.x + TAB.w - from, TAB.h, { tl: 0, tr: 14, br: 14, bl: 0 });
+      tab.fillRoundedRect(from, y, TAB.x + TAB.w - from, h, { tl: 0, tr: 14, br: 14, bl: 0 });
       tab.lineStyle(1.5, PENCIL, chosen ? 0.3 : 0.18);
-      tab.strokeRoundedRect(TAB.x, y, TAB.w, TAB.h, { tl: 0, tr: 14, br: 14, bl: 0 });
+      tab.strokeRoundedRect(TAB.x, y, TAB.w, h, { tl: 0, tr: 14, br: 14, bl: 0 });
       const icon = this.keep(
         this.add
-          .image(TAB.x + TAB.w / 2, y + TAB.h / 2, ensureTexture(this, `icon.tab.${page}`))
+          .image(TAB.x + TAB.w / 2, y + h / 2, ensureTexture(this, `icon.tab.${page}`))
           .setDisplaySize(TAB.icon, TAB.icon)
           .setAlpha(chosen ? 1 : 0.55),
       );

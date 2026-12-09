@@ -138,6 +138,11 @@ export class AudioDirector {
     this.caption({ key: 'caption.longSound', params: {} }, null);
   }
 
+  /** Out of thin water: a warm note (doc 18, `thinWater`; T126). */
+  breatheEasy(): void {
+    this.play('warmNote');
+  }
+
   /** A companion takes fright and the player feels it: only a caption (doc 10, "Alarm"). */
   alarmed(name: string): void {
     this.caption({ key: 'caption.alarm', params: { name } }, null);

@@ -1,6 +1,7 @@
 import type { ThreatKind } from '../../core/gameEvents';
 import type { Obstacle } from '../../core/movement/collision';
 import type { BedDef } from '../../core/movement/openWater';
+import type { ThinWaterDef } from '../../core/world/thinWater';
 import type { AreaId, FoodKind } from '../../core/world/kinds';
 
 /**
@@ -158,6 +159,16 @@ export interface CreatureDef {
   route?: readonly string[];
 }
 
+/**
+ * A sea anemone at the foot of a rock or a root, its tentacles open on the bed
+ * (doc 11, `creature.anemone`; doc 18, "One item apart: the sting"; T127).
+ */
+export interface AnemoneDef {
+  id: string;
+  x: number;
+  y: number;
+}
+
 /** A shed shell lying on the bed, drawn by the shrimp's rig, pale (doc 11, `thing.shedShell`; T108). */
 export interface ShedShellDef {
   id: string;
@@ -302,6 +313,10 @@ export interface AreaDef {
   light?: LightDef;
   /** Day, dusk, night and dawn turn here (doc 02, from chapter 2). */
   dayCycle?: boolean;
+  /** Where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126). Needs `dayCycle`. */
+  thinWater?: readonly ThinWaterDef[];
+  /** Sea anemones, which sting what brushes them (T127). */
+  anemones?: readonly AnemoneDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */
   sand?: boolean;
   music?: string;

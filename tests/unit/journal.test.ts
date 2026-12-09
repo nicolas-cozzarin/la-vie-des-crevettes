@@ -4,6 +4,7 @@ import {
   chaptersReached,
   companionLines,
   companionMet,
+  isCardPage,
   journalPages,
   moveCursor,
   pinChallenge,
@@ -19,6 +20,7 @@ const COUNTS: Record<JournalPage, number> = {
   discoveries: 4,
   companions: 3,
   feel: 0,
+  wild: 0,
   humans: 0,
   challenges: 2,
   achievements: 5,
@@ -53,6 +55,25 @@ describe('the journal', () => {
     ]);
     expect(moveCursor(feel, 'right', one).page).toBe('humans');
     expect(moveCursor({ page: 'challenges', index: 0 }, 'left', one).page).toBe('humans');
+  });
+
+  it('has the page "A wild life" only once its first card unlocks, between What shrimp feel and Among humans (T126)', () => {
+    expect(journalPages(COUNTS)).not.toContain('wild');
+    const both = { ...COUNTS, wild: 1, humans: 1 };
+    expect(journalPages(both)).toEqual([
+      'discoveries',
+      'companions',
+      'feel',
+      'wild',
+      'humans',
+      'challenges',
+      'achievements',
+    ]);
+    const feel = { page: 'feel' as const, index: 0 };
+    expect(moveCursor(feel, 'right', both).page).toBe('wild');
+    expect(moveCursor({ page: 'wild', index: 0 }, 'right', both).page).toBe('humans');
+    expect(isCardPage('wild')).toBe(true);
+    expect(isCardPage('challenges')).toBe(false);
   });
 
   it('shows the challenges of the chapters reached, and nothing of the others', () => {

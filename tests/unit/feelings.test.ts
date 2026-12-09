@@ -171,6 +171,41 @@ describe('comfort', () => {
     feelings.stimulus('discovery');
     expect(feelings.values.comfort).toBeCloseTo(0.6);
   });
+
+  it('in thin water, aims 0.2 lower and the shrimp is breathless; leaving gives 0.15 back at once (T126)', () => {
+    const feelings = model({ comfort: 0.6, hunger: 0 });
+    const beside = model({ comfort: 0.6, hunger: 0 });
+    run(feelings, 20, { breathless: true });
+    run(beside, 20);
+    expect(feelings.has('breathless')).toBe(true);
+    expect(beside.has('breathless')).toBe(false);
+    // The same target as in good water, less 0.2.
+    expect(beside.values.comfort - feelings.values.comfort).toBeCloseTo(0.2, 2);
+    const before = feelings.values.comfort;
+    feelings.breatheEasy();
+    expect(feelings.values.comfort - before).toBeCloseTo(0.15, 5);
+    run(feelings, 1 / 30);
+    expect(feelings.has('breathless')).toBe(false);
+  });
+});
+
+describe('the sting (T127)', () => {
+  it('adds 0.35 fear, startles, and makes the shrimp wary', () => {
+    const feelings = model();
+    feelings.stimulus('sting');
+    expect(feelings.values.fear).toBeCloseTo(0.35, 5);
+    run(feelings, 1 / 30);
+    expect(feelings.has('startled')).toBe(true);
+    expect(feelings.has('wary')).toBe(true);
+  });
+
+  it('while sore, fear does not fall below 0.2; after, it falls on', () => {
+    const feelings = model({ fear: 0.35 });
+    run(feelings, 30, { sore: true });
+    expect(feelings.values.fear).toBeCloseTo(0.2, 5);
+    run(feelings, 2);
+    expect(feelings.values.fear).toBeLessThan(0.2);
+  });
 });
 
 describe('curiosity', () => {

@@ -37,6 +37,8 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   TYLER2009: 'read',
   WANNAMAKER2000: 'read',
   STICKLE1989: 'read',
+  LEVINE1980: 'read',
+  CRAWFORD1992: 'secondHand',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -95,11 +97,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },
     sources: ['ARNOTT1998'],
   },
-  // The 2008 study as a 2024 paper by the same group tells it (D48).
+  // The sting's first two steps, each in the animal it was seen in (D46, T127): an
+  // anemone shrimp stung, and the 2008 study as a 2024 paper by the same group tells it (D48).
+  // It unlocks when the player first rubs an antenna after a sting, not on any grooming.
   {
     id: 'grooming',
-    when: { count: { stat: 'grooms' }, atLeast: 1 },
-    sources: ['BARR2008', 'BARR2024'],
+    when: { count: { stat: 'stingRubs' }, atLeast: 1 },
+    sources: ['LEVINE1980', 'CRAWFORD1992', 'BARR2008', 'BARR2024'],
     byAuthor: true,
   },
   { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },

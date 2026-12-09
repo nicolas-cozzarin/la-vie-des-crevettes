@@ -266,6 +266,7 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.thing.eggs` | The next ones | Les suivantes |
 | `name.creature.hermitCrab` | Hermit crab | Bernard-l'ermite |
 | `name.creature.barnacles` | Barnacles | Balanes |
+| `name.creature.anemone` | Sea anemone | Anémone de mer |
 | `name.thing.crabPellets` | Mud balls | Boulettes de vase |
 | `name.thing.breathingRoots` | Breathing roots | Racines qui respirent |
 | `name.drift.copepod` | Glass hopper | Sauteur de verre |
@@ -450,8 +451,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.wary.text` | After a bad moment, crayfish keep to dark corners for about an hour. Given a medicine that eases anxiety in people, they go exploring again. | Après un mauvais moment, les écrevisses restent environ une heure dans les coins sombres. Avec un médicament qui calme l'anxiété chez l'humain, elles repartent explorer. |
 | `card.tailflip.name` | The tail flip | Le coup de queue |
 | `card.tailflip.text` | One snap of the tail throws a shrimp backward. A large brown shrimp travels up to 9 cm in one flip, at almost 2 metres a second. | D'un coup de queue, une crevette se projette en arrière. Une grande crevette grise parcourt jusqu'à 9 cm en un coup, à près de 2 mètres par seconde. |
-| `card.grooming.name` | Grooming | La toilette |
-| `card.grooming.text` | Shrimp clean their antennae often. Prawns touched on one antenna by an irritant groom and rub it for a long time, and far less under a local anaesthetic. | Les crevettes nettoient souvent leurs antennes. Touchées à une antenne par un produit irritant, des crevettes la nettoient et la frottent longuement, et beaucoup moins sous anesthésique local. |
+| `card.grooming.name` | More than a reflex | Plus qu'un réflexe |
+| `card.grooming.text` | Stung by an anemone it is not yet used to, an anemone shrimp jerks back. Prawns touched on one antenna by an irritant groom and rub it for a long time, and far less under a local anaesthetic. | Piquée par une anémone dont elle n'a pas encore l'habitude, une crevette d'anémone recule d'un coup. Touchées à une antenne par un produit irritant, des crevettes la nettoient et la frottent longuement, et beaucoup moins sous anesthésique local. |
 | `card.molt.name` | A new shell | Une nouvelle carapace |
 | `card.molt.text` | To grow, a shrimp leaves its shell behind. In pink shrimp the new one is very soft at first, and takes about three days to harden. | Pour grandir, une crevette quitte sa carapace. Chez la crevette rose, la nouvelle est très molle au début, et met environ trois jours à durcir. |
 | `card.balance.name` | A grain of sand | Un grain de sable |
@@ -524,6 +525,8 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.ZACARIAS2019` | Zacarias and others (2019), Aquaculture | Zacarias et al. (2019), Aquaculture |
 | `source.RPW2023` | McKay, McAuliffe and Waldhorn (2023), Rethink Priorities | McKay, McAuliffe et Waldhorn (2023), Rethink Priorities |
 | `source.BARR2024` | Barr and Elwood (2024), Animals | Barr et Elwood (2024), Animals |
+| `source.LEVINE1980` | Levine and Blanchard (1980), Bulletin of Marine Science | Levine et Blanchard (1980), Bulletin of Marine Science |
+| `source.CRAWFORD1992` | Crawford (1992), Bulletin of Marine Science | Crawford (1992), Bulletin of Marine Science |
 | `source.SCHAFER` | Schafer, World Scientific Conference on the Biology and Culture of Shrimps and Prawns, FAO | Schafer, conférence mondiale sur la biologie et l'élevage des crevettes, FAO |
 | `source.FINLEY2000` | Finley and MacMillan (2000), Biological Bulletin | Finley et MacMillan (2000), Biological Bulletin |
 | `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |

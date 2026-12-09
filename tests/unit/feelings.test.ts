@@ -189,6 +189,25 @@ describe('comfort', () => {
   });
 });
 
+describe('the sting (T127)', () => {
+  it('adds 0.35 fear, startles, and makes the shrimp wary', () => {
+    const feelings = model();
+    feelings.stimulus('sting');
+    expect(feelings.values.fear).toBeCloseTo(0.35, 5);
+    run(feelings, 1 / 30);
+    expect(feelings.has('startled')).toBe(true);
+    expect(feelings.has('wary')).toBe(true);
+  });
+
+  it('while sore, fear does not fall below 0.2; after, it falls on', () => {
+    const feelings = model({ fear: 0.35 });
+    run(feelings, 30, { sore: true });
+    expect(feelings.values.fear).toBeCloseTo(0.2, 5);
+    run(feelings, 2);
+    expect(feelings.values.fear).toBeLessThan(0.2);
+  });
+});
+
 describe('curiosity', () => {
   it('is 0 when fear is 0.5 or more', () => {
     const feelings = model({ curiosity: 0.8, fear: 0.9 });

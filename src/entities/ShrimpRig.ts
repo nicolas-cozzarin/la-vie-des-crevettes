@@ -62,6 +62,13 @@ export interface RigFeel {
    * shrimp rides higher off the bed (doc 18, `thinWater`; T126).
    */
   breathless?: boolean;
+  /**
+   * Stung (doc 18, "One item apart: the sting"): this antenna, -1 or 1, is drawn
+   * through the front legs again and again.
+   */
+  rubbing?: -1 | 1 | null;
+  /** After the rubbing, this antenna is held low and still. */
+  sore?: -1 | 1 | null;
 }
 
 /** The expression as the rig holds it: `fan` always a number, and how firmly it is held. */
@@ -87,6 +94,8 @@ const JOINT_LIMIT = 0.26;
 
 /** Seconds each antenna takes in grooming, before the other. */
 const GROOM_SIDE = 2.5;
+/** A sore antenna: radians out from the heading, and the bend of each link. */
+const SORE = { angle: 2.85, bend: 0.02 };
 /** The colour a pale tail fan is washed toward, as Nacre's is (doc 11). */
 const PALE = [250, 250, 246] as const;
 
@@ -197,6 +206,11 @@ export class ShrimpRig {
   /** 0 to 1: how far into grooming, and the clock that changes sides. */
   private groom = 0;
   private groomPhase = 0;
+  /** Rubbing one antenna only, after a sting: which of the two, by its index, or null. */
+  private rubWhich: number | null = null;
+  /** 0 to 1: how low the sore antenna is held, and which it is. */
+  private sore = 0;
+  private soreWhich = 0;
   /** How much brighter the body is drawn: other shrimp when the player is social (doc 10). */
   private lift = 0;
   /** 0 to 1: how far the body arches, and how far the rear leg reaches up to scratch. */
@@ -368,7 +382,13 @@ export class ShrimpRig {
     this.target = feel?.target ?? null;
     const startled = feel?.startled === true;
     this.flinch += ((startled ? 1 : 0) - this.flinch) * approach(dt, startled ? 0.04 : 0.12);
-    const grooming = feel?.grooming === true;
+    const rubbing = feel?.rubbing ?? null;
+    const grooming = feel?.grooming === true || rubbing !== null;
+    // The rig's antennae are [-1, 1] by index: side -1 is the first.
+    this.rubWhich = rubbing === null ? null : rubbing === -1 ? 0 : 1;
+    const sore = feel?.sore ?? null;
+    if (sore !== null) this.soreWhich = sore === -1 ? 0 : 1;
+    this.sore += ((sore !== null ? 1 : 0) - this.sore) * approach(dt, 0.5);
     this.groom += ((grooming ? 1 : 0) - this.groom) * approach(dt, 0.35);
     if (grooming) this.groomPhase += dt;
     const picks = feel?.grazing === true || grooming;
@@ -737,10 +757,14 @@ export class ShrimpRig {
         let first = heading + side * (angle + sweep);
         let bendEach = curl;
         // Grooming: this antenna is drawn in and back, under the head, through the front legs.
-        const groomSide = Math.floor(this.groomPhase / GROOM_SIDE) % 2;
+        const groomSide = this.rubWhich ?? Math.floor(this.groomPhase / GROOM_SIDE) % 2;
         if (this.groom > 0.01 && which === groomSide) {
           first = heading + side * lerp(angle + sweep, -0.35, this.groom);
           bendEach = lerp(curl, -0.3, this.groom);
+        } else if (this.sore > 0.01 && which === this.soreWhich) {
+          // Sore: held low along the side, swept back and still.
+          first = heading + side * lerp(angle + sweep, SORE.angle, this.sore);
+          bendEach = lerp(curl, SORE.bend, this.sore);
         }
         if (this.target && e.aim > 0) {
           // Turn toward the target, a little apart so that the two do not cross.

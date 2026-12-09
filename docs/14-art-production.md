@@ -232,6 +232,7 @@ Simple rigs, each a few images moved by code. No drawn frames.
 |--------|-------|-------|
 | Fiddler crab | `crab.body` with legs and small claw, `crab.claw`, `crab.burrow` beside it | The claw swings out and back at its joint, `CRAB_CLAW_JOINT` in `painters/creatures.ts`. The body shuffles sideways |
 | Snail | `snail.shell`, two feeler lines | The feelers shorten when alarmed |
+| Sea anemone | `anemone.crown`, `anemone.disc`, `anemone.shut` | Laid one over another at the anemone's point. `systems/Anemones.ts` sizes the crown by how open it is and fades the knob in as it shuts (T127) |
 | Hermit crab | `snail.shell`, `hermit.legs` | The legs slide in under the shell. `HERMIT_LEGS_JOINT` on the legs sits on `HERMIT_SHELL_MOUTH` on the shell, in `painters/creatures.ts` |
 | Barnacle | `barnacle`, a feathered line | The line sweeps out and in |
 | Small fish | `fish.small` | Whole image, with a slight side-to-side turn |
@@ -307,6 +308,9 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `snail.shell` | 160 by 90 | Built |
 | `hermit.legs` | 130 by 110 | Built. Added. Laid over the front of `snail.shell` |
 | `barnacle` | 48 | Built. Added. `paintBarnacle` in `painters/creatures.ts` draws one at any size |
+| `anemone.crown` | 256 | Built. Added (T127). The pale anemone's open tentacles, slender and glassy brown, in two rings round the middle. Drawn twice, the second smaller and turned, the two swaying apart |
+| `anemone.disc` | 96 | Built. Added (T127). The disc in the middle of the crown, with pale lines and the mouth |
+| `anemone.shut` | 96 | Built. Added (T127). Folded in after a touch: a small knob with its folds |
 | `fish.small` | 110 by 44 | Built |
 | `bird.shadow.body` | 1024 by 720 | Built |
 | `bird.shadow.head` | 470 by 220 | Built |

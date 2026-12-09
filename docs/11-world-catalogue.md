@@ -151,7 +151,7 @@ The creek mouth on the left is both the way in and the way out. Deeper to the ri
 
 | Zone | Rectangle (x, y, w, h) | What is there | What happens |
 |------|------------------------|---------------|--------------|
-| A. Creek mouth | 0, 1300, 700, 1400 | Paler sandy mud. Brighter water. A slow inward current | The player arrives at (620, 2000). The way out, closed until the molt |
+| A. Creek mouth | 0, 1300, 700, 1400 | Paler sandy mud. Brighter water. A slow inward current. A sea anemone at the foot of the lower clump, at (300, 2565), beside the gold film (T127) | The player arrives at (620, 2000). The way out, closed until the molt |
 | B. Landing roots | 700, 1000, 1300, 1600 | A loose group of root feet. Three algae film patches. One tangle | Walk, then graze. Story step: eat your fill. First use of Sense |
 | C. Leaf bed | 1500, 2700, 1900, 900 | Fallen leaves, seed pods, snails | Second and third foods. A seed pod drops: the first harmless startle |
 | D. The clearing | 2700, 1300, 1300, 1200 | Open mud, dappled light, tangles all round the rim | The bird. No point in it is more than 5 BL from cover |
@@ -207,6 +207,10 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 - Does: walks in short jerky runs. If the player swims or darts within 1.5 BL it vanishes into the shell, which rocks and lies still. After 4 s of calm, legs, then eyes, come back out. If the player walks up slowly it carries on.
 - Why it is proposed: one journal card already rests on a study of hermit crabs (ELWOOD2009). Meeting one in the mud gives that card something to point at, and it shows another animal being afraid.
 
+**Sea anemone** `creature.anemone` (D46, T127). 0.9 BL across when open. A pale anemone of the kind found on rocks and mangrove roots of this coast (NEMESIS2018): a crown of slender, glassy brown tentacles round a small disc.
+- Where: one at the mangrove's creek mouth, two in the lagoon's rock garden, each at the foot of a root clump or a rock. Two sit beside food, so the player weighs it up.
+- Does: its tentacles sway a little. A shrimp whose head brushes them is stung (doc 18, "One item apart: the sting"; doc 10, "Body"), and the anemone folds in to a small knob, stays shut 12 s and opens over 3 s. Shut, it stings nothing.
+
 **Barnacles** `creature.barnacles`, *added*. Part of some root feet. Small pale rings that open and sweep the water with a tiny feathered hand when the player is still, and shut when anything moves fast nearby.
 
 **Young fish** `creature.smallFish`. 0.7 BL each, in groups of 12 to 20.
@@ -255,7 +259,7 @@ The player comes in from the mangrove on the right and leaves for the channel on
 | A. Creek apron | 6900, 1800, 1100, 1700 | Muddy sand, a few mangrove leaves washed out. Nacre, who came on the same tide (T104) | Arrival, in full daylight. "Too bright." |
 | B. The flat | 4700, 1800, 2200, 1900 | Bare rippled sand. Golden film in patches. Small sand mounds | Learn to burrow. Story step: burrow through a day |
 | C. Seagrass meadow | 2500, 200, 4000, 1500 | Clumps of seagrass, close together. Fuzz on the older blades. Small fish | The turtle grazes on a slow loop. Cover from the fish |
-| D. Rock garden | 2700, 3900, 2300, 1000 | Rounded rocks with algae film. One overhang. The burrow of the pistol shrimp and goby at its sandy edge | Challenge: find them |
+| D. Rock garden | 2700, 3900, 2300, 1000 | Rounded rocks with algae film. One overhang. The burrow of the pistol shrimp and goby at its sandy edge. Two sea anemones at the feet of rocks, at (3945, 4215) beside the second film and at (3480, 4360) (T127) | Challenge: find them |
 | E. The shoal's ground | 3300, 1900, 1300, 1800 | Sand with a few pebbles | The shoal rests here burrowed by day and spreads out at dusk. Brise and Écume are met here |
 | F. Bright shallows | 5200, 3900, 2600, 1000 | Very shallow, strong moving light by day | Glowing plankton is thickest here at night. Challenge: graze under it |
 | G. The pass | 0, 1900, 3200, 1900 | The sand slopes down and the water cools in colour. A current starts toward the left | The fish comes from here at dawn. The way out, open after the molt |
@@ -458,6 +462,7 @@ The author accepted all of these (D34) and asked for as many more as possible. E
 |----|------|-------|----------------------|
 | `creature.hermitCrab` | Hermit crab | Mangrove | Shows fear in another animal. Ties to the journal card that cites hermit crabs |
 | `creature.barnacles` | Barnacles | Mangrove roots | Relatives of shrimp that live fixed in place. Open when all is calm, shut when it is not |
+| `creature.anemone` | Sea anemone | Mangrove creek mouth, lagoon rock garden | The sting (D46): a pain the player lives, then a card on what pain is in a crustacean |
 | `thing.crabPellets` | Mud balls | Mangrove bank | A small mystery beside the crabs |
 | `thing.breathingRoots` | Breathing roots | Mangrove | A different root to move through. A slalom |
 | `drift.copepod` | A glass hopper | Drift | The larva is not alone out there |

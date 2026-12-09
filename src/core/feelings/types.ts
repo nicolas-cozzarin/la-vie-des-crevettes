@@ -56,6 +56,8 @@ export const STIMULUS_KINDS = [
   'discovery',
   /** The shrimp itself flips its tail. */
   'tailFlip',
+  /** An anemone's tentacles, brushed (doc 18, "One item apart: the sting"). */
+  'sting',
 ] as const;
 export type StimulusKind = (typeof STIMULUS_KINDS)[number];
 
@@ -100,6 +102,8 @@ export interface FeelingsContext {
   dayPhase: DayPhase | null;
   /** In water short of oxygen (doc 18, `thinWater`). Left out, false. */
   breathless?: boolean;
+  /** Stung: rubbing the antenna or holding it low (doc 18, the sting). Left out, false. */
+  sore?: boolean;
 }
 
 /** A context with nothing going on: a shrimp alone in the open, standing still. */
@@ -139,7 +143,7 @@ export interface FearTuning {
    * caller gives none. `netGrid` is per second.
    */
   gains: Record<
-    'shadow' | 'predatorSeen' | 'missNearby' | 'alarm' | 'startle' | 'engine' | 'netGrid',
+    'shadow' | 'predatorSeen' | 'missNearby' | 'alarm' | 'startle' | 'engine' | 'netGrid' | 'sting',
     number
   >;
   /** One stimulus never adds more than this. */
@@ -166,6 +170,8 @@ export interface FearTuning {
   /** Fear and quiet seconds before a still shrimp freezes. */
   freezeFear: number;
   freezeAfter: number;
+  /** While the stung antenna is rubbed and then held low, fear stays at least this. */
+  sore: number;
 }
 
 export interface ComfortTuning {

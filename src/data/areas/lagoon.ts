@@ -299,6 +299,11 @@ export const lagoon: AreaDef = {
   thinWater: [{ zone: { x: 200, y: 3900, w: 2400, h: 1000 }, nightFrom: 0.75 }],
 
   // Zone I, the weed bank: shed shells gather here (T108).
+  // Zone D: at the feet of two rocks, one beside the second algae film (doc 18, the sting; T127).
+  anemones: [
+    { id: 'anemone.film', x: 3945, y: 4215 },
+    { id: 'anemone.rock', x: 3480, y: 4360 },
+  ],
   shedShells: [
     { id: 'shell.1', x: 800, y: 4250, heading: 0.6 },
     { id: 'shell.2', x: 1550, y: 4520, heading: -2.3 },

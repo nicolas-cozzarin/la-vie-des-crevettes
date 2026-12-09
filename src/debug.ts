@@ -39,6 +39,8 @@ export interface PlayerSnapshot {
   prompt: string | null;
   /** In thin water, at the end of the night (doc 18, `thinWater`; T126). */
   breathless: boolean;
+  /** Where the sting is (doc 18; T127): none, touch, rub or sore. */
+  sting: 'none' | 'touch' | 'rub' | 'sore';
   /** Where a pond is seen (D39): whether the player is in its water, and one waits at its mesh. */
   pond: { water: boolean; atMesh: boolean; moment: 'before' | 'at' | 'after' | null } | null;
 }
@@ -186,4 +188,6 @@ export interface CreaturesSnapshot {
   puffing?: string[];
   /** Food riding the current: each clump, and whether it is eaten on this pass (T112). */
   drifting?: { id: string; x: number; y: number; eaten: boolean }[];
+  /** Each sea anemone's openness, 0 shut to 1 open, by id (T127). */
+  anemones?: Record<string, number>;
 }

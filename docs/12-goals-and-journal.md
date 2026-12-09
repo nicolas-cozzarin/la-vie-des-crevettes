@@ -137,7 +137,9 @@ Being "followed" for `nose`: Sense showed a food ribbon to a patch, and the play
 | `released.<area>.<threat>` | Visits of a threat that reached release in an area, so the story counts them across a save (T115) |
 | `ribbonsFollowed` | See `nose` |
 | `nightMeals` | Full grazes at night |
-| `grooms` | Completed grooming bouts |
+| `grooms` | Completed grooming bouts. A sting's rubbing counts as one (T127) |
+| `stings` | Times stung by an anemone (T127) |
+| `stingRubs` | Times the stung antenna was rubbed, once a sting (T127) |
 | `chases.<area>` | Chases begun in an area, this visit |
 | `mealsSinceMolt` | For molts in the free life |
 | `tasted.<food>` | 1 once tasted |
@@ -270,7 +272,7 @@ From doc 07, with ids for the code.
 | `card.tailflip` | The tail flip | Third tail flip |
 | `card.fear` | Fear | The first time the afraid mood ends |
 | `card.wary` | Still wary | Leaving cover while wary after a chase |
-| `card.grooming` | Grooming | The first completed grooming bout |
+| `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
 | `card.molt` | A new shell | First molt |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |
 | `card.journey` | The journey | Reaching the open sea |

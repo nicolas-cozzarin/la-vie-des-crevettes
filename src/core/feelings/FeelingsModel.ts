@@ -146,6 +146,10 @@ export class FeelingsModel {
         this.gain(amount ?? t.fear.gains.startle);
         this.waryLeft = Math.max(this.waryLeft, t.wary.afterStartle);
         return;
+      case 'sting':
+        this.gain(t.fear.gains.sting * (amount ?? 1));
+        this.waryLeft = Math.max(this.waryLeft, t.wary.afterStartle);
+        return;
       case 'engine':
         this.gain(amount ?? t.fear.gains.engine);
         return;
@@ -246,6 +250,7 @@ export class FeelingsModel {
       this.feelings.fear = Math.max(this.feelings.fear, t.chase);
     }
     if (present && threat.within8) this.feelings.fear = Math.max(this.feelings.fear, t.near);
+    if (context.sore === true) this.feelings.fear = Math.max(this.feelings.fear, t.sore);
   }
 
   private stepCuriosity(dt: number, context: FeelingsContext): void {

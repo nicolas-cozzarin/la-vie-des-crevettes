@@ -128,7 +128,7 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 
 ### One item apart: the sting
 
-Decided by the author on 2026-11-16: built, with the journal naming the animal each step was seen in (D46). Rule 2 of `CLAUDE.md` now allows it: it hurts for a few seconds and leaves no wound.
+Decided by the author on 2026-11-16: built, with the journal naming the animal each step was seen in (D46). Rule 2 of `CLAUDE.md` now allows it: it hurts for a few seconds and leaves no wound. Built on 2026-12-09 (T127).
 
 The idea is to let the player live the one experiment the journal already quotes. In the 2008 study a prawn touched on one antenna by an irritant did not just flinch. It rubbed and groomed that antenna for a long time, and far less under a local anaesthetic (BARR2008). That gap between a flinch and what follows is what researchers mean when they say pain is more than a reflex.
 
@@ -147,10 +147,10 @@ What each step rests on, checked on 2026-11-16:
 
 | Step | Source | Animal | Standing |
 |------|--------|--------|----------|
-| Touch: stung, jerks backward | CRAWFORD1992 | An anemone shrimp not yet used to its anemone | Read at second hand |
-| Rub: long grooming of the touched antenna | BARR2008 | A prawn, with an irritant, not a sting | Reference confirmed. Read the paper before release |
+| Touch: stung, jerks backward | LEVINE1980, CRAWFORD1992 | Anemone shrimp not yet used to their anemone | LEVINE1980's abstract read: unacclimated shrimps were stung. CRAWFORD1992 read at second hand for the jerk back |
+| Rub: long grooming of the touched antenna | BARR2008 | A prawn, with an irritant, not a sting | Read at second hand, as BARR2024 tells it: a tail flick, then grooming and rubbing of the treated antenna, less after a local anaesthetic |
 | Memory: keeping away from where it hurt | MAGEE2013 | Shore crab | Read |
-| Sea anemones in mangrove creeks and lagoons of this coast | None yet | | To check |
+| Sea anemones in mangrove creeks and lagoons of this coast | NEMESIS2018 | The pale anemone *Exaiptasia pallida* | Read: on rocks and mangrove roots, with records on the Pacific coast from the Gulf of California to Panama |
 
 Each step is a fact, in a shrimp, a prawn or a crab. Nobody has filmed all four in a whiteleg shrimp. The journal says only what each study saw, in the animal it used (doc 07, rule 6).
 
@@ -523,7 +523,7 @@ A player who never opens the journal still leaves knowing, in their hands, that 
 | `rightSand` | Ground kinds | One coarse sand tile | A scrape | Release 0.2 |
 | `nightEyes`, `sleep`, `farEngine`, `thinWater`, `giveWay` | Small each | A glare overlay | An engine, far | Release 0.2 |
 | `ebbRide`, `followed` | Small | None | None | Release 0.3 |
-| The sting | One sequence | An anemone, a rubbing posture | A sharp note | With its yes |
+| The sting | One sequence | An anemone, a rubbing posture | A sharp note | Built (T127). The note is the startle's |
 | Journal pages "Your body" and "What shrimp do" | Two pages | One large drawing with 15 parts, 29 small figures | None | Step 9 |
 | Level 2 | Cards only | None | None | Release 0.3 |
 | Level 3 | One scripted passage | A wall strip, an outlet, a plume, a crowd seen through mesh | Water through a gate, paddles | Release 0.3 |

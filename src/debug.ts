@@ -37,6 +37,8 @@ export interface PlayerSnapshot {
   leaving: string | null;
   /** The activity's prompt on screen, by its key, or null. */
   prompt: string | null;
+  /** In thin water, at the end of the night (doc 18, `thinWater`; T126). */
+  breathless: boolean;
   /** Where a pond is seen (D39): whether the player is in its water, and one waits at its mesh. */
   pond: { water: boolean; atMesh: boolean; moment: 'before' | 'at' | 'after' | null } | null;
 }

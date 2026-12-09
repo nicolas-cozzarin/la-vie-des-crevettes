@@ -29,6 +29,8 @@ export const CONDITIONS = [
   'premolt',
   'soft',
   'inCurrent',
+  /** In thin water: the shell's sides flutter and it will not eat (doc 18, `thinWater`; T126). */
+  'breathless',
 ] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -96,6 +98,8 @@ export interface FeelingsContext {
   threat: ThreatView | null;
   inCurrent: boolean;
   dayPhase: DayPhase | null;
+  /** In water short of oxygen (doc 18, `thinWater`). Left out, false. */
+  breathless?: boolean;
 }
 
 /** A context with nothing going on: a shrimp alone in the open, standing still. */
@@ -174,6 +178,10 @@ export interface ComfortTuning {
   rise: number;
   fall: number;
   discovery: number;
+  /** Taken from the target while breathless (doc 18, `thinWater`). */
+  breathless: number;
+  /** Given at once on leaving thin water. */
+  breatheEasy: number;
 }
 
 export interface RiseFall {

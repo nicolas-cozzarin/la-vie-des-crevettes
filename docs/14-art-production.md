@@ -409,6 +409,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `ui.paper` | 1024, tile | To paint |
 | `ui.keycap` | 96 | To paint |
 | `icon.tab.discoveries`, `.companions`, `.feel`, `.challenges`, `.achievements` | 64 | Built. A leaf, three small shrimp, an antenna tip with ripples, a spiral, a stamp ring |
+| `icon.tab.wild` | 64 | Built. Added (T126). A scatter of eight faint rings of eggs round one washed and inked, for "A wild life" |
 | `icon.tab.humans` | 64 | Built. Added (T124). A square of mesh with a green-grey wash, for "Among humans" |
 | `icon.type.taste`, `.reach`, `.watch`, `.escape`, `.meet`, `.find` | 64 | Built. Drawn with a heavier line, to read at 48 px on the small line |
 | `icon.bond.stranger`, `.familiar`, `.companion`, `.close` | 80 | Built. Two shrimp from above, closer at each stage; washed from Companion |

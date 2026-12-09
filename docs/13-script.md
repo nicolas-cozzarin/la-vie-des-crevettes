@@ -377,6 +377,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.tab.discoveries` | Discoveries | Découvertes |
 | `journal.tab.companions` | Companions | Compagnes |
 | `journal.tab.feel` | What shrimp feel | Ce que ressentent les crevettes |
+| `journal.tab.wild` | A wild life | Une vie sauvage |
 | `journal.tab.humans` | Among humans | Parmi les humains |
 | `journal.tab.challenges` | Challenges | Défis |
 | `journal.tab.achievements` | Achievements | Succès |
@@ -415,6 +416,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
 | `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
 | `fact.feel` | Shrimp, crabs and lobsters can feel pain and suffer. British law has said so since 2022. | Crevettes, crabes et homards peuvent ressentir la douleur et souffrir. La loi britannique le reconnaît depuis 2022. |
+| `fact.thinWater` | Young brown shrimp can tell when water holds too little oxygen, and move away from it. | Les jeunes crevettes brunes sentent quand l'eau manque d'oxygène, et s'en éloignent. |
 | `fact.whereMangrove` | In eight countries, half the mangrove is gone, more than a quarter of it to farm ponds. | Dans huit pays, la moitié de la mangrove a disparu, plus d'un quart pour des bassins d'élevage. |
 | `fact.inPonds` | Right now, about 230 billion shrimp are living in farm ponds. | En ce moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
 | `fact.wildVirus` | Around shrimp farms, one wild animal in five carried a shrimp virus. | Autour des élevages, un animal sauvage sur cinq portait un virus de crevette. |
@@ -422,6 +424,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.withThem` | Of all that shrimp trawls bring up, about 62% is thrown back into the sea. | De tout ce que remontent les chaluts à crevettes, environ 62 % est rejeté à la mer. |
 | `fact.howMany` | About 440 billion farmed shrimp are killed each year. No animal is killed more often. | Environ 440 milliards de crevettes d'élevage sont tuées chaque année. Aucun animal ne l'est plus souvent. |
 | `fact.oneEye` | In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner. | Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite. |
+| `fact.pondWater` | On farms, disease, water short of oxygen and crowding are among what weighs most on shrimp. | En élevage, maladies, manque d'oxygène et entassement sont parmi ce qui pèse le plus sur les crevettes. |
 
 ## Journal cards
 
@@ -464,9 +467,18 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.howMany.name` | How many | Combien |
 | `card.howMany.text` | Shrimp are the animals most often killed for food: about 440 billion farmed shrimp each year. | Les crevettes sont les animaux les plus tués pour l'alimentation : environ 440 milliards de crevettes d'élevage chaque année. |
 
+### A wild life
+
+The page "A wild life" holds the hard parts of a life in the wild, each card unlocked on the moment it belongs to, as proposed in the doc of 2026-11-28 with yes as the default (T126). It comes between "What shrimp feel" and "Among humans", once its first card unlocks. Its first card comes on leaving thin water in the lagoon. Doc 18's draft named brown and white shrimp; the text below adds when the water runs short, from TYLER2009. The titles, and the French, are proposed, for the author to confirm.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `card.thinWater.name` | Short of breath | Le souffle court |
+| `card.thinWater.text` | In shallow coastal water, oxygen can run short from the middle of the night into the morning. Young brown and white shrimp can tell when the water holds too little, and move away from it. | Dans les eaux côtières peu profondes, l'oxygène peut manquer du milieu de la nuit jusqu'au matin. Les jeunes crevettes brunes et blanches sentent quand l'eau n'en contient plus assez, et s'en éloignent. |
+
 ### Among humans
 
-The cards of the page "Among humans" (D39), copied word for word from doc 18, "Level 2". "How many", above, is on this page too. Doc 18 gives no titles but "From the sea" and "What comes up with them" (its pacing table), and no French title for the page: the others, and every French title, are proposed, for the author to confirm (T124).
+The cards of the page "Among humans" (D39), copied word for word from doc 18, "Level 2". "How many", above, is on this page too. Doc 18 gives no titles but "From the sea" and "What comes up with them" (its pacing table), and no French title for the page: the others, and every French title, are proposed, for the author to confirm (T124). "Pond water" comes on leaving thin water, just after the player has felt short of breath; its text is doc 18's said plainly, and its title is proposed (T126).
 
 | Key | English | Français |
 |-----|---------|----------|
@@ -482,6 +494,8 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.withThem.text` | Shrimp trawls bring up more than shrimp. In 2005, 62% of what they caught was thrown back into the sea. | Les chaluts à crevettes ne remontent pas que des crevettes. En 2005, 62 % de ce qu'ils prenaient était rejeté à la mer. |
 | `card.oneEye.name` | One eye | Un seul œil |
 | `card.oneEye.text` | In hatcheries worldwide, one eyestalk is usually removed from each breeding female, because her eggs then ripen sooner. Females that keep both have bred in a commercial hatchery, and their young grew as well. | Dans les écloseries du monde entier, on retire en général un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. Des femelles qui gardent les deux se sont reproduites dans une écloserie commerciale, et leurs petits ont grandi aussi bien. |
+| `card.pondWater.name` | Pond water | L'eau des bassins |
+| `card.pondWater.text` | On shrimp farms, what most affects the animals is disease, the oxygen and ammonia in the water, how many share a pond, handling, transport, and the way they are killed. | Dans les élevages de crevettes, ce qui affecte le plus les animaux : les maladies, l'oxygène et l'ammoniac dans l'eau, le nombre de crevettes par bassin, les manipulations, le transport, et la façon dont on les tue. |
 
 ## Sources shown
 
@@ -512,6 +526,9 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.BARR2024` | Barr and Elwood (2024), Animals | Barr et Elwood (2024), Animals |
 | `source.SCHAFER` | Schafer, World Scientific Conference on the Biology and Culture of Shrimps and Prawns, FAO | Schafer, conférence mondiale sur la biologie et l'élevage des crevettes, FAO |
 | `source.FINLEY2000` | Finley and MacMillan (2000), Biological Bulletin | Finley et MacMillan (2000), Biological Bulletin |
+| `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |
+| `source.WANNAMAKER2000` | Wannamaker and Rice (2000), Journal of Experimental Marine Biology and Ecology | Wannamaker et Rice (2000), Journal of Experimental Marine Biology and Ecology |
+| `source.STICKLE1989` | Stickle and others (1989), Biological Bulletin | Stickle et al. (1989), Biological Bulletin |
 
 ## Menus and settings
 

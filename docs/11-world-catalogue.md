@@ -260,9 +260,9 @@ The player comes in from the mangrove on the right and leaves for the channel on
 | F. Bright shallows | 5200, 3900, 2600, 1000 | Very shallow, strong moving light by day | Glowing plankton is thickest here at night. Challenge: graze under it |
 | G. The pass | 0, 1900, 3200, 1900 | The sand slopes down and the water cools in colour. A current starts toward the left | The fish comes from here at dawn. The way out, open after the molt |
 | H. North-west rocks | 200, 200, 2200, 1500 | Boulders with crevices between | A quiet corner. A good place for the molt |
-| I. Weed bank | 200, 3900, 2400, 1000 | Drifted seagrass blades and seaweed | Shed shells gather here |
+| I. Weed bank | 200, 3900, 2400, 1000 | Drifted seagrass blades and seaweed | Shed shells gather here. From the last quarter of the night through dawn its water runs thin: the player is breathless there and will not eat, and other shrimp leave it (doc 18, `thinWater`; T126) |
 
-The edges are in T47. Every position is in `src/data/areas/lagoon.ts`. The shed shells of zone I are drawn by the shrimp's rig, and placed as `shedShells` in the area file (T108).
+The edges are in T47. Every position is in `src/data/areas/lagoon.ts`. The shed shells of zone I are drawn by the shrimp's rig, and placed as `shedShells` in the area file (T108). Thin water is `thinWater` there: a rectangle, and the share of the night after which it is thin, 0.75 (T126).
 
 Beats: arrive by day, burrow, rest until dusk. At dusk the shoal comes out: graze with it. Night: plankton, turtle, the burrow, bonds. Dawn: the fish. Then the molt, with a companion staying close. Then the pull of the tide.
 

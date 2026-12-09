@@ -56,7 +56,7 @@ Added to the table in doc 07 if the item they support is accepted. **Read** mean
 | FOSSAT2014 | Already in doc 07 | Crayfish | Wariness after stress, for about an hour | Read at second hand on 2026-11-16, in a press release. The paper is still to read |
 | PONTES2006 | Now in doc 07, in place of the key ACTIVITY | Whiteleg shrimp | More moving and swimming in the dark. Searching the bed peaks five to seven hours into the day | Read 2026-11-16 (abstract) |
 | KREIDL1893 | Kreidl (1893). An experiment in which shrimp that had molted were given iron filings in place of sand, and then followed a magnet | A shrimp or prawn, to check which | Balance organs that hold grains of sand, replaced at each molt | Read at second hand on 2026-11-28, in a blog post with no citation: newly molted "crawfish" on iron filings put them in their statocysts and turned toward a magnet. The animal is not certain. The card names crayfish, with FINLEY2000 for the sand |
-| RENAUD1986 | Renaud (1986). Detecting and avoiding oxygen deficient sea water by brown shrimp, *Penaeus aztecus*, and white shrimp, *Penaeus setiferus*. *Journal of Experimental Marine Biology and Ecology* 98, 283 to 292 | Brown shrimp, white shrimp of the Gulf of Mexico | Shrimp sense water low in oxygen and leave it | Memory. The PDF could not be opened on 2026-11-16 |
+| RENAUD1986 | Renaud (1986). Detecting and avoiding oxygen deficient sea water by brown shrimp, *Penaeus aztecus*, and white shrimp, *Penaeus setiferus*. *Journal of Experimental Marine Biology and Ecology* 98, 283 to 292 | Brown shrimp, white shrimp of the Gulf of Mexico | Shrimp sense water low in oxygen and leave it | Read at second hand on 2026-12-09, as STICKLE1989 (doc 07) tells it; WANNAMAKER2000 found the same in juvenile brown shrimp. The PDF could not be opened on 2026-11-16 |
 | DALL1990 | Dall, Hill, Rothlisberg, Sharples (1990). The biology of the Penaeidae. *Advances in Marine Biology* 27 | The whiteleg shrimp's family | Body parts, molting, senses, burrowing, the eye | Memory. The standard reference: find a copy |
 | RP2023 | Already in doc 07 | | New from it, by way of fishcount.org.uk: about 25 trillion wild shrimp caught in 2020 (range 6.5 to 66 trillion), of which about 19 trillion of one small species | Read (at second hand) |
 | RPW2023 | McKay, McAuliffe, Waldhorn (2023). Welfare considerations for farmed shrimp. Rethink Priorities. doi.org/10.17605/OSF.IO/YAFQV | Farmed shrimp | The list of what most affects them: disease, water quality (oxygen, temperature, salinity, pH, ammonia), pollutants, stocking density, handling, transport and slaughter, eyestalk ablation. Read 2026-11-16: shrimp "are often exposed to hypoxic conditions" at night; at low oxygen they show "surface-seeking behavior"; crowding "increases vulnerability to aggression and disease"; ponds are "often lined with plastic or concrete" and "often lack shelters"; liners "likely" stop burrowing; ice slurry is the most common way of killing, after the FAO sheets | Read, the sections named |
@@ -71,7 +71,7 @@ Added to the table in doc 07 if the item they support is accepted. **Read** mean
 
 Two findings from this reading changed the design:
 
-- Shallow, plant-rich water is poorest in oxygen at the end of the night, not at midday. "Thin water" below is therefore a dawn event. A reference for this daily cycle is still to find.
+- Shallow, plant-rich water is poorest in oxygen at the end of the night, not at midday. "Thin water" below is therefore a dawn event. TYLER2009 (doc 07) found severe hypoxia in shallow coastal tributaries mostly between 2 and 10 in the morning.
 - One aquarium study in ALBALAT2022 found that whiteleg shrimp fed best at the highest of three densities. "Crowding" is therefore not offered as a fact about wild shrimp. It stays out until a source says something clear.
 
 ## True things to play
@@ -113,7 +113,7 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 | `sleep` | Burrowed by day with no key pressed for 5 s, the shrimp sleeps: antennae down, heart slow, the screen dimmer, sounds soft. Small things no longer rouse it. Any key wakes it. A shrimp that slept feels better at dusk | Crustaceans sleep, and miss it when they cannot | Ready for crayfish. RAMON2004 |
 | `notAllSame` | No new rule. The card unlocks when the player has watched two shrimp answer the same alarm differently | Individuals keep their own way of behaving | Ready for a prawn. CHAPMAN2013 |
 | `farEngine` | Once, by day, a low throb passes far away for 12 s. Nothing is seen. Every shrimp stops grazing and greeting until it has gone | Boat noise changes how prawns behave and raises signs of stress | To check. FILICIOTTO2016, the paper itself |
-| `thinWater` | At the end of the night the water in the weed bank runs thin. The sides of the shell flutter twice as fast, the shrimp rides higher, it will not eat, and the others drift out toward the pass. Leaving brings relief at once | Shrimp sense water that is low in oxygen and leave it | To check. RENAUD1986, and a source for the daily cycle |
+| `thinWater` | At the end of the night the water in the weed bank runs thin. The sides of the shell flutter twice as fast, the shrimp rides higher, it will not eat, and the others drift out toward the pass. Leaving brings relief at once | Shrimp sense water that is low in oxygen and leave it | Built (T126). WANNAMAKER2000 and STICKLE1989, which tells RENAUD1986; TYLER2009 for the daily cycle |
 | `giveWay` | When two shrimp want one patch, they touch antennae and the smaller one moves off. The player gives way to Brise and is given way to by Écume | Small conflicts are settled without a fight | To check. ALBALAT2022 mentions dominance at feeding |
 
 ### Chapters 3 to 5
@@ -245,7 +245,7 @@ For the page "What shrimp feel". Same rules as doc 07. Each is a draft until its
 | `card.sleep` | The first sleep | RAMON2004 | Crayfish sleep. At rest in one posture they are harder to rouse and their brain waves slow, and after being kept awake they rest more. | Les écrevisses dorment. Au repos dans une certaine posture, elles sont plus difficiles à réveiller et leurs ondes cérébrales ralentissent, et après avoir été tenues éveillées elles se reposent davantage. |
 | `card.notAllSame` | See `notAllSame` | CHAPMAN2013 | Rock pool prawns tested several times each kept their own ways. The active ones stayed active and the explorers went on exploring. | Des crevettes de flaques, testées plusieurs fois, gardaient chacune leur manière. Les actives restaient actives, les exploratrices continuaient d'explorer. |
 | `card.noise` | The far engine | FILICIOTTO2016, to read | Common prawns played the noise of boats for half an hour met each other less and stayed out of their shelter more. Signs of stress rose in their bodies. | Des crevettes bouquet exposées une demi-heure à des bruits de bateaux se rencontraient moins et restaient davantage hors de leur abri. Les signes de stress montaient dans leur corps. |
-| `card.thinWater` | Leaving thin water | RENAUD1986, to check | Brown shrimp and white shrimp can tell when water holds too little oxygen, and they move away from it. | Les crevettes brunes et les crevettes blanches sentent quand l'eau manque d'oxygène, et s'en éloignent. |
+| `card.thinWater` | Leaving thin water | TYLER2009, WANNAMAKER2000, STICKLE1989. Built on the page "A wild life" (T126); doc 13 has the text the game shows | Brown shrimp and white shrimp can tell when water holds too little oxygen, and they move away from it. | Les crevettes brunes et les crevettes blanches sentent quand l'eau manque d'oxygène, et s'en éloignent. |
 | `card.ebb` | Reaching the bar | CRIALES2011 | When the time came to leave for the sea, young pink shrimp were found near the surface almost only while the tide ran out. | Au moment de gagner la mer, de jeunes crevettes roses se tenaient près de la surface presque uniquement quand la marée descendait. |
 | `card.followed` | The gathering | YANO1988, to read | Before mating, a male whiteleg shrimp follows a female closely, swimming just beneath her. | Avant l'accouplement, le mâle de la crevette à pattes blanches suit la femelle de près, en nageant juste au-dessous d'elle. |
 
@@ -260,7 +260,7 @@ The author asked on 2026-11-16 to look at what wild animals live through, not on
 | Most never grow up | `fewArrive`, new (T54). The Drift begins in a cloud of larvae hatched together. Across zones B to D they thin out, one at a time, always off-screen. About a third reach the haze. Two or three settle with the player at landfall. Nothing says why | FAO gives 100,000 to 250,000 eggs a spawn, already the `eggs` item. How few grow up is not in the sheet | Proposed. The play needs no fact. A card on survival needs a source still to find |
 | Hunger | As built: patches empty as they are eaten and hunger comes back (doc 10). It never slows the shrimp (T8) | | In the game |
 | Hunters | As built: they never catch anyone. Unnamed shrimp of the shoal can go missing (D42) | | In the game |
-| Water short of oxygen at dawn | `thinWater` | RENAUD1986, not reached | To check |
+| Water short of oxygen at dawn | `thinWater` | WANNAMAKER2000, STICKLE1989, TYLER2009 | Built (T126) |
 | Disease | Not shown: a sick shrimp is gore (D41). One card on "Among humans", `card.wildVirus`, since the survey was made around farms | MACIAS2014 | Abstract read |
 | Parasites | Left out | A page on bopyrid isopods says they live in the gill chamber and usually leave a female without eggs. It does not name the whiteleg shrimp's family | To check |
 | Storms, rain that freshens a lagoon, cold | Left out | None found | To check |
@@ -290,7 +290,7 @@ Rules, on top of those of doc 07:
 - Each card unlocks on a moment the player has just lived, so the fact arrives beside its feeling.
 - The page is the last in the journal before the challenges. The game never opens it.
 - Every card is a draft until the author says yes to its text (`CLAUDE.md`, "Ask before").
-- Built in release 0.3 (T124): every card below that the story reaches, except `pondWater`, which waits for thin water. `wildVirus` and `oneEye` were released with the rest on 2026-11-28 (D48). Doc 13 holds the texts the game shows, said plainly (T125).
+- Built in release 0.3 (T124): every card below that the story reaches. `pondWater` came with thin water (T126). `wildVirus` and `oneEye` were released with the rest on 2026-11-28 (D48). Doc 13 holds the texts the game shows, said plainly (T125).
 
 | Id | Unlocks on | Source | English | Français |
 |----|-----------|--------|---------|----------|

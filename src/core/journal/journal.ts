@@ -14,6 +14,7 @@ export const JOURNAL_PAGES = [
   'discoveries',
   'companions',
   'feel',
+  'wild',
   'humans',
   'challenges',
   'achievements',
@@ -26,12 +27,18 @@ export interface JournalCursor {
   index: number;
 }
 
+/** The pages that hold cards. */
+export function isCardPage(page: JournalPage): page is 'feel' | 'wild' | 'humans' {
+  return page === 'feel' || page === 'wild' || page === 'humans';
+}
+
 /**
- * The pages the journal has now. "Among humans" does not exist until its
- * first card unlocks (doc 12, "Journal cards and what unlocks them").
+ * The pages the journal has now. "A wild life" and "Among humans" do not
+ * exist until their first card unlocks (doc 12, "Journal cards and what
+ * unlocks them"; T126).
  */
 export function journalPages(counts: Readonly<Record<JournalPage, number>>): JournalPage[] {
-  return JOURNAL_PAGES.filter((page) => page !== 'humans' || counts.humans > 0);
+  return JOURNAL_PAGES.filter((page) => (page !== 'humans' && page !== 'wild') || counts[page] > 0);
 }
 
 /**

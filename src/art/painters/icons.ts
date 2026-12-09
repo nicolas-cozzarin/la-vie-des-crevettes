@@ -337,6 +337,27 @@ const tabFeel = icon(64, 23, (pen) => {
   pen.arc(0.1, -0.15, 0.55, -1.5, 0.9, 0.7);
 });
 
+/**
+ * A wild life: a scatter of eggs, most of them only a faint ring, and one
+ * washed and inked, the one that grows up (T126).
+ */
+const tabWild = icon(64, 27, (pen) => {
+  const eggs: [number, number][] = [
+    [-0.5, -0.45],
+    [-0.05, -0.58],
+    [0.42, -0.4],
+    [-0.62, 0.05],
+    [0.55, 0.12],
+    [-0.38, 0.5],
+    [0.08, 0.56],
+    [0.48, 0.55],
+  ];
+  for (const [x, y] of eggs) pen.arc(x, y, 0.11, 0, Math.PI * 2, 0.45);
+  pen.washDisc(0, 0, 0.2, WASH.life, 0.7);
+  pen.arc(0, 0, 0.2, 0, Math.PI * 2, 1);
+  pen.dot(0.06, -0.04, 0.04);
+});
+
 /** Among humans: a square of mesh, the straight lines no shore has (D39). */
 const tabHumans = icon(64, 26, (pen) => {
   const edge = 0.58;
@@ -765,6 +786,7 @@ export const iconPainters: Record<string, Painter> = {
   'icon.tab.discoveries': tabDiscoveries,
   'icon.tab.companions': tabCompanions,
   'icon.tab.feel': tabFeel,
+  'icon.tab.wild': tabWild,
   'icon.tab.humans': tabHumans,
   'icon.tab.challenges': tabChallenges,
   'icon.tab.achievements': tabAchievements,

@@ -1,6 +1,7 @@
 import type { ThreatKind } from '../../core/gameEvents';
 import type { Obstacle } from '../../core/movement/collision';
 import type { BedDef } from '../../core/movement/openWater';
+import type { ThinWaterDef } from '../../core/world/thinWater';
 import type { AreaId, FoodKind } from '../../core/world/kinds';
 
 /**
@@ -302,6 +303,8 @@ export interface AreaDef {
   light?: LightDef;
   /** Day, dusk, night and dawn turn here (doc 02, from chapter 2). */
   dayCycle?: boolean;
+  /** Where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126). Needs `dayCycle`. */
+  thinWater?: readonly ThinWaterDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */
   sand?: boolean;
   music?: string;

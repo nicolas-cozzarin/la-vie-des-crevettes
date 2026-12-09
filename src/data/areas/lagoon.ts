@@ -294,6 +294,10 @@ export const lagoon: AreaDef = {
     { id: 'I', zone: { x: 200, y: 3900, w: 2400, h: 1000 } },
   ],
 
+  // Zone I, the weed bank: still and thick with weed, its water runs thin from
+  // the last quarter of the night until the day (doc 18, `thinWater`; T126).
+  thinWater: [{ zone: { x: 200, y: 3900, w: 2400, h: 1000 }, nightFrom: 0.75 }],
+
   // Zone I, the weed bank: shed shells gather here (T108).
   shedShells: [
     { id: 'shell.1', x: 800, y: 4250, heading: 0.6 },

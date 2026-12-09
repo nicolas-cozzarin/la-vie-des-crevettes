@@ -57,6 +57,11 @@ export interface RigFeel {
   scratch?: boolean;
   /** In a current: the way the water runs, which antennae and tail fan lean toward (doc 10, `inCurrent`). */
   downstream?: number | null;
+  /**
+   * In thin water: the sides of the shell flutter, the swimmerets beat and the
+   * shrimp rides higher off the bed (doc 18, `thinWater`; T126).
+   */
+  breathless?: boolean;
 }
 
 /** The expression as the rig holds it: `fan` always a number, and how firmly it is held. */
@@ -101,6 +106,13 @@ const ANTENNA_STEP = 1 / 120;
 const ANTENNA_BEND = 0.42;
 /** Radians. In a current, antennae and tail fan lean this far downstream at most (doc 10, `inCurrent`). */
 const STREAM_LEAN = 25 * (Math.PI / 180);
+/**
+ * Breathless (doc 18, `thinWater`): how much higher the shrimp rides, in the
+ * units of `RigPose.height`; how often the sides of the shell flutter, per
+ * second, and by how much they swell across; and the least beat of the
+ * swimmerets, as a share of swimming.
+ */
+const BREATHLESS = { lift: 0.3, rate: 2.6, swell: 0.045, beat: 0.45, ease: 0.5 };
 
 /** Where the five pairs of walking legs leave the body, in BL ahead of the abdomen. */
 const LEG_ROOTS = [0.07, 0.115, 0.16, 0.205, 0.25];
@@ -153,6 +165,9 @@ export class ShrimpRig {
   private clock = 0;
   private gait = 0;
   private flutter = 0;
+  /** 0 to 1: how breathless the body shows (`RigFeel.breathless`). */
+  private pant = 0;
+  private pantPhase = 0;
   /** 0 walking, 1 swimming. */
   private swim = 0;
   /** 0 legs out, 1 legs tucked under the body. */
@@ -282,7 +297,13 @@ export class ShrimpRig {
   update(dt: number, motionPose: RigPose, feel?: RigFeel): void {
     this.feel(dt, feel);
     const e = this.shown;
-    const pose = this.lean(motionPose);
+    this.pant += ((feel?.breathless === true ? 1 : 0) - this.pant) * approach(dt, BREATHLESS.ease);
+    this.pantPhase += TAU * dt * BREATHLESS.rate;
+    const leaning = this.lean(motionPose);
+    const pose =
+      this.pant > 0.001
+        ? { ...leaning, height: leaning.height + BREATHLESS.lift * this.pant }
+        : leaning;
     const speed = Math.hypot(pose.vx, pose.vy);
     const darting = pose.mode === 'dart';
     const gliding = pose.mode === 'glide';
@@ -306,7 +327,7 @@ export class ShrimpRig {
     this.spread += (spreadTarget - this.spread) * approach(dt, 0.12);
 
     this.gait += (speed / (0.4 * this.bodyLengthPx)) * TAU * dt;
-    this.flutter += TAU * dt * lerp(1.1, 8.5, this.swim);
+    this.flutter += TAU * dt * lerp(1.1, 8.5, Math.max(this.swim, BREATHLESS.beat * this.pant));
 
     // Rising off the bed brings the shrimp a little closer to the eye.
     const bl = this.bodyLengthPx * this.growth * (1 + 0.05 * Math.min(pose.height, 1.6));
@@ -396,7 +417,12 @@ export class ShrimpRig {
   /** Carapace, abdomen and tail fan. The abdomen follows the head like a chain. */
   private placeBody(dt: number, pose: RigPose, bl: number, scale: number): void {
     const heading = pose.heading;
-    this.carapace.setPosition(pose.x, pose.y).setRotation(heading).setScale(scale);
+    // Breathless, the sides of the shell flutter: the carapace swells a little across.
+    const swell = 1 + BREATHLESS.swell * this.pant * Math.sin(this.pantPhase);
+    this.carapace
+      .setPosition(pose.x, pose.y)
+      .setRotation(heading)
+      .setScale(scale, scale * swell);
 
     // Seen from above, a tail flip folds the abdomen under the body and shortens it.
     const stretch = (1 - 0.42 * this.fold) * (1 - 0.08 * this.shown.tuck);
@@ -593,9 +619,11 @@ export class ShrimpRig {
 
   /** Five pairs of swimmerets under the abdomen, beating in a wave from front to back. */
   private drawSwimmerets(bl: number, stroke: number): void {
-    const strength = lerp(0.16, 1, this.swim) * (1 - this.fold);
+    // Breathless, they beat as if hovering, though the shrimp stands.
+    const beating = Math.max(this.swim, BREATHLESS.beat * this.pant);
+    const strength = lerp(0.16, 1, beating) * (1 - this.fold);
     const width = 2.6 * stroke;
-    const alpha = lerp(0.4, 0.7, this.swim);
+    const alpha = lerp(0.4, 0.7, beating);
 
     for (let index = 0; index < 5; index++) {
       const angle = this.angles[index] as number;

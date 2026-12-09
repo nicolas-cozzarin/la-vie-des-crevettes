@@ -377,6 +377,13 @@ export const FEAR = {
   freezeAfter: 1,
 };
 
+/**
+ * Thin water (doc 18, `thinWater`; T126). Other shrimp in it make for a point
+ * this many BL beyond its nearest open edge: more than `NPC.travel.arrive`,
+ * so that even one at the edge sets off.
+ */
+export const THIN_WATER = { wayOut: 5 };
+
 /** Comfort follows a target made from the other feelings. */
 export const COMFORT = {
   base: 0.35,
@@ -389,6 +396,9 @@ export const COMFORT = {
   rise: 8,
   fall: 2,
   discovery: 0.1,
+  /** Thin water lowers the target, and leaving it gives comfort back at once (doc 18, `thinWater`). */
+  breathless: 0.2,
+  breatheEasy: 0.15,
 };
 
 /** Curiosity, and how things are found. */

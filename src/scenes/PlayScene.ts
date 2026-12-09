@@ -27,7 +27,8 @@ import type { DayPhase } from '../core/feelings/types';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { CHALLENGE_TARGETS } from '../data/challenges';
 import { FOOD_KINDS, type FoodKind } from '../core/world/kinds';
-import { inRect, ZoneTracker } from '../core/world/zones';
+import { inThin, thinPlaces } from '../core/world/thinWater';
+import { inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { lifeAfter, newLife, type Life } from '../core/progress/life';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
 import { ACTIONS } from '../core/input/actions';
@@ -185,6 +186,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private discovery!: DiscoveryTracker;
   private things: Discoverable[] = [];
   private pull: Pull = { value: 0, target: null };
+  /** Where the water is thin now, and whether the player is in it (doc 18, `thinWater`; T126). */
+  private thin: Rect[] = [];
+  private breathless = false;
   private presenter!: MoodPresenter;
   private audio!: AudioDirector;
 
@@ -325,6 +329,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       ? new SandLid(this, area.ground, this.bodyLengthPx, DEPTH.bedAnimals + 1)
       : null;
     this.calmTucked = 0;
+    this.thin = [];
+    this.breathless = false;
     this.lastFlip = -Infinity;
     this.restingToDusk = false;
     this.restBegunNow = false;
@@ -547,6 +553,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       narration: this.narrator?.showing ?? null,
       leaving: this.leavingTo,
       prompt: this.promptNow,
+      breathless: this.feelings.has('breathless'),
       pond: this.pond
         ? {
             water: this.inPondWater,
@@ -884,9 +891,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     return this.pond?.tainted(this.motion.x, this.motion.y) ?? false;
   }
 
-  /** The food the player may graze: none while in the pond's water (doc 18, "Level 3"). */
+  /**
+   * The food the player may graze: none while in the pond's water (doc 18,
+   * "Level 3"), or in thin water (doc 18, `thinWater`).
+   */
   private get edible(): FoodPatch[] {
-    return this.inPondWater ? [] : this.patches;
+    return this.inPondWater || this.breathless ? [] : this.patches;
   }
 
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
@@ -1135,6 +1145,24 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     }
   }
 
+  /**
+   * Thin water at the end of the night (doc 18, `thinWater`; T126). Swimming
+   * out of it while it is still thin brings comfort back at once, a warm
+   * note, and its cards. Thin water that the day ends brings nothing.
+   */
+  private stepThinWater(): void {
+    const day = this.day;
+    this.thin = day ? thinPlaces(this.area.thinWater ?? [], day.phase, day.along) : [];
+    this.shoal.thin = this.thin;
+    const now = inThin(this.thin, this.motion.x, this.motion.y);
+    if (this.breathless && !now && this.thin.length > 0) {
+      this.feelings.breatheEasy();
+      this.audio.breatheEasy();
+      this.keeper.count('thinWaterLeft');
+    }
+    this.breathless = now;
+  }
+
   /** One step of the feelings, in the same loop as the motion (doc 15, "One clock"). */
   private stepFeelings(dt: number, moving: boolean): void {
     const { x, y } = this.motion;
@@ -1161,6 +1189,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       threat: this.threats.view(x, y, true),
       inCurrent: inCurrent(this.area.currents ?? [], x, y),
       dayPhase: this.day?.phase ?? null,
+      breathless: this.breathless,
     };
     this.report(this.feelings.step(dt, context));
   }
@@ -1334,6 +1363,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const drawn = this.dayNight;
     if (!day || !drawn) return;
     this.shoal.dayPhase = day.phase;
+    this.stepThinWater();
     // Calm, tucked or dug in, for "Rest until dusk".
     const calm = this.activity.tucked && this.feelings.values.fear < REST.fear;
     this.calmTucked = calm ? this.calmTucked + frame : 0;
@@ -1582,6 +1612,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       arch: this.molting.molt.arch,
       scratch: this.molting.molt.scratching,
       downstream: has('inCurrent') ? this.downstream() : null,
+      breathless: has('breathless'),
     };
   }
 

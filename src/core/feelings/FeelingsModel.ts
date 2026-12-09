@@ -154,6 +154,11 @@ export class FeelingsModel {
     }
   }
 
+  /** Out of thin water: comfort comes back at once (doc 18, `thinWater`). */
+  breatheEasy(): void {
+    this.feelings.comfort = clamp(this.feelings.comfort + this.tuning.comfort.breatheEasy);
+  }
+
   /** Eating takes hunger away, a little on every step of a graze. */
   eat(hungerRemoved: number): void {
     this.feelings.hunger = clamp(this.feelings.hunger - hungerRemoved);
@@ -271,7 +276,8 @@ export class FeelingsModel {
         t.company * f.company +
         t.settled * settled +
         light -
-        t.fear * f.fear,
+        t.fear * f.fear -
+        (context.breathless === true ? t.breathless : 0),
     );
     f.comfort = clamp(follow(f.comfort, target, dt, t.rise, t.fall));
   }
@@ -303,6 +309,7 @@ export class FeelingsModel {
     set('wary', this.waryLeft > 0);
     set('soft', this.softLeft > 0);
     set('inCurrent', context.inCurrent);
+    set('breathless', context.breathless === true);
   }
 
   /** Seconds of wariness left. For the screen, which fades the afraid edges over it. */

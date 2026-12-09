@@ -171,6 +171,22 @@ describe('comfort', () => {
     feelings.stimulus('discovery');
     expect(feelings.values.comfort).toBeCloseTo(0.6);
   });
+
+  it('in thin water, aims 0.2 lower and the shrimp is breathless; leaving gives 0.15 back at once (T126)', () => {
+    const feelings = model({ comfort: 0.6, hunger: 0 });
+    const beside = model({ comfort: 0.6, hunger: 0 });
+    run(feelings, 20, { breathless: true });
+    run(beside, 20);
+    expect(feelings.has('breathless')).toBe(true);
+    expect(beside.has('breathless')).toBe(false);
+    // The same target as in good water, less 0.2.
+    expect(beside.values.comfort - feelings.values.comfort).toBeCloseTo(0.2, 2);
+    const before = feelings.values.comfort;
+    feelings.breatheEasy();
+    expect(feelings.values.comfort - before).toBeCloseTo(0.15, 5);
+    run(feelings, 1 / 30);
+    expect(feelings.has('breathless')).toBe(false);
+  });
 });
 
 describe('curiosity', () => {

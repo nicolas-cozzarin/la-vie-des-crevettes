@@ -786,9 +786,7 @@ test.describe('the heart and the gut (doc 18, `pulse` and `gutLine`; T128)', () 
     expect(before.pulse).toBeLessThan(1.6);
     expect(before.gut).toBeGreaterThan(0);
     expect(before.gut).toBeLessThanOrEqual(1);
-    expect(await page.evaluate(() => window.__lvdc?.audio()?.heard ?? [])).not.toContain(
-      'heartbeat',
-    );
+    expect(await page.evaluate(() => window.__lvdc?.audio()?.heartbeats)).toBe(0);
 
     // Watch the heart on every frame from here: the held beat is short.
     await page.evaluate(() => {
@@ -823,8 +821,7 @@ test.describe('the heart and the gut (doc 18, `pulse` and `gutLine`; T128)', () 
       )
       .toBe('raced');
     // Racing, the heart is heard; at rest it was not (T128).
-    const heard = await page.evaluate(() => window.__lvdc?.audio()?.heard ?? []);
-    expect(heard).toContain('heartbeat');
+    expect(await page.evaluate(() => window.__lvdc?.audio()?.heartbeats ?? 0)).toBeGreaterThan(0);
     expect(errors).toEqual([]);
   });
 });

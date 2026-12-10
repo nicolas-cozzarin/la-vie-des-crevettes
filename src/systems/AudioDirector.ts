@@ -39,8 +39,13 @@ export interface AudioSnapshot {
   mix: MixLevels;
   /** The caption on screen, by its key, or null. None shows with captions off. */
   caption: string | null;
-  /** The last sounds asked for, oldest first, whether or not they have a file yet. */
+  /**
+   * The last sounds asked for, oldest first, whether or not they have a file
+   * yet. Heartbeats are counted apart: they come too often to keep here.
+   */
   heard: string[];
+  /** Heartbeats asked for so far (doc 18, `pulse`; T128). */
+  heartbeats: number;
 }
 
 /**
@@ -56,6 +61,7 @@ export class AudioDirector {
   private readonly heard: string[] = [];
   private bellLeft = -1;
   private paused = false;
+  private heartbeats = 0;
 
   constructor(
     scene: Phaser.Scene,
@@ -148,7 +154,10 @@ export class AudioDirector {
    * beats fast (doc 18, `pulse`; T128).
    */
   heartbeat(rate: number): void {
-    if (rate >= SOUND.heart.from) this.play('heartbeat');
+    if (rate < SOUND.heart.from) return;
+    // Not kept with the last sounds: a racing heart would push every other one out.
+    this.heartbeats += 1;
+    app.sound.play('heartbeat');
   }
 
   /** A companion takes fright and the player feels it: only a caption (doc 10, "Alarm"). */
@@ -162,6 +171,7 @@ export class AudioDirector {
       mix: { ...this.mix.levels },
       caption: app.settings.captions ? (this.captions.showing?.key ?? null) : null,
       heard: [...this.heard],
+      heartbeats: this.heartbeats,
     };
   }
 

@@ -51,8 +51,8 @@ export interface RigLook {
   leftAntennaFactor: number;
   /** 0 to 1. How pale the tail fan is. 0.8 for Nacre. */
   fanPale: number;
-  /** 1, or more for Écume's darker gut line. */
-  gutAlpha: number;
+  /** Two dark dots at the base of the tail fan: Écume's mark (T55). */
+  fanDots: boolean;
   /** 1.15 for a juvenile, else 1. */
   eyeScale: number;
   /** 1, or 0.85 while the new shell is soft. */
@@ -66,7 +66,7 @@ export const DEFAULT_LOOK: RigLook = {
   antennaLength: 1.0,
   leftAntennaFactor: 1,
   fanPale: 0,
-  gutAlpha: 1,
+  fanDots: false,
   eyeScale: 1.15,
   alpha: 1,
   tint: 0xffffff,

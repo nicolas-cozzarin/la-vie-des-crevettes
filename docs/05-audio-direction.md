@@ -67,6 +67,7 @@ All small and soft.
 | Fish charge | A fast rush passing |
 | Cornered | Sound drops out, then returns slowly |
 | Relief | A falling, settling tone |
+| Heartbeat | Two soft low thumps on each beat, heard only while the heart beats fast: wary, afraid, or racing after a fright. Made by code, not a file (doc 18, `pulse`; T128) |
 | Menus | Paper, soft taps |
 
 ## Levels

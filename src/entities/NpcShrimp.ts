@@ -3,12 +3,25 @@ import { MOOD_EXPRESSIONS, withConditions, type RigLook } from '../art/expressio
 import { Activity, type OtherShrimp } from '../core/activity/Activity';
 import type { FoodPatch } from '../core/food/FoodPatch';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
+import { gutFullness } from '../core/feelings/gut';
+import { Pulse } from '../core/feelings/Pulse';
 import type { FeelingsContext } from '../core/feelings/types';
 import { rotateToward } from '../core/movement/angles';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
 import type { MoltEvent, MoltStage } from '../core/molt/Molt';
 import { NpcMind, type NpcIntent, type NpcWorld } from '../core/npc/NpcMind';
-import { BURROW, FEELINGS, GRAZE, GREET, HIDE, MOLT, MOOD, MOTION } from '../data/tuning';
+import {
+  BURROW,
+  FEELINGS,
+  GRAZE,
+  GREET,
+  GUT,
+  HIDE,
+  MOLT,
+  MOOD,
+  MOTION,
+  PULSE,
+} from '../data/tuning';
 import type { CoverHandle } from '../systems/AreaLoader';
 import { Molting } from '../systems/Molting';
 import { SandLid } from './SandLid';
@@ -34,6 +47,8 @@ export class NpcShrimp {
   readonly feelings: FeelingsModel;
   readonly activity: Activity<CoverHandle, FoodPatch>;
   readonly rig: ShrimpRig;
+  /** Its heart, seen through the shell from close by (doc 18, `pulse`). */
+  readonly pulse = new Pulse(PULSE);
   intent: NpcIntent | null = null;
   /** Grazing with the mouth on the food on the last step. */
   eating = false;
@@ -198,8 +213,17 @@ export class NpcShrimp {
     }
   }
 
-  /** Draws it, or hides it when it is out of sight. `lift` brightens it. */
-  draw(dt: number, visible: boolean, lift: number, target: { x: number; y: number } | null): void {
+  /**
+   * Draws it, or hides it when it is out of sight. `lift` brightens it.
+   * `heart` is 0 to 1: how much its heart can be seen from the player.
+   */
+  draw(
+    dt: number,
+    visible: boolean,
+    lift: number,
+    target: { x: number; y: number } | null,
+    heart = 0,
+  ): void {
     this.rig.setVisible(visible);
     this.molting?.draw(dt);
     if (!visible) {
@@ -211,6 +235,7 @@ export class NpcShrimp {
     const greeting = this.activity.name === 'greeting';
     const mood = greeting ? 'social' : feelings.mood;
     const molt = this.molting?.molt;
+    this.pulse.step(dt, { mood: feelings.mood, wary: has('wary'), startled: has('startled') });
     this.rig.setLift(lift);
     this.rig.setAlpha(molt?.stage === 'soft' ? MOLT.softAlpha : 1);
     this.rig.update(dt, this.motion, {
@@ -223,6 +248,8 @@ export class NpcShrimp {
       grooming: this.intent?.grooming === true,
       arch: molt?.arch ?? 0,
       scratch: molt?.scratching ?? false,
+      pulse: { swell: this.pulse.swell, shown: heart },
+      gut: gutFullness(feelings.values.hunger, GUT),
     });
     this.lid?.update(this.motion.x, this.motion.y, this.motion.heading, this.activity.burrowDepth);
   }

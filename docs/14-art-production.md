@@ -118,6 +118,9 @@ One rig draws the player, every companion and every stage.
 | `shrimp.uropod` | One blade of the tail fan, used four times | Front |
 | `shrimp.scale` | The flat blade beside each eye | Base |
 | `shrimp.eye` | A stalked eye | Base of the stalk |
+| `shrimp.heart` | The heart: a soft white oval, tinted dark and shown at 35%, swelling on each beat (doc 18, `pulse`) | Centre |
+| `shrimp.gut` | One plate's length of the gut, white, to both ends. Six laid end to end, tinted grey to dark brown by how full the gut is (doc 18, `gutLine`) | Front end |
+| `shrimp.dot` | A small soft white dot, tinted dark: Écume's two at the base of her tail fan (T55) | Centre |
 | Lines | Antennae, antennules, legs, swimmerets | Drawn each frame by the rig |
 
 Proportions are in `SHRIMP` and `PARTS` in `src/art/shrimpParts.ts`, in body lengths.
@@ -153,7 +156,7 @@ export interface RigLook {
   antennaLength: number;        // BL. Juvenile 1.0, sub-adult 1.25, adult 1.5
   leftAntennaFactor: number;    // 1, or 0.67 for Brise
   fanPale: number;              // 0, or 0.8 for Nacre: how far the tail fan is washed toward white
-  gutAlpha: number;             // darker for Écume
+  fanDots: boolean;             // two dark dots at the base of the tail fan, for Écume
   eyeScale: number;             // 1.15 for a juvenile, else 1
   alpha: number;                // 1, or 0.85 while soft
 }
@@ -253,6 +256,9 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | Name | Size | Status |
 |------|------|--------|
 | `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built |
+| `shrimp.heart` | 38 by 32 | Built |
+| `shrimp.gut` | 36 by 26 | Built |
+| `shrimp.dot` | 29 | Built |
 | `shadow.soft` | 128 | Built |
 | `fx.vignette` | 480 by 270 | Built |
 | `fx.grain` | 256, tile | Built |

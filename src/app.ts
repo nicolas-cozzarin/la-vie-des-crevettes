@@ -8,7 +8,7 @@ import { openBrowserStore } from './platform/browserStore';
 import { readLayoutMap } from './platform/keyboardLayout';
 import { KeyboardSource } from './platform/KeyboardSource';
 import { SoundOut } from './platform/SoundOut';
-import { SOUND_FILES } from './data/sounds';
+import { MADE_SOUNDS, SOUND_FILES } from './data/sounds';
 import { SOUND } from './data/tuning';
 
 /**
@@ -49,7 +49,12 @@ class App {
     });
     this.keyboard.attach();
 
-    this.sound = new SoundOut((name) => SOUND_FILES[name] ?? null, SOUND, this.current.volume);
+    this.sound = new SoundOut(
+      (name) => SOUND_FILES[name] ?? null,
+      SOUND,
+      this.current.volume,
+      (name) => MADE_SOUNDS[name] ?? null,
+    );
     this.sound.attach();
 
     void readLayoutMap().then((layout) => {

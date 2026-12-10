@@ -133,3 +133,66 @@ export function partOriginX(part: PartDef): number {
 export function eyeOriginX(): number {
   return PART_MARGIN_PX / EYE.sizePx;
 }
+
+/**
+ * Marks drawn over the body, painted white for the rig to tint: the heart
+ * and the gut seen through the shell (doc 18, `pulse` and `gutLine`), and a
+ * dot for Écume's two at the base of her tail fan (T55). Sizes in BL.
+ */
+export const MARKS = {
+  /**
+   * A soft oval under the back of the carapace, `ahead` of where the abdomen
+   * begins: its colour, its strength, and how much it swells on a beat.
+   */
+  heart: {
+    name: 'shrimp.heart',
+    length: 0.05,
+    width: 0.032,
+    ahead: 0.045,
+    color: [48, 54, 60],
+    alpha: 0.35,
+    swell: 0.25,
+  },
+  /**
+   * One segment's length of the gut. It runs to both ends of its image, so
+   * that six laid end to end make one line. Attached at its front end. Clear
+   * grey and thin when empty, dark brown and thicker when full (GAMBERONI2026).
+   */
+  gut: {
+    name: 'shrimp.gut',
+    length: 0.1,
+    width: 0.016,
+    empty: [62, 72, 80],
+    full: [74, 54, 36],
+    alpha: [0.22, 0.78],
+    thick: [0.7, 1.3],
+  },
+  /** A dark dot. Écume's two sit `back` behind the base of the tail fan, `side` to each side. */
+  dot: {
+    name: 'shrimp.dot',
+    size: 0.024,
+    back: 0.03,
+    side: 0.019,
+    color: [34, 38, 44],
+    alpha: 0.9,
+  },
+} as const;
+
+/** The gut's colour and strength when it is this full, 0 to 1. */
+export function gutLook(full: number): {
+  color: [number, number, number];
+  alpha: number;
+  thick: number;
+} {
+  const g = MARKS.gut;
+  const mix = (a: number, b: number): number => a + (b - a) * full;
+  return {
+    color: [
+      Math.round(mix(g.empty[0], g.full[0])),
+      Math.round(mix(g.empty[1], g.full[1])),
+      Math.round(mix(g.empty[2], g.full[2])),
+    ],
+    alpha: mix(g.alpha[0], g.alpha[1]),
+    thick: mix(g.thick[0], g.thick[1]),
+  };
+}

@@ -489,6 +489,35 @@ export const MOOD = {
   screen: 0.5,
 };
 
+/**
+ * The heart, seen through the shell (doc 18, `pulse`; T128). Beats per
+ * second by mood; social is calm's. At a fright the next beat comes late,
+ * then the rate races and eases back (SCHAPKER2002).
+ */
+export const PULSE = {
+  rates: {
+    asleep: 0.6,
+    content: 1.0,
+    calm: 1.2,
+    social: 1.2,
+    hungry: 1.3,
+    curious: 1.5,
+    wary: 1.8,
+    afraid: 2.4,
+  },
+  late: 0.6,
+  race: 1.6,
+  easeBack: 6,
+  follow: 1.5,
+  swell: 0.25,
+  /** BL. Another shrimp's heart shows within `seen`, fading out over `fade` beyond it. */
+  seen: 2,
+  fade: 0.5,
+};
+
+/** The gut line (doc 18, `gutLine`; T55, T128): full at `full` hunger or less, empty from `empty`. */
+export const GUT = { full: 0.25, empty: 0.85 };
+
 /** The feelings tuning in one object, as `FeelingsModel` takes it. */
 export const FEELINGS = {
   hunger: HUNGER,
@@ -1059,4 +1088,18 @@ export const SOUND = {
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */
   loopEase: 0.15,
   caption: { least: 2, fade: 0.3 },
+  /**
+   * The heartbeat (doc 18, `pulse`; T128): heard on each beat once the heart
+   * beats `from` times a second or more, as when wary, afraid, or racing after
+   * a fright. Two soft low thumps, made by code (`src/core/audio/heartbeat.ts`).
+   */
+  heart: {
+    from: 1.8,
+    length: 0.5,
+    thumps: [
+      { at: 0, hz: 58, level: 0.55, decay: 0.06 },
+      { at: 0.17, hz: 50, level: 0.35, decay: 0.07 },
+    ],
+    octave: 0.4,
+  },
 };

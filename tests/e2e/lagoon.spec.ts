@@ -161,6 +161,13 @@ test.describe('day and night', () => {
     expect(progress?.stats.nightMeals).toBe(1);
     expect(progress?.stats.glowMeals).toBe(1);
     expect(progress?.challenges['c2.glow']).toBe(1);
+    // The gut filled on the way: its card comes, and the narrator says it short (T128).
+    expect(progress?.stats.gutFull).toBe(1);
+    expect(progress?.cards).toContain('gut');
+    expect((await player(page))?.gut).toBe(1);
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'fact.gut', null, {
+      timeout: 30_000,
+    });
     expect(errors).toEqual([]);
   });
 });

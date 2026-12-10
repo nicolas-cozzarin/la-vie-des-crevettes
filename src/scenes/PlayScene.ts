@@ -7,6 +7,8 @@ import { Bonds } from '../core/bonds/Bonds';
 import { EventBus } from '../core/events';
 import { FoodPatch } from '../core/food/FoodPatch';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
+import { gutFullness } from '../core/feelings/gut';
+import { Pulse } from '../core/feelings/Pulse';
 import { MOODS, type Mood } from '../core/feelings/mood';
 import type { FeelingsContext } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
@@ -57,6 +59,7 @@ import {
   FRAME,
   GRAZE,
   GREET,
+  GUT,
   HIDE,
   HUNGER,
   LOSSES,
@@ -65,6 +68,7 @@ import {
   MOOD_SCREEN,
   MOTION,
   NPC,
+  PULSE,
   REST,
   SAVE,
   SEA,
@@ -189,6 +193,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   private bus!: EventBus<GameEvents>;
   private feelings!: FeelingsModel;
+  /** The heart, seen through the shell (doc 18, `pulse`). */
+  private readonly pulse = new Pulse(PULSE);
   private discovery!: DiscoveryTracker;
   private things: Discoverable[] = [];
   private pull: Pull = { value: 0, target: null };
@@ -207,6 +213,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** The patch of the meal under way, once the mouth is on it, and whether it is a first taste. */
   private meal: { food: FoodPatch; first: boolean } | null = null;
   private wiggleLeft = 0;
+  /** The gut was full on the last frame (doc 18, `gutLine`). */
+  private gutWasFull = false;
   /** The player's favourite food, chosen at random for each life (T35). */
   private favourite: FoodKind = 'algaeFilm';
   /** The prompt showing now. How many times each has shown is kept in the life. */
@@ -576,6 +584,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       prompt: this.promptNow,
       breathless: this.feelings.has('breathless'),
       sting: this.stung.phase,
+      pulse: this.pulse.beatsPerSecond,
+      gut: gutFullness(this.feelings.values.hunger, GUT),
       pond: this.pond
         ? {
             water: this.inPondWater,
@@ -845,6 +855,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.molting.draw(frame);
     this.rig.setGrowth(this.molting.growth);
     this.rig.setAlpha(this.feelings.has('soft') ? MOLT.softAlpha : 1);
+    const beats = this.pulse.step(frame, {
+      mood: this.feelings.mood,
+      wary: this.feelings.has('wary'),
+      startled: this.feelings.has('startled'),
+    });
+    if (beats > 0) this.audio.heartbeat(this.pulse.beatsPerSecond);
     this.rig.update(frame, this.motion, this.feel(eating));
     this.lid?.update(this.motion.x, this.motion.y, this.motion.heading, this.activity.burrowDepth);
     const lift = this.feelings.mood === 'social' ? MOOD_SCREEN.socialLift : 0;
@@ -1016,6 +1032,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       const dusk = this.day?.phase === 'dusk' && food.kind === 'sandFilm';
       this.feelings.eat(food.graze(dt) * (dusk ? DAY.effects.duskFilm : 1));
     }
+    // The gut fills while grazing: its card comes the first time (T128).
+    const gutFull = this.feelings.values.hunger <= GUT.full;
+    if (gutFull && !this.gutWasFull && food && eating) this.keeper.count('gutFull');
+    this.gutWasFull = gutFull;
     if (before === 'grazing' && this.activity.name !== 'grazing' && this.meal) {
       const night = this.day?.phase === 'night';
       this.bus.emit('food:eaten', {
@@ -1684,6 +1704,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       breathless: has('breathless'),
       rubbing: this.stung.rubbing(this.steering) ? this.stung.side : null,
       sore: this.stung.phase === 'sore' ? this.stung.side : null,
+      pulse: { swell: this.pulse.swell, shown: 1 },
+      gut: gutFullness(feelings.values.hunger, GUT),
     };
   }
 

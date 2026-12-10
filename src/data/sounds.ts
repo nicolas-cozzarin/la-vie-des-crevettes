@@ -1,4 +1,6 @@
+import { heartbeatSamples } from '../core/audio/heartbeat';
 import type { AmbienceName, MusicName, SoundName } from '../core/audio/sounds';
+import { SOUND } from './tuning';
 import type { AreaId } from '../core/world/kinds';
 
 /**
@@ -8,6 +10,14 @@ import type { AreaId } from '../core/world/kinds';
  * in `CREDITS.md`. A name not listed here plays nothing and asks for no file.
  */
 export const SOUND_FILES: Partial<Record<SoundName, string>> = {};
+
+/**
+ * Sounds made by code instead of a file: the samples at a sample rate. Made
+ * here, they need no file and no credit.
+ */
+export const MADE_SOUNDS: Partial<Record<SoundName, (sampleRate: number) => Float32Array>> = {
+  heartbeat: (sampleRate) => heartbeatSamples(sampleRate, SOUND.heart),
+};
 
 /** Each area's calm track and ambience bed (doc 05, "Ambience"). Null: none yet. */
 export const AREA_SOUND: Record<

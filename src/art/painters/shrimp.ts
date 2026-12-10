@@ -1,6 +1,14 @@
 import { seededRandom } from '../../core/random';
 import { rgba, sampleProfile, speckle, traceSymmetric, type Painter, type Rgb } from '../paint';
-import { EYE, PARTS, PART_MARGIN_PX, PART_PX_PER_BL, partSize, type PartDef } from '../shrimpParts';
+import {
+  EYE,
+  MARKS,
+  PARTS,
+  PART_MARGIN_PX,
+  PART_PX_PER_BL,
+  partSize,
+  type PartDef,
+} from '../shrimpParts';
 
 /**
  * A living whiteleg shrimp is translucent grey-white to pale blue-grey.
@@ -9,7 +17,6 @@ import { EYE, PARTS, PART_MARGIN_PX, PART_PX_PER_BL, partSize, type PartDef } fr
 const BODY_LIGHT: Rgb = [233, 239, 241];
 const BODY_EDGE: Rgb = [168, 187, 199];
 const LINE: Rgb = [86, 107, 124];
-const GUT: Rgb = [58, 68, 76];
 const ORGAN: Rgb = [92, 100, 96];
 const FAN_TIP: Rgb = [104, 126, 146];
 
@@ -108,7 +115,6 @@ const carapace = painterFor(PARTS.carapace, (ctx, width, height) => {
 
 const segment = painterFor(PARTS.segment, (ctx, width, height) => {
   const part = PARTS.segment;
-  const mid = height / 2;
   const random = seededRandom(47);
   wash(ctx, part, height, 0.86);
 
@@ -116,13 +122,8 @@ const segment = painterFor(PARTS.segment, (ctx, width, height) => {
   tracePart(ctx, part, height);
   ctx.clip();
 
-  // The gut shows as a faint dark thread along the back.
-  ctx.strokeStyle = rgba(GUT, 0.36);
-  ctx.lineWidth = 2.4;
-  ctx.beginPath();
-  ctx.moveTo(0, mid);
-  ctx.lineTo(width, mid);
-  ctx.stroke();
+  // The gut is not painted here: the rig lays `shrimp.gut` over the plates,
+  // dark when full and clear when empty (doc 18, `gutLine`).
 
   speckle(
     ctx,
@@ -215,6 +216,75 @@ const eye: Painter = {
   },
 };
 
+const WHITE: Rgb = [255, 255, 255];
+
+/** The heart: a soft white oval, tinted dark by the rig and shown at 35% (doc 18, `pulse`). */
+const heart: Painter = {
+  width: Math.round(MARKS.heart.length * PX) + 2 * M,
+  height: Math.round(MARKS.heart.width * PX) + 2 * M,
+  paint(ctx, width, height) {
+    const rx = (MARKS.heart.length * PX) / 2;
+    const ry = (MARKS.heart.width * PX) / 2;
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(1, ry / rx);
+    const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, rx * 1.25);
+    fill.addColorStop(0, rgba(WHITE, 1));
+    fill.addColorStop(0.55, rgba(WHITE, 0.85));
+    fill.addColorStop(1, rgba(WHITE, 0));
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(0, 0, rx * 1.25, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  },
+};
+
+/**
+ * One segment's length of the gut: a soft white thread to both ends, so the
+ * rig's six pieces join into one line. Tinted by how full it is (doc 18, `gutLine`).
+ */
+const gut: Painter = {
+  width: Math.round(MARKS.gut.length * PX),
+  height: Math.round(MARKS.gut.width * PX) + 2 * M,
+  paint(ctx, width, height) {
+    const mid = height / 2;
+    const half = (MARKS.gut.width * PX) / 2;
+    const across = ctx.createLinearGradient(0, mid - half - M / 2, 0, mid + half + M / 2);
+    across.addColorStop(0, rgba(WHITE, 0));
+    across.addColorStop(0.3, rgba(WHITE, 0.55));
+    across.addColorStop(0.5, rgba(WHITE, 1));
+    across.addColorStop(0.7, rgba(WHITE, 0.55));
+    across.addColorStop(1, rgba(WHITE, 0));
+    ctx.fillStyle = across;
+    ctx.fillRect(0, mid - half - M / 2, width, 2 * half + M);
+  },
+};
+
+/** A small soft white dot, tinted dark: Écume's mark, two of them (T55). */
+const dot: Painter = {
+  width: Math.round(MARKS.dot.size * PX) + 2 * M,
+  height: Math.round(MARKS.dot.size * PX) + 2 * M,
+  paint(ctx, width, height) {
+    const radius = (MARKS.dot.size * PX) / 2;
+    const fill = ctx.createRadialGradient(
+      width / 2,
+      height / 2,
+      0,
+      width / 2,
+      height / 2,
+      radius * 1.3,
+    );
+    fill.addColorStop(0, rgba(WHITE, 1));
+    fill.addColorStop(0.6, rgba(WHITE, 0.9));
+    fill.addColorStop(1, rgba(WHITE, 0));
+    ctx.fillStyle = fill;
+    ctx.beginPath();
+    ctx.arc(width / 2, height / 2, radius * 1.3, 0, Math.PI * 2);
+    ctx.fill();
+  },
+};
+
 export const shrimpPainters: Record<string, Painter> = {
   [PARTS.carapace.name]: carapace,
   [PARTS.segment.name]: segment,
@@ -222,4 +292,7 @@ export const shrimpPainters: Record<string, Painter> = {
   [PARTS.uropod.name]: uropod,
   [PARTS.scale.name]: scale,
   [EYE.name]: eye,
+  [MARKS.heart.name]: heart,
+  [MARKS.gut.name]: gut,
+  [MARKS.dot.name]: dot,
 };

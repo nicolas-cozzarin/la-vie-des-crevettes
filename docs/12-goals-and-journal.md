@@ -140,6 +140,7 @@ Being "followed" for `nose`: Sense showed a food ribbon to a patch, and the play
 | `grooms` | Completed grooming bouts. A sting's rubbing counts as one (T127) |
 | `stings` | Times stung by an anemone (T127) |
 | `stingRubs` | Times the stung antenna was rubbed, once a sting (T127) |
+| `gutFull` | Times the gut filled while grazing: hunger down to 0.25 (T128) |
 | `chases.<area>` | Chases begun in an area, this visit |
 | `mealsSinceMolt` | For molts in the free life |
 | `tasted.<food>` | 1 once tasted |

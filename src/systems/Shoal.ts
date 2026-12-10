@@ -40,6 +40,7 @@ import {
   NPC,
   PASSING,
   POND,
+  PULSE,
   SHOAL,
   THIN_WATER,
   STING,
@@ -111,6 +112,8 @@ export interface ShrimpSnapshot {
   mood: string;
   fear: number;
   hunger: number;
+  /** Beats per second of its heart, 0 while a beat is held back (doc 18, `pulse`). */
+  pulse: number;
   /** How it moves now: rest, walk, swim, dart or glide. */
   mode: string;
   bond: number;
@@ -1043,7 +1046,9 @@ export class Shoal {
 
   /** Draws each shrimp in view. `lift` brightens them while the player is social. */
   draw(dt: number, view: Phaser.Geom.Rectangle, lift: number): void {
-    const margin = NPC.awake * this.options.bodyLengthPx;
+    const bl = this.options.bodyLengthPx;
+    const margin = NPC.awake * bl;
+    const player = this.player;
     for (const npc of this.members) {
       const visible =
         npc.x > view.x - margin &&
@@ -1054,7 +1059,10 @@ export class Shoal {
         npc.activity.name === 'greeting'
           ? (this.where(npc.activity.with ?? '') ?? this.player)
           : null;
-      npc.draw(dt, visible, lift, target);
+      // Its heart shows within 2 BL of the player (doc 18, `pulse`).
+      const away = player ? Math.hypot(npc.x - player.x, npc.y - player.y) / bl : Infinity;
+      const heart = Math.min(1, Math.max(0, (PULSE.seen + PULSE.fade - away) / PULSE.fade));
+      npc.draw(dt, visible, lift, target, heart);
     }
   }
 
@@ -1068,6 +1076,7 @@ export class Shoal {
       mood: npc.feelings.mood,
       fear: npc.feelings.values.fear,
       hunger: npc.feelings.values.hunger,
+      pulse: npc.pulse.beatsPerSecond,
       mode: npc.motion.mode,
       bond: this.options.bonds.value(npc.id),
       stage: this.stage(npc.id),

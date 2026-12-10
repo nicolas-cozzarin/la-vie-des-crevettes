@@ -600,6 +600,8 @@ Three times in a life, at story points. In the free life, when enough has been e
 | Soft | 30 s | Half speed. Sensitivity times 2. Paler and more see-through. Companions at Close come within 3 BL and stay |
 | Hardened | 3 s | The body takes on its colour. It grows by 12%. The view eases out. Hunger +0.2 |
 
+From the start of `soft` the shrimp is unsteady (doc 18, `unsteady`; T132): it sways as it moves, its body turning up to 0.14 rad and shifting 0.05 BL to the side 1.3 times a second, less when slower. Once it has moved, 2 s standing still on the bed (under 0.15 BL a second, not swimming) find its balance again. A stand before the first move does not count, so the sway is always seen. Finding it counts `afterMolt`, which brings the card "A grain of sand" and inks the balance organ on "Your body". The keys work as usual.
+
 The empty shell drifts off over the next minute. Nothing eats it. Finding another shrimp's shed shell is a discovery (doc 11).
 
 Growth by molt count, proposed:

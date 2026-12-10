@@ -654,6 +654,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.GAMBERONI2026` | Gamberoni and others (2026), IGB, Berlin | Gamberoni et al. (2026), IGB, Berlin |
 | `source.SCHAFER` | Schafer, World Scientific Conference on the Biology and Culture of Shrimps and Prawns, FAO | Schafer, conférence mondiale sur la biologie et l'élevage des crevettes, FAO |
 | `source.FINLEY2000` | Finley and MacMillan (2000), Biological Bulletin | Finley et MacMillan (2000), Biological Bulletin |
+| `source.HUNER1991` | Huner and Barr (1991), Red Swamp Crawfish | Huner et Barr (1991), Red Swamp Crawfish |
 | `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |
 | `source.WANNAMAKER2000` | Wannamaker and Rice (2000), Journal of Experimental Marine Biology and Ecology | Wannamaker et Rice (2000), Journal of Experimental Marine Biology and Ecology |
 | `source.STICKLE1989` | Stickle and others (1989), Biological Bulletin | Stickle et al. (1989), Biological Bulletin |

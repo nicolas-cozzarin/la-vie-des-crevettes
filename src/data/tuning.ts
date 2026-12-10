@@ -1000,6 +1000,14 @@ export const MOLT = {
   shellAlpha: 0.35,
   /** How see-through the soft body is. */
   softAlpha: 0.85,
+  /**
+   * Clumsy after the molt (doc 18, `unsteady`; T132): from the shell's coming
+   * off, the body sways as it moves until, having moved, it has stood `stand`
+   * seconds on the bed. Under `still` BL a second it is standing. The sway
+   * turns the body up to `turn` radians and shifts it up to `shift` BL to the
+   * side, `rate` times a second, at full speed; less when slower.
+   */
+  unsteady: { stand: 2, still: 0.15, turn: 0.14, shift: 0.05, rate: 1.3 },
 };
 
 /** The Drift, chapter 0 (doc 11, "Chapter 0. Drift"; doc 10, "The larva"). Pixels and seconds. */

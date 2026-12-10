@@ -13,6 +13,7 @@ import { MOODS, type Mood } from '../core/feelings/mood';
 import type { FeelingsContext } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
 import type { MoltEvent } from '../core/molt/Molt';
+import { Unsteady } from '../core/molt/Unsteady';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
@@ -275,6 +276,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private threats!: Threats;
   /** The player's molt (step 8), and how far the view has eased out with it. */
   private molting!: Molting;
+  /** Clumsy after the molt, until the balance is found again (doc 18, `unsteady`; T132). */
+  private unsteady = new Unsteady(MOLT.unsteady);
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -586,6 +589,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       zones: [...this.zones.current],
       molt: this.molting.molt.stage,
       molts: this.life.molts,
+      unsteady: this.unsteady.active,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -817,6 +821,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       const moved = this.motion.step(dt, { x: way.x, y: way.y, dart }, this.mover);
       this.drift(dt);
       this.stepMolt(dt);
+      this.stepUnsteady(dt);
       if (moved.darted) {
         this.lastFlip = this.clock;
         this.feelings.stimulus('tailFlip');
@@ -1355,6 +1360,20 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     }
   }
 
+  /**
+   * Clumsy after the molt (doc 18, `unsteady`; T132): once it has moved, two
+   * seconds standing on the bed and the shrimp has its balance again. The
+   * journal counts it, which brings the card "A grain of sand".
+   */
+  private stepUnsteady(dt: number): void {
+    const { vx, vy, mode } = this.motion;
+    const moving = Math.hypot(vx, vy) > MOLT.unsteady.still * this.bodyLengthPx;
+    const swimming = mode === 'swim' || mode === 'glide' || mode === 'dart';
+    if (this.unsteady.step(dt, { moving, onBed: !swimming && this.motion.bed > 0 })) {
+      this.keeper.count('afterMolt');
+    }
+  }
+
   /** What each phase of the molt does to the feelings, the story and the body. */
   private answerMolt(events: readonly MoltEvent[]): void {
     for (const event of events) {
@@ -1375,7 +1394,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         const cover = this.activity.cover;
         if (cover) this.activity.tuckInto(cover, { x: this.motion.x, y: this.motion.y });
       }
-      if (phase === 'soft') this.feelings.setSoft(MOLT.soft);
+      if (phase === 'soft') {
+        this.feelings.setSoft(MOLT.soft);
+        this.unsteady.begin();
+      }
       if (phase === 'hardened') this.feelings.hungerUp(MOLT.hunger);
       if (phase !== 'none' && phase !== 'hardened') {
         this.bus.emit('molt:phase', { who: PLAYER, phase });
@@ -1747,6 +1769,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
       arch: this.molting.molt.arch,
       scratch: this.molting.molt.scratching,
+      unsteady: this.unsteady.active,
       downstream: has('inCurrent') ? this.downstream() : null,
       breathless: has('breathless'),
       rubbing: this.stung.rubbing(this.steering) ? this.stung.side : null,

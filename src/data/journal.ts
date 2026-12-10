@@ -41,6 +41,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   CRAWFORD1992: 'secondHand',
   GAMBERONI2026: 'read',
   FOX2001: 'read',
+  HUNER1991: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -109,11 +110,11 @@ const CARD_SPECS: readonly CardSpec[] = [
     byAuthor: true,
   },
   { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
-  // The sand is read; Kreidl's grains after the molt are known at second hand (D48).
+  // The sand is read, and the grains replaced at each molt in crawfish (HUNER1991); Kreidl at second hand (D48).
   {
     id: 'balance',
     when: { count: { stat: 'afterMolt' }, atLeast: 1 },
-    sources: ['FINLEY2000', 'KREIDL1893'],
+    sources: ['FINLEY2000', 'HUNER1991', 'KREIDL1893'],
     byAuthor: true,
   },
   {

@@ -27,6 +27,8 @@ export interface PlayerSnapshot {
   /** Where a molt is, and how many molts this life has had. */
   molt: string;
   molts: number;
+  /** Swaying after a molt, until it has stood 2 s (doc 18, `unsteady`; T132). */
+  unsteady: boolean;
   /** The story steps done in this life. */
   steps: string[];
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */

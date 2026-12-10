@@ -116,6 +116,8 @@ export interface JournalSnapshot {
   pinned: string | null;
   /** Entries on this page with the dot of "new since last opened". */
   fresh: string[];
+  /** On "Your body" and "What shrimp do": the entries inked (T130, T131). */
+  inked: string[];
 }
 
 /** What the browser test can ask about the life's progress. */

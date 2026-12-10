@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { BODY_FRAME, BODY_LAYERS } from '../art/painters/body';
 import { ensureTexture } from '../art/TextureFactory';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import type { MenuKey } from '../core/input/menuKeys';
@@ -26,8 +27,10 @@ import { Progress } from '../core/progress/Progress';
 import type { Life } from '../core/progress/life';
 import { AREA_IDS, type AreaId } from '../core/world/kinds';
 import { ACHIEVEMENTS } from '../data/achievements';
+import { BODY_PARTS } from '../data/body';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
 import { DISCOVERIES, DISCOVERY_GROUPS, type DiscoveryEntry } from '../data/discoveries';
+import { FIELD_NOTES, NOTE_GROUPS } from '../data/fieldNotes';
 import { CARDS, type CardPage } from '../data/journal';
 import { PROGRESS_DEFS } from '../data/progress';
 import { COMPANIONS, type CompanionId } from '../data/shrimp';
@@ -68,6 +71,11 @@ const NEW_DOT = 0xd9a441;
 const PENCIL = 0x2a2a2a;
 /** A question of a card not found yet, in pencil (doc 18, "Questions"; T129). */
 const QUESTION = { size: 24, alpha: 0.55, chosen: 0.8 };
+/** "Your body": where the drawing's frame sits on the left page (T131). */
+const BODY_TOP = 160;
+const BODY_LEFT = (LEFT.left + LEFT.right) / 2 - BODY_FRAME.width / 2;
+/** How faint a figure of "What shrimp do" is before it is inked (T130). */
+const FIGURE_FAINT = 0.3;
 
 const COMPANION_IDS = Object.keys(COMPANIONS) as CompanionId[];
 const STAGES = ['stranger', 'familiar', 'companion', 'close'] as const;
@@ -100,6 +108,8 @@ export class JournalScene extends Phaser.Scene {
   private scroll: Record<JournalPage, number> = {
     discoveries: 0,
     companions: 0,
+    body: 0,
+    do: 0,
     feel: 0,
     wild: 0,
     humans: 0,
@@ -159,6 +169,7 @@ export class JournalScene extends Phaser.Scene {
       entries: this.entryIds(this.cursor.page),
       pinned: this.life.pinned,
       fresh: this.entryIds(this.cursor.page).filter((id) => this.isNew(this.cursor.page, id)),
+      inked: this.entryIds(this.cursor.page).filter((id) => this.inked(this.cursor.page, id)),
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       debugState.journal = null;
@@ -197,7 +208,7 @@ export class JournalScene extends Phaser.Scene {
   private close(): void {
     if (this.leaving) return;
     this.leaving = true;
-    this.life.journalSeen = new Set(unlockedMarks(this.life));
+    this.life.journalSeen = new Set([...unlockedMarks(this.life), ...this.inkedMarks()]);
     this.scene.setVisible(true, 'Hud');
     // Keys pressed in the journal must not act inside the game.
     app.actions.clearQueued();
@@ -215,6 +226,8 @@ export class JournalScene extends Phaser.Scene {
     return {
       discoveries: DISCOVERIES.length,
       companions: this.companions().length,
+      body: BODY_PARTS.length,
+      do: FIELD_NOTES.length,
       feel: this.cardCount('feel'),
       wild: this.cardCount('wild'),
       humans: this.cardCount('humans'),
@@ -229,6 +242,10 @@ export class JournalScene extends Phaser.Scene {
         return DISCOVERIES.map((one) => one.id);
       case 'companions':
         return this.companions();
+      case 'body':
+        return BODY_PARTS.map((part) => part.id);
+      case 'do':
+        return FIELD_NOTES.map((one) => one.id);
       case 'feel':
       case 'wild':
       case 'humans': {
@@ -281,7 +298,29 @@ export class JournalScene extends Phaser.Scene {
     );
   }
 
+  /** On "Your body" and "What shrimp do": whether an entry is inked (T130, T131). */
+  private inked(page: JournalPage, id: string): boolean {
+    const entry =
+      page === 'body'
+        ? BODY_PARTS.find((part) => part.id === id)
+        : page === 'do'
+          ? FIELD_NOTES.find((one) => one.id === id)
+          : undefined;
+    return entry !== undefined && this.progress.meets(entry.when);
+  }
+
+  /** The marks of what is inked on "Your body" and "What shrimp do", for the dots. */
+  private inkedMarks(): string[] {
+    return [
+      ...BODY_PARTS.filter((part) => this.progress.meets(part.when)).map((part) => `b:${part.id}`),
+      ...FIELD_NOTES.filter((one) => this.progress.meets(one.when)).map((one) => `n:${one.id}`),
+    ];
+  }
+
   private isNew(page: JournalPage, id: string): boolean {
+    if (page === 'body' || page === 'do') {
+      return this.inked(page, id) && !this.seen.has(`${page === 'body' ? 'b' : 'n'}:${id}`);
+    }
     const cards = isCardPage(page);
     const mark =
       page === 'discoveries'
@@ -343,6 +382,12 @@ export class JournalScene extends Phaser.Scene {
         break;
       case 'companions':
         this.drawCompanions();
+        break;
+      case 'body':
+        this.drawBody();
+        break;
+      case 'do':
+        this.drawDo();
         break;
       case 'feel':
       case 'wild':
@@ -430,6 +475,8 @@ export class JournalScene extends Phaser.Scene {
       laid.push({ row, y });
       y += row.height;
     }
+    // Never leave a heading alone at the foot of the page.
+    if (laid.length > 1 && laid[laid.length - 1]?.row.heading !== undefined) laid.pop();
     return laid;
   }
 
@@ -447,11 +494,18 @@ export class JournalScene extends Phaser.Scene {
   }
 
   /** A picture fitted into a box, faint when not found yet. */
-  private picture(name: string | null, x: number, y: number, box: number, found: boolean): void {
+  private picture(
+    name: string | null,
+    x: number,
+    y: number,
+    box: number,
+    found: boolean,
+    faint = 0.12,
+  ): void {
     const image = this.keep(this.add.image(x, y, ensureTexture(this, name ?? 'icon.type.find')));
     const scale = Math.min(box / image.width, box / image.height);
     image.setScale(scale);
-    if (!found) image.setTint(PENCIL).setAlpha(0.12);
+    if (!found) image.setTint(PENCIL).setAlpha(faint);
   }
 
   private chooseOnClick(object: Phaser.GameObjects.GameObject, index: number, then?: () => void) {
@@ -535,6 +589,133 @@ export class JournalScene extends Phaser.Scene {
     const where =
       chosen.group === 'places' ? null : whereFrom(this.life, 'foundIn', chosen.id, AREA_IDS);
     if (where) this.write(t('journal.where', { place: t(`name.place.${where}`) }), y + 24, 26);
+  }
+
+  /**
+   * "Your body" (doc 18; T131): the drawing, each part faint until it has
+   * been used, then inked. The chosen part has a wash behind it. The right
+   * page says what it is, how it was used, and the card that goes with it.
+   */
+  private drawBody(): void {
+    const used = BODY_PARTS.filter((part) => this.progress.meets(part.when)).length;
+    this.count(t('journal.count', { found: used, total: BODY_PARTS.length }));
+    const chosen = BODY_PARTS[this.cursor.index];
+    const anchorOf = (id: string) => BODY_LAYERS[id]?.anchor ?? { x: 0, y: 0 };
+    if (chosen) {
+      const at = anchorOf(chosen.id);
+      this.keep(this.add.circle(BODY_LEFT + at.x, BODY_TOP + at.y, 34, WASH, 0.9));
+    }
+    BODY_PARTS.forEach((part, index) => {
+      const layer = BODY_LAYERS[part.id];
+      if (!layer) return;
+      const inked = this.progress.meets(part.when);
+      const image = this.keep(
+        this.add
+          .image(BODY_LEFT + layer.x, BODY_TOP + layer.y, ensureTexture(this, `body.${part.id}`))
+          .setOrigin(0, 0),
+      );
+      if (!inked) image.setTint(PENCIL).setAlpha(index === this.cursor.index ? 0.5 : 0.2);
+      const at = anchorOf(part.id);
+      if (this.isNew('body', part.id)) this.dot(BODY_LEFT + at.x + 20, BODY_TOP + at.y - 20);
+      this.chooseOnClick(
+        this.keep(this.add.zone(BODY_LEFT + at.x, BODY_TOP + at.y, 44, 44)),
+        index,
+      );
+    });
+    if (!chosen) return;
+    const inked = this.progress.meets(chosen.when);
+    const name = t(`body.${chosen.id}.name`);
+    let y = this.write(name, RIGHT.top + 80, 34, inked ? 1 : QUESTION.alpha, FONTS.title);
+    if (!inked) {
+      this.write(t('journal.notUsed'), y + 36, 26, 0.7);
+      return;
+    }
+    y = this.write(t(`body.${chosen.id}.note`), y + 36, 26);
+    y = this.write(t(`body.${chosen.id}.how`), y + 30, 26, 0.85);
+    const source = chosen.sources.map((key) => t(`source.${key}`)).join('; ');
+    y = this.write(t('journal.source', { source }), y + 30, 20, 0.7);
+    if (chosen.card) this.cardLink(chosen.card, y + 44);
+  }
+
+  /**
+   * "What shrimp do" (doc 18; T130): the behaviours by group, each with its
+   * small figure, in pencil until the shrimp does it or sees another do it.
+   */
+  private drawDo(): void {
+    const done = FIELD_NOTES.filter((one) => this.progress.meets(one.when)).length;
+    this.count(t('journal.count', { found: done, total: FIELD_NOTES.length }));
+    const rows: Row[] = [];
+    for (const group of NOTE_GROUPS) {
+      rows.push({ height: 46, heading: t(`do.group.${group}`) });
+      FIELD_NOTES.forEach((one, index) => {
+        if (one.group === group) rows.push({ height: 58, entries: [index] });
+      });
+    }
+    const width = LEFT.right - LEFT.left - 2 * INNER;
+    for (const { row, y } of this.layRows(rows, this.cursor.index)) {
+      if (row.heading !== undefined) {
+        this.keep(
+          this.add
+            .text(LEFT.left + INNER, y + 26, row.heading, textStyle(22, COLORS.ink))
+            .setOrigin(0, 0.5)
+            .setAlpha(0.7),
+        );
+        continue;
+      }
+      const index = row.entries?.[0] ?? 0;
+      const note = FIELD_NOTES[index];
+      if (!note) continue;
+      const inked = this.progress.meets(note.when);
+      const chosen = index === this.cursor.index;
+      const middle = y + 29;
+      if (chosen) this.ring(LEFT.left + INNER, y + 3, width, 52);
+      this.picture(`icon.do.${note.id}`, LEFT.left + INNER + 36, middle, 48, inked, FIGURE_FAINT);
+      const alpha = inked ? 1 : chosen ? QUESTION.chosen : QUESTION.alpha;
+      this.keep(
+        this.add
+          .text(LEFT.left + INNER + 76, middle, t(`do.${note.id}`), textStyle(24, COLORS.ink))
+          .setOrigin(0, 0.5)
+          .setAlpha(alpha),
+      );
+      if (this.isNew('do', note.id)) this.dot(LEFT.right - INNER - 20, middle);
+      const zone = this.add.zone((LEFT.left + LEFT.right) / 2, middle, LEFT.right - LEFT.left, 54);
+      this.chooseOnClick(this.keep(zone), index);
+    }
+    const chosen = FIELD_NOTES[this.cursor.index];
+    if (!chosen) return;
+    const inked = this.progress.meets(chosen.when);
+    if (inked) {
+      const wash = this.keep(this.add.graphics());
+      wash.fillStyle(WASH, 0.55);
+      wash.fillCircle(RIGHT_X + 10, 380, 170);
+    }
+    this.picture(`icon.do.${chosen.id}`, RIGHT_X, 370, 260, inked, FIGURE_FAINT);
+    let y = this.write(t(`do.${chosen.id}`), 600, 34, inked ? 1 : QUESTION.alpha, FONTS.title);
+    y = this.write(
+      inked ? this.noteWhere(chosen.id) : t('journal.notDone'),
+      y + 24,
+      26,
+      inked ? 0.85 : 0.7,
+    );
+    if (chosen.card) this.cardLink(chosen.card, y + 44);
+  }
+
+  /** Where a behaviour was first done, or else first seen. */
+  private noteWhere(id: string): string {
+    const did = whereFrom(this.life, 'didIn', id, AREA_IDS);
+    if (did) return t('journal.didIn', { place: t(`name.place.${did}`) });
+    const saw = whereFrom(this.life, 'sawIn', id, AREA_IDS);
+    if (saw) return t('journal.sawIn', { place: t(`name.place.${saw}`) });
+    return t('journal.done');
+  }
+
+  /** The card that goes with an entry: its title once found, or else its question, in pencil. */
+  private cardLink(card: string, y: number): void {
+    if (this.life.cards.has(card)) {
+      this.write(t('journal.inCarnet', { name: t(`card.${card}.name`) }), y, 24, 0.85);
+    } else {
+      this.write(t(`card.${card}.question`), y, 24, QUESTION.alpha);
+    }
   }
 
   private drawCompanions(): void {

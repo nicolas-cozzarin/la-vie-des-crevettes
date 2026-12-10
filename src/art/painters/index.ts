@@ -3,7 +3,9 @@ import { channelPainters } from './channel';
 import { creaturePainters } from './creatures';
 import { driftPainters } from './drift';
 import { effectPainters } from './effects';
+import { bodyPainters } from './body';
 import { iconPainters } from './icons';
+import { notePainters } from './notes';
 import { lagoonPainters } from './lagoon';
 import { lagoonAnimalPainters } from './lagoonAnimals';
 import { mangrovePainters } from './mangrove';
@@ -30,6 +32,8 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...wastePainters,
   ...effectPainters,
   ...iconPainters,
+  ...notePainters,
+  ...bodyPainters,
 };
 
 /** Painters by family, for the atelier. `ground` is the colour shown behind them. */
@@ -60,4 +64,11 @@ export const PAINTER_GROUPS: PainterGroup[] = [
   { id: 'waste', title: 'Litter (D43)', ground: '#A89C7C', names: Object.keys(wastePainters) },
   { id: 'effects', title: 'Effects', ground: '#3F4E52', names: Object.keys(effectPainters) },
   { id: 'icons', title: 'Journal marks', ground: '#F6F1E4', names: Object.keys(iconPainters) },
+  {
+    id: 'notes',
+    title: 'What shrimp do (T130)',
+    ground: '#F6F1E4',
+    names: Object.keys(notePainters),
+  },
+  { id: 'body', title: 'Your body (T131)', ground: '#F6F1E4', names: Object.keys(bodyPainters) },
 ];

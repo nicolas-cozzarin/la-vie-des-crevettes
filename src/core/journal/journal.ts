@@ -13,6 +13,8 @@ import type { AreaId } from '../world/kinds';
 export const JOURNAL_PAGES = [
   'discoveries',
   'companions',
+  'body',
+  'do',
   'feel',
   'wild',
   'humans',
@@ -108,7 +110,7 @@ export function chaptersReached(defs: ProgressDefs, record: ProgressRecord): Set
 /** The place where something was found or someone met, if the record kept it. */
 export function whereFrom(
   record: ProgressRecord,
-  prefix: 'foundIn' | 'metIn',
+  prefix: 'foundIn' | 'metIn' | 'didIn' | 'sawIn',
   id: string,
   areas: readonly AreaId[],
 ): AreaId | null {

@@ -10,6 +10,12 @@ import { CHALLENGES, CHALLENGE_TARGETS, CHAPTERS } from '../../src/data/challeng
 import { DISCOVERIES, DISCOVERY_IDS } from '../../src/data/discoveries';
 import { DRIFT_AREA } from '../../src/data/drift';
 import { CARDS, SOURCES } from '../../src/data/journal';
+import { BODY_PARTS } from '../../src/data/body';
+import { FIELD_NOTES, NOTE_GROUPS } from '../../src/data/fieldNotes';
+import { NOTE_IDS } from '../../src/core/journal/fieldNotes';
+import { ONE_LIFE } from '../../src/core/progress/life';
+import type { Condition } from '../../src/core/progress/Progress';
+import { BODY_LAYERS } from '../../src/art/painters/body';
 import { NARRATION_LINES, STORY_STEPS } from '../../src/data/story';
 import en from '../../src/locales/en.json';
 import fr from '../../src/locales/fr.json';
@@ -196,6 +202,95 @@ describe('the cards of What shrimp feel', () => {
     for (const card of CARDS) {
       if (doc12.includes(card.id)) continue;
       expect(doc18, card.id).toContain(`\`card.${card.id}\``);
+    }
+  });
+});
+
+/** Every count a condition reads, as `stat` or `distinct` prefix. */
+function countsOf(when: Condition): string[] {
+  if ('all' in when) return when.all.flatMap(countsOf);
+  if ('any' in when) return when.any.flatMap(countsOf);
+  const count = when.count;
+  if ('stat' in count) return [count.stat];
+  if ('distinct' in count) return [count.distinct];
+  return [];
+}
+
+const ofOneLife = (stat: string) =>
+  ONE_LIFE.some((one) => (one.endsWith('.') ? stat.startsWith(one) : stat === one));
+
+describe('What shrimp do (T130)', () => {
+  it('lists every behaviour the game can see, once, in a group with a name', () => {
+    expect(FIELD_NOTES.map((one) => one.id).sort()).toEqual([...NOTE_IDS].sort());
+    for (const group of NOTE_GROUPS) {
+      both(`do.group.${group}`);
+      expect(
+        FIELD_NOTES.some((one) => one.group === group),
+        group,
+      ).toBe(true);
+    }
+  });
+
+  it('gives each entry a name in both languages and a figure', () => {
+    for (const one of FIELD_NOTES) {
+      both(`do.${one.id}`);
+      expect(PAINTERS[`icon.do.${one.id}`], one.id).toBeDefined();
+    }
+  });
+
+  it('inks an entry only from counts that a new life keeps', () => {
+    for (const one of FIELD_NOTES) {
+      for (const stat of countsOf(one.when))
+        expect(ofOneLife(stat), `${one.id}: ${stat}`).toBe(false);
+    }
+  });
+
+  it('points only to cards that exist', () => {
+    for (const one of FIELD_NOTES.filter((entry) => entry.card)) {
+      expect(
+        CARDS.map((card) => card.id),
+        one.id,
+      ).toContain(one.card);
+    }
+  });
+});
+
+describe('Your body (T131)', () => {
+  it('has the fifteen parts of doc 18, each with a layer of the drawing', () => {
+    expect(BODY_PARTS).toHaveLength(15);
+    for (const part of BODY_PARTS) {
+      expect(PAINTERS[`body.${part.id}`], part.id).toBeDefined();
+      expect(BODY_LAYERS[part.id], part.id).toBeDefined();
+    }
+  });
+
+  it('gives each part a name, a note and how it was used, in both languages', () => {
+    for (const part of BODY_PARTS) {
+      both(`body.${part.id}.name`);
+      both(`body.${part.id}.note`);
+      both(`body.${part.id}.how`);
+    }
+  });
+
+  it('says each note with a source that has been read (rule 4)', () => {
+    for (const part of BODY_PARTS) {
+      expect(part.sources.length, part.id).toBeGreaterThan(0);
+      for (const key of part.sources) {
+        expect(SOURCES[key], `${part.id}: ${key}`).toBe('read');
+        both(`source.${key}`);
+      }
+    }
+  });
+
+  it('inks a part only from counts that a new life keeps, and points only to cards that exist', () => {
+    for (const part of BODY_PARTS) {
+      for (const stat of countsOf(part.when))
+        expect(ofOneLife(stat), `${part.id}: ${stat}`).toBe(false);
+      if (part.card)
+        expect(
+          CARDS.map((card) => card.id),
+          part.id,
+        ).toContain(part.card);
     }
   });
 });

@@ -20,6 +20,8 @@ import { PROGRESS_DEFS } from '../../src/data/progress';
 const COUNTS: Record<JournalPage, number> = {
   discoveries: 4,
   companions: 3,
+  body: 15,
+  do: 22,
   feel: 0,
   wild: 0,
   humans: 0,
@@ -49,6 +51,8 @@ describe('the journal', () => {
     expect(journalPages(one)).toEqual([
       'discoveries',
       'companions',
+      'body',
+      'do',
       'feel',
       'humans',
       'challenges',
@@ -64,6 +68,8 @@ describe('the journal', () => {
     expect(journalPages(both)).toEqual([
       'discoveries',
       'companions',
+      'body',
+      'do',
       'feel',
       'wild',
       'humans',
@@ -75,6 +81,13 @@ describe('the journal', () => {
     expect(moveCursor({ page: 'wild', index: 0 }, 'right', both).page).toBe('humans');
     expect(isCardPage('wild')).toBe(true);
     expect(isCardPage('challenges')).toBe(false);
+  });
+
+  it('has "Your body" and "What shrimp do" after the companions (T130, T131)', () => {
+    expect(journalPages(COUNTS).slice(0, 4)).toEqual(['discoveries', 'companions', 'body', 'do']);
+    const companions = { page: 'companions' as const, index: 0 };
+    expect(moveCursor(companions, 'right', COUNTS).page).toBe('body');
+    expect(moveCursor({ page: 'do', index: 0 }, 'right', COUNTS).page).toBe('feel');
   });
 
   it('lists the cards found, then the questions of the rest in the page order (T129)', () => {

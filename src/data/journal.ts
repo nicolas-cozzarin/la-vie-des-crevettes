@@ -40,6 +40,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   LEVINE1980: 'read',
   CRAWFORD1992: 'secondHand',
   GAMBERONI2026: 'read',
+  FOX2001: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */

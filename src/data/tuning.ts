@@ -917,6 +917,15 @@ export const PLACE_NAME = {
   hold: 3,
 };
 
+/** "What shrimp do" (doc 18; T130): how often the notes look, and how close is beside and seen. Seconds, and BL. */
+export const NOTES = {
+  every: 0.25,
+  /** Grazing with another this close is grazing side by side. */
+  beside: 2,
+  /** What another shrimp does this close is seen (doc 18). */
+  seen: 4,
+};
+
 /** When the story's lines come (doc 12, "Story steps"; doc 13, "Narration"). Seconds, and BL. */
 export const STORY = {
   /** After the shrimp is full, the Sense hint and its prompt. */

@@ -1088,4 +1088,18 @@ export const SOUND = {
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */
   loopEase: 0.15,
   caption: { least: 2, fade: 0.3 },
+  /**
+   * The heartbeat (doc 18, `pulse`; T128): heard on each beat once the heart
+   * beats `from` times a second or more, as when wary, afraid, or racing after
+   * a fright. Two soft low thumps, made by code (`src/core/audio/heartbeat.ts`).
+   */
+  heart: {
+    from: 1.8,
+    length: 0.5,
+    thumps: [
+      { at: 0, hz: 58, level: 0.55, decay: 0.06 },
+      { at: 0.17, hz: 50, level: 0.35, decay: 0.07 },
+    ],
+    octave: 0.4,
+  },
 };

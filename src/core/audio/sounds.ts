@@ -38,6 +38,8 @@ export const EFFECT_NAMES = [
   'rush',
   'relief',
   'startle',
+  /** The heart, heard while it beats fast. Made by code, not a file (doc 18, `pulse`; T128). */
+  'heartbeat',
   'menuTap',
   'menuPage',
 ] as const;

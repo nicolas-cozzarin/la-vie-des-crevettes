@@ -414,6 +414,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.molt` | To grow, a shrimp leaves its shell behind. The new one takes days to harden. | Pour grandir, une crevette quitte sa carapace. La nouvelle met des jours à durcir. |
 | `fact.balance` | Grains of sand in a pocket by the antennae tell a crayfish which way is down. | Des grains de sable près des antennules disent à l'écrevisse où est le bas. |
 | `fact.seeThrough` | A whiteleg shrimp is almost see-through. Its tint follows the ground. | La crevette à pattes blanches est presque transparente. Sa teinte suit le fond. |
+| `fact.gut` | A shrimp's gut shows through its body. Empty, it can be a sign of stress or infection. | L'intestin d'une crevette se voit à travers son corps. Vide, il peut signaler un stress ou une infection. |
 | `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
 | `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
 | `fact.feel` | Shrimp, crabs and lobsters can feel pain and suffer. British law has said so since 2022. | Crevettes, crabes et homards peuvent ressentir la douleur et souffrir. La loi britannique le reconnaît depuis 2022. |
@@ -459,6 +460,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.balance.text` | Crayfish keep their balance with grains of sand held in a small pocket at the base of the short antennae. The grains leave with the old shell, and new ones are put in after each molt. | Les écrevisses tiennent leur équilibre grâce à des grains de sable logés dans une petite poche à la base des antennules. Ils partent avec l'ancienne carapace, et de nouveaux sont remis après chaque mue. |
 | `card.seeThrough.name` | See-through | Presque transparente |
 | `card.seeThrough.text` | A whiteleg shrimp is nearly transparent. Its tint shifts with the ground beneath it and the water around it. | La crevette à pattes blanches est presque transparente. Sa teinte change selon le fond et l'eau qui l'entoure. |
+| `card.gut.name` | Seen from outside | Vu du dehors |
+| `card.gut.text` | A shrimp's body lets the light through, so its gut can be seen from outside: dark brown when it has eaten, clear when it has not. An empty gut can come with the molt, or with stress or infection. On the farms checked, about 3 shrimp in 10 had a gut partly empty. | Le corps d'une crevette laisse passer la lumière : on voit son intestin du dehors, brun foncé quand elle a mangé, clair sinon. Un intestin vide peut venir avec la mue, ou avec le stress ou une infection. Dans les élevages examinés, environ 3 crevettes sur 10 avaient l'intestin en partie vide. |
 | `card.journey.name` | The journey | Le voyage |
 | `card.journey.text` | Whiteleg shrimp are born in the open ocean. The larvae drift to the coast, grow up in lagoons and mangroves, and return to sea as adults at six or seven months. | Les crevettes à pattes blanches naissent en pleine mer. Les larves dérivent vers la côte, grandissent dans les lagunes et les mangroves, puis regagnent le large, adultes, à six ou sept mois. |
 | `card.nextOnes.name` | The next ones | Les suivantes |
@@ -527,6 +530,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.BARR2024` | Barr and Elwood (2024), Animals | Barr et Elwood (2024), Animals |
 | `source.LEVINE1980` | Levine and Blanchard (1980), Bulletin of Marine Science | Levine et Blanchard (1980), Bulletin of Marine Science |
 | `source.CRAWFORD1992` | Crawford (1992), Bulletin of Marine Science | Crawford (1992), Bulletin of Marine Science |
+| `source.GAMBERONI2026` | Gamberoni and others (2026), IGB, Berlin | Gamberoni et al. (2026), IGB, Berlin |
 | `source.SCHAFER` | Schafer, World Scientific Conference on the Biology and Culture of Shrimps and Prawns, FAO | Schafer, conférence mondiale sur la biologie et l'élevage des crevettes, FAO |
 | `source.FINLEY2000` | Finley and MacMillan (2000), Biological Bulletin | Finley et MacMillan (2000), Biological Bulletin |
 | `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |

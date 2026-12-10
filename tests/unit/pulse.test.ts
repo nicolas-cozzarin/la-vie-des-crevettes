@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { heartbeatSamples } from '../../src/core/audio/heartbeat';
 import { gutFullness } from '../../src/core/feelings/gut';
 import { Pulse, restingRate, type PulseState } from '../../src/core/feelings/Pulse';
-import { GUT, PULSE } from '../../src/data/tuning';
+import { GUT, PULSE, SOUND } from '../../src/data/tuning';
 
 const DT = 1 / 240;
 const CALM: PulseState = { mood: 'calm', wary: false, startled: false };
@@ -99,5 +100,36 @@ describe('the gut line', () => {
     expect(gutFullness(0.55, GUT)).toBeCloseTo(0.5, 5);
     expect(gutFullness(GUT.empty, GUT)).toBe(0);
     expect(gutFullness(1, GUT)).toBe(0);
+  });
+});
+
+describe('the heartbeat sound', () => {
+  const rate = 48000;
+  const samples = heartbeatSamples(rate, SOUND.heart);
+  const peak = (from: number, to: number): number => {
+    let most = 0;
+    for (let index = Math.round(from * rate); index < Math.round(to * rate); index++) {
+      most = Math.max(most, Math.abs(samples[index] ?? 0));
+    }
+    return most;
+  };
+
+  it('is two soft thumps, the second smaller, and then silence', () => {
+    expect(samples.length).toBe(Math.round(SOUND.heart.length * rate));
+    expect(samples.every((value) => Number.isFinite(value))).toBe(true);
+    const first = peak(0, 0.15);
+    const second = peak(0.17, 0.3);
+    expect(first).toBeGreaterThan(0.2);
+    expect(first).toBeLessThanOrEqual(1);
+    expect(second).toBeGreaterThan(0.1);
+    expect(second).toBeLessThan(first);
+    expect(peak(0.48, 0.5)).toBeLessThan(0.01);
+    expect(Math.abs(samples[0] ?? 1)).toBeLessThan(0.01);
+  });
+
+  it('is heard only once the heart beats fast', () => {
+    expect(SOUND.heart.from).toBeGreaterThan(PULSE.rates.curious);
+    expect(SOUND.heart.from).toBeLessThanOrEqual(PULSE.rates.wary);
+    expect(PULSE.rates.calm * PULSE.race).toBeGreaterThanOrEqual(SOUND.heart.from);
   });
 });

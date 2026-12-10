@@ -213,6 +213,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** The patch of the meal under way, once the mouth is on it, and whether it is a first taste. */
   private meal: { food: FoodPatch; first: boolean } | null = null;
   private wiggleLeft = 0;
+  /** The gut was full on the last frame (doc 18, `gutLine`). */
+  private gutWasFull = false;
   /** The player's favourite food, chosen at random for each life (T35). */
   private favourite: FoodKind = 'algaeFilm';
   /** The prompt showing now. How many times each has shown is kept in the life. */
@@ -853,11 +855,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.molting.draw(frame);
     this.rig.setGrowth(this.molting.growth);
     this.rig.setAlpha(this.feelings.has('soft') ? MOLT.softAlpha : 1);
-    this.pulse.step(frame, {
+    const beats = this.pulse.step(frame, {
       mood: this.feelings.mood,
       wary: this.feelings.has('wary'),
       startled: this.feelings.has('startled'),
     });
+    if (beats > 0) this.audio.heartbeat(this.pulse.beatsPerSecond);
     this.rig.update(frame, this.motion, this.feel(eating));
     this.lid?.update(this.motion.x, this.motion.y, this.motion.heading, this.activity.burrowDepth);
     const lift = this.feelings.mood === 'social' ? MOOD_SCREEN.socialLift : 0;
@@ -1029,6 +1032,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       const dusk = this.day?.phase === 'dusk' && food.kind === 'sandFilm';
       this.feelings.eat(food.graze(dt) * (dusk ? DAY.effects.duskFilm : 1));
     }
+    // The gut fills while grazing: its card comes the first time (T128).
+    const gutFull = this.feelings.values.hunger <= GUT.full;
+    if (gutFull && !this.gutWasFull && food && eating) this.keeper.count('gutFull');
+    this.gutWasFull = gutFull;
     if (before === 'grazing' && this.activity.name !== 'grazing' && this.meal) {
       const night = this.day?.phase === 'night';
       this.bus.emit('food:eaten', {

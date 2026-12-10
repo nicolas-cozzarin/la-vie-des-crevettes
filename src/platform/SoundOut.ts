@@ -32,6 +32,9 @@ export interface SoundOutTuning {
 /** Where a name's file is, without its ending, or null when it has none. */
 export type FileOf = (name: SoundName) => string | null;
 
+/** A sound made by code: its samples at a sample rate, or null when it is a file. */
+export type MadeOf = (name: SoundName) => ((sampleRate: number) => Float32Array) | null;
+
 interface Playing {
   source: AudioBufferSourceNode;
   gain: GainNode;
@@ -62,6 +65,7 @@ const OWN_EFFECTS: ReadonlySet<EffectName> = new Set([
   'moltCrack',
   'moltRelease',
   'startle',
+  'heartbeat',
 ]);
 
 /** Short enough that a level set on every frame follows without clicks. */
@@ -89,6 +93,7 @@ export class SoundOut {
     private readonly fileOf: FileOf,
     private readonly tuning: SoundOutTuning,
     volumes: Volumes,
+    private readonly madeOf: MadeOf = () => null,
   ) {
     this.volumes = { ...volumes };
     const probe = typeof Audio === 'function' ? new Audio() : null;
@@ -345,8 +350,17 @@ export class SoundOut {
     const known = this.buffers.get(name);
     if (known instanceof AudioBuffer) return known;
     if (known !== undefined) return null;
-    const file = this.fileOf(name);
     const context = this.context;
+    const made = this.madeOf(name);
+    if (made) {
+      if (!context) return null;
+      const samples = made(context.sampleRate);
+      const buffer = context.createBuffer(1, samples.length, context.sampleRate);
+      buffer.getChannelData(0).set(samples);
+      this.buffers.set(name, buffer);
+      return buffer;
+    }
+    const file = this.fileOf(name);
     if (!file) {
       this.buffers.set(name, 'none');
       return null;

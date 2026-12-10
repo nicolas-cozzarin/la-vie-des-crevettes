@@ -39,6 +39,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   STICKLE1989: 'read',
   LEVINE1980: 'read',
   CRAWFORD1992: 'secondHand',
+  GAMBERONI2026: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -119,6 +120,8 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { distinct: 'ground.' }, atLeast: 3 },
     sources: ['FAO'],
   },
+  // The gut seen through the body, the first time it fills while grazing (T128).
+  { id: 'gut', when: { count: { stat: 'gutFull' }, atLeast: 1 }, sources: ['GAMBERONI2026'] },
   { id: 'journey', when: { count: { stat: 'reached.openSea' }, atLeast: 1 }, sources: ['FAO'] },
   { id: 'nextOnes', when: { count: { stat: 'spawned' }, atLeast: 1 }, sources: ['FAO'] },
   {

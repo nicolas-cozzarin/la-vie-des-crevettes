@@ -143,6 +143,14 @@ export class AudioDirector {
     this.play('warmNote');
   }
 
+  /**
+   * The player's heart beat, at this many beats a second. Heard only while it
+   * beats fast (doc 18, `pulse`; T128).
+   */
+  heartbeat(rate: number): void {
+    if (rate >= SOUND.heart.from) this.play('heartbeat');
+  }
+
   /** A companion takes fright and the player feels it: only a caption (doc 10, "Alarm"). */
   alarmed(name: string): void {
     this.caption({ key: 'caption.alarm', params: { name } }, null);

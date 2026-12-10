@@ -2,11 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { FeelingsModel } from '../../src/core/feelings/FeelingsModel';
 import { Habit } from '../../src/core/feelings/habit';
 import { Weighing } from '../../src/core/feelings/weigh';
+import { FarEngine } from '../../src/core/world/farEngine';
 import { DriftingLeaves, type LeafTuning } from '../../src/core/world/leaves';
 import {
   COMFORT,
   COMPANY,
   CURIOSITY,
+  FAR_ENGINE,
   FEAR,
   HABIT,
   HUNGER,
@@ -144,5 +146,33 @@ describe('weighing it up (doc 18, `weigh`; T134)', () => {
     for (let step = 0; step < WEIGH.hidden * 2; step++) again ||= weighing.step(0.5, hungry);
     expect(again).toBe(true);
     expect(weighing.step(0.5, { tucked: true, veryHungry: false })).toBe(false);
+  });
+});
+
+describe('an engine far off (doc 18, `farEngine`; T135)', () => {
+  const run = (engine: FarEngine, seconds: number, day: boolean) => {
+    const events: string[] = [];
+    for (let step = 0; step < seconds * 2; step++) {
+      const event = engine.step(0.5, day);
+      if (event) events.push(event);
+    }
+    return events;
+  };
+
+  it('comes once, after enough day in the place, and lasts 12 s', () => {
+    const engine = new FarEngine(FAR_ENGINE, false);
+    expect(run(engine, 600, false)).toEqual([]);
+    expect(run(engine, FAR_ENGINE.after - 1, true)).toEqual([]);
+    expect(run(engine, 1, true)).toEqual(['start']);
+    expect(engine.on).toBe(true);
+    expect(run(engine, FAR_ENGINE.lasts - 1, true)).toEqual([]);
+    expect(run(engine, 1, true)).toEqual(['end']);
+    expect(engine.on).toBe(false);
+    expect(run(engine, 600, true)).toEqual([]);
+  });
+
+  it('never comes in a life that has heard it', () => {
+    const engine = new FarEngine(FAR_ENGINE, true);
+    expect(run(engine, 600, true)).toEqual([]);
   });
 });

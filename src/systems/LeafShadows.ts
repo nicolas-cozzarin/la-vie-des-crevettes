@@ -44,7 +44,7 @@ export class LeafShadows {
     );
   }
 
-  /** A leaf now, to pass over `at` (`?debug`, Shift and F10). */
+  /** A leaf now, to pass over `at` (`?debug`, F6). */
   send(at: { x: number; y: number }): void {
     this.drift.send(at);
   }

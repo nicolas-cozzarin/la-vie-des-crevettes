@@ -43,6 +43,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   FOX2001: 'read',
   HUNER1991: 'read',
   WINE1975: 'read',
+  FILICIOTTO2016: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -201,6 +202,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'spawned' }, atLeast: 1 },
     sources: ['GSA2024', 'ZACARIAS2019', 'RPW2023'],
     humans: true,
+  },
+  // The engine far off, by day in the lagoon (doc 18, `farEngine`; T135). The abstract is read.
+  {
+    id: 'noise',
+    when: { count: { stat: 'farEngine' }, atLeast: 1 },
+    sources: ['FILICIOTTO2016'],
+    wild: true,
   },
   // Just after the player has felt short of breath in the wild (doc 18, "Level 2").
   {

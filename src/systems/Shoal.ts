@@ -770,6 +770,7 @@ export class Shoal {
             ? this.shoalMembers(false)
             : null,
         lagoonDay: this.dayPhase === 'day' && this.options.area.sand === true,
+        hushed: this.hushed,
         molting: npc.moltStage,
         leading: this.leading?.id === npc.id ? this.leading.food : null,
         restBeside,
@@ -1048,6 +1049,9 @@ export class Shoal {
     }
     return seen;
   }
+
+  /** An engine is heard far off: no one starts a greeting (doc 18, `farEngine`; T135). */
+  hushed = false;
 
   /** Every other shrimp, as the player's Greet needs them. */
   get greetable(): OtherShrimp[] {

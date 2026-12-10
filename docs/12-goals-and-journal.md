@@ -286,7 +286,7 @@ From doc 07, with ids for the code.
 | `card.feel` | Able to feel | Finishing chapter 2 |
 | `card.howMany` | How many | Spawning. Optional, the author to keep or cut (T17) |
 
-The page "A wild life" sits between "What shrimp feel" and "Among humans", and does not exist until its first card unlocks. Its card "Short of breath" (`card.thinWater`) unlocks on swimming out of thin water while it is still thin, and so does "Pond water" (`card.pondWater`) on "Among humans" (T126).
+The page "A wild life" sits between "What shrimp feel" and "Among humans", and does not exist until its first card unlocks. Its card "Short of breath" (`card.thinWater`) unlocks on swimming out of thin water while it is still thin, and so does "Pond water" (`card.pondWater`) on "Among humans" (T126). "The far engine" (`card.noise`) unlocks when an engine is heard far off, once a life by day in the lagoon (T135).
 
 The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2". The page sits after "What shrimp feel", and does not exist until its first card unlocks. "How many" is on it (T124). The pond life adds its four places to Discoveries (doc 11).
 

@@ -559,8 +559,8 @@ test.describe('feelings', () => {
     await page.goto('./?explore=mangrove&debug&at=2650,1810');
     await waitForScene(page, 'Play');
     await page.waitForFunction(() => window.__lvdc?.player() !== null);
-    // Shift and F10 send a leaf over the shrimp: four at once, from upstream.
-    for (let index = 0; index < 4; index++) await page.keyboard.press('Shift+F10');
+    // F6 sends a leaf over the shrimp: four at once, from upstream.
+    for (let index = 0; index < 4; index++) await page.keyboard.press('F6');
     await page.waitForFunction(() => (window.__lvdc?.player()?.leaves ?? 0) === 4);
     // The first three startle less and less; the fourth is not minded.
     await page.waitForFunction(() => (window.__lvdc?.progress()?.stats.usedTo ?? 0) > 0, null, {

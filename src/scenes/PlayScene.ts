@@ -16,6 +16,7 @@ import type { MoltEvent } from '../core/molt/Molt';
 import { Unsteady } from '../core/molt/Unsteady';
 import { Habit } from '../core/feelings/habit';
 import { Weighing } from '../core/feelings/weigh';
+import { FarEngine } from '../core/world/farEngine';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
@@ -59,6 +60,7 @@ import {
   CURIOSITY,
   CURRENT,
   DAY,
+  FAR_ENGINE,
   FEAR,
   FEELINGS,
   FISH,
@@ -289,6 +291,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private habit!: Habit;
   /** One need set against another, for the card "Weighing it up" (doc 18, `weigh`; T134). */
   private weighing!: Weighing;
+  /** An engine far off, once a life by day, where the place has one (doc 18, `farEngine`; T135). */
+  private farEngine!: FarEngine | null;
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -353,6 +357,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.unsteady = new Unsteady(MOLT.unsteady);
     this.habit = new Habit(HABIT);
     this.weighing = new Weighing(WEIGH);
+    this.farEngine = area.farEngine
+      ? new FarEngine(FAR_ENGINE, (this.life.stats.farEngine ?? 0) > 0)
+      : null;
     this.leaves = area.leaves
       ? new LeafShadows(this, { ...area, leaves: area.leaves }, this.bodyLengthPx)
       : null;
@@ -608,6 +615,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       molts: this.life.molts,
       unsteady: this.unsteady.active,
       leaves: this.leaves?.count ?? 0,
+      farEngine: this.farEngine?.on === true,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -658,7 +666,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
     // `?debug`: F9 cycles the forced mood, to look at each one. F10 calls
     // the bird at once. F8 brings the molt signal, and Shift and F8 a
-    // companion's, the nearest.
+    // companion's, the nearest. F6 sends a drifting leaf over the shrimp.
     const stopDebug = debugRequested()
       ? app.keyboard.onDebugKey((key) => {
           if (key === 'mood') this.cycleMood();
@@ -842,6 +850,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.stepMolt(dt);
       this.stepUnsteady(dt);
       this.stepLeaves(dt);
+      this.stepFarEngine(dt);
       if (moved.darted) {
         this.lastFlip = this.clock;
         this.feelings.stimulus('tailFlip');
@@ -1027,6 +1036,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
   private get greetable(): OtherShrimp[] {
+    if (this.farEngine?.on === true) return [];
     return this.pond ? [...this.shoal.greetable, ...this.pond.greetable] : this.shoal.greetable;
   }
 
@@ -1404,6 +1414,20 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
    * less each time after; by the fourth in a few minutes it is not minded at
    * all, which the journal counts. Under cover it passes unnoticed.
    */
+  /**
+   * An engine far off (doc 18, `farEngine`; T135). Nothing is seen. While it
+   * lasts no shrimp greets, the player neither; a little unease, no flinch.
+   */
+  private stepFarEngine(dt: number): void {
+    const event = this.farEngine?.step(dt, this.day?.phase === 'day') ?? null;
+    if (event === 'start') {
+      this.keeper.count('farEngine');
+      this.feelings.stimulus('engine', FAR_ENGINE.unease);
+      this.audio.farEngine();
+    }
+    this.shoal.hushed = this.farEngine?.on === true;
+  }
+
   private stepLeaves(dt: number): void {
     this.habit.step(dt);
     const hungry = { tucked: this.activity.tucked, veryHungry: this.feelings.has('veryHungry') };

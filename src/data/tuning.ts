@@ -931,6 +931,13 @@ export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
 export const WEIGH = { hidden: 20 };
 
 /**
+ * An engine far off (doc 18, `farEngine`; T135): once a life, `after` seconds
+ * into the day in a place that has it, a throb for `lasts` seconds. It adds
+ * `unease` fear, too little to flinch.
+ */
+export const FAR_ENGINE = { after: 30, lasts: 12, unease: 0.1 };
+
+/**
  * Leaves that fall from the mangrove and drift on the surface, their shadows
  * sliding over the bed (doc 18, `habit`; T133). Seconds, and BL for sizes and
  * speed. The first comes `first` seconds into the place, then one every

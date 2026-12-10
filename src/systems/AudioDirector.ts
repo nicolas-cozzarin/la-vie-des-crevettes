@@ -144,6 +144,14 @@ export class AudioDirector {
     this.caption({ key: 'caption.longSound', params: {} }, null);
   }
 
+  /**
+   * An engine far off, by day (doc 18, `farEngine`; T135). Until its sound file
+   * is found, the caption is all there is of it.
+   */
+  farEngine(): void {
+    this.caption({ key: 'caption.engineFar', params: {} }, null);
+  }
+
   /** Out of thin water: a warm note (doc 18, `thinWater`; T126). */
   breatheEasy(): void {
     this.play('warmNote');

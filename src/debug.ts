@@ -31,6 +31,8 @@ export interface PlayerSnapshot {
   unsteady: boolean;
   /** Leaves drifting overhead now (doc 18, `habit`; T133). */
   leaves: number;
+  /** An engine is heard far off now (doc 18, `farEngine`; T135). */
+  farEngine: boolean;
   /** The story steps done in this life. */
   steps: string[];
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */

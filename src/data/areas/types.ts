@@ -320,6 +320,8 @@ export interface AreaDef {
    * the bed (doc 18, `habit`; T133).
    */
   leaves?: { heading: number };
+  /** Once a life, by day, an engine is heard far off (doc 18, `farEngine`; T135). Needs `dayCycle`. */
+  farEngine?: boolean;
   /** Sea anemones, which sting what brushes them (T127). */
   anemones?: readonly AnemoneDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */

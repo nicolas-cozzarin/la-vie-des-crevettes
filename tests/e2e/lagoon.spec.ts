@@ -642,3 +642,29 @@ test.describe('the sting', () => {
     expect(errors).toEqual([]);
   });
 });
+
+test.describe('an engine far off', () => {
+  test('once by day an engine is heard far off: while it lasts no one greets, then the card (T135)', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&debug');
+    expect((await day(page))?.phase).toBe('day');
+    // 30 s into the day, 12 s of throb.
+    await page.waitForFunction(() => window.__lvdc?.player()?.farEngine === true, null, {
+      timeout: 120_000,
+    });
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.farEngine).toBe(1);
+    expect(progress?.cards).toContain('noise');
+    // No one may be greeted while it lasts.
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.prompt).not.toBe('prompt.greet');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farEngine === false, null, {
+      timeout: 40_000,
+    });
+    // Once a life: it does not come again.
+    expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.farEngine).toBe(1);
+    expect(errors).toEqual([]);
+  });
+});

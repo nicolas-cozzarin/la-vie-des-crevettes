@@ -43,6 +43,7 @@ export const FIELD_NOTES: readonly FieldNote[] = [
   note('startle', 'danger', [{ stat: 'frights' }], 'heart'),
   note('wary', 'danger', [{ stat: 'waryLeft' }], 'wary'),
   note('keepAway', 'danger', [], 'fear'),
+  note('stopMinding', 'danger', [{ stat: 'usedTo' }], 'habit'),
   note('touch', 'others', [{ stat: 'greetings' }]),
   note('follow', 'others'),
   note('grazeTogether', 'others'),

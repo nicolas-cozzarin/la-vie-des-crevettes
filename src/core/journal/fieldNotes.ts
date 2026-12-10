@@ -26,6 +26,7 @@ export const NOTE_IDS = [
   'startle',
   'wary',
   'keepAway',
+  'stopMinding',
   'touch',
   'follow',
   'grazeTogether',

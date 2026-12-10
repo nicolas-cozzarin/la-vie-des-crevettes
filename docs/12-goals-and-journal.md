@@ -276,6 +276,7 @@ From doc 07, with ids for the code.
 | `card.tailflip` | The tail flip | Third tail flip |
 | `card.fear` | Fear | The first time the afraid mood ends |
 | `card.wary` | Still wary | Leaving cover while wary after a chase |
+| `card.habit` | Getting used to it | The first leaf shadow not minded (doc 18, `habit`; T133) |
 | `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
 | `card.molt` | A new shell | First molt |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |

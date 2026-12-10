@@ -98,7 +98,7 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 | `stillSense` | After one second without moving, every moving animal within 8 BL sends a faint ring through the murk, and the long antenna on that side lifts toward it | The long antennae feel the water move. Keeping still lets the shrimp sense more | To check. DENTON1985 |
 | `pulse` | A small dark beat shows through the shell, behind the head. It is slow at rest, quick in fear, and it misses one beat at each fright before it races. It shows on other shrimp too, from 2 BL | The heart of a startled crustacean pauses, then speeds up. It tells what the animal has noticed even when it does not move | Built (T128). SCHAPKER2002, read |
 | `gutLine` | The line of the gut, seen through the body, is clear when the shrimp is hungry and dark brown when it is full | The body is see-through. A full gut can be seen from outside | Built (T128). Écume's mark is two dots (T55). GAMBERONI2026, read |
-| `habit` | The shadow of a drifting leaf startles the shrimp the first time, less the second, and not at all by the fourth. The bird's shadow never loses its bite | Animals stop reacting to what proves harmless, and only to that | To check. KRASNE1969 |
+| `habit` | The shadow of a drifting leaf startles the shrimp the first time, less the second, and not at all by the fourth. The bird's shadow never loses its bite | Animals stop reacting to what proves harmless, and only to that | To check. KRASNE1969. Built (T133) with WINE1975, by the same group, read in abstract (doc 07) |
 | `tintHides` | Standing still for 5 s lets the tint settle to the ground. A matched, still shrimp is noticed more slowly | Body colour follows the ground, and it protects | Ready. FAO. The look is built |
 | `weigh` | No new rule. The card unlocks the first time the player leaves cover to eat while wary, or stays hidden for 20 s while very hungry | A crustacean weighs one need against another | Ready for hermit crabs. ELWOOD2009, MAGEE2016 |
 | `knownPlaces` | Sense shows a pale ring on each shelter the shrimp has used before, up to six in a place | Crustaceans learn their surroundings and remember them | To check. DAVIES2019 |
@@ -210,7 +210,7 @@ A list of behaviours drawn up by watching animals is called an ethogram, and it 
 
 The entries are the game's behaviours under their plain names, so the list costs no new rule. An achievement, "Field notes", is earned when every entry is inked.
 
-**Built** (T130) with the twenty-two entries the game has. Sweep the long antennae, taste underfoot, keep still and feel, sleep, stop minding what is harmless, give way and follow at sea join the page when their items above are built. How each entry is seen in play is in doc 09, T130.
+**Built** (T130) with the twenty-two entries the game has. Sweep the long antennae, taste underfoot, keep still and feel, sleep, stop minding what is harmless, give way and follow at sea join the page when their items above are built. Stop minding what is harmless joined with `habit` (T133). How each entry is seen in play is in doc 09, T130.
 
 ### Questions
 
@@ -473,6 +473,7 @@ Enough for `src/core/` and its tests. Numbers go in `src/data/tuning.ts` under t
 - Kinds that can be got used to: `leafShadow`, `cloudShadow`, `turtleShadow`, `fishSchool`. Never `bird`, `fish`, `net` or anything the `ThreatDirector` starts.
 - The fear gained from a kind is multiplied by 0.5 for each time it has been met. The count falls by one every 180 s.
 - Test: the fourth leaf shadow in a minute adds less than 0.02 fear. A bird's cue after ten leaf shadows adds its full amount.
+- Built as T133, with leaf shadows only: the mangrove has no drawn sky for clouds, the turtle keeps its one startle a life, and fish schools are left as they are. Doc 09 gives what building it added.
 
 ### `rightSand`
 
@@ -534,7 +535,7 @@ A player who never opens the journal still leaves knowing, in their hands, that 
 | `footTaste`, `tintHides`, `weigh`, `notAllSame` | Small | None | One note | Steps 5 and 6 |
 | `stillSense` | Small | One ring, `fx.tremor` | None | Step 7 |
 | `pulse`, `gutLine` | One class | Two details in the shrimp's rig | An optional soft beat | Step 4 |
-| `habit` | One class | Leaf and cloud shadows exist | None | Step 7 |
+| `habit` | One class | Drifting leaves, added with it (T133) | None | Step 7 |
 | `knownPlaces` | A list in the save | One ring | None | Step 9 |
 | `unsteady`, `regrow` | Small | One number in the rig | None | Step 8 |
 | `rightSand` | Ground kinds | One coarse sand tile | A scrape | Release 0.2 |

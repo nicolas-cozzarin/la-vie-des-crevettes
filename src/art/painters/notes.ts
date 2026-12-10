@@ -204,6 +204,21 @@ const FIGURES: Record<NoteId, Mark> = {
     pen.line([pt(-0.55, -0.45), pt(-0.05, -0.35), pt(0.2, -0.05)], 0.5);
     pen.shrimp(0.42, 0.2, 0.75, Math.PI / 3, WASH.life);
   },
+  // A leaf's shadow slides over; the shrimp goes on grazing.
+  stopMinding: (pen) => {
+    const shade: Point[] = [];
+    for (let index = 0; index < 14; index++) {
+      const angle = (index / 14) * Math.PI * 2;
+      shade.push(pt(-0.05 + Math.cos(angle) * 0.46, 0.18 + Math.sin(angle) * 0.2));
+    }
+    pen.wash(shade, WASH.escape, 0.3);
+    const leaf = [pt(-0.75, -0.55), pt(-0.45, -0.78), pt(-0.05, -0.8), pt(-0.3, -0.55)];
+    pen.wash(leaf, WASH.taste);
+    pen.line(leaf, 0.8, true);
+    arrow(pen, pt(0.1, -0.68), pt(0.55, -0.68), 0.6);
+    pen.shrimp(0, 0.2, 0.85, 0, WASH.life);
+    bed(pen, 0.55);
+  },
   // Antenna to antenna.
   touch: (pen) => {
     pen.shrimp(-0.38, 0.22, 0.8, -Math.PI / 3, WASH.company, false);

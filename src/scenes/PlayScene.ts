@@ -14,6 +14,7 @@ import type { FeelingsContext } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
 import type { MoltEvent } from '../core/molt/Molt';
 import { Unsteady } from '../core/molt/Unsteady';
+import { Habit } from '../core/feelings/habit';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
@@ -55,18 +56,21 @@ import {
   CAMERA,
   CREATURES,
   CURIOSITY,
+  CURRENT,
   DAY,
+  FEAR,
   FEELINGS,
   FISH,
   FRAME,
   GRAZE,
   GREET,
   GUT,
+  HABIT,
   HIDE,
   HUNGER,
   LOSSES,
-  MOOD,
   MOLT,
+  MOOD,
   MOOD_SCREEN,
   MOTION,
   NOTES,
@@ -77,9 +81,8 @@ import {
   SEA,
   SENSE,
   SPAWN,
-  STORY,
-  CURRENT,
   STING,
+  STORY,
 } from '../data/tuning';
 import { debugState } from '../debug';
 import { SandLid } from '../entities/SandLid';
@@ -96,6 +99,7 @@ import { keepLife } from '../systems/keep';
 import { Molting } from '../systems/Molting';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
+import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
 import { StoryTeller } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
@@ -277,7 +281,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** The player's molt (step 8), and how far the view has eased out with it. */
   private molting!: Molting;
   /** Clumsy after the molt, until the balance is found again (doc 18, `unsteady`; T132). */
-  private unsteady = new Unsteady(MOLT.unsteady);
+  private unsteady!: Unsteady;
+  /** Leaves drifting overhead, and getting used to their shadows (doc 18, `habit`; T133). */
+  private leaves!: LeafShadows | null;
+  private habit!: Habit;
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -339,6 +346,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.flinchAway = null;
     this.shells = new ShedShells(this, area, this.bodyLengthPx);
     this.drifting = new DriftingFoods(this, area, this.bodyLengthPx);
+    this.unsteady = new Unsteady(MOLT.unsteady);
+    this.habit = new Habit(HABIT);
+    this.leaves = area.leaves
+      ? new LeafShadows(this, { ...area, leaves: area.leaves }, this.bodyLengthPx)
+      : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     this.snow = area.snow ? new SeaSnow(this) : null;
     this.spawning = new Spawning(SPAWN);
@@ -590,6 +602,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       molt: this.molting.molt.stage,
       molts: this.life.molts,
       unsteady: this.unsteady.active,
+      leaves: this.leaves?.count ?? 0,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -647,6 +660,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
           else if (key === 'threat') this.threats.callThreat(this.motion.x, this.motion.y);
           else if (key === 'time') this.nextTime();
           else if (key === 'herMolt') this.shoal.moltNearest();
+          else if (key === 'leaf') this.leaves?.send(this.motion);
           else if (key === 'travellers') this.travellers?.now();
           else this.answerMolt(this.molting.signal());
         })
@@ -822,6 +836,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.drift(dt);
       this.stepMolt(dt);
       this.stepUnsteady(dt);
+      this.stepLeaves(dt);
       if (moved.darted) {
         this.lastFlip = this.clock;
         this.feelings.stimulus('tailFlip');
@@ -1371,6 +1386,32 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const swimming = mode === 'swim' || mode === 'glide' || mode === 'dart';
     if (this.unsteady.step(dt, { moving, onBed: !swimming && this.motion.bed > 0 })) {
       this.keeper.count('afterMolt');
+    }
+  }
+
+  /**
+   * A drifting leaf's shadow passing over (doc 18, `habit`; T133). Out in the
+   * open, with no threat and no molt under way, it startles the first time and
+   * less each time after; by the fourth in a few minutes it is not minded at
+   * all, which the journal counts. Under cover it passes unnoticed.
+   */
+  private stepLeaves(dt: number): void {
+    this.habit.step(dt);
+    if (!this.leaves) return;
+    const over = this.leaves.step(dt, this.motion);
+    for (let index = 0; index < over; index++) {
+      const noticed =
+        !this.activity.tucked &&
+        this.threats.director.stage === 'idle' &&
+        !this.molting.molt.guarded;
+      if (!noticed) continue;
+      const share = this.habit.meet('leafShadow');
+      if (FEAR.gains.leafShadow * share >= HABIT.unminded) {
+        this.feelings.stimulus('leafShadow', share);
+      } else {
+        this.keeper.count('usedTo');
+        this.notes.did(['stopMinding']);
+      }
     }
   }
 

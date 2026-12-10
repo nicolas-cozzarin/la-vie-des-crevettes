@@ -42,6 +42,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   GAMBERONI2026: 'read',
   FOX2001: 'read',
   HUNER1991: 'read',
+  WINE1975: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -95,6 +96,8 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['FOSSAT2014'],
     byAuthor: true,
   },
+  // A leaf shadow that no longer startles (doc 18, `habit`; T133). The abstract is read.
+  { id: 'habit', when: { count: { stat: 'usedTo' }, atLeast: 1 }, sources: ['WINE1975'] },
   {
     id: 'tailflip',
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },

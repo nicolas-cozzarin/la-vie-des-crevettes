@@ -29,6 +29,8 @@ export interface PlayerSnapshot {
   molts: number;
   /** Swaying after a molt, until it has stood 2 s (doc 18, `unsteady`; T132). */
   unsteady: boolean;
+  /** Leaves drifting overhead now (doc 18, `habit`; T133). */
+  leaves: number;
   /** The story steps done in this life. */
   steps: string[];
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */

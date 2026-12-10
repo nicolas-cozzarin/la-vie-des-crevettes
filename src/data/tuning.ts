@@ -364,6 +364,8 @@ export const FEAR = {
     netGrid: 0.15,
     /** An anemone's tentacles, brushed (doc 18, "One item apart: the sting"). */
     sting: 0.35,
+    /** A drifting leaf's shadow, the first time: enough to flinch (doc 18, `habit`; T133). */
+    leafShadow: 0.15,
   },
   cap: 0.6,
   cornered: 0.9,
@@ -918,6 +920,33 @@ export const PLACE_NAME = {
 };
 
 /** "What shrimp do" (doc 18; T130): how often the notes look, and how close is beside and seen. Seconds, and BL. */
+/**
+ * Getting used to it (doc 18, `habit`; T133). The fear from a harmless kind
+ * is multiplied by `halve` for each time it has been met; the count falls by
+ * one every `forget` seconds. Under `unminded`, the shrimp does not react.
+ */
+export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
+
+/**
+ * Leaves that fall from the mangrove and drift on the surface, their shadows
+ * sliding over the bed (doc 18, `habit`; T133). Seconds, and BL for sizes and
+ * speed. The first comes `first` seconds into the place, then one every
+ * `every`. Each starts `reach` upstream of the shrimp, aimed so its shadow
+ * passes within `aim` of it. The shadow lies `shadow` from the leaf, as
+ * under the floating leaves; it is over the shrimp within `over`.
+ */
+export const LEAVES = {
+  first: 45,
+  every: [50, 80] as [number, number],
+  speed: 0.9,
+  size: 1.3,
+  reach: 9,
+  aim: 0.3,
+  shadow: { x: 0.3, y: 0.4 },
+  over: 0.45,
+  alpha: 0.8,
+};
+
 export const NOTES = {
   every: 0.25,
   /** Grazing with another this close is grazing side by side. */

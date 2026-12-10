@@ -615,6 +615,10 @@ Growth by molt count, proposed:
 
 The shrimp stays about the same size on screen. The world gets smaller around it, as the art direction asks.
 
+## Getting used to it
+
+Doc 18, `habit`; T133. In the mangrove, fallen leaves drift on the surface toward the creek mouth and their shadows slide over the bed. When one passes over the shrimp out in the open, with no threat and no molt under way, it adds fear 0.15 times 0.5 for each time a leaf shadow has been met, and the count falls by one every 180 s after the last. The first flinches. By the fourth in a few minutes it adds under 0.02 and is not minded: the journal counts `usedTo`. A leaf shadow brings no wariness. Under cover it passes unnoticed. Only leaf shadows are got used to: the bird, the fish and the net always bring their full fear.
+
 ## Day and night
 
 From chapter 2. The cycle is in doc 02. Its effect on feelings:

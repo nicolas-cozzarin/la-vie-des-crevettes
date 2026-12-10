@@ -58,6 +58,11 @@ export const STIMULUS_KINDS = [
   'tailFlip',
   /** An anemone's tentacles, brushed (doc 18, "One item apart: the sting"). */
   'sting',
+  /**
+   * A drifting leaf's shadow passes over (doc 18, `habit`; T133). The amount
+   * is the share left after getting used to it. It brings no wariness.
+   */
+  'leafShadow',
 ] as const;
 export type StimulusKind = (typeof STIMULUS_KINDS)[number];
 
@@ -143,7 +148,15 @@ export interface FearTuning {
    * caller gives none. `netGrid` is per second.
    */
   gains: Record<
-    'shadow' | 'predatorSeen' | 'missNearby' | 'alarm' | 'startle' | 'engine' | 'netGrid' | 'sting',
+    | 'shadow'
+    | 'predatorSeen'
+    | 'missNearby'
+    | 'alarm'
+    | 'startle'
+    | 'engine'
+    | 'netGrid'
+    | 'sting'
+    | 'leafShadow',
     number
   >;
   /** One stimulus never adds more than this. */

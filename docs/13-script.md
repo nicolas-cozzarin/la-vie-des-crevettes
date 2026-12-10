@@ -418,6 +418,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.heart` | Startled, a crayfish's heart slows for a few beats, then races. | Quand on surprend une écrevisse, son cœur ralentit quelques battements, puis s'emballe. |
 | `fact.fear` | Crabs avoid the place where they were hurt, even if it means leaving a good shelter. | Les crabes évitent l'endroit où ils ont eu mal, quitte à abandonner un bon abri. |
 | `fact.wary` | After a fright, crayfish stay anxious for about an hour. A human anxiety drug calms them. | Après une frayeur, les écrevisses restent anxieuses environ une heure. Un anxiolytique pour humains les apaise. |
+| `fact.habit` | A crayfish touched again and again, with nothing bad following, soon hardly flips its tail. | Une écrevisse touchée encore et encore, sans que rien ne suive, ne fuit bientôt presque plus. |
 | `fact.tailflip` | One snap of the tail throws a brown shrimp backward at almost 2 metres a second. | Un coup de queue projette une crevette grise en arrière à près de 2 mètres par seconde. |
 | `fact.grooming` | An irritant on one antenna, and a prawn rubs it for a long time. Numbed, far less. | Un irritant sur une antenne, et une crevette la frotte longtemps. Anesthésiée, beaucoup moins. |
 | `fact.molt` | To grow, a shrimp leaves its shell behind. The new one takes days to harden. | Pour grandir, une crevette quitte sa carapace. La nouvelle met des jours à durcir. |
@@ -459,6 +460,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.fear.text` | Crabs and hermit crabs learn to avoid a place where something hurt them, and will give up a good shelter to stay away from it. | Les crabes et les bernard-l'ermite apprennent à éviter un endroit où quelque chose leur a fait mal, quitte à abandonner un bon abri. |
 | `card.wary.name` | Still wary | Encore inquiète |
 | `card.wary.text` | After a bad moment, crayfish keep to dark corners for about an hour. Given a medicine that eases anxiety in people, they go exploring again. | Après un mauvais moment, les écrevisses restent environ une heure dans les coins sombres. Avec un médicament qui calme l'anxiété chez l'humain, elles repartent explorer. |
+| `card.habit.name` | Getting used to it | S'y habituer |
+| `card.habit.text` | A crayfish touched again and again, with nothing bad following, flips its tail less and less, until it hardly flips at all. After a day's rest, it flips again. | Une écrevisse touchée encore et encore, sans que rien de mauvais ne suive, donne de moins en moins de coups de queue, jusqu'à presque plus. Après un jour de repos, elle fuit de nouveau. |
 | `card.tailflip.name` | The tail flip | Le coup de queue |
 | `card.tailflip.text` | One snap of the tail throws a shrimp backward. A large brown shrimp travels up to 9 cm in one flip, at almost 2 metres a second. | D'un coup de queue, une crevette se projette en arrière. Une grande crevette grise parcourt jusqu'à 9 cm en un coup, à près de 2 mètres par seconde. |
 | `card.grooming.name` | More than a reflex | Plus qu'un réflexe |
@@ -523,6 +526,7 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.heart.question` | What does a fright do to a heart? | Que fait une frayeur au cœur ? |
 | `card.fear.question` | Does a crab remember where it was hurt? | Un crabe se souvient-il de l'endroit où il a eu mal ? |
 | `card.wary.question` | How long does a fright last? | Combien de temps dure une frayeur ? |
+| `card.habit.question` | Does a harmless fright stay frightening when it comes again? | Une frayeur sans danger fait-elle toujours peur quand elle revient ? |
 | `card.tailflip.question` | How fast can a shrimp get away? | À quelle vitesse une crevette peut-elle s'enfuir ? |
 | `card.grooming.question` | Is pulling away from a sting only a reflex? | Reculer devant une piqûre, est-ce seulement un réflexe ? |
 | `card.molt.question` | How does an animal in a shell grow? | Comment grandit un animal enfermé dans une carapace ? |
@@ -571,6 +575,7 @@ Two pages of the carnet from doc 18, built on 2026-12-10 (T130, T131). "What shr
 | `do.startle` | Startle | Sursauter |
 | `do.wary` | Stay wary | Rester sur ses gardes |
 | `do.keepAway` | Keep away from a place | Éviter un endroit |
+| `do.stopMinding` | Stop minding what is harmless | Ne plus craindre ce qui est sans danger |
 | `do.touch` | Touch antennae | Se toucher des antennes |
 | `do.follow` | Follow | Suivre |
 | `do.grazeTogether` | Graze side by side | Brouter côte à côte |
@@ -655,6 +660,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.SCHAFER` | Schafer, World Scientific Conference on the Biology and Culture of Shrimps and Prawns, FAO | Schafer, conférence mondiale sur la biologie et l'élevage des crevettes, FAO |
 | `source.FINLEY2000` | Finley and MacMillan (2000), Biological Bulletin | Finley et MacMillan (2000), Biological Bulletin |
 | `source.HUNER1991` | Huner and Barr (1991), Red Swamp Crawfish | Huner et Barr (1991), Red Swamp Crawfish |
+| `source.WINE1975` | Wine, Krasne and Chen (1975), Journal of Experimental Biology | Wine, Krasne et Chen (1975), Journal of Experimental Biology |
 | `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |
 | `source.WANNAMAKER2000` | Wannamaker and Rice (2000), Journal of Experimental Marine Biology and Ecology | Wannamaker et Rice (2000), Journal of Experimental Marine Biology and Ecology |
 | `source.STICKLE1989` | Stickle and others (1989), Biological Bulletin | Stickle et al. (1989), Biological Bulletin |

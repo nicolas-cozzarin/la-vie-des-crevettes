@@ -315,6 +315,11 @@ export interface AreaDef {
   dayCycle?: boolean;
   /** Where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126). Needs `dayCycle`. */
   thinWater?: readonly ThinWaterDef[];
+  /**
+   * Leaves drift on the surface this way, radians, their shadows sliding over
+   * the bed (doc 18, `habit`; T133).
+   */
+  leaves?: { heading: number };
   /** Sea anemones, which sting what brushes them (T127). */
   anemones?: readonly AnemoneDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */

@@ -21,10 +21,11 @@ const DEBUG_KEYS = {
 /**
  * What a debug key does: F7 moves the day on to its next phase (release
  * 0.2), F8 brings the molt signal (step 8), and Shift and F8 a companion's
- * (T104), F9 cycles the mood, F10 calls a threat now (step 7), and F4
+ * (T104), F9 cycles the mood, F10 calls a threat now (step 7), and Shift
+ * and F10 sends a drifting leaf over the shrimp (T133), and F4
  * brings strangers passing through, where a place has them (T114).
  */
-export type DebugKey = (typeof DEBUG_KEYS)[keyof typeof DEBUG_KEYS] | 'herMolt';
+export type DebugKey = (typeof DEBUG_KEYS)[keyof typeof DEBUG_KEYS] | 'herMolt' | 'leaf';
 
 export interface KeyboardSourceOptions {
   /** The bindings in use right now. */
@@ -117,7 +118,11 @@ export class KeyboardSource {
     }
 
     const debug =
-      code === 'F8' && event.shiftKey ? 'herMolt' : (DEBUG_KEYS as Record<string, DebugKey>)[code];
+      code === 'F8' && event.shiftKey
+        ? 'herMolt'
+        : code === 'F10' && event.shiftKey
+          ? 'leaf'
+          : (DEBUG_KEYS as Record<string, DebugKey>)[code];
     if (debug && this.debugHandlers.size > 0) {
       event.preventDefault();
       if (!event.repeat) for (const handler of [...this.debugHandlers]) handler(debug);

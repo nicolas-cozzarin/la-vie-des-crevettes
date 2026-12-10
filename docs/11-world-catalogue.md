@@ -54,7 +54,7 @@ Look and rig: doc 04 and doc 14. Told apart from above by:
 | The player | None. The view follows it | 1 BL | As steered |
 | Brise | Left antenna a third shorter, with a blunt tip | 1.05 BL | Long straight lines. Leads |
 | Nacre | Tail fan almost white. Slightly paler body | 1 BL | Stops often. Antennae high |
-| Écume | Smaller. A darker gut line, until `gutLine` is built. Then two dark dots at the base of her tail fan (T55) | 0.85 BL | Quick loops away and back |
+| Écume | Smaller. Two dark dots at the base of her tail fan (T55, T128) | 0.85 BL | Quick loops away and back |
 | Shoal members | Small differences in tint and antenna length, seeded | 0.9 to 1.05 BL | Each by its own temperament |
 
 ### Effects used in every area

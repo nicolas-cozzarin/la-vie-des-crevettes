@@ -41,6 +41,10 @@ export interface PlayerSnapshot {
   breathless: boolean;
   /** Where the sting is (doc 18; T127): none, touch, rub or sore. */
   sting: 'none' | 'touch' | 'rub' | 'sore';
+  /** Beats per second of the heart, 0 while a beat is held back (doc 18, `pulse`; T128). */
+  pulse: number;
+  /** How full the gut is, 0 to 1 (doc 18, `gutLine`; T128). */
+  gut: number;
   /** Where a pond is seen (D39): whether the player is in its water, and one waits at its mesh. */
   pond: { water: boolean; atMesh: boolean; moment: 'before' | 'at' | 'after' | null } | null;
 }

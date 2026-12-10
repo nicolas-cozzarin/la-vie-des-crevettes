@@ -286,6 +286,8 @@ Conditions add to the mood's look:
 | grooming | One antenna is drawn down through the front legs, 2.5 s, then the other |
 | stung (T127) | One tail flip by itself, away from the anemone. Then the touched antenna only is drawn through the front legs, again and again, while the shrimp keeps still: 8 s in all, paused while it walks, and walking is at 0.7 of its speed until they are done. Then that antenna is held low, swept back along the side and still, for 20 s. For the rest of the visit, steering at that anemone within 2 BL is up to a third slower. Other shrimp do the same and steer clear of it after |
 
+Two things show through the shell of every shrimp. The heart, a soft dark oval behind the head, beats slowly at rest and fast in fear, and at a fright misses a beat before it races. The gut along the abdomen is dark brown when full and a faint grey thread when empty. Doc 18 (`pulse`, `gutLine`) and T128 give the numbers.
+
 Body colour never shows mood. It follows the ground (doc 04).
 
 ### Movement

@@ -43,6 +43,7 @@ Added to the table in doc 07 if the item they support is accepted. **Read** mean
 | SANTOS2013 | Santos, Freire, Pontes (2013). Shrimp behavior in different substrates in light and dark phases of the day. *Pesquisa Agropecuária Brasileira* 48(8). Now in doc 07 | Whiteleg shrimp | Burial mainly in the light phase. Swimming mainly in the dark phase. Fine and very fine sand preferred for staying and burying | Read (abstract) |
 | CRIALES2011 | Criales, Robblee, Browder, Cardenas, Jackson (2011). Field observations on selective tidal-stream transport for postlarval and juvenile pink shrimp in Florida Bay. *Journal of Crustacean Biology* 31(1), 26 to 33 | Pink shrimp | Postlarvae rose in the water on the flood tide at night and rested near the bottom on the ebb. Juveniles were near the surface almost only on the ebb | Read (abstract) |
 | SCHAPKER2002 | Schapker, Breithaupt, Shuranova, Burmistrov, Cooper (2002). Heart and ventilatory measures in crayfish during environmental disturbances and social interactions. *Comparative Biochemistry and Physiology A* 131, 397 to 407 | Crayfish | After a disturbance the heart and the breathing may slow for a few beats, then rise above the resting rate. The authors propose both as a measure of what the animal has noticed | Read |
+| GAMBERONI2026 | Gamberoni, Slater, Bierbach, Bögner, Wuertz (2026). *Health and welfare monitoring in Whiteleg shrimp (Litopenaeus vannamei) aquaculture*. IGB, Berlin | Whiteleg shrimp | How full the stomach and intestine are is judged by looking at the shrimp in water, without handling it. Fed shrimp have guts "full and dark brown in color". An empty gut may come with the molt, or with loss of appetite from stress or infection. On the farms studied, about 30% had partly empty guts | Read |
 | RAMON2004 | Ramón, Hernández-Falcón, Nguyen, Bullock (2004). Slow wave sleep in crayfish. *PNAS* 101(32), 11857 to 11861 | Crayfish | A resting posture with a higher threshold for being roused and slow brain waves. More of it after being kept awake | Read |
 | CHAPMAN2013 | Chapman, Hegg, Ljungberg (2013). Sex and the syndrome: individual and population consistency in behaviour in rock pool prawn *Palaemon elegans*. *PLoS ONE* 8(3), e59437 | Rock pool prawn | Individuals stayed consistent over time in activity and exploration | Read |
 | FILICIOTTO2016 | Filiciotto and others (2016). Underwater noise from boats: measurement of its influence on the behaviour and biochemistry of the common prawn (*Palaemon serratus*). *Journal of Experimental Marine Biology and Ecology* 478, 24 to 33 | Common prawn | Thirty minutes of boat noise: fewer encounters, more time out of shelter, stress proteins raised | Read in a summary only. Read the paper |
@@ -94,8 +95,8 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 | `footTaste` | Walking onto food makes the patch pulse under the feet, with a soft note, before any key is pressed. Swimming over it does nothing | A shrimp tastes with its legs | Ready. EAP2020 |
 | `sniff` | Sense, as built. The short pair of antennae flicks while it is held | A shrimp smells with its short antennae, in flicks | In the game. EAP2020 for the antennae. The flicks are to check |
 | `stillSense` | After one second without moving, every moving animal within 8 BL sends a faint ring through the murk, and the long antenna on that side lifts toward it | The long antennae feel the water move. Keeping still lets the shrimp sense more | To check. DENTON1985 |
-| `pulse` | A small dark beat shows through the shell, behind the head. It is slow at rest, quick in fear, and it misses one beat at each fright before it races. It shows on other shrimp too, from 2 BL | The heart of a startled crustacean pauses, then speeds up. It tells what the animal has noticed even when it does not move | Needs a yes: it is the first sign of a feeling that is not posture. SCHAPKER2002, read |
-| `gutLine` | The line of the gut, seen through the body, is clear when the shrimp is hungry and fills with the colour of what it last ate | The body is see-through. A full gut can be seen from outside | Needs a yes: Écume's mark is "a darker gut line" and would need another. Source to find |
+| `pulse` | A small dark beat shows through the shell, behind the head. It is slow at rest, quick in fear, and it misses one beat at each fright before it races. It shows on other shrimp too, from 2 BL | The heart of a startled crustacean pauses, then speeds up. It tells what the animal has noticed even when it does not move | Built (T128). SCHAPKER2002, read |
+| `gutLine` | The line of the gut, seen through the body, is clear when the shrimp is hungry and dark brown when it is full | The body is see-through. A full gut can be seen from outside | Built (T128). Écume's mark is two dots (T55). GAMBERONI2026, read |
 | `habit` | The shadow of a drifting leaf startles the shrimp the first time, less the second, and not at all by the fourth. The bird's shadow never loses its bite | Animals stop reacting to what proves harmless, and only to that | To check. KRASNE1969 |
 | `tintHides` | Standing still for 5 s lets the tint settle to the ground. A matched, still shrimp is noticed more slowly | Body colour follows the ground, and it protects | Ready. FAO. The look is built |
 | `weigh` | No new rule. The card unlocks the first time the player leaves cover to eat while wary, or stays hidden for 20 s while very hungry | A crustacean weighs one need against another | Ready for hermit crabs. ELWOOD2009, MAGEE2016 |
@@ -450,6 +451,13 @@ Enough for `src/core/` and its tests. Numbers go in `src/data/tuning.ts` under t
 - At each `startled`: the next beat comes 0.6 s late, then the rate is 1.6 times its value, easing back over 6 s.
 - Drawn by the rig: a dark oval 0.05 BL long under the back of the head shell, at 35% strength, swelling by a quarter on each beat. Visible on another shrimp within 2 BL.
 - `Pulse` lives in `src/core/feelings/`. Tests: the skipped beat, the rates, the easing.
+- Built as T128. Doc 09 gives what building it added: social's rate, the fade at 2 BL.
+
+### `gutLine`
+
+- Full at hunger 0.25 or less, empty at 0.85 or more. Empty: a thin, faint grey thread. Full: a thicker, stronger dark brown line (GAMBERONI2026).
+- Drawn by the rig along the six plates of the abdomen, on every shrimp. Écume's mark is two dark dots at the base of her tail fan (T55).
+- `gutFullness` lives in `src/core/feelings/gut.ts`. Test: full, half, empty. Built as T128.
 
 ### `habit`
 

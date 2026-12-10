@@ -1,7 +1,9 @@
 import Phaser from 'phaser';
 import {
   EYE,
+  MARKS,
   PARTS,
+  gutLook,
   PART_PX_PER_BL,
   SHRIMP,
   eyeOriginX,
@@ -69,6 +71,13 @@ export interface RigFeel {
   rubbing?: -1 | 1 | null;
   /** After the rubbing, this antenna is held low and still. */
   sore?: -1 | 1 | null;
+  /**
+   * The heart under the back of the carapace (doc 18, `pulse`): `swell` 0 to
+   * 1 through each beat, `shown` 0 to 1 as it can be seen. Left out, none.
+   */
+  pulse?: { swell: number; shown: number } | null;
+  /** How full the gut is, 0 to 1, seen through the body (doc 18, `gutLine`). Left out, none. */
+  gut?: number | null;
 }
 
 /** The expression as the rig holds it: `fan` always a number, and how firmly it is held. */
@@ -105,6 +114,11 @@ function shade(amount: number, color: readonly [number, number, number] = [255, 
   return ((r ?? 0) << 16) | ((g ?? 0) << 8) | (b ?? 0);
 }
 
+/** A colour as one number, for a tint. */
+function rgb(color: readonly [number, number, number]): number {
+  return (color[0] << 16) | (color[1] << 8) | color[2];
+}
+
 /** Radians. How far the abdomen bends at its tip in the first-taste wiggle. */
 const WIGGLE_BEND = 0.32;
 
@@ -127,6 +141,9 @@ const BREATHLESS = { lift: 0.3, rate: 2.6, swell: 0.045, beat: 0.45, ease: 0.5 }
 const LEG_ROOTS = [0.07, 0.115, 0.16, 0.205, 0.25];
 /** Resting angle of each leg, forward of straight out, in radians. */
 const LEG_ANGLES = [-0.55, -0.28, 0, 0.3, 0.6];
+
+/** Seconds the gut takes to show a change in how full it is (doc 18, `gutLine`). */
+const GUT_EASE = 0.5;
 
 const LEG_COLOR = 0xf3f6f7;
 const FEELER_COLOR = 0x8c8274;
@@ -160,6 +177,9 @@ export class ShrimpRig {
   private readonly scales: Phaser.GameObjects.Image[] = [];
   private readonly carapace: Phaser.GameObjects.Image;
   private readonly eyes: Phaser.GameObjects.Image[] = [];
+  private readonly heart: Phaser.GameObjects.Image;
+  private readonly gutPieces: Phaser.GameObjects.Image[] = [];
+  private readonly dots: Phaser.GameObjects.Image[] = [];
 
   /** Direction of each abdominal segment, then of the tail fan. */
   private readonly angles: number[] = new Array<number>(SEGMENTS + 1).fill(0);
@@ -221,6 +241,12 @@ export class ShrimpRig {
   private streamAngle = 0;
   /** How much larger the body is drawn after a molt, 1 for none. */
   private growth = 1;
+  /** The heart's swell and how much it shows, as asked for on this frame. */
+  private pulse: { swell: number; shown: number } | null = null;
+  /** How full the gut is drawn, eased, or null when it is not drawn. */
+  private gutFull: number | null = null;
+  /** The gut's look as last set, so the tint is changed only when it moves. */
+  private gutSet = -1;
   private target: { x: number; y: number } | null = null;
   private readonly look: RigLook;
 
@@ -248,6 +274,17 @@ export class ShrimpRig {
     for (let index = 0; index < 2; index++) this.scales.push(part(PARTS.scale));
     this.carapace = part(PARTS.carapace);
     for (let index = 0; index < 2; index++) this.eyes.push(image(EYE.name, eyeOriginX()));
+    this.heart = image(MARKS.heart.name, 0.5).setTint(rgb(MARKS.heart.color)).setVisible(false);
+    for (let index = 0; index < SEGMENTS; index++) {
+      this.gutPieces.push(image(MARKS.gut.name, 1).setVisible(false));
+    }
+    if (this.look.fanDots) {
+      for (let index = 0; index < 2; index++) {
+        this.dots.push(
+          image(MARKS.dot.name, 0.5).setTint(rgb(MARKS.dot.color)).setAlpha(MARKS.dot.alpha),
+        );
+      }
+    }
 
     // Bottom to top. Each plate of the abdomen lies over the one behind it.
     this.root.add([
@@ -256,9 +293,12 @@ export class ShrimpRig {
       this.lines,
       ...this.uropods,
       this.telson,
+      ...this.dots,
       ...[...this.segments].reverse(),
+      ...this.gutPieces,
       ...this.scales,
       this.carapace,
+      this.heart,
       ...this.eyes,
     ]);
     this.applyTints();
@@ -401,6 +441,11 @@ export class ShrimpRig {
     const downstream = feel?.downstream ?? null;
     if (downstream !== null) this.streamAngle = downstream;
     this.stream += ((downstream !== null ? 1 : 0) - this.stream) * approach(dt, 0.5);
+    this.pulse = feel?.pulse ?? null;
+    const gut = feel?.gut ?? null;
+    if (gut === null) this.gutFull = null;
+    else if (this.gutFull === null) this.gutFull = gut;
+    else this.gutFull += (gut - this.gutFull) * approach(dt, GUT_EASE);
   }
 
   /** How far a part pointing `angle` is turned toward the way the water runs, at most 25 degrees. */
@@ -443,6 +488,9 @@ export class ShrimpRig {
       .setPosition(pose.x, pose.y)
       .setRotation(heading)
       .setScale(scale, scale * swell);
+    this.placeHeart(pose, bl, scale);
+    const gut = this.gutFull;
+    this.lookOfGut(gut, scale);
 
     // Seen from above, a tail flip folds the abdomen under the body and shortens it.
     const stretch = (1 - 0.42 * this.fold) * (1 - 0.08 * this.shown.tuck);
@@ -478,6 +526,14 @@ export class ShrimpRig {
             ((scale * length * PLATE_OVERLAP) / PARTS.segment.length) * stretch,
             (scale * halfWidth) / PARTS.segment.halfWidth,
           );
+        if (gut !== null) {
+          // The gut runs the plate's own length, so the six pieces meet end to end.
+          const piece = this.gutPieces[index] as Phaser.GameObjects.Image;
+          piece
+            .setPosition(x, y)
+            .setRotation(drawn)
+            .setScale((scale * length * stretch) / MARKS.gut.length, piece.scaleY);
+        }
         x -= Math.cos(drawn) * length * bl * stretch;
         y -= Math.sin(drawn) * length * bl * stretch;
       }
@@ -492,6 +548,18 @@ export class ShrimpRig {
       .setPosition(x, y)
       .setRotation(fan)
       .setScale(scale * stretch, scale);
+    // Écume's two dots, on the blades just behind the base of the fan (T55).
+    this.dots.forEach((dot, index) => {
+      const side = index === 0 ? -1 : 1;
+      const back = MARKS.dot.back * bl;
+      const across = side * MARKS.dot.side * bl;
+      dot
+        .setPosition(
+          x - Math.cos(fan) * back - Math.sin(fan) * across,
+          y - Math.sin(fan) * back + Math.cos(fan) * across,
+        )
+        .setScale(scale);
+    });
     const inner = 0.12 + 0.3 * this.spread;
     const outer = 0.26 + 0.62 * this.spread;
     [-outer, outer, -inner, inner].forEach((angle, index) => {
@@ -500,6 +568,41 @@ export class ShrimpRig {
         .setRotation(fan + angle)
         .setScale(scale * (1 - 0.25 * this.fold), scale);
     });
+  }
+
+  /** The heart, under the back of the carapace, swelling on each beat (doc 18, `pulse`). */
+  private placeHeart(pose: RigPose, bl: number, scale: number): void {
+    const pulse = this.pulse;
+    const shown = pulse?.shown ?? 0;
+    if (!pulse || shown <= 0.001) {
+      if (this.heart.visible) this.heart.setVisible(false);
+      return;
+    }
+    const ahead = MARKS.heart.ahead * bl;
+    this.heart
+      .setVisible(true)
+      .setPosition(pose.x + Math.cos(pose.heading) * ahead, pose.y + Math.sin(pose.heading) * ahead)
+      .setRotation(pose.heading)
+      .setScale(scale * (1 + MARKS.heart.swell * pulse.swell))
+      .setAlpha(MARKS.heart.alpha * shown);
+  }
+
+  /** Shows or hides the gut, and sets its colour, strength and width from how full it is. */
+  private lookOfGut(full: number | null, scale: number): void {
+    if (full === null) {
+      if (this.gutSet !== -1) {
+        for (const piece of this.gutPieces) piece.setVisible(false);
+        this.gutSet = -1;
+      }
+      return;
+    }
+    const look = gutLook(full);
+    for (const piece of this.gutPieces) piece.setScale(piece.scaleX, scale * look.thick);
+    if (this.gutSet !== -1 && Math.abs(full - this.gutSet) < 0.01) return;
+    this.gutSet = full;
+    for (const piece of this.gutPieces) {
+      piece.setVisible(true).setTint(rgb(look.color)).setAlpha(look.alpha);
+    }
   }
 
   private placeHead(

@@ -34,6 +34,7 @@ function still(
 }
 
 const NACRE: Partial<RigLook> = { fanPale: 0.8 };
+const ECUME: Partial<RigLook> = { fanDots: true };
 const YOUNG: Partial<RigLook> = { bodyLengthPx: 98 };
 
 const nacre = still('calm', 4590, 2250, 2.4, { look: NACRE, sweep: -0.5 });
@@ -413,7 +414,11 @@ const COMPANIONS: Companion[] = [
     look: { leftAntennaFactor: 0.67, bodyLengthPx: 115 },
   },
   { name: 'Nacre', note: 'Tail fan almost white.', look: NACRE },
-  { name: 'Écume', note: 'Smaller.', look: { bodyLengthPx: 94 } },
+  {
+    name: 'Écume',
+    note: 'Smaller. Two dark dots at the base of her tail fan.',
+    look: { ...ECUME, bodyLengthPx: 94 },
+  },
 ];
 
 export function companionCanvases(): { canvas: HTMLCanvasElement; name: string; note: string }[] {

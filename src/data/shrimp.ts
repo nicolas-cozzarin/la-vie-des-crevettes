@@ -37,8 +37,8 @@ export const COMPANIONS: Readonly<Record<CompanionId, ShrimpKind>> = {
     temperament: { boldness: 0.5, sociability: 0.8, activity: 0.9 },
     favourite: 'sandFilm',
     size: 0.85,
-    // A darker gut line, until her two dots are drawn (T55).
-    look: { gutAlpha: 1.4 },
+    // Two dark dots at the base of her tail fan (T55).
+    look: { fanDots: true },
   },
 };
 

@@ -7,6 +7,8 @@ import { Bonds } from '../core/bonds/Bonds';
 import { EventBus } from '../core/events';
 import { FoodPatch } from '../core/food/FoodPatch';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
+import { gutFullness } from '../core/feelings/gut';
+import { Pulse } from '../core/feelings/Pulse';
 import { MOODS, type Mood } from '../core/feelings/mood';
 import type { FeelingsContext } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
@@ -57,6 +59,7 @@ import {
   FRAME,
   GRAZE,
   GREET,
+  GUT,
   HIDE,
   HUNGER,
   LOSSES,
@@ -65,6 +68,7 @@ import {
   MOOD_SCREEN,
   MOTION,
   NPC,
+  PULSE,
   REST,
   SAVE,
   SEA,
@@ -189,6 +193,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   private bus!: EventBus<GameEvents>;
   private feelings!: FeelingsModel;
+  /** The heart, seen through the shell (doc 18, `pulse`). */
+  private readonly pulse = new Pulse(PULSE);
   private discovery!: DiscoveryTracker;
   private things: Discoverable[] = [];
   private pull: Pull = { value: 0, target: null };
@@ -576,6 +582,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       prompt: this.promptNow,
       breathless: this.feelings.has('breathless'),
       sting: this.stung.phase,
+      pulse: this.pulse.beatsPerSecond,
+      gut: gutFullness(this.feelings.values.hunger, GUT),
       pond: this.pond
         ? {
             water: this.inPondWater,
@@ -845,6 +853,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.molting.draw(frame);
     this.rig.setGrowth(this.molting.growth);
     this.rig.setAlpha(this.feelings.has('soft') ? MOLT.softAlpha : 1);
+    this.pulse.step(frame, {
+      mood: this.feelings.mood,
+      wary: this.feelings.has('wary'),
+      startled: this.feelings.has('startled'),
+    });
     this.rig.update(frame, this.motion, this.feel(eating));
     this.lid?.update(this.motion.x, this.motion.y, this.motion.heading, this.activity.burrowDepth);
     const lift = this.feelings.mood === 'social' ? MOOD_SCREEN.socialLift : 0;
@@ -1684,6 +1697,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       breathless: has('breathless'),
       rubbing: this.stung.rubbing(this.steering) ? this.stung.side : null,
       sore: this.stung.phase === 'sore' ? this.stung.side : null,
+      pulse: { swell: this.pulse.swell, shown: 1 },
+      gut: gutFullness(feelings.values.hunger, GUT),
     };
   }
 

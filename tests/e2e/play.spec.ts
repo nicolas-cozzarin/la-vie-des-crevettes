@@ -776,6 +776,53 @@ test.describe('the bird', () => {
   });
 });
 
+test.describe('the heart and the gut (doc 18, `pulse` and `gutLine`; T128)', () => {
+  test('the heart beats calmly, misses a beat at a fright, then races', async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await explore(page, 'mangrove&at=2400,2000&debug');
+    const before = await player(page);
+    expect(before.pulse).toBeGreaterThan(0.9);
+    expect(before.pulse).toBeLessThan(1.6);
+    expect(before.gut).toBeGreaterThan(0);
+    expect(before.gut).toBeLessThanOrEqual(1);
+
+    // Watch the heart on every frame from here: the held beat is short.
+    await page.evaluate(() => {
+      const seen: { pulse: number; startled: boolean }[] = [];
+      Object.assign(window, { heart: seen });
+      const look = (): void => {
+        const me = window.__lvdc?.player();
+        const feelings = window.__lvdc?.feelings();
+        if (me && feelings) {
+          seen.push({ pulse: me.pulse, startled: feelings.conditions.includes('startled') });
+        }
+        requestAnimationFrame(look);
+      };
+      requestAnimationFrame(look);
+    });
+    await page.keyboard.press('F10');
+    await expect
+      .poll(
+        () =>
+          page.evaluate((resting) => {
+            const seen = (window as unknown as { heart: { pulse: number; startled: boolean }[] })
+              .heart;
+            const fright = seen.findIndex((one) => one.startled);
+            if (fright < 0) return 'calm';
+            const after = seen.slice(fright);
+            const held = after.findIndex((one) => one.pulse === 0);
+            if (held < 0) return 'startled';
+            // Then it beats faster than it did at rest: 1.6 times, easing back.
+            return after.slice(held).some((one) => one.pulse > resting * 1.4) ? 'raced' : 'held';
+          }, before.pulse),
+        { timeout: 60_000, intervals: [250] },
+      )
+      .toBe('raced');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('the Drift', () => {
   async function exploreDrift(page: Page, at = ''): Promise<void> {
     await page.goto(`./?explore=drift${at ? `&at=${at}` : ''}`);

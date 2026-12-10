@@ -1,7 +1,9 @@
 import { DEFAULT_LOOK, type RigExpression, type RigLook } from '../art/expressions';
 import {
   EYE,
+  MARKS,
   PARTS,
+  gutLook,
   PART_PX_PER_BL,
   SHRIMP,
   eyeOriginX,
@@ -31,6 +33,8 @@ export interface StillShrimp {
   sweep?: number;
   /** 0 on the bed, 1 swimming. */
   height?: number;
+  /** How full the gut is, 0 to 1 (doc 18, `gutLine`). Left out, half. */
+  gut?: number;
 }
 
 const SEGMENTS = SHRIMP.segmentLengths.length;
@@ -61,6 +65,26 @@ function pale(name: string, amount: number): HTMLCanvasElement {
   ctx.fillStyle = `rgba(250,250,246,${amount})`;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   paleCache.set(key, canvas);
+  return canvas;
+}
+
+const tintCache = new Map<string, HTMLCanvasElement>();
+
+/** A copy of a white mark in one colour, as the rig's tint makes it. */
+function tinted(name: string, color: readonly [number, number, number]): HTMLCanvasElement {
+  const key = `${name}:${color.join(',')}`;
+  const kept = tintCache.get(key);
+  if (kept) return kept;
+  const source = paintImage(name);
+  const canvas = document.createElement('canvas');
+  canvas.width = source.width;
+  canvas.height = source.height;
+  const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+  ctx.drawImage(source, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = `rgb(${color.join(',')})`;
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  tintCache.set(key, canvas);
   return canvas;
 }
 
@@ -339,6 +363,28 @@ export function drawStillShrimp(ctx: CanvasRenderingContext2D, shrimp: StillShri
     look.fanPale > 0 ? pale(PARTS.telson.name, look.fanPale * 0.7) : undefined,
   );
 
+  // Écume's two dots, just behind the base of the fan (T55).
+  if (look.fanDots) {
+    const dot = MARKS.dot;
+    for (const side of [-1, 1]) {
+      const back = dot.back * bl;
+      const across = side * dot.side * bl;
+      ctx.save();
+      ctx.globalAlpha *= dot.alpha;
+      part(
+        dot.name,
+        0.5,
+        fan.x - Math.cos(fanAngle) * back - Math.sin(fanAngle) * across,
+        fan.y - Math.sin(fanAngle) * back + Math.cos(fanAngle) * across,
+        0,
+        scale,
+        scale,
+        tinted(dot.name, dot.color),
+      );
+      ctx.restore();
+    }
+  }
+
   // The abdomen. Each plate lies over the one behind it.
   for (let index = SEGMENTS - 1; index >= 0; index--) {
     const joint = joints[index] as { x: number; y: number; angle: number };
@@ -354,6 +400,27 @@ export function drawStillShrimp(ctx: CanvasRenderingContext2D, shrimp: StillShri
     );
   }
 
+  // The gut, seen through the plates: one piece a plate, end to end.
+  const gut = gutLook(shrimp.gut ?? 0.5);
+  const gutImage = tinted(MARKS.gut.name, gut.color);
+  ctx.save();
+  ctx.globalAlpha *= gut.alpha;
+  for (let index = 0; index < SEGMENTS; index++) {
+    const joint = joints[index] as { x: number; y: number; angle: number };
+    const length = SHRIMP.segmentLengths[index] as number;
+    part(
+      MARKS.gut.name,
+      1,
+      joint.x,
+      joint.y,
+      joint.angle,
+      (scale * length * stretch) / MARKS.gut.length,
+      scale * gut.thick,
+      gutImage,
+    );
+  }
+  ctx.restore();
+
   // The head.
   for (const side of [-1, 1]) {
     def(
@@ -366,6 +433,20 @@ export function drawStillShrimp(ctx: CanvasRenderingContext2D, shrimp: StillShri
     );
   }
   def(PARTS.carapace, x, y, heading, scale, scale);
+  // The heart, between beats, seen through the shell (doc 18, `pulse`).
+  ctx.save();
+  ctx.globalAlpha *= MARKS.heart.alpha;
+  part(
+    MARKS.heart.name,
+    0.5,
+    x + fx * MARKS.heart.ahead * bl,
+    y + fy * MARKS.heart.ahead * bl,
+    heading,
+    scale,
+    scale,
+    tinted(MARKS.heart.name, MARKS.heart.color),
+  );
+  ctx.restore();
   for (const side of [-1, 1]) {
     part(
       EYE.name,

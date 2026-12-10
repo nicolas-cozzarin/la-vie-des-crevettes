@@ -16,6 +16,7 @@ import { pickMolter, StayingClose } from '../core/npc/companionMolt';
 import { overBed } from '../core/movement/openWater';
 import { along, pointBeyond, shoalGoal } from '../core/npc/journey';
 import { NpcMind, type SeenShrimp } from '../core/npc/NpcMind';
+import { seenDoing, type NoteId } from '../core/journal/fieldNotes';
 import type { LossCandidate } from '../core/npc/losses';
 import type { ShoalMember } from '../core/npc/shoal';
 import { GateMoment, type GateMomentStage } from '../core/pond/moment';
@@ -1021,6 +1022,31 @@ export class Shoal {
     return this.members.some(
       (npc) => npc.activity.tucked && Math.hypot(npc.x - x, npc.y - y) <= reach,
     );
+  }
+
+  /** Another shrimp grazing within `reach` px, for "Graze side by side" (T130). */
+  grazingNear(x: number, y: number, reach: number): boolean {
+    return this.members.some(
+      (npc) => npc.activity.name === 'grazing' && Math.hypot(npc.x - x, npc.y - y) <= reach,
+    );
+  }
+
+  /** What the shrimp within `reach` px are seen doing, of what "What shrimp do" lists (T130). */
+  seenNear(x: number, y: number, reach: number): Set<NoteId> {
+    const seen = new Set<NoteId>();
+    for (const npc of this.members) {
+      if (Math.hypot(npc.x - x, npc.y - y) > reach) continue;
+      const doing = seenDoing({
+        mode: npc.motion.mode,
+        activity: npc.activity.name,
+        tucked: npc.activity.tucked,
+        behaviour: npc.mind.behaviour,
+        molting: npc.moltStage !== 'none',
+        rubbing: npc.mind.rubbing,
+      });
+      for (const id of doing) seen.add(id);
+    }
+    return seen;
   }
 
   /** Every other shrimp, as the player's Greet needs them. */

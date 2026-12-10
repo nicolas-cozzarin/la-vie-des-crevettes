@@ -113,6 +113,7 @@ Each has a stamp: a round ink drawing 160 px across, described here. Style in "I
 | `fifthTide` | Fifth tide | Starting generation 5 | Five wave lines |
 | `fullCarnet` | Full carnet | Every discovery found | An open notebook |
 | `allOfIt` | All of it | Every challenge done | A full circle of small stamps |
+| `fieldNotes` | Field notes | Every entry of "What shrimp do" inked (doc 18; T130) | An open notebook, lines on one page and a small shrimp on the other |
 | `cleanAntennae` | **New.** Clean antennae | The shrimp grooms 10 times | One antenna drawn through two front legs |
 | `stoneStill` | **New.** Stone still | A predator's visit ends while the player is in the open and has not moved | A shrimp flat on the bed under a wide shadow |
 | `gentle` | **New.** Gentle | Completing "Walk up to a hermit crab" | A shell with legs out, and two antennae reaching toward it |
@@ -206,7 +207,9 @@ The mouse can click tabs and entries. It is never required.
 |---|------|-----------|------------|
 | 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if one exists. Where it was found |
 | 2 | Companions | Three small portraits from above, each with its marking | The chosen companion: see below |
-| 3 | What shrimp feel | The titles of the cards, in the order they were unlocked | The chosen card: title, one or two sentences, source |
+| | Your body | A drawing of the shrimp from above, head up, 520 by 720. Each of its fifteen parts is faint until it is first used, then inked. The chosen part has a wash behind it. A count: "4 / 15" (doc 18; T131) | The chosen part: its name; once used, one line on what it is, how it was used, its source, and the card that goes with it (its title once found, or else its question in pencil). Before: "Not used yet" |
+| | What shrimp do | The behaviours the game has, by group, each with a small figure; in pencil until the shrimp does it, or sees another do it within 4 BL, then inked. A count (doc 18; T130) | The chosen behaviour: its figure, large, its name, where it was first done or seen, and the card that goes with it |
+| 3 | What shrimp feel | The titles of the cards, in the order they were unlocked. Under them, in pencil, the questions of the cards not found yet (T129) | The chosen card: title, one or two sentences, source. For a question: the question, in pencil, and "Not found yet" |
 | | A wild life | As What shrimp feel, with its own cards: the hard parts of a wild life. Only once the first unlocks (T126) | As What shrimp feel |
 | | Among humans | As What shrimp feel, with its own cards. Only once the first unlocks (D39, T124) | As What shrimp feel |
 | 4 | Challenges | By chapter. Each line: a type icon, the name, "2/3". A pin mark on the pinned one | The chosen challenge: its sentence, and where it stands |
@@ -216,7 +219,7 @@ Entry states:
 
 | State | Discoveries | Cards | Challenges | Achievements |
 |-------|-------------|-------|------------|--------------|
-| Not yet | A faint pencil outline. No name | Not listed. The count shows how many remain | Hidden until its chapter | A faint pencil circle. Name shown |
+| Not yet | A faint pencil outline. No name | Its question, in pencil, under the cards found (T129). The count shows how many remain | Hidden until its chapter | A faint pencil circle. Name shown |
 | Found | The drawing, inked and washed. Name | Listed | Listed, with progress | |
 | New since last opened | A small dot beside it | A small dot | | A small dot |
 | Done | | | The line is inked through with one pencil stroke | Inked and washed |

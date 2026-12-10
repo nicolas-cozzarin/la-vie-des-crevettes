@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  cardEntries,
   challengeLines,
   chaptersReached,
   companionLines,
@@ -19,6 +20,8 @@ import { PROGRESS_DEFS } from '../../src/data/progress';
 const COUNTS: Record<JournalPage, number> = {
   discoveries: 4,
   companions: 3,
+  body: 15,
+  do: 22,
   feel: 0,
   wild: 0,
   humans: 0,
@@ -48,6 +51,8 @@ describe('the journal', () => {
     expect(journalPages(one)).toEqual([
       'discoveries',
       'companions',
+      'body',
+      'do',
       'feel',
       'humans',
       'challenges',
@@ -63,6 +68,8 @@ describe('the journal', () => {
     expect(journalPages(both)).toEqual([
       'discoveries',
       'companions',
+      'body',
+      'do',
       'feel',
       'wild',
       'humans',
@@ -74,6 +81,33 @@ describe('the journal', () => {
     expect(moveCursor({ page: 'wild', index: 0 }, 'right', both).page).toBe('humans');
     expect(isCardPage('wild')).toBe(true);
     expect(isCardPage('challenges')).toBe(false);
+  });
+
+  it('has "Your body" and "What shrimp do" after the companions (T130, T131)', () => {
+    expect(journalPages(COUNTS).slice(0, 4)).toEqual(['discoveries', 'companions', 'body', 'do']);
+    const companions = { page: 'companions' as const, index: 0 };
+    expect(moveCursor(companions, 'right', COUNTS).page).toBe('body');
+    expect(moveCursor({ page: 'do', index: 0 }, 'right', COUNTS).page).toBe('feel');
+  });
+
+  it('lists the cards found, then the questions of the rest in the page order (T129)', () => {
+    const ofPage = ['toLight', 'shapes', 'heart', 'molt'];
+    expect(cardEntries('feel', ['heart', 'toLight'], ofPage)).toEqual({
+      found: ['heart', 'toLight'],
+      questions: ['shapes', 'molt'],
+    });
+    // What shrimp feel asks its questions from the start.
+    expect(cardEntries('feel', [], ofPage).questions).toEqual(ofPage);
+    expect(cardEntries('feel', ofPage, ofPage).questions).toEqual([]);
+  });
+
+  it('asks nothing on a page that has not opened yet, so it stays hidden (T129)', () => {
+    const ofPage = ['whereMangrove', 'inPonds'];
+    expect(cardEntries('humans', [], ofPage)).toEqual({ found: [], questions: [] });
+    expect(cardEntries('wild', [], ['thinWater']).questions).toEqual([]);
+    expect(cardEntries('humans', ['inPonds'], ofPage).questions).toEqual(['whereMangrove']);
+    const counts = { ...COUNTS, humans: cardEntries('humans', [], ofPage).questions.length };
+    expect(journalPages(counts)).not.toContain('humans');
   });
 
   it('shows the challenges of the chapters reached, and nothing of the others', () => {

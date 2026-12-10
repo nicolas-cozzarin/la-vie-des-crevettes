@@ -366,6 +366,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `fifthTide` | Fifth tide | Begin a fifth life | Cinquième marée | Commencer une cinquième vie |
 | `fullCarnet` | Full carnet | Find every discovery | Carnet plein | Trouver toutes les découvertes |
 | `allOfIt` | All of it | Complete every challenge | Tout | Réussir tous les défis |
+| `fieldNotes` | Field notes | Do or see everything on What shrimp do | Notes de terrain | Faire ou voir tout ce que liste Ce que font les crevettes |
 | `cleanAntennae` | Clean antennae | Groom ten times | Antennes propres | Faire dix toilettes |
 | `stoneStill` | Stone still | Stay in the open without moving until a hunter leaves | Comme une pierre | Rester à découvert sans bouger jusqu'au départ d'un chasseur |
 | `gentle` | Gentle | Walk up to a hermit crab | En douceur | Approcher un bernard-l'ermite |
@@ -377,6 +378,8 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.title` | The carnet | Le carnet |
 | `journal.tab.discoveries` | Discoveries | Découvertes |
 | `journal.tab.companions` | Companions | Compagnes |
+| `journal.tab.body` | Your body | Ton corps |
+| `journal.tab.do` | What shrimp do | Ce que font les crevettes |
 | `journal.tab.feel` | What shrimp feel | Ce que ressentent les crevettes |
 | `journal.tab.wild` | A wild life | Une vie sauvage |
 | `journal.tab.humans` | Among humans | Parmi les humains |
@@ -395,6 +398,12 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.best` | Best so far: {value}/{target} | Meilleur essai : {value}/{target} |
 | `journal.later` | Later in the life | Plus tard dans la vie |
 | `journal.help` | Arrows to move. {pin} to pin. {close} to close. | Flèches pour se déplacer. {pin} pour épingler. {close} pour fermer. |
+| `journal.notUsed` | Not used yet | Pas encore servi |
+| `journal.notDone` | Not done or seen yet | Pas encore fait ni vu |
+| `journal.done` | Done | Fait |
+| `journal.didIn` | Done: {place} | Fait : {place} |
+| `journal.sawIn` | Seen: {place} | Vu : {place} |
+| `journal.inCarnet` | In the carnet: {name} | Dans le carnet : {name} |
 
 ### Facts, said short
 
@@ -501,6 +510,118 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.pondWater.name` | Pond water | L'eau des bassins |
 | `card.pondWater.text` | On shrimp farms, what most affects the animals is disease, the oxygen and ammonia in the water, how many share a pond, handling, transport, and the way they are killed. | Dans les élevages de crevettes, ce qui affecte le plus les animaux : les maladies, l'oxygène et l'ammoniac dans l'eau, le nombre de crevettes par bassin, les manipulations, le transport, et la façon dont on les tue. |
 
+### Questions in pencil
+
+A card not found yet is listed on its page as its question, in pencil, under the cards found (doc 18, "Questions"; T129). The right page shows the question and `journal.notYet`. A question is about shrimp and never addresses the player. Six come from doc 18. The others, and every French one, are proposed, for the author to confirm. In French a no-break space comes before the question mark, so that it never starts a line.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `card.toLight.question` | What does a shrimp do on its first day? | Que fait une crevette le premier jour de sa vie ? |
+| `card.shapes.question` | How many shapes does a larva take before it looks like a shrimp? | Combien de formes prend une larve avant de ressembler à une crevette ? |
+| `card.rideTide.question` | How does something so small reach the coast? | Comment un être si petit atteint-il la côte ? |
+| `card.scent.question` | How does a shrimp find food in the dark? | Comment une crevette trouve-t-elle sa nourriture dans le noir ? |
+| `card.heart.question` | What does a fright do to a heart? | Que fait une frayeur au cœur ? |
+| `card.fear.question` | Does a crab remember where it was hurt? | Un crabe se souvient-il de l'endroit où il a eu mal ? |
+| `card.wary.question` | How long does a fright last? | Combien de temps dure une frayeur ? |
+| `card.tailflip.question` | How fast can a shrimp get away? | À quelle vitesse une crevette peut-elle s'enfuir ? |
+| `card.grooming.question` | Is pulling away from a sting only a reflex? | Reculer devant une piqûre, est-ce seulement un réflexe ? |
+| `card.molt.question` | How does an animal in a shell grow? | Comment grandit un animal enfermé dans une carapace ? |
+| `card.balance.question` | How does a shrimp know which way is down? | Comment une crevette sait-elle où est le bas ? |
+| `card.seeThrough.question` | Why is a shrimp so hard to see? | Pourquoi une crevette est-elle si difficile à voir ? |
+| `card.gut.question` | Can a shrimp's meal be seen from outside? | Le repas d'une crevette se voit-il du dehors ? |
+| `card.journey.question` | Where does a shrimp spend its life? | Où une crevette passe-t-elle sa vie ? |
+| `card.nextOnes.question` | How many eggs does a female release at once? | Combien d'œufs une femelle libère-t-elle à la fois ? |
+| `card.feel.question` | Can a shrimp feel pain? | Une crevette peut-elle ressentir la douleur ? |
+| `card.thinWater.question` | What does a shrimp do when the water is poor? | Que fait une crevette quand l'eau devient pauvre ? |
+| `card.whereMangrove.question` | Where did the mangroves go? | Où sont passées les mangroves ? |
+| `card.inPonds.question` | How many shrimp live in farm ponds? | Combien de crevettes vivent dans les bassins d'élevage ? |
+| `card.wildVirus.question` | Does what happens on a farm stay on the farm? | Ce qui se passe dans un élevage y reste-t-il ? |
+| `card.fromSea.question` | How many wild shrimp are caught? | Combien de crevettes sauvages sont pêchées ? |
+| `card.withThem.question` | What else comes up in a shrimp trawl? | Que remonte d'autre un chalut à crevettes ? |
+| `card.howMany.question` | Which animal is killed for food most often? | Quel animal est le plus souvent tué pour l'alimentation ? |
+| `card.oneEye.question` | What is done to breeding females in hatcheries? | Que fait-on aux femelles reproductrices dans les écloseries ? |
+| `card.pondWater.question` | What weighs most on a farmed shrimp? | Qu'est-ce qui pèse le plus sur une crevette d'élevage ? |
+
+### Your body, and What shrimp do
+
+Two pages of the carnet from doc 18, built on 2026-12-10 (T130, T131). "What shrimp do" lists, by group, what the game's shrimp do, under doc 18's plain names; an entry is inked when the player's shrimp does it, or sees another do it within 4 BL. "Your body" names the fifteen parts of the drawing; a part's note shows once it has been used, with how it was used. Each note says only what its sources say (`body.<id>` in `src/data/body.ts`). The English names are doc 18's. The notes, the lines on how each part was used, and every French text are proposed, for the author to confirm.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `do.group.moving` | Moving | Se déplacer |
+| `do.group.sensing` | Sensing | Sentir |
+| `do.group.eating` | Eating | Manger |
+| `do.group.body` | Looking after the body | Prendre soin de son corps |
+| `do.group.danger` | With danger | Face au danger |
+| `do.group.others` | With others | Avec les autres |
+| `do.walk` | Walk | Marcher |
+| `do.swim` | Swim | Nager |
+| `do.tailFlip` | Tail flip | Coup de queue |
+| `do.holdCurrent` | Hold against a current | Tenir contre le courant |
+| `do.rideTide` | Ride a tide | Se laisser porter par la marée |
+| `do.flick` | Flick the short antennae | Agiter les antennules |
+| `do.pick` | Pick with the pincers | Picorer avec les pinces |
+| `do.favourite` | Favourite food | Nourriture préférée |
+| `do.clean` | Clean the antennae | Nettoyer les antennes |
+| `do.molt` | Molt | Muer |
+| `do.hideSoft` | Hide while soft | Se cacher, encore molle |
+| `do.burrow` | Burrow | S'enfouir |
+| `do.freeze` | Freeze | Se figer |
+| `do.hide` | Hide | Se cacher |
+| `do.startle` | Startle | Sursauter |
+| `do.wary` | Stay wary | Rester sur ses gardes |
+| `do.keepAway` | Keep away from a place | Éviter un endroit |
+| `do.touch` | Touch antennae | Se toucher des antennes |
+| `do.follow` | Follow | Suivre |
+| `do.grazeTogether` | Graze side by side | Brouter côte à côte |
+| `do.alarm` | Pass on an alarm | Faire passer l'alerte |
+| `do.spawn` | Spawn | Pondre |
+| `body.antennae.name` | Long antennae | Longues antennes |
+| `body.antennae.note` | Each ends in a long whip that senses. | Chacune se termine par un long fouet sensible. |
+| `body.antennae.how` | They felt a threat coming. | Elles ont senti venir une menace. |
+| `body.antennules.name` | Short antennae | Antennules |
+| `body.antennules.note` | Short, with two small whips each. They smell the water. | Courtes, avec deux petits fouets chacune. Elles sentent l'eau. |
+| `body.antennules.how` | They smelled the way to food. | Elles ont flairé le chemin de la nourriture. |
+| `body.balance.name` | Balance organ | Organe de l'équilibre |
+| `body.balance.note` | A small pocket at the base of the short antennae. It tells which way is down. | Une petite poche à la base des antennules. Elle indique où est le bas. |
+| `body.balance.how` | It found down again after the molt. | Il a retrouvé le bas après la mue. |
+| `body.eyes.name` | Eyes on stalks | Yeux pédonculés |
+| `body.eyes.note` | On stalks that move. Each eye is made of many tiny lenses. | Sur des pédoncules mobiles. Chaque œil est fait d'une multitude de petites lentilles. |
+| `body.eyes.how` | They kept watch from cover. | Ils ont guetté depuis un abri. |
+| `body.rostrum.name` | Rostrum | Rostre |
+| `body.rostrum.note` | A blade with 7 to 10 teeth above and 2 to 4 below. | Une lame avec 7 à 10 dents dessus et 2 à 4 dessous. |
+| `body.rostrum.how` | It came out new at the first molt. | Il est ressorti neuf à la première mue. |
+| `body.shell.name` | Shell | Carapace |
+| `body.shell.note` | It covers the head and chest, and does not grow. To grow, a shrimp leaves it behind. | Elle couvre la tête et le thorax, et ne grandit pas. Pour grandir, la crevette la quitte. |
+| `body.shell.how` | The old one was left behind at the first molt. | L'ancienne est restée derrière, à la première mue. |
+| `body.heart.name` | Heart | Cœur |
+| `body.heart.note` | It lies under the shell, at the back of the chest. | Il se trouve sous la carapace, à l'arrière du thorax. |
+| `body.heart.how` | It skipped a beat, then raced, at your first fright. | Il a manqué un battement, puis s'est emballé, à ta première frayeur. |
+| `body.gills.name` | Gills | Branchies |
+| `body.gills.note` | Feathery, under the sides of the shell. A small paddle beats to pump water across them. | Plumeuses, sous les côtés de la carapace. Une petite palette bat pour y faire passer l'eau. |
+| `body.gills.how` | They worked hard in thin water. | Elles ont peiné dans une eau pauvre. |
+| `body.gut.name` | Gut | Intestin |
+| `body.gut.note` | It runs the length of the body, and can be seen through it. | Il parcourt tout le corps, et se voit au travers. |
+| `body.gut.how` | It filled, dark, during a meal. | Il s'est rempli, sombre, pendant un repas. |
+| `body.pincers.name` | Small pincers | Petites pinces |
+| `body.pincers.note` | The first three pairs of legs end in tiny pincers. | Les trois premières paires de pattes se terminent par de minuscules pinces. |
+| `body.pincers.how` | They picked up your first food. | Elles ont saisi ta première nourriture. |
+| `body.walkingLegs.name` | Walking legs | Pattes marcheuses |
+| `body.walkingLegs.note` | Five pairs. The last two have no pincers. | Cinq paires. Les deux dernières n'ont pas de pince. |
+| `body.walkingLegs.how` | They walked along the bottom. | Elles ont marché sur le fond. |
+| `body.swimmingLegs.name` | Swimming legs | Pattes nageuses |
+| `body.swimmingLegs.note` | Five pairs under the tail, fringed with hairs, for swimming forward. | Cinq paires sous la queue, frangées de soies, pour nager vers l'avant. |
+| `body.swimmingLegs.how` | They beat, and you swam. | Elles ont battu, et tu as nagé. |
+| `body.tailMuscle.name` | Tail muscle | Muscle de la queue |
+| `body.tailMuscle.note` | Six segments of strong muscle. They fold the tail in one fast snap. | Six segments de muscle puissant. Ils replient la queue d'un coup sec. |
+| `body.tailMuscle.how` | It snapped at your first tail flip. | Il s'est contracté à ton premier coup de queue. |
+| `body.tailFan.name` | Tail fan | Éventail caudal |
+| `body.tailFan.note` | A narrow blade in the middle and two flat paddles on each side. It spreads to push on the water. | Une lame étroite au milieu et deux palettes plates de chaque côté. Il s'ouvre pour pousser l'eau. |
+| `body.tailFan.how` | It opened wide by your third tail flip. | Il s'est ouvert en grand à ton troisième coup de queue. |
+| `body.colourCells.name` | Colour cells | Cellules de couleur |
+| `body.colourCells.note` | Small stars of pigment in the skin. They change its colour. | De petites étoiles de pigment dans la peau. Elles en changent la couleur. |
+| `body.colourCells.how` | They took the tint of three grounds. | Elles ont pris la teinte de trois fonds. |
+
 ## Sources shown
 
 The line under a card, `journal.source`, names its sources. Each is `source.<key>`, with the keys of doc 07 and doc 18. Several are joined with "; ".
@@ -536,6 +657,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |
 | `source.WANNAMAKER2000` | Wannamaker and Rice (2000), Journal of Experimental Marine Biology and Ecology | Wannamaker et Rice (2000), Journal of Experimental Marine Biology and Ecology |
 | `source.STICKLE1989` | Stickle and others (1989), Biological Bulletin | Stickle et al. (1989), Biological Bulletin |
+| `source.FOX2001` | Fox (2001), Invertebrate Anatomy OnLine, brown shrimp | Fox (2001), Invertebrate Anatomy OnLine, crevette brune |
 
 ## Menus and settings
 

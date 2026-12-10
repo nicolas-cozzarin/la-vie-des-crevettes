@@ -44,6 +44,7 @@ Added to the table in doc 07 if the item they support is accepted. **Read** mean
 | CRIALES2011 | Criales, Robblee, Browder, Cardenas, Jackson (2011). Field observations on selective tidal-stream transport for postlarval and juvenile pink shrimp in Florida Bay. *Journal of Crustacean Biology* 31(1), 26 to 33 | Pink shrimp | Postlarvae rose in the water on the flood tide at night and rested near the bottom on the ebb. Juveniles were near the surface almost only on the ebb | Read (abstract) |
 | SCHAPKER2002 | Schapker, Breithaupt, Shuranova, Burmistrov, Cooper (2002). Heart and ventilatory measures in crayfish during environmental disturbances and social interactions. *Comparative Biochemistry and Physiology A* 131, 397 to 407 | Crayfish | After a disturbance the heart and the breathing may slow for a few beats, then rise above the resting rate. The authors propose both as a measure of what the animal has noticed | Read |
 | GAMBERONI2026 | Gamberoni, Slater, Bierbach, Bögner, Wuertz (2026). *Health and welfare monitoring in Whiteleg shrimp (Litopenaeus vannamei) aquaculture*. IGB, Berlin | Whiteleg shrimp | How full the stomach and intestine are is judged by looking at the shrimp in water, without handling it. Fed shrimp have guts "full and dark brown in color". An empty gut may come with the molt, or with loss of appetite from stress or infection. On the farms studied, about 30% had partly empty guts | Read |
+| FOX2001 | Fox (2001, revised 2006). Brown shrimp, *Farfantepenaeus aztecus*. *Invertebrate Anatomy OnLine*, Lander University. lanwebs.lander.edu/faculty/rsfox/invertebrates/farfantepenaeus.html | Brown shrimp, of the whiteleg shrimp's family | The parts of "Your body": the toothed rostrum; eyes on movable stalks, each of many facets; short antennae with two small flagella and a statocyst "for gravity detection" in their base; long antennae, each a long sensory flagellum with a flat scale; the carapace over the thorax; branched gills, pumped by the scaphognathite; the heart "in the roof of the posterior thorax"; the gut the length of the body; five pairs of legs, the first three ending in pincers; five pairs of swimmerets "used for swimming forward"; six muscular abdominal segments that flex in the escape; the tail fan of telson and uropods, which the shrimp expands; star-shaped chromatophores "capable of changing the color" | Read 2026-12-10 (the whole page). A teaching guide to dissection, not a paper: each note says only what it describes |
 | RAMON2004 | Ramón, Hernández-Falcón, Nguyen, Bullock (2004). Slow wave sleep in crayfish. *PNAS* 101(32), 11857 to 11861 | Crayfish | A resting posture with a higher threshold for being roused and slow brain waves. More of it after being kept awake | Read |
 | CHAPMAN2013 | Chapman, Hegg, Ljungberg (2013). Sex and the syndrome: individual and population consistency in behaviour in rock pool prawn *Palaemon elegans*. *PLoS ONE* 8(3), e59437 | Rock pool prawn | Individuals stayed consistent over time in activity and exploration | Read |
 | FILICIOTTO2016 | Filiciotto and others (2016). Underwater noise from boats: measurement of its influence on the behaviour and biochemistry of the common prawn (*Palaemon serratus*). *Journal of Experimental Marine Biology and Ecology* 478, 24 to 33 | Common prawn | Thirty minutes of boat noise: fewer encounters, more time out of shelter, stress proteins raised | Read in a summary only. Read the paper |
@@ -174,6 +175,8 @@ From five pages to eight, with "Among humans" (D39). Tabs become 70 by 96 so tha
 
 Fifteen parts. Notes are drafts and all need DALL1990 or FAO behind them before release.
 
+**Built** (T131), with the moments below. DALL1990 could not be read; the notes the game shows were rewritten from FOX2001 and FAO, and are in doc 13, "Your body, and What shrimp do". The drafts below are kept as they were.
+
 | Part | Inked when | Note |
 |------|-----------|------|
 | Long antennae | First threat cue | They feel touch and the movement of water |
@@ -207,9 +210,13 @@ A list of behaviours drawn up by watching animals is called an ethogram, and it 
 
 The entries are the game's behaviours under their plain names, so the list costs no new rule. An achievement, "Field notes", is earned when every entry is inked.
 
+**Built** (T130) with the twenty-two entries the game has. Sweep the long antennae, taste underfoot, keep still and feel, sleep, stop minding what is harmless, give way and follow at sea join the page when their items above are built. How each entry is seen in play is in doc 09, T130.
+
 ### Questions
 
 A card that is not yet unlocked shows on its page as one line in pencil, a question about shrimp. It never addresses the player.
+
+**Built** (T129): every card that is built has its question, in doc 13, "Questions in pencil". The six below for cards that are built are word for word the ones the game shows; the other five wait for their cards.
 
 | Card | Question shown before it unlocks |
 |------|----------------------------------|

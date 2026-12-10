@@ -11,7 +11,7 @@ const TAU = Math.PI * 2;
 const INK = hex('#2A2A2A');
 
 /** Stamp washes by group (doc 14, "Stamp washes"). */
-const WASH = {
+export const WASH = {
   life: hex('#8FA58A'),
   company: hex('#D9A441'),
   taste: hex('#7BA65A'),
@@ -20,10 +20,10 @@ const WASH = {
 } as const;
 
 /** Each mark draws on a square from -1 to 1, scaled to its size. */
-type Mark = (pen: Pen) => void;
+export type Mark = (pen: Pen) => void;
 
 /** A pencil-ink pen on a square from -1 to 1. Every line wobbles a little, the same way each time. */
-class Pen {
+export class Pen {
   private readonly random: () => number;
 
   constructor(
@@ -198,7 +198,7 @@ class Pen {
   }
 }
 
-function painter(size: number, weight: number, seed: number, mark: Mark): Painter {
+export function painter(size: number, weight: number, seed: number, mark: Mark): Painter {
   return {
     width: size,
     height: size,
@@ -219,7 +219,7 @@ function stamp(seed: number, group: keyof typeof WASH, inside: Mark): Painter {
 }
 
 /** A small icon with a thicker line, so it reads at 48 px. */
-function icon(size: number, seed: number, mark: Mark): Painter {
+export function icon(size: number, seed: number, mark: Mark): Painter {
   return painter(size, 0.07, seed, mark);
 }
 
@@ -394,6 +394,32 @@ const tabHumans = icon(64, 26, (pen) => {
   pen.line(corners, 1, true);
 });
 
+/** Your body: one shrimp from above, washed, its heart a dot (T131). */
+const tabBody = icon(64, 28, (pen) => {
+  pen.shrimp(0, 0.12, 1.05, -Math.PI / 2, WASH.life);
+  pen.dot(0, 0.02, 0.07);
+});
+
+/** What shrimp do: a trail of small marks behind a shrimp on its way (T130). */
+const tabDo = icon(64, 29, (pen) => {
+  const trail: [number, number][] = [
+    [-0.66, 0.62],
+    [-0.5, 0.42],
+    [-0.36, 0.24],
+    [-0.2, 0.08],
+  ];
+  for (const [x, y] of trail) {
+    pen.line(
+      [
+        { x: x - 0.05, y: y + 0.04 },
+        { x: x + 0.05, y: y - 0.04 },
+      ],
+      0.8,
+    );
+  }
+  pen.shrimp(0.26, -0.26, 0.75, -Math.PI / 4, WASH.curiosity, false);
+});
+
 const tabChallenges = icon(64, 24, (pen) => {
   pen.washDisc(0, 0, 0.5, WASH.escape, 0.4);
   pen.spiral(0, 0, 0.66, 2.6);
@@ -413,7 +439,7 @@ function bond(seed: number, apart: number, wash: boolean): Painter {
   });
 }
 
-/** The twenty-four stamps (doc 12, "Achievements"). */
+/** The twenty-five stamps (doc 12, "Achievements"). */
 const stamps: Record<string, Painter> = {
   // A tiny comma under one arch of root.
   landfall: stamp(101, 'life', (pen) => {
@@ -701,6 +727,29 @@ const stamps: Record<string, Painter> = {
       0.6,
     );
   }),
+  // An open field notebook: lines on one page, a small shrimp drawn on the other (T130).
+  fieldNotes: stamp(125, 'curiosity', (pen) => {
+    const page = (from: number, to: number): Point[] => [
+      { x: from, y: -0.42 },
+      { x: (from + to) / 2, y: -0.46 },
+      { x: to, y: -0.42 },
+      { x: to, y: 0.42 },
+      { x: (from + to) / 2, y: 0.38 },
+      { x: from, y: 0.42 },
+    ];
+    pen.line(page(-0.58, 0), 0.9, true);
+    pen.line(page(0, 0.58), 0.9, true);
+    for (const y of [-0.2, 0, 0.2]) {
+      pen.line(
+        [
+          { x: 0.1, y },
+          { x: 0.48, y },
+        ],
+        0.6,
+      );
+    }
+    pen.shrimp(-0.29, 0.02, 0.5, -Math.PI / 2, WASH.curiosity, false);
+  }),
   // A shell with legs out, and two antennae reaching toward it.
   gentle: stamp(124, 'company', (pen) => {
     pen.spiral(0.25, 0.05, 0.3, 1.8);
@@ -721,11 +770,11 @@ const BODY: Rgb = [150, 168, 160];
 /**
  * A companion seen from above, heading up, with the mark that tells her
  * apart (doc 11): Brise's short left antenna, Nacre's pale fan, Écume
- * smaller with a darker gut line (T55).
+ * smaller with two dark dots at the base of her tail fan (T128).
  */
-function companion(seed: number, mark: 'shortAntenna' | 'paleFan' | 'gut'): Painter {
+function companion(seed: number, mark: 'shortAntenna' | 'paleFan' | 'fanDots'): Painter {
   return painter(128, 0.04, seed, (pen) => {
-    const length = mark === 'gut' ? 0.82 : 0.95;
+    const length = mark === 'fanDots' ? 0.82 : 0.95;
     const up = -Math.PI / 2;
     const y = 0.22;
     const tail = y + 0.4 * length;
@@ -763,15 +812,9 @@ function companion(seed: number, mark: 'shortAntenna' | 'paleFan' | 'gut'): Pain
       ],
       0.7,
     );
-    if (mark === 'gut') {
-      pen.line(
-        [
-          { x: 0, y: y - 0.1 * length },
-          { x: 0, y: y + 0.12 * length },
-          { x: 0, y: tail - 0.02 },
-        ],
-        1.2,
-      );
+    if (mark === 'fanDots') {
+      pen.dot(-0.05 * length, y + 0.45 * length, 0.024);
+      pen.dot(0.05 * length, y + 0.45 * length, 0.024);
     }
   });
 }
@@ -785,6 +828,8 @@ export const iconPainters: Record<string, Painter> = {
   'icon.type.find': typeFind,
   'icon.tab.discoveries': tabDiscoveries,
   'icon.tab.companions': tabCompanions,
+  'icon.tab.body': tabBody,
+  'icon.tab.do': tabDo,
   'icon.tab.feel': tabFeel,
   'icon.tab.wild': tabWild,
   'icon.tab.humans': tabHumans,
@@ -796,6 +841,6 @@ export const iconPainters: Record<string, Painter> = {
   'icon.bond.close': bond(34, 0.12, true),
   'icon.companion.brise': companion(41, 'shortAntenna'),
   'icon.companion.nacre': companion(42, 'paleFan'),
-  'icon.companion.ecume': companion(43, 'gut'),
+  'icon.companion.ecume': companion(43, 'fanDots'),
   ...Object.fromEntries(Object.entries(stamps).map(([id, one]) => [`icon.ach.${id}`, one])),
 };

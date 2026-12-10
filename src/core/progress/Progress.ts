@@ -258,6 +258,8 @@ export class Progress {
         this.chapterEnded(event.id);
         break;
       case 'threat':
+        // A threat's first sign: the long antennae of "Your body" (T131).
+        if (event.stage === 'cue') this.add('cues');
         if (event.stage === 'chase') this.add(`chases.${event.area}`);
         // Kept so the story can count visits across a save (doc 12, `s3.fish2`).
         if (event.stage === 'release') this.add(`released.${event.area}.${event.threat}`);
@@ -352,7 +354,8 @@ export class Progress {
     return count.missing ? defs.challenges.length - done : done;
   }
 
-  private meets(when: Condition): boolean {
+  /** Whether a condition holds now: for a card, an achievement, or an entry of the journal that is inked (T130, T131). */
+  meets(when: Condition): boolean {
     if ('all' in when) return when.all.every((one) => this.meets(one));
     if ('any' in when) return when.any.some((one) => this.meets(one));
     const value = this.read(when.count);

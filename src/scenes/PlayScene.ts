@@ -17,6 +17,7 @@ import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
 import { carried, currentAt, inCurrent } from '../core/movement/currents';
+import { doingNow } from '../core/journal/fieldNotes';
 import { overBed } from '../core/movement/openWater';
 import { pickMissing } from '../core/npc/losses';
 import { seededRandom, seedOf } from '../core/random';
@@ -67,6 +68,7 @@ import {
   MOLT,
   MOOD_SCREEN,
   MOTION,
+  NOTES,
   NPC,
   PULSE,
   REST,
@@ -92,6 +94,7 @@ import { Rim } from '../systems/Rim';
 import { keepLife } from '../systems/keep';
 import { Molting } from '../systems/Molting';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
+import { FieldNotes } from '../systems/FieldNotes';
 import { Narrator } from '../systems/Narrator';
 import { StoryTeller } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
@@ -221,6 +224,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private promptNow: string | null = null;
   /** What the journal counts, the small line, and when to keep the life at rest. */
   private keeper!: ProgressKeeper;
+  /** "What shrimp do": what the shrimp did or saw done (T130). */
+  private notes!: FieldNotes;
+  /** Seconds until the notes look again. */
+  private notesIn = 0;
   private restSaver!: RestSaver;
   /** Last frame's activity and tuck, to tell when Sense or cover is left. */
   private wasSensing = 0;
@@ -522,6 +529,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       ring: (bells) => this.audio.ring(bells),
     });
     this.keeper.progress.record.bonds = this.life.bonds;
+    this.notes = new FieldNotes(this.keeper, this.life, this.areaId);
+    this.notesIn = 0;
     if (this.discovery.add(`place.${this.areaId}`)) this.found(`place.${this.areaId}`);
     this.restSaver = new RestSaver(SAVE);
     if (this.resume) {
@@ -772,6 +781,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       for (const alarm of this.shoal.takeAlarms()) {
         this.feelings.stimulus('alarm');
         this.alarmedBy(alarm.from);
+        // A fright passed on from another shrimp (T130).
+        this.notes.did(['alarm']);
       }
       this.stepSting(dt, own.x !== 0 || own.y !== 0);
       this.stepFeelings(dt, axis.x !== 0 || axis.y !== 0 || dart);
@@ -788,7 +799,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       });
       this.travellers?.update(dt, this.cameras.main.worldView, this.motion);
       // A Close companion began to lead the player to food: once a chapter. A favourite seen eaten.
-      for (const id of this.shoal.takeLed()) this.keeper.count(`led.${this.areaId}.${id}`);
+      for (const id of this.shoal.takeLed()) {
+        this.keeper.count(`led.${this.areaId}.${id}`);
+        this.notes.did(['follow']);
+      }
       for (const id of this.shoal.takeFavourites()) this.keeper.count(`favourites.${id}`);
       // Stayed with a companion through her whole molt: the journal remembers it (doc 12, `c2.molt`).
       for (const id of this.shoal.takeStayed()) {
@@ -897,6 +911,32 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /**
+   * "What shrimp do" (T130): what the shrimp is doing, and what the others
+   * close by are seen doing. A few times a second, not every frame.
+   */
+  private takeNotes(own: { x: number; y: number }): void {
+    const { x, y } = this.motion;
+    const bl = this.bodyLengthPx;
+    const grazing = this.activity.name === 'grazing';
+    const steering = own.x !== 0 || own.y !== 0;
+    this.notes.did(
+      doingNow({
+        mode: this.motion.mode,
+        activity: this.activity.name,
+        tucked: this.activity.tucked,
+        soft: this.feelings.has('soft'),
+        wary: this.feelings.has('wary'),
+        axis: own,
+        water: currentAt(this.area.currents ?? [], x, y),
+        heldBack: steering && this.stung.keep(x, y, own, bl) < 1,
+        eatingFavourite: grazing && this.meal?.food.kind === this.favourite,
+        grazingBeside: grazing && this.shoal.grazingNear(x, y, NOTES.beside * bl),
+      }),
+    );
+    this.notes.saw(this.shoal.seenNear(x, y, NOTES.seen * bl));
+  }
+
+  /**
    * What the journal counts on each frame, Sense and cover as they are left,
    * and keeping the life at each rest under cover (doc 02, "Saving").
    */
@@ -917,6 +957,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.wasTucked = tucked;
     }
     this.life.playSeconds += frame;
+    this.notesIn -= frame;
+    if (this.notesIn <= 0) {
+      this.notesIn = NOTES.every;
+      this.takeNotes(own);
+    }
     this.keeper.update(frame, {
       watchWave: this.creatures.wavingNear(x, y, 3 * bl),
       hiddenTogether: tucked && this.shoal.hiddenNear(x, y, 1.5 * bl),
@@ -1220,6 +1265,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.audio.breatheEasy();
       this.keeper.count('thinWaterLeft');
     }
+    // The gills of "Your body" (T131).
+    if (now && !this.breathless) this.keeper.count('breathless');
     this.breathless = now;
   }
 

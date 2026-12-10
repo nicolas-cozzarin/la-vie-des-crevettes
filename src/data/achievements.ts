@@ -1,4 +1,5 @@
 import type { AchievementDef } from '../core/progress/Progress';
+import { ALL_NOTED } from './fieldNotes';
 
 /**
  * The achievements (doc 12, "Achievements"). Names and how each is earned
@@ -108,6 +109,8 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     group: 'curiosity',
     when: { count: { every: 'challenge', missing: true }, atMost: 0 },
   },
+  // Every entry of "What shrimp do" inked (doc 18; T130).
+  { id: 'fieldNotes', chapter: 0, group: 'curiosity', when: ALL_NOTED },
   {
     id: 'cleanAntennae',
     chapter: 1,

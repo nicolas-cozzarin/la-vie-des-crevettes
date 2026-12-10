@@ -43,7 +43,7 @@ export function newLife(): Life {
 }
 
 /** Counts kept for one life only: its story's own visits, losses and leads. */
-const ONE_LIFE = [
+export const ONE_LIFE = [
   'cornered',
   'cornered.',
   'missing',

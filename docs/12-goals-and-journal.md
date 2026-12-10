@@ -206,7 +206,7 @@ The mouse can click tabs and entries. It is never required.
 |---|------|-----------|------------|
 | 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if one exists. Where it was found |
 | 2 | Companions | Three small portraits from above, each with its marking | The chosen companion: see below |
-| 3 | What shrimp feel | The titles of the cards, in the order they were unlocked | The chosen card: title, one or two sentences, source |
+| 3 | What shrimp feel | The titles of the cards, in the order they were unlocked. Under them, in pencil, the questions of the cards not found yet (T129) | The chosen card: title, one or two sentences, source. For a question: the question, in pencil, and "Not found yet" |
 | | A wild life | As What shrimp feel, with its own cards: the hard parts of a wild life. Only once the first unlocks (T126) | As What shrimp feel |
 | | Among humans | As What shrimp feel, with its own cards. Only once the first unlocks (D39, T124) | As What shrimp feel |
 | 4 | Challenges | By chapter. Each line: a type icon, the name, "2/3". A pin mark on the pinned one | The chosen challenge: its sentence, and where it stands |
@@ -216,7 +216,7 @@ Entry states:
 
 | State | Discoveries | Cards | Challenges | Achievements |
 |-------|-------------|-------|------------|--------------|
-| Not yet | A faint pencil outline. No name | Not listed. The count shows how many remain | Hidden until its chapter | A faint pencil circle. Name shown |
+| Not yet | A faint pencil outline. No name | Its question, in pencil, under the cards found (T129). The count shows how many remain | Hidden until its chapter | A faint pencil circle. Name shown |
 | Found | The drawing, inked and washed. Name | Listed | Listed, with progress | |
 | New since last opened | A small dot beside it | A small dot | | A small dot |
 | Done | | | The line is inked through with one pencil stroke | Inked and washed |

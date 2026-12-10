@@ -501,6 +501,38 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.pondWater.name` | Pond water | L'eau des bassins |
 | `card.pondWater.text` | On shrimp farms, what most affects the animals is disease, the oxygen and ammonia in the water, how many share a pond, handling, transport, and the way they are killed. | Dans les élevages de crevettes, ce qui affecte le plus les animaux : les maladies, l'oxygène et l'ammoniac dans l'eau, le nombre de crevettes par bassin, les manipulations, le transport, et la façon dont on les tue. |
 
+### Questions in pencil
+
+A card not found yet is listed on its page as its question, in pencil, under the cards found (doc 18, "Questions"; T129). The right page shows the question and `journal.notYet`. A question is about shrimp and never addresses the player. Six come from doc 18. The others, and every French one, are proposed, for the author to confirm. In French a no-break space comes before the question mark, so that it never starts a line.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `card.toLight.question` | What does a shrimp do on its first day? | Que fait une crevette le premier jour de sa vie ? |
+| `card.shapes.question` | How many shapes does a larva take before it looks like a shrimp? | Combien de formes prend une larve avant de ressembler à une crevette ? |
+| `card.rideTide.question` | How does something so small reach the coast? | Comment un être si petit atteint-il la côte ? |
+| `card.scent.question` | How does a shrimp find food in the dark? | Comment une crevette trouve-t-elle sa nourriture dans le noir ? |
+| `card.heart.question` | What does a fright do to a heart? | Que fait une frayeur au cœur ? |
+| `card.fear.question` | Does a crab remember where it was hurt? | Un crabe se souvient-il de l'endroit où il a eu mal ? |
+| `card.wary.question` | How long does a fright last? | Combien de temps dure une frayeur ? |
+| `card.tailflip.question` | How fast can a shrimp get away? | À quelle vitesse une crevette peut-elle s'enfuir ? |
+| `card.grooming.question` | Is pulling away from a sting only a reflex? | Reculer devant une piqûre, est-ce seulement un réflexe ? |
+| `card.molt.question` | How does an animal in a shell grow? | Comment grandit un animal enfermé dans une carapace ? |
+| `card.balance.question` | How does a shrimp know which way is down? | Comment une crevette sait-elle où est le bas ? |
+| `card.seeThrough.question` | Why is a shrimp so hard to see? | Pourquoi une crevette est-elle si difficile à voir ? |
+| `card.gut.question` | Can a shrimp's meal be seen from outside? | Le repas d'une crevette se voit-il du dehors ? |
+| `card.journey.question` | Where does a shrimp spend its life? | Où une crevette passe-t-elle sa vie ? |
+| `card.nextOnes.question` | How many eggs does a female release at once? | Combien d'œufs une femelle libère-t-elle à la fois ? |
+| `card.feel.question` | Can a shrimp feel pain? | Une crevette peut-elle ressentir la douleur ? |
+| `card.thinWater.question` | What does a shrimp do when the water is poor? | Que fait une crevette quand l'eau devient pauvre ? |
+| `card.whereMangrove.question` | Where did the mangroves go? | Où sont passées les mangroves ? |
+| `card.inPonds.question` | How many shrimp live in farm ponds? | Combien de crevettes vivent dans les bassins d'élevage ? |
+| `card.wildVirus.question` | Does what happens on a farm stay on the farm? | Ce qui se passe dans un élevage y reste-t-il ? |
+| `card.fromSea.question` | How many wild shrimp are caught? | Combien de crevettes sauvages sont pêchées ? |
+| `card.withThem.question` | What else comes up in a shrimp trawl? | Que remonte d'autre un chalut à crevettes ? |
+| `card.howMany.question` | Which animal is killed for food most often? | Quel animal est le plus souvent tué pour l'alimentation ? |
+| `card.oneEye.question` | What is done to breeding females in hatcheries? | Que fait-on aux femelles reproductrices dans les écloseries ? |
+| `card.pondWater.question` | What weighs most on a farmed shrimp? | Qu'est-ce qui pèse le plus sur une crevette d'élevage ? |
+
 ## Sources shown
 
 The line under a card, `journal.source`, names its sources. Each is `source.<key>`, with the keys of doc 07 and doc 18. Several are joined with "; ".

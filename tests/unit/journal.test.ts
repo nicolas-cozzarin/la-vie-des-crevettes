@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  cardEntries,
   challengeLines,
   chaptersReached,
   companionLines,
@@ -74,6 +75,26 @@ describe('the journal', () => {
     expect(moveCursor({ page: 'wild', index: 0 }, 'right', both).page).toBe('humans');
     expect(isCardPage('wild')).toBe(true);
     expect(isCardPage('challenges')).toBe(false);
+  });
+
+  it('lists the cards found, then the questions of the rest in the page order (T129)', () => {
+    const ofPage = ['toLight', 'shapes', 'heart', 'molt'];
+    expect(cardEntries('feel', ['heart', 'toLight'], ofPage)).toEqual({
+      found: ['heart', 'toLight'],
+      questions: ['shapes', 'molt'],
+    });
+    // What shrimp feel asks its questions from the start.
+    expect(cardEntries('feel', [], ofPage).questions).toEqual(ofPage);
+    expect(cardEntries('feel', ofPage, ofPage).questions).toEqual([]);
+  });
+
+  it('asks nothing on a page that has not opened yet, so it stays hidden (T129)', () => {
+    const ofPage = ['whereMangrove', 'inPonds'];
+    expect(cardEntries('humans', [], ofPage)).toEqual({ found: [], questions: [] });
+    expect(cardEntries('wild', [], ['thinWater']).questions).toEqual([]);
+    expect(cardEntries('humans', ['inPonds'], ofPage).questions).toEqual(['whereMangrove']);
+    const counts = { ...COUNTS, humans: cardEntries('humans', [], ofPage).questions.length };
+    expect(journalPages(counts)).not.toContain('humans');
   });
 
   it('shows the challenges of the chapters reached, and nothing of the others', () => {

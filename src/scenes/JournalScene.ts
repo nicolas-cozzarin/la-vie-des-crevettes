@@ -4,6 +4,7 @@ import { ensureTexture } from '../art/TextureFactory';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import type { MenuKey } from '../core/input/menuKeys';
 import {
+  cardEntries,
   isCardPage,
   journalPages,
   challengeLines,
@@ -15,6 +16,7 @@ import {
   stageOf,
   unlockedMarks,
   whereFrom,
+  type CardEntries,
   type ChallengeLine,
   type CompanionLine,
   type JournalCursor,
@@ -64,6 +66,8 @@ const PAPER_SHADE = 0xe8dfc8;
 const WASH = 0xd9e4dc;
 const NEW_DOT = 0xd9a441;
 const PENCIL = 0x2a2a2a;
+/** A question of a card not found yet, in pencil (doc 18, "Questions"; T129). */
+const QUESTION = { size: 24, alpha: 0.55, chosen: 0.8 };
 
 const COMPANION_IDS = Object.keys(COMPANIONS) as CompanionId[];
 const STAGES = ['stranger', 'familiar', 'companion', 'close'] as const;
@@ -211,9 +215,9 @@ export class JournalScene extends Phaser.Scene {
     return {
       discoveries: DISCOVERIES.length,
       companions: this.companions().length,
-      feel: this.cards('feel').length,
-      wild: this.cards('wild').length,
-      humans: this.cards('humans').length,
+      feel: this.cardCount('feel'),
+      wild: this.cardCount('wild'),
+      humans: this.cardCount('humans'),
       challenges: this.challengeLines().length,
       achievements: ACHIEVEMENTS.length,
     };
@@ -227,8 +231,11 @@ export class JournalScene extends Phaser.Scene {
         return this.companions();
       case 'feel':
       case 'wild':
-      case 'humans':
-        return this.cards(page);
+      case 'humans': {
+        // A question is its card's id after a question mark.
+        const { found, questions } = this.cardEntries(page);
+        return [...found, ...questions.map((id) => `?${id}`)];
+      }
       case 'challenges':
         return this.challengeLines().map((line) => line.id);
       case 'achievements':
@@ -246,6 +253,23 @@ export class JournalScene extends Phaser.Scene {
     return [...this.life.cards].filter((id) =>
       CARDS.some((card) => card.id === id && card.page === page),
     );
+  }
+
+  /** The cards a page can show in this life, in their own order. */
+  private cardsOf(page: CardPage): string[] {
+    return CARDS.filter((card) => card.page === page && (card.released || this.unreleased)).map(
+      (card) => card.id,
+    );
+  }
+
+  /** The cards found, then the questions of the rest (T129). */
+  private cardEntries(page: CardPage): CardEntries {
+    return cardEntries(page, this.cards(page), this.cardsOf(page));
+  }
+
+  private cardCount(page: CardPage): number {
+    const { found, questions } = this.cardEntries(page);
+    return found.length + questions.length;
   }
 
   private challengeLines(): ChallengeLine[] {
@@ -581,30 +605,69 @@ export class JournalScene extends Phaser.Scene {
   }
 
   private drawCards(page: CardPage): void {
-    const cards = this.cards(page);
-    const total = CARDS.filter(
-      (card) => card.page === page && (card.released || this.unreleased),
-    ).length;
-    const remaining = Math.max(0, total - cards.length);
+    const { found, questions } = this.cardEntries(page);
+    const remaining = Math.max(0, this.cardsOf(page).length - found.length);
     if (remaining > 0) this.count(t('journal.remaining', { n: remaining }));
-    const rows: Row[] = cards.map((_, index) => ({ height: 64, entries: [index] }));
+    // A question is written in pencil, wrapped, and its row is as tall as it is.
+    const width = LEFT.right - LEFT.left - 2 * INNER - 48;
+    const asked = questions.map((id) =>
+      this.add
+        .text(LEFT.left + INNER + 24, 0, t(`card.${id}.question`), {
+          ...textStyle(QUESTION.size, COLORS.ink),
+          wordWrap: { width, useAdvancedWrap: true },
+          lineSpacing: 4,
+        })
+        .setOrigin(0, 0.5)
+        .setAlpha(QUESTION.alpha)
+        .setVisible(false),
+    );
+    const rows: Row[] = [
+      ...found.map((_, index) => ({ height: 64, entries: [index] })),
+      ...asked.map((text, at) => ({
+        height: Math.max(64, Math.ceil(text.height) + 34),
+        entries: [found.length + at],
+      })),
+    ];
     for (const { row, y } of this.layRows(rows, this.cursor.index)) {
       const index = row.entries?.[0] ?? 0;
-      const id = cards[index] as string;
+      const middle = y + row.height / 2;
       if (index === this.cursor.index)
-        this.ring(LEFT.left + INNER, y + 4, LEFT.right - LEFT.left - 2 * INNER, 56);
-      this.keep(
-        this.add
-          .text(LEFT.left + INNER + 24, y + 32, t(`card.${id}.name`), textStyle(28, COLORS.ink))
-          .setOrigin(0, 0.5),
+        this.ring(LEFT.left + INNER, y + 4, LEFT.right - LEFT.left - 2 * INNER, row.height - 8);
+      const question = asked[index - found.length];
+      if (question) {
+        // Made before the wash, so brought over it. Darker when chosen, to read on it.
+        const alpha = index === this.cursor.index ? QUESTION.chosen : QUESTION.alpha;
+        this.children.bringToTop(question);
+        this.keep(question.setY(middle).setAlpha(alpha).setVisible(true));
+      } else {
+        const id = found[index] as string;
+        this.keep(
+          this.add
+            .text(LEFT.left + INNER + 24, middle, t(`card.${id}.name`), textStyle(28, COLORS.ink))
+            .setOrigin(0, 0.5),
+        );
+        if (this.isNew(page, id)) this.dot(LEFT.right - INNER - 20, middle);
+      }
+      const zone = this.add.zone(
+        (LEFT.left + LEFT.right) / 2,
+        middle,
+        LEFT.right - LEFT.left,
+        row.height - 4,
       );
-      if (this.isNew(page, id)) this.dot(LEFT.right - INNER - 20, y + 32);
-      const zone = this.add.zone((LEFT.left + LEFT.right) / 2, y + 32, LEFT.right - LEFT.left, 60);
       this.chooseOnClick(this.keep(zone), index);
     }
-    const id = cards[this.cursor.index];
+    for (const text of asked) if (!text.visible) text.destroy();
+
+    const id = found[this.cursor.index];
     const card = CARDS.find((one) => one.id === id);
-    if (!id || !card) return;
+    if (!id || !card) {
+      // A question: written in pencil on the right page too, and not found yet.
+      const ask = questions[this.cursor.index - found.length];
+      if (!ask) return;
+      const y = this.write(t(`card.${ask}.question`), RIGHT.top + 80, 34, QUESTION.alpha);
+      this.write(t('journal.notYet'), y + 36, 26, 0.7);
+      return;
+    }
     let y = this.write(t(`card.${id}.name`), RIGHT.top + 80, 34, 1, FONTS.title);
     y = this.write(t(`card.${id}.text`), y + 36, 26);
     const source = card.sources.map((key) => t(`source.${key}`)).join('; ');

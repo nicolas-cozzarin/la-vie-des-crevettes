@@ -110,6 +110,35 @@ test.describe('the carnet', () => {
     await waitForScene(page, 'Play');
   });
 
+  test('asks in pencil the questions of the cards not found yet (T129)', async ({ page }) => {
+    const errors = watchErrors(page);
+    await keepLife(page);
+    await page.keyboard.press('Enter');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => window.__lvdc?.player() !== null);
+    await page.keyboard.press('KeyJ');
+    await waitForScene(page, 'Journal');
+    for (let turn = 0; turn < 2; turn++) await page.keyboard.press('ArrowRight');
+    const feel = await journal(page);
+    expect(feel.page).toBe('feel');
+    // The card found first, then the questions of the rest, in their order.
+    expect(feel.entries.slice(0, 3)).toEqual(['toLight', '?shapes', '?rideTide']);
+    expect(feel.entries).not.toContain('?toLight');
+    expect(feel.entries).not.toContain('?thinWater');
+    expect(feel.fresh).toEqual(['toLight']);
+    await page.keyboard.press('ArrowDown');
+    expect((await journal(page)).index).toBe(1);
+    // Up from the first entry goes round to the last question.
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    const last = await journal(page);
+    expect(last.index).toBe(last.entries.length - 1);
+    // "A wild life" and "Among humans" still wait for their first card.
+    await page.keyboard.press('ArrowRight');
+    expect((await journal(page)).page).toBe('challenges');
+    expect(errors).toEqual([]);
+  });
+
   test('a place found shows its small line', async ({ page }) => {
     await openMangrove(page);
     await page.waitForFunction(() => window.__lvdc?.progress()?.line === 'found.place.mangrove');

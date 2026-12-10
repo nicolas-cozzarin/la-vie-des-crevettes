@@ -211,6 +211,8 @@ The entries are the game's behaviours under their plain names, so the list costs
 
 A card that is not yet unlocked shows on its page as one line in pencil, a question about shrimp. It never addresses the player.
 
+**Built** (T129): every card that is built has its question, in doc 13, "Questions in pencil". The six below for cards that are built are word for word the ones the game shows; the other five wait for their cards.
+
 | Card | Question shown before it unlocks |
 |------|----------------------------------|
 | `card.toLight` | What does a shrimp do on its first day? |

@@ -162,6 +162,30 @@ describe('the cards of What shrimp feel', () => {
     }
   });
 
+  it('each ask a question in pencil until found, about shrimp and never to the player (T129)', () => {
+    const toPlayer = new Set(['tu', 'toi', 'ton', 'ta', 'tes', 'te', 'vous', 'votre', 'vos']);
+    for (const card of CARDS) {
+      const key = `card.${card.id}.question`;
+      both(key);
+      expect(english[key], key).toMatch(/\?$/);
+      expect(english[key], key).not.toMatch(/\byou(r|rs|rself)?\b/i);
+      // A no-break space keeps the French question mark on the line of its last word.
+      expect(french[key], key).toMatch(/[^\s]\u00a0\?$/);
+      const words = (french[key] ?? '').toLowerCase().split(/[\s\u00a0'’,.?-]+/);
+      expect(
+        words.filter((word) => toPlayer.has(word)),
+        key,
+      ).toEqual([]);
+    }
+    // Doc 18's questions, for the cards that are built, are the ones the game shows.
+    for (const [cell, question] of table('docs/18-learning-by-playing.md', '### Questions')) {
+      const id = (cell ?? '').replaceAll('`', '');
+      if (CARDS.some((card) => `card.${card.id}` === id)) {
+        expect(english[`${id}.question`], id).toBe(question);
+      }
+    }
+  });
+
   it('are the cards of doc 12 that are built, with no other', () => {
     const doc12 = table(
       'docs/12-goals-and-journal.md',

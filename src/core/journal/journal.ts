@@ -38,7 +38,38 @@ export function isCardPage(page: JournalPage): page is 'feel' | 'wild' | 'humans
  * unlocks them"; T126).
  */
 export function journalPages(counts: Readonly<Record<JournalPage, number>>): JournalPage[] {
-  return JOURNAL_PAGES.filter((page) => (page !== 'humans' && page !== 'wild') || counts[page] > 0);
+  return JOURNAL_PAGES.filter((page) => !opensWithFirstCard(page) || counts[page] > 0);
+}
+
+/** "A wild life" and "Among humans" open with their first card. */
+function opensWithFirstCard(page: JournalPage): boolean {
+  return page === 'wild' || page === 'humans';
+}
+
+/** The entries of a card page: cards found, then questions in pencil. */
+export interface CardEntries {
+  /** The cards found, in the order they were found. */
+  found: string[];
+  /** The cards not found yet, each shown as its question, in the page's own order. */
+  questions: string[];
+}
+
+/**
+ * What a card page lists (doc 18, "Questions"; T129): the cards found, then
+ * in pencil the questions of those not found yet. A page that opens with its
+ * first card has no questions before then, so it stays hidden.
+ * `found` is in the order of finding, `ofPage` the page's cards in its order.
+ */
+export function cardEntries(
+  page: JournalPage,
+  found: readonly string[],
+  ofPage: readonly string[],
+): CardEntries {
+  const closed = opensWithFirstCard(page) && found.length === 0;
+  return {
+    found: [...found],
+    questions: closed ? [] : ofPage.filter((id) => !found.includes(id)),
+  };
 }
 
 /**

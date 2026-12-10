@@ -927,6 +927,9 @@ export const PLACE_NAME = {
  */
 export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
 
+/** Weighing it up (doc 18, `weigh`; T134): seconds hidden while very hungry that count. */
+export const WEIGH = { hidden: 20 };
+
 /**
  * Leaves that fall from the mangrove and drift on the surface, their shadows
  * sliding over the bed (doc 18, `habit`; T133). Seconds, and BL for sizes and

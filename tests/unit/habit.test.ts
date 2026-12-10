@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { FeelingsModel } from '../../src/core/feelings/FeelingsModel';
 import { Habit } from '../../src/core/feelings/habit';
+import { Weighing } from '../../src/core/feelings/weigh';
 import { DriftingLeaves, type LeafTuning } from '../../src/core/world/leaves';
 import {
   COMFORT,
@@ -12,6 +13,7 @@ import {
   LEAVES,
   MOOD,
   WARY,
+  WEIGH,
 } from '../../src/data/tuning';
 
 const TUNING = {
@@ -115,5 +117,32 @@ describe('drifting leaves (T133)', () => {
     const leaves = new DriftingLeaves(0, tuning, () => 0.5);
     leaves.send({ x: 2000, y: 1000 });
     expect(run(leaves, 25, { x: 2000, y: 1300 })).toBe(0);
+  });
+});
+
+describe('weighing it up (doc 18, `weigh`; T134)', () => {
+  it('a meal taken in the open while wary counts; one under cover, or calm, does not', () => {
+    const weighing = new Weighing(WEIGH);
+    expect(weighing.mealBegins({ wary: true, tucked: false })).toBe(true);
+    expect(weighing.mealBegins({ wary: true, tucked: true })).toBe(false);
+    expect(weighing.mealBegins({ wary: false, tucked: false })).toBe(false);
+  });
+
+  it('staying hidden 20 s while very hungry counts once a stretch', () => {
+    const weighing = new Weighing(WEIGH);
+    const hungry = { tucked: true, veryHungry: true };
+    const counted: boolean[] = [];
+    // Half-second steps add up exactly.
+    for (let step = 0; step < WEIGH.hidden * 2 - 1; step++)
+      counted.push(weighing.step(0.5, hungry));
+    expect(counted).not.toContain(true);
+    expect(weighing.step(0.5, hungry)).toBe(true);
+    for (let step = 0; step < 60; step++) expect(weighing.step(0.5, hungry)).toBe(false);
+    // Out of hiding, or fed, and the stretch starts again.
+    weighing.step(0.5, { tucked: false, veryHungry: true });
+    let again = false;
+    for (let step = 0; step < WEIGH.hidden * 2; step++) again ||= weighing.step(0.5, hungry);
+    expect(again).toBe(true);
+    expect(weighing.step(0.5, { tucked: true, veryHungry: false })).toBe(false);
   });
 });

@@ -15,6 +15,7 @@ import type { GameEvents, ThreatKind } from '../core/gameEvents';
 import type { MoltEvent } from '../core/molt/Molt';
 import { Unsteady } from '../core/molt/Unsteady';
 import { Habit } from '../core/feelings/habit';
+import { Weighing } from '../core/feelings/weigh';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
@@ -83,6 +84,7 @@ import {
   SPAWN,
   STING,
   STORY,
+  WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
 import { SandLid } from '../entities/SandLid';
@@ -285,6 +287,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Leaves drifting overhead, and getting used to their shadows (doc 18, `habit`; T133). */
   private leaves!: LeafShadows | null;
   private habit!: Habit;
+  /** One need set against another, for the card "Weighing it up" (doc 18, `weigh`; T134). */
+  private weighing!: Weighing;
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -348,6 +352,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.drifting = new DriftingFoods(this, area, this.bodyLengthPx);
     this.unsteady = new Unsteady(MOLT.unsteady);
     this.habit = new Habit(HABIT);
+    this.weighing = new Weighing(WEIGH);
     this.leaves = area.leaves
       ? new LeafShadows(this, { ...area, leaves: area.leaves }, this.bodyLengthPx)
       : null;
@@ -1085,6 +1090,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const food = this.activity.name === 'grazing' ? this.activity.food : null;
     if (food && eating) {
       if (!this.meal) {
+        const wary = this.feelings.has('wary');
+        if (this.weighing.mealBegins({ wary, tucked: this.activity.tucked })) {
+          this.keeper.count('ateWary');
+        }
         const first = this.discovery.add(`food.${food.kind}`);
         if (first) this.found(`food.${food.kind}`);
         if (first || food.kind === this.favourite) this.wiggleLeft = GRAZE.wiggle;
@@ -1397,6 +1406,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
    */
   private stepLeaves(dt: number): void {
     this.habit.step(dt);
+    const hungry = { tucked: this.activity.tucked, veryHungry: this.feelings.has('veryHungry') };
+    if (this.weighing.step(dt, hungry)) this.keeper.count('hidHungry');
     if (!this.leaves) return;
     const over = this.leaves.step(dt, this.motion);
     for (let index = 0; index < over; index++) {

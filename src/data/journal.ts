@@ -98,6 +98,17 @@ const CARD_SPECS: readonly CardSpec[] = [
   },
   // A leaf shadow that no longer startles (doc 18, `habit`; T133). The abstract is read.
   { id: 'habit', when: { count: { stat: 'usedTo' }, atLeast: 1 }, sources: ['WINE1975'] },
+  // Weighing one need against another (doc 18, `weigh`; T134): out to eat while wary, or hidden and very hungry.
+  {
+    id: 'weigh',
+    when: {
+      any: [
+        { count: { stat: 'ateWary' }, atLeast: 1 },
+        { count: { stat: 'hidHungry' }, atLeast: 1 },
+      ],
+    },
+    sources: ['ELWOOD2009'],
+  },
   {
     id: 'tailflip',
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },

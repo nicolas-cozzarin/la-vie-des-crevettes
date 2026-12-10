@@ -419,6 +419,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.fear` | Crabs avoid the place where they were hurt, even if it means leaving a good shelter. | Les crabes évitent l'endroit où ils ont eu mal, quitte à abandonner un bon abri. |
 | `fact.wary` | After a fright, crayfish stay anxious for about an hour. A human anxiety drug calms them. | Après une frayeur, les écrevisses restent anxieuses environ une heure. Un anxiolytique pour humains les apaise. |
 | `fact.habit` | A crayfish touched again and again, with nothing bad following, soon hardly flips its tail. | Une écrevisse touchée encore et encore, sans que rien ne suive, ne fuit bientôt presque plus. |
+| `fact.weigh` | Shocked inside their shell, hermit crabs left it less often when it was the kind they prefer. | Sous une décharge, les bernard-l'ermite quittent moins souvent leur coquille quand elle est du type qu'ils préfèrent. |
 | `fact.tailflip` | One snap of the tail throws a brown shrimp backward at almost 2 metres a second. | Un coup de queue projette une crevette grise en arrière à près de 2 mètres par seconde. |
 | `fact.grooming` | An irritant on one antenna, and a prawn rubs it for a long time. Numbed, far less. | Un irritant sur une antenne, et une crevette la frotte longtemps. Anesthésiée, beaucoup moins. |
 | `fact.molt` | To grow, a shrimp leaves its shell behind. The new one takes days to harden. | Pour grandir, une crevette quitte sa carapace. La nouvelle met des jours à durcir. |
@@ -462,6 +463,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.wary.text` | After a bad moment, crayfish keep to dark corners for about an hour. Given a medicine that eases anxiety in people, they go exploring again. | Après un mauvais moment, les écrevisses restent environ une heure dans les coins sombres. Avec un médicament qui calme l'anxiété chez l'humain, elles repartent explorer. |
 | `card.habit.name` | Getting used to it | S'y habituer |
 | `card.habit.text` | A crayfish touched again and again, with nothing bad following, flips its tail less and less, until it hardly flips at all. After a day's rest, it flips again. | Une écrevisse touchée encore et encore, sans que rien de mauvais ne suive, donne de moins en moins de coups de queue, jusqu'à presque plus. Après un jour de repos, elle fuit de nouveau. |
+| `card.weigh.name` | Weighing it up | Peser le pour et le contre |
+| `card.weigh.text` | Given a small shock inside their shell, fewer hermit crabs left a shell of the kind they like best. What they stood to lose counted. | Sous une petite décharge dans leur coquille, moins de bernard-l'ermite quittaient une coquille du type qu'ils préfèrent. Ce qu'ils avaient à perdre comptait. |
 | `card.tailflip.name` | The tail flip | Le coup de queue |
 | `card.tailflip.text` | One snap of the tail throws a shrimp backward. A large brown shrimp travels up to 9 cm in one flip, at almost 2 metres a second. | D'un coup de queue, une crevette se projette en arrière. Une grande crevette grise parcourt jusqu'à 9 cm en un coup, à près de 2 mètres par seconde. |
 | `card.grooming.name` | More than a reflex | Plus qu'un réflexe |
@@ -527,6 +530,7 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.fear.question` | Does a crab remember where it was hurt? | Un crabe se souvient-il de l'endroit où il a eu mal ? |
 | `card.wary.question` | How long does a fright last? | Combien de temps dure une frayeur ? |
 | `card.habit.question` | Does a harmless fright stay frightening when it comes again? | Une frayeur sans danger fait-elle toujours peur quand elle revient ? |
+| `card.weigh.question` | Does an animal that is hurting weigh what it would lose? | Un animal qui a mal pèse-t-il ce qu'il perdrait ? |
 | `card.tailflip.question` | How fast can a shrimp get away? | À quelle vitesse une crevette peut-elle s'enfuir ? |
 | `card.grooming.question` | Is pulling away from a sting only a reflex? | Reculer devant une piqûre, est-ce seulement un réflexe ? |
 | `card.molt.question` | How does an animal in a shell grow? | Comment grandit un animal enfermé dans une carapace ? |

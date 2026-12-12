@@ -38,7 +38,7 @@ const first = (stat: string, atLeast = 1): Condition => ({ count: { stat }, atLe
 export const BODY_PARTS: readonly BodyPart[] = [
   { id: 'antennae', when: first('cues'), sources: ['FOX2001'] },
   { id: 'antennules', when: first('senses'), sources: ['FOX2001', 'CHEMO2020'], card: 'scent' },
-  { id: 'eyes', when: first('did.hide'), sources: ['FOX2001'] },
+  { id: 'eyes', when: first('did.hide'), sources: ['FOX2001'], card: 'nightEyes' },
   { id: 'rostrum', when: first('molts'), sources: ['FAO'] },
   { id: 'shell', when: first('molts'), sources: ['FOX2001', 'SCHAFER'], card: 'molt' },
   { id: 'heart', when: first('frights'), sources: ['FOX2001'], card: 'heart' },

@@ -261,6 +261,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `shrimp.dot` | 29 | Built |
 | `shadow.soft` | 128 | Built |
 | `fx.vignette` | 480 by 270 | Built |
+| `fx.glare` | 480 by 270 | Built. Added (T137). The edges washed pale, in the colour of sunlit sand, reaching further in than `fx.vignette`: glare on open sand by day. Stretched to the screen in the HUD, in place of the usual edges as it comes. In `src/art/painters/world.ts` |
 | `fx.grain` | 256, tile | Built |
 | `ground.sand` | 1024, tile | Built |
 | `rock.a`, `rock.b`, `rock.c` | 256 | Built |

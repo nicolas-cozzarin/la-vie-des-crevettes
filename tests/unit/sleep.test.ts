@@ -4,6 +4,7 @@ import { Pulse } from '../../src/core/feelings/Pulse';
 import { Sleep, type SleepEvent, type SleepInput } from '../../src/core/feelings/sleep';
 import { QUIET_CONTEXT } from '../../src/core/feelings/types';
 import { SoundMix } from '../../src/core/audio/mix';
+import { Glare } from '../../src/core/world/glare';
 import {
   COMFORT,
   COMPANY,
@@ -220,5 +221,27 @@ describe('what sleep does to the feelings (T136)', () => {
     expect(asleep.area).toBeCloseTo(awake.area * SOUND.mix.asleep, 5);
     expect(asleep.ambience).toBeCloseTo(awake.ambience * SOUND.mix.asleep, 5);
     expect(asleep.own).toBe(awake.own);
+  });
+});
+
+describe('glare on open sand (doc 18, `nightEyes`; T137)', () => {
+  it('is on by day out on open sand, and off under cover, dug in, or after the day', () => {
+    const glare = new Glare();
+    expect(glare.step({ day: true, open: true })).toBe(true);
+    expect(glare.step({ day: true, open: false })).toBe(false);
+    expect(glare.step({ day: false, open: true })).toBe(false);
+  });
+
+  it('the first dusk after a day of it is told once; a day without it, not', () => {
+    const glare = new Glare();
+    glare.step({ day: true, open: true });
+    glare.step({ day: true, open: false });
+    expect(glare.phase('dusk')).toBe(true);
+    expect(glare.on).toBe(false);
+    glare.phase('night');
+    glare.phase('dawn');
+    glare.phase('day');
+    glare.step({ day: true, open: false });
+    expect(glare.phase('dusk')).toBe(false);
   });
 });

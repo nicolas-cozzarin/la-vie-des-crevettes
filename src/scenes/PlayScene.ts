@@ -18,6 +18,7 @@ import { Habit } from '../core/feelings/habit';
 import { Weighing } from '../core/feelings/weigh';
 import { Sleep } from '../core/feelings/sleep';
 import { FarEngine } from '../core/world/farEngine';
+import { Glare } from '../core/world/glare';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
@@ -297,6 +298,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private farEngine!: FarEngine | null;
   /** Sleep by day, tucked in or dug in (doc 18, `sleep`; T136). */
   private sleep!: Sleep;
+  /** Glare out on open sand by day (doc 18, `nightEyes`; T137). */
+  private glare!: Glare;
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -362,6 +365,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.habit = new Habit(HABIT);
     this.weighing = new Weighing(WEIGH);
     this.sleep = new Sleep(SLEEP);
+    this.glare = new Glare();
     this.farEngine = area.farEngine
       ? new FarEngine(FAR_ENGINE, (this.life.stats.farEngine ?? 0) > 0)
       : null;
@@ -625,6 +629,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       rested: this.feelings.has('rested'),
       shortOfSleep: this.feelings.has('shortOfSleep'),
       slept: this.sleep.slept,
+      glare: this.glare.on,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -891,6 +896,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.leaveBy();
     this.stepDay(frame);
     this.stepSleep(frame, locked, stirring);
+    this.stepGlare();
     this.threats.enter(this.motion.x, this.motion.y);
     this.threats.draw(frame);
     this.loaded.update(frame, this.motion.x, this.motion.y);
@@ -943,6 +949,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       sensing: this.activity.name === 'sensing',
       shaded: this.threats.underGrid(this.motion.x, this.motion.y),
       asleep: this.sleep.asleep,
+      glare: this.glare.on,
     });
     this.audio.update(frame, {
       mood: this.feelings.mood,
@@ -1467,6 +1474,20 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /**
+   * Glare (doc 18, `nightEyes`; T137): by day, out on open sand, not tucked
+   * in and not by cover, the edges of the view wash pale. Burrowing, hiding,
+   * cover and dusk end it.
+   */
+  private stepGlare(): void {
+    const { x, y } = this.motion;
+    const open =
+      this.area.sand === true &&
+      !this.activity.tucked &&
+      !this.activity.canHide(x, y, this.loaded.covers);
+    this.glare.step({ day: this.day?.phase === 'day', open });
+  }
+
+  /**
    * A drifting leaf's shadow passing over (doc 18, `habit`; T133). Out in the
    * open, with no threat and no molt under way, it startles the first time and
    * less each time after; by the fourth in a few minutes it is not minded at
@@ -1706,6 +1727,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       // Slept enough by day, or woken by a hunter and not: until dawn (doc 18, `sleep`).
       this.sleep.phase(one);
       this.feelings.setNight(this.sleep.rested, this.sleep.shortOfSleep);
+      // The first dusk after a day in the glare brings "The first dusk" (doc 18, `nightEyes`).
+      if (this.glare.phase(one)) this.keeper.count('glareDusk');
       this.teller?.dayPhase(one, this.activity.tucked);
       // At dawn in the story, the fish comes in from the pass.
       if (one === 'dawn' && this.teller?.wantsDawnFish) this.callDawnFish();

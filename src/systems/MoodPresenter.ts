@@ -1,7 +1,7 @@
 import type Phaser from 'phaser';
 import type { Mood } from '../core/feelings/mood';
 import { approach } from '../core/movement/angles';
-import { MOOD, MOOD_SCREEN, NET, SENSE, SLEEP } from '../data/tuning';
+import { GLARE, MOOD, MOOD_SCREEN, NET, SENSE, SLEEP } from '../data/tuning';
 import type { HudScene } from '../scenes/HudScene';
 
 /** What the presenter needs to know on each frame. */
@@ -19,6 +19,8 @@ export interface MoodView {
   shaded?: boolean;
   /** Asleep: the screen dims a little (doc 18, `sleep`; T136). */
   asleep?: boolean;
+  /** Out on open sand by day: the edges wash pale (doc 18, `nightEyes`; T137). */
+  glare?: boolean;
 }
 
 export interface MoodPresenterOptions {
@@ -47,6 +49,8 @@ interface Screen {
   leanY: number;
   /** Share of light taken away while sensing. */
   dim: number;
+  /** The pale edges of glare, 0 to 1. */
+  glare: number;
 }
 
 const QUIET: Screen = {
@@ -59,6 +63,7 @@ const QUIET: Screen = {
   leanX: 0,
   leanY: 0,
   dim: 0,
+  glare: 0,
 };
 const KEYS = Object.keys(QUIET) as (keyof Screen)[];
 /** Below this, a value counts as gone and the colour filter is switched off. */
@@ -106,7 +111,7 @@ export class MoodPresenter {
     const ease = approach(dt, MOOD.screen);
     for (const key of KEYS) this.now[key] += (want[key] - this.now[key]) * ease;
     this.applyColour();
-    this.options.hud()?.setEdges(this.now.dark, this.now.lighter);
+    this.options.hud()?.setEdges(this.now.dark, this.now.lighter, this.now.glare);
   }
 
   /** Called when the mood changes. With "Name feelings on screen", its name shows. */
@@ -151,6 +156,7 @@ export class MoodPresenter {
     if (view.sensing) want.dim = SENSE.dim;
     if (view.shaded) want.dim = Math.max(want.dim, NET.dim);
     if (view.asleep === true) want.dim = Math.max(want.dim, SLEEP.dim);
+    if (view.glare === true) want.glare = GLARE.edges;
     return want;
   }
 

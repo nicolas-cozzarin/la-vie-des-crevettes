@@ -37,6 +37,8 @@ export interface PlayerSnapshot {
   asleep: boolean;
   rested: boolean;
   shortOfSleep: boolean;
+  /** Out on open sand by day: the view's edges wash pale (doc 18, `nightEyes`; T137). */
+  glare: boolean;
   slept: number;
   /** The story steps done in this life. */
   steps: string[];

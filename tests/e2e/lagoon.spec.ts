@@ -682,6 +682,31 @@ test.describe('the sting', () => {
   });
 });
 
+test.describe('glare', () => {
+  test('by day the open sand glares until the shrimp digs in; the first dusk after brings a card (T137)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    expect((await day(page))?.phase).toBe('day');
+    await page.waitForFunction(() => window.__lvdc?.player()?.glare === true);
+    // Dug in, out of the light.
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.glare).toBe(false);
+    await page.keyboard.up('ShiftLeft');
+    // F7: dusk. The view opens, and the card comes.
+    await page.keyboard.press('F7');
+    await page.waitForFunction(() => window.__lvdc?.day()?.phase === 'dusk');
+    await page.waitForFunction(() => window.__lvdc?.player()?.glare === false);
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.glareDusk).toBe(1);
+    expect(progress?.cards).toContain('nightEyes');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('an engine far off', () => {
   test('once by day an engine is heard far off: while it lasts no one greets, then the card (T135)', async ({
     page,

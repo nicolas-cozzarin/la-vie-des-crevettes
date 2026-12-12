@@ -952,6 +952,9 @@ export const FAR_ENGINE = { after: 30, lasts: 12, unease: 0.1 };
  */
 export const SLEEP = { after: 5, fear: 0.1, rested: 20, dim: 0.15 };
 
+/** Glare (doc 18, `nightEyes`; T137): how strong the pale edges are, out on open sand by day. */
+export const GLARE = { edges: 0.8 };
+
 /**
  * Leaves that fall from the mangrove and drift on the surface, their shadows
  * sliding over the bed (doc 18, `habit`; T133). Seconds, and BL for sizes and

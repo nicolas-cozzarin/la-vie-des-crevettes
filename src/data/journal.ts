@@ -45,6 +45,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   WINE1975: 'read',
   FILICIOTTO2016: 'read',
   RAMON2004: 'read',
+  NICOL1982: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -113,6 +114,8 @@ const CARD_SPECS: readonly CardSpec[] = [
   },
   // The first sleep, by day, tucked in or dug in (doc 18, `sleep`; T136). The paper is read.
   { id: 'sleep', when: { count: { stat: 'slept' }, atLeast: 1 }, sources: ['RAMON2004'] },
+  // The first dusk after a day in the glare of open sand (doc 18, `nightEyes`; T137). The paper is read.
+  { id: 'nightEyes', when: { count: { stat: 'glareDusk' }, atLeast: 1 }, sources: ['NICOL1982'] },
   {
     id: 'tailflip',
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },

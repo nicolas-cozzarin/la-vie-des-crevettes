@@ -632,7 +632,7 @@ From chapter 2. The cycle is in doc 02. Its effect on feelings:
 
 | Phase | Effect |
 |-------|--------|
-| Day | In the open, fear falls at half speed and the comfort target is 0.1 lower. Burrowed or under cover counts as sheltered as usual |
+| Day | In the open, fear falls at half speed and the comfort target is 0.1 lower. Burrowed or under cover counts as sheltered as usual. On open sand the edges of the view wash pale: glare (doc 18, `nightEyes`; T137) |
 | Dusk | Comfort target +0.05. Golden sand film is worth more |
 | Night | No change. Ambient threats are half as likely |
 | Dawn | The scripted fish pass in the story. Ambient threats twice as likely |

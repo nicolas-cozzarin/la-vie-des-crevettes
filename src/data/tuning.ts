@@ -364,6 +364,8 @@ export const FEAR = {
     netGrid: 0.15,
     /** An anemone's tentacles, brushed (doc 18, "One item apart: the sting"). */
     sting: 0.35,
+    /** A drifting leaf's shadow, the first time: enough to flinch (doc 18, `habit`; T133). */
+    leafShadow: 0.15,
   },
   cap: 0.6,
   cornered: 0.9,
@@ -379,6 +381,8 @@ export const FEAR = {
   freezeAfter: 1,
   /** While the stung antenna is rubbed and then held low, fear stays at least this (doc 18). */
   sore: 0.2,
+  /** Asleep, a fright worth less fear than this does not reach the shrimp (doc 18, `sleep`; T136). */
+  asleep: 0.15,
 };
 
 /**
@@ -436,6 +440,10 @@ export const COMFORT = {
   /** Thin water lowers the target, and leaving it gives comfort back at once (doc 18, `thinWater`). */
   breathless: 0.2,
   breatheEasy: 0.15,
+  /** Slept 20 s or more by day: the target is this much higher from dusk until dawn (T136). */
+  rested: 0.05,
+  /** Woken by a hunter by day and not slept 20 s: this much lower from dusk until dawn (T136). */
+  shortOfSleep: 0.05,
 };
 
 /** Curiosity, and how things are found. */
@@ -918,6 +926,55 @@ export const PLACE_NAME = {
 };
 
 /** "What shrimp do" (doc 18; T130): how often the notes look, and how close is beside and seen. Seconds, and BL. */
+/**
+ * Getting used to it (doc 18, `habit`; T133). The fear from a harmless kind
+ * is multiplied by `halve` for each time it has been met; the count falls by
+ * one every `forget` seconds. Under `unminded`, the shrimp does not react.
+ */
+export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
+
+/** Weighing it up (doc 18, `weigh`; T134): seconds hidden while very hungry that count. */
+export const WEIGH = { hidden: 20 };
+
+/**
+ * An engine far off (doc 18, `farEngine`; T135): once a life, `after` seconds
+ * into the day in a place that has it, a throb for `lasts` seconds. It adds
+ * `unease` fear, too little to flinch.
+ */
+export const FAR_ENGINE = { after: 30, lasts: 12, unease: 0.1 };
+
+/**
+ * Sleep (doc 18, `sleep`; T136): `after` seconds tucked in or dug in by day,
+ * nothing stirring and fear under `fear`, and the shrimp sleeps. Asleep for
+ * `rested` seconds in a day, it is rested that night; woken by a hunter
+ * and not, it is short of sleep that night. Asleep, the screen
+ * loses `dim` of its light; the sound is softened by `SOUND.mix.asleep`.
+ */
+export const SLEEP = { after: 5, fear: 0.1, rested: 20, dim: 0.15 };
+
+/** Glare (doc 18, `nightEyes`; T137): how strong the pale edges are, out on open sand by day. */
+export const GLARE = { edges: 0.8 };
+
+/**
+ * Leaves that fall from the mangrove and drift on the surface, their shadows
+ * sliding over the bed (doc 18, `habit`; T133). Seconds, and BL for sizes and
+ * speed. The first comes `first` seconds into the place, then one every
+ * `every`. Each starts `reach` upstream of the shrimp, aimed so its shadow
+ * passes within `aim` of it. The shadow lies `shadow` from the leaf, as
+ * under the floating leaves; it is over the shrimp within `over`.
+ */
+export const LEAVES = {
+  first: 45,
+  every: [50, 80] as [number, number],
+  speed: 0.9,
+  size: 1.3,
+  reach: 9,
+  aim: 0.3,
+  shadow: { x: 0.3, y: 0.4 },
+  over: 0.45,
+  alpha: 0.8,
+};
+
 export const NOTES = {
   every: 0.25,
   /** Grazing with another this close is grazing side by side. */
@@ -1000,6 +1057,14 @@ export const MOLT = {
   shellAlpha: 0.35,
   /** How see-through the soft body is. */
   softAlpha: 0.85,
+  /**
+   * Clumsy after the molt (doc 18, `unsteady`; T132): from the shell's coming
+   * off, the body sways as it moves until, having moved, it has stood `stand`
+   * seconds on the bed. Under `still` BL a second it is standing. The sway
+   * turns the body up to `turn` radians and shifts it up to `shift` BL to the
+   * side, `rate` times a second, at full speed; less when slower.
+   */
+  unsteady: { stand: 2, still: 0.15, turn: 0.14, shift: 0.05, rate: 1.3 },
 };
 
 /** The Drift, chapter 0 (doc 11, "Chapter 0. Drift"; doc 10, "The larva"). Pixels and seconds. */
@@ -1086,6 +1151,8 @@ export const SOUND = {
     hidden: 900,
     soft: { level: 0.5, bright: 1500 },
     frozenAmbience: 1.4,
+    /** Asleep (doc 18, `sleep`; T136): the music and the ambience at this share. */
+    asleep: 0.6,
   },
   /**
    * Each bus before its slider. Music sits about 6 dB under the effects and

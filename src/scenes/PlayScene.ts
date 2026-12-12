@@ -13,6 +13,12 @@ import { MOODS, type Mood } from '../core/feelings/mood';
 import type { FeelingsContext } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
 import type { MoltEvent } from '../core/molt/Molt';
+import { Unsteady } from '../core/molt/Unsteady';
+import { Habit } from '../core/feelings/habit';
+import { Weighing } from '../core/feelings/weigh';
+import { Sleep } from '../core/feelings/sleep';
+import { FarEngine } from '../core/world/farEngine';
+import { Glare } from '../core/world/glare';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
@@ -54,18 +60,22 @@ import {
   CAMERA,
   CREATURES,
   CURIOSITY,
+  CURRENT,
   DAY,
+  FAR_ENGINE,
+  FEAR,
   FEELINGS,
   FISH,
   FRAME,
   GRAZE,
   GREET,
   GUT,
+  HABIT,
   HIDE,
   HUNGER,
   LOSSES,
-  MOOD,
   MOLT,
+  MOOD,
   MOOD_SCREEN,
   MOTION,
   NOTES,
@@ -75,10 +85,11 @@ import {
   SAVE,
   SEA,
   SENSE,
+  SLEEP,
   SPAWN,
-  STORY,
-  CURRENT,
   STING,
+  STORY,
+  WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
 import { SandLid } from '../entities/SandLid';
@@ -95,6 +106,7 @@ import { keepLife } from '../systems/keep';
 import { Molting } from '../systems/Molting';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
+import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
 import { StoryTeller } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
@@ -275,6 +287,19 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private threats!: Threats;
   /** The player's molt (step 8), and how far the view has eased out with it. */
   private molting!: Molting;
+  /** Clumsy after the molt, until the balance is found again (doc 18, `unsteady`; T132). */
+  private unsteady!: Unsteady;
+  /** Leaves drifting overhead, and getting used to their shadows (doc 18, `habit`; T133). */
+  private leaves!: LeafShadows | null;
+  private habit!: Habit;
+  /** One need set against another, for the card "Weighing it up" (doc 18, `weigh`; T134). */
+  private weighing!: Weighing;
+  /** An engine far off, once a life by day, where the place has one (doc 18, `farEngine`; T135). */
+  private farEngine!: FarEngine | null;
+  /** Sleep by day, tucked in or dug in (doc 18, `sleep`; T136). */
+  private sleep!: Sleep;
+  /** Glare out on open sand by day (doc 18, `nightEyes`; T137). */
+  private glare!: Glare;
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -336,6 +361,17 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.flinchAway = null;
     this.shells = new ShedShells(this, area, this.bodyLengthPx);
     this.drifting = new DriftingFoods(this, area, this.bodyLengthPx);
+    this.unsteady = new Unsteady(MOLT.unsteady);
+    this.habit = new Habit(HABIT);
+    this.weighing = new Weighing(WEIGH);
+    this.sleep = new Sleep(SLEEP);
+    this.glare = new Glare();
+    this.farEngine = area.farEngine
+      ? new FarEngine(FAR_ENGINE, (this.life.stats.farEngine ?? 0) > 0)
+      : null;
+    this.leaves = area.leaves
+      ? new LeafShadows(this, { ...area, leaves: area.leaves }, this.bodyLengthPx)
+      : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     this.snow = area.snow ? new SeaSnow(this) : null;
     this.spawning = new Spawning(SPAWN);
@@ -586,6 +622,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       zones: [...this.zones.current],
       molt: this.molting.molt.stage,
       molts: this.life.molts,
+      unsteady: this.unsteady.active,
+      leaves: this.leaves?.count ?? 0,
+      farEngine: this.farEngine?.on === true,
+      asleep: this.sleep.asleep,
+      rested: this.feelings.has('rested'),
+      shortOfSleep: this.feelings.has('shortOfSleep'),
+      slept: this.sleep.slept,
+      glare: this.glare.on,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -636,13 +680,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
     // `?debug`: F9 cycles the forced mood, to look at each one. F10 calls
     // the bird at once. F8 brings the molt signal, and Shift and F8 a
-    // companion's, the nearest.
+    // companion's, the nearest. F6 sends a drifting leaf over the shrimp.
     const stopDebug = debugRequested()
       ? app.keyboard.onDebugKey((key) => {
           if (key === 'mood') this.cycleMood();
           else if (key === 'threat') this.threats.callThreat(this.motion.x, this.motion.y);
           else if (key === 'time') this.nextTime();
           else if (key === 'herMolt') this.shoal.moltNearest();
+          else if (key === 'leaf') this.leaves?.send(this.motion);
           else if (key === 'travellers') this.travellers?.now();
           else this.answerMolt(this.molting.signal());
         })
@@ -711,6 +756,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const axisNow = actions.axis();
     // No key held: in the gathering, the spawning comes of it (doc 12, `s5.spawn`).
     const anyKey = axisNow.x !== 0 || axisNow.y !== 0 || ACTIONS.some((one) => actions.isDown(one));
+    // A held Hide keeps the shrimp tucked in; any other key wakes it (doc 18, `sleep`).
+    const stirring =
+      axisNow.x !== 0 ||
+      axisNow.y !== 0 ||
+      ACTIONS.some((one) => one !== 'hide' && actions.isDown(one));
     this.stillFor = locked || anyKey ? 0 : this.stillFor + frame;
     // Stung: slower until the rubbing is done, and slow to go back to where it hurt (doc 18).
     const sting = locked
@@ -817,6 +867,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       const moved = this.motion.step(dt, { x: way.x, y: way.y, dart }, this.mover);
       this.drift(dt);
       this.stepMolt(dt);
+      this.stepUnsteady(dt);
+      this.stepLeaves(dt);
+      this.stepFarEngine(dt);
       if (moved.darted) {
         this.lastFlip = this.clock;
         this.feelings.stimulus('tailFlip');
@@ -842,6 +895,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.enterZones(frame);
     this.leaveBy();
     this.stepDay(frame);
+    this.stepSleep(frame, locked, stirring);
+    this.stepGlare();
     this.threats.enter(this.motion.x, this.motion.y);
     this.threats.draw(frame);
     this.loaded.update(frame, this.motion.x, this.motion.y);
@@ -873,6 +928,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       mood: this.feelings.mood,
       wary: this.feelings.has('wary'),
       startled: this.feelings.has('startled'),
+      asleep: this.sleep.asleep,
     });
     if (beats > 0) this.audio.heartbeat(this.pulse.beatsPerSecond);
     this.rig.update(frame, this.motion, this.feel(eating));
@@ -892,6 +948,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       target: this.feelings.mood === 'curious' ? this.pull.target : null,
       sensing: this.activity.name === 'sensing',
       shaded: this.threats.underGrid(this.motion.x, this.motion.y),
+      asleep: this.sleep.asleep,
+      glare: this.glare.on,
     });
     this.audio.update(frame, {
       mood: this.feelings.mood,
@@ -901,6 +959,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       frozen: this.feelings.has('frozen'),
       soft: this.feelings.has('soft'),
       dark: this.threats.cornered.darkness,
+      asleep: this.sleep.asleep,
       mode: this.motion.mode,
       speed: Math.hypot(this.motion.vx, this.motion.vy),
       activity: this.activity.name,
@@ -1002,6 +1061,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
   private get greetable(): OtherShrimp[] {
+    if (this.farEngine?.on === true) return [];
     return this.pond ? [...this.shoal.greetable, ...this.pond.greetable] : this.shoal.greetable;
   }
 
@@ -1065,6 +1125,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const food = this.activity.name === 'grazing' ? this.activity.food : null;
     if (food && eating) {
       if (!this.meal) {
+        const wary = this.feelings.has('wary');
+        if (this.weighing.mealBegins({ wary, tucked: this.activity.tucked })) {
+          this.keeper.count('ateWary');
+        }
         const first = this.discovery.add(`food.${food.kind}`);
         if (first) this.found(`food.${food.kind}`);
         if (first || food.kind === this.favourite) this.wiggleLeft = GRAZE.wiggle;
@@ -1355,6 +1419,102 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     }
   }
 
+  /**
+   * Clumsy after the molt (doc 18, `unsteady`; T132): once it has moved, two
+   * seconds standing on the bed and the shrimp has its balance again. The
+   * journal counts it, which brings the card "A grain of sand".
+   */
+  private stepUnsteady(dt: number): void {
+    const { vx, vy, mode } = this.motion;
+    const moving = Math.hypot(vx, vy) > MOLT.unsteady.still * this.bodyLengthPx;
+    const swimming = mode === 'swim' || mode === 'glide' || mode === 'dart';
+    if (this.unsteady.step(dt, { moving, onBed: !swimming && this.motion.bed > 0 })) {
+      this.keeper.count('afterMolt');
+    }
+  }
+
+  /**
+   * An engine far off (doc 18, `farEngine`; T135). Nothing is seen. While it
+   * lasts no shrimp greets, the player neither; a little unease, no flinch.
+   */
+  private stepFarEngine(dt: number): void {
+    const event = this.farEngine?.step(dt, this.day?.phase === 'day') ?? null;
+    if (event === 'start') {
+      this.keeper.count('farEngine');
+      this.feelings.stimulus('engine', FAR_ENGINE.unease);
+      this.audio.farEngine();
+    }
+    this.shoal.hushed = this.farEngine?.on === true;
+  }
+
+  /**
+   * Sleep (doc 18, `sleep`; T136). By day, tucked in or dug in with nothing
+   * else under way, no key but Hide and fear low, the shrimp sleeps after 5 s.
+   * Small frights do not reach it. A key wakes it, and a hunter's presence
+   * wakes it with a start.
+   */
+  private stepSleep(frame: number, locked: boolean, stirring: boolean): void {
+    const stage = this.threats.director.stage;
+    const event = this.sleep.step(frame, {
+      tucked: this.activity.tucked && !locked && this.molting.molt.stage === 'none',
+      day: this.day?.phase === 'day',
+      stirring,
+      fear: this.feelings.values.fear,
+      threat: stage === 'presence' || stage === 'chase' || stage === 'cornered',
+      pace: this.restingToDusk ? REST.speed : 1,
+    });
+    if (!event) return;
+    this.feelings.setAsleep(this.sleep.asleep);
+    if (event === 'fell') {
+      this.keeper.count('slept');
+      this.notes.did(['sleep']);
+    } else if (event === 'roused') {
+      this.feelings.stimulus('startle');
+    }
+  }
+
+  /**
+   * Glare (doc 18, `nightEyes`; T137): by day, out on open sand, not tucked
+   * in and not by cover, the edges of the view wash pale. Burrowing, hiding,
+   * cover and dusk end it.
+   */
+  private stepGlare(): void {
+    const { x, y } = this.motion;
+    const open =
+      this.area.sand === true &&
+      !this.activity.tucked &&
+      !this.activity.canHide(x, y, this.loaded.covers);
+    this.glare.step({ day: this.day?.phase === 'day', open });
+  }
+
+  /**
+   * A drifting leaf's shadow passing over (doc 18, `habit`; T133). Out in the
+   * open, with no threat and no molt under way, it startles the first time and
+   * less each time after; by the fourth in a few minutes it is not minded at
+   * all, which the journal counts. Under cover it passes unnoticed.
+   */
+  private stepLeaves(dt: number): void {
+    this.habit.step(dt);
+    const hungry = { tucked: this.activity.tucked, veryHungry: this.feelings.has('veryHungry') };
+    if (this.weighing.step(dt, hungry)) this.keeper.count('hidHungry');
+    if (!this.leaves) return;
+    const over = this.leaves.step(dt, this.motion);
+    for (let index = 0; index < over; index++) {
+      const noticed =
+        !this.activity.tucked &&
+        this.threats.director.stage === 'idle' &&
+        !this.molting.molt.guarded;
+      if (!noticed) continue;
+      const share = this.habit.meet('leafShadow');
+      if (FEAR.gains.leafShadow * share >= HABIT.unminded) {
+        this.feelings.stimulus('leafShadow', share);
+      } else {
+        this.keeper.count('usedTo');
+        this.notes.did(['stopMinding']);
+      }
+    }
+  }
+
   /** What each phase of the molt does to the feelings, the story and the body. */
   private answerMolt(events: readonly MoltEvent[]): void {
     for (const event of events) {
@@ -1375,7 +1535,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         const cover = this.activity.cover;
         if (cover) this.activity.tuckInto(cover, { x: this.motion.x, y: this.motion.y });
       }
-      if (phase === 'soft') this.feelings.setSoft(MOLT.soft);
+      if (phase === 'soft') {
+        this.feelings.setSoft(MOLT.soft);
+        this.unsteady.begin();
+      }
       if (phase === 'hardened') this.feelings.hungerUp(MOLT.hunger);
       if (phase !== 'none' && phase !== 'hardened') {
         this.bus.emit('molt:phase', { who: PLAYER, phase });
@@ -1561,6 +1724,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       phase === 'night' ? effects.nightThreats : phase === 'dawn' ? effects.dawnThreats : 1;
     for (const one of begun) {
       this.bus.emit('day:phase', { phase: one });
+      // Slept enough by day, or woken by a hunter and not: until dawn (doc 18, `sleep`).
+      this.sleep.phase(one);
+      this.feelings.setNight(this.sleep.rested, this.sleep.shortOfSleep);
+      // The first dusk after a day in the glare brings "The first dusk" (doc 18, `nightEyes`).
+      if (this.glare.phase(one)) this.keeper.count('glareDusk');
       this.teller?.dayPhase(one, this.activity.tucked);
       // At dawn in the story, the fish comes in from the pass.
       if (one === 'dawn' && this.teller?.wantsDawnFish) this.callDawnFish();
@@ -1747,6 +1915,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
       arch: this.molting.molt.arch,
       scratch: this.molting.molt.scratching,
+      unsteady: this.unsteady.active,
       downstream: has('inCurrent') ? this.downstream() : null,
       breathless: has('breathless'),
       rubbing: this.stung.rubbing(this.steering) ? this.stung.side : null,

@@ -27,6 +27,19 @@ export interface PlayerSnapshot {
   /** Where a molt is, and how many molts this life has had. */
   molt: string;
   molts: number;
+  /** Swaying after a molt, until it has stood 2 s (doc 18, `unsteady`; T132). */
+  unsteady: boolean;
+  /** Leaves drifting overhead now (doc 18, `habit`; T133). */
+  leaves: number;
+  /** An engine is heard far off now (doc 18, `farEngine`; T135). */
+  farEngine: boolean;
+  /** Asleep now; rested, or short of sleep, from a day's sleep; seconds asleep since dusk (T136). */
+  asleep: boolean;
+  rested: boolean;
+  shortOfSleep: boolean;
+  /** Out on open sand by day: the view's edges wash pale (doc 18, `nightEyes`; T137). */
+  glare: boolean;
+  slept: number;
   /** The story steps done in this life. */
   steps: string[];
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */

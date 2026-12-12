@@ -213,6 +213,45 @@ test.describe('burrowing and resting', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.activity !== 'resting');
     expect(errors).toEqual([]);
   });
+
+  test('dug in by day and still, it falls asleep; a key wakes it, a hunter wakes it with a start (T136)', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    // Hide is held to stay dug in: it does not count as a key.
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === true, null, {
+      timeout: 60_000,
+    });
+    expect(await page.evaluate(() => window.__lvdc?.feelings()?.conditions)).toContain('asleep');
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.slept).toBe(1);
+    expect(progress?.stats['did.sleep']).toBe(1);
+    expect(progress?.cards).toContain('sleep');
+    // The heart slows toward 0.6 beats a second.
+    await page.waitForFunction(() => (window.__lvdc?.player()?.pulse ?? 9) < 0.8);
+    // Any other key wakes it at once.
+    await page.keyboard.down('KeyD');
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === false);
+    await page.keyboard.up('KeyD');
+    // Back in the sand and still, it sleeps again; the fish's presence wakes it with a start.
+    await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === true, null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.press('F10');
+    await page.waitForFunction(() => window.__lvdc?.threat()?.stage === 'presence', null, {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === false);
+    expect(
+      (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
+    ).toBeGreaterThan(0.1);
+    await page.keyboard.up('ShiftLeft');
+    expect(errors).toEqual([]);
+  });
 });
 
 const threat = (page: Page) => page.evaluate(() => window.__lvdc?.threat() ?? null);
@@ -639,6 +678,57 @@ test.describe('the sting', () => {
     expect(
       (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
     ).toBeGreaterThanOrEqual(0.2 - 1e-6);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('glare', () => {
+  test('by day the open sand glares until the shrimp digs in; the first dusk after brings a card (T137)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    expect((await day(page))?.phase).toBe('day');
+    await page.waitForFunction(() => window.__lvdc?.player()?.glare === true);
+    // Dug in, out of the light.
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.glare).toBe(false);
+    await page.keyboard.up('ShiftLeft');
+    // F7: dusk. The view opens, and the card comes.
+    await page.keyboard.press('F7');
+    await page.waitForFunction(() => window.__lvdc?.day()?.phase === 'dusk');
+    await page.waitForFunction(() => window.__lvdc?.player()?.glare === false);
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.glareDusk).toBe(1);
+    expect(progress?.cards).toContain('nightEyes');
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('an engine far off', () => {
+  test('once by day an engine is heard far off: while it lasts no one greets, then the card (T135)', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&debug');
+    expect((await day(page))?.phase).toBe('day');
+    // 30 s into the day, 12 s of throb.
+    await page.waitForFunction(() => window.__lvdc?.player()?.farEngine === true, null, {
+      timeout: 120_000,
+    });
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.farEngine).toBe(1);
+    expect(progress?.cards).toContain('noise');
+    // No one may be greeted while it lasts.
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.prompt).not.toBe('prompt.greet');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farEngine === false, null, {
+      timeout: 40_000,
+    });
+    // Once a life: it does not come again.
+    expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.farEngine).toBe(1);
     expect(errors).toEqual([]);
   });
 });

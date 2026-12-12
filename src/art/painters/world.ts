@@ -297,6 +297,28 @@ const vignette: Painter = {
   },
 };
 
+/**
+ * Glare (doc 18, `nightEyes`; T137): the edges washed pale, in the colour of
+ * sunlit sand, reaching further in than the usual edges.
+ */
+const glare: Painter = {
+  width: 480,
+  height: 270,
+  paint(ctx, width, height) {
+    ctx.save();
+    ctx.translate(width / 2, height / 2);
+    ctx.scale(width / height, 1);
+    const reach = height * 0.62;
+    const fill = ctx.createRadialGradient(0, 0, reach * 0.3, 0, 0, reach);
+    fill.addColorStop(0, 'rgba(243,238,219,0)');
+    fill.addColorStop(0.55, 'rgba(243,238,219,0.3)');
+    fill.addColorStop(1, 'rgba(243,238,219,0.85)');
+    ctx.fillStyle = fill;
+    ctx.fillRect(-height, -height, height * 2, height * 2);
+    ctx.restore();
+  },
+};
+
 /** Paper grain, laid over the whole picture. */
 const grain: Painter = {
   width: 256,
@@ -324,5 +346,6 @@ export const worldPainters: Record<string, Painter> = {
   pebble,
   'shadow.soft': softShadow,
   'fx.vignette': vignette,
+  'fx.glare': glare,
   'fx.grain': grain,
 };

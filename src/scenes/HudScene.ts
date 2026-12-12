@@ -48,6 +48,8 @@ export class HudScene extends Phaser.Scene {
   private movedFor = 0;
   private hintClock = 0;
   private edges!: Phaser.GameObjects.Image;
+  /** Glare's pale edges (doc 18, `nightEyes`; T137). */
+  private glareEdges!: Phaser.GameObjects.Image;
   private fearEdges: Phaser.GameObjects.Image[] = [];
   private word!: Phaser.GameObjects.Text;
   private wordPlate!: Phaser.GameObjects.Graphics;
@@ -93,6 +95,11 @@ export class HudScene extends Phaser.Scene {
     this.edges = this.add
       .image(centerX, centerY, ensureTexture(this, 'fx.vignette'))
       .setDisplaySize(GAME_WIDTH, GAME_HEIGHT);
+    // Glare pales the edges, in the colour of sunlit sand (T137).
+    this.glareEdges = this.add
+      .image(centerX, centerY, ensureTexture(this, 'fx.glare'))
+      .setDisplaySize(GAME_WIDTH, GAME_HEIGHT)
+      .setAlpha(0);
     // Fear darkens the edges: the same picture twice more, in near black.
     // Both cover the whole screen, since a smaller one would show its border.
     this.fearEdges = [0, 1].map(() =>
@@ -195,9 +202,10 @@ export class HudScene extends Phaser.Scene {
    * reaching about a third into the picture. `lighter` takes some of the
    * usual edges away.
    */
-  setEdges(dark: number, lighter: number): void {
+  setEdges(dark: number, lighter: number, glare = 0): void {
     if (!this.ready) return;
-    this.edges.setAlpha(1 - lighter);
+    this.edges.setAlpha((1 - lighter) * (1 - glare));
+    this.glareEdges.setAlpha(glare);
     for (const image of this.fearEdges) image.setAlpha(dark);
   }
 

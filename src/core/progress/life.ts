@@ -52,6 +52,7 @@ export const ONE_LIFE = [
   'led.',
   'chases.',
   'cleanRun.',
+  'farEngine',
 ];
 
 /**

@@ -21,6 +21,7 @@ export const NOTE_IDS = [
   'molt',
   'hideSoft',
   'burrow',
+  'sleep',
   'freeze',
   'hide',
   'startle',

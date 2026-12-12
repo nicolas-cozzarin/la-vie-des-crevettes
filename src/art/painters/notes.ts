@@ -164,6 +164,27 @@ const FIGURES: Record<NoteId, Mark> = {
       pen.dot(x, y, 0.018);
     }
   },
+  // Asleep by day on the sand, the antennae laid back past the tail.
+  sleep: (pen) => {
+    pen.arc(0.6, -0.6, 0.11, 0, TAU, 0.8);
+    for (let index = 0; index < 8; index++) {
+      const angle = (index / 8) * TAU;
+      const from = pt(0.6 + Math.cos(angle) * 0.17, -0.6 + Math.sin(angle) * 0.17);
+      const to = pt(0.6 + Math.cos(angle) * 0.25, -0.6 + Math.sin(angle) * 0.25);
+      pen.line([from, to], 0.5);
+    }
+    pen.shrimp(0.05, 0.08, 0.9, 0, WASH.life, false);
+    pen.antennae(0.46, 0.08, 1.15, Math.PI, 0.12);
+    bed(pen, 0.3);
+    for (const [x, y] of [
+      [-0.55, 0.5],
+      [-0.2, 0.58],
+      [0.2, 0.48],
+      [0.55, 0.56],
+    ] as const) {
+      pen.dot(x, y, 0.018);
+    }
+  },
   // Still as a stone.
   freeze: (pen) => {
     pen.shrimp(0, 0.08, 0.95, UP, WASH.escape);

@@ -278,6 +278,7 @@ From doc 07, with ids for the code.
 | `card.wary` | Still wary | Leaving cover while wary after a chase |
 | `card.habit` | Getting used to it | The first leaf shadow not minded (doc 18, `habit`; T133) |
 | `card.weigh` | Weighing it up | The first meal begun out of cover while wary, or 20 s hidden while very hungry (doc 18, `weigh`; T134) |
+| `card.sleep` | The first sleep | The first time the shrimp falls asleep by day (doc 18, `sleep`; T136) |
 | `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
 | `card.molt` | A new shell | First molt |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |

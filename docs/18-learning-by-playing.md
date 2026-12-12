@@ -211,7 +211,7 @@ A list of behaviours drawn up by watching animals is called an ethogram, and it 
 
 The entries are the game's behaviours under their plain names, so the list costs no new rule. An achievement, "Field notes", is earned when every entry is inked.
 
-**Built** (T130) with the twenty-two entries the game has. Sweep the long antennae, taste underfoot, keep still and feel, sleep, stop minding what is harmless, give way and follow at sea join the page when their items above are built. Stop minding what is harmless joined with `habit` (T133). How each entry is seen in play is in doc 09, T130.
+**Built** (T130) with the twenty-two entries the game has. Sweep the long antennae, taste underfoot, keep still and feel, sleep, stop minding what is harmless, give way and follow at sea join the page when their items above are built. Stop minding what is harmless joined with `habit` (T133), and sleep with `sleep` (T136), as "Sleep by day", in "Looking after the body". How each entry is seen in play is in doc 09, T130.
 
 ### Questions
 

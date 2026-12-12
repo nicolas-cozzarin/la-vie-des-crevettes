@@ -33,6 +33,10 @@ export interface PlayerSnapshot {
   leaves: number;
   /** An engine is heard far off now (doc 18, `farEngine`; T135). */
   farEngine: boolean;
+  /** Asleep now; rested from a day's sleep; seconds asleep since dusk (doc 18, `sleep`; T136). */
+  asleep: boolean;
+  rested: boolean;
+  slept: number;
   /** The story steps done in this life. */
   steps: string[];
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */

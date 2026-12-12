@@ -213,6 +213,45 @@ test.describe('burrowing and resting', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.activity !== 'resting');
     expect(errors).toEqual([]);
   });
+
+  test('dug in by day and still, it falls asleep; a key wakes it, a hunter wakes it with a start (T136)', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    // Hide is held to stay dug in: it does not count as a key.
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === true, null, {
+      timeout: 60_000,
+    });
+    expect(await page.evaluate(() => window.__lvdc?.feelings()?.conditions)).toContain('asleep');
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.slept).toBe(1);
+    expect(progress?.stats['did.sleep']).toBe(1);
+    expect(progress?.cards).toContain('sleep');
+    // The heart slows toward 0.6 beats a second.
+    await page.waitForFunction(() => (window.__lvdc?.player()?.pulse ?? 9) < 0.8);
+    // Any other key wakes it at once.
+    await page.keyboard.down('KeyD');
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === false);
+    await page.keyboard.up('KeyD');
+    // Back in the sand and still, it sleeps again; the fish's presence wakes it with a start.
+    await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === true, null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.press('F10');
+    await page.waitForFunction(() => window.__lvdc?.threat()?.stage === 'presence', null, {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === false);
+    expect(
+      (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
+    ).toBeGreaterThan(0.1);
+    await page.keyboard.up('ShiftLeft');
+    expect(errors).toEqual([]);
+  });
 });
 
 const threat = (page: Page) => page.evaluate(() => window.__lvdc?.threat() ?? null);

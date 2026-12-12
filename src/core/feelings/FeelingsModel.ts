@@ -106,6 +106,18 @@ export class FeelingsModel {
     else this.conditions.delete('premolt');
   }
 
+  /** Asleep (T136): small frights do not reach the shrimp. Set by `Sleep`, outside. */
+  setAsleep(on: boolean): void {
+    if (on) this.conditions.add('asleep');
+    else this.conditions.delete('asleep');
+  }
+
+  /** Rested from a day's sleep (T136): from dusk until dawn, comfort's target is a little higher. */
+  setRested(on: boolean): void {
+    if (on) this.conditions.add('rested');
+    else this.conditions.delete('rested');
+  }
+
   /** The first seconds of the Drift: the larva lives on its yolk and hunger waits. */
   setYolk(on: boolean): void {
     this.yolk = on;
@@ -172,6 +184,8 @@ export class FeelingsModel {
     const t = this.tuning.fear;
     const added = Math.min(t.cap, raw * this.sensitivity);
     if (added <= 0) return;
+    // Asleep, a small fright does not get through (doc 18, `sleep`).
+    if (this.conditions.has('asleep') && added < t.asleep) return;
     this.feelings.fear = clamp(this.feelings.fear + added);
     if (added >= t.startleGain) this.startledLeft = t.startleTime;
   }
@@ -280,7 +294,8 @@ export class FeelingsModel {
         t.sheltered * sheltered +
         t.company * f.company +
         t.settled * settled +
-        light -
+        light +
+        (this.conditions.has('rested') ? t.rested : 0) -
         t.fear * f.fear -
         (context.breathless === true ? t.breathless : 0),
     );

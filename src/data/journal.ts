@@ -44,6 +44,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   HUNER1991: 'read',
   WINE1975: 'read',
   FILICIOTTO2016: 'read',
+  RAMON2004: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -110,6 +111,8 @@ const CARD_SPECS: readonly CardSpec[] = [
     },
     sources: ['ELWOOD2009'],
   },
+  // The first sleep, by day, tucked in or dug in (doc 18, `sleep`; T136). The paper is read.
+  { id: 'sleep', when: { count: { stat: 'slept' }, atLeast: 1 }, sources: ['RAMON2004'] },
   {
     id: 'tailflip',
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },

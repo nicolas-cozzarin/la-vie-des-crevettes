@@ -381,6 +381,8 @@ export const FEAR = {
   freezeAfter: 1,
   /** While the stung antenna is rubbed and then held low, fear stays at least this (doc 18). */
   sore: 0.2,
+  /** Asleep, a fright worth less fear than this does not reach the shrimp (doc 18, `sleep`; T136). */
+  asleep: 0.15,
 };
 
 /**
@@ -438,6 +440,8 @@ export const COMFORT = {
   /** Thin water lowers the target, and leaving it gives comfort back at once (doc 18, `thinWater`). */
   breathless: 0.2,
   breatheEasy: 0.15,
+  /** Slept 20 s or more by day: the target is this much higher from dusk until dawn (T136). */
+  rested: 0.05,
 };
 
 /** Curiosity, and how things are found. */
@@ -938,6 +942,14 @@ export const WEIGH = { hidden: 20 };
 export const FAR_ENGINE = { after: 30, lasts: 12, unease: 0.1 };
 
 /**
+ * Sleep (doc 18, `sleep`; T136): `after` seconds tucked in or dug in by day,
+ * nothing stirring and fear under `fear`, and the shrimp sleeps. Asleep for
+ * `rested` seconds in a day, it is rested that night. Asleep, the screen
+ * loses `dim` of its light; the sound is softened by `SOUND.mix.asleep`.
+ */
+export const SLEEP = { after: 5, fear: 0.1, rested: 20, dim: 0.15 };
+
+/**
  * Leaves that fall from the mangrove and drift on the surface, their shadows
  * sliding over the bed (doc 18, `habit`; T133). Seconds, and BL for sizes and
  * speed. The first comes `first` seconds into the place, then one every
@@ -1133,6 +1145,8 @@ export const SOUND = {
     hidden: 900,
     soft: { level: 0.5, bright: 1500 },
     frozenAmbience: 1.4,
+    /** Asleep (doc 18, `sleep`; T136): the music and the ambience at this share. */
+    asleep: 0.6,
   },
   /**
    * Each bus before its slider. Music sits about 6 dB under the effects and

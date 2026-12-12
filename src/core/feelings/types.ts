@@ -31,6 +31,10 @@ export const CONDITIONS = [
   'inCurrent',
   /** In thin water: the shell's sides flutter and it will not eat (doc 18, `thinWater`; T126). */
   'breathless',
+  /** Asleep, by day, tucked in or dug in (doc 18, `sleep`; T136). Small frights do not reach it. */
+  'asleep',
+  /** Slept enough the day before: from dusk until dawn, a little more at ease (T136). */
+  'rested',
 ] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -185,6 +189,8 @@ export interface FearTuning {
   freezeAfter: number;
   /** While the stung antenna is rubbed and then held low, fear stays at least this. */
   sore: number;
+  /** Asleep, a fright that would add less fear than this does not reach the shrimp (T136). */
+  asleep: number;
 }
 
 export interface ComfortTuning {
@@ -201,6 +207,8 @@ export interface ComfortTuning {
   breathless: number;
   /** Given at once on leaving thin water. */
   breatheEasy: number;
+  /** Added to the target while rested, from dusk until dawn (doc 18, `sleep`; T136). */
+  rested: number;
 }
 
 export interface RiseFall {

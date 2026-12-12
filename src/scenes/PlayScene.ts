@@ -16,6 +16,7 @@ import type { MoltEvent } from '../core/molt/Molt';
 import { Unsteady } from '../core/molt/Unsteady';
 import { Habit } from '../core/feelings/habit';
 import { Weighing } from '../core/feelings/weigh';
+import { Sleep } from '../core/feelings/sleep';
 import { FarEngine } from '../core/world/farEngine';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
@@ -83,6 +84,7 @@ import {
   SAVE,
   SEA,
   SENSE,
+  SLEEP,
   SPAWN,
   STING,
   STORY,
@@ -293,6 +295,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private weighing!: Weighing;
   /** An engine far off, once a life by day, where the place has one (doc 18, `farEngine`; T135). */
   private farEngine!: FarEngine | null;
+  /** Sleep by day, tucked in or dug in (doc 18, `sleep`; T136). */
+  private sleep!: Sleep;
   private viewScale = 1;
   private viewFrom = 1;
 
@@ -357,6 +361,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.unsteady = new Unsteady(MOLT.unsteady);
     this.habit = new Habit(HABIT);
     this.weighing = new Weighing(WEIGH);
+    this.sleep = new Sleep(SLEEP);
     this.farEngine = area.farEngine
       ? new FarEngine(FAR_ENGINE, (this.life.stats.farEngine ?? 0) > 0)
       : null;
@@ -616,6 +621,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       unsteady: this.unsteady.active,
       leaves: this.leaves?.count ?? 0,
       farEngine: this.farEngine?.on === true,
+      asleep: this.sleep.asleep,
+      rested: this.feelings.has('rested'),
+      slept: this.sleep.slept,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -742,6 +750,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const axisNow = actions.axis();
     // No key held: in the gathering, the spawning comes of it (doc 12, `s5.spawn`).
     const anyKey = axisNow.x !== 0 || axisNow.y !== 0 || ACTIONS.some((one) => actions.isDown(one));
+    // A held Hide keeps the shrimp tucked in; any other key wakes it (doc 18, `sleep`).
+    const stirring =
+      axisNow.x !== 0 ||
+      axisNow.y !== 0 ||
+      ACTIONS.some((one) => one !== 'hide' && actions.isDown(one));
     this.stillFor = locked || anyKey ? 0 : this.stillFor + frame;
     // Stung: slower until the rubbing is done, and slow to go back to where it hurt (doc 18).
     const sting = locked
@@ -876,6 +889,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.enterZones(frame);
     this.leaveBy();
     this.stepDay(frame);
+    this.stepSleep(frame, locked, stirring);
     this.threats.enter(this.motion.x, this.motion.y);
     this.threats.draw(frame);
     this.loaded.update(frame, this.motion.x, this.motion.y);
@@ -907,6 +921,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       mood: this.feelings.mood,
       wary: this.feelings.has('wary'),
       startled: this.feelings.has('startled'),
+      asleep: this.sleep.asleep,
     });
     if (beats > 0) this.audio.heartbeat(this.pulse.beatsPerSecond);
     this.rig.update(frame, this.motion, this.feel(eating));
@@ -926,6 +941,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       target: this.feelings.mood === 'curious' ? this.pull.target : null,
       sensing: this.activity.name === 'sensing',
       shaded: this.threats.underGrid(this.motion.x, this.motion.y),
+      asleep: this.sleep.asleep,
     });
     this.audio.update(frame, {
       mood: this.feelings.mood,
@@ -935,6 +951,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       frozen: this.feelings.has('frozen'),
       soft: this.feelings.has('soft'),
       dark: this.threats.cornered.darkness,
+      asleep: this.sleep.asleep,
       mode: this.motion.mode,
       speed: Math.hypot(this.motion.vx, this.motion.vy),
       activity: this.activity.name,
@@ -1409,12 +1426,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /**
-   * A drifting leaf's shadow passing over (doc 18, `habit`; T133). Out in the
-   * open, with no threat and no molt under way, it startles the first time and
-   * less each time after; by the fourth in a few minutes it is not minded at
-   * all, which the journal counts. Under cover it passes unnoticed.
-   */
-  /**
    * An engine far off (doc 18, `farEngine`; T135). Nothing is seen. While it
    * lasts no shrimp greets, the player neither; a little unease, no flinch.
    */
@@ -1428,6 +1439,38 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.shoal.hushed = this.farEngine?.on === true;
   }
 
+  /**
+   * Sleep (doc 18, `sleep`; T136). By day, tucked in or dug in with nothing
+   * else under way, no key but Hide and fear low, the shrimp sleeps after 5 s.
+   * Small frights do not reach it. A key wakes it, and a hunter's presence
+   * wakes it with a start.
+   */
+  private stepSleep(frame: number, locked: boolean, stirring: boolean): void {
+    const stage = this.threats.director.stage;
+    const event = this.sleep.step(frame, {
+      tucked: this.activity.tucked && !locked && this.molting.molt.stage === 'none',
+      day: this.day?.phase === 'day',
+      stirring,
+      fear: this.feelings.values.fear,
+      threat: stage === 'presence' || stage === 'chase' || stage === 'cornered',
+      pace: this.restingToDusk ? REST.speed : 1,
+    });
+    if (!event) return;
+    this.feelings.setAsleep(this.sleep.asleep);
+    if (event === 'fell') {
+      this.keeper.count('slept');
+      this.notes.did(['sleep']);
+    } else if (event === 'roused') {
+      this.feelings.stimulus('startle');
+    }
+  }
+
+  /**
+   * A drifting leaf's shadow passing over (doc 18, `habit`; T133). Out in the
+   * open, with no threat and no molt under way, it startles the first time and
+   * less each time after; by the fourth in a few minutes it is not minded at
+   * all, which the journal counts. Under cover it passes unnoticed.
+   */
   private stepLeaves(dt: number): void {
     this.habit.step(dt);
     const hungry = { tucked: this.activity.tucked, veryHungry: this.feelings.has('veryHungry') };
@@ -1659,6 +1702,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       phase === 'night' ? effects.nightThreats : phase === 'dawn' ? effects.dawnThreats : 1;
     for (const one of begun) {
       this.bus.emit('day:phase', { phase: one });
+      // Slept enough by day: rested from dusk until dawn (doc 18, `sleep`).
+      this.sleep.phase(one);
+      this.feelings.setRested(this.sleep.rested);
       this.teller?.dayPhase(one, this.activity.tucked);
       // At dawn in the story, the fish comes in from the pass.
       if (one === 'dawn' && this.teller?.wantsDawnFish) this.callDawnFish();

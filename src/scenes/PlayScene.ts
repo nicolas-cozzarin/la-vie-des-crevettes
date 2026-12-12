@@ -623,6 +623,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       farEngine: this.farEngine?.on === true,
       asleep: this.sleep.asleep,
       rested: this.feelings.has('rested'),
+      shortOfSleep: this.feelings.has('shortOfSleep'),
       slept: this.sleep.slept,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
@@ -1702,9 +1703,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       phase === 'night' ? effects.nightThreats : phase === 'dawn' ? effects.dawnThreats : 1;
     for (const one of begun) {
       this.bus.emit('day:phase', { phase: one });
-      // Slept enough by day: rested from dusk until dawn (doc 18, `sleep`).
+      // Slept enough by day, or woken by a hunter and not: until dawn (doc 18, `sleep`).
       this.sleep.phase(one);
-      this.feelings.setRested(this.sleep.rested);
+      this.feelings.setNight(this.sleep.rested, this.sleep.shortOfSleep);
       this.teller?.dayPhase(one, this.activity.tucked);
       // At dawn in the story, the fish comes in from the pass.
       if (one === 'dawn' && this.teller?.wantsDawnFish) this.callDawnFish();

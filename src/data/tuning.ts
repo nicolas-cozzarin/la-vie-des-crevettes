@@ -442,6 +442,8 @@ export const COMFORT = {
   breatheEasy: 0.15,
   /** Slept 20 s or more by day: the target is this much higher from dusk until dawn (T136). */
   rested: 0.05,
+  /** Woken by a hunter by day and not slept 20 s: this much lower from dusk until dawn (T136). */
+  shortOfSleep: 0.05,
 };
 
 /** Curiosity, and how things are found. */
@@ -944,7 +946,8 @@ export const FAR_ENGINE = { after: 30, lasts: 12, unease: 0.1 };
 /**
  * Sleep (doc 18, `sleep`; T136): `after` seconds tucked in or dug in by day,
  * nothing stirring and fear under `fear`, and the shrimp sleeps. Asleep for
- * `rested` seconds in a day, it is rested that night. Asleep, the screen
+ * `rested` seconds in a day, it is rested that night; woken by a hunter
+ * and not, it is short of sleep that night. Asleep, the screen
  * loses `dim` of its light; the sound is softened by `SOUND.mix.asleep`.
  */
 export const SLEEP = { after: 5, fear: 0.1, rested: 20, dim: 0.15 };

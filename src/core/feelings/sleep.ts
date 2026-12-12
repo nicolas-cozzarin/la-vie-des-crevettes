@@ -33,7 +33,8 @@ export type SleepEvent = 'fell' | 'woke' | 'roused';
  * stirring and fear low, the shrimp falls asleep after a few seconds. A key
  * wakes it at once, and so does a fear that gets through; a hunter's
  * presence wakes it with a start. One that slept long enough in a day is
- * rested from dusk until dawn. What sleep does to fear, comfort, the body,
+ * rested from dusk until dawn; one a hunter woke, that did not, is short of
+ * sleep until dawn. What sleep does to fear, comfort, the body,
  * the screen and the sound is for the others to read from `asleep` and
  * `rested`.
  */
@@ -42,7 +43,10 @@ export class Sleep {
   private sleeping = false;
   /** Seconds asleep since the last dusk, at the pace of the day. */
   private sleptToday = 0;
+  /** Woken by a hunter since the last dusk. */
+  private rousedToday = false;
   private restedNow = false;
+  private shortNow = false;
 
   constructor(private readonly tuning: SleepTuning) {}
 
@@ -53,6 +57,11 @@ export class Sleep {
   /** Slept enough by day: from dusk until dawn. */
   get rested(): boolean {
     return this.restedNow;
+  }
+
+  /** Woken by a hunter and not slept enough after: from dusk until dawn. */
+  get shortOfSleep(): boolean {
+    return this.shortNow;
   }
 
   /** Seconds asleep since the last dusk. */
@@ -78,17 +87,25 @@ export class Sleep {
     return 'fell';
   }
 
-  /** A new phase of the day. At dusk, rested if it slept enough; at dawn, the night is over. */
+  /**
+   * A new phase of the day. At dusk, rested if it slept enough; short of
+   * sleep if a hunter woke it and it did not; neither if it never slept.
+   * At dawn, the night is over.
+   */
   phase(phase: DayPhase): void {
     if (phase === 'dusk') {
       this.restedNow = this.sleptToday >= this.tuning.rested;
+      this.shortNow = !this.restedNow && this.rousedToday;
       this.sleptToday = 0;
+      this.rousedToday = false;
     } else if (phase === 'dawn') {
       this.restedNow = false;
+      this.shortNow = false;
     }
   }
 
   private end(event: 'woke' | 'roused'): SleepEvent {
+    if (event === 'roused') this.rousedToday = true;
     this.sleeping = false;
     this.calmFor = 0;
     return event;

@@ -106,7 +106,41 @@ describe('sleep (doc 18, `sleep`; T136)', () => {
     run(sleep, 19);
     sleep.phase('dusk');
     expect(sleep.rested).toBe(false);
+    expect(sleep.shortOfSleep).toBe(false);
     expect(sleep.slept).toBe(0);
+  });
+
+  it('woken by a hunter and not slept 20 s after, the shrimp is short of sleep that night', () => {
+    const sleep = new Sleep(SLEEP);
+    run(sleep, 6);
+    sleep.step(0.5, { ...SETTLED, threat: true });
+    run(sleep, 10);
+    sleep.phase('dusk');
+    expect(sleep.rested).toBe(false);
+    expect(sleep.shortOfSleep).toBe(true);
+    sleep.phase('night');
+    expect(sleep.shortOfSleep).toBe(true);
+    sleep.phase('dawn');
+    expect(sleep.shortOfSleep).toBe(false);
+  });
+
+  it('woken by a hunter but asleep 20 s that day, it is rested, not short of sleep', () => {
+    const sleep = new Sleep(SLEEP);
+    run(sleep, 6);
+    sleep.step(0.5, { ...SETTLED, threat: true });
+    run(sleep, 5);
+    run(sleep, 20);
+    sleep.phase('dusk');
+    expect(sleep.rested).toBe(true);
+    expect(sleep.shortOfSleep).toBe(false);
+  });
+
+  it('a key that wakes it is not a hunter: no shortness of sleep', () => {
+    const sleep = new Sleep(SLEEP);
+    run(sleep, 6);
+    sleep.step(0.5, { ...SETTLED, stirring: true });
+    sleep.phase('dusk');
+    expect(sleep.shortOfSleep).toBe(false);
   });
 
   it('runs at the pace of the day while resting until dusk', () => {
@@ -139,7 +173,7 @@ describe('what sleep does to the feelings (T136)', () => {
   it('rested, comfort aims 0.05 higher', () => {
     const rested = new FeelingsModel(TUNING, MOOD, { comfort: 0.5, hunger: 0.3 });
     const not = new FeelingsModel(TUNING, MOOD, { comfort: 0.5, hunger: 0.3 });
-    rested.setRested(true);
+    rested.setNight(true, false);
     const context = { ...QUIET_CONTEXT, dayPhase: 'night' as const };
     for (let index = 0; index < 60 * 30; index++) {
       rested.step(1 / 30, context);
@@ -148,6 +182,19 @@ describe('what sleep does to the feelings (T136)', () => {
     expect(rested.has('rested')).toBe(true);
     // Hunger rises alike in both, so the gap is the rested share alone.
     expect(rested.values.comfort - not.values.comfort).toBeCloseTo(COMFORT.rested, 2);
+  });
+
+  it('short of sleep, comfort aims 0.05 lower', () => {
+    const short = new FeelingsModel(TUNING, MOOD, { comfort: 0.5, hunger: 0.3 });
+    const not = new FeelingsModel(TUNING, MOOD, { comfort: 0.5, hunger: 0.3 });
+    short.setNight(false, true);
+    const context = { ...QUIET_CONTEXT, dayPhase: 'night' as const };
+    for (let index = 0; index < 60 * 30; index++) {
+      short.step(1 / 30, context);
+      not.step(1 / 30, context);
+    }
+    expect(short.has('shortOfSleep')).toBe(true);
+    expect(not.values.comfort - short.values.comfort).toBeCloseTo(COMFORT.shortOfSleep, 2);
   });
 
   it('the heart slows to 0.6 beats a second', () => {

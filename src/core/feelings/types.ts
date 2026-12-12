@@ -35,6 +35,8 @@ export const CONDITIONS = [
   'asleep',
   /** Slept enough the day before: from dusk until dawn, a little more at ease (T136). */
   'rested',
+  /** Woken by a hunter by day and not slept enough after: from dusk until dawn, a little less at ease (T136). */
+  'shortOfSleep',
 ] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -209,6 +211,8 @@ export interface ComfortTuning {
   breatheEasy: number;
   /** Added to the target while rested, from dusk until dawn (doc 18, `sleep`; T136). */
   rested: number;
+  /** Taken from the target while short of sleep, from dusk until dawn (T136). */
+  shortOfSleep: number;
 }
 
 export interface RiseFall {

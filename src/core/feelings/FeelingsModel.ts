@@ -112,10 +112,15 @@ export class FeelingsModel {
     else this.conditions.delete('asleep');
   }
 
-  /** Rested from a day's sleep (T136): from dusk until dawn, comfort's target is a little higher. */
-  setRested(on: boolean): void {
-    if (on) this.conditions.add('rested');
+  /**
+   * After a day's sleep (T136), from dusk until dawn: rested, comfort's
+   * target is a little higher; short of sleep, a little lower.
+   */
+  setNight(rested: boolean, shortOfSleep: boolean): void {
+    if (rested) this.conditions.add('rested');
     else this.conditions.delete('rested');
+    if (shortOfSleep) this.conditions.add('shortOfSleep');
+    else this.conditions.delete('shortOfSleep');
   }
 
   /** The first seconds of the Drift: the larva lives on its yolk and hunger waits. */
@@ -296,6 +301,7 @@ export class FeelingsModel {
         t.settled * settled +
         light +
         (this.conditions.has('rested') ? t.rested : 0) -
+        (this.conditions.has('shortOfSleep') ? t.shortOfSleep : 0) -
         t.fear * f.fear -
         (context.breathless === true ? t.breathless : 0),
     );

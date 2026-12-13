@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Molt, type MoltEvent } from '../../src/core/molt/Molt';
+import { Unsteady } from '../../src/core/molt/Unsteady';
 import { MOLT } from '../../src/data/tuning';
 
 const DT = 0.1;
@@ -105,5 +106,53 @@ describe('molt', () => {
     const from = molt.hardening;
     run(molt, 1.5, true);
     expect(molt.hardening - from).toBeCloseTo(0.5, 1);
+  });
+});
+
+describe('unsteady after the molt (doc 18, `unsteady`; T132)', () => {
+  const walk = { moving: true, onBed: true };
+  const stand = { moving: false, onBed: true };
+  const steps = (unsteady: Unsteady, seconds: number, now: typeof walk): boolean[] => {
+    const found: boolean[] = [];
+    for (let time = 0; time < seconds - 1e-9; time += DT) found.push(unsteady.step(DT, now));
+    return found;
+  };
+
+  it('is steady until the shell comes off', () => {
+    const unsteady = new Unsteady(MOLT.unsteady);
+    expect(unsteady.active).toBe(false);
+    expect(steps(unsteady, 5, stand)).not.toContain(true);
+    unsteady.begin();
+    expect(unsteady.active).toBe(true);
+  });
+
+  it('standing before the first move does not count, so the sway is seen', () => {
+    const unsteady = new Unsteady(MOLT.unsteady);
+    unsteady.begin();
+    expect(steps(unsteady, 10, stand)).not.toContain(true);
+    expect(unsteady.active).toBe(true);
+  });
+
+  it('finds its balance once, after moving and then standing 2 s on the bed', () => {
+    const unsteady = new Unsteady(MOLT.unsteady);
+    unsteady.begin();
+    steps(unsteady, 3, walk);
+    expect(steps(unsteady, 1.9, stand)).not.toContain(true);
+    expect(unsteady.active).toBe(true);
+    expect(steps(unsteady, 0.2, stand)).toContain(true);
+    expect(unsteady.active).toBe(false);
+    expect(steps(unsteady, 5, stand)).not.toContain(true);
+  });
+
+  it('a stand broken by moving, or spent swimming, starts again', () => {
+    const unsteady = new Unsteady(MOLT.unsteady);
+    unsteady.begin();
+    steps(unsteady, 1, walk);
+    steps(unsteady, 1.5, stand);
+    steps(unsteady, 0.2, walk);
+    expect(steps(unsteady, 1.5, stand)).not.toContain(true);
+    expect(steps(unsteady, 3, { moving: false, onBed: false })).not.toContain(true);
+    expect(unsteady.active).toBe(true);
+    expect(steps(unsteady, 2.1, stand)).toContain(true);
   });
 });

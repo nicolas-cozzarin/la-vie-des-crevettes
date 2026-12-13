@@ -41,6 +41,11 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   CRAWFORD1992: 'secondHand',
   GAMBERONI2026: 'read',
   FOX2001: 'read',
+  HUNER1991: 'read',
+  WINE1975: 'read',
+  FILICIOTTO2016: 'read',
+  RAMON2004: 'read',
+  NICOL1982: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -94,6 +99,23 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['FOSSAT2014'],
     byAuthor: true,
   },
+  // A leaf shadow that no longer startles (doc 18, `habit`; T133). The abstract is read.
+  { id: 'habit', when: { count: { stat: 'usedTo' }, atLeast: 1 }, sources: ['WINE1975'] },
+  // Weighing one need against another (doc 18, `weigh`; T134): out to eat while wary, or hidden and very hungry.
+  {
+    id: 'weigh',
+    when: {
+      any: [
+        { count: { stat: 'ateWary' }, atLeast: 1 },
+        { count: { stat: 'hidHungry' }, atLeast: 1 },
+      ],
+    },
+    sources: ['ELWOOD2009'],
+  },
+  // The first sleep, by day, tucked in or dug in (doc 18, `sleep`; T136). The paper is read.
+  { id: 'sleep', when: { count: { stat: 'slept' }, atLeast: 1 }, sources: ['RAMON2004'] },
+  // The first dusk after a day in the glare of open sand (doc 18, `nightEyes`; T137). The paper is read.
+  { id: 'nightEyes', when: { count: { stat: 'glareDusk' }, atLeast: 1 }, sources: ['NICOL1982'] },
   {
     id: 'tailflip',
     when: { count: { stat: 'tailFlips' }, atLeast: 3 },
@@ -109,11 +131,11 @@ const CARD_SPECS: readonly CardSpec[] = [
     byAuthor: true,
   },
   { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
-  // The sand is read; Kreidl's grains after the molt are known at second hand (D48).
+  // The sand is read, and the grains replaced at each molt in crawfish (HUNER1991); Kreidl at second hand (D48).
   {
     id: 'balance',
     when: { count: { stat: 'afterMolt' }, atLeast: 1 },
-    sources: ['FINLEY2000', 'KREIDL1893'],
+    sources: ['FINLEY2000', 'HUNER1991', 'KREIDL1893'],
     byAuthor: true,
   },
   {
@@ -186,6 +208,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'spawned' }, atLeast: 1 },
     sources: ['GSA2024', 'ZACARIAS2019', 'RPW2023'],
     humans: true,
+  },
+  // The engine far off, by day in the lagoon (doc 18, `farEngine`; T135). The abstract is read.
+  {
+    id: 'noise',
+    when: { count: { stat: 'farEngine' }, atLeast: 1 },
+    sources: ['FILICIOTTO2016'],
+    wild: true,
   },
   // Just after the player has felt short of breath in the wild (doc 18, "Level 2").
   {

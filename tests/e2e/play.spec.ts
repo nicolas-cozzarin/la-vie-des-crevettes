@@ -551,6 +551,28 @@ test.describe('feelings', () => {
     );
   });
 
+  test("a drifting leaf's shadow startles at first; by the fourth it is not minded (doc 18, `habit`; T133)", async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    // Open mud beside the clearing, clear of roots, so the shrimp starts where it is put.
+    await page.goto('./?explore=mangrove&debug&at=2650,1810');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => window.__lvdc?.player() !== null);
+    // F6 sends a leaf over the shrimp: four at once, from upstream.
+    for (let index = 0; index < 4; index++) await page.keyboard.press('F6');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.leaves ?? 0) === 4);
+    // The first three startle less and less; the fourth is not minded.
+    await page.waitForFunction(() => (window.__lvdc?.progress()?.stats.usedTo ?? 0) > 0, null, {
+      timeout: 40_000,
+    });
+    const stats = (await page.evaluate(() => window.__lvdc?.progress()))?.stats ?? {};
+    expect(stats.usedTo).toBe(1);
+    expect(stats['did.stopMinding']).toBe(1);
+    // No wariness from a leaf.
+    expect((await feelings(page)).waryLeft).toBe(0);
+  });
+
   test('with ?debug, F9 forces each mood in turn, then lets the feelings decide', async ({
     page,
   }) => {
@@ -926,7 +948,7 @@ test.describe('the story', () => {
     });
   });
 
-  test('with ?debug, F8 brings the molt: sheltered, the shrimp molts, is soft, and grows', async ({
+  test('with ?debug, F8 brings the molt: sheltered, the shrimp molts, is soft, sways until it has stood, and grows', async ({
     page,
   }) => {
     test.setTimeout(180_000);
@@ -944,6 +966,17 @@ test.describe('the story', () => {
       timeout: 40_000,
     });
     expect((await feelings(page)).conditions).toContain('soft');
+    // Unsteady until, having moved, it has stood 2 s on the bed (doc 18, `unsteady`; T132).
+    expect((await player(page)).unsteady).toBe(true);
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => window.__lvdc?.player()?.mode === 'walk');
+    await page.waitForTimeout(800);
+    await page.keyboard.up('ArrowRight');
+    expect((await player(page)).unsteady).toBe(true);
+    await page.waitForFunction(() => window.__lvdc?.player()?.unsteady === false, null, {
+      timeout: 20_000,
+    });
+    expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.afterMolt).toBe(1);
     await page.waitForFunction(() => window.__lvdc?.player()?.molts === 1, null, {
       timeout: 90_000,
     });

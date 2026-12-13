@@ -72,6 +72,8 @@ export interface NpcWorld {
   restBeside?: { x: number; y: number } | null;
   /** Travelling with the tide: where the shoal makes for now, a little ahead of the player (T113). */
   journey?: { x: number; y: number } | null;
+  /** An engine is heard far off: no one greets (doc 18, `farEngine`; T135). */
+  hushed?: boolean;
 }
 
 /** What the shrimp presses on this step, as a player would. */
@@ -783,7 +785,7 @@ export class NpcMind {
    */
   private greetTarget(world: NpcWorld): SeenShrimp | null {
     const npc = this.tuning.npc;
-    if (!this.canGreet(world.time)) return null;
+    if (world.hushed === true || !this.canGreet(world.time)) return null;
     const reach =
       (npc.greet.base + npc.greet.perSociability * this.setup.temperament.sociability) *
       this.setup.bodyLengthPx;

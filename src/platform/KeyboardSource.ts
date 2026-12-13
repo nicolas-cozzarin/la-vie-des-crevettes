@@ -12,6 +12,7 @@ type CaptureHandler = (code: string) => void;
  */
 const DEBUG_KEYS = {
   F4: 'travellers',
+  F6: 'leaf',
   F7: 'time',
   F8: 'molt',
   F9: 'mood',
@@ -21,7 +22,8 @@ const DEBUG_KEYS = {
 /**
  * What a debug key does: F7 moves the day on to its next phase (release
  * 0.2), F8 brings the molt signal (step 8), and Shift and F8 a companion's
- * (T104), F9 cycles the mood, F10 calls a threat now (step 7), and F4
+ * (T104), F9 cycles the mood, F10 calls a threat now (step 7), F6 sends
+ * a drifting leaf over the shrimp (T133), and F4
  * brings strangers passing through, where a place has them (T114).
  */
 export type DebugKey = (typeof DEBUG_KEYS)[keyof typeof DEBUG_KEYS] | 'herMolt';

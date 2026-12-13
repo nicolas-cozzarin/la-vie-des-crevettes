@@ -19,7 +19,7 @@ import {
 import { ensureTexture } from '../art/TextureFactory';
 import { angleDiff, approach, TAU, wrapAngle } from '../core/movement/angles';
 import type { MotionMode } from '../core/movement/ShrimpMotion';
-import { MOOD, SHADOW } from '../data/tuning';
+import { MOLT, MOOD, SHADOW } from '../data/tuning';
 
 /** What the rig needs to know about the shrimp on this frame. */
 export interface RigPose {
@@ -78,6 +78,8 @@ export interface RigFeel {
   pulse?: { swell: number; shown: number } | null;
   /** How full the gut is, 0 to 1, seen through the body (doc 18, `gutLine`). Left out, none. */
   gut?: number | null;
+  /** After a molt, before the balance is found: the body sways as it moves (doc 18, `unsteady`). */
+  unsteady?: boolean;
 }
 
 /** The expression as the rig holds it: `fan` always a number, and how firmly it is held. */
@@ -216,6 +218,9 @@ export class ShrimpRig {
   private flickPhase = 0;
   private swayPhase = 0;
   private rockPhase = 0;
+  /** 0 to 1: how much the body sways after a molt (`RigFeel.unsteady`), and its phase. */
+  private wobble = 0;
+  private wobblePhase = 0;
   /** 0 to 1: how far into the flinch the body is. */
   private flinch = 0;
   /** 0 to 1: how much the front legs pick. */
@@ -353,6 +358,8 @@ export class ShrimpRig {
     const e = this.shown;
     this.pant += ((feel?.breathless === true ? 1 : 0) - this.pant) * approach(dt, BREATHLESS.ease);
     this.pantPhase += TAU * dt * BREATHLESS.rate;
+    this.wobble += ((feel?.unsteady === true ? 1 : 0) - this.wobble) * approach(dt, 0.4);
+    this.wobblePhase += TAU * dt * MOLT.unsteady.rate;
     const leaning = this.lean(motionPose);
     const pose =
       this.pant > 0.001
@@ -463,19 +470,25 @@ export class ShrimpRig {
       ? Math.atan2(this.target.y - pose.y, this.target.x - pose.x)
       : pose.heading;
     const shake = e.tremble * (bl / 110);
+    // Unsteady after a molt: the body sways from side to side as it moves, more when faster.
+    const moving = Math.min(1, Math.hypot(pose.vx, pose.vy) / (0.6 * bl));
+    const sway = this.wobble * moving * Math.sin(this.wobblePhase);
+    const side = MOLT.unsteady.shift * bl * sway;
     return {
       ...pose,
       x:
         pose.x +
         Math.cos(toward) * e.lean * bl -
         Math.cos(pose.heading) * 0.15 * bl * this.flinch +
-        shake * Math.sin(this.clock * 53),
+        shake * Math.sin(this.clock * 53) -
+        Math.sin(pose.heading) * side,
       y:
         pose.y +
         Math.sin(toward) * e.lean * bl -
         Math.sin(pose.heading) * 0.15 * bl * this.flinch +
-        shake * Math.cos(this.clock * 47),
-      heading: pose.heading + e.rock * Math.sin(this.rockPhase),
+        shake * Math.cos(this.clock * 47) +
+        Math.cos(pose.heading) * side,
+      heading: pose.heading + e.rock * Math.sin(this.rockPhase) + MOLT.unsteady.turn * sway,
     };
   }
 

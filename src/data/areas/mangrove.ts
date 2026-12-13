@@ -329,6 +329,8 @@ export const mangrove: AreaDef = {
 
   // At the foot of the creek mouth's lower clump, beside the gold film (doc 18, the sting; T127).
   anemones: [{ id: 'anemone.creek', x: 300, y: 2565 }],
+  // Fallen leaves drift on the surface toward the creek mouth (doc 18, `habit`; T133).
+  leaves: { heading: Math.PI },
   shrimp: [
     // Nacre rests at the edge of the leaf, where she can be seen.
     { id: 'nacre', who: 'nacre', x: 4590, y: 2250, heading: 2.4 },

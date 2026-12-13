@@ -214,6 +214,19 @@ export function withConditions(
   }
   if (has('veryHungry')) e.aim = Math.max(e.aim, 0.5);
   if (has('tired')) e.fan = 0.1;
+  if (has('asleep')) {
+    // Asleep (doc 18, `sleep`): the antennae laid back and low, slack and nearly still.
+    e.antennaAngle += 0.45;
+    e.antennaCurl += 0.06;
+    e.antennaStiff = 0;
+    e.antennaSweep *= 0.3;
+    e.antennaSweepRate *= 0.2;
+    e.antennuleRate *= 0.3;
+    e.fanSway *= 0.3;
+    e.rock = 0;
+    e.flat = 1;
+    e.tremble = 0;
+  }
   if (has('frozen')) {
     e.antennaSweepRate = 0;
     e.antennuleRate = 0;

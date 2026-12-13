@@ -212,6 +212,9 @@ Company moves toward the target with a time of 2 s when rising and 20 s when fal
 | `soft` | For 30 s after a molt | Half speed. Sensitivity times 2. Paler. No threat may start |
 | `inCurrent` | Standing in a current zone | Antennae and tail fan trail downstream |
 | `breathless` | In thin water, where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126) | Comfort target 0.2 lower. Nothing can be eaten and the Eat prompt does not show. Swimming out while it is still thin gives 0.15 comfort at once |
+| `asleep` | By day, 5 s tucked in, dug in or resting, with fear under 0.1, no hunter about and no key but Hide (doc 18, `sleep`; T136) | A fright worth less than 0.15 fear does not reach it. Antennae laid back and still, heart 0.6 beats a second, the screen 15% darker, music and ambience at 0.6. Any other key wakes it; a hunter wakes it with a start |
+| `rested` | From dusk until dawn, after 20 s or more asleep that day (T136) | Comfort target +0.05 |
+| `shortOfSleep` | From dusk until dawn, after a hunter woke it that day and it did not sleep 20 s (T136) | Comfort target -0.05 |
 
 ### Wary
 
@@ -600,6 +603,8 @@ Three times in a life, at story points. In the free life, when enough has been e
 | Soft | 30 s | Half speed. Sensitivity times 2. Paler and more see-through. Companions at Close come within 3 BL and stay |
 | Hardened | 3 s | The body takes on its colour. It grows by 12%. The view eases out. Hunger +0.2 |
 
+From the start of `soft` the shrimp is unsteady (doc 18, `unsteady`; T132): it sways as it moves, its body turning up to 0.14 rad and shifting 0.05 BL to the side 1.3 times a second, less when slower. Once it has moved, 2 s standing still on the bed (under 0.15 BL a second, not swimming) find its balance again. A stand before the first move does not count, so the sway is always seen. Finding it counts `afterMolt`, which brings the card "A grain of sand" and inks the balance organ on "Your body". The keys work as usual.
+
 The empty shell drifts off over the next minute. Nothing eats it. Finding another shrimp's shed shell is a discovery (doc 11).
 
 Growth by molt count, proposed:
@@ -613,13 +618,21 @@ Growth by molt count, proposed:
 
 The shrimp stays about the same size on screen. The world gets smaller around it, as the art direction asks.
 
+## Getting used to it
+
+Doc 18, `habit`; T133. In the mangrove, fallen leaves drift on the surface toward the creek mouth and their shadows slide over the bed. When one passes over the shrimp out in the open, with no threat and no molt under way, it adds fear 0.15 times 0.5 for each time a leaf shadow has been met, and the count falls by one every 180 s after the last. The first flinches. By the fourth in a few minutes it adds under 0.02 and is not minded: the journal counts `usedTo`. A leaf shadow brings no wariness. Under cover it passes unnoticed. Only leaf shadows are got used to: the bird, the fish and the net always bring their full fear.
+
+## Sleep
+
+Doc 18, `sleep`; T136. By day, tucked under cover, dug in, or resting until dusk, the shrimp falls asleep after 5 s with fear under 0.1, no hunter in its `presence`, `chase` or `cornered` stage, no molt under way and no key held but Hide, which is held to stay hidden. Asleep, a fright that would add less than 0.15 fear does not reach it. Any other key wakes it at once, and so do coming out, the end of the day and a fear of 0.1 or more. A hunter's presence wakes it with a startle. While resting until dusk, sleep comes and is counted at the day's pace. Asleep 20 s or more in a day, it is `rested` from dusk until dawn. Woken by a hunter that day and not asleep 20 s, it is `shortOfSleep` until dawn. Other shrimp do not sleep yet.
+
 ## Day and night
 
 From chapter 2. The cycle is in doc 02. Its effect on feelings:
 
 | Phase | Effect |
 |-------|--------|
-| Day | In the open, fear falls at half speed and the comfort target is 0.1 lower. Burrowed or under cover counts as sheltered as usual |
+| Day | In the open, fear falls at half speed and the comfort target is 0.1 lower. Burrowed or under cover counts as sheltered as usual. On open sand the edges of the view wash pale: glare (doc 18, `nightEyes`; T137) |
 | Dusk | Comfort target +0.05. Golden sand film is worth more |
 | Night | No change. Ambient threats are half as likely |
 | Dawn | The scripted fish pass in the story. Ambient threats twice as likely |

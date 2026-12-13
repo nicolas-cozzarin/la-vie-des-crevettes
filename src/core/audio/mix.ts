@@ -36,6 +36,8 @@ export interface MixTuning {
   soft: { level: number; bright: number };
   /** The ambience comes forward while frozen. */
   frozenAmbience: number;
+  /** Asleep: the music and the ambience at this share (doc 18, `sleep`). */
+  asleep: number;
 }
 
 /** What the mix needs to know on each step. */
@@ -49,6 +51,8 @@ export interface MixInput {
   soft: boolean;
   /** How dark being cornered has made the picture, 0 to 1. */
   dark: number;
+  /** Asleep (T136): the music and the ambience are softer. Left out, awake. */
+  asleep?: boolean;
 }
 
 /** Levels for the engine. Gains are 1 as recorded; filters are in Hz. */
@@ -124,18 +128,19 @@ export class SoundMix {
       : input.mood === 'content'
         ? t.bright.content
         : t.bright.normal;
+    const softer = input.asleep === true ? t.asleep : 1;
     let uneasy = 0;
     if (afraid) uneasy = t.uneasy.afraid;
     else if (input.wary && this.waryFrom > 0) {
       uneasy = t.uneasy.wary * Math.min(1, input.waryLeft / this.waryFrom);
     }
     return {
-      area,
+      area: area * softer,
       areaBright,
       uneasy,
       chime: input.mood === 'social' ? t.chime : 0,
       shimmer: input.mood === 'curious' ? t.shimmer : 0,
-      ambience: input.frozen ? t.frozenAmbience : 1,
+      ambience: (input.frozen ? t.frozenAmbience : 1) * softer,
       muffle: input.hidden ? t.hidden : t.open,
       own: input.frozen ? 0 : input.soft ? t.soft.level : 1,
       ownBright: input.soft ? t.soft.bright : t.open,

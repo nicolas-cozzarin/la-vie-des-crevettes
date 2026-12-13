@@ -31,6 +31,12 @@ export const CONDITIONS = [
   'inCurrent',
   /** In thin water: the shell's sides flutter and it will not eat (doc 18, `thinWater`; T126). */
   'breathless',
+  /** Asleep, by day, tucked in or dug in (doc 18, `sleep`; T136). Small frights do not reach it. */
+  'asleep',
+  /** Slept enough the day before: from dusk until dawn, a little more at ease (T136). */
+  'rested',
+  /** Woken by a hunter by day and not slept enough after: from dusk until dawn, a little less at ease (T136). */
+  'shortOfSleep',
 ] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -58,6 +64,11 @@ export const STIMULUS_KINDS = [
   'tailFlip',
   /** An anemone's tentacles, brushed (doc 18, "One item apart: the sting"). */
   'sting',
+  /**
+   * A drifting leaf's shadow passes over (doc 18, `habit`; T133). The amount
+   * is the share left after getting used to it. It brings no wariness.
+   */
+  'leafShadow',
 ] as const;
 export type StimulusKind = (typeof STIMULUS_KINDS)[number];
 
@@ -143,7 +154,15 @@ export interface FearTuning {
    * caller gives none. `netGrid` is per second.
    */
   gains: Record<
-    'shadow' | 'predatorSeen' | 'missNearby' | 'alarm' | 'startle' | 'engine' | 'netGrid' | 'sting',
+    | 'shadow'
+    | 'predatorSeen'
+    | 'missNearby'
+    | 'alarm'
+    | 'startle'
+    | 'engine'
+    | 'netGrid'
+    | 'sting'
+    | 'leafShadow',
     number
   >;
   /** One stimulus never adds more than this. */
@@ -172,6 +191,8 @@ export interface FearTuning {
   freezeAfter: number;
   /** While the stung antenna is rubbed and then held low, fear stays at least this. */
   sore: number;
+  /** Asleep, a fright that would add less fear than this does not reach the shrimp (T136). */
+  asleep: number;
 }
 
 export interface ComfortTuning {
@@ -188,6 +209,10 @@ export interface ComfortTuning {
   breathless: number;
   /** Given at once on leaving thin water. */
   breatheEasy: number;
+  /** Added to the target while rested, from dusk until dawn (doc 18, `sleep`; T136). */
+  rested: number;
+  /** Taken from the target while short of sleep, from dusk until dawn (T136). */
+  shortOfSleep: number;
 }
 
 export interface RiseFall {

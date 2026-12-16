@@ -323,6 +323,22 @@ export const SWAY = {
 };
 
 /**
+ * Bubbles from the mud (section 11 of the plan, "A world that answers";
+ * T144), where a place has `bubbles`. Seconds, and body lengths for sizes and
+ * how far from the shrimp a seep opens.
+ */
+export const BUBBLES = {
+  every: [5, 12] as const,
+  count: [2, 5] as const,
+  gap: 0.35,
+  near: [2, 4.5] as const,
+  rise: 1.4,
+  size: [0.09, 0.16] as const,
+  ring: { life: 0.9, size: 0.6 },
+  drift: 0.3,
+};
+
+/**
  * Food found underfoot (doc 18, `footTaste`; T142): walking onto food, the
  * patch brightens by `bright` for `pulse` seconds, at most once a patch
  * every `every` seconds.
@@ -864,6 +880,12 @@ export const CREATURES = {
     pull: 1.5,
     drag: 2.4,
     reach: 5,
+    /**
+     * Turning together (section 11 of the plan; T143): every `every` seconds
+     * the school wheels by up to `angle` radians and back over `time`
+     * seconds, the turn passing across it in `lag` seconds.
+     */
+    wheel: { every: [7, 15] as const, angle: 0.6, time: 3.2, lag: 0.6 },
   },
   /** Doc 11, "Green turtle" (T106). BL, seconds and radians. */
   turtle: {

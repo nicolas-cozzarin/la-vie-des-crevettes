@@ -216,7 +216,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 
 **Young fish** `creature.smallFish`. 0.7 BL each, in groups of 12 to 20.
 - Look: slim silver-olive spindles with a pale stripe, in mid-water, their shadows on the mud below.
-- Does: holds among the roots, all facing into the current. Bursts apart at a threat cue or a tail flip, and regroups.
+- Does: holds among the roots, all facing into the current. Now and then the whole group turns a little way together and back, one side first (T143). Bursts apart at a threat cue or a tail flip, and regroups.
 
 **Young shrimp** `shrimp.npc`. Two unnamed juveniles in zone E, and Nacre. Nacre rests at (4590, 2250), at the edge of the floating leaf and not beneath it: a leaf on the surface is not see-through, and she must be seen.
 

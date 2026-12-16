@@ -111,3 +111,31 @@ describe('school of young fish', () => {
     expect(school.scattered).toBeLessThan(0.25);
   });
 });
+
+describe('young fish turning together (section 11 of the plan; T143)', () => {
+  it('now and then the whole school wheels a little way and back, one side first', () => {
+    const school = new School(CREATURES.fish, 0, 0, Math.PI, 14, BL, seededRandom(5));
+    const wheel = CREATURES.fish.wheel;
+    let seconds = 0;
+    while (!school.wheeling && seconds < wheel.every[1] + 1) {
+      school.step(DT);
+      seconds += DT;
+    }
+    expect(school.wheeling).toBe(true);
+    expect(seconds).toBeGreaterThanOrEqual(wheel.every[0] - DT);
+    // Midway, every fish has turned the same way, by more than its own small wavering.
+    for (let step = 0; step * DT < wheel.time / 2 + wheel.lag / 2; step++) school.step(DT);
+    const turns = school.fish.map((fish) =>
+      Math.atan2(Math.sin(fish.heading - Math.PI), Math.cos(fish.heading - Math.PI)),
+    );
+    const way = Math.sign(turns.reduce((sum, turn) => sum + turn, 0));
+    for (const turn of turns) expect(Math.sign(turn)).toBe(way);
+    expect(Math.max(...turns.map(Math.abs))).toBeGreaterThan(wheel.angle * 0.4);
+    // And back to facing into the current.
+    while (school.wheeling) school.step(DT);
+    for (let step = 0; step < 10; step++) school.step(DT);
+    for (const fish of school.fish) expect(Math.cos(fish.heading)).toBeLessThan(-0.9);
+    // The school did not move from its place.
+    expect(school.scattered).toBeLessThan(0.25);
+  });
+});

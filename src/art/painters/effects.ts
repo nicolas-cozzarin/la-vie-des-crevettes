@@ -83,6 +83,37 @@ const ripple: Painter = {
   },
 };
 
+/**
+ * A bubble of gas from the mud, seen from above as it rises (T144): clear in
+ * the middle, a thin pale rim, a darker line just inside it, and a bright
+ * point where the light catches it on the upper left.
+ */
+const bubble: Painter = {
+  width: 32,
+  height: 32,
+  paint(ctx, size) {
+    const centre = size / 2;
+    const radius = size * 0.42;
+    const body = ctx.createRadialGradient(centre, centre, 0, centre, centre, radius);
+    body.addColorStop(0, rgba([230, 236, 232], 0.08));
+    body.addColorStop(0.75, rgba([230, 236, 232], 0.18));
+    body.addColorStop(1, rgba([240, 244, 238], 0.75));
+    ctx.fillStyle = body;
+    ctx.beginPath();
+    ctx.arc(centre, centre, radius, 0, TAU);
+    ctx.fill();
+    ctx.strokeStyle = rgba([30, 36, 40], 0.25);
+    ctx.lineWidth = size * 0.04;
+    ctx.beginPath();
+    ctx.arc(centre, centre, radius * 0.82, 0, TAU);
+    ctx.stroke();
+    ctx.fillStyle = rgba([255, 255, 250], 0.9);
+    ctx.beginPath();
+    ctx.arc(centre - radius * 0.4, centre - radius * 0.42, size * 0.07, 0, TAU);
+    ctx.fill();
+  },
+};
+
 /** Both ends of a ribbon fade into the water. */
 function fadeEnds(ctx: CanvasRenderingContext2D, width: number, height: number): void {
   ctx.save();
@@ -276,6 +307,7 @@ const sandFilm: Painter = {
 export const effectPainters: Record<string, Painter> = {
   'fx.speck': speck,
   'fx.ripple': ripple,
+  'fx.bubble': bubble,
   'fx.streak': streak,
   'scent.food': scentFood,
   'scent.dot': scentDot,

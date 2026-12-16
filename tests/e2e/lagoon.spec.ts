@@ -731,6 +731,17 @@ test.describe('a world that answers', () => {
     expect(errors).toEqual([]);
   });
 
+  test('in the mangrove, bubbles come up out of the mud now and then (T144)', async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await page.goto('./?explore=mangrove&at=1400,2000');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.bubbles ?? 0) > 0, null, {
+      timeout: 80_000,
+    });
+    expect(errors).toEqual([]);
+  });
+
   test('digging into the sand raises a cloud of silt, which settles (T141)', async ({ page }) => {
     const errors = watchErrors(page);
     await openLagoon(page, '&at=5200,2600');

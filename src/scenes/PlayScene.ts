@@ -127,6 +127,7 @@ import { Pond, POND_ONE } from '../systems/Pond';
 import { WaterLight } from '../systems/WaterLight';
 import { WaterSpecks } from '../systems/WaterSpecks';
 import { Silt } from '../systems/Silt';
+import { Bubbles } from '../systems/Bubbles';
 import { Clouds } from '../systems/Clouds';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
@@ -280,6 +281,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Silt hanging in the water, drifting the way it runs (section 11 of the plan). */
   private specks: WaterSpecks | null = null;
   private silt: Silt | null = null;
+  private bubbles: Bubbles | null = null;
   private underfoot = new Underfoot(UNDERFOOT);
   /** The food pictures brightened now, to be put back. */
   private brightFood = new Set<FoodPatch>();
@@ -391,6 +393,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
     this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
     this.underfoot = new Underfoot(UNDERFOOT);
+    this.bubbles = area.bubbles
+      ? new Bubbles(this, area, this.loaded.bodyLengthPx, this.loaded.obstacles)
+      : null;
     this.brightFood = new Set();
     this.clouds = area.sky ? new Clouds(this, area, area.sky) : null;
     this.spawning = new Spawning(SPAWN);
@@ -654,6 +659,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       parted: this.loaded.parted,
       silt: this.silt?.count ?? 0,
       underfoot: this.underfoot.last,
+      bubbles: this.bubbles?.count ?? 0,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -948,6 +954,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       mode: this.motion.mode,
       burrowDepth: this.activity.burrowDepth,
     });
+    this.bubbles?.update(frame, this.motion);
     this.stepClouds(frame);
     this.stepSpawning(frame);
     this.rim.set(this.rimmed());

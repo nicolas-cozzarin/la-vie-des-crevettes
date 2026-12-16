@@ -26,6 +26,8 @@ export const mangrove: AreaDef = {
   sky: 0.6,
   // Soft mud: every step lifts a little of it, paler than the bed.
   silt: { strength: 1, tint: 0xd0bc98 },
+  // Rotting leaves in the mud give off gas.
+  bubbles: true,
   dayCycle: false,
   threats: ['bird'],
   music: 'music.mangrove',

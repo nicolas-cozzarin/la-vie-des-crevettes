@@ -45,6 +45,7 @@ export interface PlayerSnapshot {
   parted: number;
   silt: number;
   underfoot: string | null;
+  bubbles: number;
   slept: number;
   /** The story steps done in this life. */
   steps: string[];

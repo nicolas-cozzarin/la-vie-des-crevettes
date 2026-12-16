@@ -270,6 +270,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `pebble` | 48 | Built |
 | `fx.speck` | 16 | Built |
 | `fx.ripple` | 256 | Built |
+| `fx.bubble` | 32 | Built (T144). A bubble of gas seen from above: clear in the middle, a thin pale rim with a darker line inside, a bright point on the upper left. In `src/art/painters/effects.ts` |
 | `fx.streak` | 64 by 8 | Built. Added. A short pale line, brightest toward its front, soft at both ends. Stretched with the water's speed and turned the way it runs, only where the water runs at 0.25 BL a second or more |
 | `fx.rim` | made in the game from the target's own image | |
 | `scent.food`, `scent.danger`, `scent.unknown` | 512 by 64 | Built. Each has its own shape as well as its own colour: a smooth wave, a zigzag, a line of loops |
@@ -471,6 +472,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Snail | `snail.shell` 0.8 BL wide, with two feeler lines in front |
 | Small fish | `count` images 0.7 BL wide within an oval 5 BL long and 3 BL across, all turned to the heading within 0.15 radians. Each shadow lies 0.2 BL right and 0.27 BL down |
 | Seagrass fuzz | Food on a clump's blades: `food.seagrassFuzz` at the clump's place, size and turn, drawn right after the clump and faded with it |
+| Bubbles | Where a place has `bubbles` (the mangrove), every 5 to 12 s a seep opens on open mud 2 to 4.5 BL from the shrimp, and 2 to 5 bubbles come up a third of a second apart: `fx.bubble` at depth 30, 0.09 BL wide leaving the mud and 0.16 BL at the top 1.4 s later, then `fx.ripple` at depth 50 widening to 0.6 BL and fading over 0.9 s (T144) |
 | Food underfoot | Walking onto a patch with food, its picture is lit with the ADD tint, up to 20% and back over 0.4 s (T142) |
 | Silt | `fx.sandPuff` at depth 11, turned at random, tinted with the place's `silt.tint` (the lagoon untinted, the mangrove `#D0BC98`) at its `strength` (T141). A step's puff 0.25 to 0.7 BL over 1.8 s at up to 75%; digging in five puffs along the body, 0.45 to 1.5 BL over 3.5 s at up to 90%; a flip off the bed one at the tail, 0.35 to 1 BL over 2.2 s. Each is thickest a tenth of the way in, then thins as it spreads |
 | Seagrass sway | Each clump, and its fuzz, is a rope of 12 points along its length instead of an image, bent across the blades (T140): still to 0.42 of its length, where the blades leave the mat, and from there out to the tips a slow swing of 2.8% of its width, once every 6 s, the tips a little behind. The wave crosses the meadow the way the blades stream, 1900 px long. Among the blades, they push 7% of the width away from the shrimp's side, in half a second, and come back in two. Only clumps in view are drawn |

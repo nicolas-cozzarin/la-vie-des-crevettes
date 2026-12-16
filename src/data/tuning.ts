@@ -302,6 +302,27 @@ export const WATER_LIGHT = {
 };
 
 /**
+ * Seagrass that sways and parts (section 11 of the plan, "A world that
+ * answers"; T140). `root` is a little past where the blades leave their
+ * roots in the picture (0.34 in `lagoon.seagrass`), so the mat stays still.
+ * `reach` is how far the tips swing, as a share of the picture's width, and
+ * `rate` how many times a second; `lag` how far behind the tips swing, in
+ * radians; `wavelength` the length in pixels of the wave that crosses the
+ * meadow along the water. `part`: how far the blades push away from the
+ * shrimp among them, how wide, and the seconds they take to give way and to
+ * come back. `points` along each clump.
+ */
+export const SWAY = {
+  root: 0.42,
+  reach: 0.028,
+  rate: 0.17,
+  lag: 2.2,
+  wavelength: 1900,
+  part: { reach: 0.07, width: 0.2, give: 0.5, back: 1.8 },
+  points: 12,
+};
+
+/**
  * Cloud shadows (section 11 of the plan, "Water that moves"): the first
  * `first` seconds into a place, then one every `every` seconds, by day.
  * `speed` in pixels per second along `heading`; `length` and `width` as

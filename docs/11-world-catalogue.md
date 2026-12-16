@@ -276,7 +276,7 @@ Beats: arrive by day, burrow, rest until dusk. At dusk the shoal comes out: graz
 | Id | Kind | Size | Look from above | Does |
 |----|------|------|-----------------|------|
 | `lagoon.bed` | Ground | Tile | Dull grey-beige sand, never clean (D41): silt in the hollows, golden-brown stains of algae film, faint broken ripple marks, small drifts of dead seagrass bits, shell grit, dark crumbs | Still |
-| `lagoon.seagrass.a`, `.b`, `.c` | Cover and decor | Clump 3 to 5 BL across | Thin ribbon blades `#3E6E4A`, dulled by silt, each 1.5 to 2.5 BL long, all bent the same way by the water, fanning from a patch of darker sand with dead blades lying in it. Young blades have paler tips. About half are old: brown toward the tip and spotted | Sways together in slow waves. Dense clumps are cover |
+| `lagoon.seagrass.a`, `.b`, `.c` | Cover and decor | Clump 3 to 5 BL across | Thin ribbon blades `#3E6E4A`, dulled by silt, each 1.5 to 2.5 BL long, all bent the same way by the water, fanning from a patch of darker sand with dead blades lying in it. Young blades have paler tips. About half are old: brown toward the tip and spotted | Sways together in slow waves, and gives way round the shrimp among its blades (T140). Dense clumps are cover |
 | `food.seagrassFuzz` | Food | Overlay on a clump | Soft tan-green fuzz along some blades | 3 s to clear |
 | `food.sandFilm` | Food | 2 to 3 BL across | A thin golden-brown sheen on the sand `#C9A24B`, uneven, with pin-sized bright bubbles | 4 s. Glows a little at dusk, when it is worth more |
 | `rock.a`, `.b`, `.c`, `rock.slab` | Obstacle | 1 to 3 BL | Already built | Solid |

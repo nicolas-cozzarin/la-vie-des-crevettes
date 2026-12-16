@@ -1,6 +1,7 @@
 import type Phaser from 'phaser';
 import { approach } from '../core/movement/angles';
 import { CREATURES, MOOD } from '../data/tuning';
+import type { Picture } from './AreaLoader';
 
 interface Lit {
   glow: Phaser.Filters.Glow;
@@ -15,11 +16,11 @@ interface Lit {
  * mood on the screen.
  */
 export class Rim {
-  private readonly lit = new Map<Phaser.GameObjects.Image, Lit>();
-  private wanted = new Set<Phaser.GameObjects.Image>();
+  private readonly lit = new Map<Picture, Lit>();
+  private wanted = new Set<Picture>();
 
   /** The pictures that should have the rim now. An empty list lets it fade. */
-  set(images: readonly Phaser.GameObjects.Image[]): void {
+  set(images: readonly Picture[]): void {
     this.wanted = new Set(images);
   }
 

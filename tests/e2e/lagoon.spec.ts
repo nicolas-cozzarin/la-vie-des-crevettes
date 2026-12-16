@@ -700,6 +700,25 @@ test.describe('water that moves', () => {
   });
 });
 
+test.describe('a world that answers', () => {
+  test('the seagrass gives way round the shrimp among its blades, and comes back (T140)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    // In the middle of a clump of the meadow.
+    await openLagoon(page, '&at=3700,1160');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.parted ?? 0) > 0.9);
+    // Out of it, the blades come back.
+    await page.keyboard.down('KeyS');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.parted ?? 1) === 0, null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.up('KeyS');
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('glare', () => {
   test('by day the open sand glares until the shrimp digs in; the first dusk after brings a card (T137)', async ({
     page,

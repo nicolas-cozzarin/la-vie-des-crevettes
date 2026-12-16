@@ -97,7 +97,7 @@ import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
 import { debugRequested, exploreTime } from '../platform/address';
-import { loadArea, type CoverHandle, type LoadedArea } from '../systems/AreaLoader';
+import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
 import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
 import { AudioDirector } from '../systems/AudioDirector';
 import { DayNight } from '../systems/DayNight';
@@ -223,7 +223,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private audio!: AudioDirector;
 
   private patches: FoodPatch[] = [];
-  private foodImages = new Map<FoodPatch, Phaser.GameObjects.Image>();
+  private foodImages = new Map<FoodPatch, Picture>();
   private scent!: ScentField;
   private memory!: RibbonMemory;
   /** Seconds of play, for the ribbon memory. */
@@ -641,6 +641,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       glare: this.glare.on,
       clouds: this.clouds?.count ?? 0,
       moonlight: this.light.moonlight,
+      parted: this.loaded.parted,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -1962,7 +1963,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /** The pictures of what the shrimp is curious about, while it is curious (doc 10, "Screen"). */
-  private rimmed(): Phaser.GameObjects.Image[] {
+  private rimmed(): Picture[] {
     const target = this.feelings.mood === 'curious' ? this.pull.target : null;
     if (!target) return [];
     if (target.ref) return this.creatures.imagesOf(target.ref);

@@ -215,6 +215,7 @@ Applied after the mood's values.
 | Premolt scratch | 0.6 s, every 3 to 5 s | A rear leg reaches up over the carapace and rubs |
 | Shake | 0.5 s | After a threat leaves: one quick shiver down the body, head to tail |
 | Molt | 6 s | The body arches. A second, pale copy of every part stays behind while the shrimp backs out of it |
+| Eyes turn | 0.08 s to turn | Each eye swivels on its stalk toward a threat from its first sign until it leaves, else toward what the shrimp is looking at, up to 0.5 radians either way from its rest, then back (T145) |
 
 The pale copy left by a molt is the same rig drawn once more at 35% opacity with no gut line. It is also the image of `thing.shedShell`.
 

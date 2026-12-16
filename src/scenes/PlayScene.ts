@@ -1992,6 +1992,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       expression: withActivity(withConditions(MOOD_EXPRESSIONS[shown], has), sensing),
       afraid: mood === 'afraid',
       target,
+      // From a threat's first sign until it leaves, the eyes go to it (T145).
+      heard: this.threats.about ? this.threats.danger : null,
       startled: has('startled'),
       grazing: eating,
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,

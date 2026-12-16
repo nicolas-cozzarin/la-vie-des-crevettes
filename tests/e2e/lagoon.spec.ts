@@ -98,6 +98,7 @@ test.describe('day and night', () => {
     await openLagoon(page, '&debug');
     expect((await day(page))?.phase).toBe('day');
     expect((await day(page))?.ambient).toBe(1);
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.moonlight).toBe(0);
     await page.keyboard.press('F7');
     await page.waitForFunction(() => (window.__lvdc?.day()?.dusk ?? 0) > 0.4);
     expect((await day(page))?.phase).toBe('dusk');
@@ -107,6 +108,8 @@ test.describe('day and night', () => {
     expect(night?.phase).toBe('night');
     expect(night?.ambient).toBe(0.5);
     expect(night?.light.caustics).toBeLessThan(0.3);
+    // The moon's light lies on the bed instead (T139).
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.moonlight).toBeGreaterThan(0.2);
     await page.keyboard.press('F7');
     expect((await day(page))?.ambient).toBe(2);
     expect(errors).toEqual([]);
@@ -678,6 +681,21 @@ test.describe('the sting', () => {
     expect(
       (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
     ).toBeGreaterThanOrEqual(0.2 - 1e-6);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('water that moves', () => {
+  test("by day a cloud's shadow comes over the lagoon from beyond the view (T138)", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600');
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.clouds).toBe(0);
+    await page.waitForFunction(() => (window.__lvdc?.player()?.clouds ?? 0) > 0, null, {
+      timeout: 100_000,
+    });
     expect(errors).toEqual([]);
   });
 });

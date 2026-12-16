@@ -23,7 +23,7 @@ export const mangrove: AreaDef = {
   spawn: { x: 620, y: 2000, heading: 0 },
   light: { dapple: 'light.dapple', dappleStrength: 0.75, murk: 'mangrove.murk' },
   // Under the canopy a cloud's shadow is weaker: the leaves shade most of the bed already.
-  clouds: 0.6,
+  sky: 0.6,
   dayCycle: false,
   threats: ['bird'],
   music: 'music.mangrove',

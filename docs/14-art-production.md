@@ -477,11 +477,11 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Burrowed shrimp | The shrimp, then the ground drawn over it in a rounded shape from 0.78 BL behind its centre to 0.24 BL ahead and 0.44 BL across, blurred at the rim and a tenth darker. It is painted from the bed under that spot each time the shrimp digs in, so it matches the sand round it (T101). The eyes and antennae stay out |
 | Dapple | The tile twice (T138): at 1 / 1.4 with 70% of `dappleStrength`, and 1.37 times larger with 55%, each over the bed, the things and the cover with the SCREEN blend. They slide different ways, so the net of light changes shape; the larger one also sways a few pixels to and fro. Weaker in murk, gone at night, dimmed under a cloud |
 | Specks | Where no marine snow falls (T138): `fx.snow` tinted `#F8F3E2`, 5 to 10 px, at depth 30, 26 in view. Each goes with the current and wanders a little, fading in and out over 4 to 9 s |
-| Cloud shadows | `fx.cloud` at depth 51, over the light on the bed, turned along the wind, at 55% times the place's `clouds` share and the day's light (T138). Under one, the dapple dims by up to three quarters |
+| Cloud shadows | `fx.cloud` at depth 51, over the light on the bed, turned along the wind, at 55% times the place's `sky` share and the day's light (T138). Under one, the dapple dims by up to three quarters |
 | Bird | Two `bird.foot` 3.6 BL wide, 2.6 BL apart, each with `fx.ripple`. `bird.shadow.body` 9 BL wide. `bird.shadow.head` 4.25 BL wide, pinned 2.2 BL ahead of the body and turned toward the strike point. `fx.ripple` 2 BL wide at the strike point |
 | Murk | The image centred on the shrimp, at twice the size of the view |
 | Dusk | `#F0B27A` laid over everything, the murk too, with the MULTIPLY blend at 55%. Caustics at 40% of their strength |
-| Night | `#1B2350` with MULTIPLY at 86%, over the murk too. No caustics. Then glowing plankton: `fx.glow` points 0.1 to 0.22 BL wide with the SCREEN blend at 22%, two for each square BL in the bright shallows and a third as many elsewhere. Within 1.5 BL of the wake of anything moving, up to full strength and 2.6 times wider |
+| Night | `#1B2350` with MULTIPLY at 86%, over the murk too. No caustics. Where the place sees the sky, `light.moon` in the dapple's two layers over that, with the SCREEN blend at 35% of `sky` as the night deepens, shivering (T139). Then glowing plankton: `fx.glow` points 0.1 to 0.22 BL wide with the SCREEN blend at 22%, two for each square BL in the bright shallows and a third as many elsewhere. Within 1.5 BL of the wake of anything moving, up to full strength and 2.6 times wider |
 | Over everything | `fx.vignette` stretched to the screen, then `fx.grain` at 7% |
 
 ## Replacing a painter with a painted file

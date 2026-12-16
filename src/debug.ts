@@ -41,6 +41,7 @@ export interface PlayerSnapshot {
   glare: boolean;
   /** Cloud shadows passing now (section 11 of the plan). */
   clouds: number;
+  moonlight: number;
   slept: number;
   /** The story steps done in this life. */
   steps: string[];

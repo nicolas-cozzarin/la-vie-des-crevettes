@@ -279,10 +279,12 @@ export interface AreaDef {
   /** Marine snow sinks through the water (doc 11, `fx.snow`). */
   snow?: boolean;
   /**
-   * Open to the sky: cloud shadows pass over by day, this strong, 0 to 1
-   * (section 11 of the plan; `fx.cloud`). Left out, none.
+   * How much of the sky the place sees, 0 to 1 (section 11 of the plan):
+   * cloud shadows pass over by day this strong (`fx.cloud`; T138), and where
+   * it has nights, the moon's light lies on the bed this strong (T139). Left
+   * out, none.
    */
-  clouds?: number;
+  sky?: number;
   /**
    * Where a bed lies under the water. Beyond it is open water: the shrimp only
    * swims there, and its shadow fades (doc 11, "Chapter 5"; T122). Left out,

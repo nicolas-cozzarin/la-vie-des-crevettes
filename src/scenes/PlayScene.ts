@@ -382,7 +382,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     this.snow = area.snow ? new SeaSnow(this) : null;
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
-    this.clouds = area.clouds ? new Clouds(this, area, area.clouds) : null;
+    this.clouds = area.sky ? new Clouds(this, area, area.sky) : null;
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
     this.spawnZoom = 1;
@@ -415,7 +415,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.restingToDusk = false;
     this.restBegunNow = false;
     this.zones = new ZoneTracker(this.loaded.zones);
-    this.light = new WaterLight(this, area.light);
+    this.light = new WaterLight(this, area.light, area.dayCycle ? (area.sky ?? 0) : 0);
     // A place with a day cycle opens by day; explore mode may ask for another time.
     this.day = null;
     this.dayNight = null;
@@ -640,6 +640,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       slept: this.sleep.slept,
       glare: this.glare.on,
       clouds: this.clouds?.count ?? 0,
+      moonlight: this.light.moonlight,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,

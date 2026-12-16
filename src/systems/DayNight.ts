@@ -130,6 +130,7 @@ export class DayNight {
         .setVisible(strength > 0.005);
     }
     this.water.setDappleLevel(light.caustics);
+    this.water.setMoonLevel(DAY.night > 0 ? light.night / DAY.night : 0);
     this.stepWake(dt, movers);
     this.drawPlankton(dt, light.plankton, view, movers[0]);
   }

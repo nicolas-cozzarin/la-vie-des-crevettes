@@ -286,13 +286,21 @@ export const WATER_LIGHT = {
     { drift: { x: -4.5, y: 5.5 }, scale: 1.37, share: 0.55 },
   ],
   sway: { reach: 5, rate: 0.23 },
+  /**
+   * Moonlight (section 11 of the plan, "moonlight that shivers"; T139): at
+   * night, where the place sees the sky, the moon's bands lie over the bed in
+   * the same two layers, at `strength` times the place's `sky`. Wherever the
+   * light is the moon's, in the channel too, it shivers: it jumps `reach`
+   * design pixels to and fro, `rate` times a second, and its brightness
+   * wavers by `flicker`, `flickerRate` times a second.
+   */
+  moon: {
+    key: 'light.moon',
+    strength: 0.35,
+    shiver: { reach: 2.5, rate: 0.9, flicker: 0.3, flickerRate: 0.55 },
+  },
 };
 
-/**
- * Specks of silt hanging in the water (section 11 of the plan, "Water that
- * moves"), in every place but the open sea, which has its snow. `wander` is
- * in pixels per second, `size` in pixels, `life` in seconds.
- */
 /**
  * Cloud shadows (section 11 of the plan, "Water that moves"): the first
  * `first` seconds into a place, then one every `every` seconds, by day.
@@ -311,6 +319,11 @@ export const CLOUDS = {
   dims: 0.75,
 };
 
+/**
+ * Specks of silt hanging in the water (section 11 of the plan, "Water that
+ * moves"), in every place but the open sea, which has its snow. `wander` is
+ * in pixels per second, `size` in pixels, `life` in seconds.
+ */
 export const SPECKS = {
   count: 26,
   wander: 2.5,

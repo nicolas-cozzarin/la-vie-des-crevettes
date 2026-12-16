@@ -1,6 +1,6 @@
 import type { Mood } from './feelings/mood';
 import type { BondStage, Condition, DayPhase, StimulusKind, ThreatStage } from './feelings/types';
-import type { AreaId, FoodKind } from './world/kinds';
+import type { FoodKind, PlaceId } from './world/kinds';
 
 /**
  * Every event the game's systems send each other, on one `EventBus`. The
@@ -53,8 +53,8 @@ export type GameEvents = {
   'challenge:done': { id: string };
   achievement: { id: string };
   'card:unlocked': { id: string };
-  'area:entered': { area: AreaId };
-  'zone:entered': { area: AreaId; zone: string };
+  'area:entered': { area: PlaceId };
+  'zone:entered': { area: PlaceId; zone: string };
   'day:phase': { phase: DayPhase };
   spawned: { generation: number };
 };

@@ -12,6 +12,8 @@ import { PauseScene } from './scenes/PauseScene';
 import { PlayScene } from './scenes/PlayScene';
 import { SettingsScene } from './scenes/SettingsScene';
 import { AboutScene } from './scenes/AboutScene';
+import { BagScene } from './scenes/BagScene';
+import { TankScene } from './scenes/TankScene';
 import { TitleScene } from './scenes/TitleScene';
 
 const game = new Phaser.Game({
@@ -34,6 +36,8 @@ const game = new Phaser.Game({
     BootScene,
     TitleScene,
     DriftScene,
+    TankScene,
+    BagScene,
     PlayScene,
     HudScene,
     PauseScene,
@@ -59,6 +63,7 @@ window.__lvdc = {
   creatures: () => debugState.creatures?.() ?? null,
   threat: () => debugState.threat?.() ?? null,
   drift: () => debugState.drift?.() ?? null,
+  farm: () => debugState.farm?.() ?? null,
   journal: () => debugState.journal?.() ?? null,
   progress: () => debugState.progress?.() ?? null,
   audio: () => debugState.audio?.() ?? null,

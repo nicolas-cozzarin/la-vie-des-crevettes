@@ -6,7 +6,7 @@ import { SoundMix, type MixInput, type MixLevels } from '../core/audio/mix';
 import { LOOP_NAMES, type EffectName } from '../core/audio/sounds';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
-import type { FoodKind, AreaId } from '../core/world/kinds';
+import type { FoodKind, PlaceId } from '../core/world/kinds';
 import { AREA_SOUND } from '../data/sounds';
 import { SOUND } from '../data/tuning';
 import { t } from '../i18n';
@@ -23,7 +23,7 @@ export interface CaptionView {
 }
 
 export interface AudioDirectorOptions {
-  area: AreaId;
+  area: PlaceId;
   bus: EventBus<GameEvents>;
   hud: () => CaptionView | null;
   /** Pixels per second at a walk, to set how fast the walking ticks come. */
@@ -190,8 +190,8 @@ export class AudioDirector {
     this.captions.clear();
   }
 
-  /** The scene stops for a while: the shrimp's own sounds stop with it. */
-  private hush(): void {
+  /** The scene stops for a while, or the picture has gone: the shrimp's own sounds stop. */
+  hush(): void {
     if (this.paused) return;
     this.paused = true;
     for (const name of LOOP_NAMES) app.sound.setLoop(name, 0);

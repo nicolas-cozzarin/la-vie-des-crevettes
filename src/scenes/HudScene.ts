@@ -42,6 +42,8 @@ const FEAR_EDGE = 0x0a1418;
 export class HudScene extends Phaser.Scene {
   private ready = false;
   private larva = false;
+  /** Whether the first hints show: not in the other life, where the keys are known. */
+  private hints = true;
   private hint: Hint = 'move';
   private hintText!: Phaser.GameObjects.Text;
   private hintPlate!: Phaser.GameObjects.Graphics;
@@ -82,8 +84,9 @@ export class HudScene extends Phaser.Scene {
     super('Hud');
   }
 
-  init(data: { larva?: boolean }): void {
+  init(data: { larva?: boolean; hints?: boolean }): void {
     this.larva = data.larva === true;
+    this.hints = data.hints !== false;
   }
 
   create(): void {
@@ -115,14 +118,14 @@ export class HudScene extends Phaser.Scene {
       .setTileScale(2)
       .setAlpha(0.07);
 
-    this.hint = this.larva ? 'steer' : 'move';
+    this.hint = !this.hints ? 'done' : this.larva ? 'steer' : 'move';
     this.movedFor = 0;
     this.hintClock = 0;
     this.hintPlate = this.add.graphics();
     this.hintText = this.add
       .text(centerX, HINT_Y, '', textStyle(30 * this.textScale, COLORS.deepTeal))
       .setOrigin(0.5);
-    this.showHint();
+    if (this.hint !== 'done') this.showHint();
 
     this.wordPlate = this.add.graphics().setAlpha(0);
     this.word = this.add

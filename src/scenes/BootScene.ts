@@ -25,6 +25,11 @@ export class BootScene extends Phaser.Scene {
       this.scene.start('Drift', { explore: true, at: exploreStart() ?? undefined });
       return;
     }
+    // The other life's tank and bag are scenes of their own; its pond is a place.
+    if (explore === 'tank' || explore === 'bag') {
+      this.scene.start(explore === 'tank' ? 'Tank' : 'Bag', { explore: true });
+      return;
+    }
     if (explore !== null && isPlayableArea(explore)) {
       this.scene.start('Play', { area: explore, explore: true, at: exploreStart() ?? undefined });
       return;

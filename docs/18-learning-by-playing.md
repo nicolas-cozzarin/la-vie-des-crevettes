@@ -395,7 +395,7 @@ Proposed rules, for doc 10 when this is built:
 
 **Journal.** Four places, each a drawing with no words, as "The shadow" has: "The tank", "The bag", "The pond", "The gate". The cards of "Among humans" unlock as listed above.
 
-**Text.** The author said yes to the entry on 2026-11-16, without the length (T52). The rest waits for its yes before it goes into doc 13:
+**Text.** The author said yes to the entry on 2026-11-16, without the length (T52), and to the four places with the order of work of 28 November. All six are in doc 13 since T152, the places as `name.place.tank` and so on:
 
 | Key, proposed | English | Français |
 |---------------|---------|----------|

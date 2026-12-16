@@ -3,7 +3,7 @@ import type { GameEvents } from '../core/gameEvents';
 import { Progress, type ProgressEvent, type ProgressNews } from '../core/progress/Progress';
 import { SmallLines, type SmallLine } from '../core/progress/SmallLines';
 import type { Life } from '../core/progress/life';
-import type { AreaId } from '../core/world/kinds';
+import type { PlaceId } from '../core/world/kinds';
 import { CHALLENGES } from '../data/challenges';
 import { CARDS } from '../data/journal';
 import { PROGRESS_DEFS } from '../data/progress';
@@ -46,7 +46,7 @@ export class ProgressKeeper {
   constructor(
     private readonly bus: EventBus<GameEvents>,
     life: Life,
-    private readonly area: AreaId,
+    private readonly area: PlaceId,
     private readonly hud: () => HudLines | null,
     options: KeeperOptions,
   ) {

@@ -48,9 +48,11 @@ import {
   areaFor,
   FIRST_AREA,
   isPlayableArea,
+  farmPlace,
   pointFor,
   STAGE_IN,
   STORY_AREAS,
+  storyArea,
   type PlayableArea,
 } from '../data/areas';
 import type { AreaDef } from '../data/areas/types';
@@ -68,6 +70,7 @@ import {
   FEAR,
   FEELINGS,
   FISH,
+  FARM,
   FRAME,
   GRAZE,
   GREET,
@@ -95,6 +98,7 @@ import {
   WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
+import { PartClock } from '../core/farm/farmLife';
 import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
@@ -330,6 +334,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private leaving = false;
   /** The place to go to next, so the next place starts with its own hunger. */
   private leavingTo: PlayableArea | null = null;
+  /** The other life's pond: how long it lasts, before the cut to white (doc 18, level 4). */
+  private farmClock: PartClock | null = null;
+  /** The picture has gone white at its end: nothing more moves or sounds. */
+  private white = false;
   /** The sand over the shrimp when it digs in, where the bed is sand. */
   private lid: SandLid | null = null;
   /** Seconds tucked or dug in, calm: "Rest until dusk" may be chosen after a few. */
@@ -526,7 +534,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.lift = 0;
 
     const camera = this.cameras.main;
-    const story = !this.explore;
+    // The other life's pond has no story, as explore mode has none (doc 18, level 4).
+    const place = this.explore ? null : storyArea(this.areaId);
+    this.farmClock = farmPlace(this.areaId) ? new PartClock(FARM.pond.length) : null;
+    this.white = false;
+    const story = place !== null;
     const life = this.life;
     this.threats = new Threats(this, {
       area,
@@ -574,7 +586,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.aim();
     if (this.arriving) camera.fadeIn(STORY.leaveFade * 1000, 0, 0, 0);
 
-    this.scene.launch('Hud', { larva: false });
+    // In the other life's pond the keys are known: no first hints.
+    this.scene.launch('Hud', { larva: false, hints: !farmPlace(this.areaId) });
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: this.areaId,
@@ -604,19 +617,19 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       const by = MOLT.viewByMolts;
       this.viewScale = (by[this.life.molts] ?? by[by.length - 1] ?? 1) / (by[0] ?? 1);
       this.viewFrom = this.viewScale;
-    } else if (story) {
+    } else if (place) {
       // Each chapter's start is kept (doc 02, "Saving").
-      keepLife(app.store, this.life, { area: this.areaId, stage, at: null });
+      keepLife(app.store, this.life, { area: place, stage, at: null });
       this.restSaver.savedNow();
     }
 
     // The story of this place, told one line at a time.
     this.narrator = null;
     this.teller = null;
-    if (story) {
+    if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
       this.narrator = narrator;
-      this.teller = new StoryTeller(this.bus, narrator, life, this.areaId, this.favourite);
+      this.teller = new StoryTeller(this.bus, narrator, life, place, this.favourite);
       this.bus.on('step:done', ({ id }) => {
         if (id === 's1.bird') this.threats.director.ambientLeft = 1;
         // After the dawn fish, the lagoon's fish may come at any time.
@@ -630,7 +643,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       if (life.stepsDone.has('s4.net') && !life.stepsDone.has('s4.shoal')) {
         this.shoal.regroupAt(this.regroupPoint());
       }
-      narrator.enter(this.areaId);
+      narrator.enter(place);
       this.teller.arrive();
       // Cards that arriving unlocked: their facts follow the place's first line (D48).
       for (const id of this.keeper.cardsOnArrival) narrator.fact(id);
@@ -770,6 +783,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   override update(_time: number, deltaMs: number): void {
     const actions = app.actions;
+    if (this.white) return;
 
     if (actions.justPressed('pause')) {
       this.openPause();
@@ -1020,6 +1034,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.follow(frame);
     this.hud?.track(frame, own.x !== 0 || own.y !== 0, darted && !locked);
     this.keep(frame, own, locked);
+    if (this.farmClock?.step(frame)) this.endFarm();
   }
 
   /**
@@ -1082,7 +1097,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       // Still, touching a Close companion who rests too (doc 12, `c5.rest`; T123).
       restClose: this.shoal.restingAgainstClose(x, y),
     });
-    if (this.explore) return;
+    const place = this.explore ? null : storyArea(this.areaId);
+    if (!place) return;
     const resting =
       tucked &&
       own.x === 0 &&
@@ -1093,7 +1109,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     if (this.restSaver.step(frame, resting)) {
       this.life.hunger = this.feelings.values.hunger;
       const at = pointFor(this.areaId, x, y);
-      if (keepLife(app.store, this.life, { area: this.areaId, stage: STAGE_IN[this.areaId], at })) {
+      if (keepLife(app.store, this.life, { area: place, stage: STAGE_IN[this.areaId], at })) {
         this.keeper.say('saved', t('notice.saved'));
       }
     }
@@ -1846,6 +1862,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** The debug key: the next phase of the day at once. */
   private nextTime(): void {
     const day = this.day;
+    if (!day && this.farmClock && !this.farmClock.over) {
+      this.farmClock.step(this.farmClock.length);
+      this.endFarm();
+    }
     if (!day) return;
     const phase = day.skipTo(nextPhase(day.phase));
     if (phase) this.answerDay([phase]);
@@ -2087,7 +2107,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   private openPause(): void {
-    if (!this.scene.isActive()) return;
+    if (!this.scene.isActive() || this.white) return;
     this.scene.pause();
     this.scene.launch('Pause');
   }
@@ -2210,6 +2230,27 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       return;
     }
     this.scene.start('Drift', { life: lifeAfter(this.life, this.life.generation + 1) });
+  }
+
+  /**
+   * The other life ends: the picture goes white before anything is shown,
+   * a silence, then the title (D39). Nothing of it is kept but its cards.
+   */
+  private endFarm(): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    const camera = this.cameras.main;
+    camera.fadeOut(FARM.white.fade * 1000, 255, 255, 255);
+    camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.white = true;
+      this.audio.hush();
+      this.hud = null;
+      this.scene.stop('Hud');
+      this.time.delayedCall(FARM.white.silence * 1000, () => {
+        app.actions.clearQueued();
+        this.scene.start('Title');
+      });
+    });
   }
 
   /** Where the view looks through the spawning, once it has left her. */

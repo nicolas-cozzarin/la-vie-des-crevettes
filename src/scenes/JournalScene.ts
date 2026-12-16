@@ -25,7 +25,8 @@ import {
 } from '../core/journal/journal';
 import { Progress } from '../core/progress/Progress';
 import type { Life } from '../core/progress/life';
-import { AREA_IDS, type AreaId } from '../core/world/kinds';
+import type { FarmPart } from '../core/farm/farmLife';
+import { AREA_IDS, type PlaceId } from '../core/world/kinds';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { BODY_PARTS } from '../data/body';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
@@ -38,15 +39,16 @@ import { debugState } from '../debug';
 import { t } from '../i18n';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
+import type { GameKey } from './games';
 
 /** What a game scene lends the journal while it is open. */
 export interface JournalHost {
-  journalLife(): { life: Life; area: AreaId; unreleased: boolean };
+  journalLife(): { life: Life; area: PlaceId | FarmPart; unreleased: boolean };
 }
 
 export interface JournalData {
-  /** The paused game: the Drift or Play. */
-  game: 'Drift' | 'Play';
+  /** The paused game. */
+  game: GameKey;
   /** Opened from the pause menu, it goes back there. */
   from: 'game' | 'pause';
 }
@@ -100,7 +102,7 @@ export class JournalScene extends Phaser.Scene {
   private game_: JournalData['game'] = 'Play';
   private from: JournalData['from'] = 'game';
   private life!: Life;
-  private area: AreaId = 'mangrove';
+  private area: PlaceId | FarmPart = 'mangrove';
   private unreleased = false;
   private progress!: Progress;
   private cursor: JournalCursor = { page: 'discoveries', index: 0 };

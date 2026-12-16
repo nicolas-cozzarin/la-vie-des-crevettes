@@ -1,15 +1,16 @@
-import type { LifeStage } from '../../core/world/kinds';
+import type { AreaId, LifeStage } from '../../core/world/kinds';
 import { WORLD } from '../tuning';
 import { channel } from './channel';
 import { lagoon } from './lagoon';
 import { mangrove } from './mangrove';
 import { mirrorArea } from './mirror';
 import { openSea } from './openSea';
+import { pond } from './pond';
 import { shadow } from './shadow';
 import type { AreaDef } from './types';
 
 /** Every area that can be played. More join as their data is written (doc 11). */
-export const AREAS = { mangrove, lagoon, channel, shadow, openSea } as const;
+export const AREAS = { mangrove, lagoon, channel, shadow, openSea, pond } as const;
 
 export type PlayableArea = keyof typeof AREAS;
 
@@ -20,6 +21,8 @@ export const STAGE_IN: Record<PlayableArea, LifeStage> = {
   channel: 'subAdult',
   shadow: 'subAdult',
   openSea: 'adult',
+  // The other life's pond, at the lagoon's scale (doc 18, level 4).
+  pond: 'subAdult',
 };
 
 /**
@@ -36,6 +39,16 @@ export const STORY_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>([
 
 /** The area the story starts in, until the Drift is built (step 8). */
 export const FIRST_AREA: PlayableArea = 'mangrove';
+
+/** Whether an area is the other life's: its pond, which no story leads to (doc 18, level 4). */
+export function farmPlace(id: PlayableArea): id is 'pond' {
+  return id === 'pond';
+}
+
+/** The place of one life an area is, or null for the other life's pond. */
+export function storyArea(id: PlayableArea): AreaId | null {
+  return farmPlace(id) ? null : id;
+}
 
 export function isPlayableArea(id: string): id is PlayableArea {
   return Object.hasOwn(AREAS, id);

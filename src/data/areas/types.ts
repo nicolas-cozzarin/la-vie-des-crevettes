@@ -256,7 +256,7 @@ export interface LightDef {
 }
 
 export interface AreaDef {
-  id: AreaId | 'sandFlat';
+  id: AreaId | 'sandFlat' | 'pond';
   size: { w: number; h: number };
   /** Length of the player's shrimp here (T25). Left out, the juvenile's length. */
   bodyLengthPx?: number;

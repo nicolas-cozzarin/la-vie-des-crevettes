@@ -98,6 +98,7 @@ test.describe('day and night', () => {
     await openLagoon(page, '&debug');
     expect((await day(page))?.phase).toBe('day');
     expect((await day(page))?.ambient).toBe(1);
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.moonlight).toBe(0);
     await page.keyboard.press('F7');
     await page.waitForFunction(() => (window.__lvdc?.day()?.dusk ?? 0) > 0.4);
     expect((await day(page))?.phase).toBe('dusk');
@@ -107,6 +108,8 @@ test.describe('day and night', () => {
     expect(night?.phase).toBe('night');
     expect(night?.ambient).toBe(0.5);
     expect(night?.light.caustics).toBeLessThan(0.3);
+    // The moon's light lies on the bed instead (T139).
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.moonlight).toBeGreaterThan(0.2);
     await page.keyboard.press('F7');
     expect((await day(page))?.ambient).toBe(2);
     expect(errors).toEqual([]);
@@ -678,6 +681,108 @@ test.describe('the sting', () => {
     expect(
       (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
     ).toBeGreaterThanOrEqual(0.2 - 1e-6);
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('water that moves', () => {
+  test("by day a cloud's shadow comes over the lagoon from beyond the view (T138)", async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600');
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.clouds).toBe(0);
+    await page.waitForFunction(() => (window.__lvdc?.player()?.clouds ?? 0) > 0, null, {
+      timeout: 100_000,
+    });
+    expect(errors).toEqual([]);
+  });
+
+  test('with ?debug, F2 brings a shower: rings on the surface, and the water browns (T149, T150)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    const before = await page.evaluate(() => window.__lvdc?.player());
+    expect(before?.rain).toBe(0);
+    expect(before?.stain).toBe(0);
+    await page.keyboard.press('F2');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.rings ?? 0) > 0, null, {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => (window.__lvdc?.player()?.stain ?? 0) > 0.01);
+    expect(errors).toEqual([]);
+  });
+
+  test('the murk slowly thickens or clears (T146)', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600');
+    const first = (await page.evaluate(() => window.__lvdc?.player()))?.murk ?? -1;
+    expect(first).toBeGreaterThanOrEqual(0);
+    expect(first).toBeLessThanOrEqual(1);
+    await page.waitForFunction(
+      (before) => Math.abs((window.__lvdc?.player()?.murk ?? before) - before) > 0.004,
+      first,
+      { timeout: 30_000 },
+    );
+    expect(errors).toEqual([]);
+  });
+});
+
+test.describe('a world that answers', () => {
+  test('the seagrass gives way round the shrimp among its blades, and comes back (T140)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    // In the middle of a clump of the meadow.
+    await openLagoon(page, '&at=3700,1160');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.parted ?? 0) > 0.9);
+    // Out of it, the blades come back.
+    await page.keyboard.down('KeyS');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.parted ?? 1) === 0, null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.up('KeyS');
+    expect(errors).toEqual([]);
+  });
+
+  test('walking onto food, the patch brightens underfoot (T142)', async ({ page }) => {
+    const errors = watchErrors(page);
+    // A step short of the golden film on the flat.
+    await openLagoon(page, '&at=5260,2640');
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.underfoot).toBeNull();
+    await page.keyboard.down('KeyD');
+    await page.waitForFunction(() => window.__lvdc?.player()?.underfoot === 'gold.flat.1', null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('KeyD');
+    expect(errors).toEqual([]);
+  });
+
+  test('in the mangrove, bubbles come up out of the mud now and then (T144)', async ({ page }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await page.goto('./?explore=mangrove&at=1400,2000');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.bubbles ?? 0) > 0, null, {
+      timeout: 80_000,
+    });
+    expect(errors).toEqual([]);
+  });
+
+  test('digging into the sand raises a cloud of silt, which settles (T141)', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600');
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.silt).toBe(0);
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.silt ?? 0) >= 5);
+    await page.waitForFunction(() => window.__lvdc?.player()?.silt === 0, null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ShiftLeft');
     expect(errors).toEqual([]);
   });
 });

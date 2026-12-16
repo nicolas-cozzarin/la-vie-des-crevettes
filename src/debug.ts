@@ -39,6 +39,19 @@ export interface PlayerSnapshot {
   shortOfSleep: boolean;
   /** Out on open sand by day: the view's edges wash pale (doc 18, `nightEyes`; T137). */
   glare: boolean;
+  /** Cloud shadows passing now (section 11 of the plan). */
+  clouds: number;
+  moonlight: number;
+  /** How thick the murk is now, 0 to 1, or 0 where it holds steady (T146). */
+  murk: number;
+  parted: number;
+  silt: number;
+  underfoot: string | null;
+  bubbles: number;
+  /** How hard it is raining, 0 to 1; rings on the surface now; how brown the water is, 0 to 1 (T149, T150). */
+  rain: number;
+  rings: number;
+  stain: number;
   slept: number;
   /** The story steps done in this life. */
   steps: string[];

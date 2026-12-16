@@ -215,6 +215,7 @@ Applied after the mood's values.
 | Premolt scratch | 0.6 s, every 3 to 5 s | A rear leg reaches up over the carapace and rubs |
 | Shake | 0.5 s | After a threat leaves: one quick shiver down the body, head to tail |
 | Molt | 6 s | The body arches. A second, pale copy of every part stays behind while the shrimp backs out of it |
+| Eyes turn | 0.08 s to turn | Each eye swivels on its stalk toward a threat from its first sign until it leaves, else toward what the shrimp is looking at, up to 0.5 radians either way from its rest, then back (T145) |
 
 The pale copy left by a molt is the same rig drawn once more at 35% opacity with no gut line. It is also the image of `thing.shedShell`.
 
@@ -262,6 +263,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `shadow.soft` | 128 | Built |
 | `fx.vignette` | 480 by 270 | Built |
 | `fx.glare` | 480 by 270 | Built. Added (T137). The edges washed pale, in the colour of sunlit sand, reaching further in than `fx.vignette`: glare on open sand by day. Stretched to the screen in the HUD, in place of the usual edges as it comes. In `src/art/painters/world.ts` |
+| `fx.cloud` | 512 by 320 | Built (T138). A cloud's shadow on the bed: soft blue-grey puffs, `#182834` at most, fading to nothing at the rim. Stretched to each passing cloud and laid along the wind. In `src/art/painters/world.ts` |
 | `fx.grain` | 256, tile | Built |
 | `ground.sand` | 1024, tile | Built |
 | `rock.a`, `rock.b`, `rock.c` | 256 | Built |
@@ -269,6 +271,8 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `pebble` | 48 | Built |
 | `fx.speck` | 16 | Built |
 | `fx.ripple` | 256 | Built |
+| `fx.rainRing` | 64 | Built (T149). A raindrop's ring on the surface seen from below: a pale crest with a darker trough inside, and a faint second ring within, its lines thick for its size. In `src/art/painters/effects.ts` |
+| `fx.bubble` | 32 | Built (T144). A bubble of gas seen from above: clear in the middle, a thin pale rim with a darker line inside, a bright point on the upper left. In `src/art/painters/effects.ts` |
 | `fx.streak` | 64 by 8 | Built. Added. A short pale line, brightest toward its front, soft at both ends. Stretched with the water's speed and turned the way it runs, only where the water runs at 0.25 BL a second or more |
 | `fx.rim` | made in the game from the target's own image | |
 | `scent.food`, `scent.danger`, `scent.unknown` | 512 by 64 | Built. Each has its own shape as well as its own colour: a smooth wave, a zigzag, a line of loops |
@@ -353,7 +357,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `pistol.body` | 100 by 60 | Built. The small claw is part of it |
 | `pistol.claw` | 70 by 44 | Built. Joint at the left |
 | `sand.load` | 96 | Built. Added. A load of wet sand the pistol shrimp pushes out, drawn 0.4 BL wide (T107) |
-| `fx.sandPuff` | 128 | Built. Added. A puff of pale silt from a sand volcano, lighter than the bed, swelling to 1.1 BL as it thins (T108) |
+| `fx.sandPuff` | 128 | Built. Added. A puff of pale silt from a sand volcano, lighter than the bed, swelling to 1.1 BL as it thins (T108). Also the silt the shrimp stirs, tinted by the place (T141) |
 
 ### Litter (D43)
 
@@ -470,15 +474,24 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Snail | `snail.shell` 0.8 BL wide, with two feeler lines in front |
 | Small fish | `count` images 0.7 BL wide within an oval 5 BL long and 3 BL across, all turned to the heading within 0.15 radians. Each shadow lies 0.2 BL right and 0.27 BL down |
 | Seagrass fuzz | Food on a clump's blades: `food.seagrassFuzz` at the clump's place, size and turn, drawn right after the clump and faded with it |
+| Bubbles | Where a place has `bubbles` (the mangrove), every 5 to 12 s a seep opens on open mud 2 to 4.5 BL from the shrimp, and 2 to 5 bubbles come up a third of a second apart: `fx.bubble` at depth 30, 0.09 BL wide leaving the mud and 0.16 BL at the top 1.4 s later, then `fx.ripple` at depth 50 widening to 0.6 BL and fading over 0.9 s (T144) |
+| Food underfoot | Walking onto a patch with food, its picture is lit with the ADD tint, up to 20% and back over 0.4 s (T142) |
+| Silt | `fx.sandPuff` at depth 11, turned at random, tinted with the place's `silt.tint` (the lagoon untinted, the mangrove `#D0BC98`) at its `strength` (T141). A step's puff 0.25 to 0.7 BL over 1.8 s at up to 75%; digging in five puffs along the body, 0.45 to 1.5 BL over 3.5 s at up to 90%; a flip off the bed one at the tail, 0.35 to 1 BL over 2.2 s. Each is thickest a tenth of the way in, then thins as it spreads |
+| Seagrass sway | Each clump, and its fuzz, is a rope of 12 points along its length instead of an image, bent across the blades (T140): still to 0.42 of its length, where the blades leave the mat, and from there out to the tips a slow swing of 2.8% of its width, once every 6 s, the tips a little behind. The wave crosses the meadow the way the blades stream, 1900 px long. Among the blades, they push 7% of the width away from the shrimp's side, in half a second, and come back in two. Only clumps in view are drawn |
 | Turtle | The shell 6 BL from head end to tail, which is 784 of its image's pixels; the parts at the same scale. Each part's own joint is pinned at its place in `TURTLE_JOINTS`, under the shell. Gliding: front flippers turned 2.4 radians back from the head, rear flippers 2.5. The lower side mirrors the upper. Shadow `shadow.soft` 8.4 by 6.4 BL, 0.3 BL right and 0.4 BL down, at depth 30 |
 | Hunting fish | 4.5 BL from tail tip to snout, centred on its point. The tail pinned at `HUNTER_TAIL_JOINT`, turned up to 0.18 radians on patrol. Shadow 4.4 by 0.95 BL, 0.3 BL right and 0.4 BL down, at depth 30 |
 | Pistol shrimp and goby | The point is the burrow's mouth and the heading is where the goby looks. The goby 0.78 BL wide, 0.3 BL out along the heading, its tail end in a dark spot over the hole. The pistol shrimp 0.55 BL wide, 0.28 BL to the goby's right, turned 0.55 radians away, the big claw pinned at `PISTOL_CLAW_JOINT`. A small heap of wet, darker sand 0.44 BL ahead of it. One antenna line from its head to the goby's tail |
 | Burrowed shrimp | The shrimp, then the ground drawn over it in a rounded shape from 0.78 BL behind its centre to 0.24 BL ahead and 0.44 BL across, blurred at the rim and a tenth darker. It is painted from the bed under that spot each time the shrimp digs in, so it matches the sand round it (T101). The eyes and antennae stay out |
-| Dapple | The tile at 1 / 1.4, laid over the bed, the things and the cover with the SCREEN blend, at `dappleStrength` |
+| Dapple | The tile twice (T138): at 1 / 1.4 with 70% of `dappleStrength`, and 1.37 times larger with 55%, each over the bed, the things and the cover with the SCREEN blend. They slide different ways, so the net of light changes shape; the larger one also sways a few pixels to and fro. Weaker in murk, gone at night, dimmed under a cloud |
+| Specks | Where no marine snow falls (T138): `fx.snow` tinted `#F8F3E2`, 5 to 10 px, at depth 30, 26 in view. Each goes with the current and wanders a little, fading in and out over 4 to 9 s |
+| Cloud shadows | `fx.cloud` at depth 51, over the light on the bed, turned along the wind, at 55% times the place's `sky` share and the day's light (T138). Under one, the dapple dims by up to three quarters |
 | Bird | Two `bird.foot` 3.6 BL wide, 2.6 BL apart, each with `fx.ripple`. `bird.shadow.body` 9 BL wide. `bird.shadow.head` 4.25 BL wide, pinned 2.2 BL ahead of the body and turned toward the strike point. `fx.ripple` 2 BL wide at the strike point |
-| Murk | The image centred on the shrimp, at twice the size of the view |
+| Murk | The image centred on the shrimp, at twice the size of the view. Where a place's light has `thickens` (the mangrove, the lagoon, the channel and the shadow), the murk swells and ebbs over minutes (T146): clearest, the image is drawn 1.3 times larger at 80%, so the eye reaches further; thickest, at its own size and fully, with a flat veil of the `thickens` colour over the view at up to 14%, only in the thicker half |
+| Rain | Where a place has `rain` (the lagoon and the mangrove), while a shower falls, drops ring the surface over the view: `fx.rainRing` at depth 50, 0.35 to 0.8 BL across at its widest, growing from a quarter of that over 0.9 s and fading from 75%, 16 a second at full rain times the place's `sky` share, no more than 30 at once. The light patches and the shade under the roots dim by half at full rain (T149) |
+| Brown water after rain | The murk's veil takes the place's `rain.stain` colour (the lagoon `#7A5A30`, the mangrove `#5C3A18`), at up to 18% after 30 s of full rain, clearing over 200 s after it stops; where the murk thickens too, the two are mixed (T150) |
+| Shade under the roots | `shadow.soft` on the bed under each tangle, hollow and overhang, at depth 11, over the food and under the animals: 2.1 times the cover's reach across, moved 0.12 of its reach right and 0.18 down, away from the light, at 70% in full daylight, fading with the light at dusk, at night and under a cloud (T147) |
 | Dusk | `#F0B27A` laid over everything, the murk too, with the MULTIPLY blend at 55%. Caustics at 40% of their strength |
-| Night | `#1B2350` with MULTIPLY at 86%, over the murk too. No caustics. Then glowing plankton: `fx.glow` points 0.1 to 0.22 BL wide with the SCREEN blend at 22%, two for each square BL in the bright shallows and a third as many elsewhere. Within 1.5 BL of the wake of anything moving, up to full strength and 2.6 times wider |
+| Night | `#1B2350` with MULTIPLY at 86%, over the murk too. No caustics. Where the place sees the sky, `light.moon` in the dapple's two layers over that, with the SCREEN blend at 35% of `sky` as the night deepens, shivering (T139). Then glowing plankton: `fx.glow` points 0.1 to 0.22 BL wide with the SCREEN blend at 22%, two for each square BL in the bright shallows and a third as many elsewhere. Within 1.5 BL of the wake of anything moving, up to full strength and 2.6 times wider |
 | Over everything | `fx.vignette` stretched to the screen, then `fx.grain` at 7% |
 
 ## Replacing a painter with a painted file

@@ -216,7 +216,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 
 **Young fish** `creature.smallFish`. 0.7 BL each, in groups of 12 to 20.
 - Look: slim silver-olive spindles with a pale stripe, in mid-water, their shadows on the mud below.
-- Does: holds among the roots, all facing into the current. Bursts apart at a threat cue or a tail flip, and regroups.
+- Does: holds among the roots, all facing into the current. Now and then the whole group turns a little way together and back, one side first (T143). Bursts apart at a threat cue or a tail flip, and regroups.
 
 **Young shrimp** `shrimp.npc`. Two unnamed juveniles in zone E, and Nacre. Nacre rests at (4590, 2250), at the edge of the floating leaf and not beneath it: a leaf on the surface is not see-through, and she must be seen.
 
@@ -276,7 +276,7 @@ Beats: arrive by day, burrow, rest until dusk. At dusk the shoal comes out: graz
 | Id | Kind | Size | Look from above | Does |
 |----|------|------|-----------------|------|
 | `lagoon.bed` | Ground | Tile | Dull grey-beige sand, never clean (D41): silt in the hollows, golden-brown stains of algae film, faint broken ripple marks, small drifts of dead seagrass bits, shell grit, dark crumbs | Still |
-| `lagoon.seagrass.a`, `.b`, `.c` | Cover and decor | Clump 3 to 5 BL across | Thin ribbon blades `#3E6E4A`, dulled by silt, each 1.5 to 2.5 BL long, all bent the same way by the water, fanning from a patch of darker sand with dead blades lying in it. Young blades have paler tips. About half are old: brown toward the tip and spotted | Sways together in slow waves. Dense clumps are cover |
+| `lagoon.seagrass.a`, `.b`, `.c` | Cover and decor | Clump 3 to 5 BL across | Thin ribbon blades `#3E6E4A`, dulled by silt, each 1.5 to 2.5 BL long, all bent the same way by the water, fanning from a patch of darker sand with dead blades lying in it. Young blades have paler tips. About half are old: brown toward the tip and spotted | Sways together in slow waves, and gives way round the shrimp among its blades (T140). Dense clumps are cover |
 | `food.seagrassFuzz` | Food | Overlay on a clump | Soft tan-green fuzz along some blades | 3 s to clear |
 | `food.sandFilm` | Food | 2 to 3 BL across | A thin golden-brown sheen on the sand `#C9A24B`, uneven, with pin-sized bright bubbles | 4 s. Glows a little at dusk, when it is worth more |
 | `rock.a`, `.b`, `.c`, `rock.slab` | Obstacle | 1 to 3 BL | Already built | Solid |
@@ -509,7 +509,7 @@ A separate life on a farm, opened from the title screen once the story is finish
 |-------|------|-----------------|------------------|
 | The tank | 4 m across. At the larva's scale, about 300 BL | A bare white floor, scuffed, with a drain at the centre. A smooth curved wall all round. Hard light from above, the same all the time. Hundreds of postlarvae, all of one age | Hatchery tank |
 | The bag | 3 BL across | Water pressed in by clear plastic, creased, with dim light coming through it. Bubbles at the top edge. Others pressed close | Hatchery tank, dimmed |
-| The pond | About 0.5 ha, square, lined (T50). At 124 px a BL, endless on screen; the banks are reached only by swimming far | Opaque green water: the view reaches 3 BL. Black plastic with a thin film, creased at the seams. Black sludge in the middle. Straight banks under the same plastic. Paddle wheels at the edges. A shrimp about every 1.2 BL | Farm pond |
+| The pond | About 0.5 ha, square, lined (T50). At 124 px a BL, endless on screen; the banks are reached only by swimming far | Opaque green water: the view reaches 3 BL. Black plastic with a thin film, creased at the seams. Black sludge in the middle. Straight banks under the same plastic. Paddle wheels at the edges, churning the water. The same flat green from one day to the next (T148). A shrimp about every 1.2 BL | Farm pond |
 | The gate | 3 BL wide | Seen from inside the pond: a concrete sluice with wooden boards stacked in grooves, a mesh behind them. At the draining, the boards are lifted and the bag net's mesh shows as a shadow | Farm pond, at night |
 
 Nothing here is a hiding place. No rock, root, leaf or seagrass. That is the point of the place, and it is never said.

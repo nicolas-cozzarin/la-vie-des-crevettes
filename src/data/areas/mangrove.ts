@@ -21,7 +21,21 @@ export const mangrove: AreaDef = {
     { image: 'mangrove.sandmud', zone: { x: -300, y: 1250, w: 1150, h: 1500 }, feather: 320 },
   ],
   spawn: { x: 620, y: 2000, heading: 0 },
-  light: { dapple: 'light.dapple', dappleStrength: 0.75, murk: 'mangrove.murk' },
+  light: {
+    dapple: 'light.dapple',
+    dappleStrength: 0.75,
+    murk: 'mangrove.murk',
+    // The murk's own tea brown (T146).
+    thickens: 0x654d2f,
+  },
+  // Under the canopy a cloud's shadow is weaker: the leaves shade most of the bed already.
+  sky: 0.6,
+  // Showers, and after them water stained by the fallen leaves (T149, T150).
+  rain: { stain: 0x5c3a18 },
+  // Soft mud: every step lifts a little of it, paler than the bed.
+  silt: { strength: 1, tint: 0xd0bc98 },
+  // Rotting leaves in the mud give off gas.
+  bubbles: true,
   dayCycle: false,
   threats: ['bird'],
   music: 'music.mangrove',

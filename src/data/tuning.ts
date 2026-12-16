@@ -271,9 +271,184 @@ export const COVER = {
   fadeTime: 0.3,
 };
 
+/**
+ * Deep shade under the roots (section 11 of the plan, "Not a postcard";
+ * T147): a soft dark shape on the bed under each cover of `kinds`, `size`
+ * times the cover's reach across, moved `offset` of its reach down and to the
+ * right, away from the light. `alpha` in full daylight; it fades with the
+ * light, at dusk, at night and under a cloud.
+ */
+export const SHADE = {
+  kinds: ['tangle', 'hollow', 'overhang'] as const,
+  size: 2.1,
+  offset: { x: 0.12, y: 0.18 },
+  alpha: 0.7,
+};
+
 export const WATER_LIGHT = {
-  /** How fast the light patches slide, in design pixels per second. */
-  dappleDrift: { x: 6, y: 3.5 },
+  /**
+   * The light patches in two layers of the same picture (section 11 of the
+   * plan, "Water that moves"): each slides its own way, at its own size, and
+   * the second sways a little, so the net they make together keeps changing
+   * shape. `share` is each layer's part of the place's strength; `drift` is
+   * in design pixels per second; `scale` is the picture's size; `sway` is
+   * how far the second layer swings, in design pixels, and how many times a
+   * second.
+   */
+  layers: [
+    { drift: { x: 6, y: 3.5 }, scale: 1, share: 0.7 },
+    { drift: { x: -4.5, y: 5.5 }, scale: 1.37, share: 0.55 },
+  ],
+  sway: { reach: 5, rate: 0.23 },
+  /**
+   * Moonlight (section 11 of the plan, "moonlight that shivers"; T139): at
+   * night, where the place sees the sky, the moon's bands lie over the bed in
+   * the same two layers, at `strength` times the place's `sky`. Wherever the
+   * light is the moon's, in the channel too, it shivers: it jumps `reach`
+   * design pixels to and fro, `rate` times a second, and its brightness
+   * wavers by `flicker`, `flickerRate` times a second.
+   */
+  moon: {
+    key: 'light.moon',
+    strength: 0.35,
+    shiver: { reach: 2.5, rate: 0.9, flicker: 0.3, flickerRate: 0.55 },
+  },
+};
+
+/**
+ * Seagrass that sways and parts (section 11 of the plan, "A world that
+ * answers"; T140). `root` is a little past where the blades leave their
+ * roots in the picture (0.34 in `lagoon.seagrass`), so the mat stays still.
+ * `reach` is how far the tips swing, as a share of the picture's width, and
+ * `rate` how many times a second; `lag` how far behind the tips swing, in
+ * radians; `wavelength` the length in pixels of the wave that crosses the
+ * meadow along the water. `part`: how far the blades push away from the
+ * shrimp among them, how wide, and the seconds they take to give way and to
+ * come back. `points` along each clump.
+ */
+export const SWAY = {
+  root: 0.42,
+  reach: 0.028,
+  rate: 0.17,
+  lag: 2.2,
+  wavelength: 1900,
+  part: { reach: 0.07, width: 0.2, give: 0.5, back: 1.8 },
+  points: 12,
+};
+
+/**
+ * Bubbles from the mud (section 11 of the plan, "A world that answers";
+ * T144), where a place has `bubbles`. Seconds, and body lengths for sizes and
+ * how far from the shrimp a seep opens.
+ */
+export const BUBBLES = {
+  every: [5, 12] as const,
+  count: [2, 5] as const,
+  gap: 0.35,
+  near: [2, 4.5] as const,
+  rise: 1.4,
+  size: [0.09, 0.16] as const,
+  ring: { life: 0.9, size: 0.6 },
+  drift: 0.3,
+};
+
+/**
+ * Food found underfoot (doc 18, `footTaste`; T142): walking onto food, the
+ * patch brightens by `bright` for `pulse` seconds, at most once a patch
+ * every `every` seconds.
+ */
+export const UNDERFOOT = { pulse: 0.4, every: 10, bright: 0.2 };
+
+/**
+ * Silt stirred from the bed (section 11 of the plan, "A world that answers";
+ * T141), where the place's `silt` says how much. Sizes and places in body
+ * lengths, `life` in seconds. A step's puff rises under the walking legs,
+ * `along` ahead of the body's middle and `side` to one side, sides in turn,
+ * every `stride` walked. Digging in raises `dig.count` puffs along the body,
+ * coming out `out`, and a flip off the bed one from the tail. `drift` is the
+ * share of the water's speed the silt takes.
+ */
+export const SILT = {
+  stride: 0.45,
+  along: 0.1,
+  side: 0.16,
+  step: { from: 0.25, to: 0.7, life: 1.8, alpha: 0.75 },
+  dig: { count: 5, spread: 0.45, from: 0.45, to: 1.5, life: 3.5, alpha: 0.9 },
+  out: 2,
+  kick: { along: -0.5, from: 0.35, to: 1, life: 2.2, alpha: 0.85 },
+  drift: 0.6,
+  most: 24,
+};
+
+/**
+ * Cloud shadows (section 11 of the plan, "Water that moves"): the first
+ * `first` seconds into a place, then one every `every` seconds, by day.
+ * `speed` in pixels per second along `heading`; `length` and `width` as
+ * shares of the view's width; `alpha` at full strength; `dims` is the share
+ * of the light patches a cloud takes away where it lies thickest.
+ */
+export const CLOUDS = {
+  first: 20,
+  every: [35, 80] as const,
+  speed: 110,
+  heading: 0.35,
+  length: [1.3, 2] as const,
+  width: [0.8, 1.2] as const,
+  alpha: 0.55,
+  dims: 0.75,
+};
+
+/**
+ * The murk thickens and clears (section 11 of the plan, "Not a postcard";
+ * T146): two slow swells, of `slow` and `quick` seconds, the quick one making
+ * `quickShare` of the change. Where it is clearest, the murk's picture is
+ * drawn `clear.scale` times larger, so the eye reaches further, and at
+ * `clear.alpha`; where it is thickest, at its own size and fully, with a flat
+ * veil of the place's water over the view at `veil`.
+ */
+export const MURK = {
+  slow: 170,
+  quick: 90,
+  quickShare: 0.35,
+  clear: { scale: 1.3, alpha: 0.8 },
+  veil: 0.14,
+};
+
+/**
+ * Short showers by day where a place has `rain` (section 11 of the plan;
+ * T149, T150): the first may come `first` seconds into the place, then one
+ * every `every` seconds after the last ends, each lasting `lasts`, coming on
+ * and dying away over `ramp`. At full rain the light patches lose `dims` of
+ * their strength, and `rings.rate` drops a second make rings on the surface, times
+ * the share of the sky the place sees. Each ring is `rings.size` BL across
+ * at its widest, lasts `rings.life` seconds, at `rings.alpha`, and no more
+ * than `rings.most` are drawn at once.
+ * The water browns over `stain.rise` seconds of full rain and clears over
+ * `stain.fade` after, with a veil of the place's stain colour at up to
+ * `stain.alpha`.
+ */
+export const RAIN = {
+  first: 120,
+  every: [240, 480] as const,
+  lasts: [25, 50] as const,
+  ramp: 6,
+  dims: 0.5,
+  rings: { rate: 16, size: [0.35, 0.8] as const, life: 0.9, alpha: 0.75, most: 30 },
+  stain: { rise: 30, fade: 200, alpha: 0.18 },
+};
+
+/**
+ * Specks of silt hanging in the water (section 11 of the plan, "Water that
+ * moves"), in every place but the open sea, which has its snow. `wander` is
+ * in pixels per second, `size` in pixels, `life` in seconds.
+ */
+export const SPECKS = {
+  count: 26,
+  wander: 2.5,
+  life: [4, 9] as const,
+  size: [5, 10] as const,
+  alpha: 0.9,
+  tint: 0xf8f3e2,
 };
 
 /**
@@ -758,6 +933,12 @@ export const CREATURES = {
     pull: 1.5,
     drag: 2.4,
     reach: 5,
+    /**
+     * Turning together (section 11 of the plan; T143): every `every` seconds
+     * the school wheels by up to `angle` radians and back over `time`
+     * seconds, the turn passing across it in `lag` seconds.
+     */
+    wheel: { every: [7, 15] as const, angle: 0.6, time: 3.2, lag: 0.6 },
   },
   /** Doc 11, "Green turtle" (T106). BL, seconds and radians. */
   turtle: {

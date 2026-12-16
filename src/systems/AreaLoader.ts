@@ -18,8 +18,9 @@ import type {
   SeaBedDef,
   WallDef,
 } from '../data/areas/types';
-import { CAMERA, COVER, SEA, WORLD } from '../data/tuning';
+import { CAMERA, COVER, SEA, SHADE, SWAY, WORLD } from '../data/tuning';
 import { LIVE_KINDS, THREAT_KINDS } from './Creatures';
+import { SwayingGrass, type SwayingClump } from './Swaying';
 
 /**
  * Builds a place from its data with Phaser objects: the bed, what lies on it,
@@ -28,12 +29,15 @@ import { LIVE_KINDS, THREAT_KINDS } from './Creatures';
  * (`src/atelier/scene.ts`, and doc 14, "From data to picture").
  */
 
+/** A picture of the world: most are images; seagrass, which sways, is a rope (T140). */
+export type Picture = Phaser.GameObjects.Image | Phaser.GameObjects.Rope;
+
 /** A cover as the game uses it: a spot to hide under, and what is drawn for it. */
 export interface CoverHandle extends CoverSpot {
   id: string;
   def: CoverDef;
   /** Faded together while the player is beneath. */
-  images: Phaser.GameObjects.Image[];
+  images: Picture[];
   /** A floating leaf's shadow on the bed. */
   shadow?: Phaser.GameObjects.Image;
   alpha: number;
@@ -42,7 +46,7 @@ export interface CoverHandle extends CoverSpot {
 /** A food patch as drawn: its data and its picture, which fades as it is eaten. */
 export interface FoodHandle {
   def: FoodDef;
-  image: Phaser.GameObjects.Image;
+  image: Picture;
 }
 
 /** Something the shrimp can be curious about, with the pictures that get the pale rim. */
@@ -51,7 +55,7 @@ export interface RimSpot {
   id: string;
   x: number;
   y: number;
-  images: Phaser.GameObjects.Image[];
+  images: Picture[];
 }
 
 export interface LoadedArea {
@@ -66,8 +70,12 @@ export interface LoadedArea {
   spots: RimSpot[];
   /** Keep the bed under the view. Call after the camera moves. */
   placeGround(left: number, top: number): void;
-  /** Fade the cover the player is under and move the drifting leaves. */
+  /** Fade the cover the player is under, move the drifting leaves, sway the seagrass. */
   update(dt: number, playerX: number, playerY: number): void;
+  /** How far the seagrass has given way round the shrimp, 0 to 1, for the browser test. */
+  readonly parted: number;
+  /** The shade on the bed under the roots and ledges, to fade with the light (T147). */
+  shades: Phaser.GameObjects.Image[];
 }
 
 /** The view, in design pixels, at the game's zoom. */
@@ -98,6 +106,28 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
       .setRotation(rotation)
       .setAlpha(alpha)
       .setFlipX(flip(name))
+      .setDepth(depth);
+  };
+  /** As `centred`, but a rope along the picture's length, which can bend (T140). */
+  const roped = (
+    name: string,
+    x: number,
+    y: number,
+    width: number,
+    depth: number,
+    rotation = 0,
+  ): Phaser.GameObjects.Rope => {
+    const key = ensureTexture(scene, name);
+    const frame = scene.textures.getFrame(key);
+    // Evenly along the picture's length, from its upstream end.
+    const points = Array.from({ length: SWAY.points }, (_, index) => ({
+      x: frame.width * (index / (SWAY.points - 1) - 0.5),
+      y: 0,
+    }));
+    return scene.add
+      .rope(x, y, key, undefined, points, true)
+      .setScale(width / frame.width)
+      .setRotation(rotation)
       .setDepth(depth);
   };
   const shadow = (
@@ -318,8 +348,25 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
   }
 
   const covers: CoverHandle[] = [];
+  const swaying: SwayingClump[] = [];
+  const shades: Phaser.GameObjects.Image[] = [];
+  const shaded: readonly string[] = SHADE.kinds;
   for (const cover of area.cover ?? []) {
-    const images: Phaser.GameObjects.Image[] = [];
+    const images: Picture[] = [];
+    // Under roots and ledges the bed lies in deep shade, over the food and under the animals (T147).
+    if (shaded.includes(cover.kind)) {
+      const across = cover.r * SHADE.size;
+      shades.push(
+        shadow(
+          cover.x + cover.r * SHADE.offset.x,
+          cover.y + cover.r * SHADE.offset.y,
+          across,
+          across,
+          SHADE.alpha,
+          DEPTH.groundObjects + 1,
+        ),
+      );
+    }
     let leafShadow: Phaser.GameObjects.Image | undefined;
     if (cover.image) {
       const width = cover.width ?? (cover.r * 2) / (imageFit(cover.image).fill ?? 1);
@@ -335,20 +382,25 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
           turn,
         );
       }
-      images.push(centred(cover.image, cover.x, cover.y, width, DEPTH.cover, turn));
+      // Seagrass sways and parts, and the fuzz on it with it (T140).
+      const sways = cover.kind === 'seagrass' && !flip(cover.image);
+      const ropes: Phaser.GameObjects.Rope[] = [];
+      const picture = (name: string, size: number, rotation: number | undefined): Picture => {
+        if (!sways) return centred(name, cover.x, cover.y, size, DEPTH.cover, rotation);
+        const rope = roped(name, cover.x, cover.y, size, DEPTH.cover, rotation);
+        ropes.push(rope);
+        return rope;
+      };
+      images.push(picture(cover.image, width, turn));
       for (const food of area.food ?? []) {
         if (food.kind !== 'seagrassFuzz' || food.x !== cover.x || food.y !== cover.y) continue;
-        const image = centred(
-          'food.seagrassFuzz',
-          food.x,
-          food.y,
-          food.size,
-          DEPTH.cover,
-          food.rotation,
-        );
+        const image = picture('food.seagrassFuzz', food.size, food.rotation);
         images.push(image);
         foods.push({ def: food, image });
         spots.push({ id: 'food.seagrassFuzz', x: food.x, y: food.y, images: [image] });
+      }
+      if (ropes.length > 0) {
+        swaying.push({ ropes, x: cover.x, y: cover.y, turn, width, r: cover.r });
       }
     }
     if (cover.discovery && images.length > 0) {
@@ -367,6 +419,7 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
   }
 
   const fadeRate = (1 - COVER.fadedAlpha) / COVER.fadeTime;
+  const grass = swaying.length > 0 ? new SwayingGrass(swaying) : null;
 
   return {
     area,
@@ -412,6 +465,11 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
           for (const image of cover.images) image.setAlpha(cover.alpha);
         }
       }
+      grass?.update(dt, scene.cameras.main.worldView, { x: playerX, y: playerY });
+    },
+    shades,
+    get parted() {
+      return grass?.parted ?? 0;
     },
   };
 }

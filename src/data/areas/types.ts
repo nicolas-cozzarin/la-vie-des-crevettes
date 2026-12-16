@@ -244,6 +244,11 @@ export interface LightDef {
    */
   murk?: string;
   /**
+   * The colour the water turns as its murk thickens (T146). Left out, the
+   * murk holds steady.
+   */
+  thickens?: number;
+  /**
    * Share of colour the place's water takes away, from 0 to 1, under what the
    * mood takes (doc 04: the shadow is the channel, drained of colour).
    */
@@ -278,6 +283,26 @@ export interface AreaDef {
   journey?: { x: number; y: number }[];
   /** Marine snow sinks through the water (doc 11, `fx.snow`). */
   snow?: boolean;
+  /**
+   * How much of the sky the place sees, 0 to 1 (section 11 of the plan):
+   * cloud shadows pass over by day this strong (`fx.cloud`; T138), and where
+   * it has nights, the moon's light lies on the bed this strong (T139). Left
+   * out, none.
+   */
+  sky?: number;
+  /**
+   * Short showers by day, where the place has `sky` (T149), and the colour
+   * its water browns to after them, washed out of the leaf litter (T150).
+   */
+  rain?: { stain: number };
+  /**
+   * The bed gives up silt where the shrimp walks, digs or flips off it, this
+   * much, 0 to 1, in this colour (section 11 of the plan; T141). Left out,
+   * none.
+   */
+  silt?: { strength: number; tint: number };
+  /** Now and then bubbles of gas come up out of the mud (section 11 of the plan; T144). */
+  bubbles?: boolean;
   /**
    * Where a bed lies under the water. Beyond it is open water: the shrimp only
    * swims there, and its shadow fades (doc 11, "Chapter 5"; T122). Left out,

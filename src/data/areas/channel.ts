@@ -51,7 +51,13 @@ export const channel: AreaDef = {
     { image: 'lagoon.bed', zone: { x: 500, y: 700, w: 2000, h: 1200 }, feather: 500 },
   ],
   spawn: { x: 11500, y: 1300, heading: Math.PI },
-  light: { dapple: 'light.moon', dappleStrength: 0.7, murk: 'channel.murk' },
+  light: {
+    dapple: 'light.moon',
+    dappleStrength: 0.7,
+    murk: 'channel.murk',
+    // The murk's own blue black (T146).
+    thickens: 0x0c1222,
+  },
   threats: ['fish'],
   music: 'music.channel',
   ambience: 'amb.channel',

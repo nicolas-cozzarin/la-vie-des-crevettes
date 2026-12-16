@@ -1,7 +1,9 @@
 /**
  * A school of young fish holding in mid-water, all facing into the current.
  * A tail flip close by, or a threat's cue, bursts it apart, and the fish
- * drift back to their places. See docs/11-world-catalogue.md, "Young fish".
+ * drift back to their places. Now and then, holding, they all turn together
+ * a little way and back, the turn passing across the school (T143). See
+ * docs/11-world-catalogue.md, "Young fish".
  * Nothing here knows about the engine.
  */
 
@@ -19,6 +21,12 @@ export interface SchoolTuning {
   drag: number;
   /** BL. A tail flip this close to the school's middle bursts it. */
   reach: number;
+  /**
+   * Now and then the school wheels together and back (section 11 of the
+   * plan; T143): every `every` seconds, by up to `angle` radians, over `time`
+   * seconds, the turn passing from one side of it to the other in `lag`.
+   */
+  wheel: { every: readonly [number, number]; angle: number; time: number; lag: number };
 }
 
 export interface Fish {
@@ -40,6 +48,11 @@ interface Swimmer extends Fish {
 export class School {
   private readonly swimmers: Swimmer[] = [];
   private time = 0;
+  /** The next wheel: when it starts and how far it turns. */
+  private wheelAt = 0;
+  private wheelAngle = 0;
+  /** How far across the school each fish is, 0 on the side the turn starts, 1 on the other. */
+  private readonly across: number[] = [];
 
   constructor(
     private readonly tuning: SchoolTuning,
@@ -48,7 +61,7 @@ export class School {
     private readonly facing: number,
     count: number,
     private readonly bodyLengthPx: number,
-    random: () => number,
+    private readonly random: () => number,
   ) {
     const bl = bodyLengthPx;
     for (let index = 0; index < count; index++) {
@@ -68,6 +81,34 @@ export class School {
         turn: (random() - 0.5) * 0.3,
       });
     }
+    const sides = this.swimmers.map((one) => one.placeY);
+    const low = Math.min(0, ...sides);
+    const high = Math.max(0, ...sides);
+    for (const side of sides) this.across.push(high > low ? (side - low) / (high - low) : 0);
+    this.planWheel(0);
+  }
+
+  /** How far the school has wheeled from facing into the current, for a fish `across` it. */
+  private wheeled(across: number): number {
+    const w = this.tuning.wheel;
+    const into = (this.time - this.wheelAt - across * w.lag) / w.time;
+    if (into <= 0 || into >= 1) return 0;
+    return this.wheelAngle * Math.sin(Math.PI * into);
+  }
+
+  /** When the next wheel comes after `after`, and how far: either way, by half the tuned angle or more. */
+  private planWheel(after: number): void {
+    const w = this.tuning.wheel;
+    const [shortest, longest] = w.every;
+    this.wheelAt = after + shortest + this.random() * (longest - shortest);
+    const way = this.random() < 0.5 ? -1 : 1;
+    this.wheelAngle = way * w.angle * (0.5 + 0.5 * this.random());
+  }
+
+  /** Whether the school is wheeling now. For tests. */
+  get wheeling(): boolean {
+    const w = this.tuning.wheel;
+    return this.time > this.wheelAt && this.time < this.wheelAt + w.time + w.lag;
   }
 
   get fish(): readonly Fish[] {
@@ -112,8 +153,10 @@ export class School {
     const t = this.tuning;
     const bl = this.bodyLengthPx;
     this.time += dt;
+    const w = t.wheel;
+    if (this.time >= this.wheelAt + w.time + w.lag) this.planWheel(this.time);
     const across = this.facing + Math.PI / 2;
-    for (const one of this.swimmers) {
+    this.swimmers.forEach((one, index) => {
       const sway = Math.sin(this.time * 0.8 + one.phase) * t.sway * bl;
       const goalX = this.x + one.placeX + Math.cos(across) * sway;
       const goalY = this.y + one.placeY + Math.sin(across) * sway;
@@ -123,8 +166,12 @@ export class School {
       one.y += one.vy * dt;
       const speed = Math.hypot(one.vx, one.vy);
       // Fast, it faces where it swims; holding, it faces into the current.
-      const holding = this.facing + one.turn + 0.06 * Math.sin(this.time * 1.3 + one.phase);
+      const holding =
+        this.facing +
+        one.turn +
+        0.06 * Math.sin(this.time * 1.3 + one.phase) +
+        this.wheeled(this.across[index] ?? 0);
       one.heading = speed > 0.6 * bl ? Math.atan2(one.vy, one.vx) : holding;
-    }
+    });
   }
 }

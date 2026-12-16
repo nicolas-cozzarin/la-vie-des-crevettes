@@ -136,6 +136,12 @@ export class Threats {
     return this.director.stage === 'cue';
   }
 
+  /** A threat is about, from its first sign until it leaves: the eyes follow it (T145). */
+  get about(): boolean {
+    const stage = this.director.stage;
+    return stage !== 'idle' && stage !== 'release';
+  }
+
   /** The fish charging now: where its head is and where it is going (T105). */
   get charging(): Charge | null {
     const fish = this.director.fish;

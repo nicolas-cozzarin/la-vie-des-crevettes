@@ -45,6 +45,8 @@ export interface RigFeel {
   afraid: boolean;
   /** What the antennae turn toward and the body leans to. */
   target: { x: number; y: number } | null;
+  /** Where a threat's sound or sign comes from, while it is about: the eyes swivel toward it (T145). */
+  heard?: { x: number; y: number } | null;
   /** The 0.35 s flinch of doc 10. */
   startled: boolean;
   /** Grazing with the mouth on the food: the front legs pick (doc 14, "Graze"). */
@@ -125,6 +127,11 @@ function rgb(color: readonly [number, number, number]): number {
 const WIGGLE_BEND = 0.32;
 
 const ANTENNA_POINTS = 14;
+/** Radians: each eye's stalk at rest, out from the heading; how far it swivels either way; seconds to turn. */
+const EYE_REST = 0.95;
+const EYE_SWIVEL = 0.5;
+const EYE_EASE = 0.08;
+
 /** Longest time step for the antennae, in seconds. Longer frames are cut up. */
 const ANTENNA_STEP = 1 / 120;
 /** The most one link of an antenna bends from the link before it, in radians. */
@@ -253,6 +260,10 @@ export class ShrimpRig {
   /** The gut's look as last set, so the tint is changed only when it moves. */
   private gutSet = -1;
   private target: { x: number; y: number } | null = null;
+  /** Where the eyes look, if anywhere: what was heard, else the target (T145). */
+  private lookAt: { x: number; y: number } | null = null;
+  /** How far each eye has swivelled from its rest, in radians. */
+  private readonly eyeTurn = [0, 0];
   private readonly look: RigLook;
 
   constructor(
@@ -405,6 +416,7 @@ export class ShrimpRig {
     const ry = fx;
 
     this.placeBody(dt, pose, bl, scale);
+    this.turnEyes(dt, pose);
     this.placeHead(pose, bl, scale, fx, fy, rx, ry);
     this.placeShadows(pose, bl);
 
@@ -419,6 +431,24 @@ export class ShrimpRig {
     this.placed = true;
   }
 
+  /**
+   * The eyes on their stalks swivel toward what was heard or what the shrimp
+   * looks at, each only as far as its stalk allows, quickly (section 11 of the
+   * plan; T145). With nothing to look at they come back to rest.
+   */
+  private turnEyes(dt: number, pose: RigPose): void {
+    [-1, 1].forEach((side, index) => {
+      let want = 0;
+      if (this.lookAt) {
+        const toward = Math.atan2(this.lookAt.y - pose.y, this.lookAt.x - pose.x);
+        const rest = pose.heading + side * EYE_REST;
+        want = Phaser.Math.Clamp(wrapAngle(toward - rest), -EYE_SWIVEL, EYE_SWIVEL);
+      }
+      const now = this.eyeTurn[index] ?? 0;
+      this.eyeTurn[index] = now + (want - now) * approach(dt, EYE_EASE);
+    });
+  }
+
   /** Eases every channel of the expression toward the one asked for. */
   private feel(dt: number, feel: RigFeel | undefined): void {
     const wanted = held(feel?.expression ?? MOOD_EXPRESSIONS.calm);
@@ -427,6 +457,7 @@ export class ShrimpRig {
       this.shown[channel] += (wanted[channel] - this.shown[channel]) * amount;
     }
     this.target = feel?.target ?? null;
+    this.lookAt = feel?.heard ?? this.target;
     const startled = feel?.startled === true;
     this.flinch += ((startled ? 1 : 0) - this.flinch) * approach(dt, startled ? 0.04 : 0.12);
     const rubbing = feel?.rubbing ?? null;
@@ -633,7 +664,7 @@ export class ShrimpRig {
           pose.x + fx * 0.288 * bl + rx * side * 0.034 * bl,
           pose.y + fy * 0.288 * bl + ry * side * 0.034 * bl,
         )
-        .setRotation(pose.heading + side * 0.95)
+        .setRotation(pose.heading + side * EYE_REST + (this.eyeTurn[index] ?? 0))
         .setScale(scale);
       (this.scales[index] as Phaser.GameObjects.Image)
         .setPosition(

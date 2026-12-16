@@ -6,6 +6,7 @@ import { Activity, type OtherShrimp } from '../core/activity/Activity';
 import { Bonds } from '../core/bonds/Bonds';
 import { EventBus } from '../core/events';
 import { FoodPatch } from '../core/food/FoodPatch';
+import { Underfoot } from '../core/food/underfoot';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
 import { gutFullness } from '../core/feelings/gut';
 import { Pulse } from '../core/feelings/Pulse';
@@ -59,6 +60,7 @@ import {
   BURROW,
   CAMERA,
   CREATURES,
+  CLOUDS,
   CURIOSITY,
   CURRENT,
   DAY,
@@ -89,6 +91,7 @@ import {
   SPAWN,
   STING,
   STORY,
+  UNDERFOOT,
   WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
@@ -96,7 +99,7 @@ import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
 import { debugRequested, exploreTime } from '../platform/address';
-import { loadArea, type CoverHandle, type LoadedArea } from '../systems/AreaLoader';
+import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
 import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
 import { AudioDirector } from '../systems/AudioDirector';
 import { DayNight } from '../systems/DayNight';
@@ -122,6 +125,11 @@ import { Shoal } from '../systems/Shoal';
 import { Travellers } from '../systems/Travellers';
 import { Pond, POND_ONE } from '../systems/Pond';
 import { WaterLight } from '../systems/WaterLight';
+import { WaterSpecks } from '../systems/WaterSpecks';
+import { Silt } from '../systems/Silt';
+import { Rain } from '../systems/Rain';
+import { Bubbles } from '../systems/Bubbles';
+import { Clouds } from '../systems/Clouds';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
 
@@ -220,7 +228,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private audio!: AudioDirector;
 
   private patches: FoodPatch[] = [];
-  private foodImages = new Map<FoodPatch, Phaser.GameObjects.Image>();
+  private foodImages = new Map<FoodPatch, Picture>();
   private scent!: ScentField;
   private memory!: RibbonMemory;
   /** Seconds of play, for the ribbon memory. */
@@ -271,6 +279,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private shells!: ShedShells;
   private drifting!: DriftingFoods;
   private streaks!: Streaks;
+  /** Silt hanging in the water, drifting the way it runs (section 11 of the plan). */
+  private specks: WaterSpecks | null = null;
+  private silt: Silt | null = null;
+  private bubbles: Bubbles | null = null;
+  private rain: Rain | null = null;
+  private underfoot = new Underfoot(UNDERFOOT);
+  /** The food pictures brightened now, to be put back. */
+  private brightFood = new Set<FoodPatch>();
+  /** Cloud shadows passing by day, where the place is open to the sky (section 11 of the plan). */
+  private clouds: Clouds | null = null;
   /** Marine snow, where the place has it (doc 11, `fx.snow`). */
   private snow: SeaSnow | null = null;
   /** The spawning, and its eggs once begun (doc 12, `s5.spawn`; T123). */
@@ -374,6 +392,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     this.snow = area.snow ? new SeaSnow(this) : null;
+    this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
+    this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
+    this.underfoot = new Underfoot(UNDERFOOT);
+    this.bubbles = area.bubbles
+      ? new Bubbles(this, area, this.loaded.bodyLengthPx, this.loaded.obstacles)
+      : null;
+    this.brightFood = new Set();
+    this.clouds = area.sky ? new Clouds(this, area, area.sky) : null;
+    this.rain =
+      area.sky && area.rain ? new Rain(this, area, this.loaded.bodyLengthPx, area.sky) : null;
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
     this.spawnZoom = 1;
@@ -406,7 +434,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.restingToDusk = false;
     this.restBegunNow = false;
     this.zones = new ZoneTracker(this.loaded.zones);
-    this.light = new WaterLight(this, area.light);
+    this.light = new WaterLight(this, area.light, area.dayCycle ? (area.sky ?? 0) : 0, area.id);
+    this.light.shadeUnder(this.loaded.shades);
     // A place with a day cycle opens by day; explore mode may ask for another time.
     this.day = null;
     this.dayNight = null;
@@ -630,6 +659,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       shortOfSleep: this.feelings.has('shortOfSleep'),
       slept: this.sleep.slept,
       glare: this.glare.on,
+      clouds: this.clouds?.count ?? 0,
+      moonlight: this.light.moonlight,
+      murk: this.light.murkiness,
+      parted: this.loaded.parted,
+      silt: this.silt?.count ?? 0,
+      underfoot: this.underfoot.last,
+      bubbles: this.bubbles?.count ?? 0,
+      rain: this.rain?.showers.intensity ?? 0,
+      rings: this.rain?.count ?? 0,
+      stain: this.rain?.showers.stain ?? 0,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -680,7 +719,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
     // `?debug`: F9 cycles the forced mood, to look at each one. F10 calls
     // the bird at once. F8 brings the molt signal, and Shift and F8 a
-    // companion's, the nearest. F6 sends a drifting leaf over the shrimp.
+    // companion's, the nearest. F6 sends a drifting leaf over the shrimp. F2
+    // brings a shower where a place has rain.
     const stopDebug = debugRequested()
       ? app.keyboard.onDebugKey((key) => {
           if (key === 'mood') this.cycleMood();
@@ -689,6 +729,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
           else if (key === 'herMolt') this.shoal.moltNearest();
           else if (key === 'leaf') this.leaves?.send(this.motion);
           else if (key === 'travellers') this.travellers?.now();
+          else if (key === 'rain') this.rain?.showers.now();
           else this.answerMolt(this.molting.signal());
         })
       : null;
@@ -916,10 +957,22 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.drifting.update(frame);
     this.streaks.update(frame, this.cameras.main.worldView);
     this.snow?.update(frame, this.cameras.main.worldView);
+    this.specks?.update(frame, this.cameras.main.worldView);
+    this.silt?.update(frame, {
+      x: this.motion.x,
+      y: this.motion.y,
+      heading: this.motion.heading,
+      mode: this.motion.mode,
+      burrowDepth: this.activity.burrowDepth,
+    });
+    this.bubbles?.update(frame, this.motion);
+    this.stepClouds(frame);
+    this.stepRain(frame);
     this.stepSpawning(frame);
     this.rim.set(this.rimmed());
     this.rim.update(frame);
     for (const [patch, image] of this.foodImages) image.setAlpha(0.15 + 0.85 * patch.amount);
+    this.stepUnderfoot(frame);
     this.wiggleLeft = Math.max(0, this.wiggleLeft - frame);
     this.molting.draw(frame);
     this.rig.setGrowth(this.molting.growth);
@@ -1474,6 +1527,56 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /**
+   * Cloud shadows (section 11 of the plan): new ones only by day, and those
+   * passing fade with the daylight. The light patches dim under them.
+   */
+  /**
+   * Food found underfoot (doc 18, `footTaste`; T142): walking onto a patch
+   * with food, it brightens under the feet for a moment. Swimming over it
+   * does nothing.
+   */
+  private stepUnderfoot(frame: number): void {
+    this.underfoot.step(
+      frame,
+      { x: this.motion.x, y: this.motion.y, walking: this.motion.mode === 'walk' },
+      this.patches,
+    );
+    for (const [patch, image] of this.foodImages) {
+      if (!(image instanceof Phaser.GameObjects.Image)) continue;
+      const bright = this.underfoot.brightness(patch.id);
+      if (bright > 0) {
+        const level = Math.round(255 * bright);
+        image.setTintMode(Phaser.TintModes.ADD).setTint((level << 16) | (level << 8) | level);
+        this.brightFood.add(patch);
+      } else if (this.brightFood.delete(patch)) {
+        image.setTintMode(Phaser.TintModes.MULTIPLY).clearTint();
+      }
+    }
+  }
+
+  private stepClouds(frame: number): void {
+    if (!this.clouds) return;
+    const day = this.day;
+    const shade = this.clouds.update(
+      frame,
+      this.cameras.main.worldView,
+      !day || day.phase === 'day',
+      day ? day.light.caustics : 1,
+      this.motion,
+    );
+    this.light.setShade(shade * CLOUDS.dims);
+  }
+
+  /** Showers by day, and the brown water after them (T149, T150). Only seen. */
+  private stepRain(frame: number): void {
+    if (!this.rain || !this.area.rain) return;
+    const day = this.day;
+    this.rain.update(frame, this.cameras.main.worldView, !day || day.phase === 'day');
+    this.light.setRain(this.rain.showers.intensity);
+    this.light.setStain(this.rain.showers.stain, this.area.rain.stain);
+  }
+
+  /**
    * Glare (doc 18, `nightEyes`; T137): by day, out on open sand, not tucked
    * in and not by cover, the edges of the view wash pale. Burrowing, hiding,
    * cover and dusk end it.
@@ -1910,6 +2013,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       expression: withActivity(withConditions(MOOD_EXPRESSIONS[shown], has), sensing),
       afraid: mood === 'afraid',
       target,
+      // From a threat's first sign until it leaves, the eyes go to it (T145).
+      heard: this.threats.about ? this.threats.danger : null,
       startled: has('startled'),
       grazing: eating,
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
@@ -1932,7 +2037,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /** The pictures of what the shrimp is curious about, while it is curious (doc 10, "Screen"). */
-  private rimmed(): Phaser.GameObjects.Image[] {
+  private rimmed(): Picture[] {
     const target = this.feelings.mood === 'curious' ? this.pull.target : null;
     if (!target) return [];
     if (target.ref) return this.creatures.imagesOf(target.ref);

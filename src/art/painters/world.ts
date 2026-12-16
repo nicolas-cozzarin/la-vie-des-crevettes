@@ -319,6 +319,47 @@ const glare: Painter = {
   },
 };
 
+/** The shade of a cloud, a deep blue-grey: what the bed loses when the sun goes in. */
+const CLOUD: Rgb = [24, 40, 52];
+
+/**
+ * A cloud's shadow on the bed (section 11 of the plan): a soft, uneven shape,
+ * long along the wind, darkest in the middle and fading to nothing at its
+ * edge. Stretched to the cloud's size and laid along the wind.
+ */
+const cloud: Painter = {
+  width: 512,
+  height: 320,
+  paint(ctx, width, height) {
+    const random = seededRandom(613);
+    const puff = (x: number, y: number, rx: number, ry: number, strength: number): void => {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1, ry / rx);
+      const fill = ctx.createRadialGradient(0, 0, 0, 0, 0, rx);
+      fill.addColorStop(0, rgba(CLOUD, strength));
+      fill.addColorStop(0.6, rgba(CLOUD, strength * 0.55));
+      fill.addColorStop(1, rgba(CLOUD, 0));
+      ctx.fillStyle = fill;
+      ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+      ctx.restore();
+    };
+    // A heart, and puffs around it that make the edge uneven.
+    puff(width / 2, height / 2, width * 0.42, height * 0.4, 0.5);
+    for (let index = 0; index < 9; index++) {
+      const angle = (index / 9) * Math.PI * 2 + random() * 0.5;
+      const distance = 0.18 + random() * 0.12;
+      puff(
+        width / 2 + Math.cos(angle) * width * distance,
+        height / 2 + Math.sin(angle) * height * distance,
+        width * (0.14 + random() * 0.1),
+        height * (0.16 + random() * 0.1),
+        0.22 + random() * 0.12,
+      );
+    }
+  },
+};
+
 /** Paper grain, laid over the whole picture. */
 const grain: Painter = {
   width: 256,
@@ -347,5 +388,6 @@ export const worldPainters: Record<string, Painter> = {
   'shadow.soft': softShadow,
   'fx.vignette': vignette,
   'fx.glare': glare,
+  'fx.cloud': cloud,
   'fx.grain': grain,
 };

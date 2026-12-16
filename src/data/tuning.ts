@@ -272,8 +272,52 @@ export const COVER = {
 };
 
 export const WATER_LIGHT = {
-  /** How fast the light patches slide, in design pixels per second. */
-  dappleDrift: { x: 6, y: 3.5 },
+  /**
+   * The light patches in two layers of the same picture (section 11 of the
+   * plan, "Water that moves"): each slides its own way, at its own size, and
+   * the second sways a little, so the net they make together keeps changing
+   * shape. `share` is each layer's part of the place's strength; `drift` is
+   * in design pixels per second; `scale` is the picture's size; `sway` is
+   * how far the second layer swings, in design pixels, and how many times a
+   * second.
+   */
+  layers: [
+    { drift: { x: 6, y: 3.5 }, scale: 1, share: 0.7 },
+    { drift: { x: -4.5, y: 5.5 }, scale: 1.37, share: 0.55 },
+  ],
+  sway: { reach: 5, rate: 0.23 },
+};
+
+/**
+ * Specks of silt hanging in the water (section 11 of the plan, "Water that
+ * moves"), in every place but the open sea, which has its snow. `wander` is
+ * in pixels per second, `size` in pixels, `life` in seconds.
+ */
+/**
+ * Cloud shadows (section 11 of the plan, "Water that moves"): the first
+ * `first` seconds into a place, then one every `every` seconds, by day.
+ * `speed` in pixels per second along `heading`; `length` and `width` as
+ * shares of the view's width; `alpha` at full strength; `dims` is the share
+ * of the light patches a cloud takes away where it lies thickest.
+ */
+export const CLOUDS = {
+  first: 20,
+  every: [35, 80] as const,
+  speed: 110,
+  heading: 0.35,
+  length: [1.3, 2] as const,
+  width: [0.8, 1.2] as const,
+  alpha: 0.55,
+  dims: 0.75,
+};
+
+export const SPECKS = {
+  count: 26,
+  wander: 2.5,
+  life: [4, 9] as const,
+  size: [5, 10] as const,
+  alpha: 0.9,
+  tint: 0xf8f3e2,
 };
 
 /**

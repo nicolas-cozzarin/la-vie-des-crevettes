@@ -71,6 +71,7 @@ export const lagoon: AreaDef = {
   ],
   spawn: { x: 7600, y: 2650, heading: Math.PI },
   light: { dapple: 'light.caustics', dappleStrength: 0.35, murk: 'lagoon.murk' },
+  clouds: 1,
   dayCycle: true,
   // Once a life, by day, a boat's engine far off (doc 18, `farEngine`; T135).
   farEngine: true,

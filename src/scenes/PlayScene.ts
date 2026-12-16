@@ -59,6 +59,7 @@ import {
   BURROW,
   CAMERA,
   CREATURES,
+  CLOUDS,
   CURIOSITY,
   CURRENT,
   DAY,
@@ -122,6 +123,8 @@ import { Shoal } from '../systems/Shoal';
 import { Travellers } from '../systems/Travellers';
 import { Pond, POND_ONE } from '../systems/Pond';
 import { WaterLight } from '../systems/WaterLight';
+import { WaterSpecks } from '../systems/WaterSpecks';
+import { Clouds } from '../systems/Clouds';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
 
@@ -271,6 +274,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private shells!: ShedShells;
   private drifting!: DriftingFoods;
   private streaks!: Streaks;
+  /** Silt hanging in the water, drifting the way it runs (section 11 of the plan). */
+  private specks: WaterSpecks | null = null;
+  /** Cloud shadows passing by day, where the place is open to the sky (section 11 of the plan). */
+  private clouds: Clouds | null = null;
   /** Marine snow, where the place has it (doc 11, `fx.snow`). */
   private snow: SeaSnow | null = null;
   /** The spawning, and its eggs once begun (doc 12, `s5.spawn`; T123). */
@@ -374,6 +381,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     this.snow = area.snow ? new SeaSnow(this) : null;
+    this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
+    this.clouds = area.clouds ? new Clouds(this, area, area.clouds) : null;
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
     this.spawnZoom = 1;
@@ -630,6 +639,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       shortOfSleep: this.feelings.has('shortOfSleep'),
       slept: this.sleep.slept,
       glare: this.glare.on,
+      clouds: this.clouds?.count ?? 0,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -916,6 +926,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.drifting.update(frame);
     this.streaks.update(frame, this.cameras.main.worldView);
     this.snow?.update(frame, this.cameras.main.worldView);
+    this.specks?.update(frame, this.cameras.main.worldView);
+    this.stepClouds(frame);
     this.stepSpawning(frame);
     this.rim.set(this.rimmed());
     this.rim.update(frame);
@@ -1471,6 +1483,23 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     } else if (event === 'roused') {
       this.feelings.stimulus('startle');
     }
+  }
+
+  /**
+   * Cloud shadows (section 11 of the plan): new ones only by day, and those
+   * passing fade with the daylight. The light patches dim under them.
+   */
+  private stepClouds(frame: number): void {
+    if (!this.clouds) return;
+    const day = this.day;
+    const shade = this.clouds.update(
+      frame,
+      this.cameras.main.worldView,
+      !day || day.phase === 'day',
+      day ? day.light.caustics : 1,
+      this.motion,
+    );
+    this.light.setShade(shade * CLOUDS.dims);
   }
 
   /**

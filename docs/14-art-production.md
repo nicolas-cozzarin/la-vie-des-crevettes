@@ -262,6 +262,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `shadow.soft` | 128 | Built |
 | `fx.vignette` | 480 by 270 | Built |
 | `fx.glare` | 480 by 270 | Built. Added (T137). The edges washed pale, in the colour of sunlit sand, reaching further in than `fx.vignette`: glare on open sand by day. Stretched to the screen in the HUD, in place of the usual edges as it comes. In `src/art/painters/world.ts` |
+| `fx.cloud` | 512 by 320 | Built (T138). A cloud's shadow on the bed: soft blue-grey puffs, `#182834` at most, fading to nothing at the rim. Stretched to each passing cloud and laid along the wind. In `src/art/painters/world.ts` |
 | `fx.grain` | 256, tile | Built |
 | `ground.sand` | 1024, tile | Built |
 | `rock.a`, `rock.b`, `rock.c` | 256 | Built |
@@ -474,7 +475,9 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Hunting fish | 4.5 BL from tail tip to snout, centred on its point. The tail pinned at `HUNTER_TAIL_JOINT`, turned up to 0.18 radians on patrol. Shadow 4.4 by 0.95 BL, 0.3 BL right and 0.4 BL down, at depth 30 |
 | Pistol shrimp and goby | The point is the burrow's mouth and the heading is where the goby looks. The goby 0.78 BL wide, 0.3 BL out along the heading, its tail end in a dark spot over the hole. The pistol shrimp 0.55 BL wide, 0.28 BL to the goby's right, turned 0.55 radians away, the big claw pinned at `PISTOL_CLAW_JOINT`. A small heap of wet, darker sand 0.44 BL ahead of it. One antenna line from its head to the goby's tail |
 | Burrowed shrimp | The shrimp, then the ground drawn over it in a rounded shape from 0.78 BL behind its centre to 0.24 BL ahead and 0.44 BL across, blurred at the rim and a tenth darker. It is painted from the bed under that spot each time the shrimp digs in, so it matches the sand round it (T101). The eyes and antennae stay out |
-| Dapple | The tile at 1 / 1.4, laid over the bed, the things and the cover with the SCREEN blend, at `dappleStrength` |
+| Dapple | The tile twice (T138): at 1 / 1.4 with 70% of `dappleStrength`, and 1.37 times larger with 55%, each over the bed, the things and the cover with the SCREEN blend. They slide different ways, so the net of light changes shape; the larger one also sways a few pixels to and fro. Weaker in murk, gone at night, dimmed under a cloud |
+| Specks | Where no marine snow falls (T138): `fx.snow` tinted `#F8F3E2`, 5 to 10 px, at depth 30, 26 in view. Each goes with the current and wanders a little, fading in and out over 4 to 9 s |
+| Cloud shadows | `fx.cloud` at depth 51, over the light on the bed, turned along the wind, at 55% times the place's `clouds` share and the day's light (T138). Under one, the dapple dims by up to three quarters |
 | Bird | Two `bird.foot` 3.6 BL wide, 2.6 BL apart, each with `fx.ripple`. `bird.shadow.body` 9 BL wide. `bird.shadow.head` 4.25 BL wide, pinned 2.2 BL ahead of the body and turned toward the strike point. `fx.ripple` 2 BL wide at the strike point |
 | Murk | The image centred on the shrimp, at twice the size of the view |
 | Dusk | `#F0B27A` laid over everything, the murk too, with the MULTIPLY blend at 55%. Caustics at 40% of their strength |

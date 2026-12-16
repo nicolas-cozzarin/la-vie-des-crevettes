@@ -1,6 +1,6 @@
 import type { NoteId } from '../core/journal/fieldNotes';
 import type { Life } from '../core/progress/life';
-import type { AreaId } from '../core/world/kinds';
+import type { PlaceId } from '../core/world/kinds';
 
 /** What the notes count with: the keeper's `count`. */
 interface Counter {
@@ -18,7 +18,7 @@ export class FieldNotes {
   constructor(
     private readonly keeper: Counter,
     life: Life,
-    private readonly area: AreaId,
+    private readonly area: PlaceId,
   ) {
     for (const [key, value] of Object.entries(life.stats)) {
       if (value > 0 && (key.startsWith('did.') || key.startsWith('saw.'))) this.noted.add(key);

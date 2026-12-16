@@ -405,15 +405,17 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 
 | Name | Size | Status |
 |------|------|--------|
-| `farm.tank.floor` | 1024, tile | To paint. Off-white, scuffed, faint rings of dried scale |
-| `farm.tank.wall` | 1024 by 300, repeats sideways | To paint. Smooth, white to pale grey where it curves up out of the light |
+| `farm.tank.floor` | 1024, tile | Built (T152). Off-white `#E9ECE6`, broad faint unevenness, brush scuffs, thin broken rings of dried scale. Tiled under the whole tank. In `src/art/painters/farm.ts` |
+| `farm.tank.rim` | 1024 | Built. Added (T152). The white beyond the tank's wall: clear inside, white from just past the wall's round (at 0.84 of the half-width, `TANK_RIM`) to the corners. Drawn under `farm.tank.wall`, centred on the tank, at the tank's width over 0.84 |
+| `farm.tank.wall` | 512 by 128, repeats sideways | Built (T152). A stretch of the wall from straight above, its top toward the outside: the white lip with a crisp grey edge, the face curving down out of the light to grey at its foot (at 0.69 of the height, `TANK_WALL_FOOT`), faint streaks where water ran, and an opaque soft shade on the floor along the foot. 180 stretches laid round the tank, each turned to face the middle, 150 px deep |
+| `farm.tank.drain` | 256 | Built. Added (T153). The drain in the middle of the tank (doc 11) from straight above: a round screen of fine pale mesh over the dark of the pipe, in a raised grey ring lit on its top, a soft shade on the floor round it. Drawn 300 px across, about 4 BL |
 | `farm.bag` | 1024 by 576 | To paint. Clear creased plastic seen from inside, dim light through it, bubbles along one edge. Laid over the view |
-| `farm.pond.liner` | 1024, tile | To paint. Black plastic under green water, a thin film over it, creased seams where sheets overlap (T50) |
+| `farm.pond.liner` | 1024, tile | Built (T152). Black plastic under green water, patches of a thin film over it, soft creases, a straight seam where two sheets overlap at 0.62 of the height (T50) |
 | `farm.pond.wheel` | 640 by 360 | To paint. A paddle wheel's blades seen from below the surface, in a blur of bubbles |
 | `farm.pond.sludge` | 512 | To paint. A black, soft-edged patch with a dull sheen |
 | `farm.pond.bank` | 1024 by 400, repeats sideways | To paint. The bank from inside the pond, under black plastic, straight, sagging in places |
 | `farm.pond.gate` | 640 by 420 | To paint. Concrete sluice with wooden boards in grooves and a mesh behind them |
-| `farm.pond.murk` | 512 by 288 | To paint. Opaque green, clear only within 3 BL of the centre. Drawn at twice the size of the view |
+| `farm.pond.murk` | 512 by 288 | Built (T152). Opaque green `#3F5228`, clear only within about 3 BL of the centre. The pond's `light.murk`, drawn as the lagoon's murk is |
 | `fx.mesh` | 256, tile | To paint. The shadow of a net's mesh, soft |
 | `fx.surface` | 1024, tile | To paint. The underside of the surface coming close: bright creases, moving |
 

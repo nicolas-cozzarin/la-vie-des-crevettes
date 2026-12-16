@@ -106,6 +106,26 @@ export interface FeelingsSnapshot {
   curiousAbout: string | null;
 }
 
+/** What the browser test can ask about the other life's tank or bag (T152). */
+export interface FarmSnapshot {
+  part: 'tank' | 'bag';
+  x: number;
+  y: number;
+  heading: number;
+  /** Seconds into the part, and its length. */
+  time: number;
+  length: number;
+  /** At the wall of the tank or the bag. */
+  wall: boolean;
+  explore: boolean;
+  /** The tank (T153): the others, those within 4 BL, motes left and eaten, how far the drawdown is, 0 to 1. */
+  others?: number;
+  near?: number;
+  motes?: number;
+  eaten?: number;
+  drawdown?: number;
+}
+
 /** Filled in by the play scene while it runs. Read by the debug hook in main.ts. */
 export const debugState: {
   player: (() => PlayerSnapshot) | null;
@@ -115,6 +135,7 @@ export const debugState: {
   creatures: (() => CreaturesSnapshot) | null;
   threat: (() => ThreatSnapshot) | null;
   drift: (() => DriftSnapshot) | null;
+  farm: (() => FarmSnapshot) | null;
   journal: (() => JournalSnapshot) | null;
   progress: (() => ProgressSnapshot) | null;
   audio: (() => AudioSnapshot) | null;
@@ -127,6 +148,7 @@ export const debugState: {
   creatures: null,
   threat: null,
   drift: null,
+  farm: null,
   journal: null,
   progress: null,
   audio: null,

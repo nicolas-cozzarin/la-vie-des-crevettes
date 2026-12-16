@@ -1,9 +1,11 @@
 import Phaser from 'phaser';
 import { app } from '../app';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
+import { otherLifeOffered } from '../core/farm/farmLife';
 import { lifeAfter, newLife, type Life } from '../core/progress/life';
 import { lifeOf, loadSave, type SaveV1 } from '../core/save/save';
 import { isPlayableArea } from '../data/areas/index';
+import { FARM } from '../data/tuning';
 import { t } from '../i18n';
 import { touchOnly } from '../platform/device';
 import { MenuList } from '../ui/MenuList';
@@ -44,18 +46,35 @@ export class TitleScene extends Phaser.Scene {
           { label: t('title.menu.newLife'), run: () => this.begin(save) },
         ]
       : [{ label: t('title.menu.play'), run: () => this.begin(null) }];
-    const menu = new MenuList(
-      this,
-      centerX,
-      save ? 580 : 610,
-      [
-        ...life,
-        { label: t('title.menu.settings'), run: () => this.toScene('Settings') },
-        { label: t('title.menu.about'), run: () => this.toScene('About') },
-      ],
-      { size: 44, gap: save ? 76 : 84, color: COLORS.paper, marker: TINTS.paleGreen },
-    );
+    // Once a life has ended in spawning, the other life is offered (T52).
+    const other = save !== null && otherLifeOffered(save.generation, FARM.open);
+    const entries = [
+      ...life,
+      ...(other ? [{ label: t('title.otherLife'), run: () => this.otherLife(save) }] : []),
+      { label: t('title.menu.settings'), run: () => this.toScene('Settings') },
+      { label: t('title.menu.about'), run: () => this.toScene('About') },
+    ];
+    const top = other ? 550 : save ? 580 : 610;
+    const gap = other ? 80 : save ? 76 : 84;
+    const menu = new MenuList(this, centerX, top, entries, {
+      size: 44,
+      gap,
+      color: COLORS.paper,
+      marker: TINTS.paleGreen,
+    });
     onMenuKey(this, (key) => menu.handle(key));
+    if (other) {
+      // Its one line, in small type under it.
+      this.add
+        .text(
+          centerX,
+          top + life.length * gap + 38,
+          t('title.otherLife.note'),
+          textStyle(22, COLORS.paleGreen),
+        )
+        .setOrigin(0.5)
+        .setAlpha(0.8);
+    }
 
     this.add
       .text(centerX, GAME_HEIGHT - 110, t('title.keys'), textStyle(24, COLORS.paleGreen))
@@ -102,6 +121,17 @@ export class TitleScene extends Phaser.Scene {
     } else {
       this.scene.start('Drift', { life });
     }
+  }
+
+  /**
+   * The other life: the tank, the bag, the pond. A life of its own that is
+   * never kept; the journal shows the carnet as it stands (doc 18, level 4).
+   */
+  private otherLife(save: SaveV1): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    app.actions.clearQueued();
+    this.scene.start('Tank', { life: lifeAfter(lifeOf(save)) });
   }
 
   private toScene(key: 'Settings' | 'About'): void {

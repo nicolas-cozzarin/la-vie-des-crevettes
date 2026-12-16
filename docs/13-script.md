@@ -233,6 +233,10 @@ With "Name feelings on screen" on.
 | `name.place.shadow` | The shadow | L'ombre |
 | `name.place.openSea` | The open sea | Le large |
 | `name.place.deep` | The deep | Le fond |
+| `name.place.tank` | The tank | La cuve |
+| `name.place.bag` | The bag | Le sac |
+| `name.place.pond` | The pond | Le bassin |
+| `name.place.gate` | The gate | La vanne |
 
 A place name shows alone for 3 s, in Fraunces 56 px, when the player first enters it.
 
@@ -697,6 +701,8 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `title.menu.settings` | Settings | Réglages |
 | `title.menu.about` | About | À propos |
 | `title.generation` | Life {n} | Vie {n} |
+| `title.otherLife` | Another life | Une autre vie |
+| `title.otherLife.note` | A life on a farm. | Une vie dans un élevage. |
 | `pause.journal` | Carnet | Carnet |
 | `pause.settings` | Settings | Réglages |
 | `settings.title` | Settings | Réglages |

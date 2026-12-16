@@ -1360,3 +1360,64 @@ export const SOUND = {
     octave: 0.4,
   },
 };
+
+/**
+ * The other life (doc 18, level 4; release 1.1). `open`: the title offers it
+ * once a life has ended in spawning; false until every part is built, and
+ * meanwhile it opens only with `?explore=tank`, `bag` or `pond`.
+ *
+ * The tank (T152): `length` seconds, then the bag. A round white room
+ * `radius` pixels across from its middle, smaller than a real tank of 4 m so
+ * that the wall comes within seconds whichever way the postlarva swims (doc
+ * 18). The postlarva swims at the Drift's last shape's size, `swim` as
+ * `TankMotion` takes it.
+ *
+ * In the tank (T153): `crowd`, the others of one age, as `Crowd` takes
+ * them, about one in every 3 BL by 3 BL; `motes`, clouds of microalgae as
+ * the Drift's, `clouds` of them; `drain`, the drain's radius in pixels at
+ * the middle; `drawdown`, as `Drawdown` takes it: the drain opens 25 s
+ * before the end, the water at last faster than the postlarva swims.
+ *
+ * The bag: `length` seconds, `radius` pixels (3 BL across), `cold`, the
+ * share of speed and turning left (doc 18, `cold`), and `zoom`, how much
+ * nearer the view is than in the tank, so the bag fills it.
+ *
+ * The pond: `length` seconds in all, four days and nights and the draining
+ * (doc 18, "Four parts"). Then `white`: the picture goes white over `fade`
+ * seconds, `silence` seconds pass, and the title comes back (D39).
+ *
+ * `fade`: seconds for the view to go dark at the end of the tank and to come
+ * back in the bag, and to go light as the bag opens.
+ */
+export const FARM = {
+  open: false,
+  tank: {
+    length: 120,
+    radius: 2400,
+    swim: { speed: 120, response: 0.35, beat: { rate: 3.5, depth: 0.15 }, turn: 5 },
+    crowd: {
+      count: 900,
+      size: [0.85, 1.1] as [number, number],
+      burst: { speed: 100, length: 0.45 },
+      rest: [0.6, 2.8] as [number, number],
+      drag: 0.5,
+      apart: 48,
+      keep: 64,
+      turn: 6,
+    },
+    motes: {
+      clouds: 44,
+      cloud: [5, 9] as [number, number],
+      spread: 90,
+      size: [12, 26] as [number, number],
+      drift: 0,
+      wobble: 10,
+    },
+    drain: 150,
+    drawdown: { start: 95, pull: 230, gather: 260, dim: 0.7 },
+  },
+  bag: { length: 45, radius: 105, cold: 0.5, zoom: 1.8 },
+  pond: { length: 450 },
+  white: { fade: 1, silence: 3 },
+  fade: 1.5,
+};

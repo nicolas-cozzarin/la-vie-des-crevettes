@@ -1,7 +1,7 @@
 import type { BondStage, ThreatStage } from '../feelings/types';
 import type { Mood } from '../feelings/mood';
 import type { ThreatKind } from '../gameEvents';
-import type { AreaId, FoodKind } from '../world/kinds';
+import type { AreaId, FoodKind, PlaceId } from '../world/kinds';
 
 /**
  * Challenges, achievements and journal cards, counted from what the game
@@ -103,7 +103,7 @@ export type ProgressEvent =
   | {
       kind: 'eaten';
       food: FoodKind;
-      area: AreaId;
+      area: PlaceId;
       full: boolean;
       night: boolean;
       /** Among the thick glowing plankton, at night. */
@@ -112,21 +112,21 @@ export type ProgressEvent =
       onTheMove?: number;
     }
   | { kind: 'tailflip' }
-  | { kind: 'greeting'; other: string; area: AreaId }
+  | { kind: 'greeting'; other: string; area: PlaceId }
   | { kind: 'touched'; what: string }
-  | { kind: 'discovery'; id: string; area: AreaId }
+  | { kind: 'discovery'; id: string; area: PlaceId }
   | { kind: 'step'; id: string }
-  | { kind: 'threat'; threat: ThreatKind; stage: ThreatStage; area: AreaId }
+  | { kind: 'threat'; threat: ThreatKind; stage: ThreatStage; area: PlaceId }
   | { kind: 'escaped'; threat: ThreatKind; clean: boolean; still: boolean }
-  | { kind: 'cornered'; area: AreaId }
+  | { kind: 'cornered'; area: PlaceId }
   | { kind: 'molt'; molts: number }
   | { kind: 'ribbon' }
   | { kind: 'groomed' }
   | { kind: 'sense' }
   | { kind: 'mood'; from: Mood; to: Mood }
   | { kind: 'coverLeft'; wary: boolean }
-  | { kind: 'area'; area: AreaId }
-  | { kind: 'zone'; area: AreaId; zone: string }
+  | { kind: 'area'; area: PlaceId }
+  | { kind: 'zone'; area: PlaceId; zone: string }
   | { kind: 'bond'; with: string; value: number }
   /** A count with no event of its own: the yolk ending, a change of shape, landfall. */
   | { kind: 'stat'; stat: string };

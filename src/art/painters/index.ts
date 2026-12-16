@@ -3,6 +3,7 @@ import { channelPainters } from './channel';
 import { creaturePainters } from './creatures';
 import { driftPainters } from './drift';
 import { effectPainters } from './effects';
+import { farmPainters } from './farm';
 import { bodyPainters } from './body';
 import { iconPainters } from './icons';
 import { notePainters } from './notes';
@@ -27,6 +28,7 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...lagoonAnimalPainters,
   ...channelPainters,
   ...pondPainters,
+  ...farmPainters,
   ...shadowPainters,
   ...seaPainters,
   ...wastePainters,
@@ -59,6 +61,7 @@ export const PAINTER_GROUPS: PainterGroup[] = [
   },
   { id: 'channel', title: 'Channel', ground: '#33434A', names: Object.keys(channelPainters) },
   { id: 'pond', title: 'Pond (D39)', ground: '#33434A', names: Object.keys(pondPainters) },
+  { id: 'farm', title: 'The other life', ground: '#E9ECE6', names: Object.keys(farmPainters) },
   { id: 'shadow', title: 'The net', ground: '#4A5058', names: Object.keys(shadowPainters) },
   { id: 'sea', title: 'Open sea', ground: '#0A2E6E', names: Object.keys(seaPainters) },
   { id: 'waste', title: 'Litter (D43)', ground: '#A89C7C', names: Object.keys(wastePainters) },

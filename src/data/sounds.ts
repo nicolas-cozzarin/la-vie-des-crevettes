@@ -1,7 +1,7 @@
 import { heartbeatSamples } from '../core/audio/heartbeat';
 import type { AmbienceName, MusicName, SoundName } from '../core/audio/sounds';
 import { SOUND } from './tuning';
-import type { AreaId } from '../core/world/kinds';
+import type { PlaceId } from '../core/world/kinds';
 
 /**
  * The sound files the game has, by the name the code asks for. Each value is
@@ -21,7 +21,7 @@ export const MADE_SOUNDS: Partial<Record<SoundName, (sampleRate: number) => Floa
 
 /** Each area's calm track and ambience bed (doc 05, "Ambience"). Null: none yet. */
 export const AREA_SOUND: Record<
-  AreaId,
+  PlaceId,
   { music: MusicName | null; ambience: AmbienceName | null }
 > = {
   drift: { music: 'music.drift', ambience: 'amb.drift' },
@@ -30,4 +30,6 @@ export const AREA_SOUND: Record<
   channel: { music: null, ambience: null },
   shadow: { music: null, ambience: null },
   openSea: { music: null, ambience: null },
+  // The other life has no music (doc 18, level 4). Its sounds come with its last part.
+  pond: { music: null, ambience: null },
 };

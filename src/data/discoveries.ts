@@ -36,6 +36,11 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'place.shadow', group: 'places', image: 'shadow.hull' },
   { id: 'place.openSea', group: 'places', image: null },
   { id: 'place.deep', group: 'places', image: null },
+  // The other life's four places (T52), drawings with no words in part 7 of release 1.1.
+  { id: 'place.tank', group: 'places', image: null },
+  { id: 'place.bag', group: 'places', image: null },
+  { id: 'place.pond', group: 'places', image: null },
+  { id: 'place.gate', group: 'places', image: null },
   { id: 'creature.shrimp', group: 'creatures', image: 'larva.late' },
   { id: 'drift.copepod', group: 'creatures', image: 'drift.copepod' },
   { id: 'drift.bell', group: 'creatures', image: 'drift.bell' },

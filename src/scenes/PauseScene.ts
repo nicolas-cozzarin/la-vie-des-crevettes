@@ -5,9 +5,7 @@ import { t } from '../i18n';
 import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
-
-/** The scenes the pause menu can be laid over. */
-const GAMES = ['Drift', 'Play'] as const;
+import { GAMES, type GameKey } from './games';
 
 /** The pause menu, laid over the paused game. Escape always brings it up. */
 export class PauseScene extends Phaser.Scene {
@@ -81,8 +79,8 @@ export class PauseScene extends Phaser.Scene {
     }
   }
 
-  /** The game under the menu: the Drift or Play. */
-  private paused(): (typeof GAMES)[number] {
+  /** The game under the menu. */
+  private paused(): GameKey {
     return GAMES.find((key) => this.scene.isPaused(key)) ?? 'Play';
   }
 }

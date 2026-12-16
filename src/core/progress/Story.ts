@@ -1,25 +1,25 @@
 import type { ThreatKind } from '../gameEvents';
 import type { DayPhase, ThreatStage } from '../feelings/types';
-import type { AreaId, FoodKind } from '../world/kinds';
+import type { FoodKind, PlaceId } from '../world/kinds';
 
 /** What makes a story step done (doc 12, "Story steps"). */
 export type StoryCondition =
   | { kind: 'eaten'; food: FoodKind; count: number }
-  | { kind: 'zone'; area: AreaId; zone: string }
+  | { kind: 'zone'; area: PlaceId; zone: string }
   | { kind: 'hunger'; atMost: number }
   | { kind: 'sense'; seconds: number }
-  | { kind: 'threat'; threat: ThreatKind; stage: ThreatStage; area: AreaId; count: number }
+  | { kind: 'threat'; threat: ThreatKind; stage: ThreatStage; area: PlaceId; count: number }
   | { kind: 'greeting' }
-  | { kind: 'molt'; area: AreaId }
+  | { kind: 'molt'; area: PlaceId }
   /** Hidden or burrowed when dusk begins, or "Rest until dusk" chosen. */
   | { kind: 'duskHidden' }
   /** A whole graze in this phase with this many of the shoal close. */
   | { kind: 'shoalGraze'; phase: DayPhase; with: number }
   | { kind: 'bond'; atLeast: number }
   /** This many of the shoal within reach of the player at once, in this place. */
-  | { kind: 'shoalNear'; area: AreaId; with: number }
+  | { kind: 'shoalNear'; area: PlaceId; with: number }
   /** No key held for this long, inside a zone of this place: the spawning (doc 12, `s5.spawn`). */
-  | { kind: 'still'; area: AreaId; zone: string; seconds: number };
+  | { kind: 'still'; area: PlaceId; zone: string; seconds: number };
 
 export interface StoryStep {
   id: string;
@@ -41,19 +41,19 @@ export type StoryEvent =
       /** Shoal members within 4 BL. */
       shoal?: number;
     }
-  | { kind: 'zone'; area: AreaId; zone: string }
+  | { kind: 'zone'; area: PlaceId; zone: string }
   | { kind: 'hunger'; value: number }
   | { kind: 'sense'; seconds: number }
-  | { kind: 'threat'; threat: ThreatKind; stage: ThreatStage; area: AreaId }
+  | { kind: 'threat'; threat: ThreatKind; stage: ThreatStage; area: PlaceId }
   | { kind: 'greeting' }
-  | { kind: 'molt'; area: AreaId }
+  | { kind: 'molt'; area: PlaceId }
   | { kind: 'dusk'; hidden: boolean }
   | { kind: 'rest' }
   | { kind: 'bond'; value: number }
   /** How many of the shoal are within reach of the player now. */
-  | { kind: 'shoal'; area: AreaId; near: number }
+  | { kind: 'shoal'; area: PlaceId; near: number }
   /** Seconds with no key held, and the zones the player is in now. */
-  | { kind: 'still'; area: AreaId; zones: readonly string[]; seconds: number };
+  | { kind: 'still'; area: PlaceId; zones: readonly string[]; seconds: number };
 
 /**
  * The steps of the story. A step is done the moment its condition is true,

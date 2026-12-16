@@ -323,6 +323,27 @@ export const SWAY = {
 };
 
 /**
+ * Silt stirred from the bed (section 11 of the plan, "A world that answers";
+ * T141), where the place's `silt` says how much. Sizes and places in body
+ * lengths, `life` in seconds. A step's puff rises under the walking legs,
+ * `along` ahead of the body's middle and `side` to one side, sides in turn,
+ * every `stride` walked. Digging in raises `dig.count` puffs along the body,
+ * coming out `out`, and a flip off the bed one from the tail. `drift` is the
+ * share of the water's speed the silt takes.
+ */
+export const SILT = {
+  stride: 0.45,
+  along: 0.1,
+  side: 0.16,
+  step: { from: 0.25, to: 0.7, life: 1.8, alpha: 0.75 },
+  dig: { count: 5, spread: 0.45, from: 0.45, to: 1.5, life: 3.5, alpha: 0.9 },
+  out: 2,
+  kick: { along: -0.5, from: 0.35, to: 1, life: 2.2, alpha: 0.85 },
+  drift: 0.6,
+  most: 24,
+};
+
+/**
  * Cloud shadows (section 11 of the plan, "Water that moves"): the first
  * `first` seconds into a place, then one every `every` seconds, by day.
  * `speed` in pixels per second along `heading`; `length` and `width` as

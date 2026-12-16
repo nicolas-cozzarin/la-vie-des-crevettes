@@ -124,6 +124,7 @@ import { Travellers } from '../systems/Travellers';
 import { Pond, POND_ONE } from '../systems/Pond';
 import { WaterLight } from '../systems/WaterLight';
 import { WaterSpecks } from '../systems/WaterSpecks';
+import { Silt } from '../systems/Silt';
 import { Clouds } from '../systems/Clouds';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
@@ -276,6 +277,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private streaks!: Streaks;
   /** Silt hanging in the water, drifting the way it runs (section 11 of the plan). */
   private specks: WaterSpecks | null = null;
+  private silt: Silt | null = null;
   /** Cloud shadows passing by day, where the place is open to the sky (section 11 of the plan). */
   private clouds: Clouds | null = null;
   /** Marine snow, where the place has it (doc 11, `fx.snow`). */
@@ -382,6 +384,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     this.snow = area.snow ? new SeaSnow(this) : null;
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
+    this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
     this.clouds = area.sky ? new Clouds(this, area, area.sky) : null;
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
@@ -642,6 +645,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       clouds: this.clouds?.count ?? 0,
       moonlight: this.light.moonlight,
       parted: this.loaded.parted,
+      silt: this.silt?.count ?? 0,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -929,6 +933,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.streaks.update(frame, this.cameras.main.worldView);
     this.snow?.update(frame, this.cameras.main.worldView);
     this.specks?.update(frame, this.cameras.main.worldView);
+    this.silt?.update(frame, {
+      x: this.motion.x,
+      y: this.motion.y,
+      heading: this.motion.heading,
+      mode: this.motion.mode,
+      burrowDepth: this.activity.burrowDepth,
+    });
     this.stepClouds(frame);
     this.stepSpawning(frame);
     this.rim.set(this.rimmed());

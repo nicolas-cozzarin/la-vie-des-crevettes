@@ -24,6 +24,8 @@ export const mangrove: AreaDef = {
   light: { dapple: 'light.dapple', dappleStrength: 0.75, murk: 'mangrove.murk' },
   // Under the canopy a cloud's shadow is weaker: the leaves shade most of the bed already.
   sky: 0.6,
+  // Soft mud: every step lifts a little of it, paler than the bed.
+  silt: { strength: 1, tint: 0xd0bc98 },
   dayCycle: false,
   threats: ['bird'],
   music: 'music.mangrove',

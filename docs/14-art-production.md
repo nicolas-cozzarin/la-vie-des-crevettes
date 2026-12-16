@@ -354,7 +354,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `pistol.body` | 100 by 60 | Built. The small claw is part of it |
 | `pistol.claw` | 70 by 44 | Built. Joint at the left |
 | `sand.load` | 96 | Built. Added. A load of wet sand the pistol shrimp pushes out, drawn 0.4 BL wide (T107) |
-| `fx.sandPuff` | 128 | Built. Added. A puff of pale silt from a sand volcano, lighter than the bed, swelling to 1.1 BL as it thins (T108) |
+| `fx.sandPuff` | 128 | Built. Added. A puff of pale silt from a sand volcano, lighter than the bed, swelling to 1.1 BL as it thins (T108). Also the silt the shrimp stirs, tinted by the place (T141) |
 
 ### Litter (D43)
 
@@ -471,6 +471,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Snail | `snail.shell` 0.8 BL wide, with two feeler lines in front |
 | Small fish | `count` images 0.7 BL wide within an oval 5 BL long and 3 BL across, all turned to the heading within 0.15 radians. Each shadow lies 0.2 BL right and 0.27 BL down |
 | Seagrass fuzz | Food on a clump's blades: `food.seagrassFuzz` at the clump's place, size and turn, drawn right after the clump and faded with it |
+| Silt | `fx.sandPuff` at depth 11, turned at random, tinted with the place's `silt.tint` (the lagoon untinted, the mangrove `#D0BC98`) at its `strength` (T141). A step's puff 0.25 to 0.7 BL over 1.8 s at up to 75%; digging in five puffs along the body, 0.45 to 1.5 BL over 3.5 s at up to 90%; a flip off the bed one at the tail, 0.35 to 1 BL over 2.2 s. Each is thickest a tenth of the way in, then thins as it spreads |
 | Seagrass sway | Each clump, and its fuzz, is a rope of 12 points along its length instead of an image, bent across the blades (T140): still to 0.42 of its length, where the blades leave the mat, and from there out to the tips a slow swing of 2.8% of its width, once every 6 s, the tips a little behind. The wave crosses the meadow the way the blades stream, 1900 px long. Among the blades, they push 7% of the width away from the shrimp's side, in half a second, and come back in two. Only clumps in view are drawn |
 | Turtle | The shell 6 BL from head end to tail, which is 784 of its image's pixels; the parts at the same scale. Each part's own joint is pinned at its place in `TURTLE_JOINTS`, under the shell. Gliding: front flippers turned 2.4 radians back from the head, rear flippers 2.5. The lower side mirrors the upper. Shadow `shadow.soft` 8.4 by 6.4 BL, 0.3 BL right and 0.4 BL down, at depth 30 |
 | Hunting fish | 4.5 BL from tail tip to snout, centred on its point. The tail pinned at `HUNTER_TAIL_JOINT`, turned up to 0.18 radians on patrol. Shadow 4.4 by 0.95 BL, 0.3 BL right and 0.4 BL down, at depth 30 |

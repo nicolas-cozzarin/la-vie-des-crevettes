@@ -717,6 +717,19 @@ test.describe('a world that answers', () => {
     await page.keyboard.up('KeyS');
     expect(errors).toEqual([]);
   });
+
+  test('digging into the sand raises a cloud of silt, which settles (T141)', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600');
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.silt).toBe(0);
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.silt ?? 0) >= 5);
+    await page.waitForFunction(() => window.__lvdc?.player()?.silt === 0, null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ShiftLeft');
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe('glare', () => {

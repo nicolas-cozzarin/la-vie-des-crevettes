@@ -43,6 +43,7 @@ export interface PlayerSnapshot {
   clouds: number;
   moonlight: number;
   parted: number;
+  silt: number;
   slept: number;
   /** The story steps done in this life. */
   steps: string[];

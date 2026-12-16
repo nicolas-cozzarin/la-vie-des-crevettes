@@ -406,7 +406,29 @@ Proposed rules, for doc 10 when this is built:
 | `place.pond` | The pond | Le bassin |
 | `place.gate` | The gate | La vanne |
 
+**Fact lines.** Since D48 each card is said short when it unlocks, and the pond life keeps those lines and no other voice. Proposed, waiting for a yes (doc 09, still open 23):
+
+| Key, proposed | English | Français |
+|---------------|---------|----------|
+| `fact.tankToPond` | Young shrimp leave the hatchery about three weeks after hatching, in bags of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion, dans des sacs d'eau refroidie. |
+| `fact.howDense` | On farms, from about 4 to more than 300 young shrimp go in each square metre. | En élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
+| `fact.nightWater` | In farm ponds, the water often runs short of oxygen at night. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit. |
+| `fact.noSand` | Many farm ponds are lined with plastic or concrete. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton. Beaucoup n'ont aucun abri. |
+| `fact.lastMinutes` | On many farms, shrimp are killed in iced water as soon as they leave the pond. | Dans beaucoup d'élevages, les crevettes sont tuées dans de l'eau glacée dès leur sortie du bassin. |
+
 **To check before building.** How postlarvae are taken out of a hatchery tank. Whether they are let into the pond slowly, so the water's taste changes by degrees. Whether sludge gathers in the middle of lined ponds. Whether paddle wheels run day and night. Whether a film grows on the liner. Whether draining is done at night. Whether wild shrimp come up to a pond's outlet from outside.
+
+**Checked on 2026-12-16** (T151), each page read:
+
+| Question | What was found | So |
+|----------|----------------|----|
+| How postlarvae leave the hatchery tank | The tank's water is drawn down to about a third, and the postlarvae are caught in a bag net at the end of the drain pipe. They travel 3,000 to 5,000 to a plastic bag of 6 to 8 litres of seawater with oxygen, packed in boxes with ice to keep them at 22 to 25 °C (FAO, "Shrimp hatchery design, operation and management", 1988, section 13). FAO's whiteleg fact sheet: postlarvae go to the ponds "at reduced temperature either in plastic bags or oxygenated transportation tanks" | Holds: the tank ends with the water drawn down (T51), and the bag is crowded and cold |
+| Let into the pond slowly | Yes. Most farms bring the pond's water into the postlarvae's slowly, over hours, in tanks beside the pond; some float the bags on the pond for 30 to 60 minutes first, with small holes punched in them (Jory, "Acclimating shrimp postlarvae before pond stocking", Global Aquaculture Advocate, 2016) | The bag floats on the pond for a while, and the water's taste changes by degrees before it opens |
+| Sludge in the middle of lined ponds | Yes. Where the paddle wheels drive the water round, sludge settles where it is slowest, in the centre: 4 to 8 kg a square metre in one study (Avnimelech and Ritvo, "Aeration, mixing and sludge control in shrimp ponds", 2001); "accumulated sludge in center of pond" of lined ponds (Ranjan and Boyd, "Appraising pond liners for shrimp culture", 2018) | Holds |
+| Paddle wheels day and night | Yes. On six farms in Thailand, about half the aerators ran by day and all of them at night (Fletcher, "A simple means to improve shrimp farming efficiency", The Fish Site, 2021, on a study by Boyd and McNevin) | Holds: the churn is heard day and night, louder at night |
+| A film on the liner | Yes for plastic: periphyton colonises plastic sheets and mats left in shrimp ponds, and shrimp eat it (Diringer and others, "Periphyton domestication offers feed in shrimp culture", Global Aquaculture Advocate, 2010) | Holds |
+| Draining at night | Yes: "Shrimp ponds are commonly harvested during the night, because temperatures are typically milder" (Lucien-Brun, "Critical decisions for shrimp harvesting and packing, part 1", Global Aquaculture Advocate, 2016). A bag net at the drainage gate is the usual way (FAO, "Shrimp culture: pond design, operation and management") | Holds |
+| Wild shrimp at a pond's outlet | Not found | Night 4's meeting at the mesh stays as the other side of level 3, which is already built, and is never said to be usual |
 
 **Pictures.** About ten, in doc 14: a tank floor and its wall, the bag's edge with light through it, a pond liner tile with film, a sludge patch, a paddle wheel seen from below, the pond's bank strip, the gate from inside, the bag net's mesh shadow, a green murk image, and the falling surface. The shrimp, the larva and the shoal exist.
 

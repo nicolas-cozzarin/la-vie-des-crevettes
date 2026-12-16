@@ -118,6 +118,12 @@ export interface FarmSnapshot {
   /** At the wall of the tank or the bag. */
   wall: boolean;
   explore: boolean;
+  /** The tank (T153): the others, those within 4 BL, motes left and eaten, how far the drawdown is, 0 to 1. */
+  others?: number;
+  near?: number;
+  motes?: number;
+  eaten?: number;
+  drawdown?: number;
 }
 
 /** Filled in by the play scene while it runs. Read by the debug hook in main.ts. */

@@ -35,7 +35,7 @@ export class BagScene extends FarmRoomScene {
     };
   }
 
-  protected paintRoom(room: Round): void {
+  protected build(room: Round): void {
     const bag = this.add.graphics().setDepth(DEPTH.bed);
     bag.fillStyle(WATER, 1);
     bag.fillCircle(room.x, room.y, room.r);

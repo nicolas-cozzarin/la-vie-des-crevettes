@@ -105,6 +105,63 @@ const tankRim: Painter = {
   },
 };
 
+/**
+ * The drain in the middle of the tank, from straight above (T153): a round
+ * screen of fine mesh over the dark of the pipe, in a grey ring, with a soft
+ * shade on the floor round it. Drawn 300 px across, about 4 BL.
+ */
+const tankDrain: Painter = {
+  width: 256,
+  height: 256,
+  paint(ctx, size) {
+    const centre = size / 2;
+    const ring = size * 0.44;
+    const screen = size * 0.36;
+    // The shade on the floor round it.
+    glow(ctx, centre, centre, size * 0.5, SCUFF, 0.5);
+    // The ring of the fitting, a little raised: lit on its top.
+    ctx.beginPath();
+    ctx.arc(centre, centre, ring, 0, TAU);
+    ctx.fillStyle = rgba(mix(WALL_SHADE, SCUFF, 0.6), 1);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(centre, centre, ring - 3, 0, TAU);
+    ctx.strokeStyle = rgba(WALL, 0.7);
+    ctx.lineWidth = 3;
+    ctx.stroke();
+    // The pipe's dark, seen through the screen.
+    const dark = ctx.createRadialGradient(centre, centre, 0, centre, centre, screen);
+    dark.addColorStop(0, rgba(hex('#2E3632'), 1));
+    dark.addColorStop(1, rgba(hex('#6E7871'), 1));
+    ctx.beginPath();
+    ctx.arc(centre, centre, screen, 0, TAU);
+    ctx.fillStyle = dark;
+    ctx.fill();
+    // The mesh: fine pale lines both ways, clipped to the screen.
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(centre, centre, screen, 0, TAU);
+    ctx.clip();
+    ctx.strokeStyle = rgba(mix(WALL_SHADE, WALL, 0.5), 0.55);
+    ctx.lineWidth = 1.2;
+    for (let at = centre - screen; at <= centre + screen; at += 6) {
+      ctx.beginPath();
+      ctx.moveTo(at, centre - screen);
+      ctx.lineTo(at, centre + screen);
+      ctx.moveTo(centre - screen, at);
+      ctx.lineTo(centre + screen, at);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // The screen's own edge.
+    ctx.beginPath();
+    ctx.arc(centre, centre, screen, 0, TAU);
+    ctx.strokeStyle = rgba(SCUFF, 0.9);
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+  },
+};
+
 /** Where the wall's foot meets the floor, as a share of `farm.tank.wall`'s height from its top. */
 export const TANK_WALL_FOOT = 0.69;
 
@@ -253,6 +310,7 @@ export const farmPainters: Record<string, Painter> = {
   'farm.tank.floor': tankFloor,
   'farm.tank.rim': tankRim,
   'farm.tank.wall': tankWall,
+  'farm.tank.drain': tankDrain,
   'farm.pond.liner': pondLiner,
   'farm.pond.murk': pondMurk,
 };

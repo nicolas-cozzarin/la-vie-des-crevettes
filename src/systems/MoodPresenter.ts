@@ -21,6 +21,8 @@ export interface MoodView {
   asleep?: boolean;
   /** Out on open sand by day: the edges wash pale (doc 18, `nightEyes`; T137). */
   glare?: boolean;
+  /** Share of light the place itself takes away now, 0 to 1: the tank's drawdown (T153). */
+  dim?: number;
 }
 
 export interface MoodPresenterOptions {
@@ -31,6 +33,8 @@ export interface MoodPresenterOptions {
   word: (mood: Mood) => string;
   /** Share of colour the place's water takes away, under the mood's own (`LightDef.drain`). */
   drain?: number;
+  /** Share of the usual dark edges the place takes away, under the mood's own: the tank's hard light (T153). */
+  lighter?: number;
 }
 
 /** Everything the screen does for a mood, as numbers that ease. */
@@ -157,6 +161,8 @@ export class MoodPresenter {
     if (view.shaded) want.dim = Math.max(want.dim, NET.dim);
     if (view.asleep === true) want.dim = Math.max(want.dim, SLEEP.dim);
     if (view.glare === true) want.glare = GLARE.edges;
+    want.dim = Math.max(want.dim, view.dim ?? 0);
+    want.lighter = Math.max(want.lighter, this.options.lighter ?? 0);
     return want;
   }
 

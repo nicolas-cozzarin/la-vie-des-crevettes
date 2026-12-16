@@ -27,8 +27,16 @@ test.describe('the other life', () => {
     await waitForScene(page, 'Tank');
     await page.waitForFunction(() => window.__lvdc?.farm()?.part === 'tank');
 
-    // The postlarva swims where the keys push it.
+    // Hundreds of others of one age, some close by, and clouds of microalgae (T153).
     const start = await page.evaluate(() => window.__lvdc?.farm());
+    expect(start?.others).toBeGreaterThan(500);
+    expect(start?.motes).toBeGreaterThan(100);
+    expect(start?.drawdown).toBe(0);
+    await page.waitForFunction(() => (window.__lvdc?.farm()?.near ?? 0) > 0, null, {
+      timeout: 20_000,
+    });
+
+    // The postlarva swims where the keys push it.
     await page.keyboard.down('ArrowUp');
     await page.waitForFunction((y) => (window.__lvdc?.farm()?.y ?? y) < y - 60, start?.y ?? 0, {
       timeout: 20_000,

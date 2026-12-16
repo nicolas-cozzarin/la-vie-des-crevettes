@@ -41,7 +41,17 @@ export class TankMotion {
     return 0.5 + 0.5 * Math.sin(this.beat);
   }
 
-  step(dt: number, input: { x: number; y: number }, room: Round, slow = 1): void {
+  /**
+   * One step. `carry` is how the water itself moves at the swimmer, in
+   * pixels a second, whatever the limbs do (the drawdown, T153).
+   */
+  step(
+    dt: number,
+    input: { x: number; y: number },
+    room: Round,
+    slow = 1,
+    carry: { x: number; y: number } = { x: 0, y: 0 },
+  ): void {
     const t = this.tuning;
     this.beat += t.beat.rate * slow * 2 * Math.PI * dt;
     const own = 1 - t.beat.depth + t.beat.depth * 2 * this.push;
@@ -52,8 +62,8 @@ export class TankMotion {
     const ease = 1 - Math.exp((-dt * slow) / t.response);
     this.vx += (wantX - this.vx) * ease;
     this.vy += (wantY - this.vy) * ease;
-    this.x += this.vx * dt;
-    this.y += this.vy * dt;
+    this.x += (this.vx + carry.x) * dt;
+    this.y += (this.vy + carry.y) * dt;
     this.keepIn(room);
     // The body turns toward the way it goes, no faster than it can.
     if (Math.hypot(this.vx, this.vy) > 2) {

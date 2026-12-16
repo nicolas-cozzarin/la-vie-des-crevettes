@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { Crowd, scatterCrowd } from '../../src/core/farm/crowd';
+import { Drawdown } from '../../src/core/farm/drawdown';
 import { otherLifeOffered, PartClock, partAfter } from '../../src/core/farm/farmLife';
+import { tankMotes } from '../../src/core/farm/tankFood';
 import { TankMotion } from '../../src/core/farm/tankMotion';
+import { seededRandom } from '../../src/core/random';
 import { FARM } from '../../src/data/tuning';
 
 describe('the other life, its parts (release 1.1)', () => {
@@ -58,5 +62,71 @@ describe('swimming in the tank (T152)', () => {
       cold.step(1 / 30, { x: 1, y: 0 }, room, FARM.bag.cold);
     }
     expect(cold.x).toBeLessThan(warm.x * 0.6);
+  });
+});
+
+describe('the tank (T153)', () => {
+  const room = { x: 4000, y: 4000, r: FARM.tank.radius - 35 };
+  const still = () => ({ x: 0, y: 0 });
+
+  it('holds hundreds of others over the floor, none where the player starts', () => {
+    const clear = { x: 5000, y: 4000, r: 100 };
+    const members = scatterCrowd(room, FARM.tank.crowd, seededRandom(7), clear);
+    expect(members.length).toBe(FARM.tank.crowd.count);
+    for (const one of members) {
+      expect(Math.hypot(one.x - room.x, one.y - room.y)).toBeLessThanOrEqual(room.r);
+      expect(Math.hypot(one.x - clear.x, one.y - clear.y)).toBeGreaterThanOrEqual(clear.r);
+    }
+  });
+
+  it('the others move, stay inside the wall, and give way to the player', () => {
+    const random = seededRandom(11);
+    const player = { x: 4000, y: 4000 };
+    const members = scatterCrowd(room, FARM.tank.crowd, random, { ...player, r: 0 });
+    const crowd = new Crowd(members, FARM.tank.crowd, random);
+    const before = members.map((one) => ({ x: one.x, y: one.y }));
+    for (let step = 0; step < 300; step++) crowd.step(1 / 30, room, player, still);
+    const moved = members.filter(
+      (one, index) => Math.hypot(one.x - before[index]!.x, one.y - before[index]!.y) > 20,
+    );
+    expect(moved.length).toBeGreaterThan(members.length / 2);
+    for (const one of members) {
+      expect(Math.hypot(one.x - room.x, one.y - room.y)).toBeLessThanOrEqual(room.r + 1e-6);
+      expect(Math.hypot(one.x - player.x, one.y - player.y)).toBeGreaterThan(
+        FARM.tank.crowd.keep * 0.75,
+      );
+    }
+  });
+
+  it('has clouds of motes inside the wall', () => {
+    const clear = { x: 4000, y: 4000, r: 150 };
+    const motes = tankMotes(room, 20, FARM.tank.motes, seededRandom(3), clear);
+    expect(motes.length).toBeGreaterThan(20 * FARM.tank.motes.cloud[0] * 0.8);
+    for (const mote of motes) {
+      expect(Math.hypot(mote.x - room.x, mote.y - room.y)).toBeLessThanOrEqual(room.r);
+      expect(Math.hypot(mote.x - clear.x, mote.y - clear.y)).toBeGreaterThanOrEqual(clear.r);
+    }
+  });
+
+  it('is drawn down at the end: the water carries all toward the drain, at last faster than a postlarva swims', () => {
+    const { start, dim } = FARM.tank.drawdown;
+    const length = FARM.tank.length;
+    const drawdown = new Drawdown(FARM.tank.drawdown, length);
+    const drain = { x: 4000, y: 4000, r: FARM.tank.drain };
+    expect(drawdown.carry(start - 1, 5000, 4000, drain)).toEqual({ x: 0, y: 0 });
+    expect(drawdown.dark(start - 1)).toBe(0);
+    const early = drawdown.carry(start + 5, 5000, 4000, drain);
+    const late = drawdown.carry(length, 5000, 4000, drain);
+    expect(early.x).toBeLessThan(0);
+    expect(Math.abs(early.y)).toBeLessThan(1e-9);
+    expect(-late.x).toBeGreaterThan(-early.x);
+    expect(-late.x).toBeGreaterThan(FARM.tank.swim.speed);
+    expect(drawdown.dark(length)).toBeCloseTo(dim, 5);
+    // Swimming away with all its strength, the postlarva is carried in all the same.
+    const motion = new TankMotion(FARM.tank.swim, 5000, 4000);
+    for (let time = length - 5; time < length; time += 1 / 30) {
+      motion.step(1 / 30, { x: 1, y: 0 }, room, 1, drawdown.carry(time, motion.x, motion.y, drain));
+    }
+    expect(motion.x).toBeLessThan(5000);
   });
 });

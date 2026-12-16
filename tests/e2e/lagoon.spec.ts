@@ -718,6 +718,19 @@ test.describe('a world that answers', () => {
     expect(errors).toEqual([]);
   });
 
+  test('walking onto food, the patch brightens underfoot (T142)', async ({ page }) => {
+    const errors = watchErrors(page);
+    // A step short of the golden film on the flat.
+    await openLagoon(page, '&at=5260,2640');
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.underfoot).toBeNull();
+    await page.keyboard.down('KeyD');
+    await page.waitForFunction(() => window.__lvdc?.player()?.underfoot === 'gold.flat.1', null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('KeyD');
+    expect(errors).toEqual([]);
+  });
+
   test('digging into the sand raises a cloud of silt, which settles (T141)', async ({ page }) => {
     const errors = watchErrors(page);
     await openLagoon(page, '&at=5200,2600');

@@ -94,7 +94,7 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 
 | Id | The player does and feels | What it teaches | Standing |
 |----|---------------------------|-----------------|----------|
-| `footTaste` | Walking onto food makes the patch pulse under the feet, with a soft note, before any key is pressed. Swimming over it does nothing | A shrimp tastes with its legs | Ready. EAP2020 |
+| `footTaste` | Walking onto food makes the patch pulse under the feet, with a soft note, before any key is pressed. Swimming over it does nothing | A shrimp tastes with its legs | Ready. EAP2020. The pulse is built (T142); the note, the prompt held while swimming, the card and the entry wait |
 | `sniff` | Sense, as built. The short pair of antennae flicks while it is held | A shrimp smells with its short antennae, in flicks | In the game. EAP2020 for the antennae. The flicks are to check |
 | `stillSense` | After one second without moving, every moving animal within 8 BL sends a faint ring through the murk, and the long antenna on that side lifts toward it | The long antennae feel the water move. Keeping still lets the shrimp sense more | To check. DENTON1985 |
 | `pulse` | A small dark beat shows through the shell, behind the head. It is slow at rest, quick in fear, and it misses one beat at each fright before it races. It shows on other shrimp too, from 2 BL | The heart of a startled crustacean pauses, then speeds up. It tells what the animal has noticed even when it does not move | Built (T128). SCHAPKER2002, read |

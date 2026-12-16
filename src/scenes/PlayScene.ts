@@ -6,6 +6,7 @@ import { Activity, type OtherShrimp } from '../core/activity/Activity';
 import { Bonds } from '../core/bonds/Bonds';
 import { EventBus } from '../core/events';
 import { FoodPatch } from '../core/food/FoodPatch';
+import { Underfoot } from '../core/food/underfoot';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
 import { gutFullness } from '../core/feelings/gut';
 import { Pulse } from '../core/feelings/Pulse';
@@ -90,6 +91,7 @@ import {
   SPAWN,
   STING,
   STORY,
+  UNDERFOOT,
   WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
@@ -278,6 +280,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Silt hanging in the water, drifting the way it runs (section 11 of the plan). */
   private specks: WaterSpecks | null = null;
   private silt: Silt | null = null;
+  private underfoot = new Underfoot(UNDERFOOT);
+  /** The food pictures brightened now, to be put back. */
+  private brightFood = new Set<FoodPatch>();
   /** Cloud shadows passing by day, where the place is open to the sky (section 11 of the plan). */
   private clouds: Clouds | null = null;
   /** Marine snow, where the place has it (doc 11, `fx.snow`). */
@@ -385,6 +390,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.snow = area.snow ? new SeaSnow(this) : null;
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
     this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
+    this.underfoot = new Underfoot(UNDERFOOT);
+    this.brightFood = new Set();
     this.clouds = area.sky ? new Clouds(this, area, area.sky) : null;
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
@@ -646,6 +653,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       moonlight: this.light.moonlight,
       parted: this.loaded.parted,
       silt: this.silt?.count ?? 0,
+      underfoot: this.underfoot.last,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -945,6 +953,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.rim.set(this.rimmed());
     this.rim.update(frame);
     for (const [patch, image] of this.foodImages) image.setAlpha(0.15 + 0.85 * patch.amount);
+    this.stepUnderfoot(frame);
     this.wiggleLeft = Math.max(0, this.wiggleLeft - frame);
     this.molting.draw(frame);
     this.rig.setGrowth(this.molting.growth);
@@ -1502,6 +1511,30 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
    * Cloud shadows (section 11 of the plan): new ones only by day, and those
    * passing fade with the daylight. The light patches dim under them.
    */
+  /**
+   * Food found underfoot (doc 18, `footTaste`; T142): walking onto a patch
+   * with food, it brightens under the feet for a moment. Swimming over it
+   * does nothing.
+   */
+  private stepUnderfoot(frame: number): void {
+    this.underfoot.step(
+      frame,
+      { x: this.motion.x, y: this.motion.y, walking: this.motion.mode === 'walk' },
+      this.patches,
+    );
+    for (const [patch, image] of this.foodImages) {
+      if (!(image instanceof Phaser.GameObjects.Image)) continue;
+      const bright = this.underfoot.brightness(patch.id);
+      if (bright > 0) {
+        const level = Math.round(255 * bright);
+        image.setTintMode(Phaser.TintModes.ADD).setTint((level << 16) | (level << 8) | level);
+        this.brightFood.add(patch);
+      } else if (this.brightFood.delete(patch)) {
+        image.setTintMode(Phaser.TintModes.MULTIPLY).clearTint();
+      }
+    }
+  }
+
   private stepClouds(frame: number): void {
     if (!this.clouds) return;
     const day = this.day;

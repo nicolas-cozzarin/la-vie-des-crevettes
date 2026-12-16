@@ -323,6 +323,13 @@ export const SWAY = {
 };
 
 /**
+ * Food found underfoot (doc 18, `footTaste`; T142): walking onto food, the
+ * patch brightens by `bright` for `pulse` seconds, at most once a patch
+ * every `every` seconds.
+ */
+export const UNDERFOOT = { pulse: 0.4, every: 10, bright: 0.2 };
+
+/**
  * Silt stirred from the bed (section 11 of the plan, "A world that answers";
  * T141), where the place's `silt` says how much. Sizes and places in body
  * lengths, `life` in seconds. A step's puff rises under the walking legs,

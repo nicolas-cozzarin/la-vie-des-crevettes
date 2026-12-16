@@ -271,6 +271,20 @@ export const COVER = {
   fadeTime: 0.3,
 };
 
+/**
+ * Deep shade under the roots (section 11 of the plan, "Not a postcard";
+ * T147): a soft dark shape on the bed under each cover of `kinds`, `size`
+ * times the cover's reach across, moved `offset` of its reach down and to the
+ * right, away from the light. `alpha` in full daylight; it fades with the
+ * light, at dusk, at night and under a cloud.
+ */
+export const SHADE = {
+  kinds: ['tangle', 'hollow', 'overhang'] as const,
+  size: 2.1,
+  offset: { x: 0.12, y: 0.18 },
+  alpha: 0.7,
+};
+
 export const WATER_LIGHT = {
   /**
    * The light patches in two layers of the same picture (section 11 of the
@@ -382,6 +396,22 @@ export const CLOUDS = {
   width: [0.8, 1.2] as const,
   alpha: 0.55,
   dims: 0.75,
+};
+
+/**
+ * The murk thickens and clears (section 11 of the plan, "Not a postcard";
+ * T146): two slow swells, of `slow` and `quick` seconds, the quick one making
+ * `quickShare` of the change. Where it is clearest, the murk's picture is
+ * drawn `clear.scale` times larger, so the eye reaches further, and at
+ * `clear.alpha`; where it is thickest, at its own size and fully, with a flat
+ * veil of the place's water over the view at `veil`.
+ */
+export const MURK = {
+  slow: 170,
+  quick: 90,
+  quickShare: 0.35,
+  clear: { scale: 1.3, alpha: 0.8 },
+  veil: 0.14,
 };
 
 /**

@@ -698,6 +698,20 @@ test.describe('water that moves', () => {
     });
     expect(errors).toEqual([]);
   });
+
+  test('the murk slowly thickens or clears (T146)', async ({ page }) => {
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600');
+    const first = (await page.evaluate(() => window.__lvdc?.player()))?.murk ?? -1;
+    expect(first).toBeGreaterThanOrEqual(0);
+    expect(first).toBeLessThanOrEqual(1);
+    await page.waitForFunction(
+      (before) => Math.abs((window.__lvdc?.player()?.murk ?? before) - before) > 0.004,
+      first,
+      { timeout: 30_000 },
+    );
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe('a world that answers', () => {

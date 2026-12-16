@@ -70,7 +70,13 @@ export const lagoon: AreaDef = {
     { image: 'mangrove.sandmud', zone: { x: 6800, y: 1500, w: 1600, h: 2300 }, feather: 380 },
   ],
   spawn: { x: 7600, y: 2650, heading: Math.PI },
-  light: { dapple: 'light.caustics', dappleStrength: 0.35, murk: 'lagoon.murk' },
+  light: {
+    dapple: 'light.caustics',
+    dappleStrength: 0.35,
+    murk: 'lagoon.murk',
+    // The murk's own grey green (T146).
+    thickens: 0x68806c,
+  },
   sky: 1,
   // Sand with fine silt in it: a pale haze, less than from the mangrove's mud.
   silt: { strength: 1, tint: 0xffffff },

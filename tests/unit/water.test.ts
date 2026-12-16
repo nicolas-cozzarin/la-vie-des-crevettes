@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { seededRandom } from '../../src/core/random';
 import { CloudShadows } from '../../src/core/world/clouds';
+import { Murk } from '../../src/core/world/murk';
 import { SpeckField } from '../../src/core/world/specks';
-import { CLOUDS, SPECKS } from '../../src/data/tuning';
+import { CLOUDS, MURK, SPECKS } from '../../src/data/tuning';
 
 const VIEW = { x: 0, y: 0, w: 1280, h: 720 };
 const STILL = () => ({ vx: 0, vy: 0 });
@@ -116,5 +117,38 @@ describe('cloud shadows passing over the bed (section 11 of the plan)', () => {
     expect(half).toBeLessThan(1);
     expect(shadows.coverAt(200, 0)).toBe(0);
     expect(shadows.coverAt(0, 100)).toBe(0);
+  });
+});
+
+describe('the murk thickens and clears (T146)', () => {
+  it('stays between clear and thick, and reaches near both over a long while', () => {
+    const murk = new Murk(MURK, seededRandom(3));
+    let least = 1;
+    let most = 0;
+    for (let second = 0; second < MURK.slow * 4; second++) {
+      murk.step(1);
+      least = Math.min(least, murk.thickness);
+      most = Math.max(most, murk.thickness);
+      expect(murk.thickness).toBeGreaterThanOrEqual(0);
+      expect(murk.thickness).toBeLessThanOrEqual(1);
+    }
+    expect(least).toBeLessThan(0.15);
+    expect(most).toBeGreaterThan(0.85);
+  });
+
+  it('changes slowly: never by more than an eighth in five seconds', () => {
+    const murk = new Murk(MURK, seededRandom(4));
+    let before = murk.thickness;
+    for (let step = 0; step < 200; step++) {
+      murk.step(5);
+      expect(Math.abs(murk.thickness - before)).toBeLessThan(0.125);
+      before = murk.thickness;
+    }
+  });
+
+  it('starts at its own point in each place', () => {
+    const one = new Murk(MURK, seededRandom(5)).thickness;
+    const other = new Murk(MURK, seededRandom(6)).thickness;
+    expect(one).not.toBeCloseTo(other, 3);
   });
 });

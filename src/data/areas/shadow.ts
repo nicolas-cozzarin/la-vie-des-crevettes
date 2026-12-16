@@ -81,7 +81,13 @@ export const shadow: AreaDef = {
   ],
   spawn: { x: 6750, y: 1600, heading: Math.PI },
   // The channel's moonlight and murk, with the colour drained out of the water (doc 04).
-  light: { dapple: 'light.moon', dappleStrength: 0.55, murk: 'channel.murk', drain: 0.6 },
+  light: {
+    dapple: 'light.moon',
+    dappleStrength: 0.55,
+    murk: 'channel.murk',
+    thickens: 0x0c1222,
+    drain: 0.6,
+  },
 
   obstacles: OUTCROPS.flatMap((one) => one.obstacles),
   cover: OUTCROPS.map((one) => one.cover),

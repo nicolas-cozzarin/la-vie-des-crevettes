@@ -430,7 +430,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.restingToDusk = false;
     this.restBegunNow = false;
     this.zones = new ZoneTracker(this.loaded.zones);
-    this.light = new WaterLight(this, area.light, area.dayCycle ? (area.sky ?? 0) : 0);
+    this.light = new WaterLight(this, area.light, area.dayCycle ? (area.sky ?? 0) : 0, area.id);
+    this.light.shadeUnder(this.loaded.shades);
     // A place with a day cycle opens by day; explore mode may ask for another time.
     this.day = null;
     this.dayNight = null;
@@ -656,6 +657,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       glare: this.glare.on,
       clouds: this.clouds?.count ?? 0,
       moonlight: this.light.moonlight,
+      murk: this.light.murkiness,
       parted: this.loaded.parted,
       silt: this.silt?.count ?? 0,
       underfoot: this.underfoot.last,

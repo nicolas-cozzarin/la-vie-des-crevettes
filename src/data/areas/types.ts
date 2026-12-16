@@ -244,6 +244,11 @@ export interface LightDef {
    */
   murk?: string;
   /**
+   * The colour the water turns as its murk thickens (T146). Left out, the
+   * murk holds steady.
+   */
+  thickens?: number;
+  /**
    * Share of colour the place's water takes away, from 0 to 1, under what the
    * mood takes (doc 04: the shadow is the channel, drained of colour).
    */

@@ -18,7 +18,7 @@ import type {
   SeaBedDef,
   WallDef,
 } from '../data/areas/types';
-import { CAMERA, COVER, SEA, SWAY, WORLD } from '../data/tuning';
+import { CAMERA, COVER, SEA, SHADE, SWAY, WORLD } from '../data/tuning';
 import { LIVE_KINDS, THREAT_KINDS } from './Creatures';
 import { SwayingGrass, type SwayingClump } from './Swaying';
 
@@ -74,6 +74,8 @@ export interface LoadedArea {
   update(dt: number, playerX: number, playerY: number): void;
   /** How far the seagrass has given way round the shrimp, 0 to 1, for the browser test. */
   readonly parted: number;
+  /** The shade on the bed under the roots and ledges, to fade with the light (T147). */
+  shades: Phaser.GameObjects.Image[];
 }
 
 /** The view, in design pixels, at the game's zoom. */
@@ -347,8 +349,24 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
 
   const covers: CoverHandle[] = [];
   const swaying: SwayingClump[] = [];
+  const shades: Phaser.GameObjects.Image[] = [];
+  const shaded: readonly string[] = SHADE.kinds;
   for (const cover of area.cover ?? []) {
     const images: Picture[] = [];
+    // Under roots and ledges the bed lies in deep shade, over the food and under the animals (T147).
+    if (shaded.includes(cover.kind)) {
+      const across = cover.r * SHADE.size;
+      shades.push(
+        shadow(
+          cover.x + cover.r * SHADE.offset.x,
+          cover.y + cover.r * SHADE.offset.y,
+          across,
+          across,
+          SHADE.alpha,
+          DEPTH.groundObjects + 1,
+        ),
+      );
+    }
     let leafShadow: Phaser.GameObjects.Image | undefined;
     if (cover.image) {
       const width = cover.width ?? (cover.r * 2) / (imageFit(cover.image).fill ?? 1);
@@ -449,6 +467,7 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
       }
       grass?.update(dt, scene.cameras.main.worldView, { x: playerX, y: playerY });
     },
+    shades,
     get parted() {
       return grass?.parted ?? 0;
     },

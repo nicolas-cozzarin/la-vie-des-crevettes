@@ -42,6 +42,8 @@ export interface PlayerSnapshot {
   /** Cloud shadows passing now (section 11 of the plan). */
   clouds: number;
   moonlight: number;
+  /** How thick the murk is now, 0 to 1, or 0 where it holds steady (T146). */
+  murk: number;
   parted: number;
   silt: number;
   underfoot: string | null;

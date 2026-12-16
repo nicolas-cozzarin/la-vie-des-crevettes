@@ -2,8 +2,10 @@ import Phaser from 'phaser';
 import { IMAGE_SCALE } from '../art/fit';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
+import { seededRandom, seedOf } from '../core/random';
+import { Murk } from '../core/world/murk';
 import type { LightDef } from '../data/areas/types';
-import { WATER_LIGHT } from '../data/tuning';
+import { MURK, SHADE, WATER_LIGHT } from '../data/tuning';
 import { VIEW_H, VIEW_W } from './AreaLoader';
 
 /** One layer of the light patches, and how far it has slid. */
@@ -29,12 +31,19 @@ interface DappleLayer {
  * as a place's own dapple, shivers. The murk follows the shrimp, not the
  * world: centred on it and twice the size of the view, so it still covers the
  * screen when the camera is held at the area's edge and the shrimp is off
- * centre.
+ * centre. Where the place's water thickens, the murk swells and ebbs: drawn
+ * larger and fainter as it clears, so the eye reaches further, and with a
+ * flat veil of the water's colour as it thickens (T146).
  */
 export class WaterLight {
   private readonly dapples: DappleLayer[];
   private readonly moons: DappleLayer[];
   private readonly murk: Phaser.GameObjects.Image | null;
+  private readonly veil: Phaser.GameObjects.Rectangle | null;
+  private readonly thick: Murk | null;
+  private shades: readonly Phaser.GameObjects.Image[] = [];
+  /** The murk's thickness as last drawn, so it is redrawn only when it moves. */
+  private thickShown = -1;
   private readonly strength: number;
   private readonly moonStrength: number;
   private time = 0;
@@ -44,8 +53,11 @@ export class WaterLight {
   /** How far into the night it is, 0 to 1. */
   private moonLevel = 0;
 
-  /** `moon`: how much of the sky the place sees at night, 0 for none or no nights. */
-  constructor(scene: Phaser.Scene, light: LightDef | undefined, moon = 0) {
+  /**
+   * `moon`: how much of the sky the place sees at night, 0 for none or no
+   * nights. `seed`: where the murk's swell starts, the place's own.
+   */
+  constructor(scene: Phaser.Scene, light: LightDef | undefined, moon = 0, seed = '') {
     this.strength = light?.dappleStrength ?? 1;
     this.moonStrength = WATER_LIGHT.moon.strength * moon;
     const dapple = light?.dapple;
@@ -58,6 +70,17 @@ export class WaterLight {
           .setDisplaySize(VIEW_W * 2, VIEW_H * 2)
           .setDepth(DEPTH.mood)
       : null;
+    const thickens = this.murk ? light?.thickens : undefined;
+    this.thick =
+      thickens === undefined ? null : new Murk(MURK, seededRandom(seedOf(`${seed}:murk`)));
+    this.veil =
+      thickens === undefined
+        ? null
+        : scene.add
+            .rectangle(0, 0, VIEW_W + 4, VIEW_H + 4, thickens)
+            .setOrigin(0)
+            .setDepth(DEPTH.mood)
+            .setVisible(false);
     this.show();
   }
 
@@ -82,6 +105,20 @@ export class WaterLight {
     this.show();
   }
 
+  /**
+   * The shade under the roots, at its full strength by day: it fades as the
+   * light does, at dusk, at night and under a cloud (T147).
+   */
+  shadeUnder(shades: readonly Phaser.GameObjects.Image[]): void {
+    this.shades = shades;
+    this.show();
+  }
+
+  /** What the browser test reads: how thick the murk is now, 0 to 1, or 0 where it holds steady. */
+  get murkiness(): number {
+    return this.thick?.thickness ?? 0;
+  }
+
   /** What the browser test reads: how strong the moon's light is now. */
   get moonlight(): number {
     return this.moons.length > 0 ? this.moonStrength * this.moonLevel : 0;
@@ -94,6 +131,8 @@ export class WaterLight {
     for (const layer of [...this.dapples, ...this.moons]) {
       layer.sprite.setAlpha(layer.alpha).setVisible(layer.alpha > 0.005);
     }
+    const shade = SHADE.alpha * level;
+    for (const one of this.shades) one.setAlpha(shade).setVisible(shade > 0.005);
   }
 
   /** Lay the dapple over the view and centre the murk on the shrimp. */
@@ -132,6 +171,26 @@ export class WaterLight {
       });
     }
     this.murk?.setPosition(shrimpX, shrimpY);
+    this.thicken(dt, viewLeft, viewTop);
+  }
+
+  /** The murk swells and ebbs (T146). */
+  private thicken(dt: number, viewLeft: number, viewTop: number): void {
+    if (!this.thick || !this.murk || !this.veil) return;
+    this.thick.step(dt);
+    const thickness = this.thick.thickness;
+    if (Math.abs(thickness - this.thickShown) > 0.002) {
+      this.thickShown = thickness;
+      const { clear, veil } = MURK;
+      const scale = clear.scale + (1 - clear.scale) * thickness;
+      this.murk
+        .setDisplaySize(VIEW_W * 2 * scale, VIEW_H * 2 * scale)
+        .setAlpha(clear.alpha + (1 - clear.alpha) * thickness);
+      // The veil only in the thicker half, coming in softly.
+      const alpha = veil * Math.max(0, thickness * 2 - 1) ** 2;
+      this.veil.setAlpha(alpha).setVisible(alpha > 0.004);
+    }
+    if (this.veil.visible) this.veil.setPosition(viewLeft - 2, viewTop - 2);
   }
 }
 

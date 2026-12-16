@@ -11,6 +11,7 @@ type CaptureHandler = (code: string) => void;
  * which the play scene does only with `?debug` (doc 15, steps 4 and 7).
  */
 const DEBUG_KEYS = {
+  F2: 'rain',
   F4: 'travellers',
   F6: 'leaf',
   F7: 'time',
@@ -23,8 +24,9 @@ const DEBUG_KEYS = {
  * What a debug key does: F7 moves the day on to its next phase (release
  * 0.2), F8 brings the molt signal (step 8), and Shift and F8 a companion's
  * (T104), F9 cycles the mood, F10 calls a threat now (step 7), F6 sends
- * a drifting leaf over the shrimp (T133), and F4
- * brings strangers passing through, where a place has them (T114).
+ * a drifting leaf over the shrimp (T133), F4 brings strangers passing
+ * through, where a place has them (T114), and F2 a shower, where a place
+ * has rain (T149).
  */
 export type DebugKey = (typeof DEBUG_KEYS)[keyof typeof DEBUG_KEYS] | 'herMolt';
 

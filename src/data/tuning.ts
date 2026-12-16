@@ -415,6 +415,29 @@ export const MURK = {
 };
 
 /**
+ * Short showers by day where a place has `rain` (section 11 of the plan;
+ * T149, T150): the first may come `first` seconds into the place, then one
+ * every `every` seconds after the last ends, each lasting `lasts`, coming on
+ * and dying away over `ramp`. At full rain the light patches lose `dims` of
+ * their strength, and `rings.rate` drops a second make rings on the surface, times
+ * the share of the sky the place sees. Each ring is `rings.size` BL across
+ * at its widest, lasts `rings.life` seconds, at `rings.alpha`, and no more
+ * than `rings.most` are drawn at once.
+ * The water browns over `stain.rise` seconds of full rain and clears over
+ * `stain.fade` after, with a veil of the place's stain colour at up to
+ * `stain.alpha`.
+ */
+export const RAIN = {
+  first: 120,
+  every: [240, 480] as const,
+  lasts: [25, 50] as const,
+  ramp: 6,
+  dims: 0.5,
+  rings: { rate: 16, size: [0.35, 0.8] as const, life: 0.9, alpha: 0.75, most: 30 },
+  stain: { rise: 30, fade: 200, alpha: 0.18 },
+};
+
+/**
  * Specks of silt hanging in the water (section 11 of the plan, "Water that
  * moves"), in every place but the open sea, which has its snow. `wander` is
  * in pixels per second, `size` in pixels, `life` in seconds.

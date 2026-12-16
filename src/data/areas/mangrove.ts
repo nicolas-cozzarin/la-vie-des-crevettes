@@ -30,6 +30,8 @@ export const mangrove: AreaDef = {
   },
   // Under the canopy a cloud's shadow is weaker: the leaves shade most of the bed already.
   sky: 0.6,
+  // Showers, and after them water stained by the fallen leaves (T149, T150).
+  rain: { stain: 0x5c3a18 },
   // Soft mud: every step lifts a little of it, paler than the bed.
   silt: { strength: 1, tint: 0xd0bc98 },
   // Rotting leaves in the mud give off gas.

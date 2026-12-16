@@ -304,9 +304,38 @@ const sandFilm: Painter = {
   },
 };
 
+/**
+ * A raindrop's ring on the surface, seen from below (T149): small, so its
+ * lines are thick for its size and still read when drawn a BL across. A pale
+ * crest with a darker trough inside it, and a faint second ring within.
+ */
+const rainRing: Painter = {
+  width: 64,
+  height: 64,
+  paint(ctx, size) {
+    const centre = size / 2;
+    for (const [radius, width, alpha] of [
+      [27, 3, 0.75],
+      [17, 2, 0.4],
+    ] as const) {
+      ctx.strokeStyle = rgba([238, 240, 228], alpha);
+      ctx.lineWidth = width;
+      ctx.beginPath();
+      ctx.arc(centre, centre, radius, 0, TAU);
+      ctx.stroke();
+      ctx.strokeStyle = rgba([30, 36, 40], alpha * 0.4);
+      ctx.lineWidth = width * 0.8;
+      ctx.beginPath();
+      ctx.arc(centre, centre, radius - width, 0, TAU);
+      ctx.stroke();
+    }
+  },
+};
+
 export const effectPainters: Record<string, Painter> = {
   'fx.speck': speck,
   'fx.ripple': ripple,
+  'fx.rainRing': rainRing,
   'fx.bubble': bubble,
   'fx.streak': streak,
   'scent.food': scentFood,

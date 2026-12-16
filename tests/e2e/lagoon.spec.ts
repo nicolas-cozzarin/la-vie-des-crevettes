@@ -699,6 +699,23 @@ test.describe('water that moves', () => {
     expect(errors).toEqual([]);
   });
 
+  test('with ?debug, F2 brings a shower: rings on the surface, and the water browns (T149, T150)', async ({
+    page,
+  }) => {
+    test.setTimeout(90_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    const before = await page.evaluate(() => window.__lvdc?.player());
+    expect(before?.rain).toBe(0);
+    expect(before?.stain).toBe(0);
+    await page.keyboard.press('F2');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.rings ?? 0) > 0, null, {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => (window.__lvdc?.player()?.stain ?? 0) > 0.01);
+    expect(errors).toEqual([]);
+  });
+
   test('the murk slowly thickens or clears (T146)', async ({ page }) => {
     const errors = watchErrors(page);
     await openLagoon(page, '&at=5200,2600');

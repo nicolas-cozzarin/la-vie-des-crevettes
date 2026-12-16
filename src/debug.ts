@@ -48,6 +48,10 @@ export interface PlayerSnapshot {
   silt: number;
   underfoot: string | null;
   bubbles: number;
+  /** How hard it is raining, 0 to 1; rings on the surface now; how brown the water is, 0 to 1 (T149, T150). */
+  rain: number;
+  rings: number;
+  stain: number;
   slept: number;
   /** The story steps done in this life. */
   steps: string[];

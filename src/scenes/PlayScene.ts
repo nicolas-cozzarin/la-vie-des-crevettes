@@ -127,6 +127,7 @@ import { Pond, POND_ONE } from '../systems/Pond';
 import { WaterLight } from '../systems/WaterLight';
 import { WaterSpecks } from '../systems/WaterSpecks';
 import { Silt } from '../systems/Silt';
+import { Rain } from '../systems/Rain';
 import { Bubbles } from '../systems/Bubbles';
 import { Clouds } from '../systems/Clouds';
 import type { HudScene } from './HudScene';
@@ -282,6 +283,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private specks: WaterSpecks | null = null;
   private silt: Silt | null = null;
   private bubbles: Bubbles | null = null;
+  private rain: Rain | null = null;
   private underfoot = new Underfoot(UNDERFOOT);
   /** The food pictures brightened now, to be put back. */
   private brightFood = new Set<FoodPatch>();
@@ -398,6 +400,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       : null;
     this.brightFood = new Set();
     this.clouds = area.sky ? new Clouds(this, area, area.sky) : null;
+    this.rain =
+      area.sky && area.rain ? new Rain(this, area, this.loaded.bodyLengthPx, area.sky) : null;
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
     this.spawnZoom = 1;
@@ -662,6 +666,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       silt: this.silt?.count ?? 0,
       underfoot: this.underfoot.last,
       bubbles: this.bubbles?.count ?? 0,
+      rain: this.rain?.showers.intensity ?? 0,
+      rings: this.rain?.count ?? 0,
+      stain: this.rain?.showers.stain ?? 0,
       steps: [...this.life.stepsDone],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
@@ -712,7 +719,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
     // `?debug`: F9 cycles the forced mood, to look at each one. F10 calls
     // the bird at once. F8 brings the molt signal, and Shift and F8 a
-    // companion's, the nearest. F6 sends a drifting leaf over the shrimp.
+    // companion's, the nearest. F6 sends a drifting leaf over the shrimp. F2
+    // brings a shower where a place has rain.
     const stopDebug = debugRequested()
       ? app.keyboard.onDebugKey((key) => {
           if (key === 'mood') this.cycleMood();
@@ -721,6 +729,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
           else if (key === 'herMolt') this.shoal.moltNearest();
           else if (key === 'leaf') this.leaves?.send(this.motion);
           else if (key === 'travellers') this.travellers?.now();
+          else if (key === 'rain') this.rain?.showers.now();
           else this.answerMolt(this.molting.signal());
         })
       : null;
@@ -958,6 +967,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     });
     this.bubbles?.update(frame, this.motion);
     this.stepClouds(frame);
+    this.stepRain(frame);
     this.stepSpawning(frame);
     this.rim.set(this.rimmed());
     this.rim.update(frame);
@@ -1555,6 +1565,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.motion,
     );
     this.light.setShade(shade * CLOUDS.dims);
+  }
+
+  /** Showers by day, and the brown water after them (T149, T150). Only seen. */
+  private stepRain(frame: number): void {
+    if (!this.rain || !this.area.rain) return;
+    const day = this.day;
+    this.rain.update(frame, this.cameras.main.worldView, !day || day.phase === 'day');
+    this.light.setRain(this.rain.showers.intensity);
+    this.light.setStain(this.rain.showers.stain, this.area.rain.stain);
   }
 
   /**

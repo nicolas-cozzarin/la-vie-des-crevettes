@@ -78,6 +78,8 @@ export const lagoon: AreaDef = {
     thickens: 0x68806c,
   },
   sky: 1,
+  // Showers, and after them the creeks' tea-brown water (T149, T150).
+  rain: { stain: 0x7a5a30 },
   // Sand with fine silt in it: a pale haze, less than from the mangrove's mud.
   silt: { strength: 1, tint: 0xffffff },
   dayCycle: true,

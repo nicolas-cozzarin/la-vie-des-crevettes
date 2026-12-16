@@ -291,6 +291,11 @@ export interface AreaDef {
    */
   sky?: number;
   /**
+   * Short showers by day, where the place has `sky` (T149), and the colour
+   * its water browns to after them, washed out of the leaf litter (T150).
+   */
+  rain?: { stain: number };
+  /**
    * The bed gives up silt where the shrimp walks, digs or flips off it, this
    * much, 0 to 1, in this colour (section 11 of the plan; T141). Left out,
    * none.

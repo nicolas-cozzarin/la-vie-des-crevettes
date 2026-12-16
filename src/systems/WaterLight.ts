@@ -5,7 +5,7 @@ import { DEPTH } from '../config';
 import { seededRandom, seedOf } from '../core/random';
 import { Murk } from '../core/world/murk';
 import type { LightDef } from '../data/areas/types';
-import { MURK, SHADE, WATER_LIGHT } from '../data/tuning';
+import { MURK, RAIN, SHADE, WATER_LIGHT } from '../data/tuning';
 import { VIEW_H, VIEW_W } from './AreaLoader';
 
 /** One layer of the light patches, and how far it has slid. */
@@ -33,7 +33,9 @@ interface DappleLayer {
  * screen when the camera is held at the area's edge and the shrimp is off
  * centre. Where the place's water thickens, the murk swells and ebbs: drawn
  * larger and fainter as it clears, so the eye reaches further, and with a
- * flat veil of the water's colour as it thickens (T146).
+ * flat veil of the water's colour as it thickens (T146). Rain dims the
+ * light, and where the place browns after rain the veil takes its stain
+ * colour (T149, T150).
  */
 export class WaterLight {
   private readonly dapples: DappleLayer[];
@@ -41,9 +43,17 @@ export class WaterLight {
   private readonly murk: Phaser.GameObjects.Image | null;
   private readonly veil: Phaser.GameObjects.Rectangle | null;
   private readonly thick: Murk | null;
+  private readonly thickens: number;
+  /** How hard it is raining, and how brown the water is, both 0 to 1, and the brown. */
+  private rain = 0;
+  private stain = 0;
+  private stainColour = 0;
+  /** The veil's colour as last set. */
+  private veilColour = -1;
   private shades: readonly Phaser.GameObjects.Image[] = [];
   /** The murk's thickness as last drawn, so it is redrawn only when it moves. */
   private thickShown = -1;
+  private stainShown = -1;
   private readonly strength: number;
   private readonly moonStrength: number;
   private time = 0;
@@ -71,16 +81,16 @@ export class WaterLight {
           .setDepth(DEPTH.mood)
       : null;
     const thickens = this.murk ? light?.thickens : undefined;
+    this.thickens = thickens ?? 0;
     this.thick =
       thickens === undefined ? null : new Murk(MURK, seededRandom(seedOf(`${seed}:murk`)));
-    this.veil =
-      thickens === undefined
-        ? null
-        : scene.add
-            .rectangle(0, 0, VIEW_W + 4, VIEW_H + 4, thickens)
-            .setOrigin(0)
-            .setDepth(DEPTH.mood)
-            .setVisible(false);
+    this.veil = this.murk
+      ? scene.add
+          .rectangle(0, 0, VIEW_W + 4, VIEW_H + 4, this.thickens)
+          .setOrigin(0)
+          .setDepth(DEPTH.mood)
+          .setVisible(false)
+      : null;
     this.show();
   }
 
@@ -114,6 +124,19 @@ export class WaterLight {
     this.show();
   }
 
+  /** How hard it is raining, 0 to 1: the light patches dim (T149). */
+  setRain(share: number): void {
+    if (Math.abs(share - this.rain) < 0.004) return;
+    this.rain = share;
+    this.show();
+  }
+
+  /** How brown the water has turned after rain, 0 to 1, and its brown (T150). */
+  setStain(share: number, colour: number): void {
+    this.stain = share;
+    this.stainColour = colour;
+  }
+
   /** What the browser test reads: how thick the murk is now, 0 to 1, or 0 where it holds steady. */
   get murkiness(): number {
     return this.thick?.thickness ?? 0;
@@ -125,7 +148,7 @@ export class WaterLight {
   }
 
   private show(): void {
-    const level = this.level * (1 - this.shade);
+    const level = this.level * (1 - this.shade) * (1 - RAIN.dims * this.rain);
     for (const layer of this.dapples) layer.alpha = this.strength * layer.share * level;
     for (const layer of this.moons) layer.alpha = this.moonStrength * layer.share * this.moonLevel;
     for (const layer of [...this.dapples, ...this.moons]) {
@@ -174,20 +197,33 @@ export class WaterLight {
     this.thicken(dt, viewLeft, viewTop);
   }
 
-  /** The murk swells and ebbs (T146). */
+  /** The murk swells and ebbs (T146), and the water browns after rain (T150). */
   private thicken(dt: number, viewLeft: number, viewTop: number): void {
-    if (!this.thick || !this.murk || !this.veil) return;
-    this.thick.step(dt);
-    const thickness = this.thick.thickness;
-    if (Math.abs(thickness - this.thickShown) > 0.002) {
+    if (!this.murk || !this.veil) return;
+    this.thick?.step(dt);
+    const thickness = this.thick?.thickness ?? 0;
+    const changed =
+      Math.abs(thickness - this.thickShown) > 0.002 ||
+      Math.abs(this.stain - this.stainShown) > 0.002;
+    if (changed) {
       this.thickShown = thickness;
-      const { clear, veil } = MURK;
-      const scale = clear.scale + (1 - clear.scale) * thickness;
-      this.murk
-        .setDisplaySize(VIEW_W * 2 * scale, VIEW_H * 2 * scale)
-        .setAlpha(clear.alpha + (1 - clear.alpha) * thickness);
-      // The veil only in the thicker half, coming in softly.
-      const alpha = veil * Math.max(0, thickness * 2 - 1) ** 2;
+      this.stainShown = this.stain;
+      if (this.thick) {
+        const { clear } = MURK;
+        const scale = clear.scale + (1 - clear.scale) * thickness;
+        this.murk
+          .setDisplaySize(VIEW_W * 2 * scale, VIEW_H * 2 * scale)
+          .setAlpha(clear.alpha + (1 - clear.alpha) * thickness);
+      }
+      // The veil only in the thicker half, coming in softly; and the brown after rain.
+      const thick = this.thick ? MURK.veil * Math.max(0, thickness * 2 - 1) ** 2 : 0;
+      const alpha = thick + RAIN.stain.alpha * this.stain;
+      const share = alpha > 0 ? (RAIN.stain.alpha * this.stain) / alpha : 0;
+      const colour = this.thick ? blend(this.thickens, this.stainColour, share) : this.stainColour;
+      if (colour !== this.veilColour) {
+        this.veilColour = colour;
+        this.veil.setFillStyle(colour);
+      }
       this.veil.setAlpha(alpha).setVisible(alpha > 0.004);
     }
     if (this.veil.visible) this.veil.setPosition(viewLeft - 2, viewTop - 2);
@@ -210,4 +246,14 @@ function layers(scene: Phaser.Scene, key: string, depth: number): DappleLayer[] 
     alpha: 0,
     shiver: key === WATER_LIGHT.moon.key,
   }));
+}
+
+/** Two colours mixed, `share` of the way from `a` to `b`, rounded to whole channels. */
+function blend(a: number, b: number, share: number): number {
+  const channel = (shift: number) => {
+    const from = (a >> shift) & 0xff;
+    const to = (b >> shift) & 0xff;
+    return Math.round(from + (to - from) * share) << shift;
+  };
+  return channel(16) | channel(8) | channel(0);
 }

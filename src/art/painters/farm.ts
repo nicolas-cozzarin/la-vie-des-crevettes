@@ -284,6 +284,127 @@ const pondLiner: Painter = {
   },
 };
 
+/** The bag's plastic and the light through it, dimmed (doc 04, "Hatchery tank, dimmed"). */
+const PLASTIC = hex('#334446');
+const BAG_WATER_COLOR = hex('#5B6F6C');
+const BAG_FOLD = hex('#1F2A2B');
+const BAG_LIGHT = hex('#9DB0AC');
+
+/** Where the bag's round of water ends, as a share of `farm.bag`'s half-height. Keep in step with `BagScene`. */
+export const BAG_WATER = 0.62;
+
+/**
+ * Inside the bag, from above (T154): a round of cold water pressed in by
+ * clear plastic, the plastic curving up all round it and folded in creases,
+ * dim light coming through, and bubbles along the top edge where the air
+ * is. Laid under the postlarvae, centred on the bag, so that its round of
+ * water is the bag's.
+ */
+const bag: Painter = {
+  width: 1024,
+  height: 576,
+  paint(ctx, width, height) {
+    const random = seededRandom(1541);
+    const cx = width / 2;
+    const cy = height / 2;
+    const water = (height / 2) * BAG_WATER;
+    ctx.fillStyle = rgba(PLASTIC, 1);
+    ctx.fillRect(0, 0, width, height);
+    // Light through the plastic, brighter toward the top left.
+    glow(ctx, width * 0.3, height * 0.2, width * 0.45, BAG_LIGHT, 0.22);
+    glow(ctx, width * 0.75, height * 0.75, width * 0.3, BAG_LIGHT, 0.08);
+    // Folds of plastic, from the round of water outward.
+    for (let index = 0; index < 70; index++) {
+      const angle = random() * TAU;
+      const from = water + 20 + random() * 30;
+      const to = from + 120 + random() * 380;
+      const bend = (random() * 2 - 1) * 0.35;
+      const light = random() < 0.45;
+      ctx.strokeStyle = rgba(light ? BAG_LIGHT : BAG_FOLD, light ? 0.18 : 0.3);
+      ctx.lineWidth = 3 + random() * 9;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * from, cy + Math.sin(angle) * from);
+      const mid = (from + to) / 2;
+      ctx.quadraticCurveTo(
+        cx + Math.cos(angle + bend) * mid,
+        cy + Math.sin(angle + bend) * mid,
+        cx + Math.cos(angle + bend * 1.6) * to,
+        cy + Math.sin(angle + bend * 1.6) * to,
+      );
+      ctx.stroke();
+    }
+    // The plastic curving up round the water: dark at its foot, catching light above.
+    for (let ring = 0; ring < 14; ring++) {
+      ctx.strokeStyle = rgba(BAG_FOLD, 0.06);
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, water + 4 + ring * 2, 0, TAU);
+      ctx.stroke();
+    }
+    for (let ring = 0; ring < 8; ring++) {
+      ctx.strokeStyle = rgba(BAG_LIGHT, 0.07);
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.arc(cx, cy, water + 34 + ring * 2, Math.PI * 0.9, Math.PI * 1.9);
+      ctx.stroke();
+    }
+    // The round of water, clear and cold.
+    const fill = ctx.createRadialGradient(cx - water * 0.3, cy - water * 0.3, 0, cx, cy, water);
+    fill.addColorStop(0, rgba(mix(BAG_WATER_COLOR, BAG_LIGHT, 0.25), 1));
+    fill.addColorStop(0.85, rgba(BAG_WATER_COLOR, 1));
+    fill.addColorStop(1, rgba(mix(BAG_WATER_COLOR, PLASTIC, 0.5), 1));
+    ctx.beginPath();
+    ctx.arc(cx, cy, water, 0, TAU);
+    ctx.fillStyle = fill;
+    ctx.fill();
+    // Faint creases in the plastic under the water.
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, water, 0, TAU);
+    ctx.clip();
+    for (let index = 0; index < 9; index++) {
+      const angle = random() * TAU;
+      const reach = water * (0.4 + random() * 0.7);
+      ctx.strokeStyle = rgba(random() < 0.5 ? BAG_LIGHT : BAG_FOLD, 0.12);
+      ctx.lineWidth = 2 + random() * 4;
+      ctx.beginPath();
+      ctx.moveTo(cx + Math.cos(angle) * water * 1.1, cy + Math.sin(angle) * water * 1.1);
+      ctx.quadraticCurveTo(
+        cx + Math.cos(angle + 0.3) * reach * 0.6,
+        cy + Math.sin(angle + 0.3) * reach * 0.6,
+        cx + Math.cos(angle + 0.5) * (water - reach),
+        cy + Math.sin(angle + 0.5) * (water - reach),
+      );
+      ctx.stroke();
+    }
+    ctx.restore();
+    // Bubbles where the air is, along the top edge.
+    for (let index = 0; index < 90; index++) {
+      const x = width * (0.08 + random() * 0.84);
+      const y = 6 + Math.pow(random(), 1.8) * height * 0.16;
+      const radius = 2.5 + Math.pow(random(), 2) * 12;
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, TAU);
+      ctx.fillStyle = rgba(BAG_LIGHT, 0.08);
+      ctx.fill();
+      ctx.strokeStyle = rgba(BAG_LIGHT, 0.45);
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(x - radius * 0.35, y - radius * 0.35, Math.max(0.8, radius * 0.22), 0, TAU);
+      ctx.fillStyle = rgba(WALL, 0.6);
+      ctx.fill();
+    }
+    // The edges darker, where the plastic folds away out of the light.
+    const edge = ctx.createRadialGradient(cx, cy, height * 0.45, cx, cy, width * 0.6);
+    edge.addColorStop(0, rgba(BAG_FOLD, 0));
+    edge.addColorStop(1, rgba(BAG_FOLD, 0.55));
+    ctx.fillStyle = edge;
+    ctx.fillRect(0, 0, width, height);
+  },
+};
+
 /**
  * The pond's water (T152): opaque green, the floor seen only within about
  * 3 BL of the shrimp. Drawn centred on the shrimp at twice the size of the
@@ -311,6 +432,7 @@ export const farmPainters: Record<string, Painter> = {
   'farm.tank.rim': tankRim,
   'farm.tank.wall': tankWall,
   'farm.tank.drain': tankDrain,
+  'farm.bag': bag,
   'farm.pond.liner': pondLiner,
   'farm.pond.murk': pondMurk,
 };

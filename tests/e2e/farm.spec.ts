@@ -55,7 +55,13 @@ test.describe('the other life', () => {
     await waitForScene(page, 'Bag');
     await page.waitForFunction(() => window.__lvdc?.farm()?.part === 'bag');
 
-    // In the bag the wall is near: it stops the postlarva.
+    // In the bag: carried, cold, others pressed close (T154).
+    const carried = await page.evaluate(() => window.__lvdc?.farm());
+    expect(carried?.phase).toBe('carried');
+    expect(carried?.slow).toBe(0.5);
+    expect(carried?.others).toBeGreaterThan(5);
+
+    // The wall is near: it stops the postlarva.
     await page.keyboard.down('ArrowRight');
     await page.waitForFunction(() => window.__lvdc?.farm()?.wall === true, null, {
       timeout: 30_000,
@@ -69,6 +75,15 @@ test.describe('the other life', () => {
     await waitForScene(page, 'Pause');
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !window.__lvdc?.scenes().includes('Pause'));
+
+    // Set floating on the pond, it warms, its water greens, and the card of the tank and the pond comes, said.
+    await page.waitForFunction(() => window.__lvdc?.farm()?.phase === 'floating', null, {
+      timeout: 120_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.farm()?.narration === 'fact.tankToPond', null, {
+      timeout: 30_000,
+    });
+    expect(await page.evaluate(() => window.__lvdc?.farm()?.cards)).toContain('tankToPond');
 
     // F7 ends the bag: the pond, a place with no story.
     await page.keyboard.press('F7');

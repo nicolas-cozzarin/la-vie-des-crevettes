@@ -31,5 +31,7 @@ export const AREA_SOUND: Record<
   shadow: { music: null, ambience: null },
   openSea: { music: null, ambience: null },
   // The other life has no music (doc 18, level 4). Its sounds come with its last part.
+  tank: { music: null, ambience: null },
+  bag: { music: null, ambience: null },
   pond: { music: null, ambience: null },
 };

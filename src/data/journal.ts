@@ -223,6 +223,14 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['RPW2023'],
     humans: true,
   },
+  // The other life's cards, each on its moment there (doc 18, level 4; T154 on).
+  // The other life unlocks them itself, with nothing else counted.
+  {
+    id: 'tankToPond',
+    when: { count: { stat: 'bagFloated' }, atLeast: 1 },
+    sources: ['FAO'],
+    humans: true,
+  },
 ];
 
 export interface Card extends CardDef {

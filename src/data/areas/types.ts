@@ -242,6 +242,12 @@ export interface FarmPondDef {
   wheels: { x: number; y: number; heading: number }[];
   /** The sludge: no film grows on it, and the water there tastes wrong. */
   sludge: { x: number; y: number; r: number };
+  /**
+   * The gate (T157): the middle of its mouth, where the bottom bank meets
+   * the floor. Its passage runs out through the bank from there, to the
+   * channel beyond.
+   */
+  gate: { x: number; y: number };
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */

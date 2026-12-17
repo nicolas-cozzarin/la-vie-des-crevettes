@@ -12,7 +12,8 @@ import type { AreaDef, CurrentDef, FoodDef } from './types';
  * wheel in the middle of each side driving the water slowly round, the
  * sludge where it is slowest, in the middle, and the film on the liner
  * everywhere else. The strangers are not data: `PondCrowd` makes them round
- * the view. The nights and the draining come next.
+ * the view. The nights (T156) are the pond's `dayCycle`; the gate (T157)
+ * is in the bottom bank.
  */
 
 const BL = 124;
@@ -26,6 +27,13 @@ const ROUND = 16;
 const PUSH = 30;
 const MIDDLE = SIZE / 2;
 const SLUDGE = { x: MIDDLE, y: MIDDLE, r: 1300 };
+
+/**
+ * The gate (T157): in the bottom bank, toward the channel, which runs past
+ * outside, as the pond seen from the channel has it. Away from the wheel on
+ * that side. Its mouth is at the bank's foot.
+ */
+const GATE = { x: 4000, y: SIZE - BANK };
 
 /** One wheel in the middle of each side, each driving the water on, clockwise. */
 const WHEELS = [
@@ -116,6 +124,6 @@ export const pond: AreaDef = {
   ],
   currents: currents(),
   food: film(),
-  farmPond: { wheels: WHEELS, sludge: SLUDGE },
+  farmPond: { wheels: WHEELS, sludge: SLUDGE, gate: GATE },
   scatter: [],
 };

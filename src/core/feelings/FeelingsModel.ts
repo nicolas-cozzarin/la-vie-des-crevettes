@@ -272,6 +272,9 @@ export class FeelingsModel {
     }
     if (present && threat.within8) this.feelings.fear = Math.max(this.feelings.fear, t.near);
     if (context.sore === true) this.feelings.fear = Math.max(this.feelings.fear, t.sore);
+    if (context.fearAtLeast !== undefined) {
+      this.feelings.fear = Math.max(this.feelings.fear, clamp(context.fearAtLeast));
+    }
   }
 
   private stepCuriosity(dt: number, context: FeelingsContext): void {

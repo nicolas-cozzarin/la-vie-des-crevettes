@@ -91,6 +91,9 @@ export interface PlayerSnapshot {
     thin: boolean;
     follower: number | null;
     soft: boolean;
+    /** The last night's stage, and the gate: wild ones shown, one at the screen, open, BL from its mouth (T157). */
+    last: 'cut' | 'night' | 'draining' | 'over' | null;
+    gate: { wild: number; atScreen: boolean; open: boolean; away: number } | null;
   } | null;
 }
 

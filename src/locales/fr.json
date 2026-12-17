@@ -555,6 +555,9 @@
   "card.nightWater.name": "L'eau de la nuit",
   "card.nightWater.text": "Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit, quand les algues n'ont plus de lumière. Les crevettes qui en manquent montent vers la surface.",
   "card.nightWater.question": "Que devient l'eau d'un bassin la nuit ?",
+  "card.lastMinutes.name": "Après le bassin",
+  "card.lastMinutes.text": "Dans beaucoup d'élevages, les crevettes sont tuées dès leur sortie du bassin, dans de l'eau glacée entre 0 et 4 °C.",
+  "card.lastMinutes.question": "Que deviennent les crevettes d'élevage quand on vide le bassin ?",
 
   "fact.toLight": "À peine éclose, une crevette vit sur ses réserves et nage vers la lumière.",
   "fact.shapes": "Douze stades en trois formes, avant qu'une larve ressemble à une crevette.",
@@ -590,6 +593,7 @@
   "fact.howDense": "En élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré.",
   "fact.noSand": "Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton. Beaucoup n'ont aucun abri.",
   "fact.nightWater": "Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit.",
+  "fact.lastMinutes": "Dans beaucoup d'élevages, les crevettes sont tuées dans de l'eau glacée dès leur sortie du bassin.",
 
   "source.LSE2021": "Birch et al. (2021), London School of Economics",
   "source.BARR2008": "Barr et al. (2008), Animal Behaviour",

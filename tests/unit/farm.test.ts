@@ -3,6 +3,7 @@ import { Bag } from '../../src/core/farm/bag';
 import { Crowd, scatterCrowd } from '../../src/core/farm/crowd';
 import { Drawdown } from '../../src/core/farm/drawdown';
 import { otherLifeOffered, PartClock, partAfter } from '../../src/core/farm/farmLife';
+import { LastNight, WildShoal, type LastNightEvent } from '../../src/core/farm/lastNight';
 import { Crowding, PondCrowd } from '../../src/core/farm/pondCrowd';
 import { PondNights, type PondMoment } from '../../src/core/farm/pondNights';
 import { Scrape } from '../../src/core/farm/scrape';
@@ -482,5 +483,113 @@ describe('the strangers by night, in thin water, and round a soft shrimp (T156)'
     const follower = one.near1;
     if (!follower) throw new Error('nobody stays near');
     expect(Math.hypot(follower.x - at.x, follower.y - at.y) / BL).toBeGreaterThan(1.5);
+  });
+});
+
+describe('the last night: the wild shoal, the gate, the draining (T157)', () => {
+  const T = FARM.pond.last;
+  const run = (last: LastNight, seconds: number, near = () => false) => {
+    const events: LastNightEvent[] = [];
+    for (let time = 0; time < seconds; time += 1 / 30) events.push(...last.step(1 / 30, near()));
+    return events;
+  };
+
+  it('the shoal passes the far end, one comes to the screen facing in, stays, and goes on', () => {
+    const shoal = new WildShoal(T.shoal, T.screen, seededRandom(3));
+    let stayed = 0;
+    let came: { x: number; y: number; heading: number } | null = null;
+    for (let time = 0; time < 120 && !shoal.passed; time += 1 / 30) {
+      shoal.step(1 / 30);
+      const one = shoal.atScreen;
+      if (one) {
+        stayed += 1 / 30;
+        came = { ...one };
+      }
+    }
+    if (!came) throw new Error('none came to the screen');
+    expect(came.x).toBeCloseTo(0);
+    expect(came.y).toBeCloseTo(T.screen);
+    expect(came.heading).toBeCloseTo(-Math.PI / 2);
+    expect(stayed).toBeGreaterThan(T.shoal.stay - 0.1);
+    expect(stayed).toBeLessThan(T.shoal.stay + 0.1);
+    expect(shoal.passed).toBe(true);
+    // The others kept to the channel, beyond the gate's far end.
+    expect(shoal.ones.every((one) => one.y > T.screen)).toBe(true);
+  });
+
+  it('goes dark, comes back with the shoal, opens once it has passed, and ends after its length', () => {
+    const last = new LastNight(T, T.screen, seededRandom(5));
+    expect(last.stage).toBe('cut');
+    const cut = run(last, T.cut + 0.05);
+    expect(cut).toEqual(['dark', 'shoal']);
+    expect(last.stage).toBe('night');
+    expect(last.pull).toBe(0);
+    expect(last.fear).toBe(0);
+    const night = run(last, T.open + 60);
+    expect(night).toEqual(['open']);
+    expect(last.stage).toBe('draining');
+    expect(last.shoal?.passed).toBe(true);
+    const over = run(last, T.drain.length + 1);
+    expect(over).toEqual(['over']);
+    expect(last.stage).toBe('over');
+    expect(last.fallen).toBe(1);
+  });
+
+  it('as it drains the pull grows from slow to hard, and fear is held up to 0.8', () => {
+    const last = new LastNight(T, T.screen, seededRandom(5));
+    last.skip();
+    last.skip();
+    expect(last.stage).toBe('draining');
+    const first = last.pull;
+    expect(first).toBeCloseTo(T.drain.pull.from);
+    run(last, T.drain.pull.over / 2);
+    const middle = last.pull;
+    run(last, T.drain.pull.over / 2);
+    const end = last.pull;
+    expect(middle).toBeGreaterThan(first);
+    expect(end - middle).toBeGreaterThan(middle - first);
+    expect(end).toBeCloseTo(T.drain.pull.to, 1);
+    expect(last.fear).toBeCloseTo(T.drain.fear.to);
+    expect(last.fallen).toBeGreaterThan(0.5);
+    expect(last.fallen).toBeLessThan(1);
+  });
+
+  it('ends near the mouth only once the least time has passed', () => {
+    const last = new LastNight(T, T.screen, seededRandom(5));
+    last.skip();
+    last.skip();
+    const near = () => true;
+    expect(run(last, T.drain.least - 1, near)).toEqual([]);
+    expect(run(last, 1.1, near)).toEqual(['over']);
+  });
+
+  it('the debug key goes on a stage at a time', () => {
+    const last = new LastNight(T, T.screen, seededRandom(5));
+    expect(last.skip()).toEqual(['dark', 'shoal']);
+    expect(last.skip()).toEqual(['open']);
+    expect(last.shoal).toBeNull();
+    expect(last.skip()).toEqual(['over']);
+    expect(last.skip()).toEqual([]);
+  });
+
+  it('brought to the gate, the crowd is made afresh round the shrimp, and the one that stays near comes too', () => {
+    const BL = 124;
+    const floor = { x: 560, y: 560, w: 10880, h: 10880 };
+    const one = new PondCrowd(FARM.pond.crowd, floor, BL, 7);
+    one.around(6000, 4200);
+    one.step(1 / 30, { x: 6000, y: 4200 }, () => ({ x: 0, y: 0 }));
+    const follower = one.near1;
+    if (!follower) throw new Error('nobody stays near');
+    const at = { x: 4080, y: 11200 };
+    one.moveTo(at.x, at.y);
+    expect(one.members).toEqual([follower]);
+    expect(Math.hypot(follower.x - at.x, follower.y - at.y) / BL).toBeLessThan(
+      FARM.pond.crowd.follow.far,
+    );
+    one.around(at.x, at.y);
+    expect(one.near(at.x, at.y, 2 * BL)).toBeGreaterThan(8);
+    expect(one.members.every((each) => Math.hypot(each.x - at.x, each.y - at.y) < 20 * BL)).toBe(
+      true,
+    );
   });
 });

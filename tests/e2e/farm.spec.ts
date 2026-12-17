@@ -21,7 +21,8 @@ const part = (page: Page) => page.evaluate(() => window.__lvdc?.farm()?.part ?? 
 
 test.describe('the other life', () => {
   test('the tank, then the bag, then the pond, then white and the title', async ({ page }) => {
-    test.setTimeout(180_000);
+    // The whole life, its four nights and the last one at the gate; CI plays at about half speed.
+    test.setTimeout(300_000);
     const errors = watchErrors(page);
     await page.goto('./?explore=tank&debug');
     await waitForScene(page, 'Tank');
@@ -150,7 +151,37 @@ test.describe('the other life', () => {
       expect(await next()).toBe(want);
     }
 
-    // The last night ends the pond: white, a silence, then the title.
+    // The last night (T157): dark, then later that night, near the gate.
+    expect(await next()).toBe('4:night');
+    const farm = () => page.evaluate(() => window.__lvdc?.player()?.farm ?? null);
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'night', null, {
+      timeout: 20_000,
+    });
+    expect((await farm())?.gate?.away).toBeLessThan(3);
+    expect((await farm())?.gate?.open).toBe(false);
+    // The tide brings a wild shoal past the far end, and one comes to the screen.
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.gate?.atScreen === true, null, {
+      timeout: 60_000,
+    });
+    // The gate opens: the draining, its card said, fear held high.
+    await page.keyboard.press('F7');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'draining', null, {
+      timeout: 10_000,
+    });
+    const draining = await farm();
+    expect(draining?.gate?.open).toBe(true);
+    expect(draining?.gate?.wild).toBe(0);
+    expect(draining?.cards).toContain('lastMinutes');
+    await page.waitForFunction(
+      () => window.__lvdc?.player()?.narration === 'fact.lastMinutes',
+      null,
+      { timeout: 15_000 },
+    );
+    await page.waitForFunction(() => (window.__lvdc?.feelings()?.values.fear ?? 0) >= 0.5, null, {
+      timeout: 30_000,
+    });
+
+    // Then white, a silence, and the title.
     await page.keyboard.press('F7');
     await page.waitForFunction(() => !window.__lvdc?.scenes().includes('Hud'), null, {
       timeout: 30_000,

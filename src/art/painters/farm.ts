@@ -645,6 +645,262 @@ const pondWheel: Painter = {
   },
 };
 
+/** The gate in the bank, from inside the pond (T157). */
+const GATE_CONCRETE = mix(hex('#7E8276'), POND_GREEN, 0.35);
+const GATE_CONCRETE_DARK = mix(hex('#40443A'), POND_GREEN, 0.3);
+const CLAY = mix(hex('#6E5E46'), POND_GREEN, 0.35);
+const CHANNEL_WATER = hex('#5F7768');
+const WOOD = mix(hex('#5A4630'), POND_GREEN, 0.25);
+const CHURN = hex('#C9D6CC');
+
+/** The gate's frame, in its picture's pixels: 640 wide is 4.4 BL. */
+export const GATE = {
+  width: 640,
+  height: 660,
+  /** Each concrete cheek's width; the opening is what is left, 3 BL. */
+  cheek: 102,
+  /** The screen across the mouth, and the boards further out. */
+  screen: { y: 26, h: 30 },
+  boards: { y: 160, h: 36 },
+};
+
+/**
+ * The gate through the bank, seen from above from the pond (T157; doc 18,
+ * level 4): its mouth at the top, at the bank's foot, and the passage out
+ * through the bank to the channel at the bottom. Two concrete cheeks with
+ * grooves for the screen and the boards, stained green from the water; the
+ * passage's floor of clay, the pond's green water over it near the mouth,
+ * the channel's paler water at the far end. The screen and the boards are
+ * `farm.pond.screen`, drawn over whatever is in the passage.
+ */
+const pondGate: Painter = {
+  width: GATE.width,
+  height: GATE.height,
+  paint(ctx, width, height) {
+    const random = seededRandom(1571);
+    const { cheek } = GATE;
+    const inner = { x: cheek, w: width - cheek * 2 };
+    // The passage: clay under water, the pond's green at the mouth, the channel's toward the far end.
+    ctx.fillStyle = rgba(CLAY, 1);
+    ctx.fillRect(inner.x, 0, inner.w, height);
+    speckle(
+      ctx,
+      random,
+      500,
+      { x: inner.x, y: 0, w: inner.w, h: height },
+      [1, 3],
+      GATE_CONCRETE_DARK,
+      [0.15, 0.4],
+    );
+    const water = ctx.createLinearGradient(0, 0, 0, height);
+    water.addColorStop(0, rgba(POND_GREEN, 0.75));
+    water.addColorStop(0.45, rgba(mix(POND_GREEN, CHANNEL_WATER, 0.5), 0.55));
+    water.addColorStop(1, rgba(CHANNEL_WATER, 0.35));
+    ctx.fillStyle = water;
+    ctx.fillRect(inner.x, 0, inner.w, height);
+    // Ripples of silt along the floor, across the way the water runs.
+    for (let index = 0; index < 16; index++) {
+      const y = 70 + random() * (height - 90);
+      ctx.strokeStyle = rgba(mix(CLAY, CHURN, 0.25), 0.18);
+      ctx.lineWidth = 3 + random() * 3;
+      ctx.beginPath();
+      ctx.moveTo(inner.x + 6, y);
+      ctx.quadraticCurveTo(
+        width / 2,
+        y + (random() - 0.5) * 24,
+        inner.x + inner.w - 6,
+        y + (random() - 0.5) * 10,
+      );
+      ctx.stroke();
+    }
+    // The cheeks: concrete, stained green-brown up from the floor, their tops pale.
+    for (const left of [0, width - cheek]) {
+      const face = ctx.createLinearGradient(left, 0, left + cheek, 0);
+      const outer = left === 0 ? 0 : 1;
+      face.addColorStop(outer, rgba(mix(GATE_CONCRETE, CHURN, 0.12), 1));
+      face.addColorStop(1 - outer, rgba(GATE_CONCRETE_DARK, 1));
+      ctx.fillStyle = face;
+      ctx.fillRect(left, 0, cheek, height);
+      speckle(
+        ctx,
+        random,
+        260,
+        { x: left, y: 0, w: cheek, h: height },
+        [0.6, 1.8],
+        GATE_CONCRETE_DARK,
+        [0.25, 0.6],
+      );
+      for (let index = 0; index < 8; index++) {
+        glow(ctx, left + random() * cheek, random() * height, 30 + random() * 40, FILM, 0.25);
+      }
+      // Grooves on the inner face: one for the screen, one for the boards.
+      const groove = left === 0 ? cheek - 14 : left + 4;
+      ctx.fillStyle = rgba(SEAM, 0.7);
+      for (const slot of [GATE.screen, GATE.boards])
+        ctx.fillRect(groove, slot.y - 4, 10, slot.h + 8);
+      // Its edges.
+      ctx.strokeStyle = rgba(SEAM, 0.55);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(left + 1.5, -2, cheek - 3, height + 4);
+    }
+    // The cheeks' shade on the passage floor.
+    for (const [from, to] of [
+      [inner.x, inner.x + 36],
+      [inner.x + inner.w, inner.x + inner.w - 36],
+    ] as const) {
+      const shade = ctx.createLinearGradient(from, 0, to, 0);
+      shade.addColorStop(0, rgba(SEAM, 0.45));
+      shade.addColorStop(1, rgba(SEAM, 0));
+      ctx.fillStyle = shade;
+      ctx.fillRect(Math.min(from, to), 0, 36, height);
+    }
+    // The sill at the mouth, where the liner is folded over the concrete.
+    ctx.fillStyle = rgba(LINER, 0.9);
+    ctx.fillRect(inner.x, 0, inner.w, 12);
+    ctx.fillStyle = rgba(LINER_SHEEN, 0.5);
+    ctx.fillRect(inner.x, 10, inner.w, 3);
+  },
+};
+
+/**
+ * The screen across the gate's mouth while the pond is full (T157): a frame
+ * with a fine mesh, film and silt caught on it. Clear everywhere else, so it
+ * lies over whatever comes up the passage to it. Lifted out when the pond
+ * is drained.
+ */
+const pondScreen: Painter = {
+  width: GATE.width,
+  height: GATE.height,
+  paint(ctx, width) {
+    const random = seededRandom(1572);
+    const { cheek, screen } = GATE;
+    const inner = { x: cheek - 6, w: width - cheek * 2 + 12 };
+    // The screen: a dark frame and a fine grid, the passage seen through.
+    ctx.fillStyle = rgba(GATE_CONCRETE_DARK, 0.3);
+    ctx.fillRect(inner.x, screen.y, inner.w, screen.h);
+    ctx.strokeStyle = rgba(mix(GATE_CONCRETE, CHURN, 0.3), 0.6);
+    ctx.lineWidth = 1.2;
+    for (let x = inner.x + 4; x < inner.x + inner.w; x += 7) {
+      ctx.beginPath();
+      ctx.moveTo(x, screen.y);
+      ctx.lineTo(x, screen.y + screen.h);
+      ctx.stroke();
+    }
+    for (let y = screen.y + 4; y < screen.y + screen.h; y += 6) {
+      ctx.beginPath();
+      ctx.moveTo(inner.x, y);
+      ctx.lineTo(inner.x + inner.w, y);
+      ctx.stroke();
+    }
+    ctx.strokeStyle = rgba(SEAM, 0.8);
+    ctx.lineWidth = 5;
+    ctx.strokeRect(inner.x, screen.y, inner.w, screen.h);
+    for (let index = 0; index < 20; index++) {
+      glow(
+        ctx,
+        inner.x + random() * inner.w,
+        screen.y + random() * screen.h,
+        6 + random() * 12,
+        FILM,
+        0.45,
+      );
+    }
+  },
+};
+
+/**
+ * The boards in their grooves further out along the gate's passage (T157):
+ * the top one's edge seen from above, its grain, and the pond's water
+ * spilling over it, pale where it churns. Under whatever swims over them.
+ * Taken out when the pond is drained.
+ */
+const pondBoards: Painter = {
+  width: GATE.width,
+  height: GATE.height,
+  paint(ctx, width) {
+    const random = seededRandom(1573);
+    const { cheek, boards } = GATE;
+    const inner = { x: cheek - 6, w: width - cheek * 2 + 12 };
+    // The boards: the top one's edge seen from above, its grain, and the water over it.
+    const wood = ctx.createLinearGradient(0, boards.y, 0, boards.y + boards.h);
+    wood.addColorStop(0, rgba(mix(WOOD, CHURN, 0.15), 1));
+    wood.addColorStop(1, rgba(mix(WOOD, SEAM, 0.4), 1));
+    ctx.fillStyle = wood;
+    ctx.fillRect(inner.x, boards.y, inner.w, boards.h);
+    for (let index = 0; index < 7; index++) {
+      const y = boards.y + 4 + random() * (boards.h - 8);
+      ctx.strokeStyle = rgba(SEAM, 0.35);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(inner.x, y);
+      ctx.lineTo(inner.x + inner.w, y + (random() - 0.5) * 4);
+      ctx.stroke();
+    }
+    ctx.fillStyle = rgba(SEAM, 0.5);
+    ctx.fillRect(inner.x, boards.y + boards.h - 4, inner.w, 4);
+    // Where the water spills over: churn and bubbles just past the boards.
+    const lip = boards.y + boards.h;
+    for (let index = 0; index < 34; index++) {
+      glow(
+        ctx,
+        inner.x + 10 + random() * (inner.w - 20),
+        lip + random() * 46,
+        8 + random() * 18,
+        CHURN,
+        0.12 + random() * 0.14,
+      );
+    }
+    ctx.lineCap = 'round';
+    for (let index = 0; index < 26; index++) {
+      const x = inner.x + 12 + random() * (inner.w - 24);
+      const reach = 16 + random() * 36;
+      ctx.strokeStyle = rgba(CHURN, 0.25);
+      ctx.lineWidth = 1.5 + random() * 1.5;
+      ctx.beginPath();
+      ctx.moveTo(x, lip + 2);
+      ctx.lineTo(x + (random() - 0.5) * 10, lip + reach);
+      ctx.stroke();
+    }
+  },
+};
+
+/**
+ * The bag net's mesh as a shadow on the clay (T157; doc 18, "The draining"):
+ * a soft grid, darkest in the middle, fading to nothing at the edges, the
+ * lines bowed a little where the net sags in the flow.
+ */
+const pondNet: Painter = {
+  width: 512,
+  height: 512,
+  paint(ctx, size) {
+    const middle = size / 2;
+    ctx.save();
+    ctx.lineWidth = 7;
+    ctx.strokeStyle = rgba(SEAM, 0.85);
+    const step = 30;
+    for (let along = step / 2; along < size; along += step) {
+      const bow = 10 * Math.sin((along / size) * Math.PI);
+      ctx.beginPath();
+      ctx.moveTo(along, 0);
+      ctx.quadraticCurveTo(along + bow, middle, along, size);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(0, along);
+      ctx.quadraticCurveTo(middle, along + bow * 1.6, size, along);
+      ctx.stroke();
+    }
+    ctx.restore();
+    // Fade it out toward the edges: keep only a soft round of it.
+    ctx.globalCompositeOperation = 'destination-in';
+    const keep = ctx.createRadialGradient(middle, middle, size * 0.12, middle, middle, size * 0.5);
+    keep.addColorStop(0, 'rgba(0,0,0,1)');
+    keep.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = keep;
+    ctx.fillRect(0, 0, size, size);
+    ctx.globalCompositeOperation = 'source-over';
+  },
+};
+
 export const farmPainters: Record<string, Painter> = {
   'farm.tank.floor': tankFloor,
   'farm.tank.rim': tankRim,
@@ -656,4 +912,8 @@ export const farmPainters: Record<string, Painter> = {
   'farm.pond.bank': pondBank,
   'farm.pond.sludge': pondSludge,
   'farm.pond.wheel': pondWheel,
+  'farm.pond.gate': pondGate,
+  'farm.pond.boards': pondBoards,
+  'farm.pond.screen': pondScreen,
+  'farm.pond.net': pondNet,
 };

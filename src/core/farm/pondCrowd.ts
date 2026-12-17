@@ -130,6 +130,28 @@ export class PondCrowd {
     this.soft = soft;
   }
 
+  /**
+   * The view has gone somewhere else at once (the last night's cut, T157):
+   * all but the one that stays near are let go, and it comes along, close
+   * by. The rest are made round the new place on the next step.
+   */
+  moveTo(x: number, y: number): void {
+    const keep = this.follower;
+    this.members.splice(0, this.members.length);
+    this.byCell.clear();
+    if (keep) {
+      keep.x = x + this.px(this.tuning.follow.far * 0.6);
+      keep.y = y;
+      keep.vx = 0;
+      keep.vy = 0;
+      keep.from = null;
+      this.members.push(keep);
+      this.byCell.set(keep.cell, keep);
+    }
+    this.lastX = Number.NaN;
+    this.lastY = Number.NaN;
+  }
+
   /** The one that tends to stay near, once chosen. */
   get near1(): Stranger | null {
     return this.follower;

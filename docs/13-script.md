@@ -449,6 +449,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.howDense` | On farms, from about 4 to more than 300 young shrimp go in each square metre. | En élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
 | `fact.noSand` | Many farm ponds are lined with plastic or concrete. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton. Beaucoup n'ont aucun abri. |
 | `fact.nightWater` | In farm ponds, the water often runs short of oxygen at night. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit. |
+| `fact.lastMinutes` | On many farms, shrimp are killed in iced water as soon as they leave the pond. | Dans beaucoup d'élevages, les crevettes sont tuées dans de l'eau glacée dès leur sortie du bassin. |
 
 ## Journal cards
 
@@ -540,6 +541,8 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.noSand.text` | Many farm ponds are lined with plastic or concrete, where a shrimp probably cannot burrow. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton, où une crevette ne peut sans doute pas s'enfouir. Beaucoup n'ont aucun abri. |
 | `card.nightWater.name` | Night water | L'eau de la nuit |
 | `card.nightWater.text` | In farm ponds the water often runs short of oxygen at night, when the algae have no light. Shrimp short of oxygen rise toward the surface. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit, quand les algues n'ont plus de lumière. Les crevettes qui en manquent montent vers la surface. |
+| `card.lastMinutes.name` | After the pond | Après le bassin |
+| `card.lastMinutes.text` | On many farms, shrimp are killed as soon as they leave the pond, in iced water at 0 to 4 °C. | Dans beaucoup d'élevages, les crevettes sont tuées dès leur sortie du bassin, dans de l'eau glacée entre 0 et 4 °C. |
 
 ### Questions in pencil
 
@@ -581,6 +584,7 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.howDense.question` | How many shrimp are put in a farm pond? | Combien de crevettes met-on dans un bassin d'élevage ? |
 | `card.noSand.question` | Can a shrimp burrow in a farm pond? | Une crevette peut-elle s'enfouir dans un bassin d'élevage ? |
 | `card.nightWater.question` | What happens to pond water at night? | Que devient l'eau d'un bassin la nuit ? |
+| `card.lastMinutes.question` | What happens to farmed shrimp when the pond is drained? | Que deviennent les crevettes d'élevage quand on vide le bassin ? |
 
 ### Your body, and What shrimp do
 

@@ -98,6 +98,7 @@ import {
   WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
+import { LastNight, type LastNightEvent } from '../core/farm/lastNight';
 import { PondNights, type PondMoment } from '../core/farm/pondNights';
 import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
@@ -128,6 +129,7 @@ import { SeaSnow } from '../entities/SeaSnow';
 import { Shoal } from '../systems/Shoal';
 import { Travellers } from '../systems/Travellers';
 import { Pond, POND_ONE } from '../systems/Pond';
+import { FarmGate, WILD_ONE } from '../systems/FarmGate';
 import { FarmPond, STRANGER } from '../systems/FarmPond';
 import { WaterLight } from '../systems/WaterLight';
 import { WaterSpecks } from '../systems/WaterSpecks';
@@ -342,6 +344,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private leavingTo: PlayableArea | null = null;
   /** The other life's pond: its days and nights, and what each brings (doc 18, level 4; T156). */
   private nights: PondNights | null = null;
+  /** Its gate in the bottom bank, and its last night, once begun (T157). */
+  private gate: FarmGate | null = null;
+  private lastNight: LastNight | null = null;
   /** The picture has gone white at its end: nothing more moves or sounds. */
   private white = false;
   /** The sand over the shrimp when it digs in, where the bed is sand. */
@@ -547,6 +552,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       area.farmPond && farmPlace(this.areaId)
         ? new FarmPond(this, { ...area, farmPond: area.farmPond }, this.bodyLengthPx)
         : null;
+    this.gate =
+      this.farm && area.farmPond
+        ? new FarmGate(this, area.farmPond.gate, this.bodyLengthPx, FARM.pond.last.shoal.count)
+        : null;
+    this.lastNight = null;
     this.lossRandom = seededRandom(seedOf(`${area.id}:losses`));
     this.lift = 0;
 
@@ -726,6 +736,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
             thin: this.thin.length > 0,
             follower: this.farm.followerAway,
             soft: this.molting.molt.stage === 'soft',
+            last: this.lastNight?.stage ?? null,
+            gate: this.gate
+              ? { ...this.gate.shown, away: this.gate.fromMouth(this.motion.x, this.motion.y) }
+              : null,
           }
         : null,
       pond: this.pond
@@ -814,6 +828,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.pond = null;
       this.farm?.destroy();
       this.farm = null;
+      this.gate?.destroy();
+      this.gate = null;
       this.rig.destroy();
       this.hud = null;
       this.scene.stop('Hud');
@@ -843,7 +859,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.threats.cornered.running ||
       this.molting.molt.locked ||
       this.spawning.running ||
-      this.leaving;
+      this.leaving ||
+      this.lastNight?.stage === 'cut';
     const sequence = this.threats.cornered.update(frame);
     // Soft after a molt, the shrimp moves at half speed.
     const slow = this.molting.molt.speed;
@@ -918,8 +935,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       if (result.greeted === POND_ONE) {
         this.bus.emit('greeting', { a: PLAYER, b: POND_ONE });
         this.shoal.pondGreeted();
-      } else if (result.greeted?.startsWith(STRANGER)) {
-        // A stranger of the farm pond: antennae touched, and nobody to bond with.
+      } else if (result.greeted?.startsWith(STRANGER) || result.greeted === WILD_ONE) {
+        // A stranger of the farm pond, or the wild one at the gate's screen:
+        // antennae touched, and nobody to bond with.
         this.bus.emit('greeting', { a: PLAYER, b: result.greeted });
       } else if (result.greeted) this.shoal.playerGreeted(this.clock, result.greeted);
       if (result.called) this.shoal.playerCalled(this.clock);
@@ -1047,6 +1065,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.lift += (lift - this.lift) * approach(frame, MOOD.screen);
     this.shoal.draw(frame, this.cameras.main.worldView, this.lift);
     this.farm?.draw(frame, this.motion);
+    this.stepLastNight(frame);
+    this.gate?.draw(frame, this.lastNight?.pull ?? 0);
     this.scrapeLiner(frame, locked, own);
     this.showScent(frame);
     this.tellStory(frame);
@@ -1175,7 +1195,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
   private get greetable(): OtherShrimp[] {
     if (this.farEngine?.on === true) return [];
-    if (this.farm) return this.farm.greetable(this.motion.x, this.motion.y);
+    if (this.farm) {
+      const { x, y } = this.motion;
+      return [...this.farm.greetable(x, y), ...(this.gate?.greetable(x, y) ?? [])];
+    }
     return this.pond ? [...this.shoal.greetable, ...this.pond.greetable] : this.shoal.greetable;
   }
 
@@ -1517,6 +1540,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
             crowded: this.farm.crowded,
             comfortCap: FARM.pond.feelings.comfort,
             hungerCap: FARM.pond.feelings.hunger,
+            fearAtLeast: this.lastNight?.fear,
           }
         : {}),
     };
@@ -1858,7 +1882,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.calmTucked = calm ? this.calmTucked + frame : 0;
     const resting = this.activity.name === 'resting';
     if (!resting) this.restingToDusk = false;
-    this.answerDay(day.step(frame * (this.restingToDusk ? REST.speed : 1)));
+    // On the pond's last night the time of day stands still: it is night until the end (T157).
+    if (!this.lastNight) this.answerDay(day.step(frame * (this.restingToDusk ? REST.speed : 1)));
     const movers = [{ id: 'player', x: this.motion.x, y: this.motion.y }, ...this.shoal.greetable];
     drawn.update(frame, day.light, this.cameras.main.worldView, movers);
     // The first time the water lights up in the shrimp's own wake.
@@ -1947,14 +1972,88 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         this.answerMolt(this.molting.signal());
         return;
       case 'lastNight':
-        // Until the draining is built (part 6), the last night ends the pond.
-        this.endFarm();
+        this.beginLastNight();
         return;
     }
   }
 
-  /** The debug key: the next phase of the day at once. */
+  /**
+   * The pond's last night (doc 18, level 4, night 4 and "The draining";
+   * T157): the view goes dark, and comes back near the gate.
+   */
+  private beginLastNight(): void {
+    if (this.lastNight) return;
+    if (!this.gate) {
+      this.endFarm();
+      return;
+    }
+    const t = FARM.pond.last;
+    this.lastNight = new LastNight(t, t.screen, seededRandom(seedOf(`${this.areaId}:lastNight`)));
+    this.cameras.main.fadeOut((t.cut / 2) * 1000, 0, 0, 0);
+  }
+
+  /** One step of the last night, and what it brings. */
+  private stepLastNight(frame: number): void {
+    const last = this.lastNight;
+    const gate = this.gate;
+    if (!last || !gate) return;
+    const near = gate.fromMouth(this.motion.x, this.motion.y) <= FARM.pond.last.drain.near;
+    this.answerLastNight(last.step(frame, near));
+  }
+
+  private answerLastNight(events: readonly LastNightEvent[]): void {
+    const last = this.lastNight;
+    const gate = this.gate;
+    if (!last || !gate) return;
+    for (const event of events) {
+      switch (event) {
+        case 'dark': {
+          this.bringToGate(gate);
+          const camera = this.cameras.main;
+          camera.resetFX();
+          camera.fadeIn((FARM.pond.last.cut / 2) * 1000, 0, 0, 0);
+          break;
+        }
+        case 'shoal':
+          gate.watch(last.shoal);
+          break;
+        case 'open':
+          // The shoal has gone on, or the debug key sent it away.
+          gate.watch(last.shoal?.passed ? null : last.shoal);
+          gate.open();
+          this.otherLifeMoment('pondDrained', 'lastMinutes');
+          break;
+        case 'over':
+          this.endFarm();
+          break;
+      }
+    }
+  }
+
+  /** In the dark, later that night: the shrimp is near the gate, facing it, the crowd round it. */
+  private bringToGate(gate: FarmGate): void {
+    const t = FARM.pond.last;
+    const bl = this.bodyLengthPx;
+    const x = gate.mouth.x + t.aside * bl;
+    const y = gate.mouth.y - t.from * bl;
+    this.motion.x = x;
+    this.motion.y = y;
+    this.motion.vx = 0;
+    this.motion.vy = 0;
+    this.motion.speed = 0;
+    this.motion.heading = Math.atan2(gate.mouth.y - y, gate.mouth.x - x);
+    this.farm?.crowd.moveTo(x, y);
+    this.view = { x, y };
+    this.lead = { x: 0, y: 0 };
+    this.aim();
+  }
+
+  /** The debug key: the next phase of the day at once; on the pond's last night, what comes next. */
   private nextTime(): void {
+    if (this.lastNight) {
+      this.answerLastNight(this.lastNight.skip());
+      return;
+    }
     const day = this.day;
     if (!day) return;
     const phase = day.skipTo(nextPhase(day.phase));
@@ -2090,7 +2189,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const currents = this.area.currents ?? [];
     const { startle, met } = this.farm.step(dt, this.motion, (x, y) => {
       const water = currentAt(currents, x, y);
-      return { x: water.vx * CURRENT.onBed, y: water.vy * CURRENT.onBed };
+      const pull = this.drainPull(x, y);
+      return { x: water.vx * CURRENT.onBed + pull.x, y: water.vy * CURRENT.onBed + pull.y };
     });
     if (startle) this.feelings.stimulus('startle', FARM.pond.bump.gain);
     if (met && this.motion.dartProgress > 0) this.motion.meet();
@@ -2129,6 +2229,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   /** The water carries the shrimp where a current runs, unless it holds on under cover (T110). */
   private drift(dt: number): void {
+    this.drained(dt);
     const water = currentAt(this.area.currents ?? [], this.motion.x, this.motion.y);
     if (water.vx === 0 && water.vy === 0) return;
     const { dx, dy } = carried(
@@ -2141,6 +2242,53 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const after = this.mover(this.motion.x, this.motion.y, dx, dy);
     this.motion.x = after.x;
     this.motion.y = after.y;
+  }
+
+  /**
+   * The pond draining (T157): the water runs toward the gate, harder and
+   * harder, and nothing on the smooth liner holds against it.
+   */
+  private drained(dt: number): void {
+    const pull = this.drainPull(this.motion.x, this.motion.y);
+    if (pull.x === 0 && pull.y === 0) return;
+    const after = this.mover(this.motion.x, this.motion.y, pull.x * dt, pull.y * dt);
+    this.motion.x = after.x;
+    this.motion.y = after.y;
+  }
+
+  /** Pixels a second the draining water pulls a body at a point toward the gate's mouth. */
+  private drainPull(x: number, y: number): { x: number; y: number } {
+    const pull = this.lastNight?.pull ?? 0;
+    const gate = this.gate;
+    if (pull <= 0 || !gate) return { x: 0, y: 0 };
+    const dx = gate.mouth.x - x;
+    const dy = gate.mouth.y - y;
+    const away = Math.hypot(dx, dy);
+    if (away < 1) return { x: 0, y: 0 };
+    const speed = pull * this.bodyLengthPx;
+    return { x: (dx / away) * speed, y: (dy / away) * speed };
+  }
+
+  /**
+   * On the pond's last night the view leans toward the gate, so its passage
+   * and what passes beyond it are in sight from near it (T157).
+   */
+  private gateLean(): { x: number; y: number } {
+    const gate = this.gate;
+    const stage = this.lastNight?.stage;
+    if (!gate || (stage !== 'night' && stage !== 'draining')) return { x: 0, y: 0 };
+    const t = FARM.pond.last.lean;
+    const dx = gate.mouth.x - this.motion.x;
+    const dy = gate.mouth.y - this.motion.y;
+    const away = Math.hypot(dx, dy);
+    const most = t.most * this.bodyLengthPx;
+    const share = away * t.share > most ? most / away : t.share;
+    return { x: dx * share, y: dy * share };
+  }
+
+  /** How much nearer the view is as the water falls (T157). */
+  private get drainZoom(): number {
+    return 1 + FARM.pond.last.drain.zoom * (this.lastNight?.fallen ?? 0);
   }
 
   /**
@@ -2167,7 +2315,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const greeting = this.activity.name === 'greeting';
     if (greeting) {
       const id = this.activity.with ?? '';
-      target = this.shoal.where(id) ?? this.pond?.where(id) ?? this.farm?.where(id) ?? null;
+      target =
+        this.shoal.where(id) ??
+        this.pond?.where(id) ??
+        this.farm?.where(id) ??
+        this.gate?.where(id) ??
+        null;
     } else if (mood === 'curious') target = this.pull.target;
     else if (mood === 'social') target = this.nearestShrimp();
     else if (has('veryHungry')) target = this.nearestFood();
@@ -2438,8 +2591,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       return;
     }
     const follow = approach(dt, CAMERA.followTime);
-    this.view.x += (motion.x + this.lead.x + lean.x - this.view.x) * follow;
-    this.view.y += (motion.y + this.lead.y + lean.y - this.view.y) * follow;
+    const gate = this.gateLean();
+    this.view.x += (motion.x + this.lead.x + lean.x + gate.x - this.view.x) * follow;
+    this.view.y += (motion.y + this.lead.y + lean.y + gate.y - this.view.y) * follow;
 
     this.aim();
   }
@@ -2447,7 +2601,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Point the camera at the view, kept inside the area, and lay the bed under it. */
   private aim(): void {
     // Fear zooms in a little (MoodPresenter).
-    const zoom = CAMERA.zoom * this.presenter.zoom * this.viewScale * this.spawnZoom;
+    const zoom =
+      CAMERA.zoom * this.presenter.zoom * this.viewScale * this.spawnZoom * this.drainZoom;
     this.cameras.main.setZoom(zoom);
     const halfW = GAME_WIDTH / zoom / 2;
     const halfH = GAME_HEIGHT / zoom / 2;

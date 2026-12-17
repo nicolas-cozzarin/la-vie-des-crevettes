@@ -510,7 +510,7 @@ A separate life on a farm, opened from the title screen once the story is finish
 | The tank | 4 m across. At the larva's scale, about 300 BL | A bare white floor, scuffed, with a drain at the centre. A smooth curved wall all round. Hard light from above, the same all the time. Hundreds of postlarvae, all of one age | Hatchery tank |
 | The bag | 3 BL across | Water pressed in by clear plastic, creased, with dim light coming through it. Bubbles at the top edge. Others pressed close | Hatchery tank, dimmed |
 | The pond | About 0.5 ha, square, lined (T50). At 124 px a BL, endless on screen; the banks are reached only by swimming far | Opaque green water: the view reaches 3 BL. Black plastic with a thin film, creased at the seams. Black sludge in the middle. Straight banks under the same plastic. Paddle wheels at the edges, churning the water. The same flat green from one day to the next (T148). A shrimp about every 1.2 BL | Farm pond |
-| The gate | 3 BL wide | Seen from inside the pond: a concrete sluice with wooden boards stacked in grooves, a mesh behind them. At the draining, the boards are lifted and the bag net's mesh shows as a shadow | Farm pond, at night |
+| The gate | 3 BL wide | Seen from inside the pond: a concrete sluice through the bank, a mesh screen across it on the pond's side and wooden boards stacked in grooves beyond, the channel past its far end (T157). The wild one comes up the passage over the top board to the screen. At the draining, the boards and the screen are lifted, the water rushes into the passage, and the bag net's mesh shows as a shadow on the clay | Farm pond, at night |
 
 Nothing here is a hiding place. No rock, root, leaf or seagrass. That is the point of the place, and it is never said.
 

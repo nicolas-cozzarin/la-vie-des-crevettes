@@ -1501,6 +1501,41 @@ export const FARM = {
     company: 4,
     /** The film on the liner, darkened by the green water over it. */
     filmTint: 0x7d8a60,
+    /**
+     * The last night (T157), as `LastNight` takes it. BL are the pond's. The
+     * view goes dark for `cut` s and comes back `from` BL out from the gate's
+     * mouth and `aside` BL to one side. `open` s later, once the wild shoal
+     * has passed, the gate opens.
+     */
+    last: {
+      cut: 2.4,
+      from: 1.8,
+      aside: 0.6,
+      open: 12,
+      /** The view leans this share of the way toward the gate's mouth, no more than `most` BL. */
+      lean: { share: 0.7, most: 2 },
+      /** Seven wild shrimp pass the gate's far end with the tide; the middle one comes to the screen. */
+      shoal: {
+        count: 7,
+        speed: 0.8,
+        gap: [0.9, 1.8] as [number, number],
+        out: 2.05,
+        far: 4,
+        come: 0.9,
+        stay: 9,
+      },
+      /** BL out from the mouth where the one at the screen stops. */
+      screen: 0.55,
+      drain: {
+        length: 90,
+        least: 30,
+        near: 1.2,
+        pull: { from: 0.05, to: 3.2, over: 70 },
+        fear: { to: 0.8, over: 12 },
+        /** How much nearer the view is once the water has fallen. */
+        zoom: 0.2,
+      },
+    },
   },
   white: { fade: 1, silence: 3 },
   fade: 1.5,

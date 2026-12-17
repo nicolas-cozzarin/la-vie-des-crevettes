@@ -126,6 +126,11 @@ export interface FeelingsContext {
    */
   comfortCap?: number;
   hungerCap?: number;
+  /**
+   * The pond drained (doc 18, "Feelings in the pond life"; T157): fear is
+   * held at least this high, whatever else holds. Left out, no floor.
+   */
+  fearAtLeast?: number;
 }
 
 /** A context with nothing going on: a shrimp alone in the open, standing still. */

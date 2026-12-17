@@ -252,6 +252,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['RPW2023'],
     humans: true,
   },
+  // The pond's gate opens and the water runs out (T157).
+  {
+    id: 'lastMinutes',
+    when: { count: { stat: 'pondDrained' }, atLeast: 1 },
+    sources: ['FAO', 'RPW2023'],
+    humans: true,
+  },
 ];
 
 export interface Card extends CardDef {

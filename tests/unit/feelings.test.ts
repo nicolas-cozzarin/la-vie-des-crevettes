@@ -220,6 +220,15 @@ describe('the farm pond (T155)', () => {
     feelings.eat(0.2);
     expect(feelings.values.hunger).toBeCloseTo(0.1, 5);
   });
+
+  it('as the pond is drained, fear is held at least so high, hidden or not (T157)', () => {
+    const feelings = model({ fear: 0 });
+    run(feelings, 10, { fearAtLeast: 0.8, hidden: true, activity: 'resting' });
+    expect(feelings.values.fear).toBeCloseTo(0.8, 5);
+    expect(feelings.mood).toBe('afraid');
+    run(feelings, 10);
+    expect(feelings.values.fear).toBeLessThan(0.8);
+  });
 });
 
 describe('the sting (T127)', () => {

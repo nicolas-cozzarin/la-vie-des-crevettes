@@ -543,6 +543,9 @@
   "card.pondWater.name": "Pond water",
   "card.pondWater.text": "On shrimp farms, what most affects the animals is disease, the oxygen and ammonia in the water, how many share a pond, handling, transport, and the way they are killed.",
   "card.pondWater.question": "What weighs most on a farmed shrimp?",
+  "card.tankToPond.name": "From the tank to the pond",
+  "card.tankToPond.text": "Young shrimp leave the hatchery about three weeks after hatching. They travel to the pond in plastic bags or tanks of cooled water.",
+  "card.tankToPond.question": "How do young shrimp reach a farm pond?",
 
   "fact.toLight": "Newly hatched, a shrimp lives on its yolk and swims toward the light.",
   "fact.shapes": "Twelve stages in three forms, before a larva looks like a shrimp.",
@@ -574,6 +577,7 @@
   "fact.howMany": "About 440 billion farmed shrimp are killed each year. No animal is killed more often.",
   "fact.oneEye": "In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner.",
   "fact.pondWater": "On farms, disease, water short of oxygen and crowding are among what weighs most on shrimp.",
+  "fact.tankToPond": "Young shrimp leave the hatchery about three weeks after hatching, in bags of cooled water.",
 
   "source.LSE2021": "Birch and others (2021), London School of Economics",
   "source.BARR2008": "Barr and others (2008), Animal Behaviour",

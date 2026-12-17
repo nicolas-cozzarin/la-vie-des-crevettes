@@ -53,7 +53,8 @@ export function scatterCrowd(
   clear: Clearing,
 ): Postlarva[] {
   const members: Postlarva[] = [];
-  const edge = room.r - tuning.apart;
+  // As far out as `Crowd` lets them go.
+  const edge = room.r - tuning.apart / 2;
   let tries = 0;
   while (members.length < tuning.count && tries < tuning.count * 20) {
     tries += 1;

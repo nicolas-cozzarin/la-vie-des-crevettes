@@ -1378,9 +1378,14 @@ export const SOUND = {
  * the middle; `drawdown`, as `Drawdown` takes it: the drain opens 25 s
  * before the end, the water at last faster than the postlarva swims.
  *
- * The bag: `length` seconds, `radius` pixels (3 BL across), `cold`, the
- * share of speed and turning left (doc 18, `cold`), and `zoom`, how much
- * nearer the view is than in the tank, so the bag fills it.
+ * The bag (T154): `length` seconds, `radius` pixels (3 BL across), and
+ * `zoom`, how much nearer the view is than in the tank, so the bag fills
+ * it. The rest as `Bag` takes it: `cold`, the share of speed and turning
+ * left (doc 18, `cold`); set floating at `float` s, open at `open` s, by
+ * which time the pond's warmth has brought the speed back to `warm`; the
+ * water pours out at `pour` px/s at the last; the sway while carried; the
+ * plastic's dimming. `crowd`: the others pressed close, as `Crowd` takes
+ * them, slow in the cold.
  *
  * The pond: `length` seconds in all, four days and nights and the draining
  * (doc 18, "Four parts"). Then `white`: the picture goes white over `fade`
@@ -1416,7 +1421,28 @@ export const FARM = {
     drain: 150,
     drawdown: { start: 95, pull: 230, gather: 260, dim: 0.7 },
   },
-  bag: { length: 45, radius: 105, cold: 0.5, zoom: 1.8 },
+  bag: {
+    length: 45,
+    radius: 105,
+    zoom: 2.4,
+    cold: 0.5,
+    float: 18,
+    open: 37,
+    warm: 0.85,
+    pour: 260,
+    sway: { angle: 0.035, period: 4.5, drift: 14 },
+    dim: { carried: 0.35, floating: 0.12 },
+    crowd: {
+      count: 12,
+      size: [0.85, 1.05] as [number, number],
+      burst: { speed: 45, length: 0.5 },
+      rest: [1.2, 3.5] as [number, number],
+      drag: 0.6,
+      apart: 30,
+      keep: 34,
+      turn: 3,
+    },
+  },
   pond: { length: 450 },
   white: { fade: 1, silence: 3 },
   fade: 1.5,

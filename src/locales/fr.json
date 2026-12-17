@@ -543,6 +543,9 @@
   "card.pondWater.name": "L'eau des bassins",
   "card.pondWater.text": "Dans les élevages de crevettes, ce qui affecte le plus les animaux : les maladies, l'oxygène et l'ammoniac dans l'eau, le nombre de crevettes par bassin, les manipulations, le transport, et la façon dont on les tue.",
   "card.pondWater.question": "Qu'est-ce qui pèse le plus sur une crevette d'élevage ?",
+  "card.tankToPond.name": "De la cuve au bassin",
+  "card.tankToPond.text": "Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion. Elles voyagent jusqu'au bassin dans des sacs en plastique ou des cuves d'eau refroidie.",
+  "card.tankToPond.question": "Comment les jeunes crevettes arrivent-elles au bassin d'élevage ?",
 
   "fact.toLight": "À peine éclose, une crevette vit sur ses réserves et nage vers la lumière.",
   "fact.shapes": "Douze stades en trois formes, avant qu'une larve ressemble à une crevette.",
@@ -574,6 +577,7 @@
   "fact.howMany": "Environ 440 milliards de crevettes d'élevage sont tuées chaque année. Aucun animal ne l'est plus souvent.",
   "fact.oneEye": "Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite.",
   "fact.pondWater": "En élevage, maladies, manque d'oxygène et entassement sont parmi ce qui pèse le plus sur les crevettes.",
+  "fact.tankToPond": "Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion, dans des sacs d'eau refroidie.",
 
   "source.LSE2021": "Birch et al. (2021), London School of Economics",
   "source.BARR2008": "Barr et al. (2008), Animal Behaviour",

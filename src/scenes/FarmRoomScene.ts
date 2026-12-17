@@ -15,6 +15,7 @@ import { debugState } from '../debug';
 import { t } from '../i18n';
 import { debugRequested } from '../platform/address';
 import { MoodPresenter } from '../systems/MoodPresenter';
+import { Narrator } from '../systems/Narrator';
 import type { GameKey } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
@@ -74,6 +75,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
   protected feelings!: FeelingsModel;
   protected hud: HudScene | null = null;
   protected leaving = false;
+  /** Says a card's fact when it comes, the only voice of the other life (D48). */
+  private narrator!: Narrator;
   private presenter!: MoodPresenter;
   private body!: Phaser.GameObjects.Image;
   private shadow!: Phaser.GameObjects.Image;
@@ -107,6 +110,33 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
   /** Share of light the room takes away now, 0 to 1. */
   protected dim(): number {
     return 0;
+  }
+  /** Share of speed and turning left now, 1 for all. */
+  protected slowNow(): number {
+    return this.look.slow;
+  }
+  /** Radians the whole room is tilted now, as a bag sways. */
+  protected tilt(): number {
+    return 0;
+  }
+  /** Whether the view follows the postlarva now, or stays on the room's middle. */
+  protected following(): boolean {
+    return this.look.follows;
+  }
+  /** The colour the view goes to as the part ends. */
+  protected endColor(): { r: number; g: number; b: number } {
+    return { r: 0, g: 0, b: 0 };
+  }
+
+  /**
+   * A card of the other life comes: kept in the life, and its fact said
+   * short (doc 18, "Fact lines"). Nothing else is counted here: no
+   * challenge and no achievement (doc 18, "What it is not").
+   */
+  protected unlockCard(id: string): void {
+    if (this.life.cards.has(id)) return;
+    this.life.cards.add(id);
+    this.narrator.fact(id);
   }
   /** Starts the next part, once the view has gone dark. */
   protected abstract next(): void;
@@ -156,6 +186,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
     // The player knows the keys by now: no first hints here.
     this.scene.launch('Hud', { larva: true, hints: false });
     this.hud = this.scene.get('Hud') as HudScene;
+    this.narrator = new Narrator(() => this.hud, this.life.narrated, this.life.placesSeen);
 
     debugState.farm = () => this.snapshot();
     debugState.feelings = () => ({
@@ -181,6 +212,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
       this.bus.clear();
       debugState.farm = null;
       debugState.feelings = null;
+      this.narrator.clear();
       this.hud = null;
       this.scene.stop('Hud');
     });
@@ -202,7 +234,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
     while (remaining > 1e-6) {
       const dt = Math.min(remaining, FRAME.step);
       const carry = this.carry?.(this.motion.x, this.motion.y) ?? STILL;
-      this.motion.step(dt, axis, this.room, this.look.slow, carry);
+      this.motion.step(dt, axis, this.room, this.slowNow(), carry);
       if (this.clock.step(dt)) this.end();
       remaining -= dt;
     }
@@ -219,6 +251,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
       sensing: false,
       dim: this.dim(),
     });
+    this.narrator.update(frame);
     this.follow(frame);
     this.hud?.track(frame, axis.x !== 0 || axis.y !== 0, false);
   }
@@ -234,6 +267,9 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
       length: this.clock.length,
       wall: this.motion.atWall(this.room, 2),
       explore: this.explore,
+      slow: this.slowNow(),
+      narration: this.narrator.showing,
+      cards: [...this.life.cards],
     };
   }
 
@@ -291,7 +327,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
   private follow(dt: number): void {
     const camera = this.cameras.main;
     camera.setZoom(CAMERA.zoom * this.look.zoom * this.presenter.zoom);
-    if (!this.look.follows) return;
+    camera.setRotation(app.settings.reducedMotion ? 0 : this.tilt());
+    if (!this.following()) return;
     const ease = approach(dt, CAMERA.followTime * 2);
     this.view.x += (this.motion.x - this.view.x) * ease;
     this.view.y += (this.motion.y - this.view.y) * ease;
@@ -303,7 +340,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
     if (this.leaving) return;
     this.leaving = true;
     const camera = this.cameras.main;
-    camera.fadeOut(FARM.fade * 1000, 0, 0, 0);
+    const { r, g, b } = this.endColor();
+    camera.fadeOut(FARM.fade * 1000, r, g, b);
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       app.actions.clearQueued();
       this.next();

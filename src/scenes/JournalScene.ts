@@ -25,7 +25,6 @@ import {
 } from '../core/journal/journal';
 import { Progress } from '../core/progress/Progress';
 import type { Life } from '../core/progress/life';
-import type { FarmPart } from '../core/farm/farmLife';
 import { AREA_IDS, type PlaceId } from '../core/world/kinds';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { BODY_PARTS } from '../data/body';
@@ -43,7 +42,7 @@ import type { GameKey } from './games';
 
 /** What a game scene lends the journal while it is open. */
 export interface JournalHost {
-  journalLife(): { life: Life; area: PlaceId | FarmPart; unreleased: boolean };
+  journalLife(): { life: Life; area: PlaceId; unreleased: boolean };
 }
 
 export interface JournalData {
@@ -102,7 +101,7 @@ export class JournalScene extends Phaser.Scene {
   private game_: JournalData['game'] = 'Play';
   private from: JournalData['from'] = 'game';
   private life!: Life;
-  private area: PlaceId | FarmPart = 'mangrove';
+  private area: PlaceId = 'mangrove';
   private unreleased = false;
   private progress!: Progress;
   private cursor: JournalCursor = { page: 'discoveries', index: 0 };

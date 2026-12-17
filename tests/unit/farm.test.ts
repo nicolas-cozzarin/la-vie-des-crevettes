@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Bag } from '../../src/core/farm/bag';
 import { Crowd, scatterCrowd } from '../../src/core/farm/crowd';
 import { Drawdown } from '../../src/core/farm/drawdown';
 import { otherLifeOffered, PartClock, partAfter } from '../../src/core/farm/farmLife';
@@ -128,5 +129,64 @@ describe('the tank (T153)', () => {
       motion.step(1 / 30, { x: 1, y: 0 }, room, 1, drawdown.carry(time, motion.x, motion.y, drain));
     }
     expect(motion.x).toBeLessThan(5000);
+  });
+});
+
+describe('the bag (T154)', () => {
+  const bag = new Bag(FARM.bag);
+  const { float, open, length, cold, warm } = FARM.bag;
+
+  it('is carried, then floats on the pond, then opens', () => {
+    expect(bag.phase(0)).toBe('carried');
+    expect(bag.phase(float + 0.1)).toBe('floating');
+    expect(bag.phase(open + 0.1)).toBe('opening');
+    expect(bag.opened(open)).toBe(0);
+    expect(bag.opened(length)).toBeCloseTo(1, 5);
+  });
+
+  it('is cold until it floats, then warms by degrees', () => {
+    expect(bag.slow(1)).toBe(cold);
+    expect(bag.slow(float - 0.1)).toBe(cold);
+    const midway = bag.slow((float + open) / 2);
+    expect(midway).toBeGreaterThan(cold);
+    expect(midway).toBeLessThan(warm);
+    expect(bag.slow(open)).toBeCloseTo(warm, 5);
+    expect(bag.slow(length)).toBeCloseTo(1, 5);
+  });
+
+  it("takes in the pond's water slowly while it floats, so its taste changes by degrees", () => {
+    expect(bag.taste(float - 1)).toBe(0);
+    let last = 0;
+    for (let time = float; time <= open; time += 1) {
+      const taste = bag.taste(time);
+      expect(taste).toBeGreaterThanOrEqual(last);
+      expect(taste - last).toBeLessThan(0.1);
+      last = taste;
+    }
+    expect(bag.taste(length)).toBeCloseTo(1, 5);
+  });
+
+  it('sways while carried, stills as it floats, pours out once open', () => {
+    const sways = [0, 1, 2, 3].map((time) => Math.abs(bag.carry(time).x));
+    expect(Math.max(...sways)).toBeGreaterThan(5);
+    expect(Math.abs(bag.carry(open - 0.01).x)).toBeLessThan(1);
+    expect(bag.carry(length).y).toBeLessThan(-FARM.tank.swim.speed);
+    expect(Math.abs(bag.tilt(length))).toBeLessThan(1e-6);
+  });
+
+  it('holds others pressed close round the player', () => {
+    const room = { x: 0, y: 0, r: FARM.bag.radius - 35 };
+    const members = scatterCrowd(room, FARM.bag.crowd, seededRandom(5), {
+      x: 0,
+      y: 0,
+      r: FARM.bag.crowd.apart,
+    });
+    expect(members.length).toBe(FARM.bag.crowd.count);
+  });
+
+  it('lets light in as it floats and opens', () => {
+    expect(bag.dim(1)).toBe(FARM.bag.dim.carried);
+    expect(bag.dim(open)).toBeCloseTo(FARM.bag.dim.floating, 5);
+    expect(bag.dim(length)).toBeCloseTo(0, 5);
   });
 });

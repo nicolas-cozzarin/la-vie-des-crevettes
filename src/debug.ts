@@ -118,6 +118,14 @@ export interface FarmSnapshot {
   /** At the wall of the tank or the bag. */
   wall: boolean;
   explore: boolean;
+  /** Share of speed and turning left now: less in the cold of the bag. */
+  slow: number;
+  /** The fact on screen, by its key, or null; the cards of the life so far. */
+  narration: string | null;
+  cards: string[];
+  /** The bag (T154): carried, floating or opening; how much the pond's water has come in, 0 to 1. */
+  phase?: string;
+  taste?: number;
   /** The tank (T153): the others, those within 4 BL, motes left and eaten, how far the drawdown is, 0 to 1. */
   others?: number;
   near?: number;

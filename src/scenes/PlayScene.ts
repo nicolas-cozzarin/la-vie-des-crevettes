@@ -149,6 +149,8 @@ export interface PlayData {
   resume?: boolean;
   /** Arriving from the place before: the view fades in. */
   arriving?: boolean;
+  /** The colour it fades in from: black, unless the place before ended in light, as the bag does. */
+  arrivingFrom?: { r: number; g: number; b: number };
 }
 
 /** The player's shrimp on the event bus. */
@@ -205,6 +207,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private explore = false;
   private resume = false;
   private arriving = false;
+  private arrivingFrom = { r: 0, g: 0, b: 0 };
   private start: { x: number; y: number } | null = null;
   private area!: AreaDef;
   private loaded!: LoadedArea;
@@ -369,6 +372,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       (this.explore || this.resume) && data.at ? pointFor(this.areaId, data.at.x, data.at.y) : null;
     this.life = data.life ?? newLife();
     this.arriving = data.arriving === true;
+    this.arrivingFrom = data.arrivingFrom ?? { r: 0, g: 0, b: 0 };
   }
 
   create(): void {
@@ -584,7 +588,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.view = { x: spawn.x, y: spawn.y };
     this.lead = { x: 0, y: 0 };
     this.aim();
-    if (this.arriving) camera.fadeIn(STORY.leaveFade * 1000, 0, 0, 0);
+    if (this.arriving) {
+      const { r, g, b } = this.arrivingFrom;
+      camera.fadeIn(STORY.leaveFade * 1000, r, g, b);
+    }
 
     // In the other life's pond the keys are known: no first hints.
     this.scene.launch('Hud', { larva: false, hints: !farmPlace(this.areaId) });

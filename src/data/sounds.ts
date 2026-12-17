@@ -1,3 +1,4 @@
+import { bagBed, drainRush, pondBed, tankBed } from '../core/audio/farmBeds';
 import { heartbeatSamples } from '../core/audio/heartbeat';
 import type { AmbienceName, MusicName, SoundName } from '../core/audio/sounds';
 import { SOUND } from './tuning';
@@ -17,6 +18,10 @@ export const SOUND_FILES: Partial<Record<SoundName, string>> = {};
  */
 export const MADE_SOUNDS: Partial<Record<SoundName, (sampleRate: number) => Float32Array>> = {
   heartbeat: (sampleRate) => heartbeatSamples(sampleRate, SOUND.heart),
+  'amb.tank': (sampleRate) => tankBed(sampleRate, SOUND.farm.tank),
+  'amb.bag': (sampleRate) => bagBed(sampleRate, SOUND.farm.bag),
+  'amb.pond': (sampleRate) => pondBed(sampleRate, SOUND.farm.pond),
+  'amb.drain': (sampleRate) => drainRush(sampleRate, SOUND.farm.drain),
 };
 
 /** Each area's calm track and ambience bed (doc 05, "Ambience"). Null: none yet. */
@@ -30,8 +35,8 @@ export const AREA_SOUND: Record<
   channel: { music: null, ambience: null },
   shadow: { music: null, ambience: null },
   openSea: { music: null, ambience: null },
-  // The other life has no music (doc 18, level 4). Its sounds come with its last part.
-  tank: { music: null, ambience: null },
-  bag: { music: null, ambience: null },
-  pond: { music: null, ambience: null },
+  // The other life has no music (doc 18, level 4); its beds are made by code (T158).
+  tank: { music: null, ambience: 'amb.tank' },
+  bag: { music: null, ambience: 'amb.bag' },
+  pond: { music: null, ambience: 'amb.pond' },
 };

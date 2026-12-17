@@ -62,6 +62,7 @@ export class DayNight {
     area: AreaDef,
     private readonly bl: number,
     private readonly water: WaterLight,
+    options: { plankton?: boolean } = {},
   ) {
     const veil = (color: number) =>
       scene.add
@@ -79,7 +80,11 @@ export class DayNight {
     const shallows = (area.zones ?? []).find((zone) => zone.id === SHALLOWS)?.zone;
     this.shallows = shallows;
     const random = seededRandom(area.size.w + area.size.h);
-    const count = Math.round((area.size.w * area.size.h * tuning.perBl2) / (bl * bl));
+    // The farm pond has none (T156): its green water is not the sea's.
+    const count =
+      options.plankton === false
+        ? 0
+        : Math.round((area.size.w * area.size.h * tuning.perBl2) / (bl * bl));
     this.cellPx = 4 * bl;
     this.columns = Math.ceil(area.size.w / this.cellPx);
     for (let index = 0; index < count; index++) {

@@ -231,6 +231,34 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['FAO'],
     humans: true,
   },
+  // The first dusk in the pond (T156).
+  {
+    id: 'howDense',
+    when: { count: { stat: 'pondDusk' }, atLeast: 1 },
+    sources: ['FAO', 'RPW2023'],
+    humans: true,
+  },
+  // Hide on the pond's liner: the legs scrape twice and stop (T155).
+  {
+    id: 'noSand',
+    when: { count: { stat: 'linerScraped' }, atLeast: 1 },
+    sources: ['RPW2023'],
+    humans: true,
+  },
+  // The first dawn after the water has thinned all over the pond (T156).
+  {
+    id: 'nightWater',
+    when: { count: { stat: 'pondThinDawn' }, atLeast: 1 },
+    sources: ['RPW2023'],
+    humans: true,
+  },
+  // The pond's gate opens and the water runs out (T157).
+  {
+    id: 'lastMinutes',
+    when: { count: { stat: 'pondDrained' }, atLeast: 1 },
+    sources: ['FAO', 'RPW2023'],
+    humans: true,
+  },
 ];
 
 export interface Card extends CardDef {

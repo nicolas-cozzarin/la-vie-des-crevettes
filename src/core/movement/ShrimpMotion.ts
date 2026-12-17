@@ -72,6 +72,8 @@ interface Dart {
   facing: number;
   /** 1 for a full dart, less when tired. */
   scale: number;
+  /** BL it may still cover once it has met another shrimp, or null (`meet`). */
+  left: number | null;
 }
 
 export class ShrimpMotion {
@@ -136,6 +138,21 @@ export class ShrimpMotion {
     return this.tuning.radius * this.tuning.bodyLengthPx;
   }
 
+  /**
+   * The tail flip under way has met another shrimp (doc 18, `crowded`): it
+   * goes no further than half its length, and stops now if it is already
+   * that far. Nothing happens when no flip is under way, or once it has met one.
+   */
+  meet(): void {
+    const dart = this.dart;
+    if (!dart || dart.left !== null) return;
+    const t = this.tuning;
+    const full = this.dartTravel(t.dartTime + t.glideTime) * dart.scale;
+    const gone = this.dartTravel(dart.time) * dart.scale;
+    dart.left = Math.max(0, full / 2 - gone);
+    if (dart.left === 0) this.dart = null;
+  }
+
   /** Advance by `dt` seconds. Returns whether a dart began on this step. */
   step(dt: number, input: MotionInput, move: Mover = freeMove): { darted: boolean } {
     const t = this.tuning;
@@ -162,7 +179,17 @@ export class ShrimpMotion {
       const total = t.dartTime + t.glideTime;
       const from = dart.time;
       const to = Math.min(total, from + elapsed);
-      const travelled = (this.dartTravel(to) - this.dartTravel(from)) * dart.scale * t.bodyLengthPx;
+      let travelled = (this.dartTravel(to) - this.dartTravel(from)) * dart.scale * t.bodyLengthPx;
+      // Met another shrimp: the flip goes no further than half its length.
+      let stopped = false;
+      if (dart.left !== null) {
+        const most = dart.left * t.bodyLengthPx;
+        if (travelled >= most) {
+          travelled = most;
+          stopped = true;
+        }
+        dart.left = Math.max(0, dart.left - travelled / t.bodyLengthPx);
+      }
       dx = Math.cos(dart.direction) * travelled;
       dy = Math.sin(dart.direction) * travelled;
 
@@ -179,7 +206,7 @@ export class ShrimpMotion {
 
       dart.time = to;
       this.speed = 0;
-      if (to >= total) this.dart = null;
+      if (to >= total || stopped) this.dart = null;
     } else {
       const maxSpeed = t.swimSpeed * t.bodyLengthPx;
       const walkSpeed = t.walkSpeed * t.bodyLengthPx;
@@ -255,6 +282,7 @@ export class ShrimpMotion {
       direction,
       facing: wrapAngle(direction + Math.PI),
       scale: tired ? t.tiredDartFactor : 1,
+      left: null,
     };
     this.cooldown = t.dartCooldown;
     this.sinceDart = 0;

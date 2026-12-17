@@ -41,8 +41,14 @@ One bed per area, looping, always on under the music.
 | Channel | Moving water, a low rush |
 | The shadow | The channel, plus a diesel throb that grows and fades |
 | Open sea | Wide, very low, almost silent |
+| The tank (the other life) | A pump's steady hum, the hiss of air, bubbles breaking. Made by code (T158) |
+| The bag | Water heard through plastic, sloshing as the bag sways. Made by code (T158) |
+| The pond | The paddle wheels' churn heard through the water, beating as their paddles hit it, and a pump's hum under it. Made by code (T158) |
+| The pond, draining | The rush of water through the gate and its deep roar, laid over the pond's bed and growing with the pull. Made by code (T158) |
 
 Rain on the surface and a far-off storm are occasional layers.
+
+The other life has no music, not even the uneasy track (doc 18, level 4). Its beds are made by code in `src/core/audio/farmBeds.ts`, as the heartbeat is, so they need no file and no credit; a file can take a bed's place later. At the white that ends it nothing is heard. The title is quiet.
 
 ## Sound effects
 

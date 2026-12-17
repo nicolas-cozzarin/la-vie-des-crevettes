@@ -524,7 +524,7 @@ export const HUNGER = {
   peckish: 0.5,
   veryHungry: 0.9,
   /** Hunger when a chapter starts. The first hunger comes about 20 s after walking off. */
-  start: { drift: 0.65, mangrove: 0.62, other: 0.5 },
+  start: { drift: 0.65, mangrove: 0.62, other: 0.5, pond: 0.2 },
 };
 
 /** Fear. See docs/10-feelings-and-states.md, "Fear". */
@@ -619,6 +619,8 @@ export const COMFORT = {
   rested: 0.05,
   /** Woken by a hunter by day and not slept 20 s: this much lower from dusk until dawn (T136). */
   shortOfSleep: 0.05,
+  /** More than 8 shrimp within 2 BL, in the farm pond: the target is this much lower (T155). */
+  crowded: 0.2,
 };
 
 /** Curiosity, and how things are found. */
@@ -1359,12 +1361,53 @@ export const SOUND = {
     ],
     octave: 0.4,
   },
+  /**
+   * The other life's beds, made by code (doc 18, level 4, "Sound"; T158;
+   * `src/core/audio/farmBeds.ts`): the tank's pump and air, the bag's muffled
+   * slosh, the pond's wheels through the water and its pump, and the rush at
+   * the gate, which grows with the draining's pull (`drainLevel` of it, raised
+   * to `drainCurve`, so it is heard from the start).
+   */
+  farm: {
+    tank: {
+      length: 8,
+      hum: { hz: 100, levels: [0.07, 0.05, 0.03, 0.015], wobble: 2, depth: 0.15 },
+      air: { low: 1500, high: 6000, level: 0.16 },
+      bubbles: {
+        rate: 14,
+        hz: [500, 1600] as [number, number],
+        level: [0.04, 0.12] as [number, number],
+        decay: [0.01, 0.035] as [number, number],
+      },
+    },
+    bag: {
+      length: 6,
+      water: { low: 60, high: 400, level: 0.4 },
+      sways: 3,
+      slosh: { low: 150, high: 900, level: 0.5, seconds: 0.35 },
+    },
+    pond: {
+      length: 8,
+      churn: { low: 200, high: 1100, level: 0.45 },
+      paddles: 20,
+      depth: 0.5,
+      hum: { hz: 60, levels: [0.04, 0.05, 0.02], wobble: 1, depth: 0.1 },
+    },
+    drain: {
+      length: 6,
+      rush: { low: 300, high: 3500, level: 0.5 },
+      roar: { low: 40, high: 250, level: 0.35 },
+      gusts: 3,
+      depth: 0.35,
+    },
+    drainCurve: 0.5,
+  },
 };
 
 /**
  * The other life (doc 18, level 4; release 1.1). `open`: the title offers it
- * once a life has ended in spawning; false until every part is built, and
- * meanwhile it opens only with `?explore=tank`, `bag` or `pond`.
+ * once a life has ended in spawning; true since every part is built (T158).
+ * `?explore=tank`, `bag` or `pond` open a part alone.
  *
  * The tank (T152): `length` seconds, then the bag. A round white room
  * `radius` pixels across from its middle, smaller than a real tank of 4 m so
@@ -1387,15 +1430,15 @@ export const SOUND = {
  * plastic's dimming. `crowd`: the others pressed close, as `Crowd` takes
  * them, slow in the cold.
  *
- * The pond: `length` seconds in all, four days and nights and the draining
- * (doc 18, "Four parts"). Then `white`: the picture goes white over `fade`
+ * The pond: four days and nights (doc 18, "Four parts"), each `day` long,
+ * then the draining. Then `white`: the picture goes white over `fade`
  * seconds, `silence` seconds pass, and the title comes back (D39).
  *
  * `fade`: seconds for the view to go dark at the end of the tank and to come
  * back in the bag, and to go light as the bag opens.
  */
 export const FARM = {
-  open: false,
+  open: true,
   tank: {
     length: 120,
     radius: 2400,
@@ -1443,7 +1486,98 @@ export const FARM = {
       turn: 3,
     },
   },
-  pond: { length: 450 },
+  /**
+   * The pond (doc 18, level 4, "The farm" and "Feelings in the pond life";
+   * T155). BL are the pond's own, 124 px.
+   */
+  pond: {
+    /** Seconds of each phase: a day and its night, 90 s in all (T156). */
+    day: { day: 36, dusk: 12, night: 28, dawn: 14 },
+    /**
+     * As `PondNights` takes them (T156): four nights, the last ends the pond;
+     * from the second, the water thins after this share of the night, through
+     * dawn; on the third the shell is too small.
+     */
+    nights: { nights: 4, thinFrom: 2, thinAt: 0.55, molt: 3 },
+    /**
+     * The molt has no shelter to wait for: it begins once the shrimp has been
+     * still for `MOLT.shelter` seconds, or wherever it is this many seconds
+     * after the signal.
+     */
+    moltWait: 8,
+    /** The strangers, made round the view (`PondCrowd`). */
+    crowd: {
+      spacing: 1.2,
+      jitter: 0.3,
+      made: 5,
+      gone: 6,
+      size: [0.9, 1.08] as [number, number],
+      walk: { speed: 0.45, length: [0.8, 2] as [number, number] },
+      rest: { day: [6, 18] as [number, number], night: [1.5, 5] as [number, number] },
+      drag: 0.4,
+      apart: 0.95,
+      keep: 0.62,
+      touch: 0.58,
+      turn: 3,
+      /** In thin water: up off the liner, toward the nearest bank at `drift` BL a second, `reach` BL at most, `bank` BL short of it. */
+      thin: { drift: 0.25, reach: 2, bank: 1.5 },
+      /** While the shrimp is soft: every so many seconds, the nearest at rest within `reach` BL walks into it. */
+      soft: { every: 8, reach: 3 },
+      /** The one that stays near: back at `speed` BL a second when further than `far`; `away` BL off while the shrimp is soft. */
+      follow: { far: 2.5, speed: 1.4, away: 2.5 },
+    },
+    /** More than `more` within `within` BL is crowded; it holds `hold` seconds after. */
+    crowded: { within: 2, more: 8, hold: 2 },
+    /** A stranger walking into the shrimp: this startle, and no more often than this. A fright bites harder while soft. */
+    bump: { gain: 0.16, every: 5 },
+    /** Comfort's target no higher, hunger no higher: farmed shrimp are fed often. */
+    feelings: { comfort: 0.25, hunger: 0.3 },
+    /** Hide on the liner: two strokes of the legs, then nothing; the body dips this much with each. */
+    scrape: { strokes: 2, stroke: 0.55, arch: 0.35 },
+    /** BL. The nearest are drawn with the whole body, at most this many; the rest as shapes. */
+    rigs: { within: 1.9, leave: 2.3, count: 9 },
+    /** BL. Beyond this the green water hides them: not drawn. */
+    shapes: 3.6,
+    /** BL. Others within this are company, strangers all. */
+    company: 4,
+    /** The film on the liner, darkened by the green water over it. */
+    filmTint: 0x7d8a60,
+    /**
+     * The last night (T157), as `LastNight` takes it. BL are the pond's. The
+     * view goes dark for `cut` s and comes back `from` BL out from the gate's
+     * mouth and `aside` BL to one side. `open` s later, once the wild shoal
+     * has passed, the gate opens.
+     */
+    last: {
+      cut: 2.4,
+      from: 1.8,
+      aside: 0.6,
+      open: 12,
+      /** The view leans this share of the way toward the gate's mouth, no more than `most` BL. */
+      lean: { share: 0.7, most: 2 },
+      /** Seven wild shrimp pass the gate's far end with the tide; the middle one comes to the screen. */
+      shoal: {
+        count: 7,
+        speed: 0.8,
+        gap: [0.9, 1.8] as [number, number],
+        out: 2.05,
+        far: 4,
+        come: 0.9,
+        stay: 9,
+      },
+      /** BL out from the mouth where the one at the screen stops. */
+      screen: 0.55,
+      drain: {
+        length: 90,
+        least: 30,
+        near: 1.2,
+        pull: { from: 0.05, to: 3.2, over: 70 },
+        fear: { to: 0.8, over: 12 },
+        /** How much nearer the view is once the water has fallen. */
+        zoom: 0.2,
+      },
+    },
+  },
   white: { fade: 1, silence: 3 },
   fade: 1.5,
 };

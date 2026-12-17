@@ -189,6 +189,48 @@ describe('comfort', () => {
   });
 });
 
+describe('the farm pond (T155)', () => {
+  it('crowded: the shrimp knows it, and comfort aims 0.2 lower', () => {
+    const crowded = model({ comfort: 0.6, hunger: 0 });
+    const beside = model({ comfort: 0.6, hunger: 0 });
+    run(crowded, 20, { crowded: true });
+    run(beside, 20);
+    expect(crowded.has('crowded')).toBe(true);
+    expect(beside.has('crowded')).toBe(false);
+    expect(beside.values.comfort - crowded.values.comfort).toBeCloseTo(0.2, 2);
+  });
+
+  it('comfort aims no higher than its cap, however well the shrimp is', () => {
+    const feelings = model({ comfort: 0.8, hunger: 0 });
+    run(feelings, 30, {
+      comfortCap: 0.25,
+      hidden: true,
+      activity: 'resting',
+      neighbours: ['close'],
+    });
+    expect(feelings.values.comfort).toBeLessThanOrEqual(0.25 + 1e-3);
+  });
+
+  it('hunger rises no higher than its cap: farmed shrimp are fed often', () => {
+    const feelings = model({ hunger: 0.1 });
+    run(feelings, 600, { motion: 'swim', hungerCap: 0.3 });
+    expect(feelings.values.hunger).toBeCloseTo(0.3, 5);
+    expect(feelings.has('peckish')).toBe(false);
+    // Eating still takes it down.
+    feelings.eat(0.2);
+    expect(feelings.values.hunger).toBeCloseTo(0.1, 5);
+  });
+
+  it('as the pond is drained, fear is held at least so high, hidden or not (T157)', () => {
+    const feelings = model({ fear: 0 });
+    run(feelings, 10, { fearAtLeast: 0.8, hidden: true, activity: 'resting' });
+    expect(feelings.values.fear).toBeCloseTo(0.8, 5);
+    expect(feelings.mood).toBe('afraid');
+    run(feelings, 10);
+    expect(feelings.values.fear).toBeLessThan(0.8);
+  });
+});
+
 describe('the sting (T127)', () => {
   it('adds 0.35 fear, startles, and makes the shrimp wary', () => {
     const feelings = model();

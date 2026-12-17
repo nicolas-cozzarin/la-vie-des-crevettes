@@ -235,7 +235,9 @@ export class FeelingsModel {
     else if (context.hidden || context.activity === 'resting') rate *= t.stillFactor;
     else if (context.motion === 'rest') rate *= t.restFactor;
     else if (context.motion !== 'walk') rate *= t.swimFactor;
-    this.feelings.hunger = clamp(this.feelings.hunger + rate * dt);
+    const most = context.hungerCap ?? 1;
+    const hunger = this.feelings.hunger;
+    this.feelings.hunger = hunger > most ? hunger : clamp(Math.min(most, hunger + rate * dt));
   }
 
   private stepFear(dt: number, context: FeelingsContext): void {
@@ -270,6 +272,9 @@ export class FeelingsModel {
     }
     if (present && threat.within8) this.feelings.fear = Math.max(this.feelings.fear, t.near);
     if (context.sore === true) this.feelings.fear = Math.max(this.feelings.fear, t.sore);
+    if (context.fearAtLeast !== undefined) {
+      this.feelings.fear = Math.max(this.feelings.fear, clamp(context.fearAtLeast));
+    }
   }
 
   private stepCuriosity(dt: number, context: FeelingsContext): void {
@@ -293,17 +298,21 @@ export class FeelingsModel {
     let light = 0;
     if (day && context.dayPhase === 'day' && !sheltered) light = day.openComfort;
     if (day && context.dayPhase === 'dusk') light = day.duskComfort;
-    const target = clamp(
-      t.base +
-        t.fed * (1 - f.hunger) +
-        t.sheltered * sheltered +
-        t.company * f.company +
-        t.settled * settled +
-        light +
-        (this.conditions.has('rested') ? t.rested : 0) -
-        (this.conditions.has('shortOfSleep') ? t.shortOfSleep : 0) -
-        t.fear * f.fear -
-        (context.breathless === true ? t.breathless : 0),
+    const target = Math.min(
+      context.comfortCap ?? 1,
+      clamp(
+        t.base +
+          t.fed * (1 - f.hunger) +
+          t.sheltered * sheltered +
+          t.company * f.company +
+          t.settled * settled +
+          light +
+          (this.conditions.has('rested') ? t.rested : 0) -
+          (this.conditions.has('shortOfSleep') ? t.shortOfSleep : 0) -
+          t.fear * f.fear -
+          (context.breathless === true ? t.breathless : 0) -
+          (context.crowded === true ? t.crowded : 0),
+      ),
     );
     f.comfort = clamp(follow(f.comfort, target, dt, t.rise, t.fall));
   }
@@ -336,6 +345,7 @@ export class FeelingsModel {
     set('soft', this.softLeft > 0);
     set('inCurrent', context.inCurrent);
     set('breathless', context.breathless === true);
+    set('crowded', context.crowded === true);
   }
 
   /** Seconds of wariness left. For the screen, which fades the afraid edges over it. */

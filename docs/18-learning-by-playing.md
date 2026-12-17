@@ -373,7 +373,7 @@ What happens in the pond, night by night:
 |-------|--------------|
 | 1 | The first night. Nothing more than the crowd. `card.howDense` unlocks at dusk |
 | 2 | The water thins before dawn (`thinWater`, everywhere at once, with nowhere better to go). Everyone rises toward the surface and drifts to the banks. The player's sides flutter and it will not eat until the sun is up. `card.nightWater` unlocks at dawn |
-| 3 | The player molts, among strangers. Nobody stays close. Strangers bump into the soft shrimp, each bump a startle. Nothing is hurt. The soft hours pass |
+| 3 | As the night falls, the player molts, among strangers (T156: the soft time then comes mostly before the water thins). Nobody stays close. Strangers bump into the soft shrimp, each bump a startle. Nothing is hurt. The soft hours pass |
 | 4 | Near the gate, the tide in the channel outside brings a wild shoal past the mesh. One comes to it. If the player goes too, their antennae touch through the mesh, as in level 3 from the other side. The shoal moves on with the tide. Then the draining begins |
 
 #### Feelings in the pond life

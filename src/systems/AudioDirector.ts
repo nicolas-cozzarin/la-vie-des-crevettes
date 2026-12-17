@@ -30,6 +30,8 @@ export interface AudioDirectorOptions {
   walkSpeed: number;
   /** The food the shrimp likes best, for its warm note. */
   favourite?: () => FoodKind | null;
+  /** False: no music at all, not even the uneasy track or the layers (the other life; doc 18, level 4). */
+  music?: boolean;
 }
 
 export interface AudioSnapshot {
@@ -109,7 +111,10 @@ export class AudioDirector {
   /** Once a frame, with the shrimp's state. */
   update(dt: number, state: MixInput & OwnDoing): void {
     this.paused = false;
-    app.sound.setMix(this.mix.step(dt, state));
+    const levels = this.mix.step(dt, state);
+    app.sound.setMix(
+      this.options.music === false ? { ...levels, uneasy: 0, chime: 0, shimmer: 0 } : levels,
+    );
     const loops = ownLoops(state, this.options.walkSpeed);
     for (const name of LOOP_NAMES) app.sound.setLoop(name, loops[name]);
     if (this.bellLeft >= 0) {
@@ -168,6 +173,18 @@ export class AudioDirector {
     app.sound.play('heartbeat');
   }
 
+  /** The rush at the gate, 0 to 1, as the pond drains (T158). */
+  rush(level: number): void {
+    app.sound.setBed('amb.drain', level);
+  }
+
+  /** The white at the end of the other life: nothing is heard (doc 18, level 4). */
+  silence(): void {
+    this.hush();
+    this.rush(0);
+    app.sound.setArea(null, null);
+  }
+
   /** A companion takes fright and the player feels it: only a caption (doc 10, "Alarm"). */
   alarmed(name: string): void {
     this.caption({ key: 'caption.alarm', params: { name } }, null);
@@ -185,6 +202,7 @@ export class AudioDirector {
 
   destroy(): void {
     this.hush();
+    this.rush(0);
     for (const stop of this.stops) stop();
     this.stops.length = 0;
     this.captions.clear();

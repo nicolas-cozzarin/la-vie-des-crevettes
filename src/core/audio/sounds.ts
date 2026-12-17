@@ -17,7 +17,15 @@ export const MUSIC_NAMES = [
 export type MusicName = (typeof MUSIC_NAMES)[number];
 
 /** One bed per area, looping under the music. */
-export const AMBIENCE_NAMES = ['amb.drift', 'amb.mangrove'] as const;
+export const AMBIENCE_NAMES = [
+  'amb.drift',
+  'amb.mangrove',
+  /** The other life's beds, made by code (T158). `amb.drain` lies over the pond's as it drains. */
+  'amb.tank',
+  'amb.bag',
+  'amb.pond',
+  'amb.drain',
+] as const;
 export type AmbienceName = (typeof AMBIENCE_NAMES)[number];
 
 /** The shrimp's own sounds that last as long as what it does. */

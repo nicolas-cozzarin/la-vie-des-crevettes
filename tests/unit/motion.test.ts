@@ -278,3 +278,34 @@ describe('with obstacles', () => {
     expect(motion.x).toBeLessThan(BL);
   });
 });
+
+describe('a tail flip that meets another shrimp (T155)', () => {
+  const full = MOTION.dartDistance + MOTION.glideDistance;
+
+  it('goes no further than half its length', () => {
+    const motion = fresh();
+    run(motion, FRAME, { ...RIGHT, dart: true });
+    motion.meet();
+    run(motion, 1);
+    expect(motion.x / BL).toBeCloseTo(full / 2, 2);
+    expect(motion.dartProgress).toBe(0);
+  });
+
+  it('stops at once if it is already that far', () => {
+    const motion = fresh();
+    run(motion, MOTION.dartTime, { ...RIGHT, dart: true });
+    const there = motion.x;
+    expect(there / BL).toBeGreaterThan(full / 2);
+    motion.meet();
+    run(motion, 1);
+    expect(motion.x).toBeCloseTo(there, 5);
+  });
+
+  it('does nothing when no flip is under way', () => {
+    const motion = fresh();
+    motion.meet();
+    run(motion, FRAME, { ...RIGHT, dart: true });
+    run(motion, 1);
+    expect(motion.x / BL).toBeCloseTo(full, 1);
+  });
+});

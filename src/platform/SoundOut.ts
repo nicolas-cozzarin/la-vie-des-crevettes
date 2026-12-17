@@ -87,6 +87,8 @@ export class SoundOut {
   /** The uneasy track, the layers and the shrimp's own lasting sounds: always running, at their level. */
   private readonly held = new Map<SoundName, Playing>();
   private readonly loopLevels = new Map<LoopName, number>();
+  /** Beds laid over the area's, at their level: the rush at the gate (T158). */
+  private readonly bedLevels = new Map<AmbienceName, number>();
   private hidden = false;
 
   constructor(
@@ -159,6 +161,19 @@ export class SoundOut {
     }
   }
 
+  /**
+   * A bed laid over the area's, on the ambience's slider, at a level from 0
+   * to 1 that eases there: the rush at the gate as the pond drains (T158).
+   */
+  setBed(name: AmbienceName, level: number): void {
+    this.bedLevels.set(name, level);
+    if (level > 0.001) this.hold(name);
+    const playing = this.held.get(name);
+    if (playing && this.context) {
+      playing.gain.gain.setTargetAtTime(level, this.context.currentTime, this.tuning.loopEase / 3);
+    }
+  }
+
   /** Play a sound once. Returns its length in seconds, or null when it has no file yet. */
   play(name: EffectName): number | null {
     const buffer = this.buffer(name);
@@ -195,6 +210,7 @@ export class SoundOut {
     if (this.mix) this.setMix(this.mix);
     this.followArea();
     for (const [name, level] of this.loopLevels) this.setLoop(name, level);
+    for (const [name, level] of this.bedLevels) this.setBed(name, level);
     window.removeEventListener('pointerdown', this.unlock, true);
   };
 
@@ -315,7 +331,9 @@ export class SoundOut {
           ? graph.chime
           : name === 'layer.shimmer'
             ? graph.shimmer
-            : graph.own;
+            : busOf(name) === 'ambience'
+              ? graph.ambienceMix
+              : graph.own;
     const playing = this.start(buffer, into, false);
     // The uneasy track and the layers follow their bus gains; own sounds start silent.
     playing.gain.gain.value = busOf(name) === 'music' ? 1 : 0;
@@ -376,6 +394,7 @@ export class SoundOut {
         this.followArea();
         if (this.mix) this.setMix(this.mix);
         for (const [loop, level] of this.loopLevels) this.setLoop(loop, level);
+        for (const [bed, level] of this.bedLevels) this.setBed(bed, level);
       })
       .catch(() => this.buffers.set(name, 'none'));
     return null;

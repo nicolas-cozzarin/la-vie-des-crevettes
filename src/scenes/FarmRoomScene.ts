@@ -14,6 +14,8 @@ import { CAMERA, DRIFT, FARM, FEELINGS, FRAME, HUNGER, MOOD } from '../data/tuni
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import { debugRequested } from '../platform/address';
+import { AudioDirector } from '../systems/AudioDirector';
+import { keepOtherLife } from '../systems/keep';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
 import type { GameKey } from './games';
@@ -78,6 +80,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
   /** Says a card's fact when it comes, the only voice of the other life (D48). */
   private narrator!: Narrator;
   private presenter!: MoodPresenter;
+  /** The room's bed, made by code, and no music (doc 18, level 4, "Sound"; T158). */
+  private audio!: AudioDirector;
   private body!: Phaser.GameObjects.Image;
   private shadow!: Phaser.GameObjects.Image;
   private look!: RoomLook;
@@ -137,6 +141,12 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
     if (this.life.cards.has(id)) return;
     this.life.cards.add(id);
     this.narrator.fact(id);
+    this.keepFound();
+  }
+
+  /** What the other life finds is added to the save as it comes, unless exploring (T158). */
+  private keepFound(): void {
+    if (!this.explore) keepOtherLife(app.store, this.life);
   }
   /** Starts the next part, once the view has gone dark. */
   protected abstract next(): void;
@@ -144,6 +154,9 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
   create(): void {
     const look = this.roomLook();
     this.look = look;
+    // The place goes into the journal's Discoveries, with no line said (doc 12; T158).
+    this.life.discoveries.add(`place.${this.part}`);
+    this.keepFound();
     const camera = this.cameras.main;
     camera.setBackgroundColor(look.background);
     camera.setZoom(CAMERA.zoom * look.zoom);
@@ -187,8 +200,16 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
     this.scene.launch('Hud', { larva: true, hints: false });
     this.hud = this.scene.get('Hud') as HudScene;
     this.narrator = new Narrator(() => this.hud, this.life.narrated, this.life.placesSeen);
+    this.audio = new AudioDirector(this, {
+      area: this.part,
+      bus: this.bus,
+      hud: () => this.hud,
+      walkSpeed: 1,
+      music: false,
+    });
 
     debugState.farm = () => this.snapshot();
+    debugState.audio = () => this.audio.snapshot;
     debugState.feelings = () => ({
       values: { ...this.feelings.values },
       mood: this.feelings.mood,
@@ -212,7 +233,9 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
       this.bus.clear();
       debugState.farm = null;
       debugState.feelings = null;
+      debugState.audio = null;
       this.narrator.clear();
+      this.audio.destroy();
       this.hud = null;
       this.scene.stop('Hud');
     });
@@ -252,6 +275,18 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
       dim: this.dim(),
     });
     this.narrator.update(frame);
+    this.audio.update(frame, {
+      mood: this.feelings.mood,
+      hidden: false,
+      wary: false,
+      waryLeft: 0,
+      frozen: false,
+      soft: false,
+      dark: 0,
+      mode: 'rest',
+      speed: 0,
+      activity: 'free',
+    });
     this.follow(frame);
     this.hud?.track(frame, axis.x !== 0 || axis.y !== 0, false);
   }

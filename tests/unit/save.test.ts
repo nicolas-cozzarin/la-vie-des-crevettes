@@ -1,7 +1,17 @@
 import { describe, expect, it } from 'vitest';
 import { newLife } from '../../src/core/progress/life';
 import { RestSaver } from '../../src/core/save/RestSaver';
-import { clearSave, lifeOf, loadSave, SAVE_KEY, saveOf, writeSave } from '../../src/core/save/save';
+import {
+  clearSave,
+  lifeOf,
+  loadSave,
+  SAVE_KEY,
+  saveOf,
+  withOtherLife,
+  writeSave,
+} from '../../src/core/save/save';
+import { lifeAfter } from '../../src/core/progress/life';
+import { OTHER_LIFE_PLACES } from '../../src/data/discoveries';
 import { MemoryStore } from '../../src/core/save/store';
 import { SAVE } from '../../src/data/tuning';
 
@@ -124,5 +134,38 @@ describe('saving at rest', () => {
     const saver = new RestSaver(SAVE);
     saver.savedNow();
     expect(steps(saver, SAVE.rest + 0.1, true)).toBe(0);
+  });
+});
+
+describe('the other life in the save (T158)', () => {
+  it('adds only its cards and its four places, and takes nothing away', () => {
+    const story = newLife();
+    story.generation = 2;
+    story.cards.add('toLight');
+    story.discoveries.add('food.microalgae');
+    story.stats['eaten.microalgae'] = 7;
+    story.narrated.add('narr.c0.start');
+    const save = saveOf(story, { area: 'lagoon', stage: 'adult', at: { x: 100, y: 200 } });
+
+    const other = lifeAfter(lifeOf(save));
+    other.cards.add('tankToPond');
+    other.cards.add('noSand');
+    other.discoveries.add('place.tank');
+    other.discoveries.add('place.pond');
+    other.discoveries.add('food.algaeFilm');
+    other.stats.pondDusk = 1;
+    other.narrated.add('fact.noSand');
+    other.molts = 1;
+
+    const kept = withOtherLife(save, other, OTHER_LIFE_PLACES);
+    expect(kept.cardsUnlocked).toEqual(['toLight', 'tankToPond', 'noSand']);
+    expect(kept.discoveries).toEqual(['food.microalgae', 'place.tank', 'place.pond']);
+    expect({ ...kept, cardsUnlocked: [], discoveries: [] }).toEqual({
+      ...save,
+      cardsUnlocked: [],
+      discoveries: [],
+    });
+    // Twice changes nothing more.
+    expect(withOtherLife(kept, other, OTHER_LIFE_PLACES)).toEqual(kept);
   });
 });

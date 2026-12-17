@@ -106,6 +106,30 @@ export function lifeOf(save: SaveV1): Life {
   return life;
 }
 
+/**
+ * The save, with what another life found added to it: its cards, and those
+ * of `places` it found. Nothing else changes, and nothing is taken away (doc 18, level 4: nothing is saved inside the
+ * other life except the journal cards it unlocks; doc 12: it adds its four
+ * places to Discoveries; T158).
+ */
+export function withOtherLife(
+  save: SaveV1,
+  life: Pick<Life, 'cards' | 'discoveries'>,
+  places: readonly string[],
+): SaveV1 {
+  const joined = (kept: readonly string[], more: Iterable<string>) => [
+    ...new Set([...kept, ...more]),
+  ];
+  return {
+    ...save,
+    cardsUnlocked: joined(save.cardsUnlocked, life.cards),
+    discoveries: joined(
+      save.discoveries,
+      places.filter((id) => life.discoveries.has(id)),
+    ),
+  };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

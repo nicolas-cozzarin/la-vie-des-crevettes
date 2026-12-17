@@ -427,6 +427,224 @@ const pondMurk: Painter = {
   },
 };
 
+/** The pond's banks, its sludge and its wheels (T155). */
+const SLUDGE = hex('#0B0D08');
+const SLUDGE_SHEEN = hex('#2E3324');
+const BUBBLE = hex('#C9D6C2');
+const FLOAT = hex('#101410');
+
+/** Share of the bank strip's height, from the top, that is solid: where the slope meets the floor. */
+export const POND_BANK_FOOT = 0.72;
+
+/**
+ * A stretch of the pond's bank from inside, a strip that repeats sideways
+ * (T155): the same black plastic as the floor, rising toward the outside
+ * (the top) and so lighter there, under less of the green water; folds run
+ * down it where the sheet sags between the anchors at the crest; the film
+ * grows on it too. At the foot a soft shade where it meets the floor.
+ */
+const pondBank: Painter = {
+  width: 1024,
+  height: 400,
+  paint(ctx, width, height) {
+    const random = seededRandom(1557);
+    const foot = height * POND_BANK_FOOT;
+    const slope = ctx.createLinearGradient(0, 0, 0, foot);
+    slope.addColorStop(0, rgba(mix(LINER_SHEEN, POND_GREEN, 0.55), 1));
+    slope.addColorStop(0.5, rgba(mix(LINER, LINER_SHEEN, 0.45), 1));
+    slope.addColorStop(1, rgba(LINER, 1));
+    ctx.fillStyle = slope;
+    ctx.fillRect(0, 0, width, foot);
+    // The film, thinner up the slope.
+    for (let index = 0; index < 22; index++) {
+      const x = random() * width;
+      const y = 30 + random() * (foot - 40);
+      const r = 30 + random() * 70;
+      const alpha = 0.15 + random() * 0.2;
+      wrapped(width, x, y, r, (px, py) => glow(ctx, px, py, r, FILM, alpha, 0.3), true);
+    }
+    // Where the sheet sags between two anchors: a dip in the crest, and folds down from it.
+    const anchors = 6;
+    for (let index = 0; index < anchors; index++) {
+      const x = (index + 0.5 + (random() - 0.5) * 0.3) * (width / anchors);
+      const span = width / anchors;
+      const dip = 10 + random() * 16;
+      wrapped(
+        width,
+        x,
+        0,
+        span,
+        (px) => {
+          // The sag: the crest a little lower between the anchors, its shadow below.
+          ctx.fillStyle = rgba(LINER, 0.35);
+          ctx.beginPath();
+          ctx.moveTo(px - span / 2, 0);
+          ctx.quadraticCurveTo(px, dip * 2, px + span / 2, 0);
+          ctx.closePath();
+          ctx.fill();
+          // Folds running down the slope from the sag, fading toward the foot.
+          for (let fold = 0; fold < 3; fold++) {
+            const fx = px + (fold - 1) * span * 0.18 + (random() - 0.5) * 12;
+            const length = foot * (0.45 + random() * 0.45);
+            const lean = (random() - 0.5) * 30;
+            const line = ctx.createLinearGradient(0, dip, 0, dip + length);
+            line.addColorStop(0, rgba(SEAM, 0.55));
+            line.addColorStop(1, rgba(SEAM, 0));
+            ctx.strokeStyle = line;
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(fx, dip);
+            ctx.quadraticCurveTo(fx + lean, dip + length * 0.5, fx + lean * 0.4, dip + length);
+            ctx.stroke();
+            const ridge = ctx.createLinearGradient(0, dip, 0, dip + length);
+            ridge.addColorStop(0, rgba(LINER_SHEEN, 0.5));
+            ridge.addColorStop(1, rgba(LINER_SHEEN, 0));
+            ctx.strokeStyle = ridge;
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(fx + 4, dip);
+            ctx.quadraticCurveTo(
+              fx + lean + 4,
+              dip + length * 0.5,
+              fx + lean * 0.4 + 4,
+              dip + length,
+            );
+            ctx.stroke();
+          }
+        },
+        true,
+      );
+    }
+    speckle(ctx, random, 260, { x: 0, y: 20, w: width, h: foot - 30 }, [0.8, 2], FILM, [0.2, 0.45]);
+    // The crest, where the plastic is anchored: a straight darker line along the top.
+    ctx.fillStyle = rgba(SEAM, 0.6);
+    ctx.fillRect(0, 0, width, 6);
+    // The foot: a soft shade on the floor, fading out.
+    const shade = ctx.createLinearGradient(0, foot, 0, height);
+    shade.addColorStop(0, rgba(SEAM, 0.75));
+    shade.addColorStop(0.35, rgba(SEAM, 0.3));
+    shade.addColorStop(1, rgba(SEAM, 0));
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, foot, width, height - foot);
+  },
+};
+
+/**
+ * The sludge in the middle of the pond (T155; T151: it settles where the
+ * water is slowest): a black patch with a soft edge and a dull sheen, grains
+ * of it scattered at the rim. Laid several times over itself, larger and
+ * smaller, so the whole has no round edge.
+ */
+const pondSludge: Painter = {
+  width: 512,
+  height: 512,
+  paint(ctx, size) {
+    const random = seededRandom(1558);
+    const middle = size / 2;
+    const body = ctx.createRadialGradient(middle, middle, size * 0.08, middle, middle, size * 0.48);
+    body.addColorStop(0, rgba(SLUDGE, 0.95));
+    body.addColorStop(0.55, rgba(SLUDGE, 0.85));
+    body.addColorStop(1, rgba(SLUDGE, 0));
+    ctx.fillStyle = body;
+    ctx.fillRect(0, 0, size, size);
+    // Lumps: the edge is uneven.
+    for (let index = 0; index < 14; index++) {
+      const angle = random() * TAU;
+      const reach = size * (0.22 + random() * 0.14);
+      const r = size * (0.06 + random() * 0.08);
+      glow(
+        ctx,
+        middle + Math.cos(angle) * reach,
+        middle + Math.sin(angle) * reach,
+        r,
+        SLUDGE,
+        0.6,
+        0.3,
+      );
+    }
+    // A dull sheen where it bulges.
+    for (let index = 0; index < 6; index++) {
+      const angle = random() * TAU;
+      const reach = random() * size * 0.25;
+      const r = size * (0.04 + random() * 0.06);
+      glow(
+        ctx,
+        middle + Math.cos(angle) * reach,
+        middle + Math.sin(angle) * reach,
+        r,
+        SLUDGE_SHEEN,
+        0.25 + random() * 0.15,
+      );
+    }
+    // Grains of it at the rim, on the liner.
+    for (let index = 0; index < 160; index++) {
+      const angle = random() * TAU;
+      const reach = size * (0.3 + random() * 0.17);
+      const r = 0.8 + random() * 2.2;
+      ctx.fillStyle = rgba(SLUDGE, 0.35 + random() * 0.35);
+      ctx.beginPath();
+      ctx.arc(middle + Math.cos(angle) * reach, middle + Math.sin(angle) * reach, r, 0, TAU);
+      ctx.fill();
+    }
+  },
+};
+
+/**
+ * A paddle wheel seen from below the surface (T155), the way it drives the
+ * water to the right: its two floats along the edges, dark against the
+ * light; between them, where the paddles dip, a band of churned water white
+ * with bubbles, the paddles dark across it, and a trail of bubbles after.
+ * Soft all over: it is seen through the green water.
+ */
+const pondWheel: Painter = {
+  width: 640,
+  height: 360,
+  paint(ctx, width, height) {
+    const random = seededRandom(1559);
+    ctx.save();
+    ctx.filter = 'blur(3px)';
+    // The floats.
+    for (const y of [46, height - 46]) {
+      ctx.fillStyle = rgba(FLOAT, 0.55);
+      ctx.beginPath();
+      ctx.ellipse(width / 2, y, width * 0.36, 22, 0, 0, TAU);
+      ctx.fill();
+    }
+    // The churn, and the trail of bubbles it leaves downstream.
+    const churn = width * 0.42;
+    for (let index = 0; index < 9; index++) {
+      const y = 80 + (index / 8) * (height - 160);
+      glow(ctx, churn, y, 70, BUBBLE, 0.32, 0.2);
+    }
+    for (let index = 0; index < 18; index++) {
+      const x = churn + 40 + random() * (width * 0.5);
+      const y = 80 + random() * (height - 160);
+      const r = 20 + random() * 40;
+      glow(ctx, x, y, r, BUBBLE, 0.08 + 0.12 * (1 - (x - churn) / (width * 0.6)));
+    }
+    // The paddles where they dip, dark across the churn, uneven so a flipped copy moves them.
+    for (const [x, alpha] of [
+      [churn - 34, 0.5],
+      [churn + 10, 0.6],
+      [churn + 46, 0.35],
+    ] as const) {
+      ctx.fillStyle = rgba(FLOAT, alpha);
+      ctx.fillRect(x - 5, 74, 10, height - 148);
+    }
+    ctx.restore();
+    // Small bubbles, sharp, in the churn and after it.
+    for (let index = 0; index < 220; index++) {
+      const spread = random() ** 2;
+      const x = churn - 50 + spread * width * 0.55 + random() * 30;
+      const y = 76 + random() * (height - 152);
+      ctx.fillStyle = rgba(BUBBLE, 0.25 + random() * 0.4);
+      ctx.beginPath();
+      ctx.arc(x, y, 0.8 + random() * 2.4, 0, TAU);
+      ctx.fill();
+    }
+  },
+};
+
 export const farmPainters: Record<string, Painter> = {
   'farm.tank.floor': tankFloor,
   'farm.tank.rim': tankRim,
@@ -435,4 +653,7 @@ export const farmPainters: Record<string, Painter> = {
   'farm.bag': bag,
   'farm.pond.liner': pondLiner,
   'farm.pond.murk': pondMurk,
+  'farm.pond.bank': pondBank,
+  'farm.pond.sludge': pondSludge,
+  'farm.pond.wheel': pondWheel,
 };

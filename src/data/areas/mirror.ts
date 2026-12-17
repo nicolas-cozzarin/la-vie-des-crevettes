@@ -81,6 +81,14 @@ export function mirrorArea(area: AreaDef): AreaDef {
         to: { ...area.pond.plume.to, x: x(area.pond.plume.to.x) },
       },
     },
+    farmPond: area.farmPond && {
+      wheels: area.farmPond.wheels.map((wheel) => ({
+        ...wheel,
+        x: x(wheel.x),
+        heading: Math.PI - wheel.heading,
+      })),
+      sludge: { ...area.farmPond.sludge, x: x(area.farmPond.sludge.x) },
+    },
     zones: area.zones?.map((named) => ({ ...named, zone: zone(named.zone) })),
     shedShells: area.shedShells?.map((shell) => ({
       ...shell,

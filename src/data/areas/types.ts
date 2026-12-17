@@ -232,6 +232,18 @@ export interface PondDef {
   discovery?: string;
 }
 
+/**
+ * The other life's pond seen from inside (doc 18, level 4; doc 11, "After the
+ * story: the pond life"; T155): the paddle wheels that churn at its edges,
+ * and the sludge that settles in its middle, where the water is slowest.
+ */
+export interface FarmPondDef {
+  /** Where each wheel turns at the surface, and the way it drives the water, radians. */
+  wheels: { x: number; y: number; heading: number }[];
+  /** The sludge: no film grows on it, and the water there tastes wrong. */
+  sludge: { x: number; y: number; r: number };
+}
+
 /** What lies over the picture: light from above, and how far the eye reaches. */
 export interface LightDef {
   /** A tile of light patches, laid over the bed with a blend that only lightens. */
@@ -328,6 +340,8 @@ export interface AreaDef {
   travellers?: boolean;
   /** A farm pond seen through its outlet's mesh (D39). */
   pond?: PondDef;
+  /** The other life's pond, from inside (T155). */
+  farmPond?: FarmPondDef;
   zones?: NamedZone[];
   /** Shed shells on the bed. Each is found as `thing.shedShell`. */
   shedShells?: ShedShellDef[];

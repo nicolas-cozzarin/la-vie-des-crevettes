@@ -22,6 +22,11 @@ export interface KeeperOptions {
   find: (id: string) => void;
   /** A small line has come: ring its bells. */
   ring?: (bells: 1 | 2) => void;
+  /**
+   * The other life (doc 18, level 4): nothing is counted and no small line
+   * shows. Its own cards come by themselves, their facts said (T154, T155).
+   */
+  otherLife?: boolean;
 }
 
 /** What the small line and the save need to show over play. */
@@ -42,6 +47,8 @@ export class ProgressKeeper {
   private readonly ring: ((bells: 1 | 2) => void) | undefined;
   /** Cards unlocked while the keeper was made, before a teller could hear them. */
   private readonly early: string[] | null = [];
+  /** The other life: nothing counted, no line shown. */
+  private readonly quiet: boolean;
 
   constructor(
     private readonly bus: EventBus<GameEvents>,
@@ -52,6 +59,7 @@ export class ProgressKeeper {
   ) {
     this.progress = new Progress(PROGRESS_DEFS, life, options.author);
     this.ring = options.ring;
+    this.quiet = options.otherLife === true;
     const on = <K extends keyof GameEvents>(type: K, handler: (event: GameEvents[K]) => void) =>
       this.stops.push(bus.on(type, handler));
     const hear = (event: ProgressEvent) => this.hear(event);
@@ -143,7 +151,7 @@ export class ProgressKeeper {
 
   /** Once a frame: conditions that last, and the small line. */
   update(dt: number, held: Readonly<Record<string, boolean>>): void {
-    this.report(this.progress.hold(dt, held));
+    if (!this.quiet) this.report(this.progress.hold(dt, held));
     const { line, alpha, began } = this.lines.step(dt);
     if (began && line) this.ring?.(line.bells);
     this.lineNow = line;
@@ -157,10 +165,12 @@ export class ProgressKeeper {
   }
 
   private hear(event: ProgressEvent): void {
+    if (this.quiet) return;
     this.report(this.progress.hear(event));
   }
 
   private line(line: SmallLine): void {
+    if (this.quiet) return;
     this.lines.push(line);
   }
 

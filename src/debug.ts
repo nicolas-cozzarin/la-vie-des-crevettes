@@ -73,6 +73,20 @@ export interface PlayerSnapshot {
   gut: number;
   /** Where a pond is seen (D39): whether the player is in its water, and one waits at its mesh. */
   pond: { water: boolean; atMesh: boolean; moment: 'before' | 'at' | 'after' | null } | null;
+  /**
+   * The other life's pond from inside (T155): strangers made round the view,
+   * those within 2 BL, crowded, those drawn whole and as shapes, the legs
+   * scraping the liner, the cards of the life so far. Null elsewhere.
+   */
+  farm: {
+    others: number;
+    close: number;
+    crowded: boolean;
+    rigs: number;
+    shapes: number;
+    scraping: boolean;
+    cards: string[];
+  } | null;
 }
 
 /** What the browser test can ask about the time of day, where a place has one. */

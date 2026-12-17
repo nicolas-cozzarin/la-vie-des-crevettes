@@ -37,6 +37,8 @@ export const CONDITIONS = [
   'rested',
   /** Woken by a hunter by day and not slept enough after: from dusk until dawn, a little less at ease (T136). */
   'shortOfSleep',
+  /** More than 8 shrimp within 2 BL, in the farm pond (doc 18, `crowded`; T155). Less at ease. */
+  'crowded',
 ] as const;
 export type Condition = (typeof CONDITIONS)[number];
 
@@ -115,6 +117,15 @@ export interface FeelingsContext {
   breathless?: boolean;
   /** Stung: rubbing the antenna or holding it low (doc 18, the sting). Left out, false. */
   sore?: boolean;
+  /** More than 8 shrimp within 2 BL (doc 18, `crowded`; T155). Left out, false. */
+  crowded?: boolean;
+  /**
+   * The farm pond (doc 18, "Feelings in the pond life"; T155): comfort's
+   * target goes no higher than this, and hunger no higher than that, since
+   * farmed shrimp are fed several times a day. Left out, no limit.
+   */
+  comfortCap?: number;
+  hungerCap?: number;
 }
 
 /** A context with nothing going on: a shrimp alone in the open, standing still. */
@@ -213,6 +224,8 @@ export interface ComfortTuning {
   rested: number;
   /** Taken from the target while short of sleep, from dusk until dawn (T136). */
   shortOfSleep: number;
+  /** Taken from the target while crowded (doc 18, `crowded`; T155). */
+  crowded: number;
 }
 
 export interface RiseFall {

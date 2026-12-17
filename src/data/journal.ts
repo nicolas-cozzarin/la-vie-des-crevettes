@@ -231,6 +231,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['FAO'],
     humans: true,
   },
+  // Hide on the pond's liner: the legs scrape twice and stop (T155).
+  {
+    id: 'noSand',
+    when: { count: { stat: 'linerScraped' }, atLeast: 1 },
+    sources: ['RPW2023'],
+    humans: true,
+  },
 ];
 
 export interface Card extends CardDef {

@@ -93,6 +93,8 @@ test.describe('the other life', () => {
     const pond = await page.evaluate(() => window.__lvdc?.player());
     expect(pond?.steps).toEqual([]);
     expect(pond?.narration).toBeNull();
+    // The bag's card goes on with the life into the pond.
+    expect(pond?.farm?.cards).toContain('tankToPond');
 
     // F7 ends the pond while it has no day: white, a silence, then the title.
     await page.keyboard.press('F7');
@@ -102,6 +104,59 @@ test.describe('the other life', () => {
     expect(await page.evaluate(() => window.__lvdc?.scenes())).not.toContain('Title');
     await waitForScene(page, 'Title', 30_000);
     expect(await page.evaluate(() => localStorage.getItem('lvdc.save.v1'))).toBeNull();
+    expect(errors).toEqual([]);
+  });
+
+  test('the pond: strangers all round, crowded, and Hide scraping the liner (T155)', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await page.goto('./?explore=pond&debug&at=6000,4200');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'pond', null, {
+      timeout: 30_000,
+    });
+    const farm = () => page.evaluate(() => window.__lvdc?.player()?.farm ?? null);
+
+    // Strangers about every 1.2 BL: dozens made round the view, the nearest drawn whole.
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.crowded === true, null, {
+      timeout: 20_000,
+    });
+    const first = await farm();
+    expect(first?.others).toBeGreaterThan(30);
+    expect(first?.close).toBeGreaterThan(8);
+    expect(first?.rigs).toBeGreaterThan(3);
+    expect(first?.shapes).toBeGreaterThan(5);
+    expect(await page.evaluate(() => window.__lvdc?.feelings()?.conditions)).toContain('crowded');
+    expect(first?.cards).toEqual([]);
+
+    // Far off across the pond, it is no emptier.
+    await page.goto('./?explore=pond&debug&at=9000,9000');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.farm?.others ?? 0) > 30, null, {
+      timeout: 30_000,
+    });
+
+    // Hide: nothing to go under, nothing to dig. The legs scrape twice and stop,
+    // and the card comes, its fact said.
+    await page.keyboard.down('Shift');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.scraping === true, null, {
+      timeout: 10_000,
+    });
+    await page.waitForFunction(
+      () => window.__lvdc?.player()?.farm?.cards.includes('noSand') === true,
+      null,
+      { timeout: 15_000 },
+    );
+    expect((await farm())?.scraping).toBe(false);
+    expect(await page.evaluate(() => window.__lvdc?.player()?.activity)).toBe('free');
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'fact.noSand', null, {
+      timeout: 15_000,
+    });
+    await page.keyboard.up('Shift');
+    // Nothing is counted in the other life: no challenge, no achievement, no small line.
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.achievements).toEqual([]);
+    expect(progress?.line).toBeNull();
     expect(errors).toEqual([]);
   });
 });

@@ -128,6 +128,7 @@ import { SeaSnow } from '../entities/SeaSnow';
 import { Shoal } from '../systems/Shoal';
 import { Travellers } from '../systems/Travellers';
 import { Pond, POND_ONE } from '../systems/Pond';
+import { FarmPond, STRANGER } from '../systems/FarmPond';
 import { WaterLight } from '../systems/WaterLight';
 import { WaterSpecks } from '../systems/WaterSpecks';
 import { Silt } from '../systems/Silt';
@@ -269,6 +270,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private travellers: Travellers | null = null;
   /** A farm pond seen through its gate (D39). */
   private pond: Pond | null = null;
+  /** The other life's pond from inside: its strangers, its wheels, the liner under Hide (T155). */
+  private farm: FarmPond | null = null;
   /** How much brighter the other shrimp are drawn while the player is social (doc 10, "Screen"). */
   private lift = 0;
   /** The crabs, snails and fish that move, and the pale rim on what the shrimp is curious about. */
@@ -491,6 +494,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.patches.push(patch);
       // Fuzz rides on its seagrass, which fades on its own when the shrimp is under it.
       if (def.kind !== 'seagrassFuzz') this.foodImages.set(patch, image);
+      // On the farm pond's liner the film lies under green water (T155).
+      if (farmPlace(this.areaId) && 'setTint' in image) image.setTint(FARM.pond.filmTint);
     }
     this.scent = new ScentField(this, this.bodyLengthPx, DEPTH.scent);
     this.memory = new RibbonMemory(SENSE.followWindow);
@@ -534,6 +539,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       : null;
     this.gather(area, obstacles);
     this.pond = area.pond ? new Pond(this, area.pond, this.bodyLengthPx, area.id) : null;
+    this.farm =
+      area.farmPond && farmPlace(this.areaId)
+        ? new FarmPond(this, { ...area, farmPond: area.farmPond }, this.bodyLengthPx)
+        : null;
     this.lossRandom = seededRandom(seedOf(`${area.id}:losses`));
     this.lift = 0;
 
@@ -612,6 +621,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         if (this.discovery.add(id)) this.found(id);
       },
       ring: (bells) => this.audio.ring(bells),
+      otherLife: farmPlace(this.areaId),
     });
     this.keeper.progress.record.bonds = this.life.bonds;
     this.notes = new FieldNotes(this.keeper, this.life, this.areaId);
@@ -656,6 +666,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       for (const id of this.keeper.cardsOnArrival) narrator.fact(id);
       if (this.day) this.teller.dayPhase(this.day.phase, false);
     }
+    // The other life's only voice: the facts of its own cards (D48, T154).
+    if (this.farm) this.narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
     this.answerDay([]);
 
     debugState.player = () => ({
@@ -698,6 +710,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       sting: this.stung.phase,
       pulse: this.pulse.beatsPerSecond,
       gut: gutFullness(this.feelings.values.hunger, GUT),
+      farm: this.farm
+        ? {
+            others: this.farm.crowd.members.length,
+            close: this.farm.close,
+            crowded: this.farm.crowded,
+            ...this.farm.shown,
+            scraping: this.farm.scrape.scraping,
+            cards: [...this.life.cards],
+          }
+        : null,
       pond: this.pond
         ? {
             water: this.inPondWater,
@@ -782,6 +804,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.shoal.destroy();
       this.pond?.destroy();
       this.pond = null;
+      this.farm?.destroy();
+      this.farm = null;
       this.rig.destroy();
       this.hud = null;
       this.scene.stop('Hud');
@@ -886,6 +910,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       if (result.greeted === POND_ONE) {
         this.bus.emit('greeting', { a: PLAYER, b: POND_ONE });
         this.shoal.pondGreeted();
+      } else if (result.greeted?.startsWith(STRANGER)) {
+        // A stranger of the farm pond: antennae touched, and nobody to bond with.
+        this.bus.emit('greeting', { a: PLAYER, b: result.greeted });
       } else if (result.greeted) this.shoal.playerGreeted(this.clock, result.greeted);
       if (result.called) this.shoal.playerCalled(this.clock);
       eating = this.stepMeal(dt, before, result.eating);
@@ -928,6 +955,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.flinchAway = null;
       const moved = this.motion.step(dt, { x: way.x, y: way.y, dart }, this.mover);
       this.drift(dt);
+      this.stepFarm(dt);
       this.stepMolt(dt);
       this.stepUnsteady(dt);
       this.stepLeaves(dt);
@@ -1010,6 +1038,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const lift = this.feelings.mood === 'social' ? MOOD_SCREEN.socialLift : 0;
     this.lift += (lift - this.lift) * approach(frame, MOOD.screen);
     this.shoal.draw(frame, this.cameras.main.worldView, this.lift);
+    this.farm?.draw(frame, this.motion);
+    this.scrapeLiner(frame, locked, own);
     this.showScent(frame);
     this.tellStory(frame);
     this.showPrompt(own, locked);
@@ -1138,6 +1168,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
   private get greetable(): OtherShrimp[] {
     if (this.farEngine?.on === true) return [];
+    if (this.farm) return this.farm.greetable(this.motion.x, this.motion.y);
     return this.pond ? [...this.shoal.greetable, ...this.pond.greetable] : this.shoal.greetable;
   }
 
@@ -1457,7 +1488,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       nearCover: this.activity.canHide(x, y, this.loaded.covers),
       moving,
       tired: this.motion.tired,
-      neighbours: this.shoal.neighbours(x, y),
+      neighbours: this.farm ? this.farm.neighbours(x, y) : this.shoal.neighbours(x, y),
       companionWithin2: this.shoal.companionNear(x, y),
       restingAgainstClose: this.shoal.restingAgainstClose(x, y),
       curiosityPull: this.pull.value,
@@ -1466,6 +1497,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       dayPhase: this.day?.phase ?? null,
       breathless: this.breathless,
       sore: this.stung.sore,
+      // The farm pond: crowded, never at ease, never hungry for long (doc 18; T155).
+      ...(this.farm
+        ? {
+            crowded: this.farm.crowded,
+            comfortCap: FARM.pond.feelings.comfort,
+            hungerCap: FARM.pond.feelings.hunger,
+          }
+        : {}),
     };
     this.report(this.feelings.step(dt, context));
   }
@@ -1573,6 +1612,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         this.brightFood.add(patch);
       } else if (this.brightFood.delete(patch)) {
         image.setTintMode(Phaser.TintModes.MULTIPLY).clearTint();
+        if (farmPlace(this.areaId)) image.setTint(FARM.pond.filmTint);
       }
     }
   }
@@ -1991,6 +2031,50 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   }
 
   /** The water carries the shrimp where a current runs, unless it holds on under cover (T110). */
+  /**
+   * The farm pond's strangers on one step (T155): one that walks into the
+   * shrimp startles it, harmlessly; a tail flip that meets one stops at
+   * half its length.
+   */
+  private stepFarm(dt: number): void {
+    if (!this.farm) return;
+    const currents = this.area.currents ?? [];
+    const { startle, met } = this.farm.step(dt, this.motion, (x, y) => {
+      const water = currentAt(currents, x, y);
+      return { x: water.vx * CURRENT.onBed, y: water.vy * CURRENT.onBed };
+    });
+    if (startle) this.feelings.stimulus('startle', FARM.pond.bump.gain);
+    if (met && this.motion.dartProgress > 0) this.motion.meet();
+  }
+
+  /**
+   * Hide on the liner (doc 18, level 4; T155): nothing to go under and
+   * nothing to dig, so the legs scrape the plastic twice and stop. The
+   * first time brings "Nowhere to dig".
+   */
+  private scrapeLiner(frame: number, locked: boolean, own: { x: number; y: number }): void {
+    if (!this.farm) return;
+    const { x, y } = this.motion;
+    const onLiner = this.motion.mode === 'rest' || this.motion.mode === 'walk';
+    const may =
+      !locked &&
+      own.x === 0 &&
+      own.y === 0 &&
+      onLiner &&
+      this.activity.name === 'free' &&
+      !this.activity.canHide(x, y, this.loaded.covers);
+    if (!this.farm.scrape.step(frame, !locked && app.actions.isDown('hide'), may)) return;
+    this.life.stats.linerScraped = (this.life.stats.linerScraped ?? 0) + 1;
+    this.otherLifeCard('noSand');
+  }
+
+  /** A card of the other life comes: kept in the life, and its fact said (D48, T154). */
+  private otherLifeCard(id: string): void {
+    if (this.life.cards.has(id)) return;
+    this.life.cards.add(id);
+    this.narrator?.fact(id);
+  }
+
   private drift(dt: number): void {
     const water = currentAt(this.area.currents ?? [], this.motion.x, this.motion.y);
     if (water.vx === 0 && water.vy === 0) return;
@@ -2030,12 +2114,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const greeting = this.activity.name === 'greeting';
     if (greeting) {
       const id = this.activity.with ?? '';
-      target = this.shoal.where(id) ?? this.pond?.where(id) ?? null;
+      target = this.shoal.where(id) ?? this.pond?.where(id) ?? this.farm?.where(id) ?? null;
     } else if (mood === 'curious') target = this.pull.target;
     else if (mood === 'social') target = this.nearestShrimp();
     else if (has('veryHungry')) target = this.nearestFood();
     const sensing = this.activity.name === 'sensing';
     const shown = greeting ? 'social' : mood;
+    const scraping = this.farm?.scrape.scraping === true;
+    const scrape = this.farm?.scrape.stroke ?? 0;
     return {
       expression: withActivity(withConditions(MOOD_EXPRESSIONS[shown], has), sensing),
       afraid: mood === 'afraid',
@@ -2043,9 +2129,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       // From a threat's first sign until it leaves, the eyes go to it (T145).
       heard: this.threats.about ? this.threats.danger : null,
       startled: has('startled'),
-      grazing: eating,
+      // Scraping the liner, the front legs work and the body dips with each stroke (T155).
+      grazing: eating || scraping,
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
-      arch: this.molting.molt.arch,
+      arch: Math.max(
+        this.molting.molt.arch,
+        scraping ? Math.sin(scrape * Math.PI) * FARM.pond.scrape.arch : 0,
+      ),
       scratch: this.molting.molt.scratching,
       unsteady: this.unsteady.active,
       downstream: has('inCurrent') ? this.downstream() : null,

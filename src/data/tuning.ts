@@ -524,7 +524,7 @@ export const HUNGER = {
   peckish: 0.5,
   veryHungry: 0.9,
   /** Hunger when a chapter starts. The first hunger comes about 20 s after walking off. */
-  start: { drift: 0.65, mangrove: 0.62, other: 0.5 },
+  start: { drift: 0.65, mangrove: 0.62, other: 0.5, pond: 0.2 },
 };
 
 /** Fear. See docs/10-feelings-and-states.md, "Fear". */
@@ -619,6 +619,8 @@ export const COMFORT = {
   rested: 0.05,
   /** Woken by a hunter by day and not slept 20 s: this much lower from dusk until dawn (T136). */
   shortOfSleep: 0.05,
+  /** More than 8 shrimp within 2 BL, in the farm pond: the target is this much lower (T155). */
+  crowded: 0.2,
 };
 
 /** Curiosity, and how things are found. */
@@ -1443,7 +1445,44 @@ export const FARM = {
       turn: 3,
     },
   },
-  pond: { length: 450 },
+  /**
+   * The pond (doc 18, level 4, "The farm" and "Feelings in the pond life";
+   * T155). BL are the pond's own, 124 px.
+   */
+  pond: {
+    length: 450,
+    /** The strangers, made round the view (`PondCrowd`). */
+    crowd: {
+      spacing: 1.2,
+      jitter: 0.3,
+      made: 5,
+      gone: 6,
+      size: [0.9, 1.08] as [number, number],
+      walk: { speed: 0.45, length: [0.8, 2] as [number, number] },
+      rest: { day: [6, 18] as [number, number], night: [1.5, 5] as [number, number] },
+      drag: 0.4,
+      apart: 0.95,
+      keep: 0.62,
+      touch: 0.58,
+      turn: 3,
+    },
+    /** More than `more` within `within` BL is crowded; it holds `hold` seconds after. */
+    crowded: { within: 2, more: 8, hold: 2 },
+    /** A stranger walking into the shrimp: this startle, and no more often than this. */
+    bump: { gain: 0.16, every: 5 },
+    /** Comfort's target no higher, hunger no higher: farmed shrimp are fed often. */
+    feelings: { comfort: 0.25, hunger: 0.3 },
+    /** Hide on the liner: two strokes of the legs, then nothing; the body dips this much with each. */
+    scrape: { strokes: 2, stroke: 0.55, arch: 0.35 },
+    /** BL. The nearest are drawn with the whole body, at most this many; the rest as shapes. */
+    rigs: { within: 1.9, leave: 2.3, count: 9 },
+    /** BL. Beyond this the green water hides them: not drawn. */
+    shapes: 3.6,
+    /** BL. Others within this are company, strangers all. */
+    company: 4,
+    /** The film on the liner, darkened by the green water over it. */
+    filmTint: 0x7d8a60,
+  },
   white: { fade: 1, silence: 3 },
   fade: 1.5,
 };

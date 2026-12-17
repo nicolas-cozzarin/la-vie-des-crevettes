@@ -607,3 +607,65 @@ describe('the pond seen from the channel (D39)', () => {
     });
   });
 });
+
+describe('the farm pond from inside (T155)', () => {
+  const area = areas.pond;
+  const farm = area?.farmPond;
+  if (!area || !farm) throw new Error('The pond has no farm');
+
+  it('is lined all round: a bank on every side', () => {
+    expect((area.walls ?? []).map((wall) => wall.side).sort()).toEqual([
+      'bottom',
+      'left',
+      'right',
+      'top',
+    ]);
+    for (const wall of area.walls ?? []) expect(wall.image).toBe('farm.pond.bank');
+  });
+
+  it('has nothing to hide under, and no sand', () => {
+    expect(area.cover ?? []).toEqual([]);
+    expect(area.obstacles).toEqual([]);
+    expect(area.sand).toBeUndefined();
+  });
+
+  it('grows film all over the liner but not on the sludge in the middle', () => {
+    const film = area.food ?? [];
+    expect(film.length).toBeGreaterThan(100);
+    for (const food of film) {
+      expect(food.kind).toBe('algaeFilm');
+      expect(Math.hypot(food.x - farm.sludge.x, food.y - farm.sludge.y), food.id).toBeGreaterThan(
+        farm.sludge.r,
+      );
+    }
+    expect(Math.hypot(farm.sludge.x - area.size.w / 2, farm.sludge.y - area.size.h / 2)).toBe(0);
+  });
+
+  it('turns the water round one way, clockwise, and leaves the middle still', () => {
+    const at = (x: number, y: number) => {
+      let vx = 0;
+      let vy = 0;
+      for (const current of area.currents ?? []) {
+        const { zone } = current;
+        if (x < zone.x || x > zone.x + zone.w || y < zone.y || y > zone.y + zone.h) continue;
+        vx += current.vx;
+        vy += current.vy;
+      }
+      return { vx, vy };
+    };
+    const { w, h } = area.size;
+    expect(at(w / 2, 1000).vx).toBeGreaterThan(0);
+    expect(at(w - 1000, h / 2).vy).toBeGreaterThan(0);
+    expect(at(w / 2, h - 1000).vx).toBeLessThan(0);
+    expect(at(1000, h / 2).vy).toBeLessThan(0);
+    expect(at(w / 2, h / 2)).toEqual({ vx: 0, vy: 0 });
+  });
+
+  it('has a paddle wheel on each side, in the water that runs', () => {
+    expect(farm.wheels.length).toBe(4);
+    for (const wheel of farm.wheels) {
+      const edge = Math.min(wheel.x, wheel.y, area.size.w - wheel.x, area.size.h - wheel.y);
+      expect(edge).toBeLessThan(area.size.w / 4);
+    }
+  });
+});

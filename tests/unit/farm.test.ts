@@ -3,6 +3,8 @@ import { Bag } from '../../src/core/farm/bag';
 import { Crowd, scatterCrowd } from '../../src/core/farm/crowd';
 import { Drawdown } from '../../src/core/farm/drawdown';
 import { otherLifeOffered, PartClock, partAfter } from '../../src/core/farm/farmLife';
+import { Crowding, PondCrowd } from '../../src/core/farm/pondCrowd';
+import { Scrape } from '../../src/core/farm/scrape';
 import { tankMotes } from '../../src/core/farm/tankFood';
 import { TankMotion } from '../../src/core/farm/tankMotion';
 import { seededRandom } from '../../src/core/random';
@@ -188,5 +190,161 @@ describe('the bag (T154)', () => {
     expect(bag.dim(1)).toBe(FARM.bag.dim.carried);
     expect(bag.dim(open)).toBeCloseTo(FARM.bag.dim.floating, 5);
     expect(bag.dim(length)).toBeCloseTo(0, 5);
+  });
+});
+
+describe('the pond and its strangers (T155)', () => {
+  const BL = 124;
+  const floor = { x: 560, y: 560, w: 10880, h: 10880 };
+  const still = () => ({ x: 0, y: 0 });
+  const crowd = () => new PondCrowd(FARM.pond.crowd, floor, BL, 7);
+  /** Steps the crowd for a while round a player who keeps still. */
+  const settle = (one: PondCrowd, at: { x: number; y: number }, seconds: number) => {
+    let met = false;
+    let bumped = false;
+    for (let time = 0; time < seconds; time += 1 / 30) {
+      one.around(at.x, at.y);
+      const step = one.step(1 / 30, at, still);
+      met = met || step.met;
+      bumped = bumped || step.bumped;
+    }
+    return { met, bumped };
+  };
+
+  it('makes one about every 1.2 BL round the view, and more than 8 within 2 BL', () => {
+    const one = crowd();
+    const at = { x: 6000, y: 4200 };
+    one.around(at.x, at.y);
+    // A triangular lattice 1.2 BL apart: about 0.8 a square BL, so about 63 within 5 BL.
+    expect(one.members.length).toBeGreaterThan(50);
+    expect(one.members.length).toBeLessThan(80);
+    settle(one, at, 3);
+    expect(one.near(at.x, at.y, 2 * BL)).toBeGreaterThan(8);
+    // None is left on top of another.
+    for (const a of one.members) {
+      const closest = Math.min(
+        ...one.members.filter((b) => b !== a).map((b) => Math.hypot(a.x - b.x, a.y - b.y)),
+      );
+      expect(closest / BL).toBeGreaterThan(0.5);
+    }
+  });
+
+  it('is never empty: far across the pond there are as many, and those left behind are let go', () => {
+    const one = crowd();
+    one.around(2000, 2000);
+    const here = one.members.length;
+    one.around(9000, 9000);
+    expect(one.members.length).toBeGreaterThan(here * 0.8);
+    for (const stranger of one.members) {
+      expect(Math.hypot(stranger.x - 9000, stranger.y - 9000) / BL).toBeLessThanOrEqual(
+        FARM.pond.crowd.gone,
+      );
+    }
+  });
+
+  it('makes the same stranger at the same place each time it comes back into view', () => {
+    const one = crowd();
+    one.around(4000, 4000);
+    const before = one.members.map((s) => `${s.id}:${Math.round(s.x)}:${Math.round(s.y)}`).sort();
+    one.around(9000, 9000);
+    one.around(4000, 4000);
+    const after = one.members.map((s) => `${s.id}:${Math.round(s.x)}:${Math.round(s.y)}`).sort();
+    expect(after).toEqual(before);
+  });
+
+  it('keeps them on the floor, inside the banks', () => {
+    const one = crowd();
+    one.around(700, 700);
+    settle(one, { x: 700, y: 700 }, 5);
+    for (const stranger of one.members) {
+      expect(stranger.x).toBeGreaterThanOrEqual(floor.x);
+      expect(stranger.y).toBeGreaterThanOrEqual(floor.y);
+    }
+  });
+
+  it('gives way to the player when it rests, and one walking into it bumps it', () => {
+    const one = crowd();
+    const at = { x: 6000, y: 4200 };
+    settle(one, at, 2);
+    const nearest = one.nearest(at.x, at.y, 10 * BL, 1)[0];
+    expect(nearest && Math.hypot(nearest.x - at.x, nearest.y - at.y) / BL).toBeGreaterThan(
+      FARM.pond.crowd.keep - 0.01,
+    );
+    // One sent walking straight at the player.
+    const walker = one.nearest(at.x, at.y, 10 * BL, 1)[0];
+    if (!walker) throw new Error('nobody near');
+    const speed = FARM.pond.crowd.walk.speed * BL;
+    const way = Math.atan2(at.y - walker.y, at.x - walker.x);
+    walker.vx = Math.cos(way) * speed;
+    walker.vy = Math.sin(way) * speed;
+    walker.walking = true;
+    walker.wait = 5;
+    const { bumped } = settle(one, at, 2);
+    expect(bumped).toBe(true);
+  });
+
+  it('says when one touches a body: a flip into them stops short', () => {
+    const one = crowd();
+    one.around(6000, 4200);
+    const someone = one.members[0];
+    if (!someone) throw new Error('nobody made');
+    expect(one.touching(someone.x + 0.3 * BL, someone.y)).toBe(true);
+    // Out on the bank, nobody.
+    expect(one.touching(100, 100)).toBe(false);
+  });
+
+  it('crowded: more than 8 within reach, held 2 s after it drops', () => {
+    const crowding = new Crowding(FARM.pond.crowded);
+    expect(crowding.step(0.1, 8)).toBe(false);
+    expect(crowding.step(0.1, 9)).toBe(true);
+    expect(crowding.step(1.5, 6)).toBe(true);
+    expect(crowding.step(0.6, 6)).toBe(false);
+  });
+});
+
+describe('Hide on the liner (T155)', () => {
+  const t = FARM.pond.scrape;
+  /** Steps the scrape for a while; returns whether it came to its end. */
+  const hold = (scrape: Scrape, seconds: number, hide = true, may = true) => {
+    let ended = 0;
+    for (let time = 0; time < seconds; time += 1 / 30) {
+      if (scrape.step(1 / 30, hide, may)) ended += 1;
+    }
+    return ended;
+  };
+
+  it('scrapes twice and stops, and holding on does nothing more', () => {
+    const scrape = new Scrape(t);
+    expect(hold(scrape, 0.2)).toBe(0);
+    expect(scrape.scraping).toBe(true);
+    expect(hold(scrape, t.strokes * t.stroke)).toBe(1);
+    expect(scrape.scraping).toBe(false);
+    expect(hold(scrape, 3)).toBe(0);
+    expect(scrape.scraping).toBe(false);
+  });
+
+  it('scrapes twice again when Hide is let go and pressed again', () => {
+    const scrape = new Scrape(t);
+    hold(scrape, 2);
+    hold(scrape, 0.1, false);
+    expect(hold(scrape, 2)).toBe(1);
+  });
+
+  it('stops at once on moving off or letting go, with nothing found', () => {
+    const scrape = new Scrape(t);
+    hold(scrape, 0.3);
+    expect(hold(scrape, 2, true, false)).toBe(0);
+    expect(scrape.scraping).toBe(false);
+    const again = new Scrape(t);
+    hold(again, 0.3);
+    expect(hold(again, 0.1, false)).toBe(0);
+    expect(again.scraping).toBe(false);
+  });
+
+  it('dips the body through each stroke', () => {
+    const scrape = new Scrape(t);
+    hold(scrape, t.stroke / 2);
+    expect(scrape.stroke).toBeGreaterThan(0.3);
+    expect(scrape.stroke).toBeLessThan(0.7);
   });
 });

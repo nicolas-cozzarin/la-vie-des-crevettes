@@ -901,6 +901,157 @@ const pondNet: Painter = {
   },
 };
 
+/** Draws one painter's picture into a box of this one, for the journal's drawings. */
+function inset(
+  ctx: CanvasRenderingContext2D,
+  painter: Painter,
+  box: { x: number; y: number; w: number; h: number },
+): void {
+  ctx.save();
+  ctx.translate(box.x, box.y);
+  ctx.scale(box.w / painter.width, box.h / painter.height);
+  painter.paint(ctx, painter.width, painter.height);
+  ctx.restore();
+}
+
+/** The young in the tank, as the journal draws them: short strokes, greyed so they show on white. */
+const YOUNG = mix(SCUFF, hex('#7C8272'), 0.6);
+
+/**
+ * The tank, for the journal (T158): the whole round of it from above, the
+ * drain in the middle, hundreds of the young packed in, and the white lip
+ * of its wall.
+ */
+const placeTank: Painter = {
+  width: 512,
+  height: 512,
+  paint(ctx, size) {
+    const random = seededRandom(1581);
+    const centre = size / 2;
+    const r = size * 0.45;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(centre, centre, r, 0, TAU);
+    ctx.clip();
+    inset(ctx, tankFloor, { x: 0, y: 0, w: size, h: size });
+    const drain = size * 0.15;
+    inset(ctx, tankDrain, { x: centre - drain / 2, y: centre - drain / 2, w: drain, h: drain });
+    ctx.lineCap = 'round';
+    ctx.lineWidth = size * 0.005;
+    for (let index = 0; index < 460; index++) {
+      const angle = random() * TAU;
+      const away = Math.sqrt(random()) * r * 0.94;
+      if (away < drain * 0.6) continue;
+      const x = centre + Math.cos(angle) * away;
+      const y = centre + Math.sin(angle) * away;
+      const heading = random() * TAU;
+      const half = size * (0.006 + random() * 0.004);
+      ctx.strokeStyle = rgba(YOUNG, 0.35 + random() * 0.35);
+      ctx.beginPath();
+      ctx.moveTo(x - Math.cos(heading) * half, y - Math.sin(heading) * half);
+      ctx.lineTo(x + Math.cos(heading) * half, y + Math.sin(heading) * half);
+      ctx.stroke();
+    }
+    // Where the wall curves up out of the light.
+    const shade = ctx.createRadialGradient(centre, centre, r * 0.84, centre, centre, r);
+    shade.addColorStop(0, rgba(WALL_SHADE, 0));
+    shade.addColorStop(1, rgba(WALL_SHADE, 0.95));
+    ctx.fillStyle = shade;
+    ctx.fillRect(0, 0, size, size);
+    ctx.restore();
+    // The lip, and its outer edge.
+    ctx.strokeStyle = rgba(WALL, 1);
+    ctx.lineWidth = size * 0.04;
+    ctx.beginPath();
+    ctx.arc(centre, centre, r + size * 0.02, 0, TAU);
+    ctx.stroke();
+    ctx.strokeStyle = rgba(WALL_SHADE, 1);
+    ctx.lineWidth = size * 0.005;
+    ctx.beginPath();
+    ctx.arc(centre, centre, r + size * 0.04, 0, TAU);
+    ctx.stroke();
+  },
+};
+
+/**
+ * The pond, for the journal (T158): from above, a square of opaque green
+ * inside its black banks, a paddle wheel in the middle of each side turning
+ * the water round, and the gate through the lower bank a third of the way
+ * along, as in the area.
+ */
+const placePond: Painter = {
+  width: 512,
+  height: 512,
+  paint(ctx, size) {
+    const random = seededRandom(1582);
+    const bank = size * 0.09;
+    const inner = size - bank * 2;
+    // The banks, black plastic, creased where its sheets meet.
+    ctx.fillStyle = rgba(LINER, 1);
+    ctx.fillRect(0, 0, size, size);
+    ctx.lineWidth = size * 0.004;
+    for (let along = bank; along <= size - bank; along += inner / 6) {
+      ctx.strokeStyle = rgba(LINER_SHEEN, 0.5 + random() * 0.3);
+      for (const [x0, y0, x1, y1] of [
+        [along, 0, along, bank],
+        [along, size, along, size - bank],
+        [0, along, bank, along],
+        [size, along, size - bank, along],
+      ] as const) {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.stroke();
+      }
+    }
+    ctx.strokeStyle = rgba(SEAM, 1);
+    ctx.strokeRect(bank, bank, inner, inner);
+    // The water: opaque, a little lighter where the wheels stir it.
+    ctx.fillStyle = rgba(POND_GREEN, 1);
+    ctx.fillRect(bank, bank, inner, inner);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(bank, bank, inner, inner);
+    ctx.clip();
+    glow(ctx, size / 2, size / 2, inner * 0.3, mix(POND_GREEN, SLUDGE, 0.5), 0.45);
+    // The wheels drive the water round clockwise: right along the top, down the right side.
+    const wheel = { w: inner * 0.26, h: inner * 0.26 * (pondWheel.height / pondWheel.width) };
+    for (const [x, y, turn] of [
+      [size / 2, bank + wheel.h * 0.6, 0],
+      [size - bank - wheel.h * 0.6, size / 2, Math.PI / 2],
+      [size / 2, size - bank - wheel.h * 0.6, Math.PI],
+      [bank + wheel.h * 0.6, size / 2, -Math.PI / 2],
+    ] as const) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(turn);
+      inset(ctx, pondWheel, { x: -wheel.w / 2, y: -wheel.h / 2, w: wheel.w, h: wheel.h });
+      ctx.restore();
+    }
+    ctx.restore();
+    // The gate through the lower bank.
+    const gate = { x: size / 3, w: inner * 0.05 };
+    ctx.fillStyle = rgba(GATE_CONCRETE, 1);
+    ctx.fillRect(gate.x - gate.w, size - bank, gate.w * 2, bank);
+    ctx.fillStyle = rgba(mix(POND_GREEN, CHANNEL_WATER, 0.5), 1);
+    ctx.fillRect(gate.x - gate.w / 2, size - bank, gate.w, bank);
+    ctx.fillStyle = rgba(WOOD, 1);
+    ctx.fillRect(gate.x - gate.w / 2, size - bank * 0.55, gate.w, bank * 0.12);
+  },
+};
+
+/** The gate, for the journal (T158): its passage, the screen across its mouth and the boards beyond, all in one. */
+const placeGate: Painter = {
+  width: GATE.width,
+  height: GATE.height,
+  paint(ctx, width, height) {
+    const whole = { x: 0, y: 0, w: width, h: height };
+    inset(ctx, pondGate, whole);
+    inset(ctx, pondBoards, whole);
+    inset(ctx, pondScreen, whole);
+  },
+};
+
 export const farmPainters: Record<string, Painter> = {
   'farm.tank.floor': tankFloor,
   'farm.tank.rim': tankRim,
@@ -916,4 +1067,7 @@ export const farmPainters: Record<string, Painter> = {
   'farm.pond.boards': pondBoards,
   'farm.pond.screen': pondScreen,
   'farm.pond.net': pondNet,
+  'farm.place.tank': placeTank,
+  'farm.place.pond': placePond,
+  'farm.place.gate': placeGate,
 };

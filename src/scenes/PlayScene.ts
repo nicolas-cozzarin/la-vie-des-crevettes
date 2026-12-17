@@ -90,6 +90,7 @@ import {
   SAVE,
   SEA,
   SENSE,
+  SOUND,
   SLEEP,
   SPAWN,
   STING,
@@ -110,7 +111,7 @@ import { AudioDirector } from '../systems/AudioDirector';
 import { DayNight } from '../systems/DayNight';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Rim } from '../systems/Rim';
-import { keepLife } from '../systems/keep';
+import { keepLife, keepOtherLife } from '../systems/keep';
 import { Molting } from '../systems/Molting';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
@@ -625,6 +626,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       hud: () => this.hud,
       walkSpeed: MOTION.walkSpeed * this.bodyLengthPx,
       favourite: () => this.favourite,
+      music: !farmPlace(this.areaId),
     });
 
     // What the journal counts. Explore mode counts too, in a life of its own that is never kept.
@@ -641,6 +643,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.notes = new FieldNotes(this.keeper, this.life, this.areaId);
     this.notesIn = 0;
     if (this.discovery.add(`place.${this.areaId}`)) this.found(`place.${this.areaId}`);
+    this.keepOtherLife();
     this.restSaver = new RestSaver(SAVE);
     if (this.resume) {
       // The body keeps the size of its molts, and the view with it.
@@ -1067,6 +1070,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.farm?.draw(frame, this.motion);
     this.stepLastNight(frame);
     this.gate?.draw(frame, this.lastNight?.pull ?? 0);
+    if (this.lastNight) {
+      const pull = this.lastNight.pull / FARM.pond.last.drain.pull.to;
+      this.audio.rush(pull > 0 ? Math.pow(pull, SOUND.farm.drainCurve) : 0);
+    }
     this.scrapeLiner(frame, locked, own);
     this.showScent(frame);
     this.tellStory(frame);
@@ -2009,6 +2016,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       switch (event) {
         case 'dark': {
           this.bringToGate(gate);
+          if (this.discovery.add('place.gate')) this.found('place.gate');
+          this.keepOtherLife();
           const camera = this.cameras.main;
           camera.resetFX();
           camera.fadeIn((FARM.pond.last.cut / 2) * 1000, 0, 0, 0);
@@ -2225,6 +2234,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     if (this.life.cards.has(card)) return;
     this.life.cards.add(card);
     this.narrator?.fact(card);
+    this.keepOtherLife();
+  }
+
+  /** The other life's cards and places are added to the save as they come, unless exploring (T158). */
+  private keepOtherLife(): void {
+    if (farmPlace(this.areaId) && !this.explore) keepOtherLife(app.store, this.life);
   }
 
   /** The water carries the shrimp where a current runs, unless it holds on under cover (T110). */
@@ -2546,7 +2561,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     camera.fadeOut(FARM.white.fade * 1000, 255, 255, 255);
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
       this.white = true;
-      this.audio.hush();
+      this.audio.silence();
       this.hud = null;
       this.scene.stop('Hud');
       this.time.delayedCall(FARM.white.silence * 1000, () => {

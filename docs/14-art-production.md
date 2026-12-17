@@ -419,6 +419,9 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `farm.pond.screen` | 640 by 660 | Built (T157). Clear but for the screen across the mouth at 26 to 56 down: a dark frame, a fine mesh, film and silt caught on it. Drawn over the wild shrimp that come up to it; lifted out as the gate opens |
 | `farm.pond.net` | 512 | Built (T157). The bag net's mesh as a shadow on the clay: a soft grid, its lines bowed where it sags, fading out toward the edges. Shown in the gate's passage once it is open, 3.2 BL across |
 | `farm.pond.murk` | 512 by 288 | Built (T152). Opaque green `#3F5228`, clear only within about 3 BL of the centre. The pond's `light.murk`, drawn as the lagoon's murk is |
+| `farm.place.tank` | 512 | Built (T158). The journal's picture of the tank: its whole round from above, `farm.tank.floor` inside the wall, the drain (`farm.tank.drain`) in the middle, about 450 of the young as short grey strokes, the shade where the wall curves up, and the white lip round it |
+| `farm.place.pond` | 512 | Built (T158). The journal's picture of the pond: from above, a square of opaque green inside black banks creased at the seams, a paddle wheel (`farm.pond.wheel`) in the middle of each side turned with the current, clockwise, and the gate through the lower bank a third of the way along. The bag's picture is `farm.bag` |
+| `farm.place.gate` | 640 by 660 | Built (T158). The journal's picture of the gate: `farm.pond.gate`, `.boards` and `.screen` in one |
 | `fx.mesh` | 256, tile | To paint. The shadow of a net's mesh, soft |
 | `fx.surface` | 1024, tile | To paint. The underside of the surface coming close: bright creases, moving |
 

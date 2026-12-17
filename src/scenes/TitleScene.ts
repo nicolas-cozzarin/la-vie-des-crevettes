@@ -21,6 +21,8 @@ export class TitleScene extends Phaser.Scene {
   }
 
   create(): void {
+    // The title is quiet: a bed left playing by the place just left stops here.
+    app.sound.setArea(null, null);
     this.leaving = false;
     this.cameras.main.setBackgroundColor(COLORS.deepTeal);
     document.title = t('title.name');

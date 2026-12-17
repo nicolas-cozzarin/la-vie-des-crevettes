@@ -12,6 +12,14 @@ export interface DiscoveryEntry {
   image: string | null;
 }
 
+/** The places of the other life: the only discoveries it keeps (doc 12; T158). */
+export const OTHER_LIFE_PLACES: readonly string[] = [
+  'place.tank',
+  'place.bag',
+  'place.pond',
+  'place.gate',
+];
+
 export const DISCOVERY_GROUPS: readonly DiscoveryGroup[] = [
   'foods',
   'places',
@@ -36,11 +44,11 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'place.shadow', group: 'places', image: 'shadow.hull' },
   { id: 'place.openSea', group: 'places', image: null },
   { id: 'place.deep', group: 'places', image: null },
-  // The other life's four places (T52), drawings with no words in part 7 of release 1.1.
-  { id: 'place.tank', group: 'places', image: null },
-  { id: 'place.bag', group: 'places', image: null },
-  { id: 'place.pond', group: 'places', image: null },
-  { id: 'place.gate', group: 'places', image: null },
+  // The other life's four places (T52), drawings with no words (T158).
+  { id: 'place.tank', group: 'places', image: 'farm.place.tank' },
+  { id: 'place.bag', group: 'places', image: 'farm.bag' },
+  { id: 'place.pond', group: 'places', image: 'farm.place.pond' },
+  { id: 'place.gate', group: 'places', image: 'farm.place.gate' },
   { id: 'creature.shrimp', group: 'creatures', image: 'larva.late' },
   { id: 'drift.copepod', group: 'creatures', image: 'drift.copepod' },
   { id: 'drift.bell', group: 'creatures', image: 'drift.bell' },

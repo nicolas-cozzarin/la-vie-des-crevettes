@@ -1361,12 +1361,53 @@ export const SOUND = {
     ],
     octave: 0.4,
   },
+  /**
+   * The other life's beds, made by code (doc 18, level 4, "Sound"; T158;
+   * `src/core/audio/farmBeds.ts`): the tank's pump and air, the bag's muffled
+   * slosh, the pond's wheels through the water and its pump, and the rush at
+   * the gate, which grows with the draining's pull (`drainLevel` of it, raised
+   * to `drainCurve`, so it is heard from the start).
+   */
+  farm: {
+    tank: {
+      length: 8,
+      hum: { hz: 100, levels: [0.07, 0.05, 0.03, 0.015], wobble: 2, depth: 0.15 },
+      air: { low: 1500, high: 6000, level: 0.16 },
+      bubbles: {
+        rate: 14,
+        hz: [500, 1600] as [number, number],
+        level: [0.04, 0.12] as [number, number],
+        decay: [0.01, 0.035] as [number, number],
+      },
+    },
+    bag: {
+      length: 6,
+      water: { low: 60, high: 400, level: 0.4 },
+      sways: 3,
+      slosh: { low: 150, high: 900, level: 0.5, seconds: 0.35 },
+    },
+    pond: {
+      length: 8,
+      churn: { low: 200, high: 1100, level: 0.45 },
+      paddles: 20,
+      depth: 0.5,
+      hum: { hz: 60, levels: [0.04, 0.05, 0.02], wobble: 1, depth: 0.1 },
+    },
+    drain: {
+      length: 6,
+      rush: { low: 300, high: 3500, level: 0.5 },
+      roar: { low: 40, high: 250, level: 0.35 },
+      gusts: 3,
+      depth: 0.35,
+    },
+    drainCurve: 0.5,
+  },
 };
 
 /**
  * The other life (doc 18, level 4; release 1.1). `open`: the title offers it
- * once a life has ended in spawning; false until every part is built, and
- * meanwhile it opens only with `?explore=tank`, `bag` or `pond`.
+ * once a life has ended in spawning; true since every part is built (T158).
+ * `?explore=tank`, `bag` or `pond` open a part alone.
  *
  * The tank (T152): `length` seconds, then the bag. A round white room
  * `radius` pixels across from its middle, smaller than a real tank of 4 m so
@@ -1397,7 +1438,7 @@ export const SOUND = {
  * back in the bag, and to go light as the bag opens.
  */
 export const FARM = {
-  open: false,
+  open: true,
   tank: {
     length: 120,
     radius: 2400,

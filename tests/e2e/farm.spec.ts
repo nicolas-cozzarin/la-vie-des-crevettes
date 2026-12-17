@@ -244,4 +244,97 @@ test.describe('the other life', () => {
     expect(progress?.line).toBeNull();
     expect(errors).toEqual([]);
   });
+
+  test('offered on the title once a life has spawned, heard, and keeping only its cards and places (T158)', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    const SAVE = {
+      v: 1,
+      generation: 2,
+      area: 'lagoon',
+      stage: 'juvenile',
+      at: { x: 2400, y: 2600 },
+      stepsDone: ['s0.motes'],
+      bonds: {},
+      discoveries: ['place.drift', 'place.lagoon'],
+      challenges: {},
+      achievements: ['landfall'],
+      stats: { generation: 2 },
+      playSeconds: 900,
+      pinned: null,
+      moodsNamed: [],
+      promptsShown: {},
+      cardsUnlocked: ['toLight'],
+      narrated: [],
+      placesSeen: ['drift', 'mangrove', 'lagoon'],
+      molts: 1,
+      hunger: 0.3,
+      favourite: null,
+      journalSeen: [],
+    };
+    type Saved = typeof SAVE;
+    const kept = () =>
+      page.evaluate(() => JSON.parse(localStorage.getItem('lvdc.save.v1') ?? 'null') as Saved);
+    await page.goto('./?debug');
+    await waitForScene(page, 'Title');
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), SAVE);
+    await page.reload();
+    await waitForScene(page, 'Title');
+
+    // Continue, New life, Another life.
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await waitForScene(page, 'Tank');
+    // The tank is kept among the places at once, and its bed is heard: made by code, no music.
+    await page.waitForFunction(() =>
+      JSON.parse(localStorage.getItem('lvdc.save.v1') ?? '{}').discoveries?.includes('place.tank'),
+    );
+    await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.tank', null, {
+      timeout: 10_000,
+    });
+    expect((await page.evaluate(() => window.__lvdc?.audio()))?.music).toBeNull();
+
+    await page.keyboard.press('F7');
+    await waitForScene(page, 'Bag');
+    await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.bag', null, {
+      timeout: 10_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.farm()?.cards.includes('tankToPond'), null, {
+      timeout: 120_000,
+    });
+    // The bag's card is kept as it comes.
+    await page.waitForFunction(() =>
+      JSON.parse(localStorage.getItem('lvdc.save.v1') ?? '{}').cardsUnlocked?.includes(
+        'tankToPond',
+      ),
+    );
+
+    await page.keyboard.press('F7');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'pond', null, {
+      timeout: 30_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.pond', null, {
+      timeout: 10_000,
+    });
+
+    // Only its cards and its places went into the save: the life kept is the same.
+    const after = await kept();
+    expect(after.cardsUnlocked).toEqual(['toLight', 'tankToPond']);
+    expect(after.discoveries).toEqual([
+      'place.drift',
+      'place.lagoon',
+      'place.tank',
+      'place.bag',
+      'place.pond',
+    ]);
+    expect({ ...after, cardsUnlocked: [], discoveries: [] }).toEqual({
+      ...SAVE,
+      cardsUnlocked: [],
+      discoveries: [],
+    });
+    expect(errors).toEqual([]);
+  });
 });

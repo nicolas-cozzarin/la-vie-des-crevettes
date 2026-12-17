@@ -98,7 +98,7 @@ import {
   WEIGH,
 } from '../data/tuning';
 import { debugState } from '../debug';
-import { PartClock } from '../core/farm/farmLife';
+import { PondNights, type PondMoment } from '../core/farm/pondNights';
 import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
@@ -340,8 +340,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private leaving = false;
   /** The place to go to next, so the next place starts with its own hunger. */
   private leavingTo: PlayableArea | null = null;
-  /** The other life's pond: how long it lasts, before the cut to white (doc 18, level 4). */
-  private farmClock: PartClock | null = null;
+  /** The other life's pond: its days and nights, and what each brings (doc 18, level 4; T156). */
+  private nights: PondNights | null = null;
   /** The picture has gone white at its end: nothing more moves or sounds. */
   private white = false;
   /** The sand over the shrimp when it digs in, where the bed is sand. */
@@ -456,8 +456,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.dayNight = null;
     if (area.dayCycle) {
       const phase: DayPhase = (this.explore ? exploreTime() : null) ?? 'day';
-      this.day = new DayCycle(DAY, { phase, into: 0 });
-      this.dayNight = new DayNight(this, area, this.loaded.bodyLengthPx, this.light);
+      // The other life's pond has days of its own, shorter, and no glowing plankton (T156).
+      const pond = farmPlace(this.areaId);
+      this.day = new DayCycle(pond ? { ...DAY, length: FARM.pond.day } : DAY, { phase, into: 0 });
+      this.dayNight = new DayNight(this, area, this.loaded.bodyLengthPx, this.light, {
+        plankton: !pond,
+      });
     }
     this.leaving = false;
     this.leavingTo = null;
@@ -549,7 +553,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     const camera = this.cameras.main;
     // The other life's pond has no story, as explore mode has none (doc 18, level 4).
     const place = this.explore ? null : storyArea(this.areaId);
-    this.farmClock = farmPlace(this.areaId) ? new PartClock(FARM.pond.length) : null;
+    this.nights = farmPlace(this.areaId) ? new PondNights(FARM.pond.nights) : null;
     this.white = false;
     const story = place !== null;
     const life = this.life;
@@ -718,6 +722,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
             ...this.farm.shown,
             scraping: this.farm.scrape.scraping,
             cards: [...this.life.cards],
+            day: this.nights?.day ?? 0,
+            thin: this.thin.length > 0,
+            follower: this.farm.followerAway,
+            soft: this.molting.molt.stage === 'soft',
           }
         : null,
       pond: this.pond
@@ -1071,7 +1079,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.follow(frame);
     this.hud?.track(frame, own.x !== 0 || own.y !== 0, darted && !locked);
     this.keep(frame, own, locked);
-    if (this.farmClock?.step(frame)) this.endFarm();
   }
 
   /**
@@ -1428,7 +1435,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
    */
   private stepThinWater(): void {
     const day = this.day;
-    this.thin = day ? thinPlaces(this.area.thinWater ?? [], day.phase, day.along) : [];
+    // In the other life's pond the water thins everywhere at once (T156).
+    const nights = this.nights;
+    if (nights) {
+      const { w, h } = this.area.size;
+      this.thin = day && nights.thin(day.phase, day.along) ? [{ x: 0, y: 0, w, h }] : [];
+    } else {
+      this.thin = day ? thinPlaces(this.area.thinWater ?? [], day.phase, day.along) : [];
+    }
     this.shoal.thin = this.thin;
     const now = inThin(this.thin, this.motion.x, this.motion.y);
     if (this.breathless && !now && this.thin.length > 0) {
@@ -1511,7 +1525,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   /** One step of the molt: its phases, and the body backing out of the old shell. */
   private stepMolt(dt: number): void {
-    const { events, back } = this.molting.step(dt, this.activity.tucked, this.motion);
+    const { events, back } = this.molting.step(dt, this.moltSheltered(), this.motion);
     if (back > 0) {
       const heading = this.motion.heading;
       const after = this.mover(
@@ -1532,6 +1546,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       const ratio = (by[molts + 1] ?? by[by.length - 1] ?? 1) / (by[molts] ?? 1);
       this.viewScale = this.viewFrom * (1 + (ratio - 1) * hardening);
     }
+  }
+
+  /**
+   * Whether the molt may begin now. In the wild it waits until the shrimp is
+   * tucked in under cover. The farm pond has none (T156): still on the liner
+   * will do, and after a while the body cannot wait and it begins where it is.
+   */
+  private moltSheltered(): boolean {
+    if (!this.farm) return this.activity.tucked;
+    return this.motion.mode === 'rest' || this.molting.molt.time >= FARM.pond.moltWait;
   }
 
   /**
@@ -1903,16 +1927,35 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         this.activity.wake();
         this.restingToDusk = false;
       }
+      for (const moment of this.nights?.begin(one) ?? []) this.pondMoment(moment);
+    }
+  }
+
+  /**
+   * What a night in the other life's pond brings as it begins (doc 18,
+   * level 4, "What happens in the pond, night by night"; T156).
+   */
+  private pondMoment(moment: PondMoment): void {
+    switch (moment) {
+      case 'howDense':
+        this.otherLifeMoment('pondDusk', 'howDense');
+        return;
+      case 'nightWater':
+        this.otherLifeMoment('pondThinDawn', 'nightWater');
+        return;
+      case 'molt':
+        this.answerMolt(this.molting.signal());
+        return;
+      case 'lastNight':
+        // Until the draining is built (part 6), the last night ends the pond.
+        this.endFarm();
+        return;
     }
   }
 
   /** The debug key: the next phase of the day at once. */
   private nextTime(): void {
     const day = this.day;
-    if (!day && this.farmClock && !this.farmClock.over) {
-      this.farmClock.step(this.farmClock.length);
-      this.endFarm();
-    }
     if (!day) return;
     const phase = day.skipTo(nextPhase(day.phase));
     if (phase) this.answerDay([phase]);
@@ -2030,14 +2073,20 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     });
   }
 
-  /** The water carries the shrimp where a current runs, unless it holds on under cover (T110). */
   /**
    * The farm pond's strangers on one step (T155): one that walks into the
    * shrimp startles it, harmlessly; a tail flip that meets one stops at
-   * half its length.
+   * half its length. At night they move more; in thin water they rise and
+   * drift to the banks; while the shrimp is soft they walk into it (T156).
    */
   private stepFarm(dt: number): void {
     if (!this.farm) return;
+    const phase = this.day?.phase;
+    this.farm.setState({
+      night: phase === 'dusk' || phase === 'night',
+      thin: this.thin.length > 0,
+      soft: this.molting.molt.stage === 'soft',
+    });
     const currents = this.area.currents ?? [];
     const { startle, met } = this.farm.step(dt, this.motion, (x, y) => {
       const water = currentAt(currents, x, y);
@@ -2064,17 +2113,21 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       this.activity.name === 'free' &&
       !this.activity.canHide(x, y, this.loaded.covers);
     if (!this.farm.scrape.step(frame, !locked && app.actions.isDown('hide'), may)) return;
-    this.life.stats.linerScraped = (this.life.stats.linerScraped ?? 0) + 1;
-    this.otherLifeCard('noSand');
+    this.otherLifeMoment('linerScraped', 'noSand');
   }
 
-  /** A card of the other life comes: kept in the life, and its fact said (D48, T154). */
-  private otherLifeCard(id: string): void {
-    if (this.life.cards.has(id)) return;
-    this.life.cards.add(id);
-    this.narrator?.fact(id);
+  /**
+   * A moment of the other life that has a card (D48, T154): counted in the
+   * life, and the first time the card is kept and its fact said.
+   */
+  private otherLifeMoment(stat: string, card: string): void {
+    this.life.stats[stat] = (this.life.stats[stat] ?? 0) + 1;
+    if (this.life.cards.has(card)) return;
+    this.life.cards.add(card);
+    this.narrator?.fact(card);
   }
 
+  /** The water carries the shrimp where a current runs, unless it holds on under cover (T110). */
   private drift(dt: number): void {
     const water = currentAt(this.area.currents ?? [], this.motion.x, this.motion.y);
     if (water.vx === 0 && water.vy === 0) return;

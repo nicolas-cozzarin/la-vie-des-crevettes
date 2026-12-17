@@ -98,6 +98,8 @@ export const pond: AreaDef = {
   // Near the bank where the bag was floated and let go.
   spawn: { x: 2000, y: 6200, heading: 0 },
   light: { murk: 'farm.pond.murk' },
+  // Four days and nights of its own length (doc 18, level 4; T156).
+  dayCycle: true,
   obstacles: [],
   walls: [
     { image: 'farm.pond.bank', side: 'top', from: 0, to: SIZE, depth: BANK },

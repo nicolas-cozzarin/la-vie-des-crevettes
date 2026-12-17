@@ -446,7 +446,9 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.oneEye` | In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner. | Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite. |
 | `fact.pondWater` | On farms, disease, water short of oxygen and crowding are among what weighs most on shrimp. | En élevage, maladies, manque d'oxygène et entassement sont parmi ce qui pèse le plus sur les crevettes. |
 | `fact.tankToPond` | Young shrimp leave the hatchery about three weeks after hatching, in bags of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion, dans des sacs d'eau refroidie. |
+| `fact.howDense` | On farms, from about 4 to more than 300 young shrimp go in each square metre. | En élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
 | `fact.noSand` | Many farm ponds are lined with plastic or concrete. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton. Beaucoup n'ont aucun abri. |
+| `fact.nightWater` | In farm ponds, the water often runs short of oxygen at night. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit. |
 
 ## Journal cards
 
@@ -532,8 +534,12 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.pondWater.text` | On shrimp farms, what most affects the animals is disease, the oxygen and ammonia in the water, how many share a pond, handling, transport, and the way they are killed. | Dans les élevages de crevettes, ce qui affecte le plus les animaux : les maladies, l'oxygène et l'ammoniac dans l'eau, le nombre de crevettes par bassin, les manipulations, le transport, et la façon dont on les tue. |
 | `card.tankToPond.name` | From the tank to the pond | De la cuve au bassin |
 | `card.tankToPond.text` | Young shrimp leave the hatchery about three weeks after hatching. They travel to the pond in plastic bags or tanks of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion. Elles voyagent jusqu'au bassin dans des sacs en plastique ou des cuves d'eau refroidie. |
+| `card.howDense.name` | How many to a square metre | Combien au mètre carré |
+| `card.howDense.text` | Depending on the farm, from about 4 to more than 300 young shrimp are put in each square metre. | Selon l'élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
 | `card.noSand.name` | Nowhere to dig | Nulle part où s'enfouir |
 | `card.noSand.text` | Many farm ponds are lined with plastic or concrete, where a shrimp probably cannot burrow. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton, où une crevette ne peut sans doute pas s'enfouir. Beaucoup n'ont aucun abri. |
+| `card.nightWater.name` | Night water | L'eau de la nuit |
+| `card.nightWater.text` | In farm ponds the water often runs short of oxygen at night, when the algae have no light. Shrimp short of oxygen rise toward the surface. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit, quand les algues n'ont plus de lumière. Les crevettes qui en manquent montent vers la surface. |
 
 ### Questions in pencil
 
@@ -572,7 +578,9 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.oneEye.question` | What is done to breeding females in hatcheries? | Que fait-on aux femelles reproductrices dans les écloseries ? |
 | `card.pondWater.question` | What weighs most on a farmed shrimp? | Qu'est-ce qui pèse le plus sur une crevette d'élevage ? |
 | `card.tankToPond.question` | How do young shrimp reach a farm pond? | Comment les jeunes crevettes arrivent-elles au bassin d'élevage ? |
+| `card.howDense.question` | How many shrimp are put in a farm pond? | Combien de crevettes met-on dans un bassin d'élevage ? |
 | `card.noSand.question` | Can a shrimp burrow in a farm pond? | Une crevette peut-elle s'enfouir dans un bassin d'élevage ? |
+| `card.nightWater.question` | What happens to pond water at night? | Que devient l'eau d'un bassin la nuit ? |
 
 ### Your body, and What shrimp do
 

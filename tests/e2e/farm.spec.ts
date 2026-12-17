@@ -96,7 +96,61 @@ test.describe('the other life', () => {
     // The bag's card goes on with the life into the pond.
     expect(pond?.farm?.cards).toContain('tankToPond');
 
-    // F7 ends the pond while it has no day: white, a silence, then the title.
+    // Four days and nights (T156). F7 moves the pond's day on a phase at a time.
+    const when = () =>
+      page.evaluate(() => {
+        const phase = window.__lvdc?.day?.()?.phase ?? null;
+        return `${window.__lvdc?.player()?.farm?.day ?? 0}:${phase}`;
+      });
+    const next = async () => {
+      const before = await when();
+      await page.keyboard.press('F7');
+      await page.waitForFunction(
+        (was) =>
+          `${window.__lvdc?.player()?.farm?.day ?? 0}:${window.__lvdc?.day?.()?.phase ?? null}` !==
+          was,
+        before,
+        { timeout: 10_000 },
+      );
+      return when();
+    };
+    expect(await when()).toBe('1:day');
+    // The first dusk: how many to a square metre, said.
+    expect(await next()).toBe('1:dusk');
+    expect((await page.evaluate(() => window.__lvdc?.player()?.farm?.cards)) ?? []).toContain(
+      'howDense',
+    );
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'fact.howDense', null, {
+      timeout: 15_000,
+    });
+    for (const want of ['1:night', '1:dawn', '2:day', '2:dusk', '2:night']) {
+      expect(await next()).toBe(want);
+    }
+    // The second dawn, after the water thinned all over the pond: why.
+    expect(await next()).toBe('2:dawn');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.thin === true, null, {
+      timeout: 10_000,
+    });
+    expect((await page.evaluate(() => window.__lvdc?.player()?.farm))?.cards).toContain(
+      'nightWater',
+    );
+    await page.waitForFunction(
+      () => window.__lvdc?.feelings()?.conditions.includes('breathless') === true,
+      null,
+      { timeout: 10_000 },
+    );
+    expect(await next()).toBe('3:day');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.thin === false, null, {
+      timeout: 10_000,
+    });
+    // As the third night falls, the shell is too small.
+    expect(await next()).toBe('3:dusk');
+    expect(await page.evaluate(() => window.__lvdc?.player()?.molt)).not.toBe('none');
+    for (const want of ['3:night', '3:dawn', '4:day', '4:dusk']) {
+      expect(await next()).toBe(want);
+    }
+
+    // The last night ends the pond: white, a silence, then the title.
     await page.keyboard.press('F7');
     await page.waitForFunction(() => !window.__lvdc?.scenes().includes('Hud'), null, {
       timeout: 30_000,

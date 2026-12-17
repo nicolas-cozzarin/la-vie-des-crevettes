@@ -219,6 +219,8 @@ Company moves toward the target with a time of 2 s when rising and 20 s when fal
 
 In the farm pond (doc 18, "Feelings in the pond life"; T155), comfort's target goes no higher than 0.25, whatever else holds, and hunger rises no higher than 0.3, starting at 0.2: farmed shrimp are fed several times a day. Company counts every stranger within 4 BL, so it is full; none is ever known.
 
+Its days are 90 s (T156). From the second night the water thins over the whole pond, from a little past the middle of the night through dawn: `breathless` as in the lagoon, but there is no way out, so it ends only with the day and brings no relief. As the third night falls the molt is signalled. With no cover, the molt begins once the shrimp has been still for 2 s, or where it is 8 s after the signal. While it is soft, strangers walk into it now and then, each bump a startle, which the soft body feels twice as hard (`softFactor`).
+
 ### Wary
 
 After a bad moment the shrimp is not calm again at once. This is the game's version of what was observed in crayfish (FOSSAT2014, read at second hand).

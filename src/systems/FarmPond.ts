@@ -63,6 +63,10 @@ export class FarmPond {
   /** On the last step: crowded, and how many were within reach. */
   crowded = false;
   close = 0;
+  /** The water is thin now (T156). */
+  private thin = false;
+  /** Where the shrimp was on the last step. */
+  private last: { x: number; y: number } | null = null;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -119,6 +123,7 @@ export class FarmPond {
     carry: (x: number, y: number) => { x: number; y: number },
   ): { startle: boolean; met: boolean } {
     this.sinceBump += dt;
+    this.last = { x: player.x, y: player.y };
     this.crowd.around(player.x, player.y);
     const { bumped, met } = this.crowd.step(dt, player, carry);
     const p = FARM.pond;
@@ -132,6 +137,25 @@ export class FarmPond {
       }
     }
     return { startle, met };
+  }
+
+  /**
+   * The time of day and the shrimp's state, as the strangers answer them
+   * (T156): at night they move more, in thin water they rise and drift to
+   * the banks, and while the shrimp is soft they walk into it.
+   */
+  setState(state: { night: boolean; thin: boolean; soft: boolean }): void {
+    this.crowd.setNight(state.night);
+    this.crowd.setThin(state.thin);
+    this.crowd.setSoft(state.soft);
+    this.thin = state.thin;
+  }
+
+  /** For the debug snapshot: how far off the one that stays near is, in BL, or null. */
+  get followerAway(): number | null {
+    const one = this.crowd.near1;
+    if (!one || !this.last) return null;
+    return Math.hypot(one.x - this.last.x, one.y - this.last.y) / this.bl;
   }
 
   /** The strangers near enough to greet, for Greet. */
@@ -193,16 +217,18 @@ export class FarmPond {
           x: who.x,
           y: who.y,
           heading: who.heading,
-          mode: who.walking ? 'walk' : 'rest',
+          mode: who.swimming ? 'swim' : who.walking ? 'walk' : 'rest',
           vx: who.vx,
           vy: who.vy,
-          height: 0,
+          height: who.swimming ? 1 : 0,
         },
         {
           expression: withConditions(STILL_FEEL, () => false),
           afraid: false,
           target: null,
           startled: this.flinch.has(who.id),
+          // In thin water their sides flutter too (doc 18, `thinWater`).
+          breathless: this.thin,
         },
       );
     }

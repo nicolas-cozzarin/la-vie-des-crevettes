@@ -86,6 +86,11 @@ export interface PlayerSnapshot {
     shapes: number;
     scraping: boolean;
     cards: string[];
+    /** The pond's day, from 1; the water thin now; the one that stays near, BL off; soft after the molt (T156). */
+    day: number;
+    thin: boolean;
+    follower: number | null;
+    soft: boolean;
   } | null;
 }
 

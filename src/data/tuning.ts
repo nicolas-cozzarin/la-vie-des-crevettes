@@ -1389,8 +1389,8 @@ export const SOUND = {
  * plastic's dimming. `crowd`: the others pressed close, as `Crowd` takes
  * them, slow in the cold.
  *
- * The pond: `length` seconds in all, four days and nights and the draining
- * (doc 18, "Four parts"). Then `white`: the picture goes white over `fade`
+ * The pond: four days and nights (doc 18, "Four parts"), each `day` long,
+ * then the draining. Then `white`: the picture goes white over `fade`
  * seconds, `silence` seconds pass, and the title comes back (D39).
  *
  * `fade`: seconds for the view to go dark at the end of the tank and to come
@@ -1450,7 +1450,20 @@ export const FARM = {
    * T155). BL are the pond's own, 124 px.
    */
   pond: {
-    length: 450,
+    /** Seconds of each phase: a day and its night, 90 s in all (T156). */
+    day: { day: 36, dusk: 12, night: 28, dawn: 14 },
+    /**
+     * As `PondNights` takes them (T156): four nights, the last ends the pond;
+     * from the second, the water thins after this share of the night, through
+     * dawn; on the third the shell is too small.
+     */
+    nights: { nights: 4, thinFrom: 2, thinAt: 0.55, molt: 3 },
+    /**
+     * The molt has no shelter to wait for: it begins once the shrimp has been
+     * still for `MOLT.shelter` seconds, or wherever it is this many seconds
+     * after the signal.
+     */
+    moltWait: 8,
     /** The strangers, made round the view (`PondCrowd`). */
     crowd: {
       spacing: 1.2,
@@ -1465,10 +1478,16 @@ export const FARM = {
       keep: 0.62,
       touch: 0.58,
       turn: 3,
+      /** In thin water: up off the liner, toward the nearest bank at `drift` BL a second, `reach` BL at most, `bank` BL short of it. */
+      thin: { drift: 0.25, reach: 2, bank: 1.5 },
+      /** While the shrimp is soft: every so many seconds, the nearest at rest within `reach` BL walks into it. */
+      soft: { every: 8, reach: 3 },
+      /** The one that stays near: back at `speed` BL a second when further than `far`; `away` BL off while the shrimp is soft. */
+      follow: { far: 2.5, speed: 1.4, away: 2.5 },
     },
     /** More than `more` within `within` BL is crowded; it holds `hold` seconds after. */
     crowded: { within: 2, more: 8, hold: 2 },
-    /** A stranger walking into the shrimp: this startle, and no more often than this. */
+    /** A stranger walking into the shrimp: this startle, and no more often than this. A fright bites harder while soft. */
     bump: { gain: 0.16, every: 5 },
     /** Comfort's target no higher, hunger no higher: farmed shrimp are fed often. */
     feelings: { comfort: 0.25, hunger: 0.3 },

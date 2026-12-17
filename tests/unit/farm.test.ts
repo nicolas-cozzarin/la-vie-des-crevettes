@@ -4,10 +4,13 @@ import { Crowd, scatterCrowd } from '../../src/core/farm/crowd';
 import { Drawdown } from '../../src/core/farm/drawdown';
 import { otherLifeOffered, PartClock, partAfter } from '../../src/core/farm/farmLife';
 import { Crowding, PondCrowd } from '../../src/core/farm/pondCrowd';
+import { PondNights, type PondMoment } from '../../src/core/farm/pondNights';
 import { Scrape } from '../../src/core/farm/scrape';
 import { tankMotes } from '../../src/core/farm/tankFood';
 import { TankMotion } from '../../src/core/farm/tankMotion';
 import { seededRandom } from '../../src/core/random';
+import { DAY_PHASES } from '../../src/core/world/dayCycle';
+import type { DayPhase } from '../../src/core/feelings/types';
 import { FARM } from '../../src/data/tuning';
 
 describe('the other life, its parts (release 1.1)', () => {
@@ -235,11 +238,13 @@ describe('the pond and its strangers (T155)', () => {
     const here = one.members.length;
     one.around(9000, 9000);
     expect(one.members.length).toBeGreaterThan(here * 0.8);
-    for (const stranger of one.members) {
+    // All but the one that stays near (T156), which is never let go.
+    for (const stranger of one.members.filter((each) => !each.follower)) {
       expect(Math.hypot(stranger.x - 9000, stranger.y - 9000) / BL).toBeLessThanOrEqual(
         FARM.pond.crowd.gone,
       );
     }
+    expect(one.members.filter((each) => each.follower)).toHaveLength(1);
   });
 
   it('makes the same stranger at the same place each time it comes back into view', () => {
@@ -346,5 +351,136 @@ describe('Hide on the liner (T155)', () => {
     hold(scrape, t.stroke / 2);
     expect(scrape.stroke).toBeGreaterThan(0.3);
     expect(scrape.stroke).toBeLessThan(0.7);
+  });
+});
+
+describe('four days and nights in the pond (T156)', () => {
+  const t = FARM.pond.nights;
+  /** Runs the phases in order from the first day, and what each brings. */
+  const live = () => {
+    const nights = new PondNights(t);
+    const seen: { day: number; phase: DayPhase; moment: PondMoment }[] = [];
+    let phase: DayPhase = 'day';
+    for (let step = 0; step < 4 * 4; step++) {
+      const at = DAY_PHASES.indexOf(phase);
+      phase = DAY_PHASES[(at + 1) % DAY_PHASES.length] ?? 'day';
+      for (const moment of nights.begin(phase)) seen.push({ day: nights.day, phase, moment });
+      if (seen.some((one) => one.moment === 'lastNight')) break;
+    }
+    return seen;
+  };
+
+  it('lasts about 90 s a day', () => {
+    const { day, dusk, night, dawn } = FARM.pond.day;
+    expect(day + dusk + night + dawn).toBe(90);
+  });
+
+  it('brings each night its moment, once, in order', () => {
+    expect(live()).toEqual([
+      { day: 1, phase: 'dusk', moment: 'howDense' },
+      { day: 2, phase: 'dawn', moment: 'nightWater' },
+      { day: 3, phase: 'dusk', moment: 'molt' },
+      { day: 4, phase: 'night', moment: 'lastNight' },
+    ]);
+  });
+
+  it('thins the water from the second night, at its end and through dawn, never by day', () => {
+    const nights = new PondNights(t);
+    expect(nights.thin('night', 0.9)).toBe(false);
+    for (const phase of ['dusk', 'night', 'dawn', 'day'] as const) nights.begin(phase);
+    expect(nights.day).toBe(2);
+    nights.begin('dusk');
+    nights.begin('night');
+    expect(nights.thin('night', t.thinAt - 0.05)).toBe(false);
+    expect(nights.thin('night', t.thinAt + 0.05)).toBe(true);
+    nights.begin('dawn');
+    expect(nights.thin('dawn', 0.5)).toBe(true);
+    nights.begin('day');
+    expect(nights.thin('day', 0.1)).toBe(false);
+    // Not on the last night, which ends the pond.
+    for (const phase of ['dusk', 'night', 'dawn', 'day', 'dusk', 'night'] as const) {
+      nights.begin(phase);
+    }
+    expect(nights.day).toBe(t.nights);
+    expect(nights.thin('night', 0.9)).toBe(false);
+  });
+});
+
+describe('the strangers by night, in thin water, and round a soft shrimp (T156)', () => {
+  const BL = 124;
+  const floor = { x: 560, y: 560, w: 10880, h: 10880 };
+  const still = () => ({ x: 0, y: 0 });
+  const run = (one: PondCrowd, at: { x: number; y: number }, seconds: number) => {
+    let bumped = 0;
+    for (let time = 0; time < seconds; time += 1 / 30) {
+      one.around(at.x, at.y);
+      if (one.step(1 / 30, at, still).bumped) bumped += 1;
+    }
+    return bumped;
+  };
+
+  it('in thin water they rise off the liner and drift toward the nearest bank', () => {
+    const one = new PondCrowd(FARM.pond.crowd, floor, BL, 7);
+    const at = { x: 2400, y: 6000 };
+    one.around(at.x, at.y);
+    const before = new Map(one.members.map((each) => [each.id, each.x]));
+    one.setThin(true);
+    run(one, at, 4);
+    const moved = one.members.filter((each) => {
+      const x = before.get(each.id);
+      return x !== undefined && x - each.x > 0.5 * BL;
+    });
+    // The left bank is nearest: most of them have gone that way, swimming.
+    expect(moved.length).toBeGreaterThan(one.members.length * 0.5);
+    expect(one.members.every((each) => each.swimming)).toBe(true);
+    // A little way only: the crowd shifts and hangs there, and the pond is no emptier.
+    run(one, at, 20);
+    for (const each of one.members) {
+      const x = before.get(each.id);
+      if (x !== undefined) expect((x - each.x) / BL).toBeLessThan(FARM.pond.crowd.thin.reach + 0.6);
+    }
+    expect(one.near(at.x, at.y, 2 * BL)).toBeGreaterThan(8);
+    one.setThin(false);
+    run(one, at, 1);
+    expect(one.members.some((each) => each.swimming)).toBe(false);
+  });
+
+  it('stops at the bank', () => {
+    const one = new PondCrowd(FARM.pond.crowd, floor, BL, 7);
+    const at = { x: floor.x + 0.5 * BL, y: 6000 };
+    one.setThin(true);
+    run(one, at, 3);
+    const near = one.members.filter((each) => each.x - floor.x < FARM.pond.crowd.thin.bank * BL);
+    for (const each of near) {
+      expect(Math.hypot(each.vx, each.vy)).toBeLessThan(FARM.pond.crowd.thin.drift * BL * 0.5);
+    }
+  });
+
+  it('one stays near, and catches up when the shrimp goes off', () => {
+    const one = new PondCrowd(FARM.pond.crowd, floor, BL, 7);
+    let at = { x: 6000, y: 4200 };
+    run(one, at, 1);
+    const follower = one.near1;
+    if (!follower) throw new Error('nobody stays near');
+    at = { x: 6000 + 8 * BL, y: 4200 };
+    run(one, at, 12);
+    expect(Math.hypot(follower.x - at.x, follower.y - at.y) / BL).toBeLessThanOrEqual(
+      FARM.pond.crowd.follow.far + 0.5,
+    );
+    expect(one.members).toContain(follower);
+  });
+
+  it('while the shrimp is soft, strangers walk into it, and the one that stays near keeps off', () => {
+    const one = new PondCrowd(FARM.pond.crowd, floor, BL, 7);
+    const at = { x: 6000, y: 4200 };
+    run(one, at, 2);
+    const calm = run(one, at, 20);
+    one.setSoft(true);
+    const soft = run(one, at, 20);
+    expect(soft).toBeGreaterThan(calm);
+    expect(soft).toBeGreaterThanOrEqual(3);
+    const follower = one.near1;
+    if (!follower) throw new Error('nobody stays near');
+    expect(Math.hypot(follower.x - at.x, follower.y - at.y) / BL).toBeGreaterThan(1.5);
   });
 });

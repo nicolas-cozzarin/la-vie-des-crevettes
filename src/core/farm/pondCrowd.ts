@@ -30,6 +30,21 @@ export interface PondCrowdTuning {
   touch: number;
   /** Radians a second the body turns toward its way. */
   turn: number;
+  /**
+   * In thin water (T156): everyone rises off the liner and drifts toward the
+   * nearest bank, `drift` BL a second, no further than `reach` BL from where
+   * it was as the water thinned, and stops `bank` BL short of the bank. So
+   * the crowd shifts and hangs there, and the pond is no emptier after.
+   */
+  thin: { drift: number; reach: number; bank: number };
+  /** While the shrimp is soft after its molt (T156): one near it walks into it every so many seconds. */
+  soft: { every: number; reach: number };
+  /**
+   * One stranger tends to stay near, night after night, with no name (doc 18,
+   * "Company"): it comes back when further than `far` BL, swimming this many
+   * BL a second, and keeps `away` BL off while the shrimp is soft.
+   */
+  follow: { far: number; speed: number; away: number };
 }
 
 /** One of them. */
@@ -48,6 +63,12 @@ export interface Stranger {
   /** Seconds left of the walk under way, or of the rest before the next. */
   wait: number;
   walking: boolean;
+  /** Off the liner, swimming: risen in thin water, or the one that stays near catching up. */
+  swimming: boolean;
+  /** The one that tends to stay near. */
+  follower: boolean;
+  /** Where it was as the water thinned, while it is thin. */
+  from: { x: number; y: number } | null;
 }
 
 /** Where they may be, in pixels: the pond's floor inside its banks. */
@@ -79,6 +100,10 @@ export class PondCrowd {
   private lastX = Number.NaN;
   private lastY = Number.NaN;
   private night = false;
+  private thin = false;
+  private soft = false;
+  private softIn = 0;
+  private follower: Stranger | null = null;
 
   constructor(
     private readonly tuning: PondCrowdTuning,
@@ -92,6 +117,22 @@ export class PondCrowd {
   /** By night they rest less and walk more (doc 18, "The pond": "At night they move"). */
   setNight(night: boolean): void {
     this.night = night;
+  }
+
+  /** The water is thin (doc 18, `thinWater`): everyone rises and drifts to the banks. */
+  setThin(thin: boolean): void {
+    this.thin = thin;
+  }
+
+  /** The shrimp is soft after its molt: strangers bump into it, and nobody stays close. */
+  setSoft(soft: boolean): void {
+    if (soft && !this.soft) this.softIn = this.tuning.soft.every / 2;
+    this.soft = soft;
+  }
+
+  /** The one that tends to stay near, once chosen. */
+  get near1(): Stranger | null {
+    return this.follower;
   }
 
   /**
@@ -108,7 +149,7 @@ export class PondCrowd {
     const gone = this.px(t.gone);
     for (let index = this.members.length - 1; index >= 0; index--) {
       const one = this.members[index];
-      if (!one || Math.hypot(one.x - x, one.y - y) <= gone) continue;
+      if (!one || one.follower || Math.hypot(one.x - x, one.y - y) <= gone) continue;
       this.members.splice(index, 1);
       this.byCell.delete(one.cell);
     }
@@ -132,6 +173,14 @@ export class PondCrowd {
         this.byCell.set(cell, one);
       }
     }
+    // The first time, the nearest becomes the one that tends to stay near.
+    if (!this.follower) {
+      const first = this.nearest(x, y, made, 1)[0];
+      if (first) {
+        first.follower = true;
+        this.follower = first;
+      }
+    }
   }
 
   /**
@@ -148,13 +197,20 @@ export class PondCrowd {
     const fade = Math.exp(-dt / t.drag);
     const touch = this.px(t.touch);
     let bumped = false;
+    this.sendAtSoft(dt, player);
     for (const one of this.members) {
       one.wait -= dt;
+      one.swimming = false;
       if (one.wait <= 0) {
         if (one.walking) this.rest(one);
         else this.walk(one, one.heading + (this.draw(one) * 2 - 1) * 1.4);
       }
-      if (!one.walking) {
+      if (this.thin) this.rise(one);
+      else {
+        one.from = null;
+        if (one.follower) this.stayNear(one, player);
+      }
+      if (!one.walking && !one.swimming) {
         one.vx *= fade;
         one.vy *= fade;
       }
@@ -218,6 +274,67 @@ export class PondCrowd {
     return this.members.find((one) => one.id === id) ?? null;
   }
 
+  /** In thin water: off the liner, toward the nearest bank, a little way, and there it hangs. */
+  private rise(one: Stranger): void {
+    const t = this.tuning.thin;
+    const f = this.floor;
+    const from = one.from ?? { x: one.x, y: one.y };
+    one.from = from;
+    const ways = [
+      { gap: one.x - f.x, x: -1, y: 0 },
+      { gap: f.x + f.w - one.x, x: 1, y: 0 },
+      { gap: one.y - f.y, x: 0, y: -1 },
+      { gap: f.y + f.h - one.y, x: 0, y: 1 },
+    ].sort((a, b) => a.gap - b.gap);
+    const way = ways[0];
+    one.walking = false;
+    one.swimming = true;
+    const gone = way ? (one.x - from.x) * way.x + (one.y - from.y) * way.y : 0;
+    if (!way || way.gap <= this.px(t.bank) || gone >= this.px(t.reach)) {
+      one.vx = 0;
+      one.vy = 0;
+      return;
+    }
+    const speed = this.px(t.drift);
+    one.vx = way.x * speed;
+    one.vy = way.y * speed;
+  }
+
+  /** The one that tends to stay near: back when too far, and off a little while the shrimp is soft. */
+  private stayNear(one: Stranger, player: { x: number; y: number }): void {
+    const t = this.tuning.follow;
+    const dx = player.x - one.x;
+    const dy = player.y - one.y;
+    const away = Math.hypot(dx, dy);
+    if (this.soft && away < this.px(t.away)) {
+      this.walk(one, Math.atan2(-dy, -dx));
+      return;
+    }
+    if (this.soft || away <= this.px(t.far)) return;
+    const speed = this.px(t.speed);
+    one.vx = (dx / away) * speed;
+    one.vy = (dy / away) * speed;
+    one.walking = false;
+    one.swimming = true;
+  }
+
+  /** While the shrimp is soft, now and then the nearest at rest walks straight into it. */
+  private sendAtSoft(dt: number, player: { x: number; y: number }): void {
+    if (!this.soft) return;
+    this.softIn -= dt;
+    if (this.softIn > 0) return;
+    this.softIn = this.tuning.soft.every;
+    const reach = this.px(this.tuning.soft.reach);
+    const one = this.nearest(player.x, player.y, reach, 4).find(
+      (each) => !each.walking && !each.follower,
+    );
+    if (!one) return;
+    this.walk(one, Math.atan2(player.y - one.y, player.x - one.x));
+    // Far enough to reach it: a short walk might stop just short.
+    const speed = Math.max(1, Math.hypot(one.vx, one.vy));
+    one.wait = Math.max(one.wait, Math.hypot(player.x - one.x, player.y - one.y) / speed + 0.5);
+  }
+
   /** A stranger at its place, a little off it, at rest for its own while. */
   private make(cell: number, homeX: number, homeY: number): Stranger | null {
     const t = this.tuning;
@@ -246,6 +363,9 @@ export class PondCrowd {
       size: least + (most - least) * random(),
       wait: random() * rest[1],
       walking: false,
+      swimming: false,
+      follower: false,
+      from: null,
     };
   }
 

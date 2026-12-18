@@ -18,6 +18,7 @@ import { Unsteady } from '../core/molt/Unsteady';
 import { Habit } from '../core/feelings/habit';
 import { Weighing } from '../core/feelings/weigh';
 import { Sleep } from '../core/feelings/sleep';
+import { DaySleep, StingVisit } from '../core/progress/teach';
 import { FarEngine } from '../core/world/farEngine';
 import { Glare } from '../core/world/glare';
 import { approach, rotateToward } from '../core/movement/angles';
@@ -95,6 +96,7 @@ import {
   SPAWN,
   STING,
   STORY,
+  TEACH,
   UNDERFOOT,
   WEIGH,
 } from '../data/tuning';
@@ -298,6 +300,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private bubbles: Bubbles | null = null;
   private rain: Rain | null = null;
   private underfoot = new Underfoot(UNDERFOOT);
+  /** "A day's sleep" and "Not again": followed over a day, and over this visit (T159). */
+  private daySleep = new DaySleep(TEACH.daySleep * DAY.length.day);
+  private stingVisit = new StingVisit();
   /** The food pictures brightened now, to be put back. */
   private brightFood = new Set<FoodPatch>();
   /** Cloud shadows passing by day, where the place is open to the sky (section 11 of the plan). */
@@ -416,6 +421,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
     this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
     this.underfoot = new Underfoot(UNDERFOOT);
+    this.daySleep = new DaySleep(TEACH.daySleep * DAY.length.day);
+    this.stingVisit = new StingVisit();
     this.bubbles = area.bubbles
       ? new Bubbles(this, area, this.loaded.bodyLengthPx, this.loaded.obstacles)
       : null;
@@ -1497,6 +1504,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.rubbedThisSting = false;
     this.feelings.stimulus('sting');
     this.keeper.count('stings');
+    this.stingVisit.stung(anemone.id);
     const length = Math.hypot(x - anemone.x, y - anemone.y) || 1;
     this.flinchAway = { x: (x - anemone.x) / length, y: (y - anemone.y) / length };
     return true;
@@ -1625,13 +1633,22 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
    */
   private stepSleep(frame: number, locked: boolean, stirring: boolean): void {
     const stage = this.threats.director.stage;
+    const day = this.day?.phase === 'day';
+    const pace = this.restingToDusk ? REST.speed : 1;
     const event = this.sleep.step(frame, {
       tucked: this.activity.tucked && !locked && this.molting.molt.stage === 'none',
-      day: this.day?.phase === 'day',
+      day,
       stirring,
       fear: this.feelings.values.fear,
       threat: stage === 'presence' || stage === 'chase' || stage === 'cornered',
-      pace: this.restingToDusk ? REST.speed : 1,
+      pace,
+    });
+    this.daySleep.step(frame, {
+      asleep: this.sleep.asleep,
+      resting: this.activity.name === 'resting',
+      dugIn: this.activity.burrowDepth === 1,
+      day,
+      pace,
     });
     if (!event) return;
     this.feelings.setAsleep(this.sleep.asleep);
@@ -1653,11 +1670,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
    * does nothing.
    */
   private stepUnderfoot(frame: number): void {
-    this.underfoot.step(
+    const found = this.underfoot.step(
       frame,
       { x: this.motion.x, y: this.motion.y, walking: this.motion.mode === 'walk' },
       this.patches,
     );
+    // "On foot" (T159): each patch found by walking onto it, once.
+    if (found) this.keeper.count(`underfoot.${this.areaId}.${found}`);
     for (const [patch, image] of this.foodImages) {
       if (!(image instanceof Phaser.GameObjects.Image)) continue;
       const bright = this.underfoot.brightness(patch.id);
@@ -1949,6 +1968,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       // Slept enough by day, or woken by a hunter and not: until dawn (doc 18, `sleep`).
       this.sleep.phase(one);
       this.feelings.setNight(this.sleep.rested, this.sleep.shortOfSleep);
+      // "A day's sleep" (T159): one sleep in the sand from early in the day to dusk.
+      if (this.daySleep.phase(one)) this.keeper.count('sleptDay');
       // The first dusk after a day in the glare brings "The first dusk" (doc 18, `nightEyes`).
       if (this.glare.phase(one)) this.keeper.count('glareDusk');
       this.teller?.dayPhase(one, this.activity.tucked);
@@ -2085,6 +2106,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     );
     if (!exit || !isPlayableArea(exit.to)) return;
     const to = exit.to;
+    // "Not again" (T159): stung here, and never twice by the same anemone.
+    if (this.stingVisit.keptClear) this.keeper.count('keptFromSting');
     this.leaving = true;
     this.leavingTo = to;
     const camera = this.cameras.main;

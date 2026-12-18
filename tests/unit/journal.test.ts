@@ -119,6 +119,7 @@ describe('the journal', () => {
     expect(challengeLines(PROGRESS_DEFS, progress, reached, null).map((line) => line.id)).toEqual([
       'c0.motes',
       'c0.larva',
+      'c0.tide',
     ]);
     progress.hear({ kind: 'area', area: 'mangrove' });
     reached = chaptersReached(PROGRESS_DEFS, record);

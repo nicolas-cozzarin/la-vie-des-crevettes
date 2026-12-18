@@ -88,6 +88,41 @@ test.describe('into the lagoon', () => {
     expect(kept.stage).toBe('subAdult');
     expect(errors).toEqual([]);
   });
+
+  test('stung once by the creek anemone and never again, leaving the mangrove is "Not again" (T159)', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await page.goto('./');
+    await waitForScene(page, 'Title');
+    // Just below the anemone at the creek mouth.
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), {
+      ...AT_THE_CREEK,
+      at: { x: 300, y: 2620 },
+    });
+    await page.reload();
+    await waitForScene(page, 'Title');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'mangrove');
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => window.__lvdc?.player()?.sting !== 'none', null, {
+      timeout: 20_000,
+    });
+    await page.keyboard.up('ArrowUp');
+    expect(await page.evaluate(() => window.__lvdc?.progress()?.stats.stings)).toBe(1);
+    // Away along the bank to the creek mouth, clear of the anemone.
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'lagoon', null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.up('ArrowLeft');
+    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
+    expect(progress?.stats.stings).toBe(1);
+    expect(progress?.stats.keptFromSting).toBe(1);
+    expect(progress?.challenges['c1.notAgain']).toBe(1);
+    expect(errors).toEqual([]);
+  });
 });
 
 test.describe('day and night', () => {
@@ -253,6 +288,37 @@ test.describe('burrowing and resting', () => {
       (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
     ).toBeGreaterThan(0.1);
     await page.keyboard.up('ShiftLeft');
+    expect(errors).toEqual([]);
+  });
+
+  test('dug in at dawn and resting until dusk, the whole day asleep is "A day\'s sleep" (T159)', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    for (const phase of ['dusk', 'night', 'dawn']) {
+      await page.keyboard.press('F7');
+      await page.waitForFunction((want) => window.__lvdc?.day()?.phase === want, phase);
+    }
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
+    await page.waitForFunction(() => window.__lvdc?.player()?.prompt === 'prompt.rest', null, {
+      timeout: 60_000,
+    });
+    expect((await day(page))?.phase).toBe('dawn');
+    await page.keyboard.press('KeyE');
+    await page.waitForFunction(() => window.__lvdc?.player()?.activity === 'resting');
+    await page.keyboard.up('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.asleep === true, null, {
+      timeout: 60_000,
+    });
+    await page.waitForFunction(() => window.__lvdc?.day()?.phase === 'dusk', null, {
+      timeout: 60_000,
+    });
+    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
+    expect(progress?.stats.sleptDay).toBe(1);
+    expect(progress?.challenges['c2.daySleep']).toBe(1);
     expect(errors).toEqual([]);
   });
 });
@@ -629,6 +695,7 @@ test.describe('thin water', () => {
     expect((await day(page))?.phase).toBe('dawn');
     const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
     expect(progress?.stats.thinWaterLeft).toBe(1);
+    expect(progress?.challenges['c2.breath']).toBe(1);
     expect(progress?.cards).toContain('thinWater');
     expect(progress?.cards).toContain('pondWater');
     // The narrator says the card's fact in short, after the lines before it.
@@ -759,6 +826,10 @@ test.describe('a world that answers', () => {
       timeout: 30_000,
     });
     await page.keyboard.up('KeyD');
+    // Counted toward "On foot" (T159).
+    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
+    expect(progress?.stats['underfoot.lagoon.gold.flat.1']).toBe(1);
+    expect(progress?.challenges['c1.foot']).toBe(1);
     expect(errors).toEqual([]);
   });
 

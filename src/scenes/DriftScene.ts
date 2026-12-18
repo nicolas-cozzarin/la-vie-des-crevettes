@@ -11,13 +11,14 @@ import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { DriftMotion, type LarvaShape } from '../core/movement/DriftMotion';
 import { newLife, type Life } from '../core/progress/life';
+import { WithTheTide } from '../core/progress/teach';
 import { debugRequested } from '../platform/address';
 import { seededRandom } from '../core/random';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { inRect } from '../core/world/zones';
 import { driftFor, driftPoint, type DriftDef } from '../data/drift';
 import { FOODS } from '../data/foods';
-import { CAMERA, CURIOSITY, DRIFT, FEELINGS, FRAME, HUNGER, MOOD } from '../data/tuning';
+import { CAMERA, CURIOSITY, DRIFT, FEELINGS, FRAME, HUNGER, MOOD, TEACH } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import { DriftTeller } from '../systems/DriftTeller';
@@ -104,6 +105,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
   private landing: number | null = null;
   private leaving = false;
   private sink = 1;
+  /** "With the tide" (T159): how long the larva has swum against the flow. */
+  private tide = new WithTheTide(TEACH.tide);
 
   constructor() {
     super('Drift');
@@ -125,6 +128,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
     this.landing = null;
     this.leaving = false;
     this.sink = 1;
+    this.tide = new WithTheTide(TEACH.tide);
     this.eaten = 0;
     this.touched = 0;
     this.touching = new Set();
@@ -345,6 +349,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
       touched: this.touched,
       larvae: this.larvae.larvae.length,
       landing: this.landing !== null,
+      against: this.tide.secondsAgainst,
       explore: this.explore,
       steps: [...this.life.stepsDone],
       narration: this.narrator?.showing ?? null,
@@ -390,6 +395,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
     const frame = Math.min(deltaMs / 1000, FRAME.longest);
     const settling = this.landing !== null;
     const axis = settling ? { x: 0, y: 0 } : actions.axis();
+    this.tide.step(frame, axis.x, this.def.direction);
     const bl = this.length;
     let remaining = frame;
     while (remaining > 1e-6) {
@@ -780,6 +786,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
         this.landing = 0;
         this.teller?.landed();
         this.keeper.count('landfalls');
+        if (this.tide.carried) this.keeper.count('landfallsCarried');
       }
       return;
     }

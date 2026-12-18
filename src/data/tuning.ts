@@ -1135,6 +1135,19 @@ export const FAR_ENGINE = { after: 30, lasts: 12, unease: 0.1 };
  */
 export const SLEEP = { after: 5, fear: 0.1, rested: 20, dim: 0.15 };
 
+/**
+ * The challenges that teach (doc 12, "Challenges"; T159). `tide`, "With the
+ * tide": how far the input must point back against the Drift's flow to count
+ * as swimming against it, 0 to 1, and the seconds of it forgiven over the
+ * crossing. `daySleep`, "A day's sleep": the share of the day phase
+ * (`DAY.length.day`) that one sleep in the sand must cover, which leaves
+ * time to dig in and fall asleep as the day begins.
+ */
+export const TEACH = {
+  tide: { lean: 0.3, forgiven: 1 },
+  daySleep: 0.85,
+};
+
 /** Glare (doc 18, `nightEyes`; T137): how strong the pale edges are, out on open sand by day. */
 export const GLARE = { edges: 0.8 };
 

@@ -319,6 +319,7 @@ In `companion.memory.fled`, `{threat}` takes the creature's name with a lower-ca
 |----|------|------|-----|------|
 | `c0.motes` | Fifteen motes | Eat 15 green motes | Quinze grains | Manger 15 grains verts |
 | `c0.larva` | Not the only one | Touch another larva | Pas la seule | Toucher une autre larve |
+| `c0.tide` | With the tide | Reach the coast without swimming against the water | Avec la marée | Gagner la côte sans nager contre l'eau |
 | `c1.tastes` | Three tastes | Try every food of the mangrove | Trois goûts | Goûter à tout ce qui se mange dans la mangrove |
 | `c1.branch` | The sunken branch | Find it, at the far side | La branche engloutie | La trouver, tout au fond |
 | `c1.crab` | The waving claw | Watch a fiddler crab wave | La pince qui salue | Regarder un crabe violoniste agiter sa pince |
@@ -326,6 +327,8 @@ In `companion.memory.fled`, `{threat}` takes the creature's name with a lower-ca
 | `c1.greet3` | Three greetings | Greet three different shrimp | Trois saluts | Saluer trois crevettes différentes |
 | `c1.together` | Side by side | Hide beside another shrimp | Côte à côte | Se cacher à côté d'une autre crevette |
 | `c1.gentle` | Slowly | Walk up to a hermit crab without sending it into its shell | Tout doucement | Approcher un bernard-l'ermite sans qu'il rentre dans sa coquille |
+| `c1.foot` | On foot | Find five patches of food by walking onto them | À pied | Trouver cinq coins de nourriture en marchant dessus |
+| `c1.notAgain` | Not again | Once stung, keep away from that anemone until leaving the place | Pas deux fois | Une fois piquée, rester loin de cette anémone jusqu'à quitter l'endroit |
 | `c2.neighbours` | Two at one door | Find the pistol shrimp and its goby | Deux à la même porte | Trouver la crevette-pistolet et son gobie |
 | `c2.glow` | Lit water | Graze under the glowing plankton | L'eau allumée | Brouter sous le plancton lumineux |
 | `c2.turtle` | In the turtle's wake | Follow the turtle for a while | Dans le sillage de la tortue | Suivre la tortue un moment |
@@ -333,6 +336,8 @@ In `companion.memory.fled`, `{threat}` takes the creature's name with a lower-ca
 | `c2.molt` | Staying | Stay with a companion through her molt | Rester | Rester près d'une compagne pendant sa mue |
 | `c2.sidestep` | Sidestep | Let a charge go past with a tail flip | Le pas de côté | Laisser passer une charge d'un coup de queue |
 | `c2.shell` | An empty shape | Find a shed shell | Une forme vide | Trouver une mue |
+| `c2.daySleep` | A day's sleep | Sleep dug into the sand from morning to dusk | Une journée de sommeil | Dormir enfouie dans le sable du matin au crépuscule |
+| `c2.breath` | Out of breath | Leave water short of oxygen three times | À bout de souffle | Quitter trois fois une eau qui manque d'oxygène |
 | `c3.uncornered` | Clean run | Reach the sea without being cornered | Sans accroc | Atteindre la mer sans être acculée |
 | `c3.together` | All four | Keep all three companions close for a minute | Toutes les quatre | Garder les trois compagnes tout près pendant une minute |
 | `c3.seaweed` | On the move | Eat drifting seaweed without stopping | Sans s'arrêter | Manger des algues dérivantes sans s'arrêter |

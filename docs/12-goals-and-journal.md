@@ -54,6 +54,7 @@ Progress is a number toward a target. The line on screen reads "Three tastes 2/3
 |----|---------|-----------|------|-------------|--------|
 | `c0.motes` | 0 | Eat 15 motes | Taste | `food:eaten` of microalgae | 15 |
 | `c0.larva` | 0 | Touch another larva | Meet | Contact with a `drift.larva` | 1 |
+| `c0.tide` | 0 | Reach landfall riding the tide, without swimming against it | Reach | Landfall with no more than 1 s in all spent pushing against the flow | 1 |
 | `c1.tastes` | 1 | Three tastes | Taste | Different foods first tasted in the mangrove | 3 |
 | `c1.branch` | 1 | Find the sunken branch | Reach | Discovery of `thing.sunkenBranch` | 1 |
 | `c1.crab` | 1 | Watch a fiddler crab wave | Watch | Seconds within 3 BL of a waving crab, without a break | 5 |
@@ -61,6 +62,8 @@ Progress is a number toward a target. The line on screen reads "Three tastes 2/3
 | `c1.greet3` | 1 | Greet 3 different shrimp | Meet | Different shrimp greeted | 3 |
 | `c1.together` | 1 | Hide beside another shrimp | Meet | Seconds hidden with another hidden shrimp within 1.5 BL | 2 |
 | `c1.gentle` | 1 | **New.** Walk up to a hermit crab | Meet | Reaching 1 BL from one that has not pulled in | 1 |
+| `c1.foot` | 1 | Find five patches by walking onto them | Taste | Different patches found underfoot, walking (`footTaste`), in any place | 5 |
+| `c1.notAgain` | 1 | Keep away from the anemone that stung you, for the whole visit | Escape | Leaving a place by its way out, stung there and never twice by the same anemone | 1 |
 | `c2.neighbours` | 2 | Find the pistol shrimp and its goby | Find | Discovery of `creature.pistolAndGoby` | 1 |
 | `c2.glow` | 2 | Graze under the glowing plankton | Taste | A full graze at night inside plankton | 1 |
 | `c2.turtle` | 2 | Follow the turtle | Watch | Seconds within 4 BL of the turtle, without a break | 20 |
@@ -68,6 +71,8 @@ Progress is a number toward a target. The line on screen reads "Three tastes 2/3
 | `c2.molt` | 2 | Stay with a companion through its molt | Meet | Within 3 BL for the whole of a companion's molt and soft time | 1 |
 | `c2.sidestep` | 2 | Sidestep a charge | Escape | A charge that misses within 1.5 BL during or just after a tail flip | 1 |
 | `c2.shell` | 2 | **New.** Find a shed shell | Find | Discovery of `thing.shedShell` | 1 |
+| `c2.daySleep` | 2 | Sleep in the sand from dawn to dusk | Escape | One sleep, dug in throughout, that lasts until dusk and covers 85% of the day phase. Resting until dusk counts as asleep | 1 |
+| `c2.breath` | 2 | Leave thin water three times | Escape | Leaving thin water while it is there (`thinWaterLeft`) | 3 |
 | `c3.uncornered` | 3 | Reach the sea without being cornered | Escape | Reaching the bar with no `cornered` in the channel | 1 |
 | `c3.together` | 3 | Keep all three companions close | Meet | Seconds with all three within 6 BL, without a break | 60 |
 | `c3.seaweed` | 3 | Eat drifting seaweed without stopping | Taste | Seaweed eaten in one unbroken swim | 3 |
@@ -81,6 +86,8 @@ Notes:
 - `c1.tastes` needs three foods and doc 02 lists two for the mangrove. The third is a patch of golden film on the sandy mud of the creek mouth, the first hint of the lagoon. If the author prefers, the challenge becomes "Both tastes" with a target of 2.
 - `c4.edge` and `c4.crevice` cannot both be done in one pass of the net. The second waits for the free life, where the net returns.
 - A challenge shows in the journal from the moment its chapter is reached. Before that its line is hidden.
+- `c0.tide`, `c1.foot`, `c1.notAgain`, `c2.daySleep` and `c2.breath` are the challenges that teach (T159). Each asks the player to do one true thing on purpose: the tide does the travelling, a shrimp tastes with its legs, it learns to keep away from what hurt it, it buries and rests by day, it leaves water short of oxygen. Their facts are on the cards `rideTide`, `grooming`, `sleep` and `thinWater`. Doc 18's card `footTaste`, which waits, would read the same count as `c1.foot`.
+- `c2.daySleep` can only be done in the lagoon, the one place of chapter 2 with sand and a day. The lagoon opens by day, so the first day needs digging in at once. "Rest until dusk" may be chosen at dawn, dug in, and carries the sleep through the day. A hunter that wakes the shrimp ends that day's try.
 
 ### Pinning
 

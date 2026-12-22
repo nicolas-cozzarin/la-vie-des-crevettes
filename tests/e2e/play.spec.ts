@@ -918,12 +918,34 @@ test.describe('the Drift', () => {
     await page.waitForFunction(() => window.__lvdc?.drift()?.landing === true, null, {
       timeout: 30_000,
     });
+    // Carried in, without swimming against the water: "With the tide" (T159).
+    const stats = await page.evaluate(() => window.__lvdc?.progress()?.stats ?? {});
+    expect(stats.landfalls).toBe(1);
+    expect(stats.landfallsCarried).toBe(1);
     await waitForScene(page, 'Play');
     await page.waitForFunction(() => window.__lvdc?.player()?.area === 'mangrove', null, {
       timeout: 30_000,
     });
     expect((await player(page)).explore).toBe(true);
     expect(await page.evaluate(() => window.__lvdc?.drift())).toBeNull();
+  });
+
+  test('swimming against the flow for more than a moment, landfall is not "With the tide" (T159)', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    await exploreDrift(page, '8100,900');
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForFunction(() => (window.__lvdc?.drift()?.against ?? 0) > 1.5, null, {
+      timeout: 30_000,
+    });
+    await page.keyboard.up('ArrowLeft');
+    await page.waitForFunction(() => window.__lvdc?.drift()?.landing === true, null, {
+      timeout: 60_000,
+    });
+    const stats = await page.evaluate(() => window.__lvdc?.progress()?.stats ?? {});
+    expect(stats.landfalls).toBe(1);
+    expect(stats.landfallsCarried).toBeUndefined();
   });
 });
 

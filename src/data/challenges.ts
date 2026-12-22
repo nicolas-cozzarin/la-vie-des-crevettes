@@ -8,6 +8,8 @@ import type { ChallengeDef, ChapterDef } from '../core/progress/Progress';
 export const CHALLENGES: readonly ChallengeDef[] = [
   { id: 'c0.motes', chapter: 0, type: 'taste', count: { stat: 'eaten.microalgae' }, target: 15 },
   { id: 'c0.larva', chapter: 0, type: 'meet', count: { stat: 'touched.drift.larva' }, target: 1 },
+  // The challenges that teach (T159): each asks for one true thing, done on purpose.
+  { id: 'c0.tide', chapter: 0, type: 'reach', count: { stat: 'landfallsCarried' }, target: 1 },
   {
     id: 'c1.tastes',
     chapter: 1,
@@ -33,6 +35,8 @@ export const CHALLENGES: readonly ChallengeDef[] = [
   { id: 'c1.greet3', chapter: 1, type: 'meet', count: { distinct: 'greeted.' }, target: 3 },
   { id: 'c1.together', chapter: 1, type: 'meet', count: { held: 'hiddenTogether' }, target: 2 },
   { id: 'c1.gentle', chapter: 1, type: 'meet', count: { stat: 'gentle.hermitCrab' }, target: 1 },
+  { id: 'c1.foot', chapter: 1, type: 'taste', count: { distinct: 'underfoot.' }, target: 5 },
+  { id: 'c1.notAgain', chapter: 1, type: 'escape', count: { stat: 'keptFromSting' }, target: 1 },
   {
     id: 'c2.neighbours',
     chapter: 2,
@@ -52,6 +56,8 @@ export const CHALLENGES: readonly ChallengeDef[] = [
   { id: 'c2.molt', chapter: 2, type: 'meet', count: { stat: 'stayedThroughMolt' }, target: 1 },
   { id: 'c2.sidestep', chapter: 2, type: 'escape', count: { stat: 'sidesteps' }, target: 1 },
   { id: 'c2.shell', chapter: 2, type: 'find', count: { discovery: 'thing.shedShell' }, target: 1 },
+  { id: 'c2.daySleep', chapter: 2, type: 'escape', count: { stat: 'sleptDay' }, target: 1 },
+  { id: 'c2.breath', chapter: 2, type: 'escape', count: { stat: 'thinWaterLeft' }, target: 3 },
   { id: 'c3.uncornered', chapter: 3, type: 'escape', count: { stat: 'cleanRuns' }, target: 1 },
   {
     id: 'c3.together',

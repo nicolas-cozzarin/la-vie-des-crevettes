@@ -229,6 +229,8 @@ export interface DriftSnapshot {
   /** Other larvae still drifting. */
   larvae: number;
   landing: boolean;
+  /** Seconds swum against the flow, for "With the tide" (T159). */
+  against: number;
   explore: boolean;
   steps: string[];
   narration: string | null;

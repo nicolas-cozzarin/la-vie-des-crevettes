@@ -13,10 +13,15 @@ import fr from '../../src/locales/fr.json';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 const read = (path: string) => readFileSync(join(root, path), 'utf8');
-const docNames = readdirSync(join(root, 'docs')).filter((name) => name.endsWith('.md'));
+const inFolder = (folder: string) =>
+  readdirSync(join(root, folder)).filter((name) => name.endsWith('.md'));
+const docNames = inFolder('docs');
+/** What was chosen and done, to search and not to read through. */
+const logNames = inFolder('docs/log');
 const pages: [string, string][] = [
   ...['README.md', 'CLAUDE.md', 'CREDITS.md'].map((path): [string, string] => [path, read(path)]),
   ...docNames.map((name): [string, string] => [`docs/${name}`, read(`docs/${name}`)]),
+  ...logNames.map((name): [string, string] => [`docs/log/${name}`, read(`docs/log/${name}`)]),
 ];
 
 /** The first cell of every row of every table whose first column is `header`. */
@@ -56,8 +61,25 @@ describe('the documents', () => {
     expect(broken).toEqual([]);
   });
 
-  it('cite only decisions that doc 09 has', () => {
-    const decided = new Set(firstCells(read('docs/09-decisions.md'), '#'));
+  it('keep the ones every session reads short', () => {
+    // A long story belongs in docs/log/, where it can be searched.
+    const most: Record<string, number> = {
+      'CLAUDE.md': 9,
+      'docs/08-roadmap.md': 12,
+      'docs/09-decisions.md': 20,
+      'docs/15-implementation-guide.md': 14,
+      'docs/16-history.md': 14,
+    };
+    for (const [path, kilobytes] of Object.entries(most)) {
+      expect(read(path).length / 1024, path).toBeLessThan(kilobytes);
+    }
+  });
+
+  it('cite only decisions that doc 09 or the log of choices has', () => {
+    const decided = new Set([
+      ...firstCells(read('docs/09-decisions.md'), '#'),
+      ...firstCells(read('docs/log/choices.md'), '#'),
+    ]);
     expect(decided.size).toBeGreaterThan(80);
     const unknown: string[] = [];
     for (const [path, text] of pages) {

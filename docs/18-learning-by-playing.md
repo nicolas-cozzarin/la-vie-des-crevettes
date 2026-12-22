@@ -1,6 +1,8 @@
 # 18. Learning by playing
 
-Status: proposal 0.2, 2026-11-16. D39 is decided (level 4) and so are D41 (tone) and D42 (losses in the shoal). Written for decision D38: the player should learn as much as possible about shrimp biology, behaviour and suffering during the story, by playing, with science behind every item. Nothing here is built. Each item says whether it is ready, still to check, or waiting for a yes from the author.
+Status: 2026-12-22. Written for decision D38: the player should learn as much as possible about shrimp biology, behaviour and suffering during the story, by playing, with science behind every item.
+
+**Most of it is built.** Not built: `footTaste` (its pulse is, its card is not), `rightSand`, `notAllSame` and `ebbRide`, which are next (doc 08); `tailFirst`, `stillSense`, `tintHides`, `knownPlaces`, `regrow`, `giveWay` and `followed`, which wait for a source or for their turn. Level 4, the farm life, is built as written below, and is to be made clearer (doc 09, open 31). Where an item says "Built (T...)", its row in [log/choices.md](log/choices.md) says how.
 
 Read with [07-science-and-message.md](07-science-and-message.md) for the wording rules, [10-feelings-and-states.md](10-feelings-and-states.md) for the rules these items plug into, and [12-goals-and-journal.md](12-goals-and-journal.md) for the journal.
 
@@ -344,7 +346,7 @@ Checked on 2026-11-16: the ponds of extensive and semi-intensive farms are drain
 
 ### Level 4: the other life
 
-D39 decides that it exists. Its shape below is proposed, as T49 to T52 in doc 09. It is built last, as release 1.1, and its text waits for a yes.
+D39 decides that it exists. Built as release 1.1 (T152 to T158). The author played it on 2026-12-22 and did not understand what to do: what follows is what was built, and doc 09, open 31, says how it may change.
 
 **Why it is here.** By the end of the story the player knows what a shrimp needs because they have needed it: dark, the right sand, clean water, room, others they know, a way out. The pond life is the same animal with almost none of those. It is lived, not told. The keys are the same, and most of what they used to do finds nothing.
 
@@ -406,7 +408,7 @@ Proposed rules, for doc 10 when this is built:
 | `place.pond` | The pond | Le bassin |
 | `place.gate` | The gate | La vanne |
 
-**Fact lines.** Since D48 each card is said short when it unlocks, and the pond life keeps those lines and no other voice. Proposed, waiting for a yes (doc 09, still open 23):
+**Fact lines.** Since D48 each card is said short when it unlocks, and the pond life keeps those lines and no other voice. As built (doc 09, open 23):
 
 | Key, proposed | English | Français |
 |---------------|---------|----------|
@@ -549,42 +551,6 @@ One new thing every two minutes at most. Cards arrive in silence.
 
 A player who never opens the journal still leaves knowing, in their hands, that a shrimp tastes with its feet, sleeps in the sand by day, rides the tide, has a heart that jumps, and is not like the next shrimp.
 
-## What it costs
-
-| Item | Rules | Pictures | Sound | Where it fits in the roadmap |
-|------|-------|----------|-------|------------------------------|
-| `toLight`, `shapes`, `tailFirst` | Small, in the larva's motion | None: the three larva pictures exist | A chime | Step 8, Drift |
-| `rideTide` | A tide clock, the hold | Specks that reverse | A water sound with two pitches | Step 8, Drift |
-| `footTaste`, `tintHides`, `weigh`, `notAllSame` | Small | None | One note | Steps 5 and 6 |
-| `stillSense` | Small | One ring, `fx.tremor` | None | Step 7 |
-| `pulse`, `gutLine` | One class | Two details in the shrimp's rig | An optional soft beat | Step 4 |
-| `habit` | One class | Drifting leaves, added with it (T133) | None | Step 7 |
-| `knownPlaces` | A list in the save | One ring | None | Step 9 |
-| `unsteady`, `regrow` | Small | One number in the rig | None | Step 8 |
-| `rightSand` | Ground kinds | One coarse sand tile | A scrape | Release 0.2 |
-| `nightEyes`, `sleep`, `farEngine`, `thinWater`, `giveWay` | Small each | A glare overlay | An engine, far | Release 0.2 |
-| `ebbRide`, `followed` | Small | None | None | Release 0.3 |
-| The sting | One sequence | An anemone, a rubbing posture | A sharp note | Built (T127). The note is the startle's |
-| Journal pages "Your body" and "What shrimp do" | Two pages | One large drawing with 15 parts, 29 small figures | None | Step 9 |
-| Level 2 | Cards only | None | None | Release 0.3 |
-| Level 3 | One scripted passage | A wall strip, an outlet, a plume, a crowd seen through mesh | Water through a gate, paddles | Release 0.3 |
-| Level 4 | A separate life in four parts, two new conditions, the draining | About ten | A hum, a bag, wind, the gate | Release 1.1 |
-
-## If this is accepted
-
-Each accepted item moves into the documents that already hold its kind, and this document keeps only the reasons.
-
-| Goes to | What |
-|---------|------|
-| Doc 09 | One row per accepted item, numbered after the last T row |
-| Doc 07 | New sources, new cards. The "left out" list is done (D39) |
-| Doc 10 | The rules above, the new conditions `asleep`, `rested`, `breathless`, `unsteady` |
-| Doc 11 | Ground kinds, thin water, the pond |
-| Doc 12 | The new journal pages, card ids, the achievement "Field notes" |
-| Doc 13 | Every card text and the three lines at the pond, each with its key |
-| Doc 14 | The rig details and the new pictures |
-| Doc 15 | Each item under the step that builds it |
-
 ## How we know it works
 
 Added to the playtest questions of doc 08:
@@ -608,9 +574,3 @@ Added to the playtest questions of doc 08:
 | Eyestalk removal shown | It is done to breeding females, not to the shrimp the player lives. It stays a card, `card.oneEye` |
 | Named companions that recognise the player | Not shown for shrimp. Already marked as a design choice in doc 07 |
 | A wound, a lost limb, a caught companion | Rule 2 |
-
-## Open questions
-
-Answered by the author on 2026-11-16: the farm is a lined pond (T50), its shape and entry as written (T51, T52), the sting if it is a fact (D46), `pulse` and `gutLine` yes (T55), thirty cards, `fewArrive` (T54), `card.wildVirus`, and the cards of "Among humans" for now.
-
-1. T49, food in the pond. The author on 2026-11-16: "put the pellets". Shown and never eaten, or eaten with an exception to rule 1? Default: shown, never eaten.

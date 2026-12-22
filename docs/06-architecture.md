@@ -123,30 +123,7 @@ Settings opens from the title and from Pause, and goes back to where it was open
 
 ## Events
 
-The list below is the first sketch. The full type, with the events added since, is in doc 15.
-
-```ts
-type GameEvents = {
-  'mood:changed':      { who: ShrimpId; from: Mood; to: Mood };
-  'food:eaten':        { who: ShrimpId; kind: FoodKind; first: boolean };
-  'sense:used':        {};
-  'tailflip':          { who: ShrimpId };
-  'cover:entered':     { who: ShrimpId; coverId: string };
-  'greeting':          { a: ShrimpId; b: ShrimpId };
-  'bond:changed':      { with: ShrimpId; value: number; stage: BondStage };
-  'threat:stage':      { kind: ThreatKind; stage: 'cue' | 'presence' | 'chase' | 'release' };
-  'threat:escaped':    { kind: ThreatKind; clean: boolean };
-  'cornered':          { kind: ThreatKind };
-  'molt:done':         { who: ShrimpId; stage: LifeStage };
-  'discovery':         { id: string };
-  'step:done':         { id: string };
-  'challenge:progress':{ id: string; value: number; target: number };
-  'challenge:done':    { id: string };
-  'achievement':       { id: string };
-  'area:entered':      { area: AreaId };
-  'spawned':           { generation: number };
-};
-```
+One typed bus for each scene that is played. The list, with what each event carries, is `GameEvents` in `src/core/gameEvents.ts`.
 
 ## Core types
 

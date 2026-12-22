@@ -19,22 +19,26 @@ It is not affiliated with any organisation. Do not add an organisation's name, l
 | Sound | `docs/05-audio-direction.md` |
 | Code structure, deployment | `docs/06-architecture.md` |
 | Facts, journal texts, narration, wording | `docs/07-science-and-message.md` |
-| What to build next | `docs/08-roadmap.md` |
-| What is decided | `docs/09-decisions.md` |
+| What is built and what is next | `docs/08-roadmap.md` |
+| What the author decided, and what is still open | `docs/09-decisions.md` |
 | Exact rules for feelings, moods, predators, other shrimp, molting | `docs/10-feelings-and-states.md` |
 | Every place, thing and creature, with positions and sizes | `docs/11-world-catalogue.md` |
 | Story steps, challenges, achievements, journal and HUD layout | `docs/12-goals-and-journal.md` |
 | Every line of text, with its key | `docs/13-script.md` |
 | How pictures are painted, rig postures, the list of images | `docs/14-art-production.md` |
-| How to build each step: files, patterns, tests, pitfalls | `docs/15-implementation-guide.md` |
-| Why things are the way they are | `docs/16-history.md` |
+| How to work: folders, patterns, Phaser 4 | `docs/15-implementation-guide.md` |
+| Why things are the way they are, and what cost time | `docs/16-history.md` |
 | A much larger world after the story, proposed | `docs/17-the-long-coast.md` |
-| Facts the player learns by playing, proposed | `docs/18-learning-by-playing.md` |
+| Facts the player learns by playing, mostly built | `docs/18-learning-by-playing.md` |
 | Where each thing lives, and the checks that guard it | `docs/19-changing-things-safely.md` |
 
-For a roadmap step, read doc 15 first. It names the other documents the step needs. Docs 10 to 13 are the detail and docs 01 to 07 the overview. Where the detail changes the overview, doc 09 lists the change (T24 onward).
+Start with docs 08, 09 and 15: they are short. Then find the row in doc 19 for what you will change: it names the one place to change and what else must follow. Read the section of a long document that the row names, not the whole document. Docs 10 to 13 are the detail and docs 01 to 07 the overview.
 
-Before changing anything, find its row in doc 19: it names the one place to change and what else must follow.
+`docs/log/` is for searching, not for reading through:
+
+- `choices.md`: one row for each T number. `grep '^| T123 ' docs/log/choices.md`
+- `steps-built.md`: how each finished step was built, with its pitfalls
+- `timeline.md`: what each session did
 
 If code and docs disagree, stop and ask which is right. If a decision in `docs/09-decisions.md` must change, change it there first.
 
@@ -77,13 +81,14 @@ npm run check      lint, tests and build together
 
 ## Done means
 
-- The step's checks in `docs/08-roadmap.md` pass.
+- What `docs/08-roadmap.md` asks of the part holds.
 - `npm run check` passes: lint, tests and build. Never skip or loosen a test to pass it (doc 19).
 - New rules have unit tests. New text exists in both languages. New assets are credited.
 - Played in the browser, not only compiled.
 - Work is on a branch. Merging to `main` publishes the game.
 - Commit and push at the end of every part of a step. Work that is not pushed is lost when the session ends.
-- `docs/16-history.md` has a new line for the session: the date, what was done, what was learned.
+- `docs/log/timeline.md` has a new row for the session: the date, what was done, what was learned. A new T row is in `docs/log/choices.md`.
+- What the author accepts is written into doc 08 or 09 the same day, not only in a message or a shared document.
 
 ## Ask before
 

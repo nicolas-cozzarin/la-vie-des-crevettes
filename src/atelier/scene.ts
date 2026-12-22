@@ -12,7 +12,7 @@ import { drawStillShrimp, type StillShrimp } from './stillShrimp';
  * Draws a view of an area from its data, the way the game will: bed, things
  * on it, animals, cover, light, murk. It is a picture of how the area should
  * look, not the game. The sizing rules here are the ones the game's area
- * loader must follow. See docs/15-implementation-guide.md, step 3.
+ * loader must follow. See docs/log/steps-built.md, step 3.
  */
 
 export interface SceneView {

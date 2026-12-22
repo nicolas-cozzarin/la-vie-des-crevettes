@@ -10,7 +10,7 @@ import {
   partOriginX,
   type PartDef,
 } from '../art/shrimpParts';
-import { paintImage } from './images';
+import { paintImage } from '../art/paintImage';
 
 /**
  * A shrimp drawn once, standing still, for the atelier's pictures. It places

@@ -12,6 +12,10 @@ export class ActionState implements ActionInput {
   private bindings: Bindings;
   private readonly modes = new Map<Action, ActionMode>();
   private readonly downCodes = new Set<string>();
+  /** Actions held by a button on the screen (T162). */
+  private readonly pressed = new Set<Action>();
+  /** Where the stick on the screen points, or nowhere. */
+  private stick = { x: 0, y: 0 };
   /** What the game sees as held, after hold or toggle is applied. */
   private readonly active = new Set<Action>();
   private readonly queuedPressed = new Set<Action>();
@@ -62,15 +66,41 @@ export class ActionState implements ActionInput {
     }
   }
 
+  /** A button on the screen goes down: the same as a key bound to the action. */
+  press(action: Action): void {
+    const held = this.isPhysicallyDown(action);
+    this.pressed.add(action);
+    if (held) return;
+    this.setActive(action, this.modes.get(action) === 'toggle' ? !this.active.has(action) : true);
+  }
+
+  release(action: Action): void {
+    if (!this.pressed.delete(action) || this.modes.get(action) === 'toggle') return;
+    if (!this.isPhysicallyDown(action)) this.setActive(action, false);
+  }
+
+  /**
+   * The stick on the screen: a direction of length 1, or 0, 0. It may point
+   * any way. Pushing it comes out of a Hide that a tap began: the thumb says
+   * where to go, and needs no second tap first.
+   */
+  steer(x: number, y: number): void {
+    const begins = this.stick.x === 0 && this.stick.y === 0 && (x !== 0 || y !== 0);
+    if (begins && this.modes.get('hide') === 'toggle') this.setActive('hide', false);
+    this.stick = { x, y };
+  }
+
   /** Let go of everything, for instance when the window loses focus. */
   releaseAll(): void {
     this.downCodes.clear();
+    this.letGoOfScreen();
     for (const action of ACTIONS) this.setActive(action, false);
   }
 
   /** Forget everything, including presses not yet seen by the game. */
   reset(): void {
     this.downCodes.clear();
+    this.letGoOfScreen();
     this.active.clear();
     this.queuedPressed.clear();
     this.queuedReleased.clear();
@@ -110,6 +140,7 @@ export class ActionState implements ActionInput {
   }
 
   axis(): { x: number; y: number } {
+    if (this.stick.x !== 0 || this.stick.y !== 0) return { ...this.stick };
     const x = (this.isDown('moveRight') ? 1 : 0) - (this.isDown('moveLeft') ? 1 : 0);
     const y = (this.isDown('moveDown') ? 1 : 0) - (this.isDown('moveUp') ? 1 : 0);
     if (x !== 0 && y !== 0) return { x: x * Math.SQRT1_2, y: y * Math.SQRT1_2 };
@@ -121,15 +152,29 @@ export class ActionState implements ActionInput {
     if (on) {
       this.active.add(action);
       this.queuedPressed.add(action);
+      if (action === 'tailFlip') this.endToggled();
     } else {
       this.active.delete(action);
       this.queuedReleased.add(action);
     }
   }
 
+  /** A tail flip ends what was toggled on (doc 10, "Activities"). */
+  private endToggled(): void {
+    for (const [action, mode] of this.modes) {
+      if (mode === 'toggle') this.setActive(action, false);
+    }
+  }
+
+  private letGoOfScreen(): void {
+    this.pressed.clear();
+    this.stick = { x: 0, y: 0 };
+  }
+
   private isPhysicallyDown(action: Action): boolean {
     const [first, second] = this.bindings[action];
     return (
+      this.pressed.has(action) ||
       (first !== null && this.downCodes.has(first)) ||
       (second !== null && this.downCodes.has(second))
     );

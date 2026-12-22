@@ -15,7 +15,7 @@ export interface MenuLook {
   marker: number;
 }
 
-/** A column of choices. Arrows or the mouse choose, Enter or a click confirms. */
+/** A column of choices. Arrows or the mouse choose, Enter, a click or a tap confirms. */
 export class MenuList {
   private readonly texts: Phaser.GameObjects.Text[];
   private readonly marker: Phaser.GameObjects.Graphics;
@@ -34,10 +34,13 @@ export class MenuList {
     this.texts = entries.map((entry, index) => {
       const text = scene.add
         .text(x, y + index * look.gap, entry.label, textStyle(look.size, look.color))
-        .setOrigin(0.5)
+        .setOrigin(0.5);
+      // The whole line answers, not only its letters: a finger is wide (T162).
+      const zone = scene.add
+        .zone(x, y + index * look.gap, Math.max(text.width + 80, look.gap * 5), look.gap)
         .setInteractive({ useHandCursor: true });
-      text.on('pointerover', () => this.select(index));
-      text.on('pointerdown', () => {
+      zone.on('pointerover', () => this.select(index));
+      zone.on('pointerdown', () => {
         this.select(index);
         entry.run();
       });

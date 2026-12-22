@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from './app';
+import { touchModeFor } from './core/input/touchMode';
 import { COLORS, GAME_HEIGHT, GAME_WIDTH } from './config';
 import { debugState } from './debug';
 import { i18n } from './i18n';
@@ -49,7 +50,10 @@ const game = new Phaser.Game({
 });
 
 // Once per frame, before any scene runs, so every scene sees the same presses.
-game.events.on(Phaser.Core.Events.PRE_STEP, () => app.actions.update());
+game.events.on(Phaser.Core.Events.PRE_STEP, () => {
+  app.touch.setMode(touchModeFor(game.scene.getScenes(true).map((scene) => scene.scene.key)));
+  app.actions.update();
+});
 
 window.__lvdc = {
   scenes: () => game.scene.getScenes(true).map((scene) => scene.scene.key),

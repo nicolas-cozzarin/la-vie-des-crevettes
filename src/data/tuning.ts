@@ -1116,6 +1116,14 @@ export const PLACE_NAME = {
  */
 export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
 
+/** The controls for a finger, in CSS pixels (doc 03; T162). The buttons are in `src/data/touch.ts`. */
+export const TOUCH = {
+  /** The stick: its width, how far its knob goes, the still middle, and where it waits for a thumb. */
+  stick: { size: 124, radius: 48, dead: 9, restX: 92, restBottom: 88 },
+  /** In the carnet: one entry for each `entry` slid, one page for a slide of `page`. */
+  swipe: { entry: 26, page: 56 },
+};
+
 /**
  * Behind the words of the title (T161): the bed's own scale and how deep the
  * water over it looks, the light sliding in two layers, and one shrimp,

@@ -27,7 +27,7 @@ Doc 19 says where each thing lives. The folders:
 | `src/scenes/` | Boot, Title, Drift, Play (every place from the mangrove to the open sea, and the farm pond), Tank, Bag, Hud, Pause, Journal, Settings, Controls, About. `games.ts` lists the ones a game is played in |
 | `src/art/` | The painters, and `TextureFactory`, which draws a picture when it is asked for by name |
 | `src/atelier/`, `atelier.html` | The page that shows the art |
-| `src/platform/` | The only code that touches the browser: keyboard, storage, address, sound, the page closing |
+| `src/platform/` | The only code that touches the browser: keyboard, fingers, storage, address, sound, the page closing |
 | `src/ui/` | Buttons, the menu list, text styles |
 | `tests/unit/`, `tests/content/`, `tests/e2e/` | The rules. The data, the texts and these documents. The game played in a browser |
 

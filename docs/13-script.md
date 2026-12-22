@@ -745,6 +745,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `settings.volume.music` | Music | Musique |
 | `settings.volume.ambience` | Ambience | Ambiance |
 | `settings.volume.effects` | Effects | Effets |
+| `settings.volume.voice` | Voice | Voix |
 | `settings.captions` | Captions for sounds | Sous-titres des sons |
 | `settings.gentle` | Gentle mode | Mode doux |
 | `settings.gentle.help` | Hunters pass by and never chase. | Les chasseurs passent sans jamais poursuivre. |

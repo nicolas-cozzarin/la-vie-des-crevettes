@@ -81,7 +81,8 @@ describe('rules that never bend', () => {
     const credits = read('CREDITS.md');
     const missing = files
       .filter((path) => path.startsWith('public/'))
-      .map((path) => path.split('/').pop() ?? path)
+      // The narrator's recordings are credited by the folder: one voice, one row (doc 05).
+      .map((path) => /audio\/voice\/\w+\//.exec(path)?.[0] ?? path.split('/').pop() ?? path)
       .filter((name) => !credits.includes(name));
     expect(missing, 'files with no row in CREDITS.md').toEqual([]);
   });

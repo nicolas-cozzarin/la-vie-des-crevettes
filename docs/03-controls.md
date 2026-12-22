@@ -74,7 +74,7 @@ The first version does not have touch controls. A device with no keyboard sees t
 | Controls | Bindings | As above | As above |
 | Controls | Sense | Hold, Toggle | Hold |
 | Controls | Hide | Hold, Toggle | Hold |
-| Sound | Master, Music, Ambience, Effects | 0 to 100 | 80, 70, 80, 80 |
+| Sound | Master, Music, Ambience, Effects, Voice | 0 to 100 | 80, 70, 80, 80, 90 |
 | Sound | Captions for sounds | On, Off | Off |
 | Comfort | Gentle mode (no chases) | On, Off | Off |
 | Comfort | Reduced motion | On, Off | From the browser |

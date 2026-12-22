@@ -77,6 +77,7 @@ npm test           unit and content tests
 npm run test:e2e   browser test
 npm run lint       lint and format check
 npm run check      lint, tests and build together
+npm run voice      which narrated lines to record again
 ```
 
 ## Done means

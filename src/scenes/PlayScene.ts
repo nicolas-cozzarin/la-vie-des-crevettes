@@ -680,6 +680,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
       this.narrator = narrator;
+      narrator.prepare(place);
       this.teller = new StoryTeller(this.bus, narrator, life, place, this.favourite);
       this.bus.on('step:done', ({ id }) => {
         if (id === 's1.bird') this.threats.director.ambientLeft = 1;

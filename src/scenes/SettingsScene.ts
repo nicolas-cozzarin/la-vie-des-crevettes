@@ -21,7 +21,7 @@ const GROUP_X = 500;
 const LABEL_X = 760;
 const VALUE_X = 1310;
 const ROW_TOP = 196;
-const ROW_GAP = 50;
+const ROW_GAP = 47;
 /** Space before each group after the first. */
 const GROUP_GAP = 22;
 const MESSAGE_Y = 990;
@@ -189,6 +189,7 @@ export class SettingsScene extends Phaser.Scene {
       case 'music':
       case 'ambience':
       case 'effects':
+      case 'voice':
         return t(`settings.volume.${row.id}`);
       case 'captions':
         return t('settings.captions');
@@ -220,6 +221,7 @@ export class SettingsScene extends Phaser.Scene {
       case 'music':
       case 'ambience':
       case 'effects':
+      case 'voice':
         return between(String(levelShown(s.volume[row.id])));
       case 'captions':
       case 'gentleMode':

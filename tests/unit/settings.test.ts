@@ -19,7 +19,13 @@ describe('settings', () => {
     expect(settings.bindings).toEqual(DEFAULT_BINDINGS);
     expect(settings.senseMode).toBe('hold');
     expect(settings.hideMode).toBe('hold');
-    expect(settings.volume).toEqual({ master: 0.8, music: 0.7, ambience: 0.8, effects: 0.8 });
+    expect(settings.volume).toEqual({
+      master: 0.8,
+      music: 0.7,
+      ambience: 0.8,
+      effects: 0.8,
+      voice: 0.9,
+    });
     expect(settings.gentleMode).toBe(false);
     expect(settings.textScale).toBe(1);
   });
@@ -70,7 +76,13 @@ describe('settings', () => {
     expect(settings.bindings.tailFlip).toEqual(['KeyG', null]);
     expect(settings.bindings.moveUp).toEqual(['KeyW', 'ArrowUp']);
     expect(settings.senseMode).toBe('hold');
-    expect(settings.volume).toEqual({ master: 1, music: 0.7, ambience: 0, effects: 0.8 });
+    expect(settings.volume).toEqual({
+      master: 1,
+      music: 0.7,
+      ambience: 0,
+      effects: 0.8,
+      voice: 0.9,
+    });
     expect(settings.textScale).toBe(1);
     expect(settings.gentleMode).toBe(true);
     expect(settings.keyLabels).toEqual({ KeyW: 'z' });

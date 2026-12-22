@@ -322,6 +322,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     if (!this.explore) {
       const narrator = new Narrator(() => this.hud, this.life.narrated, this.life.placesSeen);
       this.narrator = narrator;
+      narrator.prepare('drift');
       this.teller = new DriftTeller(this.bus, narrator, this.life);
       this.teller.begin();
     }

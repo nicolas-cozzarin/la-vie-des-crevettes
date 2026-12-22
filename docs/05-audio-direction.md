@@ -81,7 +81,7 @@ All small and soft.
 - Music sits about 6 dB under the effects. Ambience sits under the music.
 - No sound reaches full scale. Peaks stay below -6 dBFS.
 - The threat cue is felt more than heard. There are no jump scares.
-- Four volume sliders: master, music, ambience, effects.
+- Five volume sliders: master, music, ambience, effects, voice.
 - Sound pauses when the browser tab is hidden.
 
 ## Captions
@@ -118,16 +118,25 @@ Search words that help: ambient, underwater, lofi, calm, drone, pad, kalimba, fe
 
 ## Voice (D47)
 
-Decided by the author on 2026-11-16: the narration is spoken as well as shown, in English and in French, and must never sound robotic. The author records both languages, later. No AI voice. "As simple as possible without being glitchy."
+Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is spoken as well as shown, in English and in French, by a deep, calm woman's voice, as human as possible, made with a free voice tool. "As simple as possible without being glitchy."
 
-- The author's recordings are original work, credited in `CREDITS.md` like any other file.
-- One voice per language for all narration. Low, close, unhurried, as if from inside. Never acted.
-- The text still shows. The line holds until the voice ends, plus 1 s (doc 12).
-- Settings gain a "Voice" volume beside music and effects. At zero, the text shows alone.
-- One file per line, named by its key: `public/assets/audio/voice/en/narr.c1.arrive.ogg`. A missing file leaves the text alone, so a line can be written before it is spoken.
-- 76 lines in each language, about 3 s each: about 1.5 MB per language. The budget below grows to match.
-- A list made from doc 13 shows which lines have a recording and which do not, so a changed line is easy to record again.
-- Never two voices at once. A new line waits for the one being spoken.
+- One voice for all narration, the same in both languages. Low, close, unhurried, as if from inside. Never acted.
+- The text shows while she speaks. It holds until the voice ends, plus 1 s (doc 12).
+- The "Voice" volume is in the settings beside music and effects. At zero, the text shows alone, for its usual time.
+- The music and the ambience stand back while she speaks. Fear and hiding muffle the shrimp's world, not her.
+- Never two voices at once. A new line waits for the one being spoken. She stops with the pause menu and goes on from the same word.
+- A recording made by a person can take the place of any line, in the same way.
+
+**When a line changes.** Each recording keeps a mark of the exact words it says (`src/data/voice.json`). Change the words in the locale files and the recording is no longer played: the line shows as text alone until it is recorded again. Nothing else has to be done, and nothing breaks. A new line needs nothing either.
+
+```
+npm run voice                      what is recorded, changed or missing, in both languages
+npm run voice -- list fr           what is left to record in French, with numbers in words
+npm run voice -- add fr <folder>   take in a folder of recordings, one file per line
+npm run voice -- prune             drop the recordings of lines that are gone
+```
+
+`tools/voice/README.md` says how to record. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. 112 recordings in each language, about 4 MB per language. A chapter's lines load when it begins, and only in the language played.
 
 ## Credits process
 
@@ -138,7 +147,10 @@ A sound file is not added to the game until it has a row in `CREDITS.md` with: f
 - Two encodings of each file so every browser can play it: OGG and M4A.
 - Effects: mono. Music and ambience: stereo, about 112 kbps.
 - Budget: 12 MB of audio in total, 3 MB for the first release.
-- Each area's music and ambience load when the area loads, not at start-up.
+- Each area's music and ambience load when the area loads, not at start-up, and are let go of when it is left. The small sounds load as soon as sound may play, so that the first of each is heard.
+- A small sound heard often has two or three files, and strays a little in speed and level each time.
+- A name with nothing to play yet is on the `SILENT` list in `src/data/sounds.ts`, with what it waits for. A test fails on a name that is silent and not listed.
+- The voice is MP3 alone, which every browser plays. It is counted apart from the budget: about 4 MB per language, of which a player loads one.
 
 ## Sounds for the first release
 

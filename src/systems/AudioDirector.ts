@@ -38,6 +38,8 @@ export interface AudioSnapshot {
   started: boolean;
   music: string | null;
   ambience: string | null;
+  /** The recording the narrator is saying, or null. */
+  voice: string | null;
   mix: MixLevels;
   /** The caption on screen, by its key, or null. None shows with captions off. */
   caption: string | null;
@@ -99,12 +101,18 @@ export class AudioDirector {
     on('threat:strike', ({ kind }) => this.cue(strikeCue(kind)));
     on('threat:escaped', () => this.cue(RELIEF));
 
-    const onPause = () => this.hush();
-    scene.events.on(Phaser.Scenes.Events.PAUSE, onPause);
-    scene.events.on(Phaser.Scenes.Events.SLEEP, onPause);
+    // The narrator stops with the scene, and goes on with it from the same word.
+    const onPause = () => {
+      this.hush();
+      app.sound.voice.hold();
+    };
+    const onResume = () => app.sound.voice.goOn();
+    const { PAUSE, SLEEP, RESUME, WAKE } = Phaser.Scenes.Events;
+    for (const event of [PAUSE, SLEEP]) scene.events.on(event, onPause);
+    for (const event of [RESUME, WAKE]) scene.events.on(event, onResume);
     this.stops.push(() => {
-      scene.events.off(Phaser.Scenes.Events.PAUSE, onPause);
-      scene.events.off(Phaser.Scenes.Events.SLEEP, onPause);
+      for (const event of [PAUSE, SLEEP]) scene.events.off(event, onPause);
+      for (const event of [RESUME, WAKE]) scene.events.off(event, onResume);
     });
   }
 

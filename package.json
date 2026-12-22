@@ -17,7 +17,8 @@
     "test:e2e": "playwright test",
     "lint": "eslint . && prettier --check .",
     "check": "npm run lint && npm test && npm run build",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "voice": "node tools/voice/voice.mjs"
   },
   "dependencies": {
     "phaser": "4.2.1"

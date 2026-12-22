@@ -724,6 +724,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `title.menu.continue` | Continue | Continuer |
 | `title.menu.newLife` | New life | Nouvelle vie |
 | `title.newLife.confirm` | This ends the life under way. The carnet stays. Press Enter again. | Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur Entrée. |
+| `title.newLife.confirm.touch` | This ends the life under way. The carnet stays. Tap once more. | Cela met fin à la vie en cours. Le carnet reste. Touche encore une fois. |
 | `title.menu.settings` | Settings | Réglages |
 | `title.menu.about` | About | À propos |
 | `title.generation` | Life {n} | Vie {n} |
@@ -755,13 +756,13 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `settings.off` | Off | Non |
 | `settings.startOver` | Start over | Tout recommencer |
 | `settings.startOver.confirm` | This erases the life, the carnet and the companions. Press Enter again to start over. | Cela efface la vie, le carnet et les compagnes. Appuie encore sur Entrée pour tout recommencer. |
+| `settings.startOver.confirm.touch` | This erases the life, the carnet and the companions. Tap once more to start over. | Cela efface la vie, le carnet et les compagnes. Touche encore une fois pour tout recommencer. |
 | `settings.startOver.done` | Started over. | C'est recommencé. |
 | `about.title` | About | À propos |
 | `about.personal` | La vie des crevettes is a personal project. | La vie des crevettes est un projet personnel. |
 | `about.sources` | Sources for the carnet | Sources du carnet |
 | `about.credits` | Credits | Crédits |
 | `about.counter` | This site counts visits anonymously. No cookies. | Ce site compte les visites de façon anonyme. Aucun cookie. |
-| `notice.keyboard` | This game is played with a keyboard. Open it on a computer. | Ce jeu se joue au clavier. Ouvre-le sur un ordinateur. |
 | `notice.saved` | Kept. | Gardé. |
 | `end.continued` | The rest of the life is being made. Stay here as long as you like. | La suite de la vie est en préparation. Reste ici autant que tu veux. |
 

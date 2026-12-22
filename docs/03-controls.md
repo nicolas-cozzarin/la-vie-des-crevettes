@@ -1,6 +1,6 @@
 # 03. Controls and settings
 
-Status: draft 0.2, 2026-11-13. Keyboard only for the first version (D20). Default keys confirmed by the author (D21).
+Status: 2026-12-22. Keyboard (D20), and fingers on a phone or tablet (D49). Default keys confirmed by the author (D21).
 
 ## Default bindings
 
@@ -47,7 +47,7 @@ Rules:
 
 ## Hold or toggle
 
-Sense and Hide are held by default. Each can be switched to toggle (press once to start, again to stop) in settings.
+Sense and Hide are held by default. Each can be switched to toggle (press once to start, again to stop) in settings. A tail flip also ends what was toggled on.
 
 ## Prompts
 
@@ -64,7 +64,24 @@ A prompt for an action appears the first three times the action is possible, the
 
 ## On a phone or tablet
 
-The first version does not have touch controls. A device with no keyboard sees the title art and one line: "This game is played with a keyboard. Open it on a computer." Touch and gamepad support are on the roadmap, and the input code is written so they can be added without touching the game logic.
+The whole game can be played with fingers (D49, T162). The controls come over the picture when a finger touches the screen, and from the start on a device that has nothing else. A key press puts them away.
+
+| Control | Where | Does |
+|---------|-------|------|
+| The stick | Comes up under the left thumb, wherever it lands on the left of the screen | Moves, in any direction. How far the thumb goes makes no difference to the speed, as with the keys |
+| Five buttons | Under the right thumb: eat (the largest), tail flip, hide, sense, greet | The same as the keys, pressed or held |
+| Pause, the carnet | The top corners | The same as the keys |
+| The way back | The top left corner, in the settings, the carnet and About | Escape |
+
+- The buttons carry the painted figures of "What shrimp do", and no words. A prompt shows the button's picture where it would name a key, and the button lights up.
+- They are measured in CSS pixels, not in the picture's own, so that they are as wide as a thumb on every screen. They may stand on the dark bands beside the picture.
+- The Drift, the tank and the bag have only the stick, pause and the carnet: nothing else is asked for there.
+- Menus: a tap on a line chooses it. In the settings, the left arrow of a value lowers it. In the carnet, a slide up or down goes through the entries and a slide sideways turns the page.
+- On a device with nothing but its screen, Hide starts as a toggle, since both thumbs are busy, and pushing the stick comes out of it. The list of keys is not offered.
+- On a phone, the text starts at 150%, and beginning or continuing a life asks the browser for the whole screen, held sideways. An iPhone's browser does not allow it, and the game goes on in the page.
+- A phone held upright is too narrow to read: the game pauses and shows a phone being turned.
+
+A gamepad can come later as one more source behind the same interface.
 
 ## Settings
 
@@ -108,4 +125,4 @@ export interface ActionInput {
 export type Bindings = Record<Action, [string | null, string | null]>; // KeyboardEvent.code values
 ```
 
-Keyboard is one source feeding `ActionInput`. Gamepad and touch can later be added as further sources behind the same interface.
+The keyboard (`KeyboardSource`) and the screen (`TouchPad`) both feed `ActionState`, which is the `ActionInput` the game reads. From the screen, `axis()` may point any way.

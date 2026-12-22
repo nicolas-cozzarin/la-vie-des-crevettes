@@ -154,4 +154,87 @@ describe('ActionState', () => {
       expect(state.isDown('hide')).toBe(false);
     });
   });
+
+  it('a tail flip ends what was toggled on (doc 10, "Activities")', () => {
+    const state = fresh();
+    state.setMode('hide', 'toggle');
+    state.keyDown('KeyC');
+    state.keyUp('KeyC');
+    expect(state.isDown('hide')).toBe(true);
+    state.keyDown('Space');
+    expect(state.isDown('hide')).toBe(false);
+    expect(state.isDown('tailFlip')).toBe(true);
+  });
+
+  describe('from the screen (T162)', () => {
+    it('a button is the same as a key: pressed once, held, let go', () => {
+      const state = fresh();
+      state.press('interact');
+      state.update();
+      expect(state.justPressed('interact')).toBe(true);
+      expect(state.isDown('interact')).toBe(true);
+      state.update();
+      expect(state.justPressed('interact')).toBe(false);
+      state.release('interact');
+      state.update();
+      expect(state.justReleased('interact')).toBe(true);
+      expect(state.isDown('interact')).toBe(false);
+    });
+
+    it('a button set to toggle starts with one press and stops with the next', () => {
+      const state = fresh();
+      state.setMode('hide', 'toggle');
+      state.press('hide');
+      state.release('hide');
+      expect(state.isDown('hide')).toBe(true);
+      state.press('hide');
+      state.release('hide');
+      expect(state.isDown('hide')).toBe(false);
+    });
+
+    it('pushing the stick comes out of a Hide that a tap began, and leaves Sense be', () => {
+      const state = fresh();
+      state.setMode('hide', 'toggle');
+      state.setMode('sense', 'toggle');
+      state.press('hide');
+      state.release('hide');
+      state.press('sense');
+      state.release('sense');
+      state.steer(0, 1);
+      expect(state.isDown('hide')).toBe(false);
+      expect(state.isDown('sense')).toBe(true);
+      // Held on, the stick does not undo a tap made since.
+      state.press('hide');
+      state.steer(0.1, 0.99);
+      expect(state.isDown('hide')).toBe(true);
+    });
+
+    it('a key and a button held together hold until both are up', () => {
+      const state = fresh();
+      state.keyDown('KeyE');
+      state.press('interact');
+      state.keyUp('KeyE');
+      expect(state.isDown('interact')).toBe(true);
+      state.release('interact');
+      expect(state.isDown('interact')).toBe(false);
+    });
+
+    it('the stick points any way, and goes back to the keys when let go', () => {
+      const state = fresh();
+      state.keyDown('KeyD');
+      state.steer(0.6, -0.8);
+      expect(state.axis()).toEqual({ x: 0.6, y: -0.8 });
+      state.steer(0, 0);
+      expect(state.axis()).toEqual({ x: 1, y: 0 });
+    });
+
+    it('lets go of all of it when the page is left', () => {
+      const state = fresh();
+      state.press('sense');
+      state.steer(1, 0);
+      state.releaseAll();
+      expect(state.isDown('sense')).toBe(false);
+      expect(state.axis()).toEqual({ x: 0, y: 0 });
+    });
+  });
 });

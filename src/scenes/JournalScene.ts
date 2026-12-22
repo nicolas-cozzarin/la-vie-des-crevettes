@@ -160,7 +160,8 @@ export class JournalScene extends Phaser.Scene {
         textStyle(22, COLORS.paper),
       )
       .setOrigin(0.5)
-      .setAlpha(0.7);
+      .setAlpha(0.7)
+      .setVisible(!app.touch.used);
     this.render();
 
     onMenuKey(this, (key) => this.handle(key));

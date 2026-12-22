@@ -1,7 +1,7 @@
 import { imageFit } from '../art/fit';
 import { PAINTERS, PAINTER_GROUPS, type PainterGroup } from '../art/painters';
 import { loadFonts } from '../platform/fonts';
-import { paintImage } from './images';
+import { paintImage } from '../art/paintImage';
 import { linkPicture, tabIcon } from './links';
 import {
   LAGOON_SCENES,

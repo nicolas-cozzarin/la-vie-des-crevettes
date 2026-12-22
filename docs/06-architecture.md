@@ -80,7 +80,7 @@ la-vie-des-crevettes/
 │  ├─ systems/                AreaLoader, MoodPresenter, AudioDirector, ScentField, DayNight, Shoal, Narrator, Counter
 │  ├─ art/                    TextureFactory and the painters: code-drawn images (doc 14)
 │  ├─ atelier/                the code of atelier.html. No Phaser
-│  ├─ platform/               the browser: keyboard events, storage, keyboard layout, sound, fonts, touch-only devices
+│  ├─ platform/               the browser: keyboard events, storage, keyboard layout, sound, fonts, the controls for a finger
 │  └─ ui/                     prompts, panels, rebind dialog
 ├─ tests/
 │  ├─ unit/
@@ -346,4 +346,4 @@ Every push to `main` publishes the game. Work on branches and merge when a step 
 
 ## Left out on purpose
 
-A server, accounts, cloud saves, touch controls, gamepad, offline install. Touch and gamepad are on the roadmap. The rest is not planned.
+A server, accounts, cloud saves, gamepad, offline install. A gamepad is on the roadmap. The rest is not planned.

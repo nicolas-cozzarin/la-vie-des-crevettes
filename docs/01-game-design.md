@@ -39,7 +39,7 @@ These are not open for tuning.
 ## Audience and platform
 
 - General public, teens and adults, including people who rarely play games (D1).
-- Runs in a desktop browser from a link. Keyboard only in the first version (D20).
+- Runs in a browser from a link, with a keyboard (D20) or with fingers on a phone or tablet (D49).
 - French and English (D28).
 
 ## The player shrimp (D6)

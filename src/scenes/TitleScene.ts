@@ -8,6 +8,7 @@ import { isPlayableArea } from '../data/areas/index';
 import { FARM } from '../data/tuning';
 import { t } from '../i18n';
 import { touchOnly } from '../platform/device';
+import { TitleWater } from '../systems/TitleWater';
 import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
@@ -18,6 +19,8 @@ export class TitleScene extends Phaser.Scene {
   /** The line at the foot, and whether New life was asked for once and waits for its second Enter. */
   private foot!: Phaser.GameObjects.Text;
   private newLifeArmed = false;
+  private water!: TitleWater;
+  private menu: MenuList | null = null;
 
   constructor() {
     super('Title');
@@ -30,6 +33,9 @@ export class TitleScene extends Phaser.Scene {
     this.newLifeArmed = false;
     this.cameras.main.setBackgroundColor(COLORS.deepTeal);
     document.title = t('title.name');
+
+    this.water = new TitleWater(this, () => app.settings.reducedMotion);
+    this.menu = null;
 
     const centerX = GAME_WIDTH / 2;
 
@@ -70,13 +76,14 @@ export class TitleScene extends Phaser.Scene {
       { size: 44, gap, color: COLORS.paper, marker: TINTS.paleGreen },
       () => this.disarm(),
     );
+    this.menu = menu;
     onMenuKey(this, (key) => menu.handle(key));
     if (other) {
       // Its one line, in small type under it.
       this.add
         .text(
           centerX,
-          top + life.length * gap + 38,
+          top + life.length * gap + 44,
           t('title.otherLife.note'),
           textStyle(22, COLORS.paleGreen),
         )
@@ -92,6 +99,11 @@ export class TitleScene extends Phaser.Scene {
       .text(centerX, GAME_HEIGHT - 64, '', textStyle(24, COLORS.paleGreen))
       .setOrigin(0.5);
     this.disarm();
+  }
+
+  /** The shrimp behind the words, and its antennae on the entry that is chosen. */
+  override update(_time: number, deltaMs: number): void {
+    this.water.update(deltaMs / 1000, this.menu?.chosen ?? null);
   }
 
   /** The foot of the title: empty, unless the browser keeps nothing. */

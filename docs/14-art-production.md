@@ -458,11 +458,16 @@ A page that shows the art without starting the game. It is how the author looks 
 | The six moods | `?show=moods` | The shrimp held still in each posture of the table above |
 | Telling shrimp apart | `?show=companions` | The player, Brise, Nacre and Écume side by side |
 | Sheets | `?show=shrimp`, `world`, `drift`, `mangrove`, `lagoon`, `creatures`, `lagoonAnimals`, `channel`, `effects` | Every painter of a family on the ground colour of its area, with its name and size. Tiles are shown repeated. Cover is shown a second time at 40% |
+| Links and tabs | `?show=links` | The picture shown beside a shared link and the icon of the browser's tab |
 | Any place | `?view=x,y`, and `&area=lagoon` for the lagoon | One screen of the area centred as near that point as the game's camera could be |
 
 The scenes are pictures of how an area should look. They are not the game: nothing moves. But `src/atelier/scene.ts` draws an area from its data by the rules of the next section, and the game's area loader must follow the same rules, so that the game looks like the scenes.
 
 `src/atelier/stillShrimp.ts` draws a shrimp at rest from a `RigExpression` and a `RigLook`. It copies the attachment numbers of `ShrimpRig`. If one changes, change the other.
+
+### Links and tabs
+
+Two pictures stand for the game where the game is not running, so they are files: `public/link.jpg` (1200 × 630, beside a shared link) and `public/icon.png` (192 × 192, on the tab). They are drawn from the game's own painters in `src/atelier/links.ts` (T161). To make them again after a change: open `?show=links`, save each picture from the page at its full size (the first as JPEG), and put it in place of the file. `index.html` names both, with the lines a link shows.
 
 ## From data to picture
 

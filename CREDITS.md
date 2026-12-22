@@ -4,6 +4,10 @@
 
 Code: MIT licence. See `LICENSE` (decision D27a).
 
+## Made for this game
+
+Every other picture is painted by code while the game runs. These two are saved as files, from the atelier page (`docs/14-art-production.md`, "Links and tabs"): `public/link.jpg`, shown beside a shared link, and `public/icon.png`, on the browser's tab. MIT licence, as the code.
+
 ## Third-party assets
 
 Every file under `public/assets/` that was not made for this game has a row here. The build fails if one is missing. Accepted licences: CC0, public domain, CC BY 3.0 or 4.0, SIL Open Font License for fonts.

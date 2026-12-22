@@ -1117,6 +1117,42 @@ export const PLACE_NAME = {
 export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
 
 /**
+ * Behind the words of the title (T161): the bed's own scale and how deep the
+ * water over it looks, the light sliding in two layers, and one shrimp,
+ * `length` pixels long, walking at `walk` BL a second between its stops, all
+ * on the left, clear of the words.
+ */
+export const TITLE = {
+  scale: 1.5,
+  deep: 0.72,
+  light: [
+    { scale: 1.7, alpha: 0.1, vx: 9, vy: 5 },
+    { scale: 2.3, alpha: 0.08, vx: -7, vy: 6 },
+  ],
+  length: 330,
+  walk: 0.28,
+  heading: -0.35,
+  gut: 0.8,
+  /** Seconds the antennae turn to an entry once it is chosen, and how closely. */
+  attends: 4,
+  aim: 0.75,
+  /** Radians to either side of its head within which it turns them there. */
+  ahead: 1.5,
+  stroll: {
+    stops: [
+      { x: 430, y: 720 },
+      { x: 330, y: 560 },
+      { x: 500, y: 860 },
+      { x: 300, y: 830 },
+    ],
+    rest: [9, 16] as [number, number],
+    groomAfter: 3.5,
+    groom: 5,
+    reach: 14,
+  },
+};
+
+/**
  * Grooming (doc 02; doc 10, "Comfort"; T160): with comfort over `comfort`,
  * idle for `after` seconds, a bout of `bout` seconds, 2.5 for each antenna,
  * and at least `again` seconds until the next.

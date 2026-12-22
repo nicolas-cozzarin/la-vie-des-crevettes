@@ -50,6 +50,12 @@ export class MenuList {
     return this.index;
   }
 
+  /** Where the chosen entry stands. */
+  get chosen(): { x: number; y: number } | null {
+    const text = this.texts[this.index];
+    return text ? { x: text.x, y: text.y } : null;
+  }
+
   /** Returns true if the key meant something to the list. */
   handle(key: MenuKey): boolean {
     if (key === 'up') this.select((this.index + this.entries.length - 1) % this.entries.length);

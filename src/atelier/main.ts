@@ -1,6 +1,8 @@
 import { imageFit } from '../art/fit';
 import { PAINTERS, PAINTER_GROUPS, type PainterGroup } from '../art/painters';
+import { loadFonts } from '../platform/fonts';
 import { paintImage } from './images';
+import { linkPicture, tabIcon } from './links';
 import {
   LAGOON_SCENES,
   MANGROVE_SCENES,
@@ -148,6 +150,15 @@ function companions(): HTMLElement {
   return wrap;
 }
 
+function links(): HTMLElement {
+  const wrap = element('div', undefined, 'sheet');
+  wrap.append(
+    figure(shown(linkPicture(), 600), 'link', '1200 × 630 · beside a shared link'),
+    figure(shown(tabIcon(), 96), 'icon', '192 × 192 · on the tab'),
+  );
+  return wrap;
+}
+
 const sections: Section[] = [
   {
     id: 'scenes',
@@ -178,6 +189,12 @@ const sections: Section[] = [
     title: 'Telling shrimp apart',
     note: 'Same species, one small difference each.',
     build: companions,
+  },
+  {
+    id: 'links',
+    title: 'Links and tabs',
+    note: 'What stands for the game outside it. Saved as files in public/ (docs/14-art-production.md).',
+    build: links,
   },
   ...PAINTER_GROUPS.filter((group) => group.names.length > 0).map((group) => ({
     id: group.id,
@@ -211,6 +228,9 @@ if (place) {
   );
   main.append(block);
 }
+
+// The picture for links has words in the game's own font.
+if (!only || only === 'links') await loadFonts(3000);
 
 for (const section of sections) {
   if (place) break;

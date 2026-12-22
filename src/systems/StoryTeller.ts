@@ -21,6 +21,8 @@ export interface StoryFrame {
   wary: boolean;
   tired: boolean;
   frozen: boolean;
+  /** Cleaning its antennae (T160). */
+  grooming?: boolean;
   veryHungry: boolean;
   /** A threat's visit is under way. */
   visit: boolean;
@@ -366,6 +368,7 @@ export class StoryTeller {
     if (this.waryFor >= STORY.waryLine) this.narrator.say('narr.c1.wary');
     if (frame.tucked) this.narrator.say('narr.c1.cover');
     if (frame.tired) this.narrator.say('narr.tired');
+    if (frame.grooming) this.narrator.say('narr.groom');
     if (frame.frozen && frame.visit) this.narrator.say('narr.frozen');
     if (frame.veryHungry) this.narrator.say('narr.veryHungry');
     if (frame.nearestShrimp <= STORY.meet) this.narrator.say('narr.c1.meet');

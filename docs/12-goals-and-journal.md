@@ -108,8 +108,8 @@ Each has a stamp: a round ink drawing 160 px across, described here. Style in "I
 | `everyTaste` | Every taste | Eating all six foods | Six small marks in a circle, one for each food |
 | `nose` | Nose for it | Following a food ribbon to its patch 10 times | A ribbon curling in to a dot |
 | `quickTail` | Quick tail | 50 tail flips | A tail fan spread wide with three short lines behind it |
-| `unseen` | Unseen | A whole chapter that has a predator, with no chase begun | A leaf with two antennae showing from under it |
-| `neverCornered` | Never cornered | Reaching the open sea with `stats.cornered` at 0 | A ring of ripples, and the shrimp outside it |
+| `unseen` | Unseen | A whole chapter that has a predator, with no chase begun. The net is not one: it hunts nobody, so the shadow does not count (T160) | A leaf with two antennae showing from under it |
+| `neverCornered` | Never cornered | Reaching the open sea with `stats.cornered` at 0, in the same life (`stats.neverCornered`, T160) | A ring of ripples, and the shrimp outside it |
 | `underGrid` | Under the grid | Finishing The shadow | A square of grid with one line bent open |
 | `nightGrazer` | Night grazer | Eating at night 10 times | A thin moon over a patch of dots |
 | `neighbour` | Good neighbour | Finding the pistol shrimp and goby | A burrow mouth with two heads in it |
@@ -139,13 +139,14 @@ Being "followed" for `nose`: Sense showed a food ribbon to a patch, and the play
 |-----|--------|
 | `tailFlips` | Tail flips |
 | `cornered` | Times cornered, this generation |
+| `neverCornered` | 1 once the open sea is reached with `cornered` at 0. Kept from life to life, as `cornered` is not (T160) |
 | `cornered.<area>` | Times cornered in an area, this visit. The channel's is `cornered.channel` (T115) |
 | `cleanRun.<area>` | 1 once a clean run through the area is counted, this visit (T115) |
 | `cleanRuns` | Clean runs, for `c3.uncornered` (T115) |
 | `released.<area>.<threat>` | Visits of a threat that reached release in an area, so the story counts them across a save (T115) |
 | `ribbonsFollowed` | See `nose` |
 | `nightMeals` | Full grazes at night |
-| `grooms` | Completed grooming bouts. A sting's rubbing counts as one (T127) |
+| `grooms` | Completed grooming bouts (T160). A sting's rubbing counts as one (T127) |
 | `stings` | Times stung by an anemone (T127) |
 | `stingRubs` | Times the stung antenna was rubbed, once a sting (T127) |
 | `gutFull` | Times the gut filled while grazing: hunger down to 0.25 (T128) |

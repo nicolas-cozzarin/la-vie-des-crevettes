@@ -325,4 +325,6 @@ After the first spawning the player continues as the next generation.
 
 ## Saving
 
-One save slot in the browser. Saves at each chapter start and each rest under cover. Settings save on change. "Start over" is in the pause menu and asks for confirmation.
+One save slot in the browser. Saves at each chapter start, at each rest under cover, and when the game is left: by the pause menu, or with the page (T160). Leaving keeps everything found and done, and the life goes on from its last rest. In the Drift, which always begins again from its start, leaving keeps the carnet only. Settings save on change.
+
+"New life" on the title asks for a second Enter, since it ends the life under way (T160). "Start over" is in the settings opened from the title and asks for confirmation.

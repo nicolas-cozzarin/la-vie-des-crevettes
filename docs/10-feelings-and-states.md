@@ -143,7 +143,7 @@ target = 0.35
 Comfort moves toward the target with a time of 8 s when rising and 2 s when falling. Fright empties it fast. Ease returns slowly.
 
 What comfort does:
-- Above 0.5, a calm idle shrimp starts to groom after 4 s.
+- Above 0.5, a calm idle shrimp starts to groom after 4 s. For the player: standing on the bed with no key held, calm or social, not wary, no hunter about, no antenna sore. A bout is 5 s, both antennae. The next comes at least 10 s later. A key or a fright ends it, and a bout cut short does not count (`GROOMING`, T160).
 - Above 0.6, hidden and calm for 5 s, the player may choose "Rest until dusk".
 - It sets how wide the tail fan sways when content and how bright the music sits.
 - A discovery adds 0.1 at once.

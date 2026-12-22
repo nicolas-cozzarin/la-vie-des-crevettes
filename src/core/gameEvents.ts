@@ -3,10 +3,9 @@ import type { BondStage, Condition, DayPhase, StimulusKind, ThreatStage } from '
 import type { FoodKind, PlaceId } from './world/kinds';
 
 /**
- * Every event the game's systems send each other, on one `EventBus`. The
- * list is the one in docs/15-implementation-guide.md, "The game's events".
- * Step 4 sends the mood, condition, tail flip and discovery events; the rest are sent by
- * the steps that build them.
+ * Every event the game's systems send each other, on one `EventBus`. This
+ * is the list: a new event is added here first (docs/15-implementation-guide.md,
+ * "The game's events").
  */
 
 /** `player`, a companion's name, or the id of an unnamed shrimp. */

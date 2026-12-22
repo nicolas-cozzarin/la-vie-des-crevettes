@@ -47,12 +47,7 @@ export const ACHIEVEMENTS: readonly AchievementDef[] = [
     id: 'neverCornered',
     chapter: 5,
     group: 'escape',
-    when: {
-      all: [
-        { count: { stat: 'reached.openSea' }, atLeast: 1 },
-        { count: { stat: 'cornered' }, atMost: 0 },
-      ],
-    },
+    when: { count: { stat: 'neverCornered' }, atLeast: 1 },
   },
   {
     id: 'underGrid',

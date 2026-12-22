@@ -1,6 +1,6 @@
 # 19. Changing things safely
 
-Status: draft 0.1, 2026-11-15. Decision D40. How to change one thing in the game without breaking another. For the author, who may want to move the coast, a number or a picture later, and for whoever builds the next step.
+Status: 2026-12-22. Decision D40. How to change one thing in the game without breaking another. For the author, who may want to move the coast, a number or a picture later, and for whoever builds the next step.
 
 ## The idea
 
@@ -38,7 +38,7 @@ To undo a change that is already published, open the merged pull request on GitH
 | A food | **Ask first**. Rule 1. `FOOD_KINDS` | A row in doc 09, doc 11, the test's list | `rules.test.ts` holds the six foods |
 | A creature, thing or behaviour not in the docs | **Ask first** | Docs 11 and 10, a row in doc 09 | |
 | A journal fact | **Ask first**. A source row in doc 07 | The card in doc 07, then doc 13 | `docs.test.ts`: every source key cited is defined |
-| A decision | Its row in doc 09, first | The docs in its last column | `docs.test.ts`: every D and T id cited exists |
+| A decision | Its row in doc 09, first. A smaller choice, with a T number: its row in `docs/log/choices.md` | The docs in its last column | `docs.test.ts`: every D and T id cited exists |
 | A document's name | The file in `docs/` | Every link to it, README's table, CLAUDE.md's table | `docs.test.ts`: links lead somewhere, every doc is listed |
 | A rule of the game | `src/core/...`, with its unit test | Doc 10 or 02 | Unit tests |
 | A feeling's number: a rate, a gain, a level, a timer | `HUNGER`, `FEAR`, `COMFORT`, `CURIOSITY`, `COMPANY`, `WARY` or `MOOD` in `src/data/tuning.ts` | Doc 10 | `feelings.test.ts`, `mood.test.ts`, `discovery.test.ts` |
@@ -89,7 +89,10 @@ To undo a change that is already published, open the merged pull request on GitH
 | When a companion molts, and staying with her | `NPC.molt` in `src/data/tuning.ts`. Who and staying in `src/core/npc/companionMolt.ts`; where she shelters in `NpcMind.molt`; her body in `NpcShrimp`; when, in `Shoal.watchMolts` | Doc 10, "Molting". Doc 12, `c2.molt`. T104 | `companionMolt.test.ts`, `npc.test.ts`, `lagoon.spec.ts`. The game with `?explore=lagoon&time=night&debug` and Shift and F8 |
 | The life stage of an area | `STAGE_IN` in `src/data/areas/index.ts` | Doc 11, "Scale". `STAGE_LOOKS` in `src/art/expressions.ts` for how each stage looks | |
 | The save format | **Ask first**. `SaveV1`, `saveOf`, `lifeOf` and `loadSave` in `src/core/save/save.ts`. A new field gets a default in `loadSave`; `v` changes only when a field changes meaning | Doc 06's `SaveV1`. T89 | `save.test.ts`. The browser test resumes at the last rest |
-| When the life is saved | `SAVE` in `src/data/tuning.ts`, `RestSaver` in `src/core/save/`, `keep` in `PlayScene` | Doc 02. T89 | `save.test.ts`. The browser test |
+| When the life is saved | `SAVE` in `src/data/tuning.ts`, `RestSaver` in `src/core/save/`, `keep` in `PlayScene`. On leaving: `keepNow` in each scene of `src/scenes/games.ts`, called by `PauseScene` and by `src/platform/pageLeave.ts` | Doc 02. T89, T160 | `save.test.ts`. The browser test |
+| What is behind the words of the title: the water, the shrimp, where it walks | `TITLE` in `src/data/tuning.ts`, `src/core/title/stroll.ts` (when it stands, grooms and walks), `src/systems/TitleWater.ts` | Doc 04, "The title screen". T161 | `stroll.test.ts`. Look at it, also with reduced motion |
+| What a shared link and the tab show | `index.html`, `src/atelier/links.ts`, the files `public/link.jpg` and `public/icon.png` | Doc 14, "Links and tabs". `CREDITS.md`. T161 | `page.test.ts` |
+| When the shrimp grooms itself | `GROOMING` in `src/data/tuning.ts`, `src/core/feelings/grooming.ts`, `stepGrooming` in `PlayScene` | Doc 10, "What comfort does". T160 | `grooming.test.ts` |
 | A challenge, achievement or card: what it reads, its target, its chapter | `CHALLENGES` in `src/data/challenges.ts`, `ACHIEVEMENTS` in `achievements.ts`, `CARD_SPECS` in `journal.ts`, with `humans` for a card of "Among humans" (T124) and `wild` for one of "A wild life" (T126). A new page of cards: `CardPage` there, `JOURNAL_PAGES` and `isCardPage` in `src/core/journal/journal.ts`, `JournalScene`, its `journal.tab.<page>` text and its `icon.tab.<page>` painter. What the game counts: `count` in `src/core/progress/Progress.ts` and the events `ProgressKeeper` hears. What a challenge that teaches must follow over a crossing, a day or a visit before its stat is counted: `src/core/progress/teach.ts`, with its numbers in `TEACH` (T159) | Doc 12's tables, doc 13's texts. A card's facts are **Ask first**. Each card needs its `fact.<id>` line, and is released when its sources are read or it is marked `byAuthor` (D48, T125). T88, T90. Chapter 2's night meals, grazes under the plankton (zone F at night, `DayNight.thickAt`) and sidesteps: T109 | `progress.test.ts` in `tests/content` against doc 12 and in `tests/unit` for the counting |
 | An entry of the Discoveries page, or its picture | `DISCOVERIES` in `src/data/discoveries.ts` | Doc 13's names. T91 | `progress.test.ts` in `tests/content`: every thing an area can make found is listed |
 | A pinned challenge's target | `CHALLENGE_TARGETS` in `src/data/challenges.ts` | Doc 12, "Pinning". T91 | `progress.test.ts` in `tests/content`: the target exists in an area |

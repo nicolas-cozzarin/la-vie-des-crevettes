@@ -40,7 +40,7 @@ export interface NpcStep {
 /**
  * Another shrimp: the same motion, feelings and activities as the player's
  * own, a mind that chooses for it, and a rig that draws it. See
- * docs/15-implementation-guide.md, step 6.
+ * docs/log/steps-built.md, step 6.
  */
 export class NpcShrimp {
   readonly motion: ShrimpMotion;

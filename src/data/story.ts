@@ -132,6 +132,7 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.mood.afraid': { must: true },
   'narr.veryHungry': { each: true, every: 90 },
   'narr.tired': {},
+  'narr.groom': {},
   'narr.frozen': {},
   'narr.favourite': {},
   'narr.tooFast': {},

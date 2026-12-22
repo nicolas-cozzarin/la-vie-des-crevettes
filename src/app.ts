@@ -1,6 +1,6 @@
 import type { Action } from './core/input/actions';
 import { ActionState } from './core/input/ActionState';
-import { keyLabel } from './core/input/keyLabels';
+import { guessLayout, keyLabel } from './core/input/keyLabels';
 import { loadSettings, saveSettings, type SettingsV1 } from './core/save/settings';
 import type { KeyValueStore } from './core/save/store';
 import { i18n, t } from './i18n';
@@ -90,6 +90,7 @@ class App {
       named: i18n.has(nameKey) ? { [code]: t(nameKey) } : undefined,
       layout: this.layout,
       observed: this.current.keyLabels,
+      guessed: this.layout ? null : guessLayout(navigator.languages, this.current.keyLabels),
     });
   }
 

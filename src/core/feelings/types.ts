@@ -117,6 +117,8 @@ export interface FeelingsContext {
   breathless?: boolean;
   /** Stung: rubbing the antenna or holding it low (doc 18, the sting). Left out, false. */
   sore?: boolean;
+  /** Cleaning its antennae, idle and at ease (doc 02; T160). Left out, false. */
+  grooming?: boolean;
   /** More than 8 shrimp within 2 BL (doc 18, `crowded`; T155). Left out, false. */
   crowded?: boolean;
   /**

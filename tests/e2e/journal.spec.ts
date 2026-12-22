@@ -61,7 +61,7 @@ async function keepLife(page: Page): Promise<void> {
   await waitForScene(page, 'Title');
 }
 
-type Saved = typeof SAVE;
+type Saved = Omit<typeof SAVE, 'stats'> & { stats: Record<string, number> };
 const saved = (page: Page) =>
   page.evaluate(() => JSON.parse(localStorage.getItem('lvdc.save.v1') ?? 'null') as Saved | null);
 
@@ -227,9 +227,38 @@ test.describe('the save', () => {
     expect(errors).toEqual([]);
   });
 
+  test('leaving by the pause menu keeps what was found since the last rest (T160)', async ({
+    page,
+  }) => {
+    await keepLife(page);
+    await page.keyboard.press('Enter');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => window.__lvdc?.player() !== null);
+    const before = await saved(page);
+    // A tail flip is counted at once, and there was no rest since.
+    await page.keyboard.press('Space');
+    await page.waitForFunction(() => (window.__lvdc?.progress()?.stats.tailFlips ?? 0) > 0);
+    const flips = await page.evaluate(() => window.__lvdc?.progress()?.stats.tailFlips);
+
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'Pause');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('Enter');
+    await waitForScene(page, 'Title');
+    const after = await saved(page);
+    expect(after?.stats.tailFlips).toBe(flips);
+    expect(after?.area).toBe('mangrove');
+    expect(after?.at).toEqual(before?.at);
+  });
+
   test('New life begins in the Drift and keeps the carnet', async ({ page }) => {
     await keepLife(page);
     await page.keyboard.press('ArrowDown');
+    // It ends the life under way, so it is asked for twice (T160).
+    await page.keyboard.press('Enter');
+    await page.waitForTimeout(500);
+    expect(await page.evaluate(() => window.__lvdc?.scenes())).toEqual(['Title']);
+    expect((await saved(page))?.area).toBe('mangrove');
     await page.keyboard.press('Enter');
     await waitForScene(page, 'Drift');
     await page.waitForFunction(() => window.__lvdc?.progress() !== null);

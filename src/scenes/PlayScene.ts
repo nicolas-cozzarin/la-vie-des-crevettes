@@ -17,6 +17,7 @@ import type { MoltEvent } from '../core/molt/Molt';
 import { Unsteady } from '../core/molt/Unsteady';
 import { Habit } from '../core/feelings/habit';
 import { Weighing } from '../core/feelings/weigh';
+import { Grooming } from '../core/feelings/grooming';
 import { Sleep } from '../core/feelings/sleep';
 import { DaySleep, StingVisit } from '../core/progress/teach';
 import { FarEngine } from '../core/world/farEngine';
@@ -74,6 +75,7 @@ import {
   FARM,
   FRAME,
   GRAZE,
+  GROOMING,
   GREET,
   GUT,
   HABIT,
@@ -107,6 +109,7 @@ import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
 import { debugRequested, exploreTime } from '../platform/address';
+import { onPageLeave } from '../platform/pageLeave';
 import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
 import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
 import { AudioDirector } from '../systems/AudioDirector';
@@ -140,6 +143,7 @@ import { Silt } from '../systems/Silt';
 import { Rain } from '../systems/Rain';
 import { Bubbles } from '../systems/Bubbles';
 import { Clouds } from '../systems/Clouds';
+import type { GameHost } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
 
@@ -208,7 +212,7 @@ function discoverables(area: AreaDef): Discoverable[] {
  * chooses the area, comes in step 8. Until then Play opens the mangrove, and
  * `?explore=<area>` opens any area that has data.
  */
-export class PlayScene extends Phaser.Scene implements JournalHost {
+export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private areaId: PlayableArea = FIRST_AREA;
   private explore = false;
   private resume = false;
@@ -262,6 +266,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   /** Seconds until the notes look again. */
   private notesIn = 0;
   private restSaver!: RestSaver;
+  /** Where the life was last kept, as the data file writes it, or null for the place's start. */
+  private keptAt: { x: number; y: number } | null = null;
   /** Last frame's activity and tuck, to tell when Sense or cover is left. */
   private wasSensing = 0;
   private wasTucked = false;
@@ -334,6 +340,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
   private farEngine!: FarEngine | null;
   /** Sleep by day, tucked in or dug in (doc 18, `sleep`; T136). */
   private sleep!: Sleep;
+  /** Cleaning its antennae, idle and at ease (doc 02; T160). */
+  private grooming!: Grooming;
   /** Glare out on open sand by day (doc 18, `nightEyes`; T137). */
   private glare!: Glare;
   private viewScale = 1;
@@ -384,6 +392,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.resume = !this.explore && data.resume === true;
     this.start =
       (this.explore || this.resume) && data.at ? pointFor(this.areaId, data.at.x, data.at.y) : null;
+    this.keptAt = this.resume && data.at ? { ...data.at } : null;
     this.life = data.life ?? newLife();
     this.arriving = data.arriving === true;
     this.arrivingFrom = data.arrivingFrom ?? { r: 0, g: 0, b: 0 };
@@ -409,6 +418,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     this.habit = new Habit(HABIT);
     this.weighing = new Weighing(WEIGH);
     this.sleep = new Sleep(SLEEP);
+    this.grooming = new Grooming(GROOMING);
     this.glare = new Glare();
     this.farEngine = area.farEngine
       ? new FarEngine(FAR_ENGINE, (this.life.stats.farEngine ?? 0) > 0)
@@ -711,6 +721,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       leaves: this.leaves?.count ?? 0,
       farEngine: this.farEngine?.on === true,
       asleep: this.sleep.asleep,
+      grooming: this.grooming.on,
       rested: this.feelings.has('rested'),
       shortOfSleep: this.feelings.has('shortOfSleep'),
       slept: this.sleep.slept,
@@ -810,8 +821,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
     // If the tab loses focus, the game pauses.
     const stopBlur = app.keyboard.onBlur(() => this.openPause());
+    const stopLeave = onPageLeave(() => this.keepNow());
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       stopBlur();
+      stopLeave();
       stopDebug?.();
       this.bus.clear();
       debugState.player = null;
@@ -960,6 +973,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         this.notes.did(['alarm']);
       }
       this.stepSting(dt, own.x !== 0 || own.y !== 0);
+      this.stepGrooming(dt, !locked && !anyKey && !dart);
       this.stepFeelings(dt, axis.x !== 0 || axis.y !== 0 || dart);
       this.shoal.playerMolting = this.molting.molt.guarded;
       this.shoal.step(dt, this.clock, {
@@ -1187,6 +1201,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     if (this.restSaver.step(frame, resting)) {
       this.life.hunger = this.feelings.values.hunger;
       const at = pointFor(this.areaId, x, y);
+      this.keptAt = at;
       if (keepLife(app.store, this.life, { area: place, stage: STAGE_IN[this.areaId], at })) {
         this.keeper.say('saved', t('notice.saved'));
       }
@@ -1377,6 +1392,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
         wary: has('wary'),
         tired: this.motion.tired,
         frozen: has('frozen'),
+        grooming: this.grooming.on,
         veryHungry: has('veryHungry'),
         visit: this.threats.director.stage !== 'idle',
         nearestShrimp: nearest,
@@ -1521,6 +1537,29 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
     }
   }
 
+  /**
+   * Grooming (doc 02; T160): idle on the bed, at ease and with nothing under
+   * way, the shrimp cleans its antennae by itself. Each whole bout counts.
+   */
+  private stepGrooming(dt: number, idle: boolean): void {
+    const mood = this.feelings.mood;
+    const done = this.grooming.step(dt, {
+      idle:
+        idle &&
+        this.activity.name === 'free' &&
+        this.motion.mode === 'rest' &&
+        this.molting.molt.stage === 'none',
+      atEase:
+        (mood === 'calm' || mood === 'social') &&
+        !this.feelings.has('wary') &&
+        !this.breathless &&
+        !this.threats.about &&
+        this.stung.phase === 'none',
+      comfort: this.feelings.values.comfort,
+    });
+    if (done) this.bus.emit('groomed', { who: PLAYER });
+  }
+
   /** One step of the feelings, in the same loop as the motion (doc 15, "One clock"). */
   private stepFeelings(dt: number, moving: boolean): void {
     const { x, y } = this.motion;
@@ -1549,6 +1588,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       dayPhase: this.day?.phase ?? null,
       breathless: this.breathless,
       sore: this.stung.sore,
+      grooming: this.grooming.on,
       // The farm pond: crowded, never at ease, never hungry for long (doc 18; T155).
       ...(this.farm
         ? {
@@ -2386,6 +2426,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
       breathless: has('breathless'),
       rubbing: this.stung.rubbing(this.steering) ? this.stung.side : null,
       sore: this.stung.phase === 'sore' ? this.stung.side : null,
+      grooming: this.grooming.on,
       pulse: { swell: this.pulse.swell, shown: 1 },
       gut: gutFullness(feelings.values.hunger, GUT),
     };
@@ -2485,6 +2526,24 @@ export class PlayScene extends Phaser.Scene implements JournalHost {
 
   journalLife() {
     return { life: this.life, area: this.areaId, unreleased: debugRequested() };
+  }
+
+  /**
+   * The game is left, by the pause menu or with the page: everything found
+   * and done is kept, and the life goes on from its last rest (doc 02,
+   * "Saving"; T160). Once the eggs have left her, it goes on as the next one.
+   */
+  keepNow(): void {
+    this.keepOtherLife();
+    const area = this.explore ? null : storyArea(this.areaId);
+    if (!area) return;
+    if (this.life.stepsDone.has('s5.spawn')) {
+      const next = lifeAfter(this.life, this.life.generation + 1);
+      keepLife(app.store, next, { area: 'drift', stage: 'larva', at: null });
+      return;
+    }
+    const life = { ...this.life, hunger: this.feelings.values.hunger };
+    keepLife(app.store, life, { area, stage: STAGE_IN[this.areaId], at: this.keptAt });
   }
 
   /** The view trails the shrimp a little and looks slightly ahead of it. */

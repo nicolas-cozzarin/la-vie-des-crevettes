@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { keyLabel, usLabel } from '../../src/core/input/keyLabels';
+import { guessLayout, keyLabel, usLabel } from '../../src/core/input/keyLabels';
 import { menuKeyFor } from '../../src/core/input/menuKeys';
 import { DEFAULT_BINDINGS, PRESETS } from '../../src/core/input/bindings';
 
@@ -30,6 +30,31 @@ describe('keyLabel', () => {
 
   it('ignores blank letters', () => {
     expect(keyLabel('KeyQ', { observed: { KeyQ: ' ' } })).toBe('Q');
+  });
+});
+
+describe('guessLayout, for a browser that cannot tell (T160)', () => {
+  const letters = (languages: string[], observed: Record<string, string> = {}) =>
+    ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ']
+      .map((code) => keyLabel(code, { observed, guessed: guessLayout(languages, observed) }))
+      .join('');
+
+  it('goes by AZERTY in the French of France and Belgium', () => {
+    expect(letters(['fr-FR', 'en'])).toBe('ZQSDA');
+    expect(letters(['fr'])).toBe('ZQSDA');
+    expect(letters(['fr-BE'])).toBe('ZQSDA');
+  });
+
+  it('keeps the US letters everywhere else', () => {
+    expect(letters(['en-GB', 'fr-FR'])).toBe('WASDQ');
+    expect(letters(['fr-CA'])).toBe('WASDQ');
+    expect(letters(['fr-CH'])).toBe('WASDQ');
+    expect(letters([])).toBe('WASDQ');
+  });
+
+  it('believes the first key pressed over the language', () => {
+    expect(letters(['fr-FR'], { KeyW: 'w' })).toBe('WASDQ');
+    expect(letters(['en-US'], { KeyW: 'z' })).toBe('ZQSDA');
   });
 });
 

@@ -127,6 +127,10 @@ The coast's real water is greener and more turbid than a tropical postcard. The 
 - Fonts, both under the SIL Open Font License and both covering French accents: **Fraunces** for titles, **Atkinson Hyperlegible** for text. Host the files with the game.
 - Text is never smaller than 20 px at 1080p.
 
+### The title screen
+
+Behind the name of the game and its menu: the lagoon's sand under deep water, the light moving slowly over it, and one shrimp of the sub-adult stage, left of the words (T161). Nothing is asked of it. It stands, cleans its antennae, walks a few steps and stands again. When another entry is chosen, its antennae turn there for a few seconds, if the entry is ahead of it. With reduced motion the light holds still and the shrimp stays where it stands.
+
 ## First version, and how it grows
 
 | Step | Shrimp | World |

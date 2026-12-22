@@ -8,6 +8,7 @@ import { isPlayableArea } from '../data/areas/index';
 import { FARM } from '../data/tuning';
 import { t } from '../i18n';
 import { touchOnly } from '../platform/device';
+import { TitleWater } from '../systems/TitleWater';
 import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
@@ -15,6 +16,11 @@ import { textStyle } from '../ui/text';
 /** Title screen: the name of the game and a short menu. */
 export class TitleScene extends Phaser.Scene {
   private leaving = false;
+  /** The line at the foot, and whether New life was asked for once and waits for its second Enter. */
+  private foot!: Phaser.GameObjects.Text;
+  private newLifeArmed = false;
+  private water!: TitleWater;
+  private menu: MenuList | null = null;
 
   constructor() {
     super('Title');
@@ -24,8 +30,12 @@ export class TitleScene extends Phaser.Scene {
     // The title is quiet: a bed left playing by the place just left stops here.
     app.sound.setArea(null, null);
     this.leaving = false;
+    this.newLifeArmed = false;
     this.cameras.main.setBackgroundColor(COLORS.deepTeal);
     document.title = t('title.name');
+
+    this.water = new TitleWater(this, () => app.settings.reducedMotion);
+    this.menu = null;
 
     const centerX = GAME_WIDTH / 2;
 
@@ -45,7 +55,7 @@ export class TitleScene extends Phaser.Scene {
     const life = save
       ? [
           { label: t('title.menu.continue'), run: () => this.carryOn(save) },
-          { label: t('title.menu.newLife'), run: () => this.begin(save) },
+          { label: t('title.menu.newLife'), run: () => this.askNewLife(save) },
         ]
       : [{ label: t('title.menu.play'), run: () => this.begin(null) }];
     // Once a life has ended in spawning, the other life is offered (T52).
@@ -58,19 +68,22 @@ export class TitleScene extends Phaser.Scene {
     ];
     const top = other ? 550 : save ? 580 : 610;
     const gap = other ? 80 : save ? 76 : 84;
-    const menu = new MenuList(this, centerX, top, entries, {
-      size: 44,
-      gap,
-      color: COLORS.paper,
-      marker: TINTS.paleGreen,
-    });
+    const menu = new MenuList(
+      this,
+      centerX,
+      top,
+      entries,
+      { size: 44, gap, color: COLORS.paper, marker: TINTS.paleGreen },
+      () => this.disarm(),
+    );
+    this.menu = menu;
     onMenuKey(this, (key) => menu.handle(key));
     if (other) {
       // Its one line, in small type under it.
       this.add
         .text(
           centerX,
-          top + life.length * gap + 38,
+          top + life.length * gap + 44,
           t('title.otherLife.note'),
           textStyle(22, COLORS.paleGreen),
         )
@@ -82,15 +95,38 @@ export class TitleScene extends Phaser.Scene {
       .text(centerX, GAME_HEIGHT - 110, t('title.keys'), textStyle(24, COLORS.paleGreen))
       .setOrigin(0.5)
       .setAlpha(0.7);
-    this.add
-      .text(
-        centerX,
-        GAME_HEIGHT - 64,
-        app.persistent ? t('title.status') : t('notice.notKept'),
-        textStyle(24, COLORS.paleGreen),
-      )
-      .setOrigin(0.5)
+    this.foot = this.add
+      .text(centerX, GAME_HEIGHT - 64, '', textStyle(24, COLORS.paleGreen))
+      .setOrigin(0.5);
+    this.disarm();
+  }
+
+  /** The shrimp behind the words, and its antennae on the entry that is chosen. */
+  override update(_time: number, deltaMs: number): void {
+    this.water.update(deltaMs / 1000, this.menu?.chosen ?? null);
+  }
+
+  /** The foot of the title: empty, unless the browser keeps nothing. */
+  private disarm(): void {
+    this.newLifeArmed = false;
+    this.foot
+      .setText(app.persistent ? '' : t('notice.notKept'))
+      .setColor(COLORS.paleGreen)
       .setAlpha(0.6);
+  }
+
+  /**
+   * A new life takes the place of the one under way, so it is asked for
+   * twice (T160). In the Drift, which always begins again from its start,
+   * there is nothing yet to lose.
+   */
+  private askNewLife(save: SaveV1): void {
+    if (this.newLifeArmed || save.area === 'drift') {
+      this.begin(save);
+      return;
+    }
+    this.newLifeArmed = true;
+    this.foot.setText(t('title.newLife.confirm')).setColor(COLORS.paper).setAlpha(1);
   }
 
   /**

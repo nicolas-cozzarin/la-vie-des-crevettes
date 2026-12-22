@@ -18,7 +18,7 @@ import { AudioDirector } from '../systems/AudioDirector';
 import { keepOtherLife } from '../systems/keep';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
-import type { GameKey } from './games';
+import type { GameHost, GameKey } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
 
@@ -65,7 +65,7 @@ const STILL = { x: 0, y: 0 };
  * how it looks, and what comes after it, is the scene's own. The rules are
  * in `core/farm`.
  */
-export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost {
+export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost, GameHost {
   protected abstract readonly part: 'tank' | 'bag';
   protected abstract readonly gameKey: GameKey;
   protected explore = false;
@@ -397,5 +397,10 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost 
 
   journalLife() {
     return { life: this.life, area: this.part, unreleased: debugRequested() };
+  }
+
+  /** What the other life finds is kept as it comes, and nothing else of it is (T158). */
+  keepNow(): void {
+    this.keepFound();
   }
 }

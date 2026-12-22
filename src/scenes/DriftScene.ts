@@ -13,6 +13,7 @@ import { DriftMotion, type LarvaShape } from '../core/movement/DriftMotion';
 import { newLife, type Life } from '../core/progress/life';
 import { WithTheTide } from '../core/progress/teach';
 import { debugRequested } from '../platform/address';
+import { onPageLeave } from '../platform/pageLeave';
 import { seededRandom } from '../core/random';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { inRect } from '../core/world/zones';
@@ -25,9 +26,10 @@ import { DriftTeller } from '../systems/DriftTeller';
 import { AudioDirector } from '../systems/AudioDirector';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
-import { keepLife } from '../systems/keep';
+import { keepCarnet, keepLife } from '../systems/keep';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { Rim } from '../systems/Rim';
+import type { GameHost } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
 
@@ -57,7 +59,7 @@ interface Speck {
  * brown haze, and it settles among the roots: then the mangrove. The rules are
  * in `core/drift` and `DriftMotion`; this scene draws them and tells the story.
  */
-export class DriftScene extends Phaser.Scene implements JournalHost {
+export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   private def!: DriftDef;
   private explore = false;
   private at: { x: number; y: number } | null = null;
@@ -367,8 +369,10 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
     });
 
     const stopBlur = app.keyboard.onBlur(() => this.openPause());
+    const stopLeave = onPageLeave(() => this.keepNow());
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       stopBlur();
+      stopLeave();
       this.bus.clear();
       debugState.drift = null;
       debugState.feelings = null;
@@ -852,5 +856,10 @@ export class DriftScene extends Phaser.Scene implements JournalHost {
 
   journalLife() {
     return { life: this.life, area: 'drift' as const, unreleased: debugRequested() };
+  }
+
+  /** The Drift is begun again from its start, so only the carnet is brought up to now (T160). */
+  keepNow(): void {
+    if (!this.explore) keepCarnet(app.store, this.life);
   }
 }

@@ -62,7 +62,7 @@ export interface CardDef {
   released: boolean;
 }
 
-/** A chapter that ends with a step. `hunted`: a predator lives there. */
+/** A chapter that ends with a step. `hunted`: a predator lives there, and may give chase. */
 export interface ChapterDef {
   chapter: number;
   area: AreaId;
@@ -299,6 +299,11 @@ export class Progress {
         record.stats[`chases.${event.area}`] = 0;
         record.stats[`cornered.${event.area}`] = 0;
         record.stats[`cleanRun.${event.area}`] = 0;
+        // The last place, with nothing ever having cornered this life: counted
+        // on arriving, since `cornered` starts again with the next life (T160).
+        if (event.area === this.defs.chapters.at(-1)?.area && this.stat('cornered') === 0) {
+          this.set('neverCornered');
+        }
         break;
       case 'zone': {
         // Through the place to its far end, never cornered on the way: once a visit.

@@ -24,7 +24,7 @@ Each action has two keyboard slots.
 
 Bindings are stored by physical key position (`KeyboardEvent.code`), not by the letter printed on the key. On a French AZERTY keyboard the default movement keys are therefore Z Q S D without any setup, and the sense key sits where A is printed.
 
-The settings screen and all prompts show the letter printed on the player's own keyboard. Use `navigator.keyboard.getLayoutMap()` where the browser has it. Elsewhere, show the letter recorded when the key was last pressed, and fall back to the US label.
+The settings screen and all prompts show the letter printed on the player's own keyboard. Use `navigator.keyboard.getLayoutMap()` where the browser has it. Elsewhere (Firefox and Safari), show the letter recorded when the key was last pressed. For a key not pressed yet, guess: AZERTY if Q, W, A or Z has already shown it, or, before any of them is pressed, if the browser's first language is the French of France or Belgium. Otherwise the US label (T160).
 
 ## Rebinding
 

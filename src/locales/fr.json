@@ -1,7 +1,6 @@
 {
   "title.name": "La vie des crevettes",
   "title.tagline": "Un jeu calme sur la vie d'une crevette",
-  "title.status": "En construction",
   "title.menu.play": "Jouer",
   "title.keys": "Flèches pour choisir, Entrée pour valider",
   "notice.notKept": "Ce navigateur ne garde pas les réglages. Les changements durent jusqu'à la fermeture de la page.",
@@ -163,6 +162,7 @@
   "narr.mood.afraid": "Ton corps se serre. Tu as peur.",
   "narr.veryHungry": "Ton corps réclame. Suis le vert.",
   "narr.tired": "Ta queue n'a plus de force pour l'instant.",
+  "narr.groom": "Tu passes une antenne entre tes pattes. Propre.",
   "narr.frozen": "Tu ne bouges plus. Pas une patte.",
   "narr.favourite": "Celle-ci. C'est celle que tu préfères.",
   "narr.tooFast": "Tu es allée trop vite. Elle a peur de toi.",
@@ -351,7 +351,7 @@
   "ach.fieldNotes.name": "Notes de terrain",
   "ach.fieldNotes.how": "Faire ou voir tout ce que liste Ce que font les crevettes",
   "ach.cleanAntennae.name": "Antennes propres",
-  "ach.cleanAntennae.how": "Faire dix toilettes",
+  "ach.cleanAntennae.how": "Se nettoyer les antennes dix fois",
   "ach.stoneStill.name": "Comme une pierre",
   "ach.stoneStill.how": "Rester à découvert sans bouger jusqu'au départ d'un chasseur",
   "ach.gentle.name": "En douceur",
@@ -643,6 +643,7 @@
 
   "title.menu.continue": "Continuer",
   "title.menu.newLife": "Nouvelle vie",
+  "title.newLife.confirm": "Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur Entrée.",
 
   "pause.journal": "Carnet",
 

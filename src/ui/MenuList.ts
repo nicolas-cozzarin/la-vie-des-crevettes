@@ -27,6 +27,8 @@ export class MenuList {
     y: number,
     private readonly entries: readonly MenuEntry[],
     private readonly look: MenuLook,
+    /** Called when another entry is chosen, before it is confirmed. */
+    private readonly moved?: (index: number) => void,
   ) {
     this.marker = scene.add.graphics();
     this.texts = entries.map((entry, index) => {
@@ -58,6 +60,7 @@ export class MenuList {
   }
 
   select(index: number): void {
+    if (index !== this.index) this.moved?.(index);
     this.index = index;
     this.texts.forEach((text, at) => text.setAlpha(at === index ? 1 : 0.62));
     const chosen = this.texts[index];

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { newRecord, Progress, type ProgressNews } from '../../src/core/progress/Progress';
+import { lifeAfter, newLife, type Life } from '../../src/core/progress/life';
 import { PROGRESS_DEFS } from '../../src/data/progress';
 
 const DT = 1 / 30;
@@ -203,6 +204,13 @@ describe('achievements', () => {
     });
   });
 
+  it('unseen: the net hunts nobody, so the shadow does not earn it (T160)', () => {
+    const p = progress();
+    p.hear({ kind: 'area', area: 'shadow' });
+    p.hear({ kind: 'step', id: 's4.shoal' });
+    expect(p.record.achievements.has('unseen')).toBe(false);
+  });
+
   it('stone still, and familiar faces with all three companions', () => {
     const p = progress();
     p.hear({ kind: 'escaped', threat: 'bird', clean: true, still: true });
@@ -221,6 +229,23 @@ describe('achievements', () => {
     p.hear({ kind: 'area', area: 'openSea' });
     expect(p.record.achievements.has('openWater')).toBe(true);
     expect(p.record.achievements.has('neverCornered')).toBe(false);
+
+    const free = progress();
+    free.hear({ kind: 'area', area: 'openSea' });
+    expect(free.record.achievements.has('neverCornered')).toBe(true);
+  });
+
+  it('never cornered is not given to the next life as it begins (T160)', () => {
+    const first = new Progress(PROGRESS_DEFS, newLife());
+    first.hear({ kind: 'cornered', area: 'mangrove' });
+    first.hear({ kind: 'area', area: 'openSea' });
+    const next = lifeAfter(first.record as Life, 2);
+    const second = new Progress(PROGRESS_DEFS, next);
+    second.hear({ kind: 'area', area: 'drift' });
+    second.hear({ kind: 'area', area: 'mangrove' });
+    expect(next.achievements.has('neverCornered')).toBe(false);
+    second.hear({ kind: 'area', area: 'openSea' });
+    expect(next.achievements.has('neverCornered')).toBe(true);
   });
 });
 

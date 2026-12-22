@@ -130,6 +130,26 @@ export function withOtherLife(
   };
 }
 
+/**
+ * The save, with the carnet brought up to the life under way: what was
+ * found, counted, earned, shown and pinned. The story, and where the life
+ * goes on from, stay as they were kept: the Drift is always begun again
+ * from its start (doc 02, "Saving"; T160).
+ */
+export function withCarnet(save: SaveV1, life: Life): SaveV1 {
+  const now = saveOf(life, save);
+  return {
+    ...now,
+    stepsDone: save.stepsDone,
+    narrated: save.narrated,
+    moodsNamed: save.moodsNamed,
+    placesSeen: save.placesSeen,
+    molts: save.molts,
+    hunger: save.hunger,
+    bonds: save.bonds,
+  };
+}
+
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

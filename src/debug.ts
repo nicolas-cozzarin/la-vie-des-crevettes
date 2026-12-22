@@ -35,6 +35,8 @@ export interface PlayerSnapshot {
   farEngine: boolean;
   /** Asleep now; rested, or short of sleep, from a day's sleep; seconds asleep since dusk (T136). */
   asleep: boolean;
+  /** Cleaning its antennae, idle and at ease (T160). */
+  grooming: boolean;
   rested: boolean;
   shortOfSleep: boolean;
   /** Out on open sand by day: the view's edges wash pale (doc 18, `nightEyes`; T137). */

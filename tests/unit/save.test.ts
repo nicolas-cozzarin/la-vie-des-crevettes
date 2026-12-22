@@ -7,6 +7,7 @@ import {
   loadSave,
   SAVE_KEY,
   saveOf,
+  withCarnet,
   withOtherLife,
   writeSave,
 } from '../../src/core/save/save';
@@ -167,5 +168,34 @@ describe('the other life in the save (T158)', () => {
     });
     // Twice changes nothing more.
     expect(withOtherLife(kept, other, OTHER_LIFE_PLACES)).toEqual(kept);
+  });
+
+  it('left in the Drift, keeps the carnet and not the story, which begins again (T160)', () => {
+    const life = newLife();
+    const save = saveOf(life, { area: 'drift', stage: 'larva', at: null });
+    life.stepsDone.add('s0.motes');
+    life.narrated.add('narr.c0.start');
+    life.discoveries.add('creature.copepod');
+    life.cards.add('toLight');
+    life.stats['eaten.microalgae'] = 7;
+    life.challenges['c0.motes'] = 7;
+    life.journalSeen.add('card.toLight');
+    life.pinned = 'c0.motes';
+    life.playSeconds = 90;
+
+    const kept = withCarnet(save, life);
+    expect(kept).toMatchObject({
+      area: 'drift',
+      at: null,
+      stepsDone: [],
+      narrated: [],
+      discoveries: ['creature.copepod'],
+      cardsUnlocked: ['toLight'],
+      stats: { 'eaten.microalgae': 7 },
+      challenges: { 'c0.motes': 7 },
+      journalSeen: ['card.toLight'],
+      pinned: 'c0.motes',
+      playSeconds: 90,
+    });
   });
 });

@@ -1116,6 +1116,13 @@ export const PLACE_NAME = {
  */
 export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
 
+/**
+ * Grooming (doc 02; doc 10, "Comfort"; T160): with comfort over `comfort`,
+ * idle for `after` seconds, a bout of `bout` seconds, 2.5 for each antenna,
+ * and at least `again` seconds until the next.
+ */
+export const GROOMING = { comfort: 0.5, after: 4, bout: 5, again: 10 };
+
 /** Weighing it up (doc 18, `weigh`; T134): seconds hidden while very hungry that count. */
 export const WEIGH = { hidden: 20 };
 

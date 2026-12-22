@@ -376,7 +376,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `fullCarnet` | Full carnet | Find every discovery | Carnet plein | Trouver toutes les découvertes |
 | `allOfIt` | All of it | Complete every challenge | Tout | Réussir tous les défis |
 | `fieldNotes` | Field notes | Do or see everything on What shrimp do | Notes de terrain | Faire ou voir tout ce que liste Ce que font les crevettes |
-| `cleanAntennae` | Clean antennae | Groom ten times | Antennes propres | Faire dix toilettes |
+| `cleanAntennae` | Clean antennae | Groom ten times | Antennes propres | Se nettoyer les antennes dix fois |
 | `stoneStill` | Stone still | Stay in the open without moving until a hunter leaves | Comme une pierre | Rester à découvert sans bouger jusqu'au départ d'un chasseur |
 | `gentle` | Gentle | Walk up to a hermit crab | En douceur | Approcher un bernard-l'ermite |
 
@@ -723,6 +723,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 |-----|---------|----------|
 | `title.menu.continue` | Continue | Continuer |
 | `title.menu.newLife` | New life | Nouvelle vie |
+| `title.newLife.confirm` | This ends the life under way. The carnet stays. Press Enter again. | Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur Entrée. |
 | `title.menu.settings` | Settings | Réglages |
 | `title.menu.about` | About | À propos |
 | `title.generation` | Life {n} | Vie {n} |

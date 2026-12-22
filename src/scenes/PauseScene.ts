@@ -5,7 +5,7 @@ import { t } from '../i18n';
 import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
-import { GAMES, type GameKey } from './games';
+import { GAMES, type GameHost, type GameKey } from './games';
 
 /** The pause menu, laid over the paused game. Escape always brings it up. */
 export class PauseScene extends Phaser.Scene {
@@ -74,7 +74,10 @@ export class PauseScene extends Phaser.Scene {
     } else if (to === 'Settings') {
       this.scene.start('Settings', { from: 'Pause' });
     } else {
-      this.scene.stop(this.paused());
+      // Nothing found since the last rest is lost by leaving (doc 02, "Saving").
+      const game = this.paused();
+      (this.scene.get(game) as Phaser.Scene & GameHost).keepNow();
+      this.scene.stop(game);
       this.scene.start('Title');
     }
   }

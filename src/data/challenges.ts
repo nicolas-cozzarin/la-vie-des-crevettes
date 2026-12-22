@@ -87,12 +87,16 @@ export const CHALLENGE_TARGETS: Readonly<
   'c5.deep': { discovery: 'place.deep' },
 };
 
-/** The chapters, their place and the step that ends each (doc 12, "Story steps"). */
+/**
+ * The chapters, their place and the step that ends each (doc 12, "Story
+ * steps"). The net of the shadow hunts nobody and never begins a chase, so
+ * "Unseen" cannot be earned there (T160).
+ */
 export const CHAPTERS: readonly ChapterDef[] = [
   { chapter: 0, area: 'drift', end: 's0.brown', hunted: false },
   { chapter: 1, area: 'mangrove', end: 's1.molt', hunted: true },
   { chapter: 2, area: 'lagoon', end: 's2.molt', hunted: true },
   { chapter: 3, area: 'channel', end: 's3.fish2', hunted: true, finish: 'F' },
-  { chapter: 4, area: 'shadow', end: 's4.shoal', hunted: true },
+  { chapter: 4, area: 'shadow', end: 's4.shoal', hunted: false },
   { chapter: 5, area: 'openSea', end: 's5.spawn', hunted: false },
 ];

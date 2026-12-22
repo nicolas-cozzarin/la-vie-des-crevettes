@@ -293,7 +293,7 @@ export class FeelingsModel {
     const t = this.tuning.comfort;
     const f = this.feelings;
     const sheltered = context.hidden || context.nearCover ? 1 : 0;
-    const settled = context.activity === 'resting' ? 1 : 0;
+    const settled = context.activity === 'resting' || context.grooming === true ? 1 : 0;
     const day = this.tuning.day;
     let light = 0;
     if (day && context.dayPhase === 'day' && !sheltered) light = day.openComfort;

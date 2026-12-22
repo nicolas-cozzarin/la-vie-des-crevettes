@@ -1,7 +1,6 @@
 {
   "title.name": "The Life of Shrimp",
   "title.tagline": "A calm game about the life of a shrimp",
-  "title.status": "In progress",
   "title.menu.play": "Play",
   "title.keys": "Arrow keys to choose, Enter to confirm",
   "notice.notKept": "This browser is not keeping settings. Changes last until the page is closed.",
@@ -163,6 +162,7 @@
   "narr.mood.afraid": "Your body pulls tight. You are afraid.",
   "narr.veryHungry": "Your body asks again. Follow the green.",
   "narr.tired": "Your tail has nothing left for now.",
+  "narr.groom": "You draw an antenna through your legs. Clean.",
   "narr.frozen": "You do not move. Not one leg.",
   "narr.favourite": "This one. This is the one you like best.",
   "narr.tooFast": "You moved too fast. She is afraid of you.",
@@ -643,6 +643,7 @@
 
   "title.menu.continue": "Continue",
   "title.menu.newLife": "New life",
+  "title.newLife.confirm": "This ends the life under way. The carnet stays. Press Enter again.",
 
   "pause.journal": "Carnet",
 

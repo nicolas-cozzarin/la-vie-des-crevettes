@@ -23,10 +23,13 @@ const isFreeSound = (cells: string[]) =>
 /** The music is credited together too: one composer, every title. */
 const isMusic = (cells: string[]) => cells[3] === MUSIC_SHOWN.author;
 
+/** The narrator's voice is generated: the About page says so, and with what (D47). */
+const isVoice = (cells: string[]) => (cells[1] ?? '').startsWith('audio/voice/');
+
 describe('the credits', () => {
   it('shows on the About page every file that CREDITS.md credits, and no other', () => {
     const files = rows
-      .filter((cells) => !isFreeSound(cells) && !isMusic(cells))
+      .filter((cells) => !isFreeSound(cells) && !isMusic(cells) && !isVoice(cells))
       .map((cells) => cells[1] ?? '');
     expect(CREDITS_SHOWN.map((row) => row.file).sort()).toEqual(files.sort());
   });
@@ -38,6 +41,17 @@ describe('the credits', () => {
     );
     expect(new Set(pieces.map((cells) => cells[5]))).toEqual(new Set(['CC BY 4.0']));
     expect(MUSIC_SHOWN.terms).toContain('CC-BY 4.0');
+  });
+
+  it('says there, in both languages, that the voice is generated, and with what', () => {
+    const [voice, ...others] = rows.filter(isVoice);
+    expect(others).toEqual([]);
+    const model = /Generated with (\w+)/.exec(voice?.[3] ?? '')?.[1];
+    expect(model).toBeDefined();
+    for (const lang of ['en', 'fr']) {
+      const texts = JSON.parse(readFileSync(join(root, `src/locales/${lang}.json`), 'utf8'));
+      expect(texts['about.voice']).toContain(model);
+    }
   });
 
   it('names there everyone who recorded a sound in the public domain, and no one else', () => {

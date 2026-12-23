@@ -118,6 +118,13 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 28 | T158: the farm's sounds as made by code, and a quiet title |
 | 29 | T159: the five challenges that teach, and "With the tide" in place of "Carried in" |
 
+### Asked on 2026-12-23, waiting
+
+| # | Question | Default in use |
+|---|----------|----------------|
+| 40 | The narrator's voice: one of three (T177) | The first, the deepest |
+| 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
+
 ### Answered
 
 2026-11-15: speech for companions (D13a), the next generation (D11a), the art information (D24), the licence (D27a), the direction of the coast (T24), the new creatures and things (D34), the third taste (T34), the length of wariness (T27), the egret and the snook (T38).

@@ -30,6 +30,8 @@ const texts = {
   fr: read(join(root, 'src/locales/fr.json')),
 };
 const spoken = read(join(root, 'tools/voice/spoken.json'));
+/** Lines whose words are not settled, and why: they are not recorded yet, and show as text alone. */
+const waiting = read(join(root, 'tools/voice/waiting.json'));
 const names = Object.entries(texts.en)
   .filter(([key]) => /^companion\.\w+\.name$/.test(key))
   .map(([, name]) => name);
@@ -65,7 +67,10 @@ function status() {
     const of = (state) => all.filter((need) => need.state === state);
     console.log(`${lang}: ${of('recorded').length} of ${all.length} lines recorded`);
     for (const state of ['changed', 'missing']) {
-      for (const { take, text } of of(state)) console.log(`  ${state}  ${take}  ${text}`);
+      for (const { take, text } of of(state)) {
+        const why = waiting[take] ? `waits, ${waiting[take]}` : state;
+        console.log(`  ${why}  ${take}  ${text}`);
+      }
     }
     for (const need of all) {
       if (/[\d%]/.test(sayFor(need))) {
@@ -78,7 +83,9 @@ function status() {
 
 /** The lines still to record, with what to say: what `speak.py` and a person at a microphone read. */
 function toRecord(lang) {
-  const open = needs().filter((need) => need.lang === lang && need.state !== 'recorded');
+  const open = needs().filter(
+    (need) => need.lang === lang && need.state !== 'recorded' && !waiting[need.take],
+  );
   const lines = open.map((need) => ({ take: need.take, say: sayFor(need) }));
   console.log(JSON.stringify(lines, null, 2));
 }

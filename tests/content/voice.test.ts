@@ -6,6 +6,7 @@ import { voiceFile } from '../../src/core/audio/voice';
 import { VOICE } from '../../src/data/voice';
 import en from '../../src/locales/en.json';
 import fr from '../../src/locales/fr.json';
+import waiting from '../../tools/voice/waiting.json';
 
 /**
  * The narrator's files and the list in `src/data/voice.json` agree (doc 05,
@@ -38,4 +39,8 @@ describe("the narrator's files", () => {
       expect(wrong).toEqual([]);
     });
   }
+
+  it('has only lines that exist on the list of those that wait', () => {
+    expect(Object.keys(waiting).filter((key) => !(key in en) || !(key in fr))).toEqual([]);
+  });
 });

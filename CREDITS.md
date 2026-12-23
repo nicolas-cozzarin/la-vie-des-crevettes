@@ -65,6 +65,14 @@ All recorded by people and given to the public domain (CC0). Each file is made f
 | menu-tap.ogg, menu-tap.m4a | Tiny_Soft_Lay_Down_Wood_Table_12.wav | Joao_Janz | freesound.org/s/551921 | CC0 1.0 | Cut, filtered |
 | menu-page.ogg, menu-page.m4a | Page Turn Free | AardsReal | freesound.org/s/842183 | CC0 1.0 | Cut, filtered |
 
+### The narrator's voice
+
+Generated, not recorded (D47), and the About page says so. The voice was made from a written description, not from anyone's voice. The model's licence asks for nothing on what it makes; its authors ask that it be labelled.
+
+| File | Title | Author | Source | Licence | Changes |
+|------|-------|--------|--------|---------|---------|
+| audio/voice/en/, audio/voice/fr/ | The narrator's lines | Generated with VoxCPM2, by OpenBMB | github.com/OpenBMB/VoxCPM | Apache 2.0, the model's | Trimmed, all at one loudness |
+
 ### Images and textures
 
 | File | Title | Author | Source | Licence | Changes |

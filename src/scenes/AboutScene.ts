@@ -20,8 +20,9 @@ const LIST_BOTTOM = 945;
 const HEADING_GAP = 44;
 const GROUP_GAP = 16;
 const TEXT_SIZE = 20;
-/** The lines the music's credit takes, and the names of those who recorded the sounds. */
+/** The lines that the music's credit, the voice's, and the names of those who recorded the sounds take. */
 const MUSIC_LINES = 1;
+const VOICE_LINES = 1;
 const RECORDISTS_LINES = 3;
 
 /**
@@ -56,7 +57,7 @@ export class AboutScene extends Phaser.Scene {
     const sources = Object.entries(SOURCES).filter(([key]) => cited.has(key));
     // The lines close up as the lists grow, so that both fit above Back (T124).
     const perColumn = Math.ceil(sources.length / COLUMNS);
-    const lines = perColumn + CREDITS_SHOWN.length + MUSIC_LINES + RECORDISTS_LINES;
+    const lines = perColumn + CREDITS_SHOWN.length + MUSIC_LINES + VOICE_LINES + RECORDISTS_LINES;
     const room = LIST_BOTTOM - LIST_TOP - 2 * HEADING_GAP - GROUP_GAP;
     const gap = Math.min(LINE_GAP, room / lines);
     const heading = (key: string, y: number) =>
@@ -92,6 +93,8 @@ export class AboutScene extends Phaser.Scene {
     const { titles, author, terms } = MUSIC_SHOWN;
     line(`${titles.join(', ')} by ${author} – ${terms}`, LIST_X, y, LIST_WIDTH);
     y += MUSIC_LINES * gap;
+    line(t('about.voice'), LIST_X, y, LIST_WIDTH);
+    y += VOICE_LINES * gap;
     line(`Freesound: ${RECORDISTS.join(', ')}. CC0 1.0`, LIST_X, y, LIST_WIDTH);
 
     const back = new Button(this, centerX, 1002, 240, 50, t('controls.back'), {

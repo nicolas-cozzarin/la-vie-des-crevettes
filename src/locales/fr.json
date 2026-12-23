@@ -686,5 +686,6 @@
   "about.personal": "La vie des crevettes est un projet personnel.",
   "about.sources": "Sources du carnet",
   "about.credits": "Crédits",
+  "about.voice": "La voix de la narratrice est générée par ordinateur, avec VoxCPM2 (OpenBMB, Apache 2.0).",
   "about.counter": "Ce site compte les visites de façon anonyme. Aucun cookie."
 }

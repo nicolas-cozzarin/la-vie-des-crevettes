@@ -145,6 +145,7 @@ Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is 
 - The "Voice" volume is in the settings beside music and effects. At zero, the text shows alone, for its usual time.
 - The music and the ambience stand back while she speaks. Fear and hiding muffle the shrimp's world, not her.
 - Never two voices at once. A new line waits for the one being spoken. She stops with the pause menu and goes on from the same word.
+- The voice is generated with VoxCPM2 from a description, not from anyone's voice (T177). `tools/voice/speak.py` says new lines as the same woman, by the reference kept in `tools/voice/reference/`. The About page says that the voice is generated.
 - A recording made by a person can take the place of any line, in the same way.
 
 **When a line changes.** Each recording keeps a mark of the exact words it says (`src/data/voice.json`). Change the words in the locale files and the recording is no longer played: the line shows as text alone until it is recorded again. Nothing else has to be done, and nothing breaks. A new line needs nothing either.
@@ -156,7 +157,7 @@ npm run voice -- add fr <folder>   take in a folder of recordings, one file per 
 npm run voice -- prune             drop the recordings of lines that are gone
 ```
 
-`tools/voice/README.md` says how to record. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. 112 recordings in each language, about 4 MB per language. A chapter's lines load when it begins, and only in the language played.
+`tools/voice/README.md` says how to record. Lines whose words are not settled wait in `tools/voice/waiting.json`. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. 112 recordings in each language, about 4 MB per language. A chapter's lines load when it begins, and only in the language played.
 
 ## Credits process
 

@@ -231,6 +231,18 @@ Proposed text, reachable from the title screen only:
 >
 > This site counts visits anonymously. No cookies.
 
+Beside Back, a button leads to the page for teachers (D56, T281).
+
+## Page for teachers
+
+`enseignants.html` and `teachers.html` (D56). Its words are in doc 13. It follows the rules above, and three of its own:
+
+- It gives no fact of its own. The questions, answers and sources are the carnet's cards, taken from the same texts, so a corrected card corrects the page.
+- It says what the game makes up, from the table "What the game shows, and what it rests on": the lasting bonds, the fear that eases beside a companion, the hunters and the net that never take anyone.
+- Its questions to talk about are open. None has an answer the page hopes for.
+
+The addresses of its sources are in `SOURCE_LINKS` in `src/data/teachers.ts`. CRAWFORD1992 and WANNAMAKER2000 have none.
+
 ## Before release
 
 - Confirm every item marked **to check**, or remove the card.

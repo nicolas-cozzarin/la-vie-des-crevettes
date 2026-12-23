@@ -25,7 +25,7 @@ Add these to the address to open a place straight away, with no story and nothin
 
 With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the next time of day, F8 the molt (with Shift, a companion's), F9 changes the mood, F10 brings the bird, the fish or the net.
 
-`atelier.html`, beside the game, shows every picture.
+`atelier.html`, beside the game, shows every picture. `enseignants.html` and `teachers.html` are the page for teachers.
 
 ## The documents
 

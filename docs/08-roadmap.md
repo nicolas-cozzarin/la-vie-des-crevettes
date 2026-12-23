@@ -13,8 +13,9 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built. "Another pond" (D51), built |
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
 | Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
+| A page for teachers | `enseignants.html` and `teachers.html`, beside the game (D56, T280 to T283) | Built. The author to accept its words (open 115 to 119) |
 | 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
-| Later | Painted art, a gamepad, more languages, the long coast (doc 17), a page for teachers | |
+| Later | Painted art, a gamepad, more languages, the long coast (doc 17) | |
 
 ## Next
 

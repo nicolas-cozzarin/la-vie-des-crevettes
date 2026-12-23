@@ -15,7 +15,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D3 | Message | Play never preaches. Little written text. Facts sit in an optional journal, and since D48 the narrator says each one in short when it comes. No closing card | Decided. Changed by D48 | 01, 07 |
 | D4 | Fishing | One short chapter: an engine and a net shadow that the player escapes. Nothing more is shown or explained | Decided | 01, 02 |
 | D5 | Ownership and timing | The author's personal project, tied to no organisation. None is named anywhere, the About page included. Wanted as soon as possible, so it ships in stages | Decided | 01, 07, 08 |
-| D5a | About page | Sources, credits and the visit-count note. Nothing else | Decided | 01, 07 |
+| D5a | About page | Sources, credits and the visit-count note. Nothing else, but for the way to the page for teachers (D56, open 116) | Decided. The last part proposed | 01, 07 |
 | D6 | Species | Whiteleg shrimp | Decided | 01 |
 | D7 | Realism | Only behaviours real shrimp show, simplified. One exception: they are never shown eating animals | Decided | 01, 02 |
 | D8 | Admitting simplifications | No journal card for this. The game also never claims shrimp eat only plants | Decided | 07 |
@@ -68,6 +68,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 | D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
 | D51 | Another pond | The farm's pond can be lived again, once its life has been lived to the end. After each night the player picks one of four things to change: fewer shrimp, a floor of sand, sheets to hide under, more air in the water. The changes add up. Each lets the shrimp do one thing that could not be done before, and brings one fact with its source. After the four comes one calm day, then the same gate. The farm life itself is unchanged. No text says which is better | Ordered 2026-12-23 by the author ("a different pond each night"). Its lines and facts accepted as written the same day. How it goes: Claude's defaults, open 70 to 72 | 07, 10 to 14, 18 |
+| D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
 
 ## Smaller choices
 
@@ -128,6 +129,11 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
+| 115 | D56: the words of the page for teachers, in both languages | As in doc 13. Not published before the author's yes |
+| 116 | D56: how teachers find it. A button on About, which changes D5a | The button is there |
+| 117 | D56: whether the page says that whiteleg shrimp also eat small animals, which the game never says (D8) | It does not say it |
+| 118 | D56: the page's link that opens the farm life at once, by `?explore=tank` | The link is there |
+| 119 | D56: the age it gives | From about 12 |
 
 ### Answered
 

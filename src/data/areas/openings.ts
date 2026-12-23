@@ -15,6 +15,10 @@ interface OpeningDef {
   /** Where the opening starts and ends along the edge. */
   from: number;
   until: number;
+  /** The way back, from a place whose own way on leads here. */
+  back?: boolean;
+  /** Open water, with no strip to open. */
+  water?: boolean;
   /** What closes the strip's two ends, so that neither shows its square cut. */
   ends: readonly ObstacleDef[];
   /** What shows that water comes and goes there. */
@@ -41,6 +45,10 @@ const OPENINGS: Partial<Record<AreaDef['id'], readonly OpeningDef[]>> = {
       currents: [{ zone: { x: 3500, y: 3480, w: 600, h: 520 }, vx: 0, vy: 34 }],
     },
   ],
+  // Down the coast through the deep water, to the edge of the shelf again (T233).
+  openSea: [
+    { to: 'blueEdge', side: 'bottom', from: 1500, until: 4500, back: true, water: true, ends: [] },
+  ],
 };
 
 /** The place as the free life has it, with its openings to the coast. A place with none is itself. */
@@ -54,10 +62,14 @@ export function opened(area: AreaDef): AreaDef {
   const currents = [...(area.currents ?? [])];
   for (const opening of openings) {
     const { side, from, until: to } = opening;
-    const at = walls.findIndex((wall) => wall.side === side && wall.from <= from && wall.to >= to);
-    const wall = walls[at];
-    if (!wall) throw new Error(`${area.id} has no edge strip to open on its ${side}`);
-    walls.splice(at, 1, { ...wall, to: from }, { ...wall, from: to });
+    if (!opening.water) {
+      const at = walls.findIndex(
+        (wall) => wall.side === side && wall.from <= from && wall.to >= to,
+      );
+      const wall = walls[at];
+      if (!wall) throw new Error(`${area.id} has no edge strip to open on its ${side}`);
+      walls.splice(at, 1, { ...wall, to: from }, { ...wall, from: to });
+    }
     obstacles.push(...opening.ends);
     groundPatches.push(...(opening.groundPatches ?? []));
     currents.push(...(opening.currents ?? []));
@@ -66,6 +78,7 @@ export function opened(area: AreaDef): AreaDef {
     exits.push({
       to: opening.to,
       coast: true,
+      ...(opening.back ? { back: true } : {}),
       zone: upright
         ? { x: side === 'left' ? 0 : w - DEEP, y: from, w: DEEP, h: to - from }
         : { x: from, y: side === 'top' ? 0 : h - DEEP, w: to - from, h: DEEP },

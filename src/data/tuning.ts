@@ -1,6 +1,7 @@
 import type { ArmTuning } from '../core/coast/arm';
 import type { WallTuning } from '../core/coast/cave';
 import type { CucumberTuning } from '../core/coast/cucumber';
+import type { FarCallTuning } from '../core/coast/farCall';
 import type { GardenerTuning } from '../core/coast/gardener';
 import type { LobsterTuning } from '../core/coast/lobster';
 import type { PlungeTuning } from '../core/coast/plunge';
@@ -228,6 +229,23 @@ export const PARROTFISH = {
   breath: 5,
   met: 3.4,
 };
+
+/**
+ * Cold water welling up at the blue edge (T233). `strong`: BL a second it
+ * carries outward at the most, well under a swim. `motes`: how many specks
+ * rise in each, `mote` their size in BL, `rises` the seconds one takes.
+ */
+export const WELL = {
+  strong: 0.9,
+  turns: 0.05,
+  shows: 0.62,
+  motes: 46,
+  mote: [0.05, 0.13] as const,
+  rises: 7,
+};
+
+/** The long call over the deep, for whoever stays (T234). Seconds. */
+export const FAR_CALL: FarCallTuning = { first: 9, every: [70, 120] };
 
 /** The blowhole of the tide pools (T222). */
 export const BLOWHOLE = {

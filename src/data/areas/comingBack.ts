@@ -1,4 +1,4 @@
-import type { AreaId } from '../../core/world/kinds';
+import { COAST_IDS, type AreaId } from '../../core/world/kinds';
 import { BODY_LENGTH_PX } from '../tuning';
 import type { AreaDef, ShrimpSpawnDef, Zone } from './types';
 
@@ -67,7 +67,11 @@ function comingFromCoast(area: AreaDef, way: Zone): AreaDef {
  * is, stays as it is, and so does any area entered the way the story comes.
  */
 export function comingBack(area: AreaDef, from: AreaId): AreaDef {
-  const exit = area.exits?.find((one) => one.to === from && !one.back);
+  // A story's place has no way in from the coast but the one that leads there (T233).
+  const usual = COAST_IDS.some((id) => id === area.id);
+  const exit = area.exits?.find(
+    (one) => one.to === from && (!one.back || (one.coast === true && !usual)),
+  );
   if (!exit) return area;
   const way = exit.zone;
   if (exit.coast) return comingFromCoast(area, way);

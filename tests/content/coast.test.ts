@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Cucumber, WAVERS } from '../../src/core/coast/cucumber';
+import { overBed } from '../../src/core/movement/openWater';
 import { isClear } from '../../src/core/npc/steer';
 import { Shore } from '../../src/core/world/shore';
 import { inRect } from '../../src/core/world/zones';
@@ -280,6 +281,25 @@ describe.each(deeper)('the coast below the tide: %s', (_name, area) => {
       );
       expect(joined.flatMap((one) => one.doors).length).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it('has food, shelter and rocks on the bed only, and room over the deep', () => {
+    if (!area.bed) return;
+    const bed = (x: number, y: number) => overBed(area.bed, x, y);
+    for (const thing of [...(area.food ?? []), ...(area.cover ?? [])]) {
+      expect(bed(thing.x, thing.y), thing.id).toBe(1);
+    }
+    for (const rock of area.obstacles) {
+      // One that stands at the very rim may lean out over it.
+      if (rock.shape === 'circle') expect(bed(rock.x, rock.y)).toBeGreaterThan(0.4);
+    }
+    expect(bed(area.spawn.x, area.spawn.y)).toBe(1);
+    const { wells = [], farCall } = area.coast ?? {};
+    for (const well of wells) {
+      // It comes up from below: not through the rock.
+      expect(bed(well.x, well.y), `the well at ${well.x}, ${well.y}`).toBe(0);
+    }
+    if (farCall) expect(bed(farCall.x + farCall.w / 2, farCall.h * 0.65)).toBe(0);
   });
 
   it('leaves its sea cucumbers and its sleepers room', () => {

@@ -1,6 +1,7 @@
 import type { ThreatKind } from '../../core/gameEvents';
 import type { Cave } from '../../core/coast/cave';
 import type { Round } from '../../core/coast/cucumber';
+import type { Well } from '../../core/coast/well';
 import type { Obstacle } from '../../core/movement/collision';
 import type { BedDef } from '../../core/movement/openWater';
 import type { ShoreDef } from '../../core/world/shore';
@@ -49,6 +50,8 @@ export interface SeaBedDef extends BedDef {
   image: string;
   /** The water's colour, `#RRGGBB`, which the bed fades into. */
   water: string;
+  /** The colour of the rock that falls away at the rim, for a bed with lobes, `#RRGGBB` (T233). */
+  cliff?: string;
 }
 
 /** A soft picture laid over the ground, centred on a point and `width` wide. */
@@ -302,6 +305,10 @@ export interface CoastDef {
   cucumbers?: readonly Round[];
   /** Where a parrotfish sleeps in its bubble from dusk to dawn (T232). */
   bubbles?: readonly { x: number; y: number; heading: number }[];
+  /** Where cold water wells up from the deep (T233). */
+  wells?: readonly Well[];
+  /** The long call is heard here by whoever stays (T234). */
+  farCall?: Zone;
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */
@@ -353,8 +360,8 @@ export interface AreaDef {
    * (T113). It keeps a little ahead of the player along this line.
    */
   journey?: { x: number; y: number }[];
-  /** Marine snow sinks through the water (doc 11, `fx.snow`). */
-  snow?: boolean;
+  /** Marine snow sinks through the water, or rises where the water does (doc 11, `fx.snow`; T233). */
+  snow?: boolean | 'rises';
   /**
    * How much of the sky the place sees, 0 to 1 (section 11 of the plan):
    * cloud shadows pass over by day this strong (`fx.cloud`; T138), and where

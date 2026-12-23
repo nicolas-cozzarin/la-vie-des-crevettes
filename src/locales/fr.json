@@ -209,6 +209,7 @@
   "narr.coast.reef": "Chaque trou est à quelqu'un.",
   "narr.coast.arm": "Il entre à tâtons. Se cacher ne sert à rien ici.",
   "narr.coast.boulders": "Sous les rochers, il fait nuit tout le jour.",
+  "narr.coast.edge": "De l'eau froide, montée de très bas.",
   "narr.cornered": "Du noir. Du calme. Tu es entière.",
   "name.place.drift": "La dérive",
   "name.place.mangrove": "La mangrove",
@@ -298,6 +299,7 @@
   "name.place.boulders": "Les rochers",
   "name.creature.seaCucumber": "Concombre de mer",
   "name.creature.parrotfish": "Le poisson dans sa bulle",
+  "name.place.blueEdge": "Le bord du bleu",
   "note.drift.copepod": "Un copépode, un crustacé comme toi. Surpris, il bondit à un demi-mètre par seconde.",
   "note.drift.bell": "Une petite méduse. Elle n'a ni cerveau ni cœur, et pourtant elle sent la lumière.",
   "note.creature.fiddlerCrab": "Le mâle agite sa grande pince pour séduire les femelles.",
@@ -328,6 +330,7 @@
   "note.creature.lobster": "Une parente des crevettes. Elle crisse avec la base de ses antennes, surtout quand un prédateur approche.",
   "note.creature.seaCucumber": "Le sable entre d'un côté et ressort de l'autre, remué et aéré au passage.",
   "note.creature.parrotfish": "Un poisson-perroquet. La nuit, il dort dans son propre mucus, et bien moins de parasites l'atteignent.",
+  "note.place.blueEdge": "De l'eau froide et profonde remonte ici. Elle porte ce qu'il faut aux algues pour pousser.",
 
   "companion.brise.look": "Son antenne gauche est plus courte que la droite.",
   "companion.brise.way": "Première sortie, dernière à l'abri.",
@@ -866,6 +869,7 @@
   "source.PATEKLAB": "Patek Lab, Duke University, Spiny lobsters",
   "source.EOSCUCUMBER": "Eos, The Excremental Heroes of Coral Reef Ecosystems",
   "source.GRUTTER2011": "Grutter et autres (2011), Biology Letters",
+  "source.NOAAUPWELLING": "NOAA, What is upwelling?",
 
   "title.menu.continue": "Continuer",
   "title.menu.newLife": "Nouvelle vie",

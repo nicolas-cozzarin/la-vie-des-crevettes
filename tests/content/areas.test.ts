@@ -401,6 +401,8 @@ describe('the ways between places (T163)', () => {
       'tidePools cove',
       'cove reef',
       'reef boulders',
+      'boulders blueEdge',
+      'blueEdge openSea',
     ]);
   });
 
@@ -431,6 +433,13 @@ describe('the ways between places (T163)', () => {
         expect(inside(area, x, y), id).toBe(true);
       }
       const { x, y } = area.spawn;
+      // By the way it came, not at the far end of the place.
+      const came = area.exits?.find((exit) => exit.to === way.from)?.zone;
+      if (came && way.coast) {
+        const dx = Math.max(came.x - x, 0, x - (came.x + came.w));
+        const dy = Math.max(came.y - y, 0, y - (came.y + came.h));
+        expect(Math.hypot(dx, dy) / bl, 'from the way it came').toBeLessThan(7);
+      }
       for (const exit of area.exits ?? []) {
         const { zone } = exit;
         const within = x >= zone.x && x <= zone.x + zone.w && y >= zone.y && y <= zone.y + zone.h;

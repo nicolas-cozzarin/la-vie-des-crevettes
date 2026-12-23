@@ -496,7 +496,9 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
  * the bed's edge and full at the fade's end.
  */
 function drawSeaBed(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: number }): void {
-  const { zone, fade } = bed;
+  const { fade } = bed;
+  // With lobes it may lie anywhere: it is laid everywhere, and the water over it.
+  const zone = bed.lobes ? { x: 0, y: 0, ...size } : bed.zone;
   const left = zone.x > 0 ? Math.max(0, zone.x - fade) : zone.x;
   const top = zone.y > 0 ? Math.max(0, zone.y - fade) : zone.y;
   const right =
@@ -509,6 +511,10 @@ function drawSeaBed(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: n
     .setTileScale(1 / IMAGE_SCALE)
     .setTilePosition(left * IMAGE_SCALE, top * IMAGE_SCALE)
     .setDepth(DEPTH.bed + 0.4);
+  if (bed.lobes) {
+    drawRim(scene, bed, size);
+    return;
+  }
   const key = `fade.${bed.water}`;
   if (!scene.textures.exists(key)) {
     const texture = scene.textures.createCanvas(key, 256, 4);
@@ -538,6 +544,54 @@ function drawSeaBed(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: n
   if (zone.y - top > 0) band(midX, zone.y, zone.y - top, right - left, -Math.PI / 2);
   if (bottom - (zone.y + zone.h) > 0)
     band(midX, zone.y + zone.h, bottom - zone.y - zone.h, right - left, Math.PI / 2);
+}
+
+/** World pixels to one of the rim's picture. It is all soft edges, so it can be coarse. */
+const RIM_GRAIN = 20;
+
+/** The red, green and blue of a colour written `#RRGGBB`. */
+function rgbOf(color: string): readonly number[] {
+  return [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16));
+}
+
+/**
+ * The water over a bed with a rim of its own shape (T233): clear over the
+ * bed, the dark of the rock where it falls away, and then the water's colour.
+ */
+function drawRim(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: number }): void {
+  const key = `rim.${bed.water}.${size.w}.${bed.zone.x}`;
+  if (!scene.textures.exists(key)) {
+    const w = Math.ceil(size.w / RIM_GRAIN);
+    const h = Math.ceil(size.h / RIM_GRAIN);
+    const texture = scene.textures.createCanvas(key, w, h);
+    if (!texture) throw new Error(`Could not create the image "${key}"`);
+    const water = rgbOf(bed.water);
+    const cliff = rgbOf(bed.cliff ?? bed.water);
+    const picture = texture.context.createImageData(w, h);
+    const ease = (from: number, to: number, value: number): number => {
+      const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
+      return t * t * (3 - 2 * t);
+    };
+    for (let row = 0; row < h; row++) {
+      for (let column = 0; column < w; column++) {
+        const gone = 1 - overBed(bed, (column + 0.5) * RIM_GRAIN, (row + 0.5) * RIM_GRAIN);
+        const deep = ease(0.35, 1, gone);
+        const at = (row * w + column) * 4;
+        for (let index = 0; index < 3; index++) {
+          const [from = 0, to = 0] = [cliff[index], water[index]];
+          picture.data[at + index] = from + (to - from) * deep;
+        }
+        picture.data[at + 3] = 255 * ease(0, 0.55, gone);
+      }
+    }
+    texture.context.putImageData(picture, 0, 0);
+    texture.refresh();
+  }
+  scene.add
+    .image(0, 0, key)
+    .setOrigin(0)
+    .setDisplaySize(size.w, size.h)
+    .setDepth(DEPTH.bed + 0.45);
 }
 
 function wrap(value: number, min: number, max: number): number {

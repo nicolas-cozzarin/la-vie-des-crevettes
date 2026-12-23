@@ -471,6 +471,15 @@ In `src/art/painters/boulders.ts`.
 | `boulders.sandString` | 90 by 60 | Built (T231). One heap of the string of sand it leaves |
 | `boulders.parrotfish` | 760 by 380 | Built (T232). A parrotfish asleep, and the bubble round it. Faces right |
 
+
+### The blue edge
+
+In `src/art/painters/edge.ts`. The rest of it is the open sea's and the coast's.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `edge.cold` | 640 | Built (T233). A cloud of cold green water, soft all round. Shown very large, two of them turning against each other |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.

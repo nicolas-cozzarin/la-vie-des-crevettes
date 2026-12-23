@@ -28,7 +28,7 @@ import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collisi
 import { isClear } from '../core/npc/steer';
 import { carried, currentAt, inCurrent } from '../core/movement/currents';
 import { doingNow } from '../core/journal/fieldNotes';
-import { overBed } from '../core/movement/openWater';
+import { AFLOAT_BELOW, overBed } from '../core/movement/openWater';
 import { pickMissing } from '../core/npc/losses';
 import { seededRandom, seedOf } from '../core/random';
 import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/scent/ribbons';
@@ -504,7 +504,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       ? new LeafShadows(this, { ...area, leaves: area.leaves }, this.bodyLengthPx)
       : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
-    this.snow = area.snow ? new SeaSnow(this) : null;
+    this.snow = area.snow ? new SeaSnow(this, area.snow === 'rises') : null;
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
     this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
     this.underfoot = new Underfoot(UNDERFOOT);
@@ -547,7 +547,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       BURROW,
     );
     this.lid = area.sand
-      ? new SandLid(this, area.ground, this.bodyLengthPx, DEPTH.bedAnimals + 1)
+      ? new SandLid(this, area.bed?.image ?? area.ground, this.bodyLengthPx, DEPTH.bedAnimals + 1)
       : null;
     this.calmTucked = 0;
     this.thin = [];
@@ -1338,10 +1338,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     }
     // Dug into the sand while it is day, whatever the hour it began (doc 18, `rightSand`; T166).
     const buried =
-      tucked &&
-      this.activity.name === 'burrowing' &&
-      this.area.sand === true &&
-      this.day?.phase === 'day';
+      tucked && this.activity.name === 'burrowing' && this.onSand && this.day?.phase === 'day';
     if (buried && !this.wasBuriedByDay) this.keeper.count('buriedByDay');
     this.wasBuriedByDay = buried;
     this.life.playSeconds += frame;
@@ -1434,7 +1431,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // One press greets, so a tap that begins and ends between two frames counts too.
       greet: held('greet') || (!locked && actions.justPressed('greet')),
       others: this.greetable,
-      sand: this.area.sand === true,
+      sand: this.onSand,
       // Any key wakes a resting shrimp, except the one that just chose to rest.
       wake:
         !locked &&
@@ -1697,7 +1694,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       !locked &&
       this.activity.name === 'free' &&
       this.teller?.wantsBurrow &&
-      this.activity.canBurrow(x, y, this.shelters, this.area.sand === true)
+      this.activity.canBurrow(x, y, this.shelters, this.onSand)
     ) {
       // The story's sand line brings its prompt, until the shrimp first digs in.
       key = 'prompt.burrow';
@@ -1749,7 +1746,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (aim === 'hide' && this.activity.canHide(x, y, covers)) {
       return { key: 'prompt.hide', action: 'hide' };
     }
-    if (aim === 'dig' && this.activity.canBurrow(x, y, covers, this.area.sand === true)) {
+    if (aim === 'dig' && this.activity.canBurrow(x, y, covers, this.onSand)) {
       return { key: 'prompt.burrow', action: 'hide' };
     }
     const food =
@@ -2036,7 +2033,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private stepGlare(): void {
     const { x, y } = this.motion;
     const open =
-      this.area.sand === true &&
+      this.onSand &&
       // Under a farm pond's green water there is no glare (D51).
       !this.farm &&
       !this.inCave &&
@@ -2144,7 +2141,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // No threat may start from the shelter of a molt until the shell is hard, a companion's too.
       soft: this.feelings.has('soft') || this.molting.molt.guarded || this.shoal.moltGuarded,
       // On sand, shelter is everywhere: the shrimp can dig in where it is.
-      coverGap: this.area.sand ? 0 : coverGap / this.bodyLengthPx,
+      coverGap: this.onSand ? 0 : coverGap / this.bodyLengthPx,
       shoal: this.shoal.middleNear(x, y, FISH.sight * this.bodyLengthPx),
       sinceFlip: this.clock - this.lastFlip,
       inCrevice: this.activity.tucked && this.activity.cover?.def.kind === 'crevice',
@@ -2300,6 +2297,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     return phase === 'dusk' || phase === 'night';
   }
 
+  /** Over sand the shrimp can dig into: not where the bed has fallen away (T233). */
+  private get onSand(): boolean {
+    return this.area.sand === true && this.motion.bed >= AFLOAT_BELOW;
+  }
+
   /** In a cave of the boulders, as dark as night: nothing outside sees her there (T230). */
   private get inCave(): boolean {
     return (this.coast?.underRock ?? 0) >= CAVE.shelter;
@@ -2331,6 +2333,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.armFelt = true;
     }
     for (const id of did.met) if (this.discovery.add(id)) this.found(id);
+    // Found, it sounds as it is. Known already, it is only heard again (T234).
+    if (did.called) {
+      if (this.discovery.add('thing.longSound')) this.found('thing.longSound');
+      else this.audio.longSound();
+    }
     const dx = (moved ? moved.x - x : 0) + push.x * frame;
     const dy = (moved ? moved.y - y : 0) + push.y * frame;
     if (dx === 0 && dy === 0) return;

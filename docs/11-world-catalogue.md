@@ -571,6 +571,8 @@ Rocks as large as houses lie on the sand, 8 to 11 BL across, with room to swim b
 | E. The den | (5200, 9300) | An octopus's den at the back of a cave, and three cracks in its reach | Hidden from the fish, and not from the arm |
 | G. The lobsters' caves | (3000, 2800), (6900, 2500) | Two spiny lobsters in the first. Nobody in the second | |
 
+The way to the blue edge is on the left, at y 5200 to 6800.
+
 Three more parrotfish sleep in the open at (14200, 7500), (11300, 3600) and (4200, 7300). Sea cucumbers creep round clearings at (11500, 7700), (6200, 4300) and (2100, 8300) too. Two more lawns lie at (1700, 4600) and (8500, 9300). Everywhere else, by rule: great rocks 13.4 BL apart at the least, stones between them, cracks, ledges and urchins at their feet, turf, film and golden film.
 
 | Id | Kind | Size | Look from above | Does |
@@ -580,6 +582,27 @@ Three more parrotfish sleep in the open at (14200, 7500), (11300, 3600) and (420
 | `boulders.dark` | Effect | The view | Clear round the shrimp, dark further off | Comes on over 1.4 BL from the way in, and the eye takes a second to follow (`CAVE`) |
 | `boulders.seaCucumber`, `boulders.sandString` | Creature | 2.5 BL | A thick knobbly roll dusted with sand, and the string of clean sand it leaves | Creeps on without a stop, 0.06 BL a second (`CUCUMBER`) |
 | `boulders.parrotfish` | Creature | 5.2 BL with its bubble | A blue-green fish with large rose-edged scales in a clear bubble with specks of sand on it | Asleep from dusk to dawn. It comes and goes only while its place is out of view (`PARROTFISH`) |
+
+### The blue edge
+
+**Mood:** wide, cold, a little dizzy. **Size:** 14000 by 12000, about 113 by 97 BL. **Time:** the whole day and night. **Threat:** the long fish, over the shelf only: none comes where there is no shelter. **Scale:** the lagoon's, 124 px. Sand on the shelf, so the shrimp can dig in there. Over the deep she only swims.
+
+The shelf ends at a canyon. Its rim runs in and out, and beyond it the bed falls away into blue. In the bays of the rim cold green water wells up from far below. Specks rise in it instead of sinking. What it carries feeds the algae, which grow twice as close along the rim as further in. Three tops of rock stand alone out in the deep.
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The shelf | (12800, 6000) | Sand, stones, the last of the great rocks, cracks | The way in and out, from the boulders |
+| B. The rim | (8600, 6000) | Ledges over the deep, sea fans, turf, film and golden film close together, schools of small fish | The cold water spreads outward from the middle of each well and carries the shrimp along, slower than a walk |
+| C. The deep | (3100, 6000) | Nothing under her | Whoever stays 9 s hears the long call, and again every 70 to 120 s |
+| D. The high top | (3700, 4100) | A top of rock 15 BL across, with a gardener fish's lawn, fans and a ledge | |
+| E. The small tops | (4300, 9700), (6000, 6300) | A ledge and food on the first, a fan on the second | A place to rest on the way across |
+
+Wells: (7700, 2400), (7700, 6100), (6700, 10300) and (2100, 3300). Lawns: (11900, 3000), (11500, 9300) and (3350, 4500). At the top, x 1400 to 5000, the deep leads on to the open sea, whose lower edge leads back here in the free life. So the coast is a round, not a dead end.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `edge.cold` | Effect | 21 BL across | A soft cloud of cold green, streaked outward | Turns slowly. Its specks grow and brighten as they rise (`WELL`) |
+| `fx.snow`, rising | Effect | As in the open sea | Pale specks | Rise instead of sinking |
 
 ## Every discovery
 
@@ -640,6 +663,7 @@ The long coast adds its own (D52). The page lists them in the free life only, or
 | `creature.lobster` | Spiny lobster | Reaching it | Reef | Yes |
 | `creature.arm` | The arm | It comes within 2 BL | Tide pools, reef, boulders | Name only |
 | `place.boulders` | The boulders | Arriving | Boulders | Name only |
+| `place.blueEdge` | The blue edge | Arriving | Blue edge | Yes |
 | `creature.seaCucumber` | Sea cucumber | Within 2.6 BL | Boulders | Yes |
 | `creature.parrotfish` | The fish in its bubble | Within 3.4 BL, at night | Boulders | Yes |
 

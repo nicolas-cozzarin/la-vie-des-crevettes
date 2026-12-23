@@ -61,6 +61,13 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'place.cove', group: 'places', image: 'lagoon.shore', coast: true },
   { id: 'place.reef', group: 'places', image: 'reef.coral.b', coast: true },
   { id: 'place.boulders', group: 'places', image: 'boulders.giant.a', coast: true },
+  {
+    id: 'place.blueEdge',
+    group: 'places',
+    image: 'sea.ledge',
+    note: ['NOAAUPWELLING'],
+    coast: true,
+  },
   // The other life's four places (T52), drawings with no words (T158).
   { id: 'place.tank', group: 'places', image: 'farm.place.tank' },
   { id: 'place.bag', group: 'places', image: 'farm.bag' },

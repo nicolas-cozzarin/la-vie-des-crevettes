@@ -2,10 +2,12 @@ import type Phaser from 'phaser';
 import { IMAGE_SCALE } from '../art/fit';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
+import { FarCall } from '../core/coast/farCall';
 import { Plunge } from '../core/coast/plunge';
 import { SandCrab } from '../core/coast/sandCrab';
 import { outFrom, Sleeper } from '../core/coast/sleeper';
 import { surfAt, surfShare, type SurfNow } from '../core/coast/surf';
+import { wellPush } from '../core/coast/well';
 import type { Obstacle, Point } from '../core/movement/collision';
 import type { Current } from '../core/movement/currents';
 import { isClear } from '../core/npc/steer';
@@ -14,6 +16,8 @@ import { inRect } from '../core/world/zones';
 import type { AreaDef, CoastDef, Zone } from '../data/areas/types';
 import {
   ARM,
+  FAR_CALL,
+  WELL,
   CUCUMBER,
   GARDENER,
   PARROTFISH,
@@ -25,6 +29,7 @@ import {
 import type { LoadedArea, ViewRect } from './AreaLoader';
 import { Froth } from './Froth';
 import { BubbleView, CavesView, CucumberView } from './BoulderLife';
+import { WellView } from './EdgeLife';
 import { DenView, GardenerView, leanSpines, LobsterView, seen } from './ReefLife';
 
 /** What the coast's own animals need to know on a frame. */
@@ -56,6 +61,8 @@ export interface CoastDid {
   touched: boolean;
   /** A lobster close by began to rasp. */
   rasped: boolean;
+  /** The long call sounded, over the deep. */
+  called: boolean;
   /** Animals that move, now close enough to be known, as discoveries. */
   met: readonly string[];
 }
@@ -93,16 +100,19 @@ export class CoastLife {
   private readonly caves: CavesView | null;
   private readonly cucumbers: CucumberView[];
   private readonly bubbles: BubbleView[];
+  private readonly wells: WellView[];
+  private readonly farCall = new FarCall(FAR_CALL, Math.random);
   private now: SurfNow = surfAt(0, SURF);
   private seconds = 0;
 
   constructor(
     scene: Phaser.Scene,
     { area, covers }: Pick<LoadedArea, 'area' | 'covers'>,
-    coast: CoastDef,
+    private readonly coast: CoastDef,
     private readonly bl: number,
     dark: boolean,
   ) {
+    this.wells = (coast.wells ?? []).map((well) => new WellView(scene, well, bl));
     this.surf = coast.surf ? new SurfView(scene, area, coast.surf, bl) : null;
     const random = seededRandom(seedOf(`${area.id}.sandCrabs`));
     this.crabs = (coast.sandCrabs ?? []).map(({ x, y }) => {
@@ -146,8 +156,13 @@ export class CoastLife {
     for (const one of this.cucumbers) moved = one.update(dt, player, view) ?? moved;
     for (const one of this.bubbles) moved = one.update(dt, player, dark, view) ?? moved;
     const reef = this.stepReef(dt, around);
+    const { wells = [], farCall } = this.coast;
+    for (const one of this.wells) one.update(dt, view);
+    const swell = wellPush(wells, player.x, player.y, WELL.strong * this.bl);
     return {
       ...reef,
+      push: { x: reef.push.x + swell.x, y: reef.push.y + swell.y },
+      called: farCall !== undefined && this.farCall.step(dt, inRect(player.x, player.y, farCall)),
       moved,
       plunged: this.pelican?.update(dt, around) ?? null,
       met: [...reef.met, ...this.metAmongBoulders(player)],

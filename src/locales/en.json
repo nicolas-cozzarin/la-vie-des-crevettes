@@ -209,6 +209,7 @@
   "narr.coast.reef": "Every hole is someone's.",
   "narr.coast.arm": "It feels its way in. Hiding does not help here.",
   "narr.coast.boulders": "Under the rocks, it is night all day.",
+  "narr.coast.edge": "Cold water, coming up from far below.",
   "narr.cornered": "Dark. Still. You are all here.",
   "name.place.drift": "The drift",
   "name.place.mangrove": "The mangrove",
@@ -298,6 +299,7 @@
   "name.place.boulders": "The boulders",
   "name.creature.seaCucumber": "Sea cucumber",
   "name.creature.parrotfish": "The fish in its bubble",
+  "name.place.blueEdge": "The blue edge",
   "note.drift.copepod": "A copepod, a crustacean like you. Startled, it jumps at half a metre a second.",
   "note.drift.bell": "A small jellyfish. It has no brain and no heart, yet it senses light.",
   "note.creature.fiddlerCrab": "The male waves his large claw to court the females.",
@@ -328,6 +330,7 @@
   "note.creature.lobster": "A relative of shrimp. It rasps with the base of its antennae, mostly when a predator comes.",
   "note.creature.seaCucumber": "Sand goes in one end and out the other, and is stirred and aired on the way.",
   "note.creature.parrotfish": "A parrotfish. At night it sleeps in its own mucus, and far fewer parasites reach it.",
+  "note.place.blueEdge": "Deep, cold water rises here. It carries what algae need to grow.",
 
   "companion.brise.look": "Her left antenna is shorter than the right.",
   "companion.brise.way": "First out, last under cover.",
@@ -866,6 +869,7 @@
   "source.PATEKLAB": "Patek Lab, Duke University, Spiny lobsters",
   "source.EOSCUCUMBER": "Eos, The Excremental Heroes of Coral Reef Ecosystems",
   "source.GRUTTER2011": "Grutter and others (2011), Biology Letters",
+  "source.NOAAUPWELLING": "NOAA, What is upwelling?",
 
   "title.menu.continue": "Continue",
   "title.menu.newLife": "New life",

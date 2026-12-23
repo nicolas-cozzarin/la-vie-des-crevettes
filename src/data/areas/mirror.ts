@@ -87,7 +87,11 @@ export function mirrorArea(area: AreaDef): AreaDef {
     })),
     drifting: area.drifting?.map((one) => ({ ...one, run: zone(one.run) })),
     journey: area.journey?.map((point) => ({ ...point, x: x(point.x) })),
-    bed: area.bed && { ...area.bed, zone: zone(area.bed.zone) },
+    bed: area.bed && {
+      ...area.bed,
+      zone: zone(area.bed.zone),
+      lobes: area.bed.lobes?.map((lobe) => ({ ...lobe, x: x(lobe.x) })),
+    },
     washes: area.washes?.map((wash) => ({ ...wash, x: x(wash.x) })),
     pond: area.pond && {
       ...area.pond,
@@ -137,6 +141,8 @@ export function mirrorArea(area: AreaDef): AreaDef {
         from: Math.PI - round.from,
         way: round.way === 1 ? (-1 as const) : (1 as const),
       })),
+      wells: area.coast.wells?.map((well) => ({ ...well, x: x(well.x) })),
+      farCall: area.coast.farCall && zone(area.coast.farCall),
       bubbles: area.coast.bubbles?.map((one) => ({
         ...one,
         x: x(one.x),

@@ -94,6 +94,7 @@ The full script, with every narration line and its key, is in [13-script.md](13-
 | PATEKLAB | Patek Lab, Duke University. *Sound in the sea: spiny lobsters* | pateklab.biology.duke.edu/research/acoustic-biomechanics/sound-in-the-sea-spiny-lobsters | Read 2026-12-23. The rasp at the base of the antennae, mostly with a predator near |
 | EOSCUCUMBER | Eos. *Sea Cucumbers: The Excremental Heroes of Coral Reef Ecosystems* | eos.org/articles/sea-cucumbers-the-excremental-heroes-of-coral-reef-ecosystems | Read 2026-12-23, on *Holothuria atra*. The sand it passes, stirs and airs |
 | GRUTTER2011 | Grutter and others (2011). Fish mucous cocoons: the "mosquito nets" of the sea. *Biology Letters* 7(2), 292 to 294 | livescience.com/8979-mucus-cocoons-protect-fish-parasites.html | Read 2026-12-23, abstract, and as Live Science tells it. Parrotfish without their cocoon were attacked more by parasites |
+| NOAAUPWELLING | NOAA, National Ocean Service. *What is upwelling?* | oceanservice.noaa.gov/facts/upwelling.html | Read 2026-12-23. Deep, cold water rises and carries what algae need to grow |
 
 More from the FAO fact sheet, read on 2026-11-14: the larva passes through six nauplius stages, three protozoea stages and three mysis stages. The nauplii do not feed and live on their yolk. This supports the first seconds of Drift (T42). The sheet also lists what later stages eat, which is why rule 5 stands: the game is silent on diet beyond what it shows.
 

@@ -21,7 +21,7 @@ export const COAST_FOODS: readonly FoodKind[] = ['seaLettuce', 'turf'];
 export const STORY_IDS = ['drift', 'mangrove', 'lagoon', 'channel', 'shadow', 'openSea'] as const;
 
 /** The places of the coast beyond the story, open in the free life (doc 17; D52). */
-export const COAST_IDS = ['tidePools', 'cove', 'reef', 'boulders'] as const;
+export const COAST_IDS = ['tidePools', 'cove', 'reef', 'boulders', 'blueEdge'] as const;
 export type CoastId = (typeof COAST_IDS)[number];
 
 /** Every place a wild life can be in: the story's first, then the coast's. */

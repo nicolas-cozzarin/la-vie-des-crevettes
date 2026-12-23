@@ -246,6 +246,35 @@ test.describe('the coast beyond the story', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the boulders lead on to the blue edge, and the deep to the open sea', async ({ page }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('boulders', 420, 6000));
+    await page.keyboard.down('ArrowLeft');
+    await inPlace(page, 'blueEdge');
+    await page.keyboard.up('ArrowLeft');
+    await says(page, 'narr.coast.edge');
+    expect((await kept(page)).discoveries).toContain('place.blueEdge');
+
+    // Over the deep, whoever stays hears the long call.
+    await continueLife(page, lifeIn('blueEdge', 3000, 7000));
+    await page.waitForFunction(
+      () => window.__lvdc?.feelings()?.discovered.includes('thing.longSound'),
+      null,
+      { timeout: 60_000 },
+    );
+
+    await continueLife(page, lifeIn('blueEdge', 3000, 420));
+    await page.keyboard.down('ArrowUp');
+    await inPlace(page, 'openSea');
+    await page.keyboard.up('ArrowUp');
+    // And back the same way.
+    await page.keyboard.down('ArrowDown');
+    await inPlace(page, 'blueEdge');
+    await page.keyboard.up('ArrowDown');
+    expect(errors).toEqual([]);
+  });
+
   test('in the story the same wall of roots is shut', async ({ page }) => {
     const errors = watchErrors(page);
     await continueLife(page, lifeIn('mangrove', 3800, 3560, 1));

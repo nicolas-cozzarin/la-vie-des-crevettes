@@ -2,6 +2,7 @@ import type { PondChange } from '../../core/farm/changes';
 import type { AreaId, LifeStage } from '../../core/world/kinds';
 import { changedPond } from '../changedPond';
 import { WORLD } from '../tuning';
+import { blueEdge } from './blueEdge';
 import { boulders } from './boulders';
 import { channel } from './channel';
 import { comingBack } from './comingBack';
@@ -29,6 +30,7 @@ export const AREAS = {
   cove,
   reef,
   boulders,
+  blueEdge,
 } as const;
 
 export type PlayableArea = keyof typeof AREAS;
@@ -47,6 +49,7 @@ export const STAGE_IN: Record<PlayableArea, LifeStage> = {
   cove: 'subAdult',
   reef: 'subAdult',
   boulders: 'subAdult',
+  blueEdge: 'subAdult',
 };
 
 /**
@@ -71,6 +74,7 @@ export const COAST_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>([
   'cove',
   'reef',
   'boulders',
+  'blueEdge',
 ]);
 
 /** The area the story starts in, until the Drift is built (step 8). */
@@ -106,6 +110,7 @@ export const DRAWN_FOR: Record<PlayableArea, number> = {
   cove: 1,
   reef: 1,
   boulders: 1,
+  blueEdge: 1,
 };
 
 /**

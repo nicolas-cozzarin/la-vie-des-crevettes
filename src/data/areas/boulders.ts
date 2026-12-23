@@ -119,6 +119,8 @@ const PLACED: ObstacleDef[] = [
   // The ends of the edge strips, where the ways in and out are.
   boulder(17880, 5180, 190, 'a', 0.2),
   boulder(17880, 6820, 190, 'b', -0.2),
+  boulder(120, 5180, 190, 'b', 0.4),
+  boulder(120, 6820, 190, 'a', -0.3),
   ...WALLS,
 ];
 
@@ -264,7 +266,8 @@ export const boulders: AreaDef = {
     { image: 'lagoon.reef', side: 'right', from: 0, to: 5200, depth: 240 },
     { image: 'lagoon.reef', side: 'right', from: 6800, to: 12000, depth: 240 },
     { image: 'lagoon.reef', side: 'bottom', from: 0, to: 18000, depth: 240 },
-    { image: 'lagoon.reef', side: 'left', from: 0, to: 12000, depth: 240 },
+    { image: 'lagoon.reef', side: 'left', from: 0, to: 5200, depth: 240 },
+    { image: 'lagoon.reef', side: 'left', from: 6800, to: 12000, depth: 240 },
   ],
 
   obstacles: ROCKS,
@@ -337,7 +340,10 @@ export const boulders: AreaDef = {
     { id: 'G', zone: { x: 2100, y: 1900, w: 5500, h: 1800 } },
   ],
 
-  exits: [{ to: 'reef', zone: { x: 17910, y: 5200, w: 90, h: 1600 }, back: true, coast: true }],
+  exits: [
+    { to: 'reef', zone: { x: 17910, y: 5200, w: 90, h: 1600 }, back: true, coast: true },
+    { to: 'blueEdge', zone: { x: 0, y: 5200, w: 90, h: 1600 }, coast: true },
+  ],
 
   scatter: [
     {

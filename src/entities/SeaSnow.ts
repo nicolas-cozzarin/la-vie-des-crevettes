@@ -33,7 +33,11 @@ export class SeaSnow {
   private readonly random = seededRandom(2107);
   private time = 0;
 
-  constructor(scene: Phaser.Scene) {
+  constructor(
+    scene: Phaser.Scene,
+    /** The water comes up here, and the specks with it (T233). */
+    private readonly rises = false,
+  ) {
     const texture = ensureTexture(scene, 'fx.snow');
     SEA.snow.count.forEach((count, layer) => {
       for (let index = 0; index < count; index++) {
@@ -64,7 +68,7 @@ export class SeaSnow {
         speck.u = this.random();
         speck.v = this.random();
       }
-      const through = speck.age / sink;
+      const through = this.rises ? 1 - speck.age / sink : speck.age / sink;
       // Into the light quickly, out of it slowly as it sinks away.
       const shown = Math.min(1, through / 0.15) * Math.min(1, (1 - through) / 0.45);
       const parallax = SEA.snow.parallax[speck.layer] ?? 1;

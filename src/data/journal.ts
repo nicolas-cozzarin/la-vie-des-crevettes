@@ -91,6 +91,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   PATEKLAB: 'read',
   EOSCUCUMBER: 'read',
   GRUTTER2011: 'read',
+  NOAAUPWELLING: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */

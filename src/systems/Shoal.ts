@@ -343,7 +343,7 @@ export class Shoal {
       look,
       hunger,
       options.depth,
-      area.sand ? area.ground : null,
+      area.sand ? (area.bed?.image ?? area.ground) : null,
     );
     npc.traveller = traveller !== null;
     const { water } = options;

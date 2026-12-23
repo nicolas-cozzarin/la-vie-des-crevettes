@@ -166,6 +166,8 @@ test.describe('chapter 3, the channel', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.c3.stay', null, {
       timeout: 45_000,
     });
+    // Leaving the pond's water brings the card on what a pond lets out (D53, T252).
+    expect((await page.evaluate(() => window.__lvdc?.progress()))?.cards).toContain('pondOut');
     expect(errors).toEqual([]);
   });
 

@@ -32,12 +32,22 @@ const MOTE_LIGHT: Rgb = [228, 250, 192];
 const MOTE_DARK: Rgb = [92, 164, 58];
 const PALE_GREEN = hex('#BFE6D8');
 
+/** The colours a clear body is drawn in: its glass, its limbs, its soft edge, its line and how strong that is. */
+export interface Coat {
+  glass: Rgb;
+  limb: Rgb;
+  edge: Rgb;
+  line: Rgb;
+  drawn: number;
+}
+const CLEAR: Coat = { glass: GLASS, limb: GLASS, edge: GLASS_EDGE, line: LINE, drawn: 0.5 };
+
 /** Fill the current path as glass: pale inside, a soft bluer edge, a thin line. */
-function glass(ctx: CanvasRenderingContext2D, alpha = 0.6): void {
+function glass(ctx: CanvasRenderingContext2D, alpha = 0.6, coat: Coat = CLEAR): void {
   ctx.save();
-  softFill(ctx, rgba(GLASS, alpha), GLASS_EDGE, 6, 0.7);
+  softFill(ctx, rgba(coat.glass, alpha), coat.edge, 6, 0.7);
   ctx.restore();
-  ctx.strokeStyle = rgba(LINE, 0.5);
+  ctx.strokeStyle = rgba(coat.line, coat.drawn);
   ctx.lineWidth = 1.2;
   ctx.lineJoin = 'round';
   ctx.stroke();
@@ -232,19 +242,22 @@ const larvaMid: Painter = {
  * The third shape: a shrimp in small. Glass-clear, with stalked eyes, short
  * antennae and a tiny tail fan.
  */
-const larvaLate: Painter = {
+export const lateLarva = (beat: number | null = null, coat: Coat = CLEAR): Painter => ({
   width: 200,
   height: 120,
   paint(ctx, width, height) {
     const cy = height / 2;
-    glow(ctx, width / 2, cy, 80, GLASS, 0.1);
+    // The limbs swing to and fro with the beat, and the tail follows. Null: it holds still.
+    const wave = (lag: number): number => (beat === null ? 0 : Math.sin(beat * TAU + lag));
+    const sway = wave(-1) * 5;
+    glow(ctx, width / 2, cy, 80, coat.glass, 0.1);
     const spine = sampleCurve(
       [
         { x: 160, y: cy },
         { x: 126, y: cy },
         { x: 92, y: cy + 1 },
-        { x: 62, y: cy + 4 },
-        { x: 44, y: cy + 8 },
+        { x: 62, y: cy + 4 + sway * 0.5 },
+        { x: 44, y: cy + 8 + sway },
       ],
       40,
     );
@@ -256,22 +269,24 @@ const larvaLate: Painter = {
 
     for (const side of [-1, 1]) {
       // Walking legs, short.
-      ctx.strokeStyle = rgba(GLASS, 0.8);
+      ctx.strokeStyle = rgba(coat.limb, 0.8);
       ctx.lineWidth = 1.5;
       ctx.lineCap = 'round';
       for (let index = 0; index < 5; index++) {
         const at = spine[5 + index * 2] as Point;
         ctx.beginPath();
         ctx.moveTo(at.x, at.y + side * 9);
-        ctx.quadraticCurveTo(at.x + 2, at.y + side * 19, at.x + 8 - index * 3, at.y + side * 24);
+        // Each limb a little after the one behind it.
+        const tip = at.x + 8 - index * 3 + wave(index * 0.9) * 6;
+        ctx.quadraticCurveTo(at.x + 2, at.y + side * 19, tip, at.y + side * 24);
         ctx.stroke();
       }
       // Antennae: half the body long, swept out.
-      ctx.strokeStyle = rgba(GLASS, 0.75);
+      ctx.strokeStyle = rgba(coat.limb, 0.75);
       ctx.lineWidth = 1.2;
       ctx.beginPath();
       ctx.moveTo(158, cy + side * 5);
-      ctx.quadraticCurveTo(184, cy + side * 14, 176, cy + side * 44);
+      ctx.quadraticCurveTo(184, cy + side * 14, 176 + wave(0) * 2, cy + side * 44);
       ctx.stroke();
       // The outer blades of the tail fan.
       const end = spine[spine.length - 1] as Point;
@@ -280,7 +295,7 @@ const larvaLate: Painter = {
       ctx.rotate(Math.PI - 0.22 + side * 0.48);
       ctx.beginPath();
       ctx.ellipse(11, 0, 12, 4.6, 0, 0, TAU);
-      glass(ctx, 0.5);
+      glass(ctx, 0.5, coat);
       ctx.restore();
     }
     // The middle of the fan.
@@ -290,11 +305,11 @@ const larvaLate: Painter = {
     ctx.rotate(Math.PI - 0.22);
     ctx.beginPath();
     ctx.ellipse(9, 0, 10, 3.6, 0, 0, TAU);
-    glass(ctx, 0.55);
+    glass(ctx, 0.55, coat);
     ctx.restore();
 
     traceRibbon(ctx, spine, widthAt);
-    glass(ctx, 0.55);
+    glass(ctx, 0.55, coat);
     // Gut line and the rings of the abdomen.
     ctx.strokeStyle = rgba(GUT, 0.5);
     ctx.lineWidth = 1.8;
@@ -305,7 +320,7 @@ const larvaLate: Painter = {
       else ctx.lineTo(point.x, point.y - 1);
     });
     ctx.stroke();
-    ctx.strokeStyle = rgba(LINE, 0.4);
+    ctx.strokeStyle = rgba(coat.line, coat.drawn * 0.8);
     ctx.lineWidth = 1;
     for (let index = 15; index < 39; index += 4) {
       const point = spine[index] as Point;
@@ -316,14 +331,14 @@ const larvaLate: Painter = {
       ctx.stroke();
     }
     // The pointed front, and the eyes on short stalks.
-    ctx.strokeStyle = rgba(GLASS, 0.85);
+    ctx.strokeStyle = rgba(coat.limb, 0.85);
     ctx.lineWidth = 1.8;
     ctx.beginPath();
     ctx.moveTo(160, cy);
     ctx.lineTo(178, cy);
     ctx.stroke();
     for (const side of [-1, 1]) {
-      ctx.strokeStyle = rgba(GLASS, 0.85);
+      ctx.strokeStyle = rgba(coat.limb, 0.85);
       ctx.lineWidth = 2.2;
       ctx.beginPath();
       ctx.moveTo(154, cy + side * 8);
@@ -332,7 +347,7 @@ const larvaLate: Painter = {
       eyeSpot(ctx, 159, cy + side * 15, 3.8);
     }
   },
-};
+});
 
 /** One glowing bead. */
 function bead(ctx: CanvasRenderingContext2D, x: number, y: number, radius: number): void {
@@ -604,7 +619,7 @@ const bell: Painter = {
 export const driftPainters: Record<string, Painter> = {
   'larva.early': larvaEarly,
   'larva.mid': larvaMid,
-  'larva.late': larvaLate,
+  'larva.late': lateLarva(),
   'food.microalgae.a': mote('bead'),
   'food.microalgae.b': mote('chain'),
   'food.microalgae.c': mote('disc'),

@@ -12,16 +12,15 @@ import type { BondStage } from '../core/feelings/types';
 import { seededRandom } from '../core/random';
 import { FOODS } from '../data/foods';
 import { DRIFT, FARM } from '../data/tuning';
+import type { AimId } from '../systems/FarmGuide';
 import { FarmRoomScene, type RoomLook } from './FarmRoomScene';
 
 /** How deep the wall is drawn, from its outer lip to the shade on the floor, in pixels. */
 const WALL_DEPTH = 150;
 /** Stretches of wall round the tank: enough that the straight pieces read as one curve. */
 const WALL_PIECES = 180;
-/** The postlarvae are clear: against white, what shows is the dark of their edges and gut. */
-const BODY_ON_WHITE = 0x4f5c59;
-/** The others a little paler than the player's own, so the player is found again at a glance. */
-const OTHERS_ON_WHITE = 0x6d7a76;
+/** The others a little fainter than the player's own, so the player is found again at a glance. */
+const OTHERS_ALPHA = 0.8;
 /** Mote pictures are drawn this much wider than the mote, for the halo (as in the Drift). */
 const MOTE_HALO = 1.6;
 /** BL within which the others are company. */
@@ -31,9 +30,10 @@ const COMPANY = 4;
  * The other life's first part, the hatchery's tank (doc 18, level 4; T153):
  * a round white floor under hard light that never changes, the same white
  * wall whichever way the postlarva swims, hundreds of others of one age
- * packed close, and clouds of microalgae to eat. Hide finds nothing. At the
- * end the water is drawn down through the drain in the middle, everyone is
- * carried toward it, and the light goes. Then the bag.
+ * packed close, and clouds of microalgae to eat. Hide finds nothing. Two aims
+ * (D50, T191): find food, then find the edge. Once both are over the water is
+ * drawn down through the drain in the middle, everyone is carried toward it,
+ * and the light goes. Then the bag.
  */
 export class TankScene extends FarmRoomScene {
   protected readonly part = 'tank' as const;
@@ -45,7 +45,11 @@ export class TankScene extends FarmRoomScene {
   private eaten = 0;
   private drawdown!: Drawdown;
   private drain: Round = { x: 0, y: 0, r: 0 };
+  /** Seconds since the tank opened, until its first aim. */
+  private settled = 0;
   private random: () => number = Math.random;
+  /** What the tank is at: before its first aim, at one of them, or running out. */
+  private stage: 'opening' | 'eat' | 'between' | 'edge' | 'draining' = 'opening';
 
   constructor() {
     super('Tank');
@@ -59,7 +63,7 @@ export class TankScene extends FarmRoomScene {
       slow: 1,
       background: TANK_WHITE,
       follows: true,
-      bodyTint: BODY_ON_WHITE,
+      lightFloor: true,
       edges: 1,
     };
   }
@@ -79,6 +83,8 @@ export class TankScene extends FarmRoomScene {
     this.drain = { x: room.x, y: room.y, r: FARM.tank.drain };
     this.drawdown = new Drawdown(FARM.tank.drawdown, FARM.tank.length);
     this.eaten = 0;
+    this.stage = 'opening';
+    this.settled = 0;
 
     // The drain in the middle, a round screen over the pipe.
     this.add
@@ -91,13 +97,12 @@ export class TankScene extends FarmRoomScene {
     const members = scatterCrowd(inside, FARM.tank.crowd, this.random, clear);
     this.crowd = new Crowd(members, FARM.tank.crowd, this.random);
     this.crowdImages = new Map();
-    const key = ensureTexture(this, 'larva.late');
+    const key = this.larvaAt(0);
     for (const one of members) {
       const image = this.add
         .image(one.x, one.y, key)
         .setDepth(DEPTH.midWater + 2)
-        .setTint(OTHERS_ON_WHITE)
-        .setAlpha(0.9)
+        .setAlpha(OTHERS_ALPHA)
         .setVisible(false);
       this.crowdImages.set(one, image);
     }
@@ -135,6 +140,50 @@ export class TankScene extends FarmRoomScene {
     this.eat();
   }
 
+  /** The tank waits, its drain shut, until both aims are over. */
+  protected override waitAt(): number {
+    return this.stage === 'draining' ? Infinity : FARM.tank.drawdown.start;
+  }
+
+  protected override stepAims(dt: number): void {
+    const { guide } = this;
+    switch (this.stage) {
+      case 'opening':
+        guide.say('start');
+        this.settled += dt;
+        if (this.settled < FARM.aims.settle) return;
+        guide.ask('eat', 'eat');
+        this.stage = 'eat';
+        return;
+      case 'eat':
+        if (this.eaten < FARM.tank.motes.fed) return;
+        guide.finish('eat');
+        guide.card('greenWater');
+        this.stage = 'between';
+        return;
+      case 'between':
+        // The fact is said before the next aim is asked.
+        if (!this.guide.ready(dt)) return;
+        guide.ask('edge', 'edge');
+        this.stage = 'edge';
+        return;
+      case 'edge':
+        if (!this.motion.atWall(this.room, 2)) return;
+        guide.finish('edge');
+        guide.say('wall');
+        this.stage = 'draining';
+        return;
+      case 'draining':
+        if (this.drawdown.open(this.clock.time)) guide.say('drain');
+    }
+  }
+
+  /** Not eaten, or the wall not found: the tank goes on without it. */
+  protected override aimOver(aim: AimId): void {
+    if (aim === 'eat') this.stage = 'between';
+    if (aim === 'edge') this.stage = 'draining';
+  }
+
   protected override drawRoom(): void {
     const view = this.cameras.main.worldView;
     const margin = DRIFT.length.late * 1.5;
@@ -147,6 +196,7 @@ export class TankScene extends FarmRoomScene {
       const shown = one.x > left && one.x < right && one.y > top && one.y < bottom;
       image.setVisible(shown);
       if (!shown) continue;
+      image.setTexture(this.larvaAt(one.beat));
       const scale = (length * 2 * one.size) / image.width;
       image.setPosition(one.x, one.y).setRotation(one.heading).setScale(scale);
     }
@@ -185,6 +235,7 @@ export class TankScene extends FarmRoomScene {
     const mouthY = this.motion.y + Math.sin(heading) * bl * 0.5;
     for (const mote of this.motes.eat(mouthX, mouthY, DRIFT.reach * bl)) {
       this.eaten += 1;
+      if (this.eaten === 1) this.guide.say('narr.c0.taste');
       const first = !this.life.discoveries.has('food.microalgae');
       this.life.discoveries.add('food.microalgae');
       this.feelings.eat(FOODS.microalgae.removes);

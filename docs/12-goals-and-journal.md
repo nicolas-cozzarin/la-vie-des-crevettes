@@ -189,7 +189,7 @@ An open field notebook on the dimmed game. Off-white paper `#F6F1E4`, ink `#2A2A
 | Left page | x 240 to 940, y 120 to 960 |
 | Right page | x 980 to 1680, y 120 to 960 |
 | Spine | A soft shadow at x 960 |
-| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. "A wild life" (T126) and "Among humans" (T124) after the third, each once its first card unlocks. Seven tabs share the room of six, each about 101 high |
+| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. "A wild life" (T126) and "Among humans" (T124) after the third, each once its first card unlocks, then "Two lives" once the farm is found (T194). More than six tabs share the room of six |
 | Help line | y 1020, centred, 22 px, at 70% |
 | Page title | Fraunces 44 px |
 | Entry name | Fraunces 34 px |
@@ -220,6 +220,7 @@ The mouse can click tabs and entries. It is never required.
 | 3 | What shrimp feel | The titles of the cards, in the order they were unlocked. Under them, in pencil, the questions of the cards not found yet (T129) | The chosen card: title, one or two sentences, source. For a question: the question, in pencil, and "Not found yet" |
 | | A wild life | As What shrimp feel, with its own cards: the hard parts of a wild life. Only once the first unlocks (T126) | As What shrimp feel |
 | | Among humans | As What shrimp feel, with its own cards. Only once the first unlocks (D39, T124) | As What shrimp feel |
+| | Two lives | What a shrimp does in the wild: eight lines, each with a small figure and a name. At the foot, the sources of the chosen line. Only once the farm is found (D50, T194) | The same eight things on a farm. A line is a question in pencil until its card has come. A count: "3 / 8". At the foot, the sources of the chosen line, once it is filled |
 | 4 | Challenges | By chapter. Each line: a type icon, the name, "2/3". A pin mark on the pinned one | The chosen challenge: its sentence, and where it stands |
 | 5 | Achievements | A grid of stamps, 5 across | The chosen stamp, large. Its name. How it is earned, if that can be shown yet |
 
@@ -272,7 +273,7 @@ Almost nothing. Design positions:
 | Caption | "Captions for sounds" is on | Atkinson 26 px in square brackets, at 85% | As long as the sound, at least 2 s |
 | Mood word | "Name feelings on screen" is on | Atkinson 28 px | 3 s at each change of mood |
 
-On a touch screen, the mood word and the small line move in beside the button of their corner where it would cover them (doc 03; T168).
+On a touch screen, the mood word, the farm's aim and the small line move in beside the button of their corner where it would cover them (doc 03; T168).
 
 Nothing else: no map, no meters, no counters, no markers over anything's head.
 
@@ -306,6 +307,8 @@ The page "A wild life" sits between "What shrimp feel" and "Among humans", and d
 
 The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2". The page sits after "What shrimp feel", and does not exist until its first card unlocks. "How many" is on it (T124). The pond life adds its four places to Discoveries (doc 11).
 
+"Two lives" (D50, T194) is one page over both sides. Its lines and their sources are in `src/data/lives.ts`, its texts in doc 13. Up and Down choose a line across both sides. Opened on the farm, the carnet opens there, at the last line filled, and the lines filled since it was last opened write themselves. At the end of the farm's life it opens there by itself, after the white and the silence: the last line, "How it ends", writes itself as the narrator says `fact.howYoung`. It then closes on the title. Nothing new is kept in the save: the page is read from the cards.
+
 ## Icons
 
 One hand for all of them: a dark pencil-ink line of even weight, slightly wobbly, with one flat watercolour wash that does not quite fill the line. Drawn by code like everything else (doc 14).
@@ -314,7 +317,7 @@ One hand for all of them: a dark pencil-ink line of even weight, slightly wobbly
 |-----|-------|------|-------|
 | Achievement stamps | 24 | 160 px | Round. A double ring like a rubber stamp. Wash colour by group: life green-grey, company amber, taste green, escape violet-grey, curiosity blue |
 | Challenge types | 6 | 48 px | Taste: a round patch with a bite out. Reach: a small arrow to a dot. Watch: two antennae pointing one way. Escape: a tail fan with a motion line. Meet: two antennae touching. Find: a spiral |
-| Journal tabs | 7 | 56 px | Discoveries: a leaf. Companions: three small shrimp. What shrimp feel: an antenna tip with ripples. A wild life: faint rings of eggs round one washed and inked (T126). Among humans: a square of mesh (T124). Challenges: a spiral. Achievements: a stamp ring |
+| Journal tabs | 10 | 56 px | Discoveries: a leaf. Companions: three small shrimp. What shrimp feel: an antenna tip with ripples. A wild life: faint rings of eggs round one washed and inked (T126). Among humans: a square of mesh (T124). Two lives: one shrimp in open water and one in a square with straight sides (T194). Challenges: a spiral. Achievements: a stamp ring |
 | Bond stages | 4 | 64 px | Two shrimp, further apart to closer. At Close they touch |
 | Small-line icons | 3 | 48 px | Discovery: a spiral. Challenge: its type icon. Achievement: a stamp ring |
 

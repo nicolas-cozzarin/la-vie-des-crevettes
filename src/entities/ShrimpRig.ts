@@ -118,6 +118,13 @@ function shade(amount: number, color: readonly [number, number, number] = [255, 
   return ((r ?? 0) << 16) | ((g ?? 0) << 8) | (b ?? 0);
 }
 
+/** One colour laid over another, as a tint lies over a picture. */
+function multiplied(a: number, b: number): number {
+  const channel = (shift: number) =>
+    Math.round((((a >> shift) & 0xff) * ((b >> shift) & 0xff)) / 255) << shift;
+  return channel(16) | channel(8) | channel(0);
+}
+
 /** A colour as one number, for a tint. */
 function rgb(color: readonly [number, number, number]): number {
   return (color[0] << 16) | (color[1] << 8) | color[2];
@@ -257,6 +264,9 @@ export class ShrimpRig {
   private pulse: { swell: number; shown: number } | null = null;
   /** How full the gut is drawn, eased, or null when it is not drawn. */
   private gutFull: number | null = null;
+  /** The legs' colour, the body's own over it. */
+  private legColor = LEG_COLOR;
+  private swimmeretColor = SWIMMERET_COLOR;
   /** The gut's look as last set, so the tint is changed only when it moves. */
   private gutSet = -1;
   private target: { x: number; y: number } | null = null;
@@ -320,6 +330,26 @@ export class ShrimpRig {
     this.applyTints();
   }
 
+  /**
+   * Another body, or the same one changed: its colour and its antennae
+   * (T193). `anew`: the rig draws someone else from now on, so nothing of
+   * how the one before moved is left in it.
+   */
+  setLook(
+    look: Partial<Pick<RigLook, 'tint' | 'antennaLength' | 'leftAntennaFactor'>>,
+    anew = false,
+  ): void {
+    const tint = this.look.tint;
+    Object.assign(this.look, look);
+    if (this.look.tint !== tint) this.applyTints();
+    if (anew) this.placed = false;
+  }
+
+  /** Draws the shrimp as it is now into a texture, where its pose has put it (`ShrimpFrames`; T193). */
+  drawInto(texture: Phaser.Textures.DynamicTexture): void {
+    texture.draw(this.root);
+  }
+
   /** Brighter by a share, 0 for none. Eased by the caller. */
   setLift(amount: number): void {
     if (Math.abs(amount - this.lift) < 0.004) return;
@@ -343,6 +373,9 @@ export class ShrimpRig {
         .setTint(pale > 0 ? 0xffffff : this.look.tint)
         .setTint2(shade(second, second === pale ? PALE : [255, 255, 255]));
     }
+    for (const eye of this.eyes) eye.setTint(this.look.tint);
+    this.legColor = multiplied(LEG_COLOR, this.look.tint);
+    this.swimmeretColor = multiplied(SWIMMERET_COLOR, this.look.tint);
   }
 
   destroy(): void {
@@ -777,7 +810,7 @@ export class ShrimpRig {
             kneeY + Math.sin(shin) * legReach * 0.5,
           ],
           width,
-          LEG_COLOR,
+          this.legColor,
           alpha,
         );
       }
@@ -816,7 +849,7 @@ export class ShrimpRig {
             rootY + Math.sin(direction) * length,
           ],
           width,
-          SWIMMERET_COLOR,
+          this.swimmeretColor,
           alpha,
         );
       }

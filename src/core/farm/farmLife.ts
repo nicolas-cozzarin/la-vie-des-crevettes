@@ -31,10 +31,13 @@ export class PartClock {
 
   constructor(readonly length: number) {}
 
-  /** One step. True on the one step the part ends. */
-  step(dt: number): boolean {
+  /**
+   * One step. True on the one step the part ends. Time goes no further than
+   * `wait`, where the part waits for the player (T191).
+   */
+  step(dt: number, wait = Infinity): boolean {
     if (this.ended) return false;
-    this.elapsed += dt;
+    this.elapsed = Math.max(this.elapsed, Math.min(this.elapsed + dt, wait));
     if (this.elapsed < this.length) return false;
     this.ended = true;
     return true;

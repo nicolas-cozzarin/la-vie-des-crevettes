@@ -222,7 +222,7 @@ test.describe('with a finger, on a screen shaped like the picture', () => {
       const kept = JSON.parse(localStorage.getItem('lvdc.settings.v1') ?? '{"v":1}');
       localStorage.setItem('lvdc.settings.v1', JSON.stringify({ ...kept, nameFeelings: true }));
     });
-    const edges = async (which: 'line' | 'word') => {
+    const edges = async (which: 'line' | 'word' | 'aim') => {
       const tag = await page.waitForFunction((one) => window.__lvdc?.hud()?.[one] ?? null, which, {
         timeout: 30_000,
       });
@@ -245,6 +245,10 @@ test.describe('with a finger, on a screen shaped like the picture', () => {
     await page.goto('./?explore=mangrove&at=1150,1860');
     await waitForScene(page, 'Play');
     expect((await edges('word')).left).toBeGreaterThan((await button('pause')).right);
+    // On the farm, what the pond asks stands there too (D50).
+    await page.goto('./?explore=pond');
+    await waitForScene(page, 'Play');
+    expect((await edges('aim')).left).toBeGreaterThan((await button('pause')).right);
     expect(errors).toEqual([]);
   });
 });

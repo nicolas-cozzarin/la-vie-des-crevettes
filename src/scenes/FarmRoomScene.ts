@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { LARVA_BEATS } from '../art/painters/farm';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
 import { EventBus } from '../core/events';
@@ -10,11 +11,13 @@ import type { BondStage, FeelingsContext } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { newLife, type Life } from '../core/progress/life';
+import { FARM_LINES, FARM_SAID } from '../data/story';
 import { CAMERA, DRIFT, FARM, FEELINGS, FRAME, HUNGER, MOOD } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import { debugRequested } from '../platform/address';
 import { AudioDirector } from '../systems/AudioDirector';
+import { FarmGuide, type AimId } from '../systems/FarmGuide';
 import { keepOtherLife } from '../systems/keep';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
@@ -43,8 +46,8 @@ export interface RoomLook {
   background: string;
   /** Whether the view follows the postlarva, or stays on the room's middle. */
   follows: boolean;
-  /** A tint for the clear body where the ground is light, or null. */
-  bodyTint: number | null;
+  /** Whether the floor is so light that the narrator's words are written dark. */
+  lightFloor: boolean;
   /** How much of the usual dark edges of the view to take away, 0 to 1. */
   edges: number;
 }
@@ -77,8 +80,9 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   protected feelings!: FeelingsModel;
   protected hud: HudScene | null = null;
   protected leaving = false;
-  /** Says a card's fact when it comes, the only voice of the other life (D48). */
+  /** Says the aims, what comes of them and the facts (D48, D50). */
   private narrator!: Narrator;
+  protected guide!: FarmGuide;
   private presenter!: MoodPresenter;
   /** The room's bed, made by code, and no music (doc 18, level 4, "Sound"; T158). */
   private audio!: AudioDirector;
@@ -86,6 +90,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   private shadow!: Phaser.GameObjects.Image;
   private look!: RoomLook;
   private view = { x: 0, y: 0 };
+  private larvae: string[] | null = null;
 
   init(data: FarmData): void {
     this.explore = data.explore === true;
@@ -132,16 +137,13 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     return { r: 0, g: 0, b: 0 };
   }
 
-  /**
-   * A card of the other life comes: kept in the life, and its fact said
-   * short (doc 18, "Fact lines"). Nothing else is counted here: no
-   * challenge and no achievement (doc 18, "What it is not").
-   */
-  protected unlockCard(id: string): void {
-    if (this.life.cards.has(id)) return;
-    this.life.cards.add(id);
-    this.narrator.fact(id);
-    this.keepFound();
+  /** What the part asks of the player, and what comes of it: once a frame (D50). */
+  protected abstract stepAims(dt: number): void;
+  /** An aim has lasted its longest and goes, not done. */
+  protected aimOver?(aim: AimId): void;
+  /** Seconds the part's clock may not pass yet: it waits for the player there. */
+  protected waitAt(): number {
+    return Infinity;
   }
 
   /** What the other life finds is added to the save as it comes, unless exploring (T158). */
@@ -154,6 +156,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   create(): void {
     const look = this.roomLook();
     this.look = look;
+    this.larvae = null;
     // The place goes into the journal's Discoveries, with no line said (doc 12; T158).
     this.life.discoveries.add(`place.${this.part}`);
     this.keepFound();
@@ -184,11 +187,10 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     this.shadow = this.add
       .image(start.x, start.y, ensureTexture(this, 'shadow.soft'))
       .setDepth(DEPTH.bedAnimals - 1)
-      .setAlpha(0.22);
+      .setAlpha(0.42);
     this.body = this.add
-      .image(start.x, start.y, ensureTexture(this, 'larva.late'))
+      .image(start.x, start.y, this.larvaPictures()[0] ?? '')
       .setDepth(DEPTH.midWater + 6);
-    if (look.bodyTint !== null) this.body.setTint(look.bodyTint);
 
     // The journal gains the place, with no line on screen (doc 18, "Journal").
     this.life.discoveries.add(`place.${this.part}`);
@@ -197,9 +199,21 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     camera.fadeIn(FARM.fade * 1000, 0, 0, 0);
 
     // The player knows the keys by now: no first hints here.
-    this.scene.launch('Hud', { larva: true, hints: false });
+    this.scene.launch('Hud', { larva: true, hints: false, dark: look.lightFloor });
     this.hud = this.scene.get('Hud') as HudScene;
-    this.narrator = new Narrator(() => this.hud, this.life.narrated, this.life.placesSeen);
+    this.narrator = new Narrator(
+      () => this.hud,
+      this.life.narrated,
+      this.life.placesSeen,
+      FARM_LINES,
+    );
+    this.narrator.prepareLines(FARM_SAID[this.part]);
+    this.guide = new FarmGuide(
+      this.narrator,
+      () => this.hud,
+      this.life,
+      () => this.keepFound(),
+    );
     this.audio = new AudioDirector(this, {
       area: this.part,
       bus: this.bus,
@@ -235,6 +249,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       debugState.feelings = null;
       debugState.audio = null;
       this.narrator.clear();
+      this.guide.clear();
       this.audio.destroy();
       this.hud = null;
       this.scene.stop('Hud');
@@ -258,10 +273,11 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       const dt = Math.min(remaining, FRAME.step);
       const carry = this.carry?.(this.motion.x, this.motion.y) ?? STILL;
       this.motion.step(dt, axis, this.room, this.slowNow(), carry);
-      if (this.clock.step(dt)) this.end();
+      if (this.clock.step(dt, this.waitAt())) this.end();
       remaining -= dt;
     }
     this.stepRoom?.(frame);
+    if (!this.leaving) this.stepAims(frame);
     this.stepFeelings(frame, axis.x !== 0 || axis.y !== 0);
     this.drawRoom?.(frame);
     this.draw();
@@ -275,6 +291,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       dim: this.dim(),
     });
     this.narrator.update(frame);
+    const over = this.guide.update(frame);
+    if (over) this.aimOver?.(over);
     this.audio.update(frame, {
       mood: this.feelings.mood,
       hidden: false,
@@ -304,6 +322,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       explore: this.explore,
       slow: this.slowNow(),
       narration: this.narrator.showing,
+      aim: this.guide.current,
+      aimsDone: [...this.guide.done],
       cards: [...this.life.cards],
     };
   }
@@ -343,10 +363,25 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     }
   }
 
+  /** The postlarva's pictures, its limbs in the moments of one beat (T191). */
+  protected larvaPictures(): string[] {
+    this.larvae ??= Array.from({ length: LARVA_BEATS }, (_, beat) =>
+      ensureTexture(this, `farm.larva.${this.part}.${beat}`),
+    );
+    return this.larvae;
+  }
+
+  /** The picture for a point in the beat, counted in beats. */
+  protected larvaAt(beat: number): string {
+    const pictures = this.larvaPictures();
+    return pictures[Math.floor((beat - Math.floor(beat)) * pictures.length)] ?? '';
+  }
+
   private draw(): void {
     const { x, y, heading } = this.motion;
     // The body swells a little with each beat of its limbs.
     const beat = this.motion.push - 0.5;
+    this.body.setTexture(this.larvaAt(this.motion.beat / (Math.PI * 2)));
     const length = DRIFT.length.late;
     const scale = (length * 2) / this.body.width;
     this.body

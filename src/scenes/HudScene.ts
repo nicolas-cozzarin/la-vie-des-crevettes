@@ -19,6 +19,10 @@ const HINT_Y = GAME_HEIGHT - 90;
 const WORD_X = 60;
 const WORD_Y = 70;
 const CAPTION_Y = 70;
+/** How far below its place the mood's name goes while an aim of the farm shows (D50). */
+const WORD_BELOW_AIM = 76;
+/** The aim's paper, from top to bottom. */
+const AIM_TALL = 56;
 /** Captions show at 85%. */
 const CAPTION_ALPHA = 0.85;
 /** An activity's prompt sits above the line of hints, further up the larger the text. */
@@ -52,6 +56,8 @@ export class HudScene extends Phaser.Scene {
   private larva = false;
   /** Whether the first hints show: not in the other life, where the keys are known. */
   private hints = true;
+  /** Whether the narrator's words are dark, over a white floor (T191). */
+  private dark = false;
   private hint: Hint = 'move';
   private hintText!: Phaser.GameObjects.Text;
   private hintPlate!: Phaser.GameObjects.Graphics;
@@ -75,6 +81,13 @@ export class HudScene extends Phaser.Scene {
   private narration!: Phaser.GameObjects.Text;
   private narrationPlate!: Phaser.GameObjects.Graphics;
   private narrationMark!: Phaser.GameObjects.Image;
+  /** The farm's aim, small at the top left, and the stroke through it once done (D50). */
+  private aimText!: Phaser.GameObjects.Text;
+  private aimPlate!: Phaser.GameObjects.Graphics;
+  private aimStroke!: Phaser.GameObjects.Graphics;
+  /** All three, moved in from the corner button as the mood's name is (T168). */
+  private aimTag!: Phaser.GameObjects.Container;
+  private aimStruck = 0;
   private captionText!: Phaser.GameObjects.Text;
   private place!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
@@ -100,8 +113,9 @@ export class HudScene extends Phaser.Scene {
     super('Hud');
   }
 
-  init(data: { larva?: boolean; hints?: boolean }): void {
+  init(data: { larva?: boolean; hints?: boolean; dark?: boolean }): void {
     this.larva = data.larva === true;
+    this.dark = data.dark === true;
     this.hints = data.hints !== false;
   }
 
@@ -152,6 +166,15 @@ export class HudScene extends Phaser.Scene {
     this.wordTag = this.add.container(0, 0, [this.wordPlate, this.word]);
     this.wordAge = -1;
 
+    this.aimPlate = this.add.graphics().setAlpha(0);
+    this.aimText = this.add
+      .text(WORD_X + 24, WORD_Y, '', textStyle(26 * this.textScale, COLORS.ink))
+      .setOrigin(0, 0.5)
+      .setAlpha(0);
+    this.aimStroke = this.add.graphics().setAlpha(0);
+    this.aimTag = this.add.container(0, 0, [this.aimPlate, this.aimText, this.aimStroke]);
+    this.aimStruck = 0;
+
     this.promptPlate = this.add.graphics().setAlpha(0);
     this.promptText = this.add
       .text(centerX, promptY(this.textScale), '', textStyle(30 * this.textScale, COLORS.deepTeal))
@@ -165,12 +188,12 @@ export class HudScene extends Phaser.Scene {
     this.promptWanted = false;
     this.narration = this.add
       .text(centerX, narrationY(this.textScale), '', {
-        ...textStyle(36 * this.textScale, COLORS.paper, FONTS.title),
+        ...textStyle(36 * this.textScale, this.dark ? COLORS.deepTeal : COLORS.paper, FONTS.title),
         align: 'center',
         wordWrap: { width: 1400 },
       })
       .setOrigin(0.5)
-      .setShadow(0, 2, '#000000', 10, false, true)
+      .setShadow(0, this.dark ? 0 : 2, this.dark ? '#FFFFFF' : '#000000', 10, false, true)
       .setAlpha(0);
     this.narrationPlate = this.add.graphics().setAlpha(0);
     this.narrationMark = this.add
@@ -208,14 +231,17 @@ export class HudScene extends Phaser.Scene {
 
     this.ready = true;
     debugState.hud = () => {
-      const { line, word } = this.corners();
-      const [atLine, atWord] = [this.lineTag.x, this.wordTag.x];
+      const { line, word, aim } = this.corners();
+      const [atLine, atWord, atAim] = [this.lineTag.x, this.wordTag.x, this.aimTag.x];
       return {
         line: this.lineNow && { ...line, left: this.lineLeft + atLine, right: line.edge + atLine },
         word:
           this.wordAge < 0
             ? null
             : { ...word, left: word.edge + atWord, right: word.edge + this.wordWidth + atWord },
+        aim: !this.aimShown
+          ? null
+          : { ...aim, left: aim.edge + atAim, right: aim.edge + this.aimText.width + 48 + atAim },
       };
     };
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
@@ -263,6 +289,62 @@ export class HudScene extends Phaser.Scene {
     // A word already showing is replaced where it stands, without going dark first.
     this.wordAge = this.wordAge >= 0 ? this.word.alpha * WORD_FADE : 0;
     this.wordHold = seconds;
+  }
+
+  /**
+   * The farm's aim, or null, how visible it is, and how far the pencil stroke
+   * is through it, 0 to 1 (D50). The mood's name makes room for it.
+   */
+  aim(text: string | null, alpha: number, struck: number): void {
+    if (!this.ready) return;
+    const shown = text === null ? 0 : alpha;
+    if (text !== null && text !== this.aimText.text) {
+      this.aimText.setText(text);
+      const width = this.aimText.width + 48;
+      const h = AIM_TALL * this.textScale;
+      this.aimPlate.clear();
+      this.aimPlate.fillStyle(TINTS.paper, 0.88);
+      this.aimPlate.fillRoundedRect(WORD_X, WORD_Y - h / 2, width, h, 10);
+      this.aimStruck = 0;
+      this.aimStroke.clear();
+    }
+    if (struck !== this.aimStruck) {
+      this.aimStruck = struck;
+      this.strikeAim(struck);
+    }
+    this.aimPlate.setAlpha(shown);
+    this.aimText.setAlpha(shown);
+    this.aimStroke.setAlpha(shown);
+    const wordY = this.wordDown;
+    this.word.setY(WORD_Y + wordY);
+    this.wordPlate.setY(wordY);
+  }
+
+  private get aimShown(): boolean {
+    return this.aimText.alpha > 0;
+  }
+
+  /** How far down the mood's name stands, to leave room for an aim. */
+  private get wordDown(): number {
+    return this.aimShown ? WORD_BELOW_AIM * this.textScale : 0;
+  }
+
+  /** One pencil stroke through the words, a little uneven, as far as `share` of the way. */
+  private strikeAim(share: number): void {
+    this.aimStroke.clear();
+    if (share <= 0) return;
+    const from = WORD_X + 14;
+    const length = (this.aimText.width + 20) * share;
+    const steps = Math.max(2, Math.round(length / 14));
+    this.aimStroke.lineStyle(3.2 * this.textScale, TINTS.ink, 0.8);
+    this.aimStroke.beginPath();
+    for (let step = 0; step <= steps; step++) {
+      const along = (length * step) / steps;
+      const y = WORD_Y + 3 + Math.sin(along * 0.021) * 2.2 - along * 0.008;
+      if (step === 0) this.aimStroke.moveTo(from + along, y);
+      else this.aimStroke.lineTo(from + along, y);
+    }
+    this.aimStroke.strokePath();
   }
 
   /**
@@ -406,13 +488,16 @@ export class HudScene extends Phaser.Scene {
     if (out >= WORD_FADE) this.wordAge = -1;
   }
 
-  /** Where the two lines of the top corners stand with nothing in their way. */
-  private corners(): { line: CornerTag; word: CornerTag } {
+  /** Where the lines of the top corners stand with nothing in their way. */
+  private corners(): { line: CornerTag; word: CornerTag; aim: CornerTag } {
     const line = (LINE_TALL * this.textScale) / 2;
     const word = (WORD_TALL * this.textScale) / 2;
+    const aim = (AIM_TALL * this.textScale) / 2;
+    const wordY = WORD_Y + this.wordDown;
     return {
       line: { side: 'right', edge: LINE_RIGHT, top: LINE_Y - line, bottom: LINE_Y + line },
-      word: { side: 'left', edge: WORD_X, top: WORD_Y - word, bottom: WORD_Y + word },
+      word: { side: 'left', edge: WORD_X, top: wordY - word, bottom: wordY + word },
+      aim: { side: 'left', edge: WORD_X, top: WORD_Y - aim, bottom: WORD_Y + aim },
     };
   }
 
@@ -420,9 +505,13 @@ export class HudScene extends Phaser.Scene {
   private keepClear(): void {
     const { left, top, width } = this.scale.canvasBounds;
     const picture = { left, top, scale: width / GAME_WIDTH };
-    const { line, word } = this.corners();
+    const { line, word, aim } = this.corners();
+    const pause = app.touch.boxOf('pause');
     this.lineTag.setX(-moveIn(line, app.touch.boxOf('journal'), picture, TOUCH.beside));
-    this.wordTag.setX(moveIn(word, app.touch.boxOf('pause'), picture, TOUCH.beside));
+    this.aimTag.setX(moveIn(aim, pause, picture, TOUCH.beside));
+    // Under an aim, the mood's name stands in line with it.
+    const inLine = this.aimShown ? this.aimTag.x : 0;
+    this.wordTag.setX(Math.max(inLine, moveIn(word, pause, picture, TOUCH.beside)));
   }
 
   /** "Text size" changed from the pause menu's settings: every line takes its new size. */
@@ -435,6 +524,8 @@ export class HudScene extends Phaser.Scene {
     this.captionText.setFontSize(Math.max(20, 26 * scale));
     this.place.setFontSize(Math.max(20, 56 * scale));
     this.lineText.setFontSize(Math.max(20, 26 * scale));
+    // Its plate and stroke are drawn again with its words.
+    this.aimText.setFontSize(Math.max(20, 26 * scale)).setText('');
     this.promptText.setY(promptY(scale));
     this.narration.setY(narrationY(scale));
     // The plates are drawn again at their new size when next shown.

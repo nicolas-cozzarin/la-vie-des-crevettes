@@ -17,6 +17,8 @@ export interface CrowdTuning {
   keep: number;
   /** Radians a second the body turns toward its way. */
   turn: number;
+  /** Beats a second of the limbs, at rest and in a burst. */
+  beats: { rest: number; burst: number };
 }
 
 /** One of the others. */
@@ -30,6 +32,8 @@ export interface Postlarva {
   /** Seconds left of the burst under way, or of the rest before the next. */
   wait: number;
   bursting: boolean;
+  /** Where its limbs are in their beat, counted up: fast in a burst, slow at rest. */
+  beat: number;
   /** Against the player's size. */
   size: number;
 }
@@ -73,6 +77,7 @@ export function scatterCrowd(
       heading: random() * Math.PI * 2,
       wait: random() * tuning.rest[1],
       bursting: false,
+      beat: random(),
       size: least + (most - least) * random(),
     });
   }
@@ -112,6 +117,7 @@ export class Crowd {
           this.burst(one, room);
         }
       }
+      one.beat += (one.bursting ? t.beats.burst : t.beats.rest) * dt;
       if (!one.bursting) {
         one.vx *= fade;
         one.vy *= fade;

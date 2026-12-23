@@ -2,7 +2,7 @@
 
 Status: 2026-12-23. Written for decision D38: the player should learn as much as possible about shrimp biology, behaviour and suffering during the story, by playing, with science behind every item.
 
-**Most of it is built.** `footTaste`, `rightSand`, `notAllSame` and `ebbRide` have their cards (T166) and not all their rules: their rows below say what is left. Not built: `tailFirst`, `stillSense`, `tintHides`, `knownPlaces`, `regrow`, `giveWay` and `followed`, which wait for a source or for their turn. Level 4, the farm life, is built as written below, and is to be made clearer (doc 09, open 31). Where an item says "Built (T...)", its row in [log/choices.md](log/choices.md) says how.
+**Most of it is built.** `footTaste`, `rightSand`, `notAllSame` and `ebbRide` have their cards (T166) and not all their rules: their rows below say what is left. Not built: `tailFirst`, `stillSense`, `tintHides`, `knownPlaces`, `regrow`, `giveWay` and `followed`, which wait for a source or for their turn. Level 4, the farm life, is built as written below, with an aim in each place since D50. Where an item says "Built (T...)", its row in [log/choices.md](log/choices.md) says how.
 
 Read with [07-science-and-message.md](07-science-and-message.md) for the wording rules, [10-feelings-and-states.md](10-feelings-and-states.md) for the rules these items plug into, and [12-goals-and-journal.md](12-goals-and-journal.md) for the journal.
 
@@ -316,10 +316,15 @@ Rules, on top of those of doc 07:
 | `card.oneEye` | Spawning | GSA2024, ZACARIAS2019, RPW2023 | In many hatcheries one eyestalk is removed from each breeding female, because her eggs then ripen sooner. In 2019 a study on a working farm bred females that kept both. | Dans beaucoup d'écloseries, on retire un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. En 2019, une étude menée dans un élevage a fait se reproduire des femelles qui gardaient les deux. |
 | `card.pondWater` | Leaving thin water | RPW2023 | A 2023 review of shrimp farming lists what most affects the animals: disease, the oxygen and the ammonia in the water, how many share a pond, handling, transport, and the way they are killed. | Une synthèse de 2023 sur l'élevage des crevettes dresse la liste de ce qui affecte le plus les animaux : les maladies, l'oxygène et l'ammoniac de l'eau, leur nombre par bassin, les manipulations, le transport et la mise à mort. |
 | `card.tankToPond` | The bag, in the pond life | FAO | Young shrimp leave the hatchery about three weeks after hatching. They travel to the pond in plastic bags or tanks of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion. Elles voyagent jusqu'au bassin dans des sacs en plastique ou des cuves d'eau refroidie. |
-| `card.howDense` | The first night in the pond | FAO, RPW2023 | Depending on the farm, from about 4 to more than 300 young shrimp are put in each square metre. | Selon l'élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
-| `card.nightWater` | The first dawn in the pond | RPW2023 | In farm ponds the water often runs short of oxygen at night, when the algae have no light. Shrimp short of oxygen rise toward the surface. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit, quand les algues n'ont plus de lumière. Les crevettes qui en manquent montent vers la surface. |
+| `card.howDense` | Trying to rest in the pond | FAO, RPW2023 | Depending on the farm, from about 4 to more than 300 young shrimp are put in each square metre. | Selon l'élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
+| `card.nightWater` | Breathing beside a wheel in the pond | RPW2023 | In farm ponds the water often runs short of oxygen at night, when the algae have no light. Shrimp short of oxygen rise toward the surface. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit, quand les algues n'ont plus de lumière. Les crevettes qui en manquent montent vers la surface. |
 | `card.noSand` | Trying to hide in the pond | RPW2023 | Many farm ponds are lined with plastic or concrete, where a shrimp probably cannot burrow. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton, où une crevette ne peut sans doute pas s'enfouir. Beaucoup n'ont aucun abri. |
 | `card.lastMinutes` | The end of the pond life | FAO, RPW2023 | On many farms, shrimp are killed as soon as they leave the pond, in iced water at 0 to 4 °C. | Dans beaucoup d'élevages, les crevettes sont tuées dès leur sortie du bassin, dans de l'eau glacée entre 0 et 4 °C. |
+| `card.greenWater` | Eating in the tank | FAO | Hatcheries grow microscopic algae in tanks, to feed shrimp in their first weeks. | Les écloseries cultivent des algues microscopiques dans des cuves, pour nourrir les crevettes pendant leurs premières semaines. |
+| `card.paleDark` | The second morning in the pond | FAO, PARISENTI2011 | A shrimp's colour changes with her surroundings. After a month in black tanks, whiteleg shrimp were darker than others kept in white tanks. | La couleur d'une crevette change avec ce qui l'entoure. Après un mois dans des cuves noires, des crevettes à pattes blanches étaient plus foncées que d'autres, gardées dans des cuves blanches. |
+| `card.shortAntennae` | Greeting another in the pond | GAMBERONI2026 | Of 129 shrimp checked on commercial farms, more than 95% had damaged antennae, and more than half were badly damaged. The cause is not certain: perhaps the walls, or the other shrimp. | Sur 129 crevettes examinées dans des élevages, plus de 95 % avaient les antennes abîmées, et plus de la moitié gravement. La cause n'est pas certaine : peut-être les parois, ou les autres crevettes. |
+| `card.softAmong` | Soft after the molt in the pond | RPW2023 | Until her new shell hardens, a shrimp is more open to disease, and to being hurt in conflicts with others. | Tant que sa nouvelle carapace n'a pas durci, une crevette est plus exposée aux maladies, et aux blessures lors de conflits avec d'autres. |
+| `card.howYoung` | The carnet at the end of the pond life | RPW2023, RPM2024 | Shrimp are raised for three to six months in all, and most are killed before they are mature. An estimated four in ten whiteleg shrimp die before that. | Les crevettes sont élevées trois à six mois en tout, et la plupart sont tuées avant d'être adultes. On estime que quatre crevettes à pattes blanches sur dix meurent avant. |
 
 ### Level 3: the pond, seen
 
@@ -346,41 +351,50 @@ Checked on 2026-11-16: the ponds of extensive and semi-intensive farms are drain
 
 ### Level 4: the other life
 
-D39 decides that it exists. Built as release 1.1 (T152 to T158). The author played it on 2026-12-22 and did not understand what to do: what follows is what was built, and doc 09, open 31, says how it may change.
+D39 decides that it exists. Built as release 1.1 (T152 to T158). The author played it on 2026-12-22, did not understand what to do, learned nothing, and asked why the shrimp look different there. It was made clearer with an aim in each place (D50, T190 to T194): what follows is the farm as it is now.
 
-**Why it is here.** By the end of the story the player knows what a shrimp needs because they have needed it: dark, the right sand, clean water, room, others they know, a way out. The pond life is the same animal with almost none of those. It is lived, not told. The keys are the same, and most of what they used to do finds nothing.
+**Why it is here.** By the end of the story the player knows what a shrimp needs because they have needed it: dark, the right sand, clean water, room, others they know, a way out. The pond life is the same animal with almost none of those. The keys are the same. In each place the player tries one thing they know from the wild, meets what the farm answers, and hears one fact about it.
 
-**The entry.** On the title screen, after the story has been finished once, a second entry: "Another life". Under it, one line in small type: "A life on a farm. About ten minutes." The pause menu works as in the story. Leaving returns to the title screen. Nothing is saved inside it except the journal cards it unlocks.
+**The entry.** On the title screen, after the story has been finished once, a second entry: "Another life", and under it one line in small type (doc 13, `title.otherLife.note`), which says it is the same kind of shrimp. The pause menu works as in the story. Leaving returns to the title screen. Nothing is saved inside it except the journal cards it unlocks and its places.
 
-**What it is not.** No narration. No story steps, challenges or achievements. No names. Nothing to fail: the player cannot lose, and every key keeps working. No death, no wound and no body is ever shown (rule 2). No feed is shown being eaten (rule 1, T49).
+**What it is not.** No story steps, challenges or achievements. No names. Nothing to fail: the player cannot lose, and every key keeps working. No death, no wound and no body is ever shown (rule 2). No feed is shown being eaten (rule 1, T49).
+
+**An aim** (T190). The narrator says it, and it stays small at the top left until it is done, on the farm only. Done, it is struck through, and its fact is said. Not done, it goes after its longest time without the stroke, and the life goes on. The rules are in `src/core/farm/aims.ts`.
 
 #### The farm (T50)
 
-The author chose a lined pond on 2026-11-16. An intensive pond, as the FAO sheet describes them: square, about 0.5 ha, 1.6 m deep, lined with black plastic over its floor and banks, stocked at 60 to 300 young shrimp per square metre. The game uses 100. Drawn at the pond life's scale, that is one shrimp about every 1.2 BL in every direction, as far as the player swims: about fifty on every screen, everywhere. "Heavy aeration" (FAO): paddle wheels churn at the edges and drive a slow current round the pond. Feed is given "4–5 times per day" (FAO), and is never shown (T49). Harvest is by draining through a bag net at the outlet gate, which FAO gives for intensive ponds too.
+The author chose a lined pond on 2026-11-16. An intensive pond, as the FAO sheet describes them: square, about 0.5 ha, 1.6 m deep, lined with black plastic over its floor and banks, stocked at 60 to 300 young shrimp per square metre. The game draws one shrimp about every 0.7 BL in every direction, as far as the player swims: about a hundred on every screen, everywhere, as they gather on the floor (T193). At first it drew half as many. "Heavy aeration" (FAO): paddle wheels churn at the edges and drive a slow current round the pond. Feed is given "4–5 times per day" (FAO), and is never shown (T49). Harvest is by draining through a bag net at the outlet gate, which FAO gives for intensive ponds too.
 
 Where it stands: FAO says intensive farms are "commonly located in non-tidal areas", more and more far from the sea. This one stands behind the channel's bank, pumps its water from the channel and lets it out there through its gate. That keeps the pond seen in level 3 and the meeting at the mesh. Whether such a farm is usual on this coast is to check.
 
 #### Four parts
 
-| Part | Length | Where | What is there | What the player can do |
-|------|--------|-------|---------------|------------------------|
-| 1. The tank | 2 min | A hatchery tank seen from above: bare white floor, a curved wall all round, 4 m across | Hard white light that never changes. Hundreds of postlarvae of one age, the player among them, in the last larval shape of the Drift. Clouds of microalgae to eat | Swim, eat, sense. Every direction ends at the same white wall within seconds. Hide finds nothing. At the end the water is drawn down and everyone with it. Dark |
-| 2. The bag | 45 s | Inside a plastic bag of water, about 3 BL across | Dim light through the plastic. The water is cold. The bag sways. Many others pressed close | Almost nothing. The cold slows everything: speed halves, turns are slow. Then light, the bag opens over the pond, and its water pours in with a new taste |
-| 3. The pond | About 6 min: four days and nights of about 90 s each | The pond, drawn at the lagoon's scale, 124 px to a BL | Opaque green water: the view reaches 3 BL. A floor of black plastic with a thin film on it, smooth, creased where sheets overlap. In the middle, black sludge where the water tastes wrong. Straight banks under the same plastic. A slow current, and the churn of a paddle wheel always somewhere. Shrimp everywhere, 1.2 BL apart, the same in every direction | Graze the film. Try to burrow: the legs scrape plastic twice and stop. Rest. Meet strangers, many, none known. By day most lie still. At night they move, and the water thins (below) |
-| 4. The draining | 90 s | The same pond, at night | The gate opens. The water starts to move toward it, then to fall. The surface comes down toward the bottom. The crowd closes in until they touch. Ahead, the mesh of the bag net shows as a shadow on the clay | Tail flips against the current hold the shrimp back for a few seconds each time, and each time the water is lower. Before the mesh is reached, the picture fades to white over 1 s. Silence for 3 s. Then the title screen |
+About six minutes in all.
 
-What happens in the pond, night by night:
+| Part | Length | Where | The aim | What comes of it |
+|------|--------|-------|---------|------------------|
+| 1. The tank | 24 s after its aims, about 1 min in all | A hatchery tank seen from above: bare white floor, a curved wall all round, 4 m across. Hard white light that never changes. Hundreds of postlarvae of one age, pale and clear, the player among them. Clouds of microalgae | Find food, then find the edge. The drain opens only once both are done, or have lasted their longest | `greenWater` after five motes. The wall: it goes all the way round. Then the water is drawn down and everyone with it. Dark |
+| 2. The bag | 36 s | Inside a plastic bag of water, about 3 BL across. Dim light, cold water, the bag sways, many others pressed close. Speed halves, turns are slow | Wait for the warmth | The bag is set floating on the pond, and the water warms: `tankToPond`. Then it opens, and its water pours into the pond |
+| 3. The pond | Three days and nights of 1 min each | At the lagoon's scale, 124 px to a BL. Opaque green water: the view reaches 3 BL. Black plastic with a thin film on it, black sludge in the middle, straight banks, a slow current. Shrimp everywhere, always moving | One for each part of the day, below | One card each |
+| 4. The draining | 18 to 45 s | The same pond, at the gate, on the last night. The surface comes down, the crowd closes in, and all swim against the water | Hold against the water | `lastMinutes`. Nobody can hold: before the mesh is reached, the picture fades to white over 1 s. Silence for 3 s. Then the carnet opens at "Two lives" (doc 12), its last line writes itself as `howYoung` is said, and it closes on the title |
 
-| Night | What happens |
-|-------|--------------|
-| 1 | The first night. Nothing more than the crowd. `card.howDense` unlocks at dusk |
-| 2 | The water thins before dawn (`thinWater`, everywhere at once, with nowhere better to go). Everyone rises toward the surface and drifts to the banks. The player's sides flutter and it will not eat until the sun is up. `card.nightWater` unlocks at dawn |
-| 3 | As the night falls, the player molts, among strangers (T156: the soft time then comes mostly before the water thins). Nobody stays close. Strangers bump into the soft shrimp, each bump a startle. Nothing is hurt. The soft hours pass |
-| 4 | Near the gate, the tide in the channel outside brings a wild shoal past the mesh. One comes to it. If the player goes too, their antennae touch through the mesh, as in level 3 from the other side. The shoal moves on with the tide. Then the draining begins |
+What the pond asks, and when (T192). A part of the day waits until what it brought is over and the narrator is silent:
+
+| When | The aim | What the farm answers | Card |
+|------|---------|-----------------------|------|
+| Day 1 | Find a place to hide | The legs scrape plastic twice and stop | `noSand` |
+| Night 1 | Greet another shrimp | Its antennae are short and broken. The player's stay long | `shortAntennae` |
+| Dawn 1 | None | The player's body has turned from pale to dark over the night, as the others' | `paleDark` |
+| Day 2 | Find room to rest | Others walk into a shrimp that lies still. Three are enough | `howDense` |
+| Night 2 | Find water you can breathe | The water thins everywhere, but not within 3 BL of a paddle wheel. One turns near, and its bubbles drift toward the player | `nightWater` |
+| Day 3 | Find room to change shell | The molt comes in the open, among the others, who bump into the soft body | `softAmong` |
+| Night 3 | Go to the gate | The view goes dark and comes back 6 BL from the gate. With the tide, a wild shoal passes outside and one comes to the screen: "Another, like you. She is outside." Then the gate opens | `lastMinutes` |
+
+**Why they look different** (the author's question). They are the same species. In the pond they are darker, as shrimp become over a dark floor (PARISENTI2011), and their antennae are short and broken, as found on real farms (GAMBERONI2026). They are drawn with the same body as the wild ones, near and far. Before D50 the far ones were flat shapes and those of the tank were tinted dark, which made them look like another animal.
+
+**The crowd** (T193). Each stranger rests, walks, grazes, grooms or swims, for a few seconds at a time. A startle passes once to those beside it. Some swim over the others. By day most lie still, and at night they move.
 
 #### Feelings in the pond life
-
-Proposed rules, for doc 10 when this is built:
 
 | Feeling or condition | In the pond life |
 |----------------------|------------------|
@@ -388,35 +402,16 @@ Proposed rules, for doc 10 when this is built:
 | Comfort | Its target is capped at 0.25. No cover works, and the plastic cannot be burrowed |
 | `crowded`, new | More than 8 shrimp within 2 BL. Comfort target down 0.2. A stranger's bump is a harmless startle. The player's own tail flip stops short at half its length when it meets another shrimp. RPW2023: crowding "increases vulnerability to aggression and disease" |
 | `cold`, new | In the bag. Speed and turning at half. Fear cannot rise above 0.4: there is nothing to flee |
-| Fear | No predators. Fear comes from bumps, the thinning water before dawn, and the draining, when it rises to 0.8 and stays |
-| Company | Always full, of strangers. The warmth that a known companion brings never comes. One stranger tends to stay near, night after night. It has no name |
+| Fear | No predators. Fear comes from bumps, the thinning water at night, and the draining, when it rises to 0.8 and stays |
+| Company | Always full, of strangers. The warmth that a known companion brings never comes. One stranger tends to stay near. It has no name |
 | Curiosity | Little is new. The journal gains the farm's places and its cards |
-| Thin water | As `thinWater`, but all of the pond at once, before each dawn from the second night |
+| Thin water | As `thinWater`, but over all of the pond at once, on the second night, except beside a paddle wheel |
 
 **Sound.** The tank: a steady hum and the bubbling of air. The bag: muffled, the slosh of water. The pond: the churn of the paddle wheels, near or far, day and night, and the hum of the pump that fills the pond. The draining: the rush of water through the gate, growing. No music.
 
-**Journal.** Four places, each a drawing with no words, as "The shadow" has: "The tank", "The bag", "The pond", "The gate". The cards of "Among humans" unlock as listed above.
+**Journal.** Four places, each a drawing with no words, as "The shadow" has: "The tank", "The bag", "The pond", "The gate". The cards of "Among humans" unlock as listed above. The double page "Two lives" sets the wild beside the farm (doc 12, T194).
 
-**Text.** The author said yes to the entry on 2026-11-16, without the length (T52), and to the four places with the order of work of 28 November. All six are in doc 13 since T152, the places as `name.place.tank` and so on:
-
-| Key, proposed | English | Français |
-|---------------|---------|----------|
-| `title.otherLife` | Another life | Une autre vie |
-| `title.otherLife.note` | A life on a farm. | Une vie dans un élevage. |
-| `place.tank` | The tank | La cuve |
-| `place.bag` | The bag | Le sac |
-| `place.pond` | The pond | Le bassin |
-| `place.gate` | The gate | La vanne |
-
-**Fact lines.** Since D48 each card is said short when it unlocks, and the pond life keeps those lines and no other voice. As built (doc 09, open 23):
-
-| Key, proposed | English | Français |
-|---------------|---------|----------|
-| `fact.tankToPond` | Young shrimp leave the hatchery about three weeks after hatching, in bags of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion, dans des sacs d'eau refroidie. |
-| `fact.howDense` | On farms, from about 4 to more than 300 young shrimp go in each square metre. | En élevage, on met de 4 à plus de 300 jeunes crevettes par mètre carré. |
-| `fact.nightWater` | In farm ponds, the water often runs short of oxygen at night. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit. |
-| `fact.noSand` | Many farm ponds are lined with plastic or concrete. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton. Beaucoup n'ont aucun abri. |
-| `fact.lastMinutes` | On many farms, shrimp are killed in iced water as soon as they leave the pond. | Dans beaucoup d'élevages, les crevettes sont tuées dans de l'eau glacée dès leur sortie du bassin. |
+**Text.** All of it is in doc 13: the entry and its note, the four places, the narrator's lines (`narr.f.*`), the aims (`line.aim.*`), the facts and the double page (`lives.*`). The author accepted the lines on 2026-12-23. The five new facts and cards go by their default (doc 09, open 51).
 
 **To check before building.** How postlarvae are taken out of a hatchery tank. Whether they are let into the pond slowly, so the water's taste changes by degrees. Whether sludge gathers in the middle of lined ponds. Whether paddle wheels run day and night. Whether a film grows on the liner. Whether draining is done at night. Whether wild shrimp come up to a pond's outlet from outside.
 
@@ -428,9 +423,9 @@ Proposed rules, for doc 10 when this is built:
 | Let into the pond slowly | Yes. Most farms bring the pond's water into the postlarvae's slowly, over hours, in tanks beside the pond; some float the bags on the pond for 30 to 60 minutes first, with small holes punched in them (Jory, "Acclimating shrimp postlarvae before pond stocking", Global Aquaculture Advocate, 2016) | The bag floats on the pond for a while, and the water's taste changes by degrees before it opens |
 | Sludge in the middle of lined ponds | Yes. Where the paddle wheels drive the water round, sludge settles where it is slowest, in the centre: 4 to 8 kg a square metre in one study (Avnimelech and Ritvo, "Aeration, mixing and sludge control in shrimp ponds", 2001); "accumulated sludge in center of pond" of lined ponds (Ranjan and Boyd, "Appraising pond liners for shrimp culture", 2018) | Holds |
 | Paddle wheels day and night | Yes. On six farms in Thailand, about half the aerators ran by day and all of them at night (Fletcher, "A simple means to improve shrimp farming efficiency", The Fish Site, 2021, on a study by Boyd and McNevin) | Holds: the churn is heard day and night, louder at night |
-| A film on the liner | Yes for plastic: periphyton colonises plastic sheets and mats left in shrimp ponds, and shrimp eat it (Diringer and others, "Periphyton domestication offers feed in shrimp culture", Global Aquaculture Advocate, 2010) | Holds |
+| A film on the liner | Yes for plastic: periphyton colonises plastic sheets and mats left in shrimp ponds, and shrimp eat it (DIRINGER2010, doc 07) | Holds |
 | Draining at night | Yes: "Shrimp ponds are commonly harvested during the night, because temperatures are typically milder" (Lucien-Brun, "Critical decisions for shrimp harvesting and packing, part 1", Global Aquaculture Advocate, 2016). A bag net at the drainage gate is the usual way (FAO, "Shrimp culture: pond design, operation and management") | Holds |
-| Wild shrimp at a pond's outlet | Not found | Night 4's meeting at the mesh stays as the other side of level 3, which is already built, and is never said to be usual |
+| Wild shrimp at a pond's outlet | Not found | The last night's meeting at the mesh stays as the other side of level 3, which is already built, and is never said to be usual |
 
 **Pictures.** About ten, in doc 14: a tank floor and its wall, the bag's edge with light through it, a pond liner tile with film, a sludge patch, a paddle wheel seen from below, the pond's bank strip, the gate from inside, the bag net's mesh shadow, a green murk image, and the falling surface. The shrimp, the larva and the shoal exist.
 

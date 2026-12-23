@@ -394,6 +394,26 @@ const tabHumans = icon(64, 26, (pen) => {
   pen.line(corners, 1, true);
 });
 
+/** Two lives: two shrimp side by side, one in open water, one in a square with straight sides (T194). */
+const tabLives = icon(64, 30, (pen) => {
+  const wall: Point[] = [];
+  for (const [fx, fy, tx, ty] of [
+    [0.1, -0.62, 0.72, -0.62],
+    [0.72, -0.62, 0.72, 0.66],
+    [0.72, 0.66, 0.1, 0.66],
+    [0.1, 0.66, 0.1, -0.62],
+  ] as const) {
+    for (let step = 0; step < 5; step++) {
+      const along = step / 5;
+      wall.push({ x: fx + (tx - fx) * along, y: fy + (ty - fy) * along });
+    }
+  }
+  pen.washDisc(-0.4, 0.04, 0.34, WASH.life, 0.5);
+  pen.shrimp(-0.4, 0.14, 0.78, -Math.PI / 2, undefined, false);
+  pen.shrimp(0.41, 0.14, 0.62, -Math.PI / 2, WASH.curiosity, false);
+  pen.line(wall, 1, true);
+});
+
 /** Your body: one shrimp from above, washed, its heart a dot (T131). */
 const tabBody = icon(64, 28, (pen) => {
   pen.shrimp(0, 0.12, 1.05, -Math.PI / 2, WASH.life);
@@ -833,6 +853,7 @@ export const iconPainters: Record<string, Painter> = {
   'icon.tab.feel': tabFeel,
   'icon.tab.wild': tabWild,
   'icon.tab.humans': tabHumans,
+  'icon.tab.lives': tabLives,
   'icon.tab.challenges': tabChallenges,
   'icon.tab.achievements': tabAchievements,
   'icon.bond.stranger': bond(31, 0.42, false),

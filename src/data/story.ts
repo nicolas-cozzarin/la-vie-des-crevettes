@@ -125,6 +125,27 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c5.spawn': { must: true },
   // A must line, or it would never show: the spawn's line began less than 20 s before (T123).
   'narr.c5.one': { must: true },
+  // The farm: each line is a must line, as each says an aim or what came of it (D50, T190).
+  'narr.f.start': { must: true },
+  'narr.f.eat': { must: true },
+  'narr.f.edge': { must: true },
+  'narr.f.wall': { must: true },
+  'narr.f.drain': { must: true },
+  'narr.f.cold': { must: true },
+  'narr.f.warm': { must: true },
+  'narr.f.pond': { must: true },
+  'narr.f.liner': { must: true },
+  'narr.f.others': { must: true },
+  'narr.f.short': { must: true },
+  'narr.f.dark': { must: true },
+  'narr.f.rest': { must: true },
+  'narr.f.noRoom': { must: true },
+  'narr.f.thin': { must: true },
+  'narr.f.breathe': { must: true },
+  'narr.f.soft': { must: true },
+  'narr.f.gate': { must: true },
+  'narr.f.wild': { must: true },
+  'narr.f.pull': { must: true },
   'narr.fewer': {},
   'narr.mood.calm': { must: true },
   'narr.mood.hungry': { must: true },
@@ -144,4 +165,33 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   // card comes on a moment that has its own line; they yield, so that the
   // moment's own lines come first.
   ...Object.fromEntries(CARDS.map((card) => [`fact.${card.id}`, { must: true, yields: true }])),
+};
+
+/**
+ * The lines as the farm says them (D50, T190). Two come back from the wild
+ * life; there they may be dropped, here each follows an aim, so all are said.
+ */
+export const FARM_LINES: Readonly<Record<string, NarrationLine>> = {
+  ...NARRATION_LINES,
+  'narr.c0.taste': { must: true },
+  'narr.c1.tight': { must: true },
+};
+
+/** What the narrator says in each part of the farm, to load ahead (T190). */
+export const FARM_SAID: Readonly<Record<'tank' | 'bag' | 'pond', readonly string[]>> = {
+  tank: ['start', 'eat', 'edge', 'wall', 'drain']
+    .map((line) => `narr.f.${line}`)
+    .concat('fact.greenWater'),
+  bag: ['cold', 'warm'].map((line) => `narr.f.${line}`).concat('fact.tankToPond'),
+  pond: [
+    ...['pond', 'liner', 'others', 'short', 'dark', 'rest', 'noRoom', 'thin', 'breathe'],
+    ...['soft', 'gate', 'wild', 'pull'],
+  ]
+    .map((line) => `narr.f.${line}`)
+    .concat(
+      ['noSand', 'shortAntennae', 'paleDark', 'howDense', 'nightWater', 'softAmong'].map(
+        (card) => `fact.${card}`,
+      ),
+      'fact.lastMinutes',
+    ),
 };

@@ -1515,11 +1515,29 @@ export const SOUND = {
 };
 
 /**
+ * "Two lives" in the carnet (D50, T194). A line filled since the carnet was
+ * last opened writes itself after `wait` s, `speed` letters a second. At the
+ * farm's end the carnet comes out of the white in `fade` s, and the last line
+ * writes itself as the narrator says its fact.
+ */
+export const LIVES = {
+  wait: 0.6,
+  speed: 60,
+  end: { fade: 1.2, wait: 1.6, speed: 17 },
+};
+
+/**
  * The other life (doc 18, level 4; release 1.1). `open`: the title offers it
  * once a life has ended in spawning; true since every part is built (T158).
  * `?explore=tank`, `bag` or `pond` open a part alone.
  *
- * The tank (T152): `length` seconds, then the bag. A round white room
+ * `aims` (D50, T190): how the tag of an aim comes, is struck through and goes,
+ * as `Aims` takes it, and the longest each aim lasts, in seconds. `settle`:
+ * seconds after a part has opened before its first aim is asked. `breath`: the
+ * next aim waits until the narrator is quiet, but no longer than this.
+ *
+ * The tank (T152, T191): its clock waits at `drawdown.start` until its two
+ * aims are over, then runs to `length`, and the bag comes. A round white room
  * `radius` pixels across from its middle, smaller than a real tank of 4 m so
  * that the wall comes within seconds whichever way the postlarva swims (doc
  * 18). The postlarva swims at the Drift's last shape's size, `swim` as
@@ -1527,15 +1545,15 @@ export const SOUND = {
  *
  * In the tank (T153): `crowd`, the others of one age, as `Crowd` takes
  * them, about one in every 3 BL by 3 BL; `motes`, clouds of microalgae as
- * the Drift's, `clouds` of them; `drain`, the drain's radius in pixels at
- * the middle; `drawdown`, as `Drawdown` takes it: the drain opens 25 s
- * before the end, the water at last faster than the postlarva swims.
+ * the Drift's, `clouds` of them, and `fed`, how many eaten fill the first aim;
+ * `drain`, the drain's radius in pixels at the middle; `drawdown`, as
+ * `Drawdown` takes it: the water at last faster than the postlarva swims.
  *
  * The bag (T154): `length` seconds, `radius` pixels (3 BL across), and
  * `zoom`, how much nearer the view is than in the tank, so the bag fills
  * it. The rest as `Bag` takes it: `cold`, the share of speed and turning
- * left (doc 18, `cold`); set floating at `float` s, open at `open` s, by
- * which time the pond's warmth has brought the speed back to `warm`; the
+ * left (doc 18, `cold`); set floating at `float` s, warm enough to say so at `felt` s
+ * (T191), open at `open` s, by which time the pond's warmth has brought the speed back to `warm`; the
  * water pours out at `pour` px/s at the last; the sway while carried; the
  * plastic's dimming. `crowd`: the others pressed close, as `Crowd` takes
  * them, slow in the cold.
@@ -1549,8 +1567,28 @@ export const SOUND = {
  */
 export const FARM = {
   open: true,
+  aims: {
+    come: 0.6,
+    stroke: 0.5,
+    stay: 1.4,
+    go: 0.8,
+    settle: 4,
+    breath: 12,
+    longest: {
+      eat: 30,
+      edge: 36,
+      warm: 60,
+      hide: 34,
+      greet: 30,
+      rest: 34,
+      breathe: 40,
+      molt: 40,
+      gate: 45,
+      hold: 120,
+    },
+  },
   tank: {
-    length: 120,
+    length: 24,
     radius: 2400,
     swim: { speed: 120, response: 0.35, beat: { rate: 3.5, depth: 0.15 }, turn: 5 },
     crowd: {
@@ -1562,6 +1600,7 @@ export const FARM = {
       apart: 48,
       keep: 64,
       turn: 6,
+      beats: { rest: 0.9, burst: 4.5 },
     },
     motes: {
       clouds: 44,
@@ -1570,17 +1609,19 @@ export const FARM = {
       size: [12, 26] as [number, number],
       drift: 0,
       wobble: 10,
+      fed: 5,
     },
     drain: 150,
-    drawdown: { start: 95, pull: 230, gather: 260, dim: 0.7 },
+    drawdown: { start: 2, pull: 230, gather: 260, dim: 0.7 },
   },
   bag: {
-    length: 45,
+    length: 36,
     radius: 105,
     zoom: 2.4,
     cold: 0.5,
-    float: 18,
-    open: 37,
+    float: 10,
+    felt: 15,
+    open: 28,
     warm: 0.85,
     pour: 260,
     sway: { angle: 0.035, period: 4.5, drift: 14 },
@@ -1594,6 +1635,7 @@ export const FARM = {
       apart: 30,
       keep: 34,
       turn: 3,
+      beats: { rest: 0.4, burst: 2 },
     },
   },
   /**
@@ -1601,88 +1643,135 @@ export const FARM = {
    * T155). BL are the pond's own, 124 px.
    */
   pond: {
-    /** Seconds of each phase: a day and its night, 90 s in all (T156). */
-    day: { day: 36, dusk: 12, night: 28, dawn: 14 },
+    /** Seconds of each phase: a day and its night, a minute in all (T156, T192). */
+    day: { day: 24, dusk: 8, night: 20, dawn: 8 },
     /**
-     * As `PondNights` takes them (T156): four nights, the last ends the pond;
-     * from the second, the water thins after this share of the night, through
-     * dawn; on the third the shell is too small.
+     * As `PondNights` takes them (D50, T192): three nights, the last ends the
+     * pond; the second thins the water; and what each phase brings.
      */
-    nights: { nights: 4, thinFrom: 2, thinAt: 0.55, molt: 3 },
+    nights: {
+      nights: 3,
+      thin: 2,
+      thinAt: 0.1,
+      brings: [
+        { day: 1, phase: 'day', what: 'hide' },
+        { day: 1, phase: 'night', what: 'greet' },
+        { day: 1, phase: 'dawn', what: 'dark' },
+        { day: 2, phase: 'day', what: 'rest' },
+        { day: 2, phase: 'night', what: 'breathe' },
+        { day: 3, phase: 'day', what: 'molt' },
+      ] as const,
+    },
+    /** No shelter to wait for: the molt begins wherever the shrimp is, this many seconds after the signal. */
+    moltWait: 12,
+    /** The body turns from pale to dark over the first night, in this many seconds (PARISENTI2011: over days). */
+    darken: 14,
+    /** The colour that multiplies the player's body once it has turned dark: a little less than the others', to be found again. */
+    dark: 0xc3ccb6,
+    /** How strongly the night lies over the pond, against `DAY.night` in the wild: the others must still be seen. */
+    night: 0.55,
+    /** "Find room to rest": one walks into the shrimp every so many seconds while it lies still, and so many are enough. */
+    rest: { every: 2.6, bumps: 3 },
+    /** Soft after the molt: one walks into it every so many seconds. */
+    softEvery: 5,
     /**
-     * The molt has no shelter to wait for: it begins once the shrimp has been
-     * still for `MOLT.shelter` seconds, or wherever it is this many seconds
-     * after the signal.
+     * "Find water you can breathe" (T192): the water within `reach` BL of a
+     * turning wheel is not thin. When none is within `near` BL, one turns at
+     * `away` BL, at least `room` BL from the banks where it can. Its bubbles drift out toward the shrimp, `count` at once,
+     * `speed` BL a second, up to `far` BL.
      */
-    moltWait: 8,
-    /** The strangers, made round the view (`PondCrowd`). */
+    air: { reach: 3.2, near: 14, away: 8, room: 7, count: 34, speed: 1.1, far: 9 },
+    /** The strangers, made round the view (`PondCrowd`; T193). */
     crowd: {
-      spacing: 1.2,
-      jitter: 0.3,
-      made: 5,
-      gone: 6,
-      size: [0.9, 1.08] as [number, number],
-      walk: { speed: 0.45, length: [0.8, 2] as [number, number] },
-      rest: { day: [6, 18] as [number, number], night: [1.5, 5] as [number, number] },
+      spacing: 0.72,
+      jitter: 0.32,
+      made: 4.4,
+      gone: 5.2,
+      size: [0.86, 1.1] as [number, number],
+      walk: 0.5,
+      swim: 1.2,
+      stray: 0.6,
+      lasts: {
+        rest: [1.5, 5] as [number, number],
+        walk: [0.8, 2.2] as [number, number],
+        graze: [2.5, 6] as [number, number],
+        groom: [2.5, 5] as [number, number],
+        swim: [0.6, 1.4] as [number, number],
+      },
+      chosen: {
+        day: { rest: 3, walk: 4, graze: 3, groom: 2, swim: 0.6 },
+        night: { rest: 1.5, walk: 5, graze: 2, groom: 1, swim: 2 },
+      },
       drag: 0.4,
-      apart: 0.95,
-      keep: 0.62,
-      touch: 0.58,
-      turn: 3,
+      apart: 0.54,
+      keep: 0.54,
+      touch: 0.5,
+      turn: 3.5,
+      flip: { far: 1.5, time: 0.24, reach: 1.7, share: 0.6, late: 0.18, pass: 0.75 },
+      over: { count: 13, speed: [0.7, 1.3] as [number, number], wander: 0.5, keep: 0.8 },
       /** In thin water: up off the liner, toward the nearest bank at `drift` BL a second, `reach` BL at most, `bank` BL short of it. */
       thin: { drift: 0.25, reach: 2, bank: 1.5 },
-      /** While the shrimp is soft: every so many seconds, the nearest at rest within `reach` BL walks into it. */
-      soft: { every: 8, reach: 3 },
+      /** The one sent into the shrimp comes from no further than this many BL. */
+      bother: { reach: 2.5 },
       /** The one that stays near: back at `speed` BL a second when further than `far`; `away` BL off while the shrimp is soft. */
       follow: { far: 2.5, speed: 1.4, away: 2.5 },
     },
     /** More than `more` within `within` BL is crowded; it holds `hold` seconds after. */
-    crowded: { within: 2, more: 8, hold: 2 },
-    /** A stranger walking into the shrimp: this startle, and no more often than this. A fright bites harder while soft. */
-    bump: { gain: 0.16, every: 5 },
+    crowded: { within: 2, more: 14, hold: 2 },
+    /**
+     * A stranger walking into the shrimp: this startle, and no more often than
+     * this. A fright bites harder while soft. Each one also moves the shrimp
+     * aside, `shove` BL a second at first, gone in `ease` seconds.
+     */
+    bump: { gain: 0.16, every: 5, shove: 0.9, ease: 0.16 },
     /** Comfort's target no higher, hunger no higher: farmed shrimp are fed often. */
     feelings: { comfort: 0.25, hunger: 0.3 },
     /** Hide on the liner: two strokes of the legs, then nothing; the body dips this much with each. */
     scrape: { strokes: 2, stroke: 0.55, arch: 0.35 },
-    /** BL. The nearest are drawn with the whole body, at most this many; the rest as shapes. */
-    rigs: { within: 1.9, leave: 2.3, count: 9 },
+    /** BL. The nearest are drawn part by part, at most this many; the rest from pictures of the same body (T193). */
+    rigs: { within: 1.7, leave: 2.1, count: 12 },
     /** BL. Beyond this the green water hides them: not drawn. */
-    shapes: 3.6,
+    seen: 3.9,
     /** BL. Others within this are company, strangers all. */
     company: 4,
     /** The film on the liner, darkened by the green water over it. */
     filmTint: 0x7d8a60,
     /**
-     * The last night (T157), as `LastNight` takes it. BL are the pond's. The
-     * view goes dark for `cut` s and comes back `from` BL out from the gate's
-     * mouth and `aside` BL to one side. `open` s later, once the wild shoal
-     * has passed, the gate opens.
+     * The last night (T157, T192), as `LastNight` takes it. BL are the
+     * pond's. The view goes dark for `cut` s and comes back `from` BL out from
+     * the gate's mouth and `aside` BL to one side. The shrimp has `wait` s to
+     * come within `arrive` BL of it. `open` s after, once the wild shoal has
+     * passed, the gate opens.
      */
     last: {
       cut: 2.4,
-      from: 1.8,
-      aside: 0.6,
-      open: 12,
+      from: 6,
+      aside: 1.8,
+      arrive: 2,
+      wait: 40,
+      open: 8,
       /** The view leans this share of the way toward the gate's mouth, no more than `most` BL. */
       lean: { share: 0.7, most: 2 },
-      /** Seven wild shrimp pass the gate's far end with the tide; the middle one comes to the screen. */
+      /** Seven wild shrimp pass the gate's far end with the tide; the second comes to the screen. */
       shoal: {
         count: 7,
-        speed: 0.8,
-        gap: [0.9, 1.8] as [number, number],
+        chosen: 2,
+        speed: 1.4,
+        gap: [0.9, 1.6] as [number, number],
         out: 2.05,
         far: 4,
-        come: 0.9,
-        stay: 9,
+        come: 1.1,
+        stay: 7,
       },
       /** BL out from the mouth where the one at the screen stops. */
       screen: 0.55,
       drain: {
-        length: 90,
-        least: 30,
+        length: 45,
+        least: 18,
         near: 1.2,
-        pull: { from: 0.05, to: 3.2, over: 70 },
-        fear: { to: 0.8, over: 12 },
+        /** Hard enough, after about 13 s, that no swimming holds against it, and the shrimp keeps `hold` of its speed at last. */
+        pull: { from: 0.9, to: 3.4, over: 22, hold: 0.55 },
+        fear: { to: 0.8, over: 8 },
         /** How much nearer the view is once the water has fallen. */
         zoom: 0.2,
       },

@@ -69,6 +69,11 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   FLMANGROVE: 'read',
   SCRIPPS2015: 'read',
   HATCH2021: 'read',
+  PARISENTI2011: 'read',
+  RIVERA2008: 'read',
+  WASSENBERG1984: 'read',
+  RPM2024: 'read',
+  DIRINGER2010: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -278,10 +283,10 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['FAO'],
     humans: true,
   },
-  // The first dusk in the pond (T156).
+  // No room to lie still in the pond (T156, moved to the second day by T192).
   {
     id: 'howDense',
-    when: { count: { stat: 'pondDusk' }, atLeast: 1 },
+    when: { count: { stat: 'pondNoRoom' }, atLeast: 1 },
     sources: ['FAO', 'RPW2023'],
     humans: true,
   },
@@ -292,10 +297,10 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['RPW2023'],
     humans: true,
   },
-  // The first dawn after the water has thinned all over the pond (T156).
+  // Beside a paddle wheel, where the thin water can be breathed (T156, T192).
   {
     id: 'nightWater',
-    when: { count: { stat: 'pondThinDawn' }, atLeast: 1 },
+    when: { count: { stat: 'pondBreathed' }, atLeast: 1 },
     sources: ['RPW2023'],
     humans: true,
   },
@@ -304,6 +309,42 @@ const CARD_SPECS: readonly CardSpec[] = [
     id: 'lastMinutes',
     when: { count: { stat: 'pondDrained' }, atLeast: 1 },
     sources: ['FAO', 'RPW2023'],
+    humans: true,
+  },
+  // The five of D50, each at the end of an aim (T190).
+  // Five motes eaten in the tank.
+  {
+    id: 'greenWater',
+    when: { count: { stat: 'tankFed' }, atLeast: 1 },
+    sources: ['FAO'],
+    humans: true,
+  },
+  // The second morning in the pond, the body turned dark.
+  {
+    id: 'paleDark',
+    when: { count: { stat: 'pondDarkened' }, atLeast: 1 },
+    sources: ['FAO', 'PARISENTI2011'],
+    humans: true,
+  },
+  // Greeting another in the pond.
+  {
+    id: 'shortAntennae',
+    when: { count: { stat: 'pondGreeted' }, atLeast: 1 },
+    sources: ['GAMBERONI2026'],
+    humans: true,
+  },
+  // Soft in the pond, the others bumping in.
+  {
+    id: 'softAmong',
+    when: { count: { stat: 'pondSoft' }, atLeast: 1 },
+    sources: ['RPW2023'],
+    humans: true,
+  },
+  // The carnet, opened by itself once the pond life is over.
+  {
+    id: 'howYoung',
+    when: { count: { stat: 'pondOver' }, atLeast: 1 },
+    sources: ['RPW2023', 'RPM2024'],
     humans: true,
   },
 ];

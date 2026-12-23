@@ -39,6 +39,7 @@ Start with docs 08, 09 and 15: they are short. Then find the row in doc 19 for w
 - `choices.md`: one row for each T number. `grep '^| T123 ' docs/log/choices.md`
 - `steps-built.md`: how each finished step was built, with its pitfalls
 - `timeline.md`: what each session did
+- `answers.md`: what the author has answered, by date
 
 If code and docs disagree, stop and ask which is right. If a decision in `docs/09-decisions.md` must change, change it there first.
 
@@ -79,6 +80,7 @@ npm run lint       lint and format check
 npm run check      lint, tests and build together
 npm run voice      which narrated lines to record again
 npm run sound      make the sound files from their recordings
+npm run paint      paint the pictures kept as files
 ```
 
 ## Done means

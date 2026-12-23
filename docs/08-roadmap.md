@@ -16,8 +16,9 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | 1.0 Free life | Every place open, the next generation | Built (T163). Left: the check of speed below |
 | The coast after the story | D52, doc 17. In parts that can each be played: the tide and the tide pools (T220 to T224), the cove and the reef, the boulders and the blue edge, the coast's map in the carnet | The tide pools, the cove (T225), the reef (T226 to T228), the boulders (T230 to T232), the blue edge (T233, T234) and the map (T235) built, with their lines and notes, which the author accepted (T229). Left of them: the lines to be recorded, and their own music and sounds (T223) |
 | A gamepad | The whole game played with one, menus and carnet included (D55, doc 03, T275 to T278) | Built. Left: tried with a real one, and the author's eye on its few texts (doc 09, open 110 to 112) |
-| A page for teachers | `enseignants.html` and `teachers.html`, beside the game (D56, T280 to T283) | Built. The author to accept its words (open 115 to 119) |
-| Later | Painted art, more languages, the other three stretches of doc 17 | |
+| A page for teachers | `enseignants.html` and `teachers.html`, beside the game (D56, T280 to T283) | Built and published, on the defaults of open 115 to 119 |
+| Painted art | One place at a time (D54). The mangrove is painted whole (T265 to T270), and so are the shrimp (T271, T272), the lagoon (T273, T274), the channel (T285, T286), the open sea (T287), the farm (T288, T289), the animals (T290, T291), the litter (T293) and the Drift (T294). Left: the new places of the coast after the story (D52), still drawn by code | Under way |
+| Later | More languages, the other three stretches of doc 17 | |
 
 ## Next
 

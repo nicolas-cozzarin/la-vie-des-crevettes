@@ -43,6 +43,12 @@ export function openPage(file: string): void {
   window.location.assign(file);
 }
 
+/** `&drawn`: every picture drawn by code, none from its painted file (D54), to compare the two. */
+export function drawnRequested(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).has('drawn');
+}
+
 /** `&time=dusk`: in explore mode, the time of day a place with a day cycle opens at. */
 export function exploreTime(): DayPhase | null {
   if (typeof window === 'undefined') return null;

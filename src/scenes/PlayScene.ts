@@ -122,7 +122,9 @@ import { PondNights } from '../core/farm/pondNights';
 import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
-import { debugRequested, exploreTide, exploreTime } from '../platform/address';
+import { debugRequested, drawnRequested, exploreTide, exploreTime } from '../platform/address';
+import { paintedFile, paintedIn } from '../data/painted';
+import { loadPainted } from '../art/paintedFiles';
 import { onPageLeave } from '../platform/pageLeave';
 import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
 import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
@@ -458,6 +460,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.from = data.from;
     this.free = !this.explore && storyArea(this.areaId) !== null && isFree(this.life);
     this.arrivingFrom = data.arrivingFrom ?? { r: 0, g: 0, b: 0 };
+  }
+
+  preload(): void {
+    loadPainted(this, drawnRequested() ? [] : paintedIn(this.areaId), paintedFile);
   }
 
   create(): void {

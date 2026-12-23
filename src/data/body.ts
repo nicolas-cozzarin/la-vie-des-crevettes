@@ -45,7 +45,7 @@ export const BODY_PARTS: readonly BodyPart[] = [
   { id: 'gills', when: first('breathless'), sources: ['FOX2001'], card: 'thinWater' },
   { id: 'gut', when: first('gutFull'), sources: ['FOX2001', 'GAMBERONI2026'], card: 'gut' },
   { id: 'pincers', when: { count: { distinct: 'eaten.' }, atLeast: 1 }, sources: ['FOX2001'] },
-  { id: 'walkingLegs', when: first('did.walk'), sources: ['FOX2001'] },
+  { id: 'walkingLegs', when: first('did.walk'), sources: ['FOX2001'], card: 'footTaste' },
   { id: 'swimmingLegs', when: first('did.swim'), sources: ['FOX2001'] },
   { id: 'tailMuscle', when: first('tailFlips'), sources: ['FOX2001'], card: 'tailflip' },
   { id: 'tailFan', when: first('tailFlips', 3), sources: ['FOX2001'] },

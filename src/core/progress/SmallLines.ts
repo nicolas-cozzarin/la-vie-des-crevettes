@@ -7,6 +7,8 @@ export interface SmallLine {
   icon: string | null;
   /** Bells to ring with it: one, or two for an achievement. */
   bells: 1 | 2;
+  /** Seconds it holds, when it has more to read than the others. */
+  hold?: number;
 }
 
 export interface SmallLineTuning {
@@ -47,8 +49,9 @@ export class SmallLines {
     }
     if (!this.current) return { line: null, alpha: 0, began };
     this.age += dt;
-    const { fade, hold } = this.tuning;
     const line = this.current;
+    const { fade } = this.tuning;
+    const hold = line.hold ?? this.tuning.hold;
     if (this.age >= hold + 2 * fade) this.current = null;
     const alpha = Math.max(0, Math.min(1, this.age / fade, (hold + 2 * fade - this.age) / fade));
     return { line, alpha, began };

@@ -561,6 +561,8 @@ Flee thresholds that follow from this: Nacre 0.38, Écume 0.50, Brise 0.64. Nacr
 
 When a shrimp becomes afraid, or flees, every shrimp within 5 BL receives the "neighbour takes fright" stimulus after a delay of 0.15 to 0.4 s. The fright moves through the group as a wave. Each shrimp can receive it at most once every 5 s.
 
+Each answers in its own way. When the player sees, within 5 BL, one make off and another hold its place for 1.5 s at the same alarm, the card `notAllSame` comes (`ANSWERS`; T166). One already under cover or molting does not count.
+
 Nacre notices a cue 1 s before anyone else. Once Nacre is a Companion, the player gets that second too: the alarm stimulus, the caption "[Nacre is alarmed]" and, the first time, the narration line.
 
 ### Toward the player

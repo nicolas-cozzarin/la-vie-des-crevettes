@@ -311,7 +311,7 @@ Three more are proposed in doc 12 (D36): Clean antennae, Stone still and Gentle.
 | A companion page | Bond reaches Familiar. More text at each stage |
 | A "What shrimp feel" card | The event listed for that card in [07-science-and-message.md](07-science-and-message.md) |
 
-A new entry shows as one short line at the edge of the screen and a low bell. The journal never opens by itself.
+A new entry shows as one short line at the edge of the screen and a low bell. The first card ever found also says which key opens the carnet (T167). The journal never opens by itself.
 
 ## Free life
 
@@ -323,7 +323,7 @@ After the first spawning the player continues as the next generation.
 - Predators, day and night, the shoal and the net all continue. The net comes each time the shadow is crossed.
 - Nothing narrated in the life before is said again, but how a life begins and each molt. What was never met is said when it comes.
 - Bonds, journal, challenges and achievements carry over. Companions of the new generation keep the same names and markings.
-- Reaching the open sea full grown and spawning starts another generation.
+- Reaching the open sea full grown and spawning starts another generation. One who keeps still in the gathering before that is told that she is still growing (T167).
 - "New life" on the title tells the story again, from a first life, with the carnet kept and no bonds. "Another life" stays on the title.
 
 ## Saving

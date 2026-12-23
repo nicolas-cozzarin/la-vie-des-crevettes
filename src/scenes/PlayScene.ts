@@ -279,6 +279,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** Last frame's activity and tuck, to tell when Sense or cover is left. */
   private wasSensing = 0;
   private wasTucked = false;
+  /** Dug into the sand by day on the last frame (T166). */
+  private wasBuriedByDay = false;
   /** The turtle's shadow lies over the player now, and whether this is the first time. */
   private turtleShade = { over: false, first: false };
 
@@ -330,6 +332,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private spawnZoom = 1;
   /** Seconds with no key held. */
   private stillFor = 0;
+  /** Still among the others and not full grown, and told so (doc 13, `narr.c5.notYet`; T167). */
+  private toldNotYet = false;
   /** Drifting food eaten in this unbroken swim (doc 12, `c3.seaweed`). */
   private onTheMove = 0;
   private rim!: Rim;
@@ -454,6 +458,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.eggs = null;
     this.spawnZoom = 1;
     this.stillFor = 0;
+    this.toldNotYet = false;
     this.onTheMove = 0;
     this.rim = new Rim();
     const obstacles = this.loaded.obstacles;
@@ -550,6 +555,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.promptNow = null;
     this.wasSensing = 0;
     this.wasTucked = false;
+    this.wasBuriedByDay = false;
     this.turtleShade = { over: false, first: false };
 
     // Other shrimp. From chapter 2 they keep together as a shoal.
@@ -1003,6 +1009,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         eating,
         hunger: this.feelings.values.hunger,
       });
+      // Two of them answered the same alarm differently (doc 18, `notAllSame`; T166).
+      if (this.shoal.takeAnswers()) this.keeper.count('answeredApart');
       this.travellers?.update(dt, this.cameras.main.worldView, this.motion);
       // A Close companion began to lead the player to food: once a chapter. A favourite seen eaten.
       for (const id of this.shoal.takeLed()) {
@@ -1193,6 +1201,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       else this.bus.emit('cover:left', { who: PLAYER, coverId, wary: this.feelings.has('wary') });
       this.wasTucked = tucked;
     }
+    // Dug into the sand while it is day, whatever the hour it began (doc 18, `rightSand`; T166).
+    const buried =
+      tucked &&
+      this.activity.name === 'burrowing' &&
+      this.area.sand === true &&
+      this.day?.phase === 'day';
+    if (buried && !this.wasBuriedByDay) this.keeper.count('buriedByDay');
+    this.wasBuriedByDay = buried;
     this.life.playSeconds += frame;
     this.notesIn -= frame;
     if (this.notesIn <= 0) {
@@ -2620,11 +2636,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** One step of the spawning: the eggs, the view closing in, and its end. */
   private stepSpawning(dt: number): void {
     const gathering = this.area.gathering;
-    // In the free life, once full grown.
+    // In the free life, once full grown. Before that, she is told so, once each time she waits (T167).
     const ready = this.explore || (this.free && this.stage === 'adult');
-    if (ready && gathering && this.zones.current.has(gathering) && this.stillFor >= SPAWN.still) {
-      this.beginSpawning();
-    }
+    const waits =
+      gathering !== undefined && this.zones.current.has(gathering) && this.stillFor >= SPAWN.still;
+    if (waits && ready) this.beginSpawning();
+    else if (waits && this.free && !this.toldNotYet) this.teller?.notYetGrown();
+    this.toldNotYet = waits;
     if (!this.spawning.running) return;
     this.answerSpawn(this.spawning.step(dt));
     const { phase, through } = this.spawning;

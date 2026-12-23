@@ -418,37 +418,37 @@ Spawning: the eggs rise. The view follows one point of light as it drifts. It be
 
 ## Every discovery
 
-The Discoveries page of the journal holds these. An entry appears as an outline until found. "Note" says whether a journal text exists in doc 07.
+The Discoveries page of the journal holds these. An entry appears as an outline until found. "Note" says whether it has one, in doc 13, "Notes" (T165).
 
 | Id | Name | Found by | Where | Note |
 |----|------|----------|-------|------|
-| `food.microalgae` | Microalgae | First taste | Drift | Needs a text |
-| `food.algaeFilm` | Algae film | First taste | Mangrove, lagoon, channel | Needs a text |
-| `food.mangroveLeaf` | Fallen leaf | First taste | Mangrove | Needs a text |
-| `food.seagrassFuzz` | Seagrass fuzz | First taste | Lagoon | Needs a text |
-| `food.sandFilm` | Golden film | First taste | Lagoon | Needs a text |
-| `food.seaweed` | Drifting seaweed | First taste | Channel, open sea | Needs a text |
-| `place.drift` | The drift | Starting | Drift | Card 8 covers it |
-| `place.mangrove` | The mangrove | Arriving | Mangrove | Draft in doc 07 |
+| `food.microalgae` | Microalgae | First taste | Drift | None, by choice |
+| `food.algaeFilm` | Algae film | First taste | Mangrove, lagoon, channel | None, by choice |
+| `food.mangroveLeaf` | Fallen leaf | First taste | Mangrove | None, by choice |
+| `food.seagrassFuzz` | Seagrass fuzz | First taste | Lagoon | None, by choice |
+| `food.sandFilm` | Golden film | First taste | Lagoon | None, by choice |
+| `food.seaweed` | Drifting seaweed | First taste | Channel, open sea | None, by choice |
+| `place.drift` | The drift | Starting | Drift | Yes |
+| `place.mangrove` | The mangrove | Arriving | Mangrove | Yes |
 | `place.hollow` | The hollow | Entering it | Mangrove | Name only |
-| `place.lagoon` | The lagoon | Arriving | Lagoon | Needs a text |
-| `place.seagrass` | The seagrass | Entering the meadow | Lagoon | Draft in doc 07 |
-| `place.channel` | The channel | Arriving | Channel | Needs a text |
+| `place.lagoon` | The lagoon | Arriving | Lagoon | None, by choice |
+| `place.seagrass` | The seagrass | Entering the meadow | Lagoon | Yes |
+| `place.channel` | The channel | Arriving | Channel | None, by choice |
 | `place.shadow` | The shadow | Arriving | Shadow | A drawing and a name. No text, by decision D4 |
 | `place.openSea` | The open sea | Arriving | Open sea | Card 8 covers it |
 | `place.deep` | The deep | Reaching the deepest point | Open sea | Name only |
 | `creature.shrimp` | Another one, like you | First meeting | Mangrove | Name only |
-| `creature.fiddlerCrab` | Fiddler crab | Near for 2 s | Mangrove | Draft in doc 07 |
-| `creature.snail` | Snail | Near for 2 s | Mangrove | Needs a text |
-| `creature.smallFish` | Small fish | Near for 2 s | Mangrove, lagoon | Needs a text |
-| `creature.bird` | The shadow with legs | Getting away from it | Mangrove | Name only |
-| `creature.turtle` | Green turtle | Near for 2 s | Lagoon | Draft in doc 07 |
-| `creature.pistolAndGoby` | Pistol shrimp and goby | Near for 2 s | Lagoon | Draft in doc 07 |
-| `creature.huntingFish` | The long fish | Getting away from it | Lagoon, channel | Name only |
-| `thing.seedPod` | Seed pod | Near, or when one drops | Mangrove | Needs a text |
+| `creature.fiddlerCrab` | Fiddler crab | Near for 2 s | Mangrove | Yes |
+| `creature.snail` | Snail | Near for 2 s | Mangrove | None, by choice |
+| `creature.smallFish` | Small fish | Near for 2 s | Mangrove, lagoon | Yes |
+| `creature.bird` | The shadow with legs | Getting away from it | Mangrove | Yes |
+| `creature.turtle` | Green turtle | Near for 2 s | Lagoon | Yes |
+| `creature.pistolAndGoby` | Pistol shrimp and goby | Near for 2 s | Lagoon | Yes |
+| `creature.huntingFish` | The long fish | Getting away from it | Lagoon, channel | Yes |
+| `thing.seedPod` | Seed pod | Near, or when one drops | Mangrove | Yes |
 | `thing.sunkenBranch` | Sunken branch | Reaching it | Mangrove | Name only |
-| `thing.glowingPlankton` | Glowing plankton | In it for 3 s at night | Lagoon | Draft in doc 07 |
-| `thing.crackle` | The crackle | In zone D for 3 s | Lagoon | Draft in doc 07 |
+| `thing.glowingPlankton` | Glowing plankton | In it for 3 s at night | Lagoon | Yes |
+| `thing.crackle` | The crackle | In zone D for 3 s | Lagoon | Yes |
 | `thing.eggs` | The next ones | Spawning | Open sea | Card 9 covers it |
 | `place.wall` | The wall | Passing the pond's gate | Channel | A drawing and a name. No text (D39). Its drawing is the gate, `pond.outlet` (T124) |
 | `place.tank`, `place.bag`, `place.pond`, `place.gate` | The tank, the bag, the pond, the gate | Living each part | The pond life | Drawings and names. No text (D39, T52) |

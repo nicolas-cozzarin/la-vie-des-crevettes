@@ -232,6 +232,21 @@ test.describe('burrowing and resting', () => {
         window.__lvdc?.player()?.tucked === true &&
         window.__lvdc?.feelings()?.conditions.includes('burrowed'),
     );
+    // The first card found says which key opens the carnet, and only the first (T167).
+    const line = (id: string) =>
+      page
+        .waitForFunction(
+          (want) => {
+            const now = window.__lvdc?.progress();
+            return now?.line === want ? now.lineText : null;
+          },
+          id,
+          { timeout: 40_000 },
+        )
+        .then((text) => text.jsonValue());
+    expect(await line('card.whereMangrove')).toMatch(/^A new page in the carnet: .+ J to open\.$/);
+    // Dug in by day: the card of the right sand (T166).
+    expect(await line('card.rightSand')).toBe('A new page: The right sand');
     await page.keyboard.up('ShiftLeft');
     await page.waitForFunction(() => window.__lvdc?.player()?.activity === 'free');
     expect((await player(page))?.tucked).toBe(false);

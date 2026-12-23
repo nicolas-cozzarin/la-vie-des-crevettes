@@ -111,6 +111,36 @@ describe('achievements', () => {
   });
 });
 
+describe('the notes under discoveries (T165)', () => {
+  const noted = DISCOVERIES.filter((one) => one.note);
+
+  it('each have their text in both languages, and no text is left without its entry', () => {
+    expect(noted.length).toBeGreaterThan(0);
+    for (const one of noted) both(`note.${one.id}`);
+    const texts = Object.keys(english).filter((key) => key.startsWith('note.'));
+    expect(texts.sort()).toEqual(noted.map((one) => `note.${one.id}`).sort());
+  });
+
+  it('each rest on a source that was read, or read about', () => {
+    for (const one of noted) {
+      expect(one.note?.length, one.id).toBeGreaterThan(0);
+      for (const key of one.note ?? []) {
+        expect(SOURCES[key], `${one.id}: ${key}`).toBeDefined();
+        expect(SOURCES[key], `${one.id}: ${key}`).not.toBe('memory');
+      }
+    }
+  });
+
+  it('are the ones doc 11 lists', () => {
+    const rows = table('docs/11-world-catalogue.md', '## Every discovery');
+    for (const row of rows) {
+      const id = (row[0] ?? '').replaceAll('`', '');
+      if (!DISCOVERY_IDS.includes(id)) continue;
+      expect(row[4] === 'Yes', id).toBe(noted.some((one) => one.id === id));
+    }
+  });
+});
+
 describe('the cards of What shrimp feel', () => {
   const sources07 = table('docs/07-science-and-message.md', '## Sources').map((row) => row[0]);
   const sources18 = table('docs/18-learning-by-playing.md', '## Sources').map((row) => row[0]);

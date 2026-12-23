@@ -310,6 +310,8 @@ export class Progress {
         const chapter = this.defs.chapters.find(
           (one) => one.area === event.area && one.finish === event.zone,
         );
+        // Its far end reached at all, as the channel's bar (doc 18, `card.ebb`; T166).
+        if (chapter) this.set(`crossed.${event.area}`);
         if (!chapter || this.stat(`cleanRun.${event.area}`) > 0) break;
         if (this.stat(`cornered.${event.area}`) > 0) break;
         record.stats[`cleanRun.${event.area}`] = 1;

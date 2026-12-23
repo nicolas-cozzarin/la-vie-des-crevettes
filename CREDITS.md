@@ -14,9 +14,18 @@ Every file under `public/assets/` that was not made for this game has a row here
 
 ### Music
 
+By people, never generated. The pieces are by Scott Buckley, released under CC BY 4.0 (creativecommons.org/licenses/by/4.0), www.scottbuckley.com.au. Each was cut to a part that loops, as the last column says; nothing else in them was changed. The two layers are recordings in the public domain. Checked on each page on 2026-12-23. `npm run sound -- credits` prints these rows.
+
 | File | Title | Author | Source | Licence | Changes |
 |------|-------|--------|--------|---------|---------|
-| | | | | | |
+| music-drift.ogg, music-drift.m4a | Meanwhile | Scott Buckley | www.scottbuckley.com.au/library/meanwhile | CC BY 4.0 | Cut, looped |
+| music-mangrove.ogg, music-mangrove.m4a | Solace | Scott Buckley | www.scottbuckley.com.au/library/solace | CC BY 4.0 | Cut, looped |
+| music-lagoon.ogg, music-lagoon.m4a | Petrichor | Scott Buckley | www.scottbuckley.com.au/library/petrichor | CC BY 4.0 | Cut, looped |
+| music-channel.ogg, music-channel.m4a | Permafrost | Scott Buckley | www.scottbuckley.com.au/library/permafrost | CC BY 4.0 | Cut, looped |
+| music-sea.ogg, music-sea.m4a | Aurora | Scott Buckley | www.scottbuckley.com.au/library/aurora | CC BY 4.0 | Cut, looped |
+| music-uneasy.ogg, music-uneasy.m4a | Computations in a Snowstorm (No Cello) | Scott Buckley | www.scottbuckley.com.au/library/computations | CC BY 4.0 | Cut, looped |
+| layer-chime.ogg, layer-chime.m4a | Wind Chimes 02.wav | Adelantemos | freesound.org/s/222893 | CC0 1.0 | Cut, filtered, looped |
+| layer-shimmer.ogg, layer-shimmer.m4a | Glass Harp.wav | BeeProductive | freesound.org/s/382286 | CC0 1.0 | Cut, filtered, looped |
 
 ### Ambience and sound effects
 

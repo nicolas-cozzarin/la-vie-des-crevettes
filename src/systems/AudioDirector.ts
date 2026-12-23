@@ -15,7 +15,7 @@ import { LOOP_NAMES, type EffectName } from '../core/audio/sounds';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
 import type { FoodKind, PlaceId } from '../core/world/kinds';
-import { AREA_SOUND } from '../data/sounds';
+import { AREA_SOUND, LAYER_TUNE } from '../data/sounds';
 import { SOUND } from '../data/tuning';
 import { t } from '../i18n';
 
@@ -82,7 +82,8 @@ export class AudioDirector {
     private readonly options: AudioDirectorOptions,
   ) {
     const sound = AREA_SOUND[options.area];
-    app.sound.setArea(sound.music, sound.ambience);
+    const tune = sound.music ? LAYER_TUNE[sound.music] : undefined;
+    app.sound.setArea(sound.music, sound.ambience, tune);
     const bus = options.bus;
     const on = <K extends keyof GameEvents>(type: K, handler: (event: GameEvents[K]) => void) =>
       this.stops.push(bus.on(type, handler));

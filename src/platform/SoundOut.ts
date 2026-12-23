@@ -81,6 +81,9 @@ const OWN_EFFECTS: ReadonlySet<EffectName> = new Set([
   'heartbeat',
 ]);
 
+/** The soft second sounds of the social and the curious mood. */
+const LAYERS = ['layer.chime', 'layer.shimmer'] as const;
+
 /** What a place brings with it, and lets go of. */
 const AREA_NAMES: readonly SoundName[] = [...MUSIC_NAMES, ...AMBIENCE_NAMES];
 
@@ -104,6 +107,7 @@ export class SoundOut {
   private ambience: { name: AmbienceName; playing: Playing } | null = null;
   /** The uneasy track, the layers and the shrimp's own lasting sounds: always running, at their level. */
   private readonly held = new Map<SoundName, Playing>();
+  private layerTune = 0;
   private readonly loopLevels = new Map<LoopName, number>();
   /** Beds laid over the area's, at their level: the rush at the gate (T158). */
   private readonly bedLevels = new Map<AmbienceName, number>();
@@ -145,9 +149,20 @@ export class SoundOut {
     this.applyVolumes();
   }
 
-  /** The area's calm track and its bed. They cross over when the area changes. */
-  setArea(music: MusicName | null, ambience: AmbienceName | null): void {
+  /**
+   * The area's calm track and its bed. They cross over when the area changes.
+   * `layerTune` moves the two layers, in semitones, into the track's key.
+   */
+  setArea(music: MusicName | null, ambience: AmbienceName | null, layerTune = 0): void {
     this.wanted = { music, ambience };
+    if (this.layerTune !== layerTune) {
+      this.layerTune = layerTune;
+      // They come back in the new key, as soon as the mood asks for them.
+      for (const layer of LAYERS) {
+        this.letGo(this.held.get(layer) ?? null);
+        this.held.delete(layer);
+      }
+    }
     this.followArea();
   }
 
@@ -387,6 +402,9 @@ export class SoundOut {
               ? graph.ambienceMix
               : graph.own;
     const playing = this.start(buffer, into, false);
+    if ((LAYERS as readonly string[]).includes(name)) {
+      playing.source.playbackRate.value = 2 ** (this.layerTune / 12);
+    }
     // The uneasy track and the layers follow their bus gains; own sounds start silent.
     playing.gain.gain.value = busOf(name) === 'music' ? 1 : 0;
     this.held.set(name, playing);

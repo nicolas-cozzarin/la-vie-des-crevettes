@@ -3,7 +3,14 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { SOUND_NAMES } from '../../src/core/audio/sounds';
-import { AREA_SOUND, MADE_SOUNDS, SILENT, SOUND_FILES, soundFiles } from '../../src/data/sounds';
+import {
+  AREA_SOUND,
+  LAYER_TUNE,
+  MADE_SOUNDS,
+  SILENT,
+  SOUND_FILES,
+  soundFiles,
+} from '../../src/data/sounds';
 
 /**
  * The sound files and the list in `src/data/sounds.ts` agree, both ways: a
@@ -50,6 +57,8 @@ describe('the sound files', () => {
     const names = new Set<string>(SOUND_NAMES);
     expect(Object.keys(SOUND_FILES).filter((name) => !names.has(name))).toEqual([]);
     for (const { music, ambience } of Object.values(AREA_SOUND)) {
+      // The chimes and the shimmer must know the key of every place's piece (T175).
+      if (music) expect(LAYER_TUNE[music], music).toBeDefined();
       if (music) expect(names.has(music)).toBe(true);
       if (ambience) expect(names.has(ambience)).toBe(true);
     }

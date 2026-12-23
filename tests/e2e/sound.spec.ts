@@ -105,6 +105,7 @@ test.describe('the sound', () => {
     // A key was pressed, so the browser lets sound play.
     expect((await audio(page)).started).toBe(true);
     await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.mangrove');
+    await page.waitForFunction(() => window.__lvdc?.audio()?.music === 'music.mangrove');
     expect(errors).toEqual([]);
   });
 

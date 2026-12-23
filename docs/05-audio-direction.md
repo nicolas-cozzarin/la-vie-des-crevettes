@@ -12,6 +12,21 @@ Quiet, warm and slow. Ambient pads, soft piano or guitar, light lo-fi texture. U
 - Loops of 2 to 4 minutes that restart without a seam.
 - One calm track per area, plus one low, sparse "uneasy" track shared by all areas.
 
+The pieces are by one composer, Scott Buckley, so that the game sounds like one work (T175). Each is the quiet part of a longer piece, cut where it sounds most like itself again.
+
+| Where | Piece |
+|-------|-------|
+| Drift | Meanwhile: piano and synth, "a liquid, dreamy world to float in" |
+| Mangrove | Solace: strings, synth, piano and glass marimba |
+| Lagoon | Petrichor: synth pads and soft piano |
+| Channel, and on into the shadow | Permafrost: strings and synth that ebb |
+| Open sea | Aurora: slow synths and strings |
+| Afraid, anywhere | Computations in a Snowstorm, without its cello |
+| Social | Wind chimes, recorded in the wind |
+| Curious | A glass harp |
+
+The last two are in one key and move with the area's track, so that they always agree with it (`LAYER_TUNE` in `src/data/sounds.ts`). To try another piece: change its line in `tools/sound/recipes.mjs`, run `npm run sound -- <file>`, and set its key in `LAYER_TUNE`.
+
 ### Music that follows the shrimp
 
 Open-licence tracks usually come as one finished file, not as separate instrument layers. So the music reacts by mixing, not by rearranging:
@@ -149,8 +164,8 @@ A sound file is not added to the game until it has a row in `CREDITS.md` with: f
 ## Files
 
 - Two encodings of each file so every browser can play it: OGG and M4A.
-- Effects: mono. Music and ambience: stereo, about 112 kbps.
-- Budget: 12 MB of audio in total, 3 MB for the first release.
+- Effects and the two music layers: mono. Ambience: stereo, about 112 kbps. Music: stereo, about 90 kbps.
+- Budget: 12 MB of audio in total in one encoding, 3 MB for the first release. It is nearly spent: 11.7 MB on 2026-12-23, of which 7.9 MB is music. A place loads about 2 MB.
 - Each area's music and ambience load when the area loads, not at start-up, and are let go of when it is left. The small sounds load as soon as sound may play, so that the first of each is heard.
 - A small sound heard often has two or three files, and strays a little in speed and level each time.
 - A name with nothing to play yet is on the `SILENT` list in `src/data/sounds.ts`, with what it waits for. A test fails on a name that is silent and not listed.

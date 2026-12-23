@@ -13,6 +13,14 @@ import type { PlaceId } from '../core/world/kinds';
  * on purpose (`SILENT`).
  */
 export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>> = {
+  'music.drift': 'music-drift',
+  'music.mangrove': 'music-mangrove',
+  'music.lagoon': 'music-lagoon',
+  'music.channel': 'music-channel',
+  'music.sea': 'music-sea',
+  'music.uneasy': 'music-uneasy',
+  'layer.chime': 'layer-chime',
+  'layer.shimmer': 'layer-shimmer',
   'amb.drift': 'drift-bed',
   'amb.mangrove': 'mangrove-bed',
   'amb.lagoon': 'lagoon-bed',
@@ -59,12 +67,18 @@ export const MADE_SOUNDS: Partial<Record<SoundName, (sampleRate: number) => Floa
  * The names that play nothing yet, and what each waits for. A new name goes
  * here, or gets a sound: a test sees to it that none is silent by oversight.
  */
-export const SILENT: Partial<Record<SoundName, string>> = {
-  'music.drift': 'the music (doc 08)',
-  'music.mangrove': 'the music (doc 08)',
-  'music.uneasy': 'the music (doc 08)',
-  'layer.chime': 'the music (doc 08)',
-  'layer.shimmer': 'the music (doc 08)',
+export const SILENT: Partial<Record<SoundName, string>> = {};
+
+/**
+ * How many semitones the two layers are moved to sound in the key of a track
+ * (T175). They are in D; the tracks are in B, F, E flat, and G with D.
+ */
+export const LAYER_TUNE: Partial<Record<MusicName, number>> = {
+  'music.drift': -3,
+  'music.mangrove': 3,
+  'music.lagoon': 1,
+  'music.channel': 0,
+  'music.sea': -3,
 };
 
 /** The files of a name, none when it has none. */
@@ -80,11 +94,11 @@ export const AREA_SOUND: Record<
 > = {
   drift: { music: 'music.drift', ambience: 'amb.drift' },
   mangrove: { music: 'music.mangrove', ambience: 'amb.mangrove' },
-  lagoon: { music: null, ambience: 'amb.lagoon' },
-  channel: { music: null, ambience: 'amb.channel' },
-  // The channel's water, with the engine over it when the net comes.
-  shadow: { music: null, ambience: 'amb.channel' },
-  openSea: { music: null, ambience: 'amb.sea' },
+  lagoon: { music: 'music.lagoon', ambience: 'amb.lagoon' },
+  channel: { music: 'music.channel', ambience: 'amb.channel' },
+  // The channel's water and track go on, with the engine over them when the net comes.
+  shadow: { music: 'music.channel', ambience: 'amb.channel' },
+  openSea: { music: 'music.sea', ambience: 'amb.sea' },
   // The other life has no music (doc 18, level 4); its beds are made by code (T158).
   tank: { music: null, ambience: 'amb.tank' },
   bag: { music: null, ambience: 'amb.bag' },

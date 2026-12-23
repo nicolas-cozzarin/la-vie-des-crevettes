@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
-import { CREDITS_SHOWN, RECORDISTS } from '../../src/data/credits';
+import { CREDITS_SHOWN, MUSIC_SHOWN, RECORDISTS } from '../../src/data/credits';
 
 /** The About page credits the same files as `CREDITS.md` (doc 05, "Licences": CC BY needs both). */
 
@@ -20,10 +20,24 @@ const rows = assets
 const isFreeSound = (cells: string[]) =>
   cells[5] === 'CC0 1.0' && (cells[4] ?? '').startsWith('freesound.org/');
 
+/** The music is credited together too: one composer, every title. */
+const isMusic = (cells: string[]) => cells[3] === MUSIC_SHOWN.author;
+
 describe('the credits', () => {
   it('shows on the About page every file that CREDITS.md credits, and no other', () => {
-    const files = rows.filter((cells) => !isFreeSound(cells)).map((cells) => cells[1] ?? '');
+    const files = rows
+      .filter((cells) => !isFreeSound(cells) && !isMusic(cells))
+      .map((cells) => cells[1] ?? '');
     expect(CREDITS_SHOWN.map((row) => row.file).sort()).toEqual(files.sort());
+  });
+
+  it('names there every piece of music, with its composer and licence', () => {
+    const pieces = rows.filter(isMusic);
+    expect([...MUSIC_SHOWN.titles].sort()).toEqual(
+      [...new Set(pieces.map((cells) => cells[2] ?? ''))].sort(),
+    );
+    expect(new Set(pieces.map((cells) => cells[5]))).toEqual(new Set(['CC BY 4.0']));
+    expect(MUSIC_SHOWN.terms).toContain('CC-BY 4.0');
   });
 
   it('names there everyone who recorded a sound in the public domain, and no one else', () => {

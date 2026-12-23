@@ -12,6 +12,9 @@
  * `shape` the seconds it takes to rise and to fall. `db` sets the layers
  * against each other, `at` delays one, and `own` is the length of a recording
  * too short for the loop, which then goes round by itself.
+ *
+ * A track of music is one layer. Its `from` and `loop` are where the piece
+ * sounds most like itself again, so that it goes round without a seam.
  */
 
 /** Under water: the top is gone and the bottom is not boomy. */
@@ -23,6 +26,18 @@ const under = (hz) => `highpass=f=45,lowpass=f=${hz}`;
  * is the number in the address of the recording's preview.
  */
 export const SOURCES = {
+  meanwhile: buckley('Meanwhile', 'meanwhile', '2025/01/Meanwhile'),
+  solace: buckley('Solace', 'solace', '2020/05/sb_solace'),
+  petrichor: buckley('Petrichor', 'petrichor', '2019/05/sb_petrichor'),
+  permafrost: buckley('Permafrost', 'permafrost', '2022/08/Permafrost'),
+  aurora: buckley('Aurora', 'aurora', '2021/10/Aurora'),
+  computations: buckley(
+    'Computations in a Snowstorm (No Cello)',
+    'computations',
+    '2019/01/sb_computations_altmix',
+  ),
+  222893: { title: 'Wind Chimes 02.wav', by: 'Adelantemos', user: 2386532 },
+  382286: { title: 'Glass Harp.wav', by: 'BeeProductive', user: 4298084 },
   121193: { title: 'crack nut.wav', by: 'gusgus26', user: 2147722 },
   552006: { title: 'Twig being snapped (multiple takes)', by: 'ZoshP', user: 11786132 },
   148319: {
@@ -77,6 +92,34 @@ export const SOURCES = {
 };
 
 export const RECIPES = {
+  // Music: a piece for each place, one for fear, and the two layers (T175).
+  'music-drift': track('meanwhile', 30.4, 100.3),
+  'music-mangrove': track('solace', 43.1, 115.2),
+  'music-lagoon': track('petrichor', 15, 126.2),
+  'music-channel': track('permafrost', 65.4, 137.8),
+  'music-sea': track('aurora', 13.3, 111.5),
+  'music-uneasy': track('computations', 179.2, 115.4),
+  // Both are in D: A, B, D, E and F sharp, without the glass's G.
+  'layer-chime': {
+    ...track(222893, 14.4, 53.9),
+    stereo: false,
+    layers: [{ id: 222893, from: 11.4, af: 'highpass=f=200,lowpass=f=2600', db: 0 }],
+    cross: 3,
+  },
+  'layer-shimmer': {
+    ...track(382286, 29, 62.2),
+    stereo: false,
+    layers: [
+      {
+        id: 382286,
+        from: 26,
+        af: 'highpass=f=350,bandreject=f=805:width_type=h:w=90,bandreject=f=805:width_type=h:w=90,aecho=0.7:0.6:340|710:0.35|0.25',
+        db: 0,
+      },
+    ],
+    cross: 3,
+  },
+
   // Beds, one for each place.
   'drift-bed': {
     stereo: true,
@@ -336,6 +379,24 @@ export const RECIPES = {
     { id: 842183, from: 0.12, for: 0.42, af: 'highpass=f=200,lowpass=f=4200', shape: [0.03, 0.15] },
   ]),
 };
+
+/** A piece by Scott Buckley (CC BY 4.0), whose page asks for this very credit. */
+function buckley(title, page, file) {
+  const site = 'www.scottbuckley.com.au/library';
+  return {
+    title,
+    by: 'Scott Buckley',
+    page: `${site}/${page}`,
+    url: `https://${site}/wp-content/uploads/${file}.mp3`,
+    licence: 'CC BY 4.0',
+  };
+}
+
+function track(id, from, loop) {
+  const cross = 6;
+  const layers = [{ id, from: from - cross, af: 'anull', db: 0 }];
+  return { stereo: true, music: true, loop, cross, level: -20, layers };
+}
 
 function once(level, layers) {
   return { level, layers };

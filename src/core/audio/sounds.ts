@@ -8,6 +8,10 @@
 export const MUSIC_NAMES = [
   'music.drift',
   'music.mangrove',
+  'music.lagoon',
+  /** The channel, and on into the shadow. */
+  'music.channel',
+  'music.sea',
   'music.uneasy',
   /** Joins while social: a slow chime pattern. */
   'layer.chime',

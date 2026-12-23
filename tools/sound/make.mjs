@@ -5,7 +5,8 @@
  *   npm run sound -- bell walk    make these
  *   npm run sound -- credits      print the rows of CREDITS.md
  *
- * The recordings are fetched from Freesound once and kept in `node_modules/`.
+ * The recordings and the pieces of music are fetched once and kept in
+ * `node_modules/`.
  * Needs ffmpeg.
  */
 import { spawnSync } from 'node:child_process';
@@ -36,8 +37,9 @@ async function recording(id) {
   const path = join(kept, `${id}.mp3`);
   if (existsSync(path)) return path;
   mkdirSync(kept, { recursive: true });
+  const { url, user } = SOURCES[id];
   const folder = Math.floor(id / 1000);
-  const from = `https://cdn.freesound.org/previews/${folder}/${id}_${SOURCES[id].user}-hq.mp3`;
+  const from = url ?? `https://cdn.freesound.org/previews/${folder}/${id}_${user}-hq.mp3`;
   const response = await fetch(from);
   if (!response.ok) throw new Error(`${from}: ${response.status}`);
   writeFileSync(path, Buffer.from(await response.arrayBuffer()));
@@ -88,8 +90,18 @@ async function make(name, work) {
   if (!Number.isFinite(gain)) throw new Error(`${name}: nothing is heard in it`);
   const level = `volume=${gain.toFixed(2)}dB,alimiter=limit=${(10 ** (PEAK / 20)).toFixed(3)}:level=false:latency=1`;
   const file = join(out, name);
-  ffmpeg('-i', mixed, '-af', level, '-c:a', 'libvorbis', '-q:a', '3', `${file}.ogg`);
-  const rate = recipe.stereo ? '112k' : '72k';
+  ffmpeg(
+    '-i',
+    mixed,
+    '-af',
+    level,
+    '-c:a',
+    'libvorbis',
+    '-q:a',
+    recipe.music ? '1.5' : '3',
+    `${file}.ogg`,
+  );
+  const rate = recipe.music ? '96k' : recipe.stereo ? '112k' : '72k';
   ffmpeg('-i', mixed, '-af', level, '-c:a', 'aac', '-b:a', rate, `${file}.m4a`);
   console.log(`${name}  ${gain.toFixed(1)} dB`);
 }
@@ -98,9 +110,12 @@ function credits() {
   for (const [name, { layers, loop }] of Object.entries(RECIPES)) {
     const ids = [...new Set(layers.map(({ id }) => id))];
     const all = (of) => ids.map(of).join('; ');
-    const changes = `${ids.length > 1 ? 'Mixed, cut' : 'Cut'}, filtered${loop ? ', looped' : ''}`;
+    const filtered = layers.some(({ af }) => af !== 'anull') ? ', filtered' : '';
+    const changes = `${ids.length > 1 ? 'Mixed, cut' : 'Cut'}${filtered}${loop ? ', looped' : ''}`;
+    const source = all((id) => SOURCES[id].page ?? `freesound.org/s/${id}`);
+    const licence = SOURCES[ids[0]].licence ?? 'CC0 1.0';
     console.log(
-      `| ${name}.ogg, ${name}.m4a | ${all((id) => SOURCES[id].title)} | ${all((id) => SOURCES[id].by)} | ${all((id) => `freesound.org/s/${id}`)} | CC0 1.0 | ${changes} |`,
+      `| ${name}.ogg, ${name}.m4a | ${all((id) => SOURCES[id].title)} | ${all((id) => SOURCES[id].by)} | ${source} | ${licence} | ${changes} |`,
     );
   }
 }

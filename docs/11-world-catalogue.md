@@ -230,7 +230,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 | `bird.beak` | 1.3 BL | The tip of a dark dagger-shaped beak, seen for a fifth of a second in the middle of a splash |
 | `bird.splash` | 2.5 BL | A burst of pale ripples and a few bright droplets |
 
-The toes alone are almost three times the length of the shrimp. The proposed bird is a snowy egret, which has black legs and yellow feet (to check that it lives along this coast).
+The toes alone are almost three times the length of the shrimp. The bird is a snowy egret, which has black legs and yellow feet. It nests in lagoons of this coast (MELLINK2008).
 
 ## Chapter 2. Lagoon
 
@@ -310,7 +310,7 @@ Beats: arrive by day, burrow, rest until dusk. At dusk the shoal comes out: graz
 **Hunting fish** `creature.huntingFish`. 4.5 BL long.
 - Look: from above, a long narrow spindle, dark olive-grey on the back, a pointed head, two side fins held out a little, a forked tail. A thin dark line runs the length of each side. In mid-water, with its shadow on the sand half a BL away.
 - Does: see doc 10. Its tail beats slowly on patrol, fast in the pause before a charge.
-- Proposed species for the drawing: a snook (to check which kind lives on this coast).
+- Species for the drawing: a snook. The black snook, *Centropomus nigrescens*, lives on this coast, from Baja California to Peru, and enters mangroves and lagoons (FISHBASESNOOK).
 
 **Sea star** `creature.seaStar`, *added*. 1.5 BL. A fat five-armed star, tan with a net of raised orange-brown knobs, on the sand in zone H. Moves too slowly to see. 
 

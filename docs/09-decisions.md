@@ -128,6 +128,10 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
+| 100 | T260: `card.grooming` and `fact.grooming` say "far less" under an anaesthetic. The abstract of the 2008 paper says "inhibited", not by how much. "Less" in place of "far less". The spoken line is then recorded again | As it was |
+| 101 | T260: `card.balance` names common prawns beside crayfish, with LOVELL2007 in place of KREIDL1893, known at second hand only | As it was |
+| 102 | T260: `card.whereMangrove` says since when: the 1970s | As it was |
+| 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
 
 ### Answered
 

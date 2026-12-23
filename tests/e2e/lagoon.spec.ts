@@ -232,13 +232,21 @@ test.describe('burrowing and resting', () => {
         window.__lvdc?.player()?.tucked === true &&
         window.__lvdc?.feelings()?.conditions.includes('burrowed'),
     );
-    // Dug in by day: the card of the right sand (T166). The first card found names the carnet's key (T167).
-    await page.waitForFunction(() => window.__lvdc?.progress()?.line === 'card.rightSand', null, {
-      timeout: 30_000,
-    });
-    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
-    expect(progress?.cards).toEqual(['rightSand']);
-    expect(progress?.lineText).toBe('A new page in the carnet: The right sand. J to open.');
+    // The first card found says which key opens the carnet, and only the first (T167).
+    const line = (id: string) =>
+      page
+        .waitForFunction(
+          (want) => {
+            const now = window.__lvdc?.progress();
+            return now?.line === want ? now.lineText : null;
+          },
+          id,
+          { timeout: 40_000 },
+        )
+        .then((text) => text.jsonValue());
+    expect(await line('card.whereMangrove')).toMatch(/^A new page in the carnet: .+ J to open\.$/);
+    // Dug in by day: the card of the right sand (T166).
+    expect(await line('card.rightSand')).toBe('A new page: The right sand');
     await page.keyboard.up('ShiftLeft');
     await page.waitForFunction(() => window.__lvdc?.player()?.activity === 'free');
     expect((await player(page))?.tucked).toBe(false);

@@ -1403,6 +1403,12 @@ export const SOUND = {
   crossfade: 2.5,
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */
   loopEase: 0.15,
+  /**
+   * The trawler's engine (doc 05, "Ambience"): its share of its loudest far
+   * off in the lagoon, at the net's cue and with the hull overhead, and the
+   * seconds it takes to grow and to fade.
+   */
+  engine: { far: 0.3, cue: 0.5, near: 1, ease: 4 },
   /** The small sounds heard often stray a little each time, in speed and level, so that none sounds stamped (T171). */
   vary: {
     tailFlip: { pitch: 0.06, level: 0.12 },

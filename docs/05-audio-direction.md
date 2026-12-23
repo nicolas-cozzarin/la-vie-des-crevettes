@@ -39,14 +39,16 @@ One bed per area, looping, always on under the music.
 | Mangrove | Close water, muffled birds and insects from above the surface, drips |
 | Lagoon | Light surf far off, and the crackle of snapping shrimp, which is the real sound of warm shallow seas |
 | Channel | Moving water, a low rush |
-| The shadow | The channel, plus a diesel throb that grows and fades |
+| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it |
 | Open sea | Wide, very low, almost silent |
 | The tank (the other life) | A pump's steady hum, the hiss of air, bubbles breaking. Made by code (T158) |
 | The bag | Water heard through plastic, sloshing as the bag sways. Made by code (T158) |
 | The pond | The paddle wheels' churn heard through the water, beating as their paddles hit it, and a pump's hum under it. Made by code (T158) |
 | The pond, draining | The rush of water through the gate and its deep roar, laid over the pond's bed and growing with the pull. Made by code (T158) |
 
-Rain on the surface and a far-off storm are occasional layers.
+Rain on the surface lies over a place's bed as hard as it falls. So does an engine far off, once a life, in the lagoon. A far-off storm is not built.
+
+Every wild sound is cut from recordings by people, in the public domain. `npm run sound` makes the files from `tools/sound/recipes.mjs`, which says for each file which recording, from which second, through which filters and how loud. Change a line there and run it again.
 
 The other life has no music, not even the uneasy track (doc 18, level 4). Its beds are made by code in `src/core/audio/farmBeds.ts`, as the heartbeat is, so they need no file and no credit; a file can take a bed's place later. At the white that ends it nothing is heard. The title is quiet.
 
@@ -64,15 +66,17 @@ All small and soft.
 | Sense, hold | A soft, glassy wash while held |
 | Greeting | Two light taps |
 | Hiding under cover | A rustle |
-| Burrowing | Sand hiss |
+| Burrowing | Sand hiss, while digging in or out |
 | Molting | A soft crack, then a long breath-like release |
 | Discovery, challenge done | A single low bell |
 | Achievement | Two low bells |
 | Threat cue | A low swell. Not a sting |
+| Bird stepping in | One soft, heavy step in the water |
 | Bird strike | A splash, muffled |
 | Fish charge | A fast rush passing |
 | Cornered | Sound drops out, then returns slowly |
 | Relief | A falling, settling tone |
+| The long call in the deep | One low call, far away, never explained (doc 11, `thing.longSound`) |
 | Heartbeat | Two soft low thumps on each beat, heard only while the heart beats fast: wary, afraid, or racing after a fright. Made by code, not a file (doc 18, `pulse`; T128) |
 | Menus | Paper, soft taps |
 

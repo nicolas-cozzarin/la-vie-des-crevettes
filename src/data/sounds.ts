@@ -12,7 +12,36 @@ import type { PlaceId } from '../core/world/kinds';
  * time. A name with no file here is made by code (`MADE_SOUNDS`) or is silent
  * on purpose (`SILENT`).
  */
-export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>> = {};
+export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>> = {
+  'amb.drift': 'drift-bed',
+  'amb.mangrove': 'mangrove-bed',
+  'amb.lagoon': 'lagoon-bed',
+  'amb.channel': 'channel-bed',
+  'amb.sea': 'sea-bed',
+  'amb.rain': 'rain',
+  'amb.engine': 'engine',
+  walk: 'walk',
+  swim: 'swim',
+  graze: 'graze',
+  sense: 'sense',
+  burrow: 'burrow',
+  tailFlip: ['tail-1', 'tail-2'],
+  warmNote: 'warm-note',
+  greeting: 'greeting',
+  rustle: ['rustle-1', 'rustle-2', 'rustle-3'],
+  moltCrack: 'molt-crack',
+  moltRelease: 'molt-release',
+  bell: 'bell',
+  threatCue: 'threat-cue',
+  splash: 'splash',
+  rush: 'rush',
+  relief: 'relief',
+  startle: 'startle',
+  step: 'step',
+  longSound: 'long-sound',
+  menuTap: 'menu-tap',
+  menuPage: 'menu-page',
+};
 
 /**
  * Sounds made by code instead of a file: the samples at a sample rate. Made
@@ -36,26 +65,6 @@ export const SILENT: Partial<Record<SoundName, string>> = {
   'music.uneasy': 'the music (doc 08)',
   'layer.chime': 'the music (doc 08)',
   'layer.shimmer': 'the music (doc 08)',
-  'amb.drift': "the wild life's sounds (doc 08)",
-  'amb.mangrove': "the wild life's sounds (doc 08)",
-  walk: "the wild life's sounds (doc 08)",
-  swim: "the wild life's sounds (doc 08)",
-  graze: "the wild life's sounds (doc 08)",
-  sense: "the wild life's sounds (doc 08)",
-  tailFlip: "the wild life's sounds (doc 08)",
-  warmNote: "the wild life's sounds (doc 08)",
-  greeting: "the wild life's sounds (doc 08)",
-  rustle: "the wild life's sounds (doc 08)",
-  moltCrack: "the wild life's sounds (doc 08)",
-  moltRelease: "the wild life's sounds (doc 08)",
-  bell: "the wild life's sounds (doc 08)",
-  threatCue: "the wild life's sounds (doc 08)",
-  splash: "the wild life's sounds (doc 08)",
-  rush: "the wild life's sounds (doc 08)",
-  relief: "the wild life's sounds (doc 08)",
-  startle: "the wild life's sounds (doc 08)",
-  menuTap: "the wild life's sounds (doc 08)",
-  menuPage: "the wild life's sounds (doc 08)",
 };
 
 /** The files of a name, none when it has none. */
@@ -71,10 +80,11 @@ export const AREA_SOUND: Record<
 > = {
   drift: { music: 'music.drift', ambience: 'amb.drift' },
   mangrove: { music: 'music.mangrove', ambience: 'amb.mangrove' },
-  lagoon: { music: null, ambience: null },
-  channel: { music: null, ambience: null },
-  shadow: { music: null, ambience: null },
-  openSea: { music: null, ambience: null },
+  lagoon: { music: null, ambience: 'amb.lagoon' },
+  channel: { music: null, ambience: 'amb.channel' },
+  // The channel's water, with the engine over it when the net comes.
+  shadow: { music: null, ambience: 'amb.channel' },
+  openSea: { music: null, ambience: 'amb.sea' },
   // The other life has no music (doc 18, level 4); its beds are made by code (T158).
   tank: { music: null, ambience: 'amb.tank' },
   bag: { music: null, ambience: 'amb.bag' },

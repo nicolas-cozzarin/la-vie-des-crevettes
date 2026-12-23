@@ -91,7 +91,7 @@ test.describe('the sound', () => {
     expect(errors).toEqual([]);
   });
 
-  test('going under cover and a tail flip ask for their sounds, with no file and no error', async ({
+  test('going under cover and a tail flip ask for their sounds, over the mangrove, with no error', async ({
     page,
   }) => {
     const errors = watchErrors(page);
@@ -104,7 +104,7 @@ test.describe('the sound', () => {
     await page.waitForFunction(() => window.__lvdc?.audio()?.heard.includes('tailFlip'));
     // A key was pressed, so the browser lets sound play.
     expect((await audio(page)).started).toBe(true);
-    expect((await audio(page)).music).toBeNull();
+    await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.mangrove');
     expect(errors).toEqual([]);
   });
 

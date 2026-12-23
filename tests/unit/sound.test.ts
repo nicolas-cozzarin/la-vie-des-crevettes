@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { CaptionLine } from '../../src/core/audio/captions';
-import { ownLoops, RELIEF, stageCue, strikeCue } from '../../src/core/audio/cues';
+import { engineLevel, ownLoops, RELIEF, stageCue, strikeCue } from '../../src/core/audio/cues';
 import { QUIET_INPUT, SoundMix, type MixInput } from '../../src/core/audio/mix';
 import { busOf } from '../../src/core/audio/sounds';
 import { SOUND } from '../../src/data/tuning';
@@ -146,7 +146,7 @@ describe('the music follows the shrimp', () => {
 describe('what is heard, and what is captioned', () => {
   it('the bird: a low swell and its shadow, then it steps in, then a splash, then the water settles', () => {
     expect(stageCue('bird', 'cue')).toEqual({ sound: 'threatCue', caption: 'caption.shadow' });
-    expect(stageCue('bird', 'presence')).toEqual({ sound: null, caption: 'caption.step' });
+    expect(stageCue('bird', 'presence')).toEqual({ sound: 'step', caption: 'caption.step' });
     expect(stageCue('bird', 'chase')).toBeNull();
     expect(strikeCue('bird')).toEqual({ sound: 'splash', caption: 'caption.strike' });
     expect(RELIEF).toEqual({ sound: 'relief', caption: 'caption.relief' });
@@ -182,6 +182,7 @@ describe('what is heard, and what is captioned', () => {
       swim: 0,
       graze: 0,
       sense: 0,
+      burrow: 0,
     });
     expect(ownLoops({ mode: 'swim', speed: walk * 2, activity: 'free' }, walk).swim).toBe(1);
     expect(ownLoops({ mode: 'walk', speed: 10, activity: 'grazing' }, walk)).toMatchObject({
@@ -194,7 +195,22 @@ describe('what is heard, and what is captioned', () => {
       swim: 0,
       graze: 0,
       sense: 0,
+      burrow: 0,
     });
+    // The sand hisses while it digs, not while it lies dug in.
+    const dig = (depth: number) =>
+      ownLoops({ mode: 'rest', speed: 0, activity: 'burrowing', depth }, walk).burrow;
+    expect([dig(0), dig(0.5), dig(1)]).toEqual([0, 1, 0]);
+  });
+
+  it('the engine grows from the cue to the hull overhead, and goes with the net', () => {
+    const at = (stage: Parameters<typeof engineLevel>[1]) =>
+      engineLevel('net', stage, SOUND.engine) as number;
+    expect(at('cue')).toBeLessThan(at('presence'));
+    expect(at('chase')).toBe(at('presence'));
+    expect([at('release'), at('idle')]).toEqual([0, 0]);
+    expect(SOUND.engine.far).toBeLessThan(at('cue'));
+    expect(engineLevel('bird', 'cue', SOUND.engine)).toBeNull();
   });
 
   it('a caption holds as long as its sound, at least 2 s, and a new one takes its place', () => {

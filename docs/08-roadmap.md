@@ -24,7 +24,7 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Touch | The whole game played with a finger, on a phone held sideways and on a tablet (doc 03) | One life can be played to its end with touch only |
 | The free life | Release 1.0, below | Its checks below |
 | The pieces dropped from the plan | A note under each discovery. The carnet's key, said once. The cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (doc 18). The texts go to the author first | Each shows in play, in both languages |
-| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds; the narrator; the music; levels and credits. Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
+| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the narrator; the music; levels and credits. Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
 **Release 1.0, the free life.** Rules in doc 02, "Free life".
 

@@ -25,3 +25,40 @@ export const CREDITS_SHOWN: readonly CreditRow[] = [
     licence: 'SIL Open Font License 1.1',
   },
 ];
+
+/**
+ * Who made the recordings the sounds are cut from, named in one line on the
+ * About page. All are on Freesound and in the public domain (CC0 1.0), so
+ * nothing obliges the game to; it thanks them. `CREDITS.md` has each file.
+ */
+export const RECORDISTS: readonly string[] = [
+  'AardsReal',
+  'acs272',
+  'be-steele',
+  'c64cosmin',
+  'cera.stes',
+  'craigsmith',
+  'darren154',
+  'denkmal',
+  'DrFahrts',
+  'eliasheuninck',
+  'Emerare',
+  'felix.blume',
+  'foochie_foochie',
+  'gusgus26',
+  'hollandm',
+  'itinerantmonk108',
+  'Joao_Janz',
+  'KaleidacousticsAudio',
+  'Kastenfrosch',
+  'Kinoton',
+  'muse88',
+  'NapierFreesound',
+  'Osiruswaltz',
+  'Rimych',
+  'spectral9',
+  'stuniverso',
+  'Wagna',
+  'xkeril',
+  'ZoshP',
+];

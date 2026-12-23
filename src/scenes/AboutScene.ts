@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { COLORS, FONTS, GAME_WIDTH, TINTS } from '../config';
-import { CREDITS_SHOWN } from '../data/credits';
+import { CREDITS_SHOWN, RECORDISTS } from '../data/credits';
 import { CARDS, SOURCES } from '../data/journal';
 import { t } from '../i18n';
 import { Button } from '../ui/Button';
@@ -14,6 +14,8 @@ const LINE_GAP = 40;
 const LIST_TOP = 300;
 const LIST_BOTTOM = 925;
 const HEADING_GAP = 52;
+/** The lines the names of those who recorded the sounds take, together. */
+const RECORDISTS_LINES = 3;
 
 /**
  * About, from the title (doc 07, "About page"): a personal project, the
@@ -47,7 +49,7 @@ export class AboutScene extends Phaser.Scene {
     const sources = Object.entries(SOURCES).filter(([key]) => cited.has(key));
     // The lines close up as the lists grow, so that both fit above Back (T124).
     const headings = CREDITS_SHOWN.length > 0 ? 2 : 1;
-    const lines = sources.length + CREDITS_SHOWN.length;
+    const lines = sources.length + CREDITS_SHOWN.length + RECORDISTS_LINES;
     const room = LIST_BOTTOM - LIST_TOP - headings * HEADING_GAP - 24;
     const gap = Math.min(LINE_GAP, room / Math.max(1, lines));
     const size = Math.min(24, Math.round(gap * 0.62));
@@ -75,6 +77,13 @@ export class AboutScene extends Phaser.Scene {
       for (const credit of CREDITS_SHOWN) {
         line(`${credit.title}, ${credit.author}. ${credit.licence}`);
       }
+      this.add
+        .text(LIST_X, y - gap / 2, `Freesound: ${RECORDISTS.join(', ')}. CC0 1.0`, {
+          ...textStyle(size, COLORS.ink),
+          wordWrap: { width: PANEL.w - 200 },
+          lineSpacing: Math.max(0, gap - size * 1.3),
+        })
+        .setOrigin(0, 0);
     }
 
     const back = new Button(this, centerX, 980, 240, 50, t('controls.back'), {

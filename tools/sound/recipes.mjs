@@ -1,0 +1,342 @@
+/**
+ * How each sound file is made from its recordings (doc 05). One entry for
+ * each file in `public/assets/audio/`. Change a number here, run
+ * `npm run sound -- <file>`, and listen.
+ *
+ * `loop`: seconds of a loop whose end runs into its start over `cross`
+ * seconds. Without it, the sound plays once. `level` is the loudness in LUFS
+ * for a loop, and the highest peak in dBFS for the others.
+ *
+ * Each layer takes a Freesound recording by its number, from `from` seconds
+ * through ffmpeg filters. One that plays once lasts `for` seconds, with
+ * `shape` the seconds it takes to rise and to fall. `db` sets the layers
+ * against each other, `at` delays one, and `own` is the length of a recording
+ * too short for the loop, which then goes round by itself.
+ */
+
+/** Under water: the top is gone and the bottom is not boomy. */
+const under = (hz) => `highpass=f=45,lowpass=f=${hz}`;
+
+/**
+ * The recordings the sounds are made from, all from Freesound and all in the
+ * public domain (CC0 1.0), checked on each one's own page on 2026-12-22. `user`
+ * is the number in the address of the recording's preview.
+ */
+export const SOURCES = {
+  121193: { title: 'crack nut.wav', by: 'gusgus26', user: 2147722 },
+  552006: { title: 'Twig being snapped (multiple takes)', by: 'ZoshP', user: 11786132 },
+  148319: {
+    title: 'Hydrophone under North Saskatchewan River, Edmonton',
+    by: 'darren154',
+    user: 1305800,
+  },
+  170672: { title: 'Singing bowl, low and quiet', by: 'eliasheuninck', user: 1407 },
+  194712: { title: 'tadpole munching on hydrophone', by: 'acs272', user: 1168680 },
+  256251: { title: 'Wine Glass Sustained Note F#6', by: 'spectral9', user: 2511199 },
+  322990: { title: 'Glass Aquaphone Drone 2', by: 'be-steele', user: 589889 },
+  326304: { title: 'sandfall5.wav', by: 'Wagna', user: 3271346 },
+  328307: {
+    title:
+      "Aquatic sound of the mangrove from the boat close to Punta Allen in the Sian Ka'an Biosphere Reserve",
+    by: 'felix.blume',
+    user: 1661766,
+  },
+  331047: { title: 'Kalimba (C-note)', by: 'foochie_foochie', user: 2603667 },
+  393819: { title: 'Underwater Ambience', by: 'Kinoton', user: 2247456 },
+  447731: { title: 'HAND-LEAF-CRUNCH.WAV', by: 'Emerare', user: 6166553 },
+  486271: { title: 'R30-25-Strange Rain into Water.wav', by: 'craigsmith', user: 2524442 },
+  490339: { title: 'OCEAN_FAR.aif', by: 'muse88', user: 371140 },
+  521950: { title: 'Water Impact', by: 'Kastenfrosch', user: 311243 },
+  530167: {
+    title: 'Underwater Beneath Waterfall or Rain (Loopable).wav',
+    by: 'Osiruswaltz',
+    user: 4574070,
+  },
+  539808: { title: 'Sea light surf_distant.wav', by: 'denkmal', user: 2396346 },
+  551921: { title: 'Tiny_Soft_Lay_Down_Wood_Table_12.wav', by: 'Joao_Janz', user: 9961300 },
+  558764: { title: 'Fishing trawler engine.wav', by: 'itinerantmonk108', user: 2397507 },
+  616335: { title: 'Singing Bowl - Soft Stick Meditative Hit', by: 'Rimych', user: 11045601 },
+  628404: { title: 'Water dripping after the rain', by: 'xkeril', user: 13504080 },
+  630436: {
+    title: 'Underwater crackling sounds_Hydrophone.wav',
+    by: 'KaleidacousticsAudio',
+    user: 13875907,
+  },
+  635282: { title: 'soft knocks on door', by: 'DrFahrts', user: 10249017 },
+  691805: { title: 'G4 soft - kalimba', by: 'hollandm', user: 5309408 },
+  695925: { title: 'whale', by: 'cera.stes', user: 15102983 },
+  760849: { title: 'Underwater Motion', by: 'NapierFreesound', user: 15363503 },
+  761559: { title: 'crab walking', by: 'stuniverso', user: 16036556 },
+  828623: { title: 'bug legs tapping', by: 'c64cosmin', user: 7834773 },
+  842183: { title: 'Page Turn Free', by: 'AardsReal', user: 13307919 },
+  868855: {
+    title: 'Mangrove Ambience at the Old Port - Cayenne, French Guiana',
+    by: 'felix.blume',
+    user: 1661766,
+  },
+};
+
+export const RECIPES = {
+  // Beds, one for each place.
+  'drift-bed': {
+    stereo: true,
+    loop: 60,
+    cross: 4,
+    level: -20,
+    layers: [
+      // The recording is nearly all below hearing: lift what is above it.
+      { id: 393819, from: 20, af: 'highpass=f=60,highpass=f=60,lowpass=f=700', db: 24 },
+      { id: 490339, from: 6, af: under(420), db: 0 },
+    ],
+  },
+  'mangrove-bed': {
+    stereo: true,
+    loop: 60,
+    cross: 4,
+    level: -20,
+    layers: [
+      // Recorded under a mangrove's water: the small clicks of what lives there.
+      { id: 328307, from: 30, af: 'highpass=f=80,lowpass=f=6000', db: 0 },
+      // The birds and insects above, heard through the surface.
+      { id: 868855, from: 20, af: 'highpass=f=250,lowpass=f=1100', db: 10 },
+      { id: 628404, from: 12, af: 'highpass=f=200,lowpass=f=1800', db: 9 },
+    ],
+  },
+  'lagoon-bed': {
+    stereo: true,
+    loop: 60,
+    cross: 4,
+    level: -20,
+    layers: [
+      // Snapping shrimp, the real sound of warm shallow seas.
+      { id: 630436, from: 60, af: 'highpass=f=300,lowpass=f=9000', db: 0 },
+      { id: 539808, from: 5, af: under(700), db: 4 },
+    ],
+  },
+  'channel-bed': {
+    stereo: true,
+    loop: 60,
+    cross: 4,
+    level: -20,
+    layers: [
+      // Under a river: water that moves.
+      { id: 148319, from: 60, af: 'highpass=f=70,lowpass=f=1600', db: 0 },
+      { id: 630436, from: 200, af: 'highpass=f=1200,lowpass=f=5000', db: -16 },
+    ],
+  },
+  'sea-bed': {
+    stereo: true,
+    loop: 70,
+    cross: 6,
+    level: -24,
+    layers: [
+      { id: 393819, from: 120, af: 'highpass=f=50,highpass=f=50,lowpass=f=260', db: 22 },
+      { id: 490339, from: 2, af: under(220), db: 0 },
+    ],
+  },
+  rain: {
+    stereo: true,
+    loop: 40,
+    cross: 3,
+    level: -20,
+    layers: [
+      { id: 486271, from: 8, af: 'highpass=f=150,lowpass=f=2600', db: 0 },
+      { id: 530167, from: 0, own: 13.333, af: 'highpass=f=120,lowpass=f=900', db: -12 },
+    ],
+  },
+  engine: {
+    loop: 20,
+    cross: 3,
+    level: -18,
+    layers: [{ id: 558764, from: 2, af: 'highpass=f=35,lowpass=f=320', db: 0 }],
+  },
+
+  // What the shrimp does, for as long as it does it.
+  walk: {
+    loop: 5.4,
+    cross: 0.05,
+    level: -30,
+    layers: [
+      { id: 761559, from: 0.1, own: 2.7, af: 'highpass=f=900,lowpass=f=7000', db: 0 },
+      { id: 828623, from: 5, af: 'highpass=f=500,lowpass=f=5000', db: 0 },
+    ],
+  },
+  swim: {
+    loop: 2.5,
+    cross: 0.12,
+    level: -27,
+    // A run of quick strokes, like the beat of the small legs under the tail.
+    layers: [{ id: 760849, from: 35.78, af: 'highpass=f=120,lowpass=f=1500', db: 0 }],
+  },
+  graze: {
+    loop: 3.2,
+    cross: 0.1,
+    level: -28,
+    layers: [{ id: 194712, from: 0.1, af: 'highpass=f=500,lowpass=f=5000', db: 0 }],
+  },
+  sense: {
+    loop: 20,
+    cross: 3,
+    level: -26,
+    layers: [
+      { id: 322990, from: 60, af: 'highpass=f=250,lowpass=f=2400', db: 0 },
+      {
+        id: 256251,
+        from: 1,
+        own: 10,
+        af: 'asetrate=48000*0.5,aresample=48000,lowpass=f=1500',
+        db: -14,
+      },
+    ],
+  },
+  burrow: {
+    loop: 3.4,
+    cross: 0.3,
+    level: -26,
+    layers: [{ id: 326304, from: 0.7, af: 'highpass=f=300,lowpass=f=3800', db: 0 }],
+  },
+
+  // Played once.
+  'tail-1': once(-7, [
+    {
+      id: 760849,
+      from: 10.18,
+      for: 0.5,
+      af: 'highpass=f=120,lowpass=f=1100,lowpass=f=1600',
+      shape: [0.03, 0.4],
+    },
+    { id: 552006, from: 1.8, for: 0.1, af: 'highpass=f=300,lowpass=f=3200', db: -20, at: 0.05 },
+  ]),
+  'tail-2': once(-7, [
+    {
+      id: 760849,
+      from: 16.28,
+      for: 0.5,
+      af: 'highpass=f=120,lowpass=f=1100,lowpass=f=1600',
+      shape: [0.03, 0.4],
+    },
+    { id: 552006, from: 2.72, for: 0.1, af: 'highpass=f=300,lowpass=f=3000', db: -22, at: 0.04 },
+  ]),
+  'warm-note': once(-9, [
+    { id: 331047, from: 0, for: 3.4, af: 'lowpass=f=1800', shape: [0.01, 2.2] },
+  ]),
+  greeting: once(-12, [
+    {
+      id: 635282,
+      from: 1.25,
+      for: 0.22,
+      af: 'asetrate=44100*1.7,aresample=48000,highpass=f=300,lowpass=f=2500',
+      shape: [0.004, 0.15],
+    },
+    {
+      id: 635282,
+      from: 1.25,
+      for: 0.22,
+      af: 'asetrate=44100*1.9,aresample=48000,highpass=f=300,lowpass=f=2500',
+      db: -3,
+      at: 0.17,
+      shape: [0.004, 0.15],
+    },
+  ]),
+  'rustle-1': once(-12, [
+    { id: 447731, from: 2.9, for: 0.7, af: 'highpass=f=250,lowpass=f=1900', shape: [0.08, 0.4] },
+  ]),
+  'rustle-2': once(-12, [
+    { id: 447731, from: 3.9, for: 0.7, af: 'highpass=f=250,lowpass=f=1700', shape: [0.08, 0.4] },
+  ]),
+  'rustle-3': once(-12, [
+    { id: 447731, from: 5, for: 0.7, af: 'highpass=f=250,lowpass=f=1800', shape: [0.08, 0.4] },
+  ]),
+  'molt-crack': once(-9, [
+    {
+      id: 121193,
+      from: 0.62,
+      for: 0.36,
+      af: 'asetrate=44100*0.6,aresample=48000,highpass=f=150,lowpass=f=2600',
+      shape: [0.005, 0.25],
+    },
+  ]),
+  'molt-release': once(-12, [
+    // One slow breath of a far wave.
+    { id: 539808, from: 20, for: 3.8, af: 'highpass=f=180,lowpass=f=1100', shape: [1.2, 2.4] },
+  ]),
+  bell: once(-10, [
+    { id: 170672, from: 0, for: 5, af: 'highpass=f=80,lowpass=f=1600', shape: [0.004, 4] },
+  ]),
+  'threat-cue': once(-9, [
+    {
+      id: 616335,
+      from: 1,
+      for: 4,
+      af: 'asetrate=48000*0.5,aresample=48000,lowpass=f=240',
+      shape: [1.8, 2],
+    },
+  ]),
+  splash: once(-6, [
+    { id: 521950, from: 0, for: 2, af: 'highpass=f=50,lowpass=f=750', shape: [0.005, 1.4] },
+  ]),
+  rush: once(-7, [
+    {
+      id: 760849,
+      from: 43.5,
+      for: 1.6,
+      af: 'asetrate=48000*0.72,aresample=48000,highpass=f=60,lowpass=f=900',
+      shape: [0.2, 0.9],
+    },
+  ]),
+  relief: once(-14, [
+    {
+      id: 691805,
+      from: 0,
+      for: 2.4,
+      af: 'asetrate=44100*0.667,aresample=48000,lowpass=f=1400',
+      shape: [0.01, 1.8],
+    },
+    {
+      id: 691805,
+      from: 0,
+      for: 2.4,
+      af: 'asetrate=44100*0.5,aresample=48000,lowpass=f=1200',
+      at: 0.55,
+      db: 1,
+      shape: [0.01, 2.2],
+    },
+  ]),
+  startle: once(-9, [
+    {
+      id: 760849,
+      from: 11.42,
+      for: 0.3,
+      af: 'asetrate=48000*1.3,aresample=48000,highpass=f=200,lowpass=f=2200',
+      shape: [0.01, 0.2],
+    },
+  ]),
+  step: once(-8, [
+    {
+      id: 521950,
+      from: 0.05,
+      for: 0.8,
+      af: 'asetrate=44100*0.7,aresample=48000,highpass=f=40,lowpass=f=380',
+      shape: [0.02, 0.7],
+    },
+  ]),
+  'long-sound': once(-12, [
+    {
+      id: 695925,
+      from: 1,
+      for: 9,
+      af: 'asetrate=44100*0.45,aresample=48000,highpass=f=40,lowpass=f=420,aecho=0.7:0.6:380|760:0.35|0.2',
+      shape: [2.2, 5.5],
+    },
+  ]),
+  'menu-tap': once(-16, [
+    { id: 551921, from: 0.34, for: 0.16, af: 'highpass=f=150,lowpass=f=1500', shape: [0.004, 0.1] },
+  ]),
+  'menu-page': once(-16, [
+    { id: 842183, from: 0.12, for: 0.42, af: 'highpass=f=200,lowpass=f=4200', shape: [0.03, 0.15] },
+  ]),
+};
+
+function once(level, layers) {
+  return { level, layers };
+}

@@ -10,9 +10,9 @@ import { textStyle } from '../ui/text';
 const PANEL = { x: 90, y: 34, w: 1740, h: 1012 };
 const LIST_X = 170;
 /** The sources stand in two columns this far apart, so that each can be read (T174). */
-const COLUMN = 800;
+const COLUMN = 760;
 const COLUMNS = 2;
-const LIST_WIDTH = COLUMNS * COLUMN - 40;
+const LIST_WIDTH = 1580;
 const LINE_GAP = 34;
 /** Where the lists start, and the lowest a line may sit, above the Back button. */
 const LIST_TOP = 218;
@@ -74,7 +74,12 @@ export class AboutScene extends Phaser.Scene {
     heading('about.sources', LIST_TOP);
     sources.forEach(([key], n) => {
       const x = LIST_X + Math.floor(n / perColumn) * COLUMN;
-      line(t(`source.${key}`), x, LIST_TOP + HEADING_GAP + (n % perColumn) * gap, COLUMN - 40);
+      line(
+        t(`source.${key}`),
+        x,
+        LIST_TOP + HEADING_GAP + (n % perColumn) * gap,
+        LIST_X + LIST_WIDTH - x,
+      );
     });
 
     let y = LIST_TOP + HEADING_GAP + perColumn * gap + GROUP_GAP;

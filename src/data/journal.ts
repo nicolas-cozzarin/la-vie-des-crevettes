@@ -12,11 +12,11 @@ export type Standing = 'read' | 'secondHand' | 'title' | 'memory';
 
 export const SOURCES: Readonly<Record<string, Standing>> = {
   LSE2021: 'read',
-  BARR2008: 'secondHand',
+  BARR2008: 'read',
   RP2023: 'read',
   FAO: 'read',
   UK2022: 'read',
-  FOSSAT2014: 'secondHand',
+  FOSSAT2014: 'read',
   ELWOOD2009: 'read',
   ARNOTT1998: 'read',
   MAGEE2013: 'read',
@@ -38,7 +38,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   WANNAMAKER2000: 'read',
   STICKLE1989: 'read',
   LEVINE1980: 'read',
-  CRAWFORD1992: 'secondHand',
+  CRAWFORD1992: 'read',
   GAMBERONI2026: 'read',
   FOX2001: 'read',
   HUNER1991: 'read',
@@ -48,8 +48,8 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   NICOL1982: 'read',
   SANTOS2013: 'read',
   CHAPMAN2013: 'read',
-  // Those of the notes under discoveries (T165). The copepods' paper is known by a report of it.
-  KIORBOE2010: 'secondHand',
+  // Those of the notes under discoveries (T165).
+  KIORBOE2010: 'read',
   WHOICOPEPOD: 'read',
   NHMJELLYFISH: 'read',
   MURAI2006: 'read',
@@ -131,12 +131,11 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'frightsEased' }, atLeast: 1 },
     sources: ['LSE2021', 'ELWOOD2009', 'MAGEE2013'],
   },
-  // The paper itself could not be opened: two reports of it were read (D48).
+  // The abstract is read (T260). The hour is from the CNRS press release, not from the abstract.
   {
     id: 'wary',
     when: { count: { stat: 'waryLeft' }, atLeast: 1 },
     sources: ['FOSSAT2014'],
-    byAuthor: true,
   },
   // Two seen to answer the same alarm differently (doc 18, `notAllSame`; T166). The paper is read.
   {
@@ -173,13 +172,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['ARNOTT1998'],
   },
   // The sting's first two steps, each in the animal it was seen in (D46, T127): an
-  // anemone shrimp stung, and the 2008 study as a 2024 paper by the same group tells it (D48).
+  // anemone shrimp stung, and a prawn with an irritant on one antenna. The abstracts are read (T260);
+  // the jerk back is from a summary of CRAWFORD1992.
   // It unlocks when the player first rubs an antenna after a sting, not on any grooming.
   {
     id: 'grooming',
     when: { count: { stat: 'stingRubs' }, atLeast: 1 },
     sources: ['LEVINE1980', 'CRAWFORD1992', 'BARR2008', 'BARR2024'],
-    byAuthor: true,
   },
   { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
   // The sand is read, and the grains replaced at each molt in crawfish (HUNER1991); Kreidl at second hand (D48).

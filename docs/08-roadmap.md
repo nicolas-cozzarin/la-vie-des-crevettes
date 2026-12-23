@@ -13,7 +13,7 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built. "Another pond" (D51), built |
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
 | Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
-| 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
+| 1.0 Free life | Every place open, the next generation | Built (T163). Left: the check of speed below |
 | Later | Painted art, a gamepad, more languages, the long coast (doc 17), a page for teachers | |
 
 ## Next
@@ -26,7 +26,7 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Another pond | D51, built (T210 to T212): the farm's pond lived again, one of four things changed after each night. The author accepted its lines and facts on 2026-12-23. Left: its lines are recorded | Someone who has played the farm can say what each change did for the shrimp |
 | Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177, T178; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
-**Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
+**Left of release 1.0.** Every "to check" in doc 07 is confirmed (T260); four small changes of wording wait for the author (doc 09, open 100 to 103). Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 
 **Planned, and not in the list above.** `stillSense` and `giveWay` of doc 18, the second without a source.
 

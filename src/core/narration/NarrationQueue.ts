@@ -42,6 +42,8 @@ interface Showing {
 }
 
 export class NarrationQueue {
+  /** While true, no line that yields begins, so that one soon to come finds nothing in its way. */
+  holdYielding = false;
   private readonly waiting: string[] = [];
   private showing: Showing | null = null;
   /** Seconds since the last line began. */
@@ -126,8 +128,11 @@ export class NarrationQueue {
 
   private next(): void {
     if (this.showing) return;
-    const key = this.waiting.shift();
-    if (key !== undefined) this.begin(key);
+    // The lines that yield are always behind the others.
+    const key = this.waiting[0];
+    if (key === undefined || (this.holdYielding && this.lines[key]?.yields === true)) return;
+    this.waiting.shift();
+    this.begin(key);
   }
 
   private begin(key: string): void {

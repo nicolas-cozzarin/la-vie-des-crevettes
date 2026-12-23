@@ -80,6 +80,11 @@ export class Narrator {
     return this.say(`fact.${card}`);
   }
 
+  /** While held, no card's fact begins: a line of the story is soon to come. */
+  holdFacts(held: boolean): void {
+    this.queue.holdYielding = held;
+  }
+
   /** The key of the line on screen, or null. */
   get showing(): string | null {
     return this.queue.current?.key ?? null;

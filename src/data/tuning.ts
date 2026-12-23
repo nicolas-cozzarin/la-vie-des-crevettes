@@ -1508,7 +1508,13 @@ export const SOUND = {
  * once a life has ended in spawning; true since every part is built (T158).
  * `?explore=tank`, `bag` or `pond` open a part alone.
  *
- * The tank (T152): `length` seconds, then the bag. A round white room
+ * `aims` (D50, T190): how the tag of an aim comes, is struck through and goes,
+ * as `Aims` takes it, and the longest each aim lasts, in seconds. `settle`:
+ * seconds after a part has opened before its first aim is asked. `breath`: the
+ * next aim waits until the narrator is quiet, but no longer than this.
+ *
+ * The tank (T152, T191): its clock waits at `drawdown.start` until its two
+ * aims are over, then runs to `length`, and the bag comes. A round white room
  * `radius` pixels across from its middle, smaller than a real tank of 4 m so
  * that the wall comes within seconds whichever way the postlarva swims (doc
  * 18). The postlarva swims at the Drift's last shape's size, `swim` as
@@ -1516,15 +1522,15 @@ export const SOUND = {
  *
  * In the tank (T153): `crowd`, the others of one age, as `Crowd` takes
  * them, about one in every 3 BL by 3 BL; `motes`, clouds of microalgae as
- * the Drift's, `clouds` of them; `drain`, the drain's radius in pixels at
- * the middle; `drawdown`, as `Drawdown` takes it: the drain opens 25 s
- * before the end, the water at last faster than the postlarva swims.
+ * the Drift's, `clouds` of them, and `fed`, how many eaten fill the first aim;
+ * `drain`, the drain's radius in pixels at the middle; `drawdown`, as
+ * `Drawdown` takes it: the water at last faster than the postlarva swims.
  *
  * The bag (T154): `length` seconds, `radius` pixels (3 BL across), and
  * `zoom`, how much nearer the view is than in the tank, so the bag fills
  * it. The rest as `Bag` takes it: `cold`, the share of speed and turning
- * left (doc 18, `cold`); set floating at `float` s, open at `open` s, by
- * which time the pond's warmth has brought the speed back to `warm`; the
+ * left (doc 18, `cold`); set floating at `float` s, warm enough to say so at `felt` s
+ * (T191), open at `open` s, by which time the pond's warmth has brought the speed back to `warm`; the
  * water pours out at `pour` px/s at the last; the sway while carried; the
  * plastic's dimming. `crowd`: the others pressed close, as `Crowd` takes
  * them, slow in the cold.
@@ -1538,8 +1544,28 @@ export const SOUND = {
  */
 export const FARM = {
   open: true,
+  aims: {
+    come: 0.6,
+    stroke: 0.5,
+    stay: 1.4,
+    go: 0.8,
+    settle: 4,
+    breath: 12,
+    longest: {
+      eat: 30,
+      edge: 36,
+      warm: 60,
+      hide: 34,
+      greet: 30,
+      rest: 34,
+      breathe: 40,
+      molt: 40,
+      gate: 45,
+      hold: 120,
+    },
+  },
   tank: {
-    length: 120,
+    length: 24,
     radius: 2400,
     swim: { speed: 120, response: 0.35, beat: { rate: 3.5, depth: 0.15 }, turn: 5 },
     crowd: {
@@ -1559,17 +1585,19 @@ export const FARM = {
       size: [12, 26] as [number, number],
       drift: 0,
       wobble: 10,
+      fed: 5,
     },
     drain: 150,
-    drawdown: { start: 95, pull: 230, gather: 260, dim: 0.7 },
+    drawdown: { start: 2, pull: 230, gather: 260, dim: 0.7 },
   },
   bag: {
-    length: 45,
+    length: 36,
     radius: 105,
     zoom: 2.4,
     cold: 0.5,
-    float: 18,
-    open: 37,
+    float: 10,
+    felt: 15,
+    open: 28,
     warm: 0.85,
     pour: 260,
     sway: { angle: 0.035, period: 4.5, drift: 14 },

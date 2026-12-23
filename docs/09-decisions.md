@@ -66,6 +66,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D47 | Spoken narration | The narration is spoken as well as shown, in English and in French. A deep, calm woman's voice, the same in both languages and as human as possible, made with a free voice tool. The text shows while she speaks. The voice is on from the start and has its own volume. The game plays a line's recording when there is one, and shows the text alone when there is not. The author's own recordings may take the place of any line. As simple as possible, never glitchy. See doc 05, "Voice" | Decided 2026-11-16 by the author. Changed 2026-12-22 by the author: until then the author was to record every line, with no generated voice | 05, 12, 13 |
 | D48 | Facts said in play | Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing, even without opening the journal. When a card comes, the narrator says its fact in short, as a subtitle now and as voice later (D47); the card in the journal keeps the full text and its reference. Card texts state the fact plainly, without "in a study". Numbers and the word "suffering" may be said where a source supports them. Still no appeals, no telling the player what to do, and rule 2 is unchanged. Play stays somewhat fun, and nature is not shown as idyllic (D41). Every card held back is released, its sources checked online first and its text fixed where they did not support it. Changes D3 and rule 3 of `CLAUDE.md` | Decided 2026-11-28 by the author | 07, 13, 18, `CLAUDE.md` |
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
+| D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
 
 ## Smaller choices
 
@@ -82,7 +83,7 @@ The numbers are kept, since other documents name them.
 | 8 | D32a, the counter: the author makes the GoatCounter account and gives its code | The game counts nothing, and About does not mention counting |
 | 9 | The playtest: five people who have not seen the game play it while the author watches without helping (doc 08). The author says when | Nothing waits for it |
 | 30 | Four facts say more than their sources, listed below. On the to-do list by the author's choice, 2026-12-22 | The texts stay as they are |
-| 31 | The farm life. The author played it on 2026-12-22 and did not understand what to do, or learn from it. Three ways were proposed: an aim in each place; a page of the carnet that sets the wild life and the farm side by side; changing the pond from night to night | Proposed: the first two together, with the texts sent to the author first |
+| 50 | The double page "Two lives" (D50): the author judges it once it can be played | It is as shown to the author on 2026-12-23 |
 
 The four facts of 30:
 
@@ -124,12 +125,15 @@ The author was asked, and said to go on. Say so if any is wrong.
 |---|----------|----------------|
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
+| 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
 
 ### Answered
 
 2026-11-15: speech for companions (D13a), the next generation (D11a), the art information (D24), the licence (D27a), the direction of the coast (T24), the new creatures and things (D34), the third taste (T34), the length of wariness (T27), the egret and the snook (T38).
 
 2026-11-16: the pond life's farm, shape and entry (T50 to T52), litter (T53), the Drift (T54), the sting (D46), the hunters (D44), the foods (D45), the "How many" card (T17), the new goals (D36), the pistol shrimp and goby (D14), T35, T36, T40, `pulse` and `gutLine` (T55), thirty cards and those of "Among humans" (D38), the shoal's line (T56), naming each companion once, spoken narration (D47), the French reader (the author).
+
+2026-12-23, the farm life: an aim in each place, said and shown; three nights; the narrator's lines; the double page and its opening at the end; the pond more crowded and better animated (D50).
 
 2026-12-22, sound: a generated voice for the narrator, deep, calm and a woman's, with a free tool (D47); music only by human composers under free licences (D26); recordings in the public domain wherever there are good ones; the voice on from the start, with the text always shown.
 

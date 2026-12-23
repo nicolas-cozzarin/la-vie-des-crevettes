@@ -127,6 +127,33 @@ The pond's three lines come from doc 18, "Level 3". The author was asked about t
 
 The next generation begins with `narr.c0.start` again, and lands with `narr.c0.land`. In its free life `narr.c1.tight` is said at each molt and `narr.c5.grown` at the third. The other lines are said only if no life before has heard them (T163).
 
+### The farm
+
+The other life has a voice since D50. Every line here is a must line. An aim is said and stays small on the screen until it is done, then comes its fact. `narr.c0.taste` is said again at the first mote and `narr.c1.tight` when the shell is too small, both as must lines here (T190).
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `narr.f.start` | You hatched on a farm. This tank is all you know. | Tu es née dans un élevage. Tu ne connais que cette cuve. | The tank opens |
+| `narr.f.eat` | You are hungry. Something good drifts in the water. | Tu as faim. Quelque chose de bon flotte dans l'eau. | The aim to eat |
+| `narr.f.edge` | How far does this water go? | Jusqu'où va cette eau ? | The aim to find the edge |
+| `narr.f.wall` | Hard and smooth. It goes all the way round. | Dur et lisse. Ça fait tout le tour. | The wall is touched |
+| `narr.f.drain` | The water is leaving, and you with it. | L'eau s'en va, et toi avec. | The drain opens |
+| `narr.f.cold` | Cold. Your legs hardly answer. | Du froid. Tes pattes répondent à peine. | The bag |
+| `narr.f.warm` | The water warms. You can move again. | L'eau se réchauffe. Tu peux bouger à nouveau. | The bag floats on the pond |
+| `narr.f.pond` | So much water. Is there somewhere to hide? | Toute cette eau. Y a-t-il où se cacher ? | The pond, day 1 |
+| `narr.f.liner` | It does not open. It is not sand. | Ça ne s'ouvre pas. Ce n'est pas du sable. | The legs have scraped the plastic |
+| `narr.f.others` | Others, very close. One is right beside you. | D'autres, tout près. L'une est juste à côté de toi. | Night 1 |
+| `narr.f.short` | Their antennae are short. Some are broken. | Leurs antennes sont courtes. Certaines sont cassées. | Another has been greeted |
+| `narr.f.dark` | You were pale. Here, you have turned dark. | Tu étais pâle. Ici, tu es devenue foncée. | Dawn of day 2 |
+| `narr.f.rest` | You want to rest. Is there room? | Tu voudrais te reposer. Y a-t-il de la place ? | Day 2 |
+| `narr.f.noRoom` | Another one, and another. You cannot lie still. | Une autre, puis une autre. Tu ne peux pas rester immobile. | Bumped three times while lying still |
+| `narr.f.thin` | The water is thin. Somewhere, it is moving. | L'eau est pauvre. Quelque part, elle bouge. | Night 2, as the water thins |
+| `narr.f.breathe` | Here, you can breathe. | Ici, tu respires. | Beside a paddle wheel |
+| `narr.f.soft` | You are soft. They keep bumping into you. | Tu es molle. Elles te heurtent sans arrêt. | Night falls on the soft shell |
+| `narr.f.gate` | That way, the water tastes of the sea. | Par là, l'eau a le goût de la mer. | The last night |
+| `narr.f.wild` | Another, like you. She is outside. | Une autre, comme toi. Elle est dehors. | The wild shoal at the screen |
+| `narr.f.pull` | The water pulls. There is nothing to hold on to. | L'eau t'emporte. Rien où t'accrocher. | The gate opens |
+
 ### Any chapter
 
 | Key | English | Français | When |
@@ -184,6 +211,23 @@ The first three exist already. Check the existing French against these before ch
 | `line.done` | Done: {name} | Fait : {name} | A challenge is completed |
 | `line.achievement` | {name} | {name} | An achievement, with its stamp |
 | `line.pinned` | Pinned: {name} | Épinglé : {name} | Pinning |
+
+## The aims of the farm
+
+Shown small at the top left while an aim holds, on the farm only, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `line.aim.eat` | Find food | Trouver à manger |
+| `line.aim.edge` | Find the edge | Trouver le bord |
+| `line.aim.warm` | Wait for the warmth | Attendre la chaleur |
+| `line.aim.hide` | Find a place to hide | Trouver où se cacher |
+| `line.aim.greet` | Greet another shrimp | Saluer une autre crevette |
+| `line.aim.rest` | Find room to rest | Trouver la place de se reposer |
+| `line.aim.breathe` | Find water you can breathe | Trouver une eau où respirer |
+| `line.aim.molt` | Find room to change shell | Trouver la place de muer |
+| `line.aim.gate` | Go to the gate | Aller à la vanne |
+| `line.aim.hold` | Hold against the water | Résister au courant |
 
 ## Captions
 
@@ -392,6 +436,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.tab.feel` | What shrimp feel | Ce que ressentent les crevettes |
 | `journal.tab.wild` | A wild life | Une vie sauvage |
 | `journal.tab.humans` | Among humans | Parmi les humains |
+| `journal.tab.lives` | Two lives | Deux vies |
 | `journal.tab.challenges` | Challenges | Défis |
 | `journal.tab.achievements` | Achievements | Succès |
 | `journal.group.foods` | Foods | Nourritures |
@@ -455,6 +500,11 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.noSand` | Many farm ponds are lined with plastic or concrete. Many have no shelter. | Beaucoup de bassins d'élevage sont tapissés de plastique ou de béton. Beaucoup n'ont aucun abri. |
 | `fact.nightWater` | In farm ponds, the water often runs short of oxygen at night. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit. |
 | `fact.lastMinutes` | On many farms, shrimp are killed in iced water as soon as they leave the pond. | Dans beaucoup d'élevages, les crevettes sont tuées dans de l'eau glacée dès leur sortie du bassin. |
+| `fact.greenWater` | Hatcheries grow algae to feed their young shrimp. | Les écloseries cultivent des algues pour nourrir leurs jeunes crevettes. |
+| `fact.paleDark` | Shrimp turn darker in dark surroundings, and paler in pale ones. | Les crevettes deviennent plus foncées dans un lieu sombre, et plus pâles dans un lieu clair. |
+| `fact.shortAntennae` | On some farms, more than 95% of shrimp had damaged antennae. | Dans certains élevages, plus de 95 % des crevettes avaient les antennes abîmées. |
+| `fact.softAmong` | Just after a molt, a shrimp is soft, and easily hurt by the others. | Juste après la mue, une crevette est molle, et facilement blessée par les autres. |
+| `fact.howYoung` | Farmed shrimp are killed at three to six months, most before they could breed. | Les crevettes d'élevage sont tuées entre trois et six mois, la plupart avant d'avoir pu se reproduire. |
 
 ## Journal cards
 
@@ -548,6 +598,16 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.nightWater.text` | In farm ponds the water often runs short of oxygen at night, when the algae have no light. Shrimp short of oxygen rise toward the surface. | Dans les bassins d'élevage, l'eau manque souvent d'oxygène la nuit, quand les algues n'ont plus de lumière. Les crevettes qui en manquent montent vers la surface. |
 | `card.lastMinutes.name` | After the pond | Après le bassin |
 | `card.lastMinutes.text` | On many farms, shrimp are killed as soon as they leave the pond, in iced water at 0 to 4 °C. | Dans beaucoup d'élevages, les crevettes sont tuées dès leur sortie du bassin, dans de l'eau glacée entre 0 et 4 °C. |
+| `card.greenWater.name` | Green water | L'eau verte |
+| `card.greenWater.text` | Hatcheries grow microscopic algae in tanks, to feed shrimp in their first weeks. | Les écloseries cultivent des algues microscopiques dans des cuves, pour nourrir les crevettes pendant leurs premières semaines. |
+| `card.paleDark.name` | Pale or dark | Pâle ou foncée |
+| `card.paleDark.text` | A shrimp's colour changes with her surroundings. After a month in black tanks, whiteleg shrimp were darker than others kept in white tanks. | La couleur d'une crevette change avec ce qui l'entoure. Après un mois dans des cuves noires, des crevettes à pattes blanches étaient plus foncées que d'autres, gardées dans des cuves blanches. |
+| `card.shortAntennae.name` | Short antennae | Des antennes courtes |
+| `card.shortAntennae.text` | Of 129 shrimp checked on commercial farms, more than 95% had damaged antennae, and more than half were badly damaged. The cause is not certain: perhaps the walls, or the other shrimp. | Sur 129 crevettes examinées dans des élevages, plus de 95 % avaient les antennes abîmées, et plus de la moitié gravement. La cause n'est pas certaine : peut-être les parois, ou les autres crevettes. |
+| `card.softAmong.name` | Soft, among the others | Molle, parmi les autres |
+| `card.softAmong.text` | Until her new shell hardens, a shrimp is more open to disease, and to being hurt in conflicts with others. | Tant que sa nouvelle carapace n'a pas durci, une crevette est plus exposée aux maladies, et aux blessures lors de conflits avec d'autres. |
+| `card.howYoung.name` | Three to six months | Trois à six mois |
+| `card.howYoung.text` | Shrimp are raised for three to six months in all, and most are killed before they are mature. An estimated four in ten whiteleg shrimp die before that. | Les crevettes sont élevées trois à six mois en tout, et la plupart sont tuées avant d'être adultes. On estime que quatre crevettes à pattes blanches sur dix meurent avant. |
 
 ### Questions in pencil
 
@@ -590,6 +650,45 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.noSand.question` | Can a shrimp burrow in a farm pond? | Une crevette peut-elle s'enfouir dans un bassin d'élevage ? |
 | `card.nightWater.question` | What happens to pond water at night? | Que devient l'eau d'un bassin la nuit ? |
 | `card.lastMinutes.question` | What happens to farmed shrimp when the pond is drained? | Que deviennent les crevettes d'élevage quand on vide le bassin ? |
+| `card.greenWater.question` | Where does a farmed shrimp find her first food? | Où une crevette d'élevage trouve-t-elle sa première nourriture ? |
+| `card.paleDark.question` | Why are some shrimp pale and others dark? | Pourquoi certaines crevettes sont-elles pâles et d'autres foncées ? |
+| `card.shortAntennae.question` | Why do farmed shrimp have short antennae? | Pourquoi les crevettes d'élevage ont-elles les antennes courtes ? |
+| `card.softAmong.question` | What does a soft shell change in a crowd? | Que change une carapace molle au milieu des autres ? |
+| `card.howYoung.question` | How long does a farmed shrimp live? | Combien de temps vit une crevette d'élevage ? |
+
+### Two lives
+
+The double page of D50 (T194). On the left what a shrimp does in the wild, on the right the same on a farm. The farm side is a question in pencil until its card has come: the card's own question, but for "Hide", which has one of its own. The sources of the line chosen show at the foot.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `lives.wild` | In the wild | À l'état sauvage |
+| `lives.farm` | On the farm | À l'élevage |
+| `lives.eat.name` | Eat | Manger |
+| `lives.eat.wild` | Their short antennae follow a smell to its source. | Leurs petites antennes suivent une odeur jusqu'à sa source. |
+| `lives.eat.farm` | Hatcheries grow algae for them. In ponds, they also graze the film that grows on plastic. | Les écloseries cultivent des algues pour elles. Dans les bassins, elles broutent aussi le film qui pousse sur le plastique. |
+| `lives.hide.name` | Hide | Se cacher |
+| `lives.hide.wild` | The young grow up in estuaries, lagoons and mangroves. | Les jeunes grandissent dans les estuaires, les lagunes et les mangroves. |
+| `lives.hide.farm` | Many ponds have no shelter. | Beaucoup de bassins n'ont aucun abri. |
+| `lives.hide.question` | Where does a farmed shrimp hide? | Où se cache une crevette d'élevage ? |
+| `lives.dig.name` | Dig | S'enfouir |
+| `lives.dig.wild` | They bury themselves in fine sand, mostly by day. | Elles s'enfouissent dans le sable fin, surtout le jour. |
+| `lives.dig.farm` | On plastic or concrete, they probably cannot. | Sur du plastique ou du béton, elles ne peuvent sans doute pas. |
+| `lives.room.name` | Find room | Trouver de la place |
+| `lives.room.wild` | In one lagoon in Mexico, at most about 5 to a square metre. | Dans une lagune du Mexique, au plus 5 environ par mètre carré. |
+| `lives.room.farm` | From about 4 to more than 300 to a square metre. In the densest ponds, grown shrimp cannot all reach the bottom at once. | De 4 à plus de 300 par mètre carré. Dans les bassins les plus denses, les grandes ne peuvent pas toutes toucher le fond en même temps. |
+| `lives.meet.name` | Meet | Se rencontrer |
+| `lives.meet.wild` | Their long antennae touch and taste the others. | Leurs longues antennes touchent et goûtent les autres. |
+| `lives.meet.farm` | On some farms, more than 95% had damaged antennae. | Dans certains élevages, plus de 95 % avaient les antennes abîmées. |
+| `lives.shell.name` | Change shell | Muer |
+| `lives.shell.wild` | Where there is sand, tiger prawns lie still for about six hours after a molt, then bury themselves. | Là où il y a du sable, les crevettes tigrées restent immobiles environ six heures après la mue, puis s'enfouissent. |
+| `lives.shell.farm` | Soft after a molt, they are easily hurt by the others. | Molles après la mue, elles sont facilement blessées par les autres. |
+| `lives.breathe.name` | Breathe | Respirer |
+| `lives.breathe.wild` | Young brown and white shrimp sense water short of oxygen, and leave it. | Les jeunes crevettes brunes et blanches sentent l'eau pauvre en oxygène, et la quittent. |
+| `lives.breathe.farm` | At night the water often runs short of oxygen. There is no other water to go to. | La nuit, l'eau manque souvent d'oxygène. Il n'y a pas d'autre eau où aller. |
+| `lives.end.name` | How it ends | Comment ça finit |
+| `lives.end.wild` | Even more probably die young than on farms. Those that live go to sea and breed there. | Sans doute plus encore meurent jeunes qu'en élevage. Celles qui survivent gagnent la mer et s'y reproduisent. |
+| `lives.end.farm` | An estimated four in ten die early. The others are killed at three to six months, most before they could breed. | On estime que quatre sur dix meurent tôt. Les autres sont tuées entre trois et six mois, la plupart avant d'avoir pu se reproduire. |
 
 ### Your body, and What shrimp do
 
@@ -714,6 +813,11 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.WANNAMAKER2000` | Wannamaker and Rice (2000), Journal of Experimental Marine Biology and Ecology | Wannamaker et Rice (2000), Journal of Experimental Marine Biology and Ecology |
 | `source.STICKLE1989` | Stickle and others (1989), Biological Bulletin | Stickle et al. (1989), Biological Bulletin |
 | `source.FOX2001` | Fox (2001), Invertebrate Anatomy OnLine, brown shrimp | Fox (2001), Invertebrate Anatomy OnLine, crevette brune |
+| `source.PARISENTI2011` | Parisenti and others (2011), Boletim do Instituto de Pesca | Parisenti et al. (2011), Boletim do Instituto de Pesca |
+| `source.RIVERA2008` | Rivera-Velázquez and others (2008), Revista de Biología Tropical | Rivera-Velázquez et al. (2008), Revista de Biología Tropical |
+| `source.WASSENBERG1984` | Wassenberg and Hill (1984), Australian Journal of Marine and Freshwater Research | Wassenberg et Hill (1984), Australian Journal of Marine and Freshwater Research |
+| `source.RPM2024` | McKay and McAuliffe (2024), Rethink Priorities | McKay et McAuliffe (2024), Rethink Priorities |
+| `source.DIRINGER2010` | Diringer and others (2010), Global Aquaculture Advocate | Diringer et al. (2010), Global Aquaculture Advocate |
 
 ## Menus and settings
 
@@ -729,7 +833,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `title.menu.about` | About | À propos |
 | `title.generation` | Life {n} | Vie {n} |
 | `title.otherLife` | Another life | Une autre vie |
-| `title.otherLife.note` | A life on a farm. | Une vie dans un élevage. |
+| `title.otherLife.note` | The same kind of shrimp, born on a farm. | La même espèce de crevette, née dans un élevage. |
 | `pause.journal` | Carnet | Carnet |
 | `pause.settings` | Settings | Réglages |
 | `settings.title` | Settings | Réglages |

@@ -10,11 +10,13 @@ import type { BondStage, FeelingsContext } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { newLife, type Life } from '../core/progress/life';
+import { FARM_LINES, FARM_SAID } from '../data/story';
 import { CAMERA, DRIFT, FARM, FEELINGS, FRAME, HUNGER, MOOD } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import { debugRequested } from '../platform/address';
 import { AudioDirector } from '../systems/AudioDirector';
+import { FarmGuide, type AimId } from '../systems/FarmGuide';
 import { keepOtherLife } from '../systems/keep';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
@@ -77,8 +79,11 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   protected feelings!: FeelingsModel;
   protected hud: HudScene | null = null;
   protected leaving = false;
-  /** Says a card's fact when it comes, the only voice of the other life (D48). */
+  /** Says the aims, what comes of them and the facts (D48, D50). */
   private narrator!: Narrator;
+  protected guide!: FarmGuide;
+  /** Seconds the narrator has kept the next aim waiting. */
+  private waited = 0;
   private presenter!: MoodPresenter;
   /** The room's bed, made by code, and no music (doc 18, level 4, "Sound"; T158). */
   private audio!: AudioDirector;
@@ -132,16 +137,24 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     return { r: 0, g: 0, b: 0 };
   }
 
+  /** What the part asks of the player, and what comes of it: once a frame (D50). */
+  protected abstract stepAims(dt: number): void;
+  /** An aim has lasted its longest and goes, not done. */
+  protected aimOver?(aim: AimId): void;
+  /** Seconds the part's clock may not pass yet: it waits for the player there. */
+  protected waitAt(): number {
+    return Infinity;
+  }
+
   /**
-   * A card of the other life comes: kept in the life, and its fact said
-   * short (doc 18, "Fact lines"). Nothing else is counted here: no
-   * challenge and no achievement (doc 18, "What it is not").
+   * Whether the next aim may be asked: the narrator has said what came
+   * before, or has kept it waiting long enough.
    */
-  protected unlockCard(id: string): void {
-    if (this.life.cards.has(id)) return;
-    this.life.cards.add(id);
-    this.narrator.fact(id);
-    this.keepFound();
+  protected ready(dt: number): boolean {
+    this.waited = this.narrator.busy ? this.waited + dt : Infinity;
+    if (this.waited < FARM.aims.breath) return false;
+    this.waited = 0;
+    return true;
   }
 
   /** What the other life finds is added to the save as it comes, unless exploring (T158). */
@@ -199,7 +212,20 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     // The player knows the keys by now: no first hints here.
     this.scene.launch('Hud', { larva: true, hints: false });
     this.hud = this.scene.get('Hud') as HudScene;
-    this.narrator = new Narrator(() => this.hud, this.life.narrated, this.life.placesSeen);
+    this.narrator = new Narrator(
+      () => this.hud,
+      this.life.narrated,
+      this.life.placesSeen,
+      FARM_LINES,
+    );
+    this.narrator.prepareLines(FARM_SAID[this.part]);
+    this.guide = new FarmGuide(
+      this.narrator,
+      () => this.hud,
+      this.life,
+      () => this.keepFound(),
+    );
+    this.waited = 0;
     this.audio = new AudioDirector(this, {
       area: this.part,
       bus: this.bus,
@@ -235,6 +261,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       debugState.feelings = null;
       debugState.audio = null;
       this.narrator.clear();
+      this.guide.clear();
       this.audio.destroy();
       this.hud = null;
       this.scene.stop('Hud');
@@ -258,10 +285,11 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       const dt = Math.min(remaining, FRAME.step);
       const carry = this.carry?.(this.motion.x, this.motion.y) ?? STILL;
       this.motion.step(dt, axis, this.room, this.slowNow(), carry);
-      if (this.clock.step(dt)) this.end();
+      if (this.clock.step(dt, this.waitAt())) this.end();
       remaining -= dt;
     }
     this.stepRoom?.(frame);
+    if (!this.leaving) this.stepAims(frame);
     this.stepFeelings(frame, axis.x !== 0 || axis.y !== 0);
     this.drawRoom?.(frame);
     this.draw();
@@ -275,6 +303,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       dim: this.dim(),
     });
     this.narrator.update(frame);
+    const over = this.guide.update(frame);
+    if (over) this.aimOver?.(over);
     this.audio.update(frame, {
       mood: this.feelings.mood,
       hidden: false,
@@ -304,6 +334,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       explore: this.explore,
       slow: this.slowNow(),
       narration: this.narrator.showing,
+      aim: this.guide.current,
+      aimsDone: [...this.guide.done],
       cards: [...this.life.cards],
     };
   }

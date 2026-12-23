@@ -1,6 +1,6 @@
 import { app } from '../app';
 import { voiceAhead, voiceFile, voiceFor, voiceTakeOf, type VoiceTake } from '../core/audio/voice';
-import { NarrationQueue } from '../core/narration/NarrationQueue';
+import { NarrationQueue, type NarrationLine } from '../core/narration/NarrationQueue';
 import type { AreaId } from '../core/world/kinds';
 import { CHAPTERS } from '../data/challenges';
 import { CARDS } from '../data/journal';
@@ -31,9 +31,11 @@ export class Narrator {
     private readonly hud: () => HudScene | null,
     narrated: Set<string>,
     private readonly placesSeen: Set<AreaId>,
+    /** The lines and their weight: the farm has its own (D50). */
+    lines: Readonly<Record<string, NarrationLine>> = NARRATION_LINES,
   ) {
     this.queue = new NarrationQueue(
-      NARRATION_LINES,
+      lines,
       NARRATION,
       (key) => this.text(key).length,
       narrated,
@@ -47,8 +49,13 @@ export class Narrator {
   /** The voice's lines for this chapter come ahead, so that none waits to load. */
   prepare(place: AreaId): void {
     const chapter = CHAPTERS.find((one) => one.area === place)?.chapter;
-    if (chapter === undefined || !app.sound.speaks) return;
-    const keys = voiceAhead(Object.keys(NARRATION_LINES), chapter, this.queue.shown);
+    if (chapter === undefined) return;
+    this.prepareLines(voiceAhead(Object.keys(NARRATION_LINES), chapter, this.queue.shown));
+  }
+
+  /** The voice's recordings of these lines come ahead. */
+  prepareLines(keys: readonly string[]): void {
+    if (!app.sound.speaks) return;
     const files = keys.filter((key) => this.take(key)).map((key) => this.file(key));
     void app.sound.voice.prepare(files);
   }

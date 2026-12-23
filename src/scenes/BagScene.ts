@@ -31,7 +31,8 @@ const OPEN_WIDE = 900;
  * cold water in plastic, 3 BL across, others pressed close, the cold
  * slowing everything. Set floating on the pond, the bag stills, the warmth
  * comes back by degrees and the pond's water is let in, so its taste
- * changes slowly (T151). The card of the tank and the pond comes then.
+ * changes slowly (T151). The aim is to wait for that warmth (D50), and the
+ * card of the tank and the pond comes with it.
  * Then the bag opens, the light comes, and its water pours out into the pond.
  */
 export class BagScene extends FarmRoomScene {
@@ -45,6 +46,7 @@ export class BagScene extends FarmRoomScene {
   private backdrop!: Phaser.GameObjects.Rectangle;
   private taste!: Phaser.GameObjects.Graphics;
   private radius = FARM.bag.radius;
+  private asked = false;
 
   constructor() {
     super('Bag');
@@ -66,6 +68,7 @@ export class BagScene extends FarmRoomScene {
   protected build(room: Round, start: { x: number; y: number }): void {
     this.bag = new Bag(FARM.bag);
     this.radius = this.room.r;
+    this.asked = false;
     // The plastic, its round of water on the bag's.
     const height = (room.r * 2) / BAG_WATER;
     const picture = ensureTexture(this, 'farm.bag');
@@ -108,14 +111,22 @@ export class BagScene extends FarmRoomScene {
 
   protected override stepRoom(dt: number): void {
     const time = this.clock.time;
-    if (this.bag.phase(time) !== 'carried' && !this.life.stats.bagFloated) {
-      this.life.stats.bagFloated = 1;
-      this.unlockCard('tankToPond');
-    }
     // Open, the bag's mouth widens and lets everyone out.
     this.room.r = this.radius + OPEN_WIDE * this.bag.opened(time);
     const moved = this.bag.carry(time);
     this.crowd.step(dt, this.room, this.motion, () => moved);
+  }
+
+  /** One aim, to wait: nothing else can be done here (D50, T191). */
+  protected override stepAims(): void {
+    const time = this.clock.time;
+    if (!this.asked) {
+      this.asked = true;
+      this.guide.ask('warm', 'cold');
+    }
+    if (time < FARM.bag.felt || !this.guide.finish('warm')) return;
+    this.guide.say('warm');
+    this.guide.card('tankToPond');
   }
 
   protected override drawRoom(): void {

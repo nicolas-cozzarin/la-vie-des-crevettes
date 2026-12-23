@@ -16,6 +16,8 @@ const HINT_Y = GAME_HEIGHT - 90;
 const WORD_X = 60;
 const WORD_Y = 70;
 const CAPTION_Y = 70;
+/** How far below its place the mood's name goes while an aim of the farm shows (D50). */
+const WORD_BELOW_AIM = 76;
 /** Captions show at 85%. */
 const CAPTION_ALPHA = 0.85;
 /** An activity's prompt sits above the line of hints, further up the larger the text. */
@@ -66,6 +68,11 @@ export class HudScene extends Phaser.Scene {
   private narration!: Phaser.GameObjects.Text;
   private narrationPlate!: Phaser.GameObjects.Graphics;
   private narrationMark!: Phaser.GameObjects.Image;
+  /** The farm's aim, small at the top left, and the stroke through it once done (D50). */
+  private aimText!: Phaser.GameObjects.Text;
+  private aimPlate!: Phaser.GameObjects.Graphics;
+  private aimStroke!: Phaser.GameObjects.Graphics;
+  private aimStruck = 0;
   private captionText!: Phaser.GameObjects.Text;
   private place!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
@@ -140,6 +147,14 @@ export class HudScene extends Phaser.Scene {
       .setOrigin(0, 0.5);
     this.word.setAlpha(0);
     this.wordAge = -1;
+
+    this.aimPlate = this.add.graphics().setAlpha(0);
+    this.aimText = this.add
+      .text(WORD_X + 24, WORD_Y, '', textStyle(26 * this.textScale, COLORS.ink))
+      .setOrigin(0, 0.5)
+      .setAlpha(0);
+    this.aimStroke = this.add.graphics().setAlpha(0);
+    this.aimStruck = 0;
 
     this.promptPlate = this.add.graphics().setAlpha(0);
     this.promptText = this.add
@@ -237,6 +252,53 @@ export class HudScene extends Phaser.Scene {
     // A word already showing is replaced where it stands, without going dark first.
     this.wordAge = this.wordAge >= 0 ? this.word.alpha * WORD_FADE : 0;
     this.wordHold = seconds;
+  }
+
+  /**
+   * The farm's aim, or null, how visible it is, and how far the pencil stroke
+   * is through it, 0 to 1 (D50). The mood's name makes room for it.
+   */
+  aim(text: string | null, alpha: number, struck: number): void {
+    if (!this.ready) return;
+    const shown = text === null ? 0 : alpha;
+    if (text !== null && text !== this.aimText.text) {
+      this.aimText.setText(text);
+      const width = this.aimText.width + 48;
+      const h = 56 * this.textScale;
+      this.aimPlate.clear();
+      this.aimPlate.fillStyle(TINTS.paper, 0.88);
+      this.aimPlate.fillRoundedRect(WORD_X, WORD_Y - h / 2, width, h, 10);
+      this.aimStruck = 0;
+      this.aimStroke.clear();
+    }
+    if (struck !== this.aimStruck) {
+      this.aimStruck = struck;
+      this.strikeAim(struck);
+    }
+    this.aimPlate.setAlpha(shown);
+    this.aimText.setAlpha(shown);
+    this.aimStroke.setAlpha(shown);
+    const wordY = shown > 0 ? WORD_BELOW_AIM * this.textScale : 0;
+    this.word.setY(WORD_Y + wordY);
+    this.wordPlate.setY(wordY);
+  }
+
+  /** One pencil stroke through the words, a little uneven, as far as `share` of the way. */
+  private strikeAim(share: number): void {
+    this.aimStroke.clear();
+    if (share <= 0) return;
+    const from = WORD_X + 14;
+    const length = (this.aimText.width + 20) * share;
+    const steps = Math.max(2, Math.round(length / 14));
+    this.aimStroke.lineStyle(3.2 * this.textScale, TINTS.ink, 0.8);
+    this.aimStroke.beginPath();
+    for (let step = 0; step <= steps; step++) {
+      const along = (length * step) / steps;
+      const y = WORD_Y + 3 + Math.sin(along * 0.021) * 2.2 - along * 0.008;
+      if (step === 0) this.aimStroke.moveTo(from + along, y);
+      else this.aimStroke.lineTo(from + along, y);
+    }
+    this.aimStroke.strokePath();
   }
 
   /**
@@ -388,6 +450,8 @@ export class HudScene extends Phaser.Scene {
     this.captionText.setFontSize(Math.max(20, 26 * scale));
     this.place.setFontSize(Math.max(20, 56 * scale));
     this.lineText.setFontSize(Math.max(20, 26 * scale));
+    // Its plate and stroke are drawn again with its words.
+    this.aimText.setFontSize(Math.max(20, 26 * scale)).setText('');
     this.promptText.setY(promptY(scale));
     this.narration.setY(narrationY(scale));
     // The plates are drawn again at their new size when next shown.

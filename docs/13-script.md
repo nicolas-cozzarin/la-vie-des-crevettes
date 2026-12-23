@@ -150,7 +150,7 @@ The other life has a voice since D50. Every line here is a must line. An aim is 
 | `narr.f.noRoom` | Another one, and another. You cannot lie still. | Une autre, puis une autre. Tu ne peux pas rester immobile. | Bumped three times while lying still |
 | `narr.f.thin` | The water is thin. Somewhere, it is moving. | L'eau est pauvre. Quelque part, elle bouge. | Night 2, as the water thins |
 | `narr.f.breathe` | Here, you can breathe. | Ici, tu respires. | Beside a paddle wheel |
-| `narr.f.soft` | You are soft. They keep bumping into you. | Tu es molle. Elles te heurtent sans arrêt. | Night falls on the soft shell |
+| `narr.f.soft` | You are soft. They keep bumping into you. | Tu es molle. Elles te heurtent sans arrêt. | The old shell is off |
 | `narr.f.gate` | That way, the water tastes of the sea. | Par là, l'eau a le goût de la mer. | The last night |
 | `narr.f.wild` | Another, like you. She is outside. | Une autre, comme toi. Elle est dehors. | The wild shoal at the screen |
 | `narr.f.pull` | The water pulls. There is nothing to hold on to. | L'eau t'emporte. Rien où t'accrocher. | The gate opens |

@@ -435,6 +435,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `icon.tab.discoveries`, `.companions`, `.feel`, `.challenges`, `.achievements` | 64 | Built. A leaf, three small shrimp, an antenna tip with ripples, a spiral, a stamp ring |
 | `icon.tab.wild` | 64 | Built. Added (T126). A scatter of eight faint rings of eggs round one washed and inked, for "A wild life" |
 | `icon.tab.humans` | 64 | Built. Added (T124). A square of mesh with a green-grey wash, for "Among humans" |
+| `icon.tab.lives` | 64 | Built. Added (T194). Two shrimp side by side, one washed in open water, one inside a square with straight sides, for "Two lives" |
 | `icon.tab.body`, `.do` | 64 | Built. Added (T130, T131). One shrimp from above, washed, its heart a dot, for "Your body"; a trail of small marks behind a shrimp on its way, for "What shrimp do" |
 | `icon.type.taste`, `.reach`, `.watch`, `.escape`, `.meet`, `.find` | 64 | Built. Drawn with a heavier line, to read at 48 px on the small line |
 | `icon.bond.stranger`, `.familiar`, `.companion`, `.close` | 80 | Built. Two shrimp from above, closer at each stage; washed from Companion |

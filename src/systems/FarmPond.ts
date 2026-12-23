@@ -233,7 +233,7 @@ export class FarmPond {
 
   /** The wheel the shrimp is drawn to on the thin night, or null. */
   get air(): { x: number; y: number } | null {
-    return this.calling;
+    return this.calling && { x: this.calling.x, y: this.calling.y };
   }
 
   /** The night is over: nothing draws the shrimp to a wheel any more. */

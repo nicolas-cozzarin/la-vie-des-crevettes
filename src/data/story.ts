@@ -159,6 +159,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.frozen': {},
   'narr.favourite': {},
   'narr.tooFast': {},
+  // Nothing else says what the violet ribbon is, and the place is soon forgotten (T207).
+  'narr.sensedDanger': { must: true },
   'narr.cornered': { must: true, each: true },
   'end.continued': { must: true, each: true, every: 40 },
   // Each card's fact, said short when the card comes (D48). Must lines, since a

@@ -263,6 +263,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private foodImages = new Map<FoodPatch, Picture>();
   private scent!: ScentField;
   private memory!: RibbonMemory;
+  /** Sense shows a danger ribbon now, long enough to be seen (T207). */
+  private sensedDanger = false;
   /** Seconds of play, for the ribbon memory. */
   private clock = 0;
   /** The patch of the meal under way, once the mouth is on it, and whether it is a first taste. */
@@ -1411,6 +1413,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     const bl = this.bodyLengthPx;
     let shown: { ribbon: Ribbon; alpha: number }[] = [];
+    this.sensedDanger = false;
     if (this.activity.name === 'sensing') {
       const range = this.discovery.range * bl;
       const unknown = this.things
@@ -1435,6 +1438,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       this.memory.shown(found, this.clock);
       shown = found.map((ribbon) => ({ ribbon, alpha: ribbon.strength }));
+      this.sensedDanger = found.some(
+        ({ kind, distance }) => kind === 'danger' && distance > SENSE.short.fades * bl,
+      );
     } else if (this.feelings.values.hunger >= MOOD.hungry.enter && !this.inPondWater) {
       const near = ribbons(
         x,
@@ -1479,6 +1485,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         hunger: this.feelings.values.hunger,
         mood: this.feelings.mood,
         sensing: this.activity.name === 'sensing',
+        sensedDanger: this.sensedDanger,
         tucked: this.activity.tucked,
         wary: has('wary'),
         tired: this.motion.tired,

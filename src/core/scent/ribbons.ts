@@ -54,6 +54,8 @@ export interface ScentTuning {
   maxDanger: number;
   /** Share of strength lost at the edge of the range. */
   fade: number;
+  /** The same for danger: a place remembered thins less with distance than a scent. */
+  dangerFade: number;
 }
 
 export const EMPTY_WORLD: ScentWorld = { foods: [], shrimp: [], dangers: [], unknown: [] };
@@ -71,7 +73,7 @@ export function ribbons(
   range: number,
   tuning: ScentTuning,
 ): Ribbon[] {
-  const strength = (distance: number): number => 1 - (tuning.fade * distance) / range;
+  const strength = (distance: number, fade = tuning.fade): number => 1 - (fade * distance) / range;
   const away = (source: ScentSource): number => Math.hypot(source.x - x, source.y - y);
   const found: Ribbon[] = [];
 
@@ -117,7 +119,8 @@ export function ribbons(
       .slice(0, most);
   const dangers = nearest(world.dangers, tuning.maxDanger);
   for (const { source, distance } of dangers) {
-    found.push({ kind: 'danger', ...pick(source), distance, strength: strength(distance) });
+    const kept = strength(distance, tuning.dangerFade);
+    found.push({ kind: 'danger', ...pick(source), distance, strength: kept });
   }
 
   // A thing known for its sting is a danger first, found or not.

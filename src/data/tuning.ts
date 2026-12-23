@@ -774,6 +774,8 @@ export const SENSE = {
   maxDanger: 3,
   /** Share of a ribbon's strength lost at the edge of the range. */
   fade: 0.65,
+  /** The same for a violet ribbon: a place remembered thins less than a scent (T205). */
+  dangerFade: 0.25,
   /** Seconds for the ribbons to come and to go. */
   fadeTime: 0.4,
   /** A hungry shrimp sees food ribbons this close without Sense, BL, and how faint. */
@@ -786,6 +788,8 @@ export const SENSE = {
   /** BL. How thick a ribbon is drawn, and how far it sways. */
   width: 0.3,
   sway: 0.25,
+  /** BL. A ribbon this short fades, and this short is gone: the shrimp is already there (T67). */
+  short: { fades: 1.6, gone: 0.8 },
 };
 
 /** Greeting and calling. See doc 10, "Activities". */

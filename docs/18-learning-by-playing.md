@@ -142,7 +142,7 @@ The idea is to let the player live the one experiment the journal already quotes
 | Touch | The shrimp brushes the tentacles of a sea anemone on a rock. One tail flip, by itself | 0.25 s |
 | Rub | It draws the touched antenna through its front legs, again and again. Walking is possible at 0.7 of normal speed and pauses the rubbing | 8 s |
 | Sore | The antenna on that side is held low. Fear cannot fall below 0.2 | 20 s |
-| Memory | A danger mark stays on that anemone for the rest of the visit. Within 2 BL of it the shrimp slows by a third when steered toward it. The player can push through | The visit |
+| Memory | A danger mark stays on that anemone for the rest of the visit. Within 2 BL of it the shrimp slows by a third when steered toward it. The player can push through. With Sense, the violet ribbon leads to it (T205) | The visit |
 
 There is no wound and nothing lasts. Other shrimp do the same when they touch one: a stranger flinches, rubs, and keeps away afterwards. One good food patch sits beside an anemone, so the player gets to weigh it up.
 

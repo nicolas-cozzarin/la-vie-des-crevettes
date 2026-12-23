@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FoodSpot } from '../../src/core/food/FoodPatch';
 import { EMPTY_WORLD, RibbonMemory, ribbons } from '../../src/core/scent/ribbons';
 
-const TUNING = { maxUnknown: 3, maxDanger: 3, fade: 0.65 };
+const TUNING = { maxUnknown: 3, maxDanger: 3, fade: 0.65, dangerFade: 0.25 };
 const RANGE = 800;
 
 function food(id: string, kind: FoodSpot['kind'], x: number, amount = 1): FoodSpot {
@@ -130,6 +130,14 @@ describe('danger remembered (doc 10, "Danger memory")', () => {
     const found = ribbons(0, 0, { ...EMPTY_WORLD, dangers }, RANGE, TUNING);
     expect(found.map((ribbon) => ribbon.id)).toEqual(['danger.100', 'danger.200', 'danger.300']);
     expect(found.every((ribbon) => ribbon.kind === 'danger')).toBe(true);
+  });
+
+  it('thins less with distance than a scent', () => {
+    const at = (x: number) => [{ id: 'a', x, y: 0 }];
+    const world = { ...EMPTY_WORLD, dangers: at(800), unknown: at(-800) };
+    const [danger, unknown] = ribbons(0, 0, world, RANGE, TUNING);
+    expect(danger?.strength).toBeCloseTo(0.75);
+    expect(unknown?.strength).toBeCloseTo(0.35);
   });
 
   it('a thing that hurt has the violet ribbon in place of the white one', () => {

@@ -2,7 +2,9 @@ import Phaser from 'phaser';
 import { COLORS, FONTS, GAME_WIDTH, TINTS } from '../config';
 import { CREDITS_SHOWN, MUSIC_SHOWN, RECORDISTS } from '../data/credits';
 import { CARDS, SOURCES } from '../data/journal';
-import { t } from '../i18n';
+import { TEACHERS_FILE } from '../data/teachers';
+import { i18n, t } from '../i18n';
+import { openPage } from '../platform/address';
 import { Button } from '../ui/Button';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
@@ -20,6 +22,8 @@ const LIST_BOTTOM = 945;
 const HEADING_GAP = 44;
 const GROUP_GAP = 16;
 const TEXT_SIZE = 20;
+/** Back, and the page for teachers beside it. */
+const BUTTON = { y: 1002, w: 300, h: 50, apart: 340 };
 /** The lines that the music's credit, the voice's, and the names of those who recorded the sounds take. */
 const MUSIC_LINES = 1;
 const VOICE_LINES = 1;
@@ -27,7 +31,8 @@ const RECORDISTS_LINES = 3;
 
 /**
  * About, from the title (doc 07, "About page"): a personal project, the
- * sources of the carnet, and the credits. It names no organisation (D5).
+ * sources of the carnet, the credits, and the way to the page for teachers
+ * (D56, T281). It names no organisation (D5).
  * The line on counting visits comes with the counter.
  */
 export class AboutScene extends Phaser.Scene {
@@ -97,13 +102,43 @@ export class AboutScene extends Phaser.Scene {
     y += VOICE_LINES * gap;
     line(`Freesound: ${RECORDISTS.join(', ')}. CC0 1.0`, LIST_X, y, LIST_WIDTH);
 
-    const back = new Button(this, centerX, 1002, 240, 50, t('controls.back'), {
-      onPress: () => this.back(),
-    });
-    back.setLook('selected');
+    const choices = [
+      { key: 'controls.back', run: () => this.back() },
+      { key: 'teach.title', run: () => this.toTeachers() },
+    ];
+    const buttons = choices.map(
+      ({ key, run }, n) =>
+        new Button(
+          this,
+          centerX + (n - (choices.length - 1) / 2) * BUTTON.apart,
+          BUTTON.y,
+          BUTTON.w,
+          BUTTON.h,
+          t(key),
+          { onPress: run, onHover: () => choose(n) },
+        ),
+    );
+    let chosen = 0;
+    const choose = (n: number) => {
+      chosen = Math.min(choices.length - 1, Math.max(0, n));
+      buttons.forEach((button, at) => button.setLook(at === chosen ? 'selected' : 'idle'));
+    };
+    choose(0);
     onMenuKey(this, (key) => {
-      if (key === 'back' || key === 'accept') this.back();
+      if (key === 'back') this.back();
+      else if (key === 'left') choose(chosen - 1);
+      else if (key === 'right') choose(chosen + 1);
+      else if (key === 'accept') choices[chosen]?.run();
     });
+  }
+
+  /**
+   * The page for teachers, in the game's language, in place of the game. The
+   * browser may keep the game as it is and bring it back, so nothing is closed.
+   */
+  private toTeachers(): void {
+    if (this.leaving) return;
+    openPage(TEACHERS_FILE[i18n.lang]);
   }
 
   private back(): void {

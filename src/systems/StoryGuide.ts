@@ -92,7 +92,7 @@ export class StoryGuide {
       case 'companion':
         return at(nearest(x, y, around.companions));
       case 'wayOut': {
-        const way = area.exits?.find((one) => !one.back)?.zone;
+        const way = area.exits?.find((one) => !one.back && !one.coast)?.zone;
         return at(way && closestIn(way, x, y));
       }
     }

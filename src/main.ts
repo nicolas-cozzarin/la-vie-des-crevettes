@@ -58,7 +58,8 @@ if (playedByAProgram()) keepTime(game);
 game.events.once(Phaser.Core.Events.READY, () => steadyShaders(game));
 
 // Once per frame, before any scene runs, so every scene sees the same presses.
-game.events.on(Phaser.Core.Events.PRE_STEP, () => {
+game.events.on(Phaser.Core.Events.PRE_STEP, (time: number) => {
+  app.pad.poll(time);
   app.touch.setMode(touchModeFor(game.scene.getScenes(true).map((scene) => scene.scene.key)));
   app.actions.update();
 });
@@ -68,6 +69,7 @@ window.__lvdc = {
   lang: () => i18n.lang,
   bindings: () => app.settings.bindings,
   settings: () => app.settings,
+  device: () => app.device,
   player: () => debugState.player?.() ?? null,
   feelings: () => debugState.feelings?.() ?? null,
   scent: () => debugState.scent?.() ?? null,
@@ -80,6 +82,8 @@ window.__lvdc = {
   progress: () => debugState.progress?.() ?? null,
   audio: () => debugState.audio?.() ?? null,
   day: () => debugState.day?.() ?? null,
+  tide: () => debugState.tide?.() ?? null,
+  coast: () => debugState.coast?.() ?? null,
   hud: () => debugState.hud?.() ?? null,
   pondPage: () => debugState.pondPage?.() ?? null,
 };

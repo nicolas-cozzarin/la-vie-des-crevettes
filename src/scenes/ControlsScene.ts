@@ -29,12 +29,16 @@ type ReturnTo = 'Title' | 'Pause' | 'Settings';
 const PANEL = { x: 250, y: 34, w: 1420, h: 1012 };
 const LABEL_X = 330;
 const SLOT_X = [1080, 1400] as const;
+/** With a gamepad the two keys move over, for a column of what its buttons do. */
+const SLOT_X_PAD = [820, 1130] as const;
+const PAD_X = 1450;
 const ROW_TOP = 222;
 const ROW_GAP = 50;
 
 /**
  * The Controls screen: every action with its two keys. Choose a slot, press
- * Enter, then press the new key. See docs/03-controls.md.
+ * Enter, then press the new key. With a gamepad there, a third column shows
+ * its buttons, which do not change (T276). See docs/03-controls.md.
  */
 export class ControlsScene extends Phaser.Scene {
   private returnTo: ReturnTo = 'Title';
@@ -46,6 +50,9 @@ export class ControlsScene extends Phaser.Scene {
   private stopWaiting: (() => void) | null = null;
   private resetArmed = false;
   private leaving = false;
+  /** Whether the gamepad's column is there, and for which make it is written. */
+  private padShown: string | null = null;
+  private help!: Phaser.GameObjects.Text;
 
   constructor() {
     super('Controls');
@@ -67,6 +74,8 @@ export class ControlsScene extends Phaser.Scene {
     this.stopWaiting = null;
     this.resetArmed = false;
     this.leaving = false;
+    this.padShown = this.padNow;
+    const slotX = this.padShown === null ? SLOT_X : SLOT_X_PAD;
 
     const centerX = GAME_WIDTH / 2;
     const overGame =
@@ -88,14 +97,22 @@ export class ControlsScene extends Phaser.Scene {
 
     const heading = textStyle(22, COLORS.inkSoft);
     this.add.text(LABEL_X, 168, t('controls.column.action'), heading).setOrigin(0, 0.5);
-    this.add.text(SLOT_X[0], 168, t('controls.column.key1'), heading).setOrigin(0.5);
-    this.add.text(SLOT_X[1], 168, t('controls.column.key2'), heading).setOrigin(0.5);
+    this.add.text(slotX[0], 168, t('controls.column.key1'), heading).setOrigin(0.5);
+    this.add.text(slotX[1], 168, t('controls.column.key2'), heading).setOrigin(0.5);
+    if (this.padShown !== null) {
+      this.add.text(PAD_X, 168, t('controls.column.pad'), heading).setOrigin(0.5);
+    }
 
     ACTIONS.forEach((action, index) => {
       const y = ROW_TOP + index * ROW_GAP;
       this.add.text(LABEL_X, y, t(`action.${action}`), textStyle(28, COLORS.ink)).setOrigin(0, 0.5);
+      if (this.padShown !== null) {
+        this.add
+          .text(PAD_X, y, app.padButtons(action).join('  '), textStyle(26, COLORS.ink))
+          .setOrigin(0.5);
+      }
       const cells: Cell[] = ([0, 1] as const).map((slot) => {
-        const button = new Button(this, SLOT_X[slot], y, 280, 42, '', {
+        const button = new Button(this, slotX[slot], y, 280, 42, '', {
           onHover: () => this.hover(index, slot),
           onPress: () => this.press(index, slot),
         });
@@ -151,18 +168,39 @@ export class ControlsScene extends Phaser.Scene {
     ]);
 
     this.message = this.add.text(centerX, lastY + 66, '', textStyle(26, COLORS.ink)).setOrigin(0.5);
-    this.add
-      .text(
-        centerX,
-        lastY + 112,
-        app.persistent ? t('controls.help') : t('notice.notKept'),
-        textStyle(22, COLORS.inkSoft),
-      )
+    this.help = this.add
+      .text(centerX, lastY + 112, '', textStyle(22, COLORS.inkSoft))
       .setOrigin(0.5);
+    this.nameKeys();
 
     onMenuKey(this, (key) => this.onKey(key));
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => this.stopWaiting?.());
     this.refresh();
+  }
+
+  /** A gamepad found while the screen is open brings its column. */
+  override update(): void {
+    this.nameKeys();
+    if (this.leaving || this.waiting || this.padNow === this.padShown) return;
+    this.scene.restart({ returnTo: this.returnTo, settingsFrom: this.settingsFrom });
+  }
+
+  private get padNow(): string | null {
+    return app.pad.connected ? app.pad.family : null;
+  }
+
+  private nameKeys(): void {
+    const keys = {
+      accept: app.menuName('accept'),
+      clear: app.menuName('clear'),
+      back: app.menuName('back'),
+    };
+    const text = !app.persistent
+      ? t('notice.notKept')
+      : app.device === 'pad'
+        ? t('controls.help.pad', keys)
+        : t('controls.help');
+    if (text !== this.help.text) this.help.setText(text);
   }
 
   /** The letters preset is named by the letters on the player's own keyboard. */
@@ -206,6 +244,13 @@ export class ControlsScene extends Phaser.Scene {
 
   private onKey(key: MenuKey): void {
     if (this.leaving) return;
+    // While a key is waited for, only the way back is heard, from a gamepad or a finger.
+    if (this.waiting) {
+      if (key !== 'back') return;
+      this.cancelWaiting();
+      this.refresh();
+      return;
+    }
     if (key !== 'accept') this.resetArmed = false;
 
     if (key === 'back') {
@@ -270,7 +315,7 @@ export class ControlsScene extends Phaser.Scene {
         this.say(t('controls.msg.resetDone'));
       } else {
         this.resetArmed = true;
-        this.say(t('controls.msg.resetConfirm'));
+        this.say(t('controls.msg.resetConfirm', { key: app.menuName('accept') }));
       }
     } else {
       this.back();

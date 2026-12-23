@@ -22,13 +22,14 @@ const WIDE = 320;
 const NARROW = 700;
 
 /** One stretch of wall along the top and the same along the bottom. */
-function both(from: number, to: number, depth: number): WallDef[] {
+function both(from: number, to: number, depth: number, fades?: number): WallDef[] {
   return (['top', 'bottom'] as const).map((side) => ({
     image: 'channel.wall',
     side,
     from,
     to,
     depth,
+    ...(fades === undefined ? {} : { fades }),
   }));
 }
 
@@ -67,8 +68,8 @@ export const channel: AreaDef = {
     // Zone D: along the pool's top edge, the bank of a farm pond (D39).
     { image: 'pond.wall', side: 'top', from: 4500, to: 6500, depth: WIDE },
     { image: 'channel.wall', side: 'bottom', from: 0, to: 6500, depth: WIDE },
-    // Zone C: the narrows.
-    ...both(6500, 8500, NARROW),
+    // Zone C: the narrows. The boulders where they begin and end hide the strips' ends.
+    ...both(6500, 8500, NARROW, 170),
     ...both(8500, 12000, WIDE),
     // Right: rock either side of the lagoon's pass.
     { image: 'channel.wall', side: 'right', from: 0, to: 950, depth: 240 },

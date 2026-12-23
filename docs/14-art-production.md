@@ -121,7 +121,7 @@ One rig draws the player, every companion and every stage.
 | `shrimp.heart` | The heart: a soft white oval, tinted dark and shown at 35%, swelling on each beat (doc 18, `pulse`) | Centre |
 | `shrimp.gut` | One plate's length of the gut, white, to both ends. Six laid end to end, tinted grey to dark brown by how full the gut is (doc 18, `gutLine`) | Front end |
 | `shrimp.dot` | A small soft white dot, tinted dark: Écume's two at the base of her tail fan (T55) | Centre |
-| Lines | Antennae, antennules, legs, swimmerets | Drawn each frame by the rig |
+| Lines | Antennae, antennules, legs, swimmerets | Drawn each frame by the rig. A leg is two lines: a thick upper part and a thinner, paler end (T272) |
 
 Proportions are in `SHRIMP` and `PARTS` in `src/art/shrimpParts.ts`, in body lengths.
 
@@ -256,7 +256,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 
 | Name | Size | Status |
 |------|------|--------|
-| `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built |
+| `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built. Painted files (T271), `src/atelier/painted/shrimp.ts` |
 | `shrimp.heart` | 38 by 32 | Built |
 | `shrimp.gut` | 36 by 26 | Built |
 | `shrimp.dot` | 29 | Built |
@@ -282,10 +282,10 @@ This table is the checklist for the art. Update it in the same commit as a paint
 
 | Name | Size | Status |
 |------|------|--------|
-| `larva.early`, `larva.mid`, `larva.late` | 200 by 120 | Built. Each faces right. The body is about half the image long, so a larva is drawn twice as wide as its length |
-| `food.microalgae.a`, `.b`, `.c` | 64 | Built: a bead, a chain of beads, a disc |
-| `drift.copepod` | 96 | Built. Added. Faces right, feelers out sideways |
-| `drift.bell` | 256 | Built. Added. The bell is 184 across, the threads reach the edge |
+| `larva.early`, `larva.mid`, `larva.late` | 200 by 120 | Built. Each faces right. The body is about half the image long, so a larva is drawn twice as wide as its length. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `food.microalgae.a`, `.b`, `.c` | 64 | Built: a bead, a chain of beads, a disc. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `drift.copepod` | 96 | Built. Added. Faces right, feelers out sideways. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `drift.bell` | 256 | Built. Added. The bell is 184 across, the threads reach the edge. Painted file (T294), `src/atelier/painted/drift.ts` |
 | `drift.shaft` | 300 by 900 | Built. Laid on with the SCREEN blend |
 | `drift.rootShadow` | 640 by 200 | Built |
 
@@ -312,21 +312,21 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `thing.breathingRoot` | 64 | Built. Added. One peg. A field is many of them, each a small round obstacle |
 | `light.dapple` | 1024, tile | Built |
 | `mangrove.murk` | 512 by 288 | Built. Drawn at twice the size of the view |
-| `crab.body` | 220 by 190 | Built |
-| `crab.claw` | 170 by 90 | Built. Joint at (16, 45) |
-| `crab.burrow` | 128 | Built |
-| `thing.crabPellets` | 160 | Built. Added. The centre is left clear for the burrow |
+| `crab.body` | 220 by 190 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `crab.claw` | 170 by 90 | Built. Joint at (16, 45). Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `crab.burrow` | 128 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `thing.crabPellets` | 160 | Built. Added. The centre is left clear for the burrow. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
 | `snail.shell` | 160 by 90 | Built |
-| `hermit.legs` | 130 by 110 | Built. Added. Laid over the front of `snail.shell` |
-| `barnacle` | 48 | Built. Added. `paintBarnacle` in `painters/creatures.ts` draws one at any size |
-| `anemone.crown` | 256 | Built. Added (T127). The pale anemone's open tentacles, slender and glassy brown, in two rings round the middle. Drawn twice, the second smaller and turned, the two swaying apart |
-| `anemone.disc` | 96 | Built. Added (T127). The disc in the middle of the crown, with pale lines and the mouth |
-| `anemone.shut` | 96 | Built. Added (T127). Folded in after a touch: a small knob with its folds |
-| `fish.small` | 110 by 44 | Built |
+| `hermit.legs` | 130 by 110 | Built. Added. Laid over the front of `snail.shell`. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `barnacle` | 48 | Built. Added. `paintBarnacle` in `painters/creatures.ts` draws one at any size. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `anemone.crown` | 256 | Built. Added (T127). The pale anemone's open tentacles, slender and glassy brown, in two rings round the middle. Drawn twice, the second smaller and turned, the two swaying apart. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `anemone.disc` | 96 | Built. Added (T127). The disc in the middle of the crown, with pale lines and the mouth. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `anemone.shut` | 96 | Built. Added (T127). Folded in after a touch: a small knob with its folds. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `fish.small` | 110 by 44 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
 | `bird.shadow.body` | 1024 by 720 | Built |
 | `bird.shadow.head` | 470 by 220 | Built |
-| `bird.foot` | 440 | Built |
-| `bird.beak` | 200 by 70 | Built |
+| `bird.foot` | 440 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `bird.beak` | 200 by 70 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
 | `bird.splash` | 320 | Built |
 
 ### Lagoon
@@ -346,16 +346,16 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `light.caustics` | 1024, tile | Built |
 | `fx.glow` | 32 | Built |
 | `thing.sandVolcano` | 110 | Built. Added |
-| `seaStar` | 260 | Built. Added. The cushion sea star of zone H. It has no front |
-| `turtle.shell` | 860 by 720 | Built. Head end to the right. Five middle plates, four side plates on each side, a rim of small ones, pale streaks fanning across each |
-| `turtle.head` | 220 by 180 | Built. The neck comes from the left edge |
-| `turtle.flipper.front` | 480 by 210 | Built. Joint at the left, tip curving back |
-| `turtle.flipper.rear` | 250 by 170 | Built |
-| `fish.hunter.body` | 600 by 170 | Built. The tail root at the left, the snout at the right |
-| `fish.hunter.tail` | 170 by 170 | Built. Its joint is at the right |
-| `goby` | 130 by 60 | Built |
-| `pistol.body` | 100 by 60 | Built. The small claw is part of it |
-| `pistol.claw` | 70 by 44 | Built. Joint at the left |
+| `seaStar` | 260 | Built. Added. The cushion sea star of zone H. It has no front. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.shell` | 860 by 720 | Built. Head end to the right. Five middle plates, four side plates on each side, a rim of small ones, pale streaks fanning across each. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.head` | 220 by 180 | Built. The neck comes from the left edge. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.flipper.front` | 480 by 210 | Built. Joint at the left, tip curving back. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.flipper.rear` | 250 by 170 | Built. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `fish.hunter.body` | 600 by 170 | Built. The tail root at the left, the snout at the right. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `fish.hunter.tail` | 170 by 170 | Built. Its joint is at the right. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `goby` | 130 by 60 | Built. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `pistol.body` | 100 by 60 | Built. The small claw is part of it. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `pistol.claw` | 70 by 44 | Built. Joint at the left. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
 | `sand.load` | 96 | Built. Added. A load of wet sand the pistol shrimp pushes out, drawn 0.4 BL wide (T107) |
 | `fx.sandPuff` | 128 | Built. Added. A puff of pale silt from a sand volcano, lighter than the bed, swelling to 1.1 BL as it thins (T108). Also the silt the shrimp stirs, tinted by the place (T141) |
 
@@ -365,13 +365,13 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 
 | Name | Size | Status |
 |------|------|--------|
-| `waste.bottle` | 640 by 220 | Built. Neck to the right, cap gone |
-| `waste.bag` | 600 by 520 | Built. Handles at the left, one torn |
-| `waste.rope` | 720 by 260 | Built |
-| `waste.sandal` | 560 by 240 | Built. Toe to the right |
-| `waste.foam` | 300 by 260 | Built |
-| `waste.sack` | 760 by 640 | Built. Open end at the left |
-| `waste.pipe` | 720 by 200 | Built. Open end to the right |
+| `waste.bottle` | 640 by 220 | Built. Neck to the right, cap gone. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.bag` | 600 by 520 | Built. Handles at the left, one torn. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.rope` | 720 by 260 | Built. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.sandal` | 560 by 240 | Built. Toe to the right. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.foam` | 300 by 260 | Built. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.sack` | 760 by 640 | Built. Open end at the left. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.pipe` | 720 by 200 | Built. Open end to the right. Painted file (T293), `src/atelier/painted/litter.ts` |
 
 ### Channel, shadow, open sea
 
@@ -387,6 +387,8 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `shadow.hull` | 1024 by 280, shown four times larger | Built. One long dark shape, darkest along the keel, blunt at the stern and drawn out to a point at the bow, on the right. Blurred, with a faint halo. No light painted in, so it may be turned any way |
 | `shadow.grid` | 440 by 1024 | Built. Changed (T119): the whole band, not a tile, shown 6 by 14 BL and moving toward its right. A diamond mesh drawn out along the pull, cells about half a BL, its strands blurred and sagging a little; a faint shade over all; ragged soft edges; at half strength |
 | `fx.silt` | 256 | Built. A lumpy soft puff of pale grey-brown silt, thinning to nothing at its rim |
+| `shadow.furrow` | 1024 by 160, repeats sideways | Built. Added (T250). One furrow along the bed: a dark groove, its lower wall lit, a bank of thrown sand on each side with clods that each have a small shade. Lit from the upper left, so never flipped |
+| `shadow.swept` | 1024, tile | Built. Added (T250). The channel's bed with its ripples dragged flat: soft patches of `#2B3A55` and `#454C59`, about 46 long scrapes that thin out at both ends, grit. Laid over the bed at 80% |
 | `sea.blue` | 1024, tile | Built. The open sea's water, `#0A2E6E`, with very large, very faint patches a little lighter and darker. No bed |
 | `sea.deep` | 256 | Built. Added (T122). One round wash of the deep's `#061A40`, full in the middle and fading to nothing at its rim, shown very large over the blue so the water darkens toward the deepest point: doc 11's wash |
 | `sea.ledge` | 760 by 420 | Built. The last rock: a long slab lit on its upper left, faint layers across it, its lower edge overhanging a dark hollow, its shadow on the sand below. Drawn as cover |
@@ -399,29 +401,119 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `pond.plume` | 256 | Built. Changed (T116). One soft round stain of greener water with silt in it; the plume is a row of them from the gate, growing and thinning |
 | `pond.shape` | 252 by 112 | Built. Added (T116). One of the pond's shrimp seen through its water: a pale shape facing right, tail fan spread, the joins of the abdomen faint, the long antennae swept back. Never pink, never curled |
 
+### The coast after the story (D52)
+
+In `src/art/painters/pools.ts`. How the tide draws the rock: "The tide on the rock", below.
+
+| Name | Size | Status |
+|------|------|--------|
+| `pools.bed` | 1024, tile | Built (T222). The pools' floor: coarse sand and broken shell, small stones crusted with pink |
+| `pools.rock` | 1024, tile | Built (T222). Old lava from above, dry and pale: rounded lumps lit on the upper left, small dark pits, thin cracks. The tide darkens it where it is wet |
+| `pools.boulder.a`, `.b` | 560 | Built (T222). A stone in a pool: green turf on its top, a pink crust low on its sides, a few small barnacles. `b` is longer |
+| `pools.crevice` | 340 by 150 | Built (T222). A dark slot between two slabs of the same warm rock. Drawn as cover, over the shrimp |
+| `pools.urchin` | 220 | Built (T222). A violet urchin sunk in the round hole it has worn, short thick spines all round |
+| `pools.chiton` | 240 by 170 | Built (T222). An oval, eight plates down its back in a banded leathery rim |
+| `pools.barnacles` | 300 by 240 | Built (T222). A crowd of them, big and small, some grown on others |
+| `pools.blowhole` | 380 by 320 | Built (T222). A crack that opens on a dark shaft, its lips worn smooth |
+| `pools.den` | 620 by 520 | Built (T222). A dark hole under a slab, stones drawn up to it, empty shells in a ring about its mouth |
+| `food.seaLettuce` | 340 by 290 | Built (T222). Thin green sheets held at one point, ruffled at the edge, lying over one another |
+| `fx.spray` | 360 | Built (T222). Froth: a ring of small white bubbles, thin. Grows and fades over the blowhole |
+
+### The cove (doc 17, T225)
+
+In `src/art/painters/cove.ts`.
+
+| Name | Size | State |
+|------|------|-------|
+| `cove.sandCrab` | 150 by 100 | Built (T225). A smooth grey barrel, blunt at both ends, short flat legs folded along it, two eyes on thin stalks. Faces right |
+| `cove.sandCrab.feathers` | 130 | Built (T225). Its two feathery antennae, held up out of the sand once it has dug in. They open to the right |
+| `cove.hollow` | 900 by 760 | Built (T225). A wide dish in the sand with a pale rim, and the scrapes of flippers going out over it |
+| `cove.turtleAsleep` | 1000 by 720 | Built (T225). The lagoon's green turtle at rest, made of its own parts: flippers folded back along the shell, silt settled on it |
+| `fx.surf` | 1024 by 240, tile | Built (T225). The front of a wave as it runs up the sand: lace, thickest at its leading edge, which is the top |
+| `pelican.shadow` | 900 by 760 | Built (T225). A pelican from below: long bent wings, a long bill. Soft at its edges. Faces right |
+
+
+### The reef
+
+In `src/art/painters/reef.ts`.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `reef.bed` | 1024, tile | Built (T226). Pale coral sand with broken branches of coral in it |
+| `reef.pavement` | 900 by 820 | Built (T226). A stretch of the reef's own rock, knobbly and crusted pink, turf in its dips. Its edge runs out under the sand |
+| `reef.rubble` | 80 | Built (T226). A bit of branching coral, bleached and worn |
+| `reef.coral.a` | 560 | Built (T226). A massive head of round lobes, gold |
+| `reef.coral.b` | 560 | Built (T226). A bush of short thick branches seen end on, rose, pale at the tips |
+| `reef.coral.c` | 560 | Built (T226). A massive head of smaller lobes, green |
+| `reef.crust.a` | 200 by 180 | Built (T226). An encrusting sponge, orange, with a few dark mouths |
+| `reef.crust.b` | 200 by 180 | Built (T226). The same, violet |
+| `reef.seaFan.a` | 640 by 560 | Built (T226). A violet sea fan bent over by the swell, its foot at the left. A cover |
+| `reef.seaFan.b` | 640 by 560 | Built (T226). The same, gold |
+| `reef.longSpines` | 600 | Built (T226). An urchin with needles longer than a shrimp is wide, five pale marks on its ball. A cover |
+| `reef.gardener` | 230 by 120 | Built (T226). The gardener fish: short, thick, dark, a blue line along its back. Faces right |
+| `reef.lobster` | 480 by 380 | Built (T228). A slab, the hole under it, and the front of a spiny lobster looking out. Faces right |
+| `reef.lobster.antenna` | 620 by 30 | Built (T228). One antenna, ringed, its base at the left |
+| `octopus.arm` | 1000 by 150 | Built (T227). An arm laid out straight, base at the left, suckers showing along both edges |
+| `octopus.eyes` | 260 by 150 | Built (T227). What shows of it in its den: a fold of skin and two eyes, a dark bar in each |
+| `food.turf` | 340 by 300 | Built (T226). A short dense lawn of algae, combed all ways |
+
+
+### The boulders
+
+In `src/art/painters/boulders.ts`.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `boulders.giant.a` | 1100 | Built (T230). The top of a rock as large as a house: worn faces, cracks, turf, pink crust. Solid, or the roof of a cave |
+| `boulders.giant.b` | 1100 | Built (T230). The same, flatter |
+| `boulders.giant.c` | 1100 | Built (T230). A third |
+| `boulders.mouth` | 460 by 560 | Built (T230). A way in under a great rock: a dark arch and the lip of rock over it. Opens to the right |
+| `boulders.dark` | 640 | Built (T230). The dark of a cave: clear in the middle, nearly black at the edge. Over the night, centred on the shrimp |
+| `boulders.seaCucumber` | 320 by 130 | Built (T231). A thick knobbly roll dusted with sand, feelers spread at its mouth. Faces right |
+| `boulders.sandString` | 90 by 60 | Built (T231). One heap of the string of sand it leaves |
+| `boulders.parrotfish` | 760 by 380 | Built (T232). A parrotfish asleep, and the bubble round it. Faces right |
+
+
+### The blue edge
+
+In `src/art/painters/edge.ts`. The rest of it is the open sea's and the coast's.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `edge.cold` | 640 | Built (T233). A cloud of cold green water, soft all round. Shown very large, two of them turning against each other |
+
+### The map in the carnet (T235)
+
+Each is made of the place's own pictures drawn small on its own ground, seen from above, the land to the right. The edge is a wash's: uneven, paler, with the pigment gathered in a line. `src/art/painters/map.ts` lists what stands where.
+
+| Name | Size | Status |
+|------|------|--------|
+| `map.mangrove`, `.lagoon`, `.channel`, `.shadow`, `.openSea` | 360 × 540 | Built (T235). The story's stretch. The shadow shows the hull's shade only, never the net |
+| `map.tidePools`, `.cove`, `.reef`, `.boulders`, `.blueEdge` | 360 × 540 | Built (T235). The rocky coast |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.
 
 | Name | Size | Status |
 |------|------|--------|
-| `farm.tank.floor` | 1024, tile | Built (T152). Off-white `#E9ECE6`, broad faint unevenness, brush scuffs, thin broken rings of dried scale. Tiled under the whole tank. In `src/art/painters/farm.ts` |
+| `farm.tank.floor` | 1024, tile | Built (T152). Off-white `#E9ECE6`, broad faint unevenness, brush scuffs, thin broken rings of dried scale. Tiled under the whole tank. In `src/art/painters/farm.ts`. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
 | `farm.tank.rim` | 1024 | Built. Added (T152). The white beyond the tank's wall: clear inside, white from just past the wall's round (at 0.84 of the half-width, `TANK_RIM`) to the corners. Drawn under `farm.tank.wall`, centred on the tank, at the tank's width over 0.84 |
-| `farm.tank.wall` | 512 by 128, repeats sideways | Built (T152). A stretch of the wall from straight above, its top toward the outside: the white lip with a crisp grey edge, the face curving down out of the light to grey at its foot (at 0.69 of the height, `TANK_WALL_FOOT`), faint streaks where water ran, and an opaque soft shade on the floor along the foot. 180 stretches laid round the tank, each turned to face the middle, 150 px deep |
-| `farm.tank.drain` | 256 | Built. Added (T153). The drain in the middle of the tank (doc 11) from straight above: a round screen of fine pale mesh over the dark of the pipe, in a raised grey ring lit on its top, a soft shade on the floor round it. Drawn 300 px across, about 4 BL |
-| `farm.larva.tank.0`, `farm.larva.tank.1`, `farm.larva.tank.2`, `farm.larva.tank.3`, `farm.larva.bag.0`, `farm.larva.bag.1`, `farm.larva.bag.2`, `farm.larva.bag.3` | 200 by 120 | Built (T191). The Drift's `larva.late` with its limbs in the four moments of a beat. In the tank its edges are drawn firmer, so that a clear body shows on the white floor; in the bag it is as in the Drift |
-| `farm.bag` | 1024 by 576 | Built (T154). Inside the bag from above: a round of cold water `#5B6F6C` pressed in by clear plastic, the plastic curving up all round it, dark at its foot and catching light above, folded in creases out to the edges; dim light through it, brighter at the top left; faint creases under the water; bubbles along the top edge where the air is; the edges darker. Its round of water ends at 0.62 of the half-height (`BAG_WATER`). Laid under the postlarvae, centred on the bag |
-| `farm.pond.liner` | 1024, tile | Built (T152). Black plastic under green water, patches of a thin film over it, soft creases, a straight seam where two sheets overlap at 0.62 of the height (T50) |
-| `farm.pond.wheel` | 640 by 360 | Built (T155). A paddle wheel seen from below the surface, the way it drives the water to the right: its two floats dark along the edges, between them the band where the paddles dip, white with churned bubbles, three paddles dark across it, a trail of bubbles after; soft all over, seen through the green. Drawn 13 BL long at the surface, faint, a second copy a quarter BL on crossfaded with it so the paddles seem to pass |
-| `farm.pond.sludge` | 512 | Built (T155). A black patch with a soft, lumpy edge, a dull sheen where it bulges, grains of it scattered at the rim. Laid four times over itself in the pond's middle, 1300 to 2700 px across, so the whole has no round edge |
-| `farm.pond.bank` | 1024 by 400, repeats sideways | Built (T155). The bank from inside the pond, under the same black plastic, lighter toward the top where it rises under less water, the film thinner on it; a dark anchor line along the crest, the sheet sagging between anchors with folds running down from each sag; solid to 0.72 of the height (`POND_BANK_FOOT`), then a soft shade on the floor |
-| `farm.pond.gate` | 640 by 660 | Built (T157). The gate through the bottom bank from above, from the pond: its mouth at the top, at the bank's foot, the passage running out to the channel at the bottom. Two concrete cheeks 102 wide, stained green, grooves on their inner faces for the screen and the boards; between them, 3 BL, a floor of clay under the pond's green water at the mouth and the channel's paler water at the far end, ripples of silt across it; the liner folded over the sill. Drawn 4.4 BL across over the bank (`FarmGate`) |
-| `farm.pond.boards` | 640 by 660 | Built (T157). Clear but for the boards across the passage at 160 to 196 down: the top one's edge with its grain, and the water spilling over it, churned pale. Drawn over `farm.pond.gate`, under what swims over it; taken out as the gate opens |
-| `farm.pond.screen` | 640 by 660 | Built (T157). Clear but for the screen across the mouth at 26 to 56 down: a dark frame, a fine mesh, film and silt caught on it. Drawn over the wild shrimp that come up to it; lifted out as the gate opens |
+| `farm.tank.wall` | 512 by 128, repeats sideways | Built (T152). A stretch of the wall from straight above, its top toward the outside: the white lip with a crisp grey edge, the face curving down out of the light to grey at its foot (at 0.69 of the height, `TANK_WALL_FOOT`), faint streaks where water ran, and an opaque soft shade on the floor along the foot. 180 stretches laid round the tank, each turned to face the middle, 150 px deep. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
+| `farm.tank.drain` | 256 | Built. Added (T153). The drain in the middle of the tank (doc 11) from straight above: a round screen of fine pale mesh over the dark of the pipe, in a raised grey ring lit on its top, a soft shade on the floor round it. Drawn 300 px across, about 4 BL. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
+| `farm.larva.tank.0`, `farm.larva.tank.1`, `farm.larva.tank.2`, `farm.larva.tank.3`, `farm.larva.bag.0`, `farm.larva.bag.1`, `farm.larva.bag.2`, `farm.larva.bag.3` | 200 by 120 | Built (T191). The Drift's `larva.late` with its limbs in the four moments of a beat. In the tank its edges are drawn firmer, so that a clear body shows on the white floor; in the bag it is as in the Drift. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `farm.bag` | 1024 by 576 | Built (T154). Inside the bag from above: a round of cold water `#5B6F6C` pressed in by clear plastic, the plastic curving up all round it, dark at its foot and catching light above, folded in creases out to the edges; dim light through it, brighter at the top left; faint creases under the water; bubbles along the top edge where the air is; the edges darker. Its round of water ends at 0.62 of the half-height (`BAG_WATER`). Laid under the postlarvae, centred on the bag. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
+| `farm.pond.liner` | 1024, tile | Built (T152). Black plastic under green water, patches of a thin film over it, soft creases, a straight seam where two sheets overlap at 0.62 of the height (T50). Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.wheel` | 640 by 360 | Built (T155). A paddle wheel seen from below the surface, the way it drives the water to the right: its two floats dark along the edges, between them the band where the paddles dip, white with churned bubbles, three paddles dark across it, a trail of bubbles after; soft all over, seen through the green. Drawn 13 BL long at the surface, faint, a second copy a quarter BL on crossfaded with it so the paddles seem to pass. Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.sludge` | 512 | Built (T155). A black patch with a soft, lumpy edge, a dull sheen where it bulges, grains of it scattered at the rim. Laid four times over itself in the pond's middle, 1300 to 2700 px across, so the whole has no round edge. Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.bank` | 1024 by 400, repeats sideways | Built (T155). The bank from inside the pond, under the same black plastic, lighter toward the top where it rises under less water, the film thinner on it; a dark anchor line along the crest, the sheet sagging between anchors with folds running down from each sag; solid to 0.72 of the height (`POND_BANK_FOOT`), then a soft shade on the floor. Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.gate` | 640 by 660 | Built (T157). The gate through the bottom bank from above, from the pond: its mouth at the top, at the bank's foot, the passage running out to the channel at the bottom. Two concrete cheeks 102 wide, stained green, grooves on their inner faces for the screen and the boards; between them, 3 BL, a floor of clay under the pond's green water at the mouth and the channel's paler water at the far end, ripples of silt across it; the liner folded over the sill. Drawn 4.4 BL across over the bank (`FarmGate`). Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.boards` | 640 by 660 | Built (T157). Clear but for the boards across the passage at 160 to 196 down: the top one's edge with its grain, and the water spilling over it, churned pale. Drawn over `farm.pond.gate`, under what swims over it; taken out as the gate opens. Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.screen` | 640 by 660 | Built (T157). Clear but for the screen across the mouth at 26 to 56 down: a dark frame, a fine mesh, film and silt caught on it. Drawn over the wild shrimp that come up to it; lifted out as the gate opens. Painted file (T288), `src/atelier/painted/farmPond.ts` |
 | `farm.pond.net` | 512 | Built (T157). The bag net's mesh as a shadow on the clay: a soft grid, its lines bowed where it sags, fading out toward the edges. Shown in the gate's passage once it is open, 3.2 BL across |
-| `farm.pond.sand` | 1024, tile | Built (T211). "Another pond": sand laid over the liner, under the same green water: pale brown, grains, short low ripples broken here and there. In `src/art/painters/farmChanges.ts` |
-| `farm.pond.dug` | 256 by 146 | Built (T211). The low mound over a shrimp dug into the sand, clear at its front, where the eyes and the antennae show. Laid over the picture of a shrimp at rest, 1.34 times its length |
-| `farm.pond.sheet` | 640 by 360 | Built (T211). A sheet of pale fabric hung from a float, from above and a little to one side: the float along the top, tied at five places, soft folds, green growth on it, an uneven hem. Laid over whoever is beneath, as a leaf is |
+| `farm.pond.sand` | 1024, tile | Built (T211). "Another pond": sand laid over the liner, under the same green water: pale brown, grains, short low ripples broken here and there. In `src/art/painters/farmChanges.ts`. Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.dug` | 256 by 146 | Built (T211). The low mound over a shrimp dug into the sand, clear at its front, where the eyes and the antennae show. Laid over the picture of a shrimp at rest, 1.34 times its length. Painted file (T288), `src/atelier/painted/farmPond.ts` |
+| `farm.pond.sheet` | 640 by 360 | Built (T211). A sheet of pale fabric hung from a float, from above and a little to one side: the float along the top, tied at five places, soft folds, green growth on it, an uneven hem. Laid over whoever is beneath, as a leaf is. Painted file (T288), `src/atelier/painted/farmPond.ts` |
 | `farm.change.fewer`, `farm.change.sand`, `farm.change.sheets`, `farm.change.air` | 640 by 500 | Built (T211). The four pictures of the page of "Another pond": two shrimp far apart; one on the sand and one dug in; one coming out from under a sheet; a wheel's bubbles over two. In pencil until chosen: `ensurePencil` in `src/art/pencil.ts` makes the grey copy, so they are painted once |
 | `farm.pond.murk` | 512 by 288 | Built (T152). Opaque green `#3F5228`, clear only within about 3 BL of the centre. The pond's `light.murk`, drawn as the lagoon's murk is |
 | `farm.place.tank` | 512 | Built (T158). The journal's picture of the tank: its whole round from above, `farm.tank.floor` inside the wall, the drain (`farm.tank.drain`) in the middle, about 450 of the young as short grey strokes, the shade where the wall curves up, and the white lip round it |
@@ -437,6 +529,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `ui.paper` | 1024, tile | To paint |
 | `ui.keycap` | 96 | To paint |
 | `icon.tab.discoveries`, `.companions`, `.feel`, `.challenges`, `.achievements` | 64 | Built. A leaf, three small shrimp, an antenna tip with ripples, a spiral, a stamp ring |
+| `icon.tab.coast` | 64 | Built. Added (T235). A shore line winding down, the sea washed to its left, two rings of land to its right, for "The coast" |
 | `icon.tab.wild` | 64 | Built. Added (T126). A scatter of eight faint rings of eggs round one washed and inked, for "A wild life" |
 | `icon.tab.humans` | 64 | Built. Added (T124). A square of mesh with a green-grey wash, for "Among humans" |
 | `icon.tab.lives` | 64 | Built. Added (T194). Two shrimp side by side, one washed in open water, one inside a square with straight sides, for "Two lives" |
@@ -516,11 +609,65 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Night | `#1B2350` with MULTIPLY at 86%, over the murk too. No caustics. Where the place sees the sky, `light.moon` in the dapple's two layers over that, with the SCREEN blend at 35% of `sky` as the night deepens, shivering (T139). Then glowing plankton: `fx.glow` points 0.1 to 0.22 BL wide with the SCREEN blend at 22%, two for each square BL in the bright shallows and a third as many elsewhere. Within 1.5 BL of the wake of anything moving, up to full strength and 2.6 times wider |
 | Over everything | `fx.vignette` stretched to the screen, then `fx.grain` at 7% |
 
+## Painted files (D54)
+
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea, the farm, the animals, the litter and the Drift are done. Light, shadows, bubbles, icons and what is gone in a second are still drawn by code.
+
+| Step | Where | What |
+|------|-------|------|
+| 1. Model | `src/atelier/painted/relief.ts` | The thing as a height above the bed at each pixel, with its colour and the way its surface runs. A root is a tube with furrowed bark; a tangle is many tubes, one over another |
+| 2. Light | `lightUp`, same file | Light from the upper left, worked out from the heights, so that each root throws its shadow on the one below |
+| 3. Paint | `src/atelier/painted/brush.ts` | Thousands of strokes, broad ones first and fine ones last. Each has one colour, follows the surface and shows its bristles. Then the pores, a darker rim, an edge that wanders, the paper's grain |
+| 4. Keep | `npm run paint`, or `npm run paint -- mangrove.mud` | `tools/paint/paint.mjs` paints them in a browser and saves `public/assets/images/<name>.webp`. The same picture comes out every time |
+
+| Where in `src/atelier/painted/` | What |
+|---|---|
+| `kit.ts` | What the places share: the colours of mud, bark and algae, bent and sunk roots, beds that repeat, strips that repeat sideways, small things on their own |
+| `mangrove.ts` | The mud, the sand, the roots, the tangles, the litter, the algae film, the snail |
+| `mangroveEdges.ts` | The wall of roots, the bank, the clumps at the creek's mouth, the hollow |
+| `mangroveThings.ts` | The green leaves on the surface, the fallen ones, the golden film, the seedlings, the sunken branch |
+| `lagoon.ts` | The lagoon's sand, the seagrass and the fuzz on it, the beach, the small things on the bed |
+| `rocks.ts` | Boulders, the flat rock with a gap under it, the lagoon's rocky edge, pebbles. `addStone` lays one stone, of any kind of rock (`RockSkin`) |
+| `channel.ts` | The channel's bed, its walls, boulders and crevices of slate, the sea fan, drifting seaweed, and the moon's light (`MOON`) |
+| `sea.ts` | The last rock at the shelf's edge |
+| `pondBank.ts` | The farm pond's bank and gate as the channel sees them |
+| `farmPond.ts` | The farm's pond from inside: the liner, its bank, the sludge, a wheel, the gate with its boards and screen, and the sand, the mound and the sheet of "Another pond". `alongFolds` turns the brush along folds |
+| `farmRooms.ts` | The hatchery's tank and the inside of the bag |
+| `figures.ts` | What the animals and the litter share: light from nearly straight above, a rounded shape (`addShape`), a long body (`spindle`), and how much of a small mark shows through the brush (`crisp`) |
+| `mangroveAnimals.ts` | The fiddler crab, its burrow and its pellets, the hermit crab's legs, the young fish, the barnacle, the anemone, the bird's foot and beak |
+| `lagoonAnimals.ts` | The turtle, the hunting fish, the goby, the pistol shrimp, the sea star |
+| `drift.ts` | The larva in its three shapes, the postlarva of the farm, the glass hopper, the bell, the floating algae |
+| `litter.ts` | The litter: the bottle, the bag, the rope, the sandal, the foam, the sack, the pipe |
+| `shrimp.ts` | The parts of the shrimp's body |
+| `index.ts` | All of them by name, for `npm run paint` |
+
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 40 for the mangrove, 1.5 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own, three pieces of litter and the larva of the next life. The Drift has eight, under 0.1 MB. The farm has ten for the tank, five for the bag and 11 for the pond, 0.8 MB in all. The Drift, the tank and the bag have scenes of their own, so `DriftScene` and `FarmRoomScene` load theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+
+The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
+
+- See it in the game: `?explore=mangrove`, and `&drawn` for the same place drawn by code. In the atelier: `atelier.html?show=scenes&painted`.
+- To paint another place: paint all it shows, look at it in the game, show the author, and add its names to `PAINTED_IN`.
+- Paint a large picture larger than it is kept (`shrunk`), and keep it close to the size the game shows it at: 1.13 pixels for each pixel of the place.
+- Short dabs on rock, along each face of it. Long strokes that go round a rock read as fur.
+- A wall of rock is laid stone by stone, long flat slabs in rows that step down. Ledges worked out as lines, with joints between them, read as brick.
+- Along a fold, the strokes run along it (`alongFolds`). Laid across, they cut it into pieces that read as stitches.
+- Clear plastic only shows where it turns: thin hard gleams on its folds, and small flat faces between them. Soft shading alone reads as cloth.
+- An animal turns every way, so its light falls from nearly straight above, and it has no shade of its own: `shadow.soft` lies under it.
+- Marks smaller than the brush, such as a turtle's scales, a pistol shrimp's bands or a sea star's knobs, are lost under the strokes. Let what is under the strokes show through (`crisp`). On a hard shell, short strokes: long ones read as fur, and strokes in rings read as cut wood.
+- Thin plastic film reads as leather when its creases close into cells, and as a bag when they are long and gather toward the handles. A pipe or a bottle needs short strokes and few scuffs: long streaks along it read as wood.
+- A clear body is one that says how solid it is at each pixel: least in its middle, more at its edge, most where something inside it shows. Over a white floor it needs a dark line round it. Bristles that fan out from the end of a limb read as fingers: set them along both sides, like a feather.
+- Where an edge strip ends inside a place, a rock hides the end and the strip thins out behind it (`fades` in `WallDef`).
+- The seagrass is painted on the lines of the drawn clumps (`bladesOf` in `painters/lagoon.ts`), so that the fuzz, which is a food and a picture of its own, lies on its blades.
+- Little shade of its own on a thing the journal has an entry for. The pale rim of what the shrimp notices shows through a wide soft shade, and reads as fog.
+- A painted picture keeps the name, the direction, the shape and the solid part of the one it stands for (`fit.ts`). Its size may differ, except where a joint is measured on it: `snail.shell` and the parts of the crab, the hermit crab, the turtle, the hunting fish and the pistol shrimp.
+- Colours come from the same palette, a little greyer. No shadow is painted in, but for the thin shade that roots throw on the mud beneath them.
+- Measured on 2026-12-23 on a machine with no graphics card, from opening the address to playing: 2.1 to 2.4 s before and 1.2 to 1.3 s after on a computer; 6.6 to 7.2 s before and 5.3 to 5.4 s after as a phone on a 9 Mbit/s line with a processor four times slower. The files take longer to come and nothing is left to draw. The frame rate is the same.
+
 ## Replacing a painter with a painted file
 
 1. Paint the picture at the size in the manifest, facing right, with the same origin.
 2. Save it as `public/assets/images/<name>.webp`, or `.png` if it needs a clean transparent edge.
-3. Add the name to the list of files loaded in `Preload`.
+3. Add the name to each place that shows it in `PAINTED_IN`, in `src/data/painted.ts`.
 4. If someone else made it, add a row to `CREDITS.md` in the same commit. The content test fails without it.
 5. Leave the painter in place. It is the fallback, and the atelier still shows it.
 

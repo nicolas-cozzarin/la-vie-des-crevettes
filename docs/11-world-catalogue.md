@@ -37,7 +37,7 @@ The shrimp stays about the same size on screen all its life. The world is drawn 
 |------|--------------|-----------------|------------------|--------------------|--------------------------------|
 | Drift | Larva | under 1 cm | 44 to 70 | not to scale | |
 | Mangrove | Juvenile | 3 cm | 110 | 37 | 4 BL: a roof |
-| Lagoon | Sub-adult | 8 cm | 124 | 15.5 | 1.5 BL |
+| Lagoon, tide pools | Sub-adult | 8 cm | 124 | 15.5 | 1.5 BL |
 | Channel, Shadow | Sub-adult | 12 cm | 140 | 11.7 | 1 BL |
 | Open sea | Adult | 17 cm | 158 | 9.3 | 0.7 BL: a scrap |
 
@@ -230,7 +230,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 | `bird.beak` | 1.3 BL | The tip of a dark dagger-shaped beak, seen for a fifth of a second in the middle of a splash |
 | `bird.splash` | 2.5 BL | A burst of pale ripples and a few bright droplets |
 
-The toes alone are almost three times the length of the shrimp. The proposed bird is a snowy egret, which has black legs and yellow feet (to check that it lives along this coast).
+The toes alone are almost three times the length of the shrimp. The bird is a snowy egret, which has black legs and yellow feet. It nests in lagoons of this coast (MELLINK2008).
 
 ## Chapter 2. Lagoon
 
@@ -310,7 +310,7 @@ Beats: arrive by day, burrow, rest until dusk. At dusk the shoal comes out: graz
 **Hunting fish** `creature.huntingFish`. 4.5 BL long.
 - Look: from above, a long narrow spindle, dark olive-grey on the back, a pointed head, two side fins held out a little, a forked tail. A thin dark line runs the length of each side. In mid-water, with its shadow on the sand half a BL away.
 - Does: see doc 10. Its tail beats slowly on patrol, fast in the pause before a charge.
-- Proposed species for the drawing: a snook (to check which kind lives on this coast).
+- Species for the drawing: a snook. The black snook, *Centropomus nigrescens*, lives on this coast, from Baja California to Peru, and enters mangroves and lagoons (FISHBASESNOOK).
 
 **Sea star** `creature.seaStar`, *added*. 1.5 BL. A fat five-armed star, tan with a net of raised orange-brown knobs, on the sand in zone H. Moves too slowly to see. 
 
@@ -376,6 +376,8 @@ x:  0        1500        3000        4500        6000    7000
 | `shadow.hull` | Effect | 30 by 8 BL | One long dark shape, pointed at one end, edges soft | Crosses in 6 s |
 | `shadow.grid` | Effect | Band of 14 by 6 BL | A grid of dark blurred lines, cells of 0.5 BL, at half strength `#0E1420`. The band's edges are a little ragged | Sweeps along the bed at 2.2 BL per second |
 | `fx.silt` | Effect | Clouds of 3 to 6 BL | Pale grey-brown soft puffs | Hang for 20 s after the grid has passed, then thin |
+| `shadow.furrow` | Ground, a strip | 0.8 BL wide | A groove cut along the bed, its near wall in shade and its far wall lit, with a low bank of thrown sand and small clods on each side | Two, 14 BL apart, along the net's whole way (T250). They stay |
+| `shadow.swept` | Ground, a strip | 14 BL wide | The bed between the furrows: no ripples, long low scrapes the way the net went, a little see-through | As the furrows |
 | `shadow.outcrop` | Obstacle with cover | 4 BL | A cluster of rocks with one dark crevice | The only shelter |
 
 Nothing here has a journal text. The place has an entry with a drawing and a name and no words.
@@ -414,7 +416,195 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 | `thing.eggs` | Effect, discovery | A cloud of thousands of pale points | Rises from the player and spreads, like dust in light |
 | `thing.longSound` | Sound, discovery, *added* | No image. A long low call, far away | Once, in the deep. Never explained |
 
-Spawning: the eggs rise. The view follows one point of light as it drifts. It becomes `larva.early`. The drift begins again, with the generation count one higher.
+Spawning: the eggs rise. The view follows one point of light as it drifts, for 8 s or until the facts that come with the spawning have been said, about 32 s the first time (T254). It becomes `larva.early`. The drift begins again, with the generation count one higher.
+
+## The coast after the story (D52)
+
+Places no story leads to. They open in the free life, through a way that is shut while the story is told. Doc 17 is the plan for all of them. What each is made of is here once it is built.
+
+### Tide pools
+
+**Mood:** bright, busy, never the same for long. **Size:** 12000 by 8000, about 97 by 65 BL: three times the mangrove. **Time:** the whole day and night. **Threat:** the wading bird. **Scale:** the lagoon's, 124 px.
+
+Old lava that the sea covers and leaves twice a day. At high tide it is one water over the whole rock. At low tide it is a chain of pools joined by gullies, and two pools joined to nothing. The way in is a creek at the bottom of the mangrove, open in the free life only.
+
+```
+x:  0      1500    3000    4500    6000    7500    9000    10500   12000
+    +--------+-------+-------+-------+-------+-------+-------+-------+
+    |  L     |       |       |       |       |   creek from the      |
+    |  the   |     o F       |       |  B    |   A   mangrove        |  y 1500
+    |  gutter|  blow-|       D       |garden |       |       |       |
+    |        |  hole |     urchins   |       |       |    C          |  y 3000
+    |        |       |       |       |      E        |               |
+    |        |       |    G          |   great pool  |       H       |  y 4500
+    |        |       |   den         |               |  hermit crabs |
+    |        |       |       |       |    J          |               |  y 6000
+    |        |    K alone    |       |  meadow       |       I alone |
+    +--------+-------+-------+-------+-------+-------+-------+-------+
+```
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The creek | (9200, 600) | Sandy mud from the mangrove running out over rock | The way in and out |
+| B. The garden | (7300, 1650) | Seven anemones on the rock, a sea star | They sting (D46) |
+| C. | (10500, 2800) | A deep round pool, small fish | |
+| D. The urchins | (5500, 2450) | Ten urchins in the holes they have worn, a shed shell | A slalom |
+| E. The great pool | (8100, 4250) | Sand, four stones as large as hills, a ledge | The largest water at low tide |
+| F. | (3600, 1550) | A small pool under the ledge of the blowhole | |
+| G. The den | (4480, 4390) | A hole under a slab, empty shells about it | Two eyes open as the shrimp comes near, and an arm feels its way out to whoever stays within 3 BL (T227; "The reef", below) |
+| H. The terrace | (10700, 5050) | Five hermit crabs | |
+| I. | (10900, 6900) | Joined to nothing at low tide. Sea lettuce, golden film | Whoever is there when the sea goes stays until it is back |
+| J. The meadow | (7500, 6700) | Six clumps of sea lettuce, a ledge | The best grazing at low tide |
+| K. | (3700, 6900) | As I. Two shed shells, a sea star | As I |
+| L. The gutter | x 750 to 2000 | The sea's own trench down the left side, always deep. Seaweed rides it | Out with the ebb, in with the flood. Its mouth, on the left at y 6400, leads to the cove |
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `pools.bed` | Ground | Tile | Coarse sand, broken shell, pink-crusted stones | Still |
+| `pools.rock` | The shore | Tile | Pale warm lava. Dark where it has just been under water, green and dim under it, a thin line of froth where the water ends | Covered and left by the tide (doc 02, "The tide") |
+| `pools.boulder.a`, `.b` | Obstacle | 1 to 2 BL across | Stones with turf on top and a pink crust below | Solid |
+| `pools.crevice` | Cover | 2 BL | A dark slot between two slabs | Shelter. Every 5 to 6 BL over the whole rock, by rule (T224) |
+| `rock.overhang` | Cover | 4 BL | As in the lagoon | Shelter |
+| `pools.urchin` | Creature | 1 BL | Violet, in its own hole | Solid. Does not move |
+| `pools.chiton` | Creature | 1 BL | An oval of eight plates | Holds to rock the tide leaves bare |
+| `pools.barnacles` | Creature | 2 BL | A crowd of small white cones | Higher on the rock. Found as `creature.barnacles` |
+| `pools.den` | Thing | 3.5 BL | A slab, stones, a ring of shells | Its slab is solid |
+| `pools.blowhole` | Thing | 2.4 BL | A crack on a dark shaft, at (2620, 1640) | Near high tide, a burst every 6 to 10 s. Within 4 BL the shrimp starts, and within 2.6 BL the water shoves it outward |
+| `food.seaLettuce` | Food | 2 BL | Thin ruffled green sheets | Grazed. Six clumps grow where only high tide reaches |
+
+Film also grows on the rock between the pools, by rule: out of reach at low tide, and the most of it once the sea is back.
+
+### The cove
+
+**Mood:** wide, pale, slow. **Size:** 16000 by 10000, about 129 by 81 BL. **Time:** the whole day and night. **Threat:** the long fish. **Scale:** the lagoon's, 124 px. The bed is sand, so the shrimp can dig in anywhere.
+
+A bay between two arms of rock. Along its top is a beach, where waves run up and drain back. The rock is under water at any tide.
+
+```
+x:  0        2000     4000     6000     8000     10000    12000    14000    16000
+    +--------+--------+--------+--------+--------+--------+--------+--------+
+    |  B  the beach, and the surf along it                                  |  y 1780
+    |        |        |        |        | rip    |        |        |        |
+    |        |      F |        |        |  |     |     E  the ring |        |
+    |        |  branch|        |        |  v     |     of rocks    |        |  y 4500
+    |        |        |        |        |        |        |        |   A  from the
+    |        |        |        | C  the hollow   |        |        |   tide pools
+    |  G  the far arm |        |        |        |        |        |        |  y 7000
+    |  rocks, cracks, |        |        |        |  D  the meadow  |        |
+    |  ledges         |        |        |        |  of seagrass    |        |
+    +--------+--------+--------+--------+--------+--------+--------+--------+
+```
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. | (14750, 6200) | The pools' coarse floor going under the sand, five rocks | The way in and out |
+| B. The beach | y 280 to 1780 | Eighty sand crabs, a shed shell | A wave every 9 s. It shoves toward the beach, stands, and pulls back out (`SURF`) |
+| C. The hollow | (7900, 6250) | A dish in the sand, 9 BL across, with rocks on both sides | From dusk to dawn a young turtle sleeps in it |
+| D. The meadow | (11750, 8500) | Seagrass, some with fuzz, small fish, a snail | |
+| E. The ring | (12050, 3850) | Seven rocks round a court: sea lettuce, golden film, small fish | |
+| F. The branch | (4700, 3500) | A branch from the mangrove, with film on it | Shelter under its lifted end |
+| G. The far arm | (2300, 7900) | Twelve rocks, seven cracks, two ledges, sea lettuce, film, hermit crabs | The way to the reef is above it, on the left at y 4200 to 5800 |
+| The rip | (8750, 2200) | A stream straight out from the beach. Seaweed rides it | |
+
+Between them, by rule: stones 11 BL apart, each with a crack at its foot, tufts of seagrass, golden film.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `fx.surf` | The surf | Tile | The lace of a wave's front | Runs up and back with the wave |
+| `cove.sandCrab` | Creature | 0.45 BL | A smooth grey barrel | Rides the wave in, digs in as it drains, and holds up two feathery antennae. Digs in whole when a shrimp comes within 1.3 BL |
+| `cove.turtleAsleep` | Creature | 6 BL of shell | The lagoon's turtle, flippers folded back | Breathes. Nothing wakes it. Solid. It comes and goes only while its hollow is out of view |
+| `pelican.shadow` | A fright | 6.5 BL across | A shadow of long bent wings | By day, every 38 to 75 s, it strikes the water 2.6 to 4.8 BL from the player. Within 5 BL the shrimp starts. It is no threat: it is after fish, and none is ever shown |
+
+### The reef
+
+**Mood:** crowded, bright, watched. **Size:** 18000 by 10000, about 145 by 81 BL. **Time:** the whole day and night. **Threat:** the long fish, and the octopus's arm. **Scale:** the lagoon's, 124 px. The bed between the rock is coral sand, so the shrimp can dig in.
+
+Heads of coral stand close together on rock crusted pink. Every hole has someone in it. A lane of bare sand winds through the whole of it, from one way out to the other, so that nobody is lost.
+
+```
+x:  0          3000       6000       9000       12000      15000      18000
+    +----------+----------+----------+----------+----------+----------+
+    |        |  E  the lobsters' holes  |        |          |          |
+    |        |          |    |  lawn    |        |  B  the gardens     |  y 2400
+    |  lawn  |          |    |          |        |  two lawns          |
+    |        |     lawn |    +----------+        |          |          |
+    |        |          |    |  D  the heart     |          |  A  the  |  y 4200
+    <- - - - - - - - - - - - - the lane - - - - - - - - - - - - - sill ->
+    |  G  the slope     | F  |  great heads      |  C  the flat        |  y 5800
+    |  of fans          | the|                   |  sand, and urchins  |
+    |                   | den|        |  lawn    |  with long spines   |
+    +----------+----------+----------+----------+----------+----------+
+```
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The sill | (16850, 5200) | The first heads of coral, one of each kind, small fish | The way in and out, from the cove |
+| B. The gardens | (13450, 2600) | Two lawns of turf, each with its gardener fish, and a crack beside each to wait in | Whoever comes onto a lawn is bumped off it. Every half minute or so the fish goes off after another, and the lawn is free for 9 to 13 s |
+| C. The flat | (13450, 7800) | Bare sand and some thirty long-spined urchins | The long fish passes here. Among the spines it cannot follow |
+| D. The heart | (9250, 5250) | Six great heads of coral, 4 to 5 BL across, small fish between them, a lobster by the lane | |
+| E. The holes | (5200, 1450) | Three spiny lobsters, each in its hole, antennae out | The antennae turn to whoever comes. Within 2.2 BL, or with a hunter about, it rasps |
+| F. The den | (4900, 6300) | An octopus's den and its ring of shells. Three cracks and a ledge, all in its reach | Whoever hides in one of them is found by touch. Open water is the way out |
+| G. The slope | (1850, 7400) | Sea fans, violet and gold, bent over by the swell | They part as seagrass does. The way to the boulders is above it, on the left at y 4200 to 5800 |
+
+Four more lawns lie outside the gardens: (9500, 1700), (5300, 3500), (2100, 3000) and (8700, 8300). Everywhere else, by rule: heads of coral 7.6 BL apart and small ones between, cracks, fans and urchins in their lee, turf, film and golden film on the bare places.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `reef.coral.a`, `.b`, `.c` | Solid | 1.4 to 5.3 BL | A gold head of round lobes, a rose bush of short branches, a green head of small lobes | Still |
+| `reef.seaFan.a`, `.b` | Shelter | 3 BL | A flat net of fine branches | Sways, and parts round the shrimp |
+| `reef.longSpines` | Shelter | 3.5 BL | A dark ball in a burst of long needles | The spines lean toward whoever comes within 3 BL |
+| `food.turf` | Food | 1.5 to 2.4 BL | A short dense lawn | Grazed |
+| `reef.gardener` | Creature | 1.1 BL | Short, thick and dark, a blue line on its back | Swims about over its lawn. Bumps visitors off it (`GARDENER`) |
+| `reef.lobster` | Creature | Its hole 3.9 BL, its antennae 3.2 | A red-brown head full of small horns, looking out of the dark under a slab | Antennae sweep, turn and rasp (`LOBSTER`) |
+| `octopus.arm`, `octopus.eyes` | Hunter | It reaches 5 BL | Two eyes with a bar across each, and a long arm edged with suckers | After 2.5 s it feels its way to whoever hides within 5 BL of the den, or stays within 3 BL of it. When it touches her she jumps clear, and it draws back (`ARM`). It never takes hold |
+
+### The boulders
+
+**Mood:** still, vast, half in the dark. **Size:** 18000 by 12000, about 145 by 97 BL. **Time:** the whole day and night. **Threat:** the long fish outside, and an octopus in one cave. **Scale:** the lagoon's, 124 px. The bed is sand, so the shrimp can dig in, but for the bare rock under the caves.
+
+Rocks as large as houses lie on the sand, 8 to 11 BL across, with room to swim between any two. Some of them stand on others and are hollow underneath. From outside, a cave is a great rock with a dark arch in its side. Once the shrimp is in, the rock over her clears, it is as dark as night, and daylight shows at the ways out. The way from the reef to the blue edge goes through three caves that open into one another; there is always a way round them too.
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The way in | (16700, 6500) | Sand, a few stones, the first sea cucumber at (16100, 7300) | The way in and out, from the reef |
+| B. The first cave | (15000, 3300) | A cave with two ways in and a sea cucumber inside, and a gardener fish's lawn beyond it | |
+| C. The way through | (9000, 6000) | Three caves in one. A spiny lobster where the second meets the third, a crack to rest in at each end | Dark by day |
+| D. The sleepers' cave | (12800, 9500) | Two parrotfish, each in its bubble, from dusk to dawn | Nothing wakes them |
+| E. The den | (5200, 9300) | An octopus's den at the back of a cave, and three cracks in its reach | Hidden from the fish, and not from the arm |
+| G. The lobsters' caves | (3000, 2800), (6900, 2500) | Two spiny lobsters in the first. Nobody in the second | |
+
+The way to the blue edge is on the left, at y 5200 to 6800.
+
+Three more parrotfish sleep in the open at (14200, 7500), (11300, 3600) and (4200, 7300). Sea cucumbers creep round clearings at (11500, 7700), (6200, 4300) and (2100, 8300) too. Two more lawns lie at (1700, 4600) and (8500, 9300). Everywhere else, by rule: great rocks 13.4 BL apart at the least, stones between them, cracks, ledges and urchins at their feet, turf, film and golden film.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `boulders.giant.a`, `.b`, `.c` | Solid, or the roof of a cave | 8 to 13 BL | Broad worn faces, cracks, turf where the light falls and pink crust down the sides | The roof of a cave clears while the shrimp is in one |
+| `boulders.mouth` | The way into a cave | 3.9 BL | A dark arch in the side of a great rock | Goes with the roof |
+| `boulders.dark` | Effect | The view | Clear round the shrimp, dark further off | Comes on over 1.4 BL from the way in, and the eye takes a second to follow (`CAVE`) |
+| `boulders.seaCucumber`, `boulders.sandString` | Creature | 2.5 BL | A thick knobbly roll dusted with sand, and the string of clean sand it leaves | Creeps on without a stop, 0.06 BL a second (`CUCUMBER`) |
+| `boulders.parrotfish` | Creature | 5.2 BL with its bubble | A blue-green fish with large rose-edged scales in a clear bubble with specks of sand on it | Asleep from dusk to dawn. It comes and goes only while its place is out of view (`PARROTFISH`) |
+
+### The blue edge
+
+**Mood:** wide, cold, a little dizzy. **Size:** 14000 by 12000, about 113 by 97 BL. **Time:** the whole day and night. **Threat:** the long fish, over the shelf only: none comes where there is no shelter. **Scale:** the lagoon's, 124 px. Sand on the shelf, so the shrimp can dig in there. Over the deep she only swims.
+
+The shelf ends at a canyon. Its rim runs in and out, and beyond it the bed falls away into blue. In the bays of the rim cold green water wells up from far below. Specks rise in it instead of sinking. What it carries feeds the algae, which grow twice as close along the rim as further in. Three tops of rock stand alone out in the deep.
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The shelf | (12800, 6000) | Sand, stones, the last of the great rocks, cracks | The way in and out, from the boulders |
+| B. The rim | (8600, 6000) | Ledges over the deep, sea fans, turf, film and golden film close together, schools of small fish | The cold water spreads outward from the middle of each well and carries the shrimp along, slower than a walk |
+| C. The deep | (3100, 6000) | Nothing under her | Whoever stays 9 s hears the long call, and again every 70 to 120 s |
+| D. The high top | (3700, 4100) | A top of rock 15 BL across, with a gardener fish's lawn, fans and a ledge | |
+| E. The small tops | (4300, 9700), (6000, 6300) | A ledge and food on the first, a fan on the second | A place to rest on the way across |
+
+Wells: (7700, 2400), (7700, 6100), (6700, 10300) and (2100, 3300). Lawns: (11900, 3000), (11500, 9300) and (3350, 4500). At the top, x 1400 to 5000, the deep leads on to the open sea, whose lower edge leads back here in the free life. So the coast is a round, not a dead end.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `edge.cold` | Effect | 21 BL across | A soft cloud of cold green, streaked outward | Turns slowly. Its specks grow and brighten as they rise (`WELL`) |
+| `fx.snow`, rising | Effect | As in the open sea | Pale specks | Rise instead of sinking |
 
 ## Every discovery
 
@@ -453,7 +643,31 @@ The Discoveries page of the journal holds these. An entry appears as an outline 
 | `place.wall` | The wall | Passing the pond's gate | Channel | A drawing and a name. No text (D39). Its drawing is the gate, `pond.outlet` (T124) |
 | `place.tank`, `place.bag`, `place.pond`, `place.gate` | The tank, the bag, the pond, the gate | Living each part | The pond life | Drawings and names. No text (D39, T52) |
 
-Twenty-eight entries from the first design. The ones added below bring it to thirty-nine. The long coast adds many more (doc 17).
+Twenty-eight entries from the first design. The ones added below bring it to thirty-nine.
+
+The long coast adds its own (D52). The page lists them in the free life only, or once one is found, and "Full carnet" does not ask for them.
+
+| Id | Name | Found by | Where | Note |
+|----|------|----------|-------|------|
+| `food.seaLettuce` | Sea lettuce | First taste | Tide pools | Name only |
+| `food.turf` | Turf | First taste | Reef, boulders | Name only |
+| `place.tidePools` | The tide pools | Arriving | Tide pools | Yes |
+| `creature.urchin` | Sea urchin | Near for 2 s | Tide pools | Yes |
+| `creature.chiton` | Chiton | Near for 2 s | Tide pools | Yes |
+| `thing.den` | A den | Reaching it | Tide pools, reef, boulders | Yes |
+| `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | Name only |
+| `place.cove` | The cove | Arriving | Cove | Name only |
+| `creature.sandCrab` | Sand crab | Near for 2 s | Cove | Yes |
+| `thing.turtleHollow` | Where the turtle sleeps | Reaching it | Cove | Yes |
+| `place.reef` | The reef | Arriving | Reef | Name only |
+| `creature.gardener` | The gardener fish | It comes within 3 BL | Reef | Yes |
+| `creature.longSpines` | Long-spined urchin | Reaching it | Reef | Yes |
+| `creature.lobster` | Spiny lobster | Reaching it | Reef | Yes |
+| `creature.arm` | The arm | It comes within 2 BL | Tide pools, reef, boulders | Name only |
+| `place.boulders` | The boulders | Arriving | Boulders | Name only |
+| `place.blueEdge` | The blue edge | Arriving | Blue edge | Yes |
+| `creature.seaCucumber` | Sea cucumber | Within 2.6 BL | Boulders | Yes |
+| `creature.parrotfish` | The fish in its bubble | Within 3.4 BL, at night | Boulders | Yes |
 
 ## Things added on 2026-11-15
 

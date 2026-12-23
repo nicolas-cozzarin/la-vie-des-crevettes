@@ -16,6 +16,24 @@ export interface SwayingClump {
 }
 
 /**
+ * Slide each crossing of a clump's picture sideways, and leave it upright.
+ * Phaser would turn each one to face along the rope, and the picture is so
+ * tall for its length that, where the blades part, the crossings then met and
+ * the picture folded over itself in a hard line (T290).
+ */
+function bend(rope: Phaser.GameObjects.Rope, offsets: readonly number[]): void {
+  const { width, halfHeight } = rope.frame;
+  rope.points.forEach((point, at) => {
+    point.y = (offsets[at] ?? 0) * width;
+    rope.vertices[at * 4] = point.x;
+    rope.vertices[at * 4 + 1] = point.y - halfHeight;
+    rope.vertices[at * 4 + 2] = point.x;
+    rope.vertices[at * 4 + 3] = point.y + halfHeight;
+  });
+  rope.dirty = false;
+}
+
+/**
  * Seagrass that sways and parts (section 11 of the plan; T140). Each clump is
  * a rope along its blades; the rules in `core/world/sway` say how far each
  * point moves across them. The wave crosses the meadow the way the blades
@@ -69,13 +87,7 @@ export class SwayingGrass {
             }
           : null;
       swayOffsets(this.alongs, this.time, this.phases[index] ?? 0, among, SWAY, this.offsets);
-      for (const rope of clump.ropes) {
-        const length = rope.frame.width;
-        rope.points.forEach((point, at) => {
-          point.y = (this.offsets[at] ?? 0) * length;
-        });
-        rope.setDirty();
-      }
+      for (const rope of clump.ropes) bend(rope, this.offsets);
     });
   }
 

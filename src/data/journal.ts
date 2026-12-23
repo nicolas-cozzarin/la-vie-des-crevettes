@@ -12,11 +12,11 @@ export type Standing = 'read' | 'secondHand' | 'title' | 'memory';
 
 export const SOURCES: Readonly<Record<string, Standing>> = {
   LSE2021: 'read',
-  BARR2008: 'secondHand',
+  BARR2008: 'read',
   RP2023: 'read',
   FAO: 'read',
   UK2022: 'read',
-  FOSSAT2014: 'secondHand',
+  FOSSAT2014: 'read',
   ELWOOD2009: 'read',
   ARNOTT1998: 'read',
   MAGEE2013: 'read',
@@ -25,7 +25,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   CRIALES2011: 'read',
   SCHAPKER2002: 'read',
   KREIDL1893: 'secondHand',
-  KELLEHER2005: 'read',
+  GILMAN2020: 'read',
   HAMILTON2013: 'read',
   MACIAS2014: 'read',
   GSA2024: 'read',
@@ -38,7 +38,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   WANNAMAKER2000: 'read',
   STICKLE1989: 'read',
   LEVINE1980: 'read',
-  CRAWFORD1992: 'secondHand',
+  CRAWFORD1992: 'read',
   GAMBERONI2026: 'read',
   FOX2001: 'read',
   HUNER1991: 'read',
@@ -48,8 +48,8 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   NICOL1982: 'read',
   SANTOS2013: 'read',
   CHAPMAN2013: 'read',
-  // Those of the notes under discoveries (T165). The copepods' paper is known by a report of it.
-  KIORBOE2010: 'secondHand',
+  // Those of the notes under discoveries (T165).
+  KIORBOE2010: 'read',
   WHOICOPEPOD: 'read',
   NHMJELLYFISH: 'read',
   MURAI2006: 'read',
@@ -79,6 +79,29 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   BRATVOLD2001: 'read',
   ZHANG2010: 'read',
   ROSAS1998: 'read',
+  // Five facts of the coast (D53, T252). The FAO paper and Durán's were read for what they are cited for.
+  LALITHADEVI1982: 'read',
+  DUMAS2006: 'read',
+  KUSKIE2026: 'read',
+  DELLAPENNA2006: 'read',
+  LOKKEBORG2005: 'read',
+  DURAN2023: 'read',
+  SONNENHOLZNER2002: 'read',
+  PAUL1993: 'read',
+  BARRAZA2014: 'read',
+  // Those of the notes of the coast after the story (T229).
+  NOAATIDEPOOL: 'read',
+  HAYES2025: 'read',
+  AGUILAR2022: 'read',
+  VANGIESEN2020: 'secondHand',
+  FWCMOLECRAB: 'read',
+  HART2016: 'read',
+  DISANTO2020: 'read',
+  HAYES2022: 'read',
+  PATEKLAB: 'read',
+  EOSCUCUMBER: 'read',
+  GRUTTER2011: 'read',
+  NOAAUPWELLING: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -131,12 +154,11 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'frightsEased' }, atLeast: 1 },
     sources: ['LSE2021', 'ELWOOD2009', 'MAGEE2013'],
   },
-  // The paper itself could not be opened: two reports of it were read (D48).
+  // The abstract is read (T260). The hour is from the CNRS press release, not from the abstract.
   {
     id: 'wary',
     when: { count: { stat: 'waryLeft' }, atLeast: 1 },
     sources: ['FOSSAT2014'],
-    byAuthor: true,
   },
   // Two seen to answer the same alarm differently (doc 18, `notAllSame`; T166). The paper is read.
   {
@@ -173,13 +195,13 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['ARNOTT1998'],
   },
   // The sting's first two steps, each in the animal it was seen in (D46, T127): an
-  // anemone shrimp stung, and the 2008 study as a 2024 paper by the same group tells it (D48).
+  // anemone shrimp stung, and a prawn with an irritant on one antenna. The abstracts are read (T260);
+  // the jerk back is from a summary of CRAWFORD1992.
   // It unlocks when the player first rubs an antenna after a sting, not on any grooming.
   {
     id: 'grooming',
     when: { count: { stat: 'stingRubs' }, atLeast: 1 },
     sources: ['LEVINE1980', 'CRAWFORD1992', 'BARR2008', 'BARR2024'],
-    byAuthor: true,
   },
   { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
   // The sand is read, and the grains replaced at each molt in crawfish (HUNER1991); Kreidl at second hand (D48).
@@ -196,6 +218,12 @@ const CARD_SPECS: readonly CardSpec[] = [
   },
   // The gut seen through the body, the first time it fills while grazing (T128).
   { id: 'gut', when: { count: { stat: 'gutFull' }, atLeast: 1 }, sources: ['GAMBERONI2026'] },
+  // On the way out through the mangrove, once molted (D53, T252). The abstracts are read.
+  {
+    id: 'highTide',
+    when: { count: { stat: 'creekWay' }, atLeast: 1 },
+    sources: ['DUMAS2006', 'KUSKIE2026'],
+  },
   // The bar, where the channel opens on the sea (doc 18, `card.ebb`; T166). The abstract is read.
   {
     id: 'ebb',
@@ -217,7 +245,21 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['TYLER2009', 'WANNAMAKER2000', 'STICKLE1989'],
     wild: true,
   },
+  // Full grown, after the last molt (D53, T252). Seen in prawns of India, so the text says "prawns".
+  {
+    id: 'parasite',
+    when: { count: { step: 's5.molt' }, atLeast: 1 },
+    sources: ['LALITHADEVI1982'],
+    wild: true,
+  },
   // Among humans, each on a moment the player has just lived (doc 18, "Level 2").
+  // Just settled on the coast, as the young shrimp that were caught there (D53, T252).
+  {
+    id: 'wildYoung',
+    when: { count: { stat: 'reached.mangrove' }, atLeast: 1 },
+    sources: ['SONNENHOLZNER2002', 'PAUL1993'],
+    humans: true,
+  },
   {
     id: 'whereMangrove',
     when: { count: { stat: 'reached.lagoon' }, atLeast: 1 },
@@ -242,16 +284,30 @@ const CARD_SPECS: readonly CardSpec[] = [
     // Its abstract's percentages do not match its counts: the card uses the counts (doc 07).
     humans: true,
   },
+  // Out of the water that comes through the pond's gate (D53, T252).
+  {
+    id: 'pondOut',
+    when: { count: { stat: 'pondWaterLeft' }, atLeast: 1 },
+    sources: ['BARRAZA2014'],
+    humans: true,
+  },
   {
     id: 'fromSea',
     when: { count: { step: 's4.net' }, atLeast: 1 },
     sources: ['RP2023'],
     humans: true,
   },
+  // Upon the marks the net has left on the bed (D53, T250 to T252).
+  {
+    id: 'netMarks',
+    when: { count: { stat: 'netMarks' }, atLeast: 1 },
+    sources: ['DELLAPENNA2006', 'LOKKEBORG2005', 'DURAN2023'],
+    humans: true,
+  },
   {
     id: 'withThem',
     when: { count: { step: 's4.shoal' }, atLeast: 1 },
-    sources: ['KELLEHER2005'],
+    sources: ['GILMAN2020'],
     humans: true,
   },
   {

@@ -1,6 +1,9 @@
+import type { Device } from './app';
 import type { Bindings } from './core/input/bindings';
 import type { Lang } from './core/i18n';
 import type { SettingsV1 } from './core/save/settings';
+import type { TideNow } from './core/world/tide';
+import type { CoastLife } from './systems/CoastLife';
 import type {
   CreaturesSnapshot,
   DaySnapshot,
@@ -26,6 +29,8 @@ export interface DebugHook {
   bindings(): Bindings;
   /** Every setting, as kept. */
   settings(): Readonly<SettingsV1>;
+  /** What the player used last. */
+  device(): Device;
   /** The player's shrimp, or null outside play. */
   player(): PlayerSnapshot | null;
   /** The player's feelings, mood and conditions, or null outside play. */
@@ -50,6 +55,10 @@ export interface DebugHook {
   audio(): AudioSnapshot | null;
   /** The time of day, where the place has one. */
   day(): DaySnapshot | null;
+  /** The tide, where the place has one (T220). */
+  tide(): TideNow | null;
+  /** What lives only on the coast after the story, in its places (T225). */
+  coast(): CoastLife['snapshot'] | null;
   /** The lines in the top corners of the picture, or null outside play. */
   hud(): HudSnapshot | null;
   /** The page of "Another pond", or null when it is not open. */

@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { loadPainted } from '../art/paintedFiles';
 import { LARVA_BEATS } from '../art/painters/farm';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
@@ -11,11 +12,12 @@ import type { BondStage, FeelingsContext } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { newLife, type Life } from '../core/progress/life';
+import { paintedFile, paintedIn } from '../data/painted';
 import { FARM_LINES, FARM_SAID } from '../data/story';
 import { CAMERA, DRIFT, FARM, FEELINGS, FRAME, HUNGER, MOOD } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
-import { debugRequested } from '../platform/address';
+import { debugRequested, drawnRequested } from '../platform/address';
 import { AudioDirector } from '../systems/AudioDirector';
 import { FarmGuide, type AimId } from '../systems/FarmGuide';
 import { keepOtherLife } from '../systems/keep';
@@ -152,6 +154,10 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   }
   /** Starts the next part, once the view has gone dark. */
   protected abstract next(): void;
+
+  preload(): void {
+    loadPainted(this, drawnRequested() ? [] : paintedIn(this.part), paintedFile);
+  }
 
   create(): void {
     const look = this.roomLook();

@@ -173,6 +173,23 @@ The farm's pond lived again, one thing changed after each night (D51). Lines com
 | `narr.p.last` | You could stay here. | Tu pourrais rester ici. | The last morning, all four changed |
 | `narr.p.gate` | The gate is the same. | La vanne est la même. | The last night. Says the aim |
 
+### The coast after the story
+
+In the free life only (doc 17; T229). Each is said once in a line of shrimp. The author accepted them on 2026-12-23.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `narr.coast.door` | Past these roots, there is another coast. | Derrière ces racines, il y a une autre côte. | In the free life, near the creek at the bottom of the mangrove |
+| `narr.coast.pools` | Rock. The sea covers it, and leaves it. | De la roche. La mer la couvre, et la laisse. | Arriving in the tide pools |
+| `narr.coast.ebb` | The water is leaving. Go down with it. | L'eau s'en va. Descends avec elle. | The first time the tide goes out |
+| `narr.coast.alone` | This pool is alone now. The sea will be back. | Ce bassin est seul à présent. La mer reviendra. | Low tide, in a pool joined to nothing |
+| `narr.coast.passing` | Your kind lives over mud. Here, you are passing through. | Les tiennes vivent sur la vase. Ici, tu es de passage. | 75 s in the tide pools. SEALIFEBASE |
+| `narr.coast.cove` | Sand again. The waves pull at it. | Du sable, de nouveau. Les vagues le tirent. | Arriving in the cove |
+| `narr.coast.reef` | Every hole is someone's. | Chaque trou est à quelqu'un. | Arriving on the reef |
+| `narr.coast.arm` | It feels its way in. Hiding does not help here. | Il entre à tâtons. Se cacher ne sert à rien ici. | The first time an octopus's arm comes into her shelter |
+| `narr.coast.boulders` | Under the rocks, it is night all day. | Sous les rochers, il fait nuit tout le jour. | Arriving among the boulders |
+| `narr.coast.edge` | Cold water, coming up from far below. | De l'eau froide, montée de très bas. | Arriving at the blue edge |
+
 ### Any chapter
 
 | Key | English | Français | When |
@@ -204,6 +221,7 @@ Shown the first three times an action is possible, and each time while an aim as
 
 | Key | English | Français |
 |-----|---------|----------|
+| `hint.sound` | For the sound, click once or press a key. | Pour le son, clique une fois ou appuie sur une touche. |
 | `play.hint.move` | {up} {left} {down} {right} to move | {up} {left} {down} {right} pour te déplacer |
 | `play.hint.dart` | {key} for a tail flip | {key} pour un coup de queue |
 | `play.hint.pause` | {key} for the menu | {key} pour le menu |
@@ -329,10 +347,15 @@ With "Name feelings on screen" on.
 | `name.place.shadow` | The shadow | L'ombre |
 | `name.place.openSea` | The open sea | Le large |
 | `name.place.deep` | The deep | Le fond |
+| `name.place.tidePools` | The tide pools | Les bassins de marée |
 | `name.place.tank` | The tank | La cuve |
 | `name.place.bag` | The bag | Le sac |
 | `name.place.pond` | The pond | Le bassin |
 | `name.place.gate` | The gate | La vanne |
+| `name.place.cove` | The cove | L'anse |
+| `name.place.reef` | The reef | Le récif |
+| `name.place.boulders` | The boulders | Les rochers |
+| `name.place.blueEdge` | The blue edge | Le bord du bleu |
 
 A place name shows alone for 3 s, in Fraunces 56 px, when the player first enters it.
 
@@ -346,6 +369,8 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.food.seagrassFuzz` | Seagrass fuzz | Duvet d'herbier |
 | `name.food.sandFilm` | Golden film | Voile doré |
 | `name.food.seaweed` | Drifting seaweed | Algue dérivante |
+| `name.food.seaLettuce` | Sea lettuce | Laitue de mer |
+| `name.food.turf` | Turf | Gazon d'algues |
 
 ### Creatures and things
 
@@ -375,6 +400,18 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.thing.shedShell` | A shed shell | Une mue |
 | `name.thing.longSound` | A long call | Un long appel |
 | `name.creature.seaStar` | Sea star | Étoile de mer |
+| `name.creature.urchin` | Sea urchin | Oursin |
+| `name.creature.chiton` | Chiton | Chiton |
+| `name.thing.den` | A den | Une tanière |
+| `name.thing.blowhole` | The blowhole | Le trou souffleur |
+| `name.creature.sandCrab` | Sand crab | Crabe de sable |
+| `name.thing.turtleHollow` | Where the turtle sleeps | Là où dort la tortue |
+| `name.creature.gardener` | The gardener fish | Le poisson jardinier |
+| `name.creature.longSpines` | Long-spined urchin | Oursin à longs piquants |
+| `name.creature.lobster` | Spiny lobster | Langouste |
+| `name.creature.arm` | The arm | Le bras |
+| `name.creature.seaCucumber` | Sea cucumber | Concombre de mer |
+| `name.creature.parrotfish` | The fish in its bubble | Le poisson dans sa bulle |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
 
@@ -403,6 +440,18 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 | `note.thing.breathingRoots` | These roots stand up out of the mud to take in air for the roots below. | Ces racines sortent de la vase et prennent de l'air pour celles du dessous. |
 | `note.thing.glowingPlankton` | Some plankton light up when the water around them moves. | Certains planctons s'allument quand l'eau bouge autour d'eux. |
 | `note.thing.crackle` | The crackling of warm, shallow seas comes from snapping shrimp. | Le crépitement des mers chaudes et peu profondes vient des crevettes-pistolets. |
+| `note.place.tidePools` | When the sea is out, the water of a pool warms and its oxygen runs low. | Quand la mer s'est retirée, l'eau d'un bassin se réchauffe et l'oxygène y baisse. |
+| `note.creature.urchin` | Urchins of this family wear holes in the rock, and shelter in them. | Les oursins de cette famille creusent des trous dans la roche, et s'y abritent. |
+| `note.creature.chiton` | A mollusc that grazes the rocks between the tides. This one lives only on the Pacific coast of Mexico. | Un mollusque qui broute les rochers entre deux marées. Celui-ci ne vit que sur la côte pacifique du Mexique. |
+| `note.thing.den` | An octopus lives here. Its suckers taste what they touch. | Une pieuvre vit ici. Ses ventouses goûtent ce qu'elles touchent. |
+| `note.creature.sandCrab` | It digs in tail first where the waves run up, and sifts the water with feathery antennae. | Il s'enfonce à reculons là où montent les vagues, et filtre l'eau avec ses antennes en plumes. |
+| `note.thing.turtleHollow` | Young green turtles rest on the bottom, mostly at night. | Les jeunes tortues vertes se reposent au fond, surtout la nuit. |
+| `note.creature.gardener` | It tends a garden of algae on the rock, and chases other fish out of it. | Il entretient un jardin d'algues sur la roche, et en chasse les autres poissons. |
+| `note.creature.longSpines` | Small crustaceans and fish shelter among its spines. The longer the spines, the more of them. | De petits crustacés et des poissons s'abritent entre ses piquants. Plus ils sont longs, plus il y a de monde. |
+| `note.creature.lobster` | A relative of shrimp. It rasps with the base of its antennae, mostly when a predator comes. | Une parente des crevettes. Elle crisse avec la base de ses antennes, surtout quand un prédateur approche. |
+| `note.creature.seaCucumber` | Sand goes in one end and out the other, and is stirred and aired on the way. | Le sable entre d'un côté et ressort de l'autre, remué et aéré au passage. |
+| `note.creature.parrotfish` | A parrotfish. At night it sleeps in its own mucus, and far fewer parasites reach it. | Un poisson-perroquet. La nuit, il dort dans son propre mucus, et bien moins de parasites l'atteignent. |
+| `note.place.blueEdge` | Deep, cold water rises here. It carries what algae need to grow. | De l'eau froide et profonde remonte ici. Elle porte ce qu'il faut aux algues pour pousser. |
 
 ### Companions
 
@@ -508,6 +557,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 |-----|---------|----------|
 | `journal.title` | The carnet | Le carnet |
 | `journal.tab.discoveries` | Discoveries | Découvertes |
+| `journal.tab.coast` | The coast | La côte |
 | `journal.tab.companions` | Companions | Compagnes |
 | `journal.tab.body` | Your body | Ton corps |
 | `journal.tab.do` | What shrimp do | Ce que font les crevettes |
@@ -530,6 +580,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.best` | Best so far: {value}/{target} | Meilleur essai : {value}/{target} |
 | `journal.later` | Later in the life | Plus tard dans la vie |
 | `journal.help` | Arrows to move. {pin} to pin. {close} to close. | Flèches pour se déplacer. {pin} pour épingler. {close} pour fermer. |
+| `journal.help.pad` | Stick to move. {pin} to pin. {close} to close. | Stick pour se déplacer. {pin} pour épingler. {close} pour fermer. |
 | `journal.notUsed` | Not used yet | Pas encore servi |
 | `journal.notDone` | Not done or seen yet | Pas encore fait ni vu |
 | `journal.done` | Done | Fait |
@@ -564,17 +615,22 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.balance` | Grains of sand in a pocket by the antennae tell a crayfish which way is down. | Des grains de sable près des antennules disent à l'écrevisse où est le bas. |
 | `fact.seeThrough` | A whiteleg shrimp is almost see-through. Its tint follows the ground. | La crevette à pattes blanches est presque transparente. Sa teinte suit le fond. |
 | `fact.gut` | A shrimp's gut shows through its body. Empty, it can be a sign of stress or infection. | L'intestin d'une crevette se voit à travers son corps. Vide, il peut signaler un stress ou une infection. |
+| `fact.highTide` | In French Guiana, young shrimp come into the mangrove only at high tide, and leave as it turns. | En Guyane, les jeunes crevettes n'entrent dans la mangrove qu'à marée haute, et repartent quand elle baisse. |
 | `fact.ebb` | Young pink shrimp rise near the surface when the tide runs out to sea. | Les jeunes crevettes roses montent près de la surface quand la marée descend vers la mer. |
 | `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
 | `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
-| `fact.feel` | Shrimp, crabs and lobsters can feel pain and suffer. British law has said so since 2022. | Crevettes, crabes et homards peuvent ressentir la douleur et souffrir. La loi britannique le reconnaît depuis 2022. |
+| `fact.feel` | Since 2022, British law has recognised shrimp, crabs and lobsters as sentient, able to feel. | Depuis 2022, la loi britannique reconnaît crevettes, crabes et homards comme des êtres sensibles, capables de ressentir. |
 | `fact.thinWater` | Young brown shrimp can tell when water holds too little oxygen, and move away from it. | Les jeunes crevettes brunes sentent quand l'eau manque d'oxygène, et s'en éloignent. |
+| `fact.parasite` | Some wild prawns carry a parasite in their gills. The ovaries of infested females do not develop. | Certaines crevettes sauvages portent un parasite dans leurs branchies. Les ovaires des femelles atteintes ne se développent pas. |
+| `fact.wildYoung` | Before hatcheries, many farms filled their ponds with young shrimp netted along the coast. | Avant les écloseries, beaucoup d'élevages remplissaient leurs bassins de jeunes crevettes pêchées sur la côte. |
 | `fact.whereMangrove` | In eight countries, half the mangrove is gone, more than a quarter of it to farm ponds. | Dans huit pays, la moitié de la mangrove a disparu, plus d'un quart pour des bassins d'élevage. |
 | `fact.inPonds` | Right now, about 230 billion shrimp are living in farm ponds. | En ce moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
-| `fact.wildVirus` | Around shrimp farms, one wild animal in five carried a shrimp virus. | Autour des élevages, un animal sauvage sur cinq portait un virus de crevette. |
+| `fact.wildVirus` | Around shrimp farms on Mexico's Pacific coast, one in five wild animals tested carried a shrimp virus. | Autour des élevages de la côte pacifique du Mexique, un animal sauvage testé sur cinq portait un virus de crevette. |
+| `fact.pondOut` | Water let out of shrimp farms carries nitrogen and fine particles. More algae grow where it flows. | L'eau rejetée par les élevages porte de l'azote et de fines particules. Il y pousse plus d'algues. |
 | `fact.fromSea` | About 25 trillion wild shrimp were caught in 2020 alone. | Rien qu'en 2020, environ 25 000 milliards de crevettes sauvages ont été pêchées. |
-| `fact.withThem` | Of all that shrimp trawls bring up, about 62% is thrown back into the sea. | De tout ce que remontent les chaluts à crevettes, environ 62 % est rejeté à la mer. |
-| `fact.howMany` | About 440 billion farmed shrimp are killed each year. No animal is killed more often. | Environ 440 milliards de crevettes d'élevage sont tuées chaque année. Aucun animal ne l'est plus souvent. |
+| `fact.netMarks` | A trawl leaves furrows in the seabed. In sand they can last days, in mud, years. | Un chalut creuse des sillons. Ils peuvent durer des jours dans le sable, des années dans la vase. |
+| `fact.withThem` | More than half of what shrimp trawls catch is thrown back into the sea, alive or dead. | Plus de la moitié de ce que prennent les chaluts à crevettes est rejetée à la mer, vivante ou morte. |
+| `fact.howMany` | Shrimp are the animals most often killed for food. On farms alone, about 440 billion each year. | Les crevettes sont les animaux les plus tués pour l'alimentation. Rien que dans les élevages, environ 440 milliards chaque année. |
 | `fact.oneEye` | In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner. | Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite. |
 | `fact.pondWater` | On farms, disease, water short of oxygen and crowding are among what weighs most on shrimp. | En élevage, maladies, manque d'oxygène et entassement sont parmi ce qui pèse le plus sur les crevettes. |
 | `fact.tankToPond` | Young shrimp leave the hatchery about three weeks after hatching, in bags of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion, dans des sacs d'eau refroidie. |
@@ -642,6 +698,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.seeThrough.text` | A whiteleg shrimp is nearly transparent. Its tint shifts with the ground beneath it and the water around it. | La crevette à pattes blanches est presque transparente. Sa teinte change selon le fond et l'eau qui l'entoure. |
 | `card.gut.name` | Seen from outside | Vu du dehors |
 | `card.gut.text` | A shrimp's body lets the light through, so its gut can be seen from outside: dark brown when it has eaten, clear when it has not. An empty gut can come with the molt, or with stress or infection. On the farms checked, about 3 shrimp in 10 had a gut partly empty. | Le corps d'une crevette laisse passer la lumière : on voit son intestin du dehors, brun foncé quand elle a mangé, clair sinon. Un intestin vide peut venir avec la mue, ou avec le stress ou une infection. Dans les élevages examinés, environ 3 crevettes sur 10 avaient l'intestin en partie vide. |
+| `card.highTide.name` | Only at high tide | Seulement à marée haute |
+| `card.highTide.text` | In French Guiana, young shrimp, most of them southern brown shrimp, go in among the mangroves only at high tide, for three to four hours. In Australia, young king prawns wait out the low tide by day in shallow pools that stingrays have dug in the sand. | En Guyane, de jeunes crevettes, surtout des crevettes café, n'entrent dans la mangrove qu'à marée haute, pour trois à quatre heures. En Australie, de jeunes crevettes royales attendent le retour de la mer, le jour, dans des flaques que des raies ont creusées dans le sable. |
 | `card.ebb.name` | When the tide runs out | Quand la marée descend |
 | `card.ebb.text` | When the time came to leave for the sea, young pink shrimp were found near the surface almost only while the tide ran out. | Au moment de gagner la mer, de jeunes crevettes roses se tenaient près de la surface presque uniquement quand la marée descendait. |
 | `card.journey.name` | The journey | Le voyage |
@@ -649,9 +707,9 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.nextOnes.name` | The next ones | Les suivantes |
 | `card.nextOnes.text` | A female releases between 100,000 and 250,000 eggs at a time. They hatch about sixteen hours later. | Une femelle libère entre 100 000 et 250 000 œufs à la fois. Ils éclosent environ seize heures plus tard. |
 | `card.feel.name` | Able to feel | Capable de ressentir |
-| `card.feel.text` | Decapods, the group of shrimp, crabs and lobsters, can feel. The evidence of pain and distress is strong, and British law has recognised it since 2022. | Les décapodes, le groupe des crevettes, des crabes et des homards, peuvent ressentir. Les preuves de douleur et de détresse sont solides, et la loi britannique le reconnaît depuis 2022. |
+| `card.feel.text` | Since 2022, British law has recognised decapods, the group of shrimp, crabs and lobsters, as sentient: able to have feelings such as pain, pleasure or hunger. The evidence is strong in crabs, while whiteleg shrimp and their close relatives have barely been studied. | Depuis 2022, la loi britannique reconnaît les décapodes, le groupe des crevettes, des crabes et des homards, comme des êtres sensibles, capables de ressentir la douleur, le plaisir ou la faim. Les preuves sont solides chez les crabes, alors que la crevette à pattes blanches et ses proches parentes ont à peine été étudiées. |
 | `card.howMany.name` | How many | Combien |
-| `card.howMany.text` | Shrimp are the animals most often killed for food: about 440 billion farmed shrimp each year. | Les crevettes sont les animaux les plus tués pour l'alimentation : environ 440 milliards de crevettes d'élevage chaque année. |
+| `card.howMany.text` | Shrimp are the animals most often killed for food, and most of them are wild. On farms alone, about 440 billion are killed each year, around six times the number of chickens. | Les crevettes sont les animaux les plus tués pour l'alimentation, et la plupart sont sauvages. Rien que dans les élevages, environ 440 milliards sont tuées chaque année, soit environ six fois le nombre de poulets. |
 
 ### A wild life
 
@@ -661,6 +719,8 @@ The page "A wild life" holds the hard parts of a life in the wild, each card unl
 |-----|---------|----------|
 | `card.thinWater.name` | Short of breath | Le souffle court |
 | `card.thinWater.text` | In shallow coastal water, oxygen can run short from the middle of the night into the morning. Young brown and white shrimp can tell when the water holds too little, and move away from it. | Dans les eaux côtières peu profondes, l'oxygène peut manquer du milieu de la nuit jusqu'au matin. Les jeunes crevettes brunes et blanches sentent quand l'eau n'en contient plus assez, et s'en éloignent. |
+| `card.parasite.name` | In the gills | Dans les branchies |
+| `card.parasite.text` | A small crustacean can live as a parasite in a prawn's gill chamber. On the east coast of India, in all of the 1,064 prawns found with one, tiger prawns among them, the reproductive organs had degenerated, and the females' ovaries had not developed. | Un petit crustacé peut vivre en parasite dans la chambre branchiale d'une crevette. Sur la côte est de l'Inde, chez les 1 064 crevettes trouvées avec un tel parasite, dont des crevettes tigrées, les organes reproducteurs avaient dégénéré, et les ovaires des femelles ne s'étaient pas développés. |
 
 ### Among humans
 
@@ -668,16 +728,22 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 
 | Key | English | Français |
 |-----|---------|----------|
+| `card.wildYoung.name` | Caught on the coast | Pêchées sur la côte |
+| `card.wildYoung.text` | In Ecuador, 61% of the ponds surveyed were stocked with young wild shrimp in 1995, and 6% in 2000. In Bangladesh, about 2 billion young tiger prawns were netted for farms in one year, 1989 to 1990, and with them about 187 billion other small creatures. | En Équateur, 61 % des bassins étudiés étaient peuplés de jeunes crevettes sauvages en 1995, et 6 % en 2000. Au Bangladesh, environ 2 milliards de jeunes crevettes tigrées ont été pêchées pour les élevages en un an, de 1989 à 1990, et avec elles environ 187 milliards d'autres petits êtres. |
 | `card.whereMangrove.name` | Where the mangrove was | Là où était la mangrove |
 | `card.whereMangrove.text` | About half of the mangrove of eight countries has gone. Ponds for aquaculture account for 28% of that loss. | Dans huit pays, environ la moitié de la mangrove a disparu. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
 | `card.inPonds.name` | In ponds | Dans les bassins |
 | `card.inPonds.text` | About 230 billion shrimp are alive in farm ponds at any moment. | À tout moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
 | `card.wildVirus.name` | Around the farms | Autour des élevages |
 | `card.wildVirus.text` | Around shrimp farms on the Pacific coast of Mexico, a shrimp virus was found in 344 of 1,736 wild animals, among them crabs and shrimp. | Autour d'élevages de crevettes de la côte pacifique du Mexique, un virus de crevette a été trouvé chez 344 animaux sauvages sur 1 736, dont des crabes et des crevettes. |
+| `card.pondOut.name` | What a pond lets out | Ce qui sort d'un bassin |
+| `card.pondOut.text` | Off Sonora, in Mexico, water let out of shrimp farms raised nitrogen, suspended particles and algae up to 300 m from the outlet. The levels stayed under the legal limits, but by the end of the season the load was more than the coast could absorb. | Au large du Sonora, au Mexique, l'eau rejetée par des élevages de crevettes augmentait l'azote, les particules en suspension et les algues jusqu'à 300 m de la sortie. Les valeurs restaient sous les limites légales, mais en fin de saison, la charge dépassait ce que la côte pouvait absorber. |
 | `card.fromSea.name` | From the sea | De la mer |
 | `card.fromSea.text` | About 25 trillion wild shrimp were caught in 2020. Most belong to one very small species. | Environ 25 000 milliards de crevettes sauvages ont été pêchées en 2020. La plupart appartiennent à une seule espèce, très petite. |
+| `card.netMarks.name` | Marks on the bed | Des traces sur le fond |
+| `card.netMarks.text` | A shrimp trawl pulled across a muddy bay in Texas dug up to 1.5 cm into the bed, and the silt it lifted took about 14 minutes to settle. The furrows cut by a trawl's doors can go in a few days from shallow sand. In mud, one could still be seen after almost five years. | Un chalut à crevettes tiré dans une baie vaseuse du Texas a creusé le fond jusqu'à 1,5 cm, et la vase soulevée a mis environ 14 minutes à retomber. Les sillons des panneaux d'un chalut peuvent disparaître en quelques jours dans le sable peu profond. Dans la vase, l'un d'eux se voyait encore après presque cinq ans. |
 | `card.withThem.name` | What comes up with them | Ce qui remonte avec elles |
-| `card.withThem.text` | Shrimp trawls bring up more than shrimp. In 2005, 62% of what they caught was thrown back into the sea. | Les chaluts à crevettes ne remontent pas que des crevettes. En 2005, 62 % de ce qu'ils prenaient était rejeté à la mer. |
+| `card.withThem.text` | Shrimp trawls bring up more than shrimp. Between 2010 and 2014, about 55% of their catch by weight was thrown back into the sea, alive or dead. | Les chaluts à crevettes ne remontent pas que des crevettes. Entre 2010 et 2014, environ 55 % de leurs prises, en poids, ont été rejetées à la mer, vivantes ou mortes. |
 | `card.oneEye.name` | One eye | Un seul œil |
 | `card.oneEye.text` | In hatcheries worldwide, one eyestalk is usually removed from each breeding female, because her eggs then ripen sooner. Females that keep both have bred in a commercial hatchery, and their young grew as well. | Dans les écloseries du monde entier, on retire en général un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. Des femelles qui gardent les deux se sont reproduites dans une écloserie commerciale, et leurs petits ont grandi aussi bien. |
 | `card.pondWater.name` | Pond water | L'eau des bassins |
@@ -738,15 +804,20 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.balance.question` | How does a shrimp know which way is down? | Comment une crevette sait-elle où est le bas ? |
 | `card.seeThrough.question` | Why is a shrimp so hard to see? | Pourquoi une crevette est-elle si difficile à voir ? |
 | `card.gut.question` | Can a shrimp's meal be seen from outside? | Le repas d'une crevette se voit-il du dehors ? |
+| `card.highTide.question` | When do young shrimp go in among the mangroves? | Quand les jeunes crevettes entrent-elles dans la mangrove ? |
 | `card.ebb.question` | How does a young shrimp leave for the sea? | Comment une jeune crevette part-elle vers la mer ? |
 | `card.journey.question` | Where does a shrimp spend its life? | Où une crevette passe-t-elle sa vie ? |
 | `card.nextOnes.question` | How many eggs does a female release at once? | Combien d'œufs une femelle libère-t-elle à la fois ? |
 | `card.feel.question` | Can a shrimp feel pain? | Une crevette peut-elle ressentir la douleur ? |
 | `card.thinWater.question` | What does a shrimp do when the water is poor? | Que fait une crevette quand l'eau devient pauvre ? |
+| `card.parasite.question` | What can live in a shrimp's gills? | Qui peut vivre dans les branchies d'une crevette ? |
+| `card.wildYoung.question` | Where did farms find their young shrimp? | Où les élevages trouvaient-ils leurs jeunes crevettes ? |
 | `card.whereMangrove.question` | Where did the mangroves go? | Où sont passées les mangroves ? |
 | `card.inPonds.question` | How many shrimp live in farm ponds? | Combien de crevettes vivent dans les bassins d'élevage ? |
-| `card.wildVirus.question` | Does what happens on a farm stay on the farm? | Ce qui se passe dans un élevage y reste-t-il ? |
+| `card.wildVirus.question` | What do wild animals around shrimp farms carry? | Que portent les animaux sauvages autour des élevages de crevettes ? |
+| `card.pondOut.question` | What comes out through a pond's gate? | Que sort-il par la vanne d'un bassin ? |
 | `card.fromSea.question` | How many wild shrimp are caught? | Combien de crevettes sauvages sont pêchées ? |
+| `card.netMarks.question` | What does a trawl leave on the seabed? | Que laisse un chalut sur le fond de la mer ? |
 | `card.withThem.question` | What else comes up in a shrimp trawl? | Que remonte d'autre un chalut à crevettes ? |
 | `card.howMany.question` | Which animal is killed for food most often? | Quel animal est le plus souvent tué pour l'alimentation ? |
 | `card.oneEye.question` | What is done to breeding females in hatcheries? | Que fait-on aux femelles reproductrices dans les écloseries ? |
@@ -902,7 +973,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.CRIALES2011` | Criales and others (2011), Journal of Crustacean Biology | Criales et al. (2011), Journal of Crustacean Biology |
 | `source.SCHAPKER2002` | Schapker and others (2002), Comparative Biochemistry and Physiology | Schapker et al. (2002), Comparative Biochemistry and Physiology |
 | `source.KREIDL1893` | Kreidl (1893) | Kreidl (1893) |
-| `source.KELLEHER2005` | Kelleher (2005), FAO Fisheries Technical Paper 470 | Kelleher (2005), FAO Fisheries Technical Paper 470 |
+| `source.GILMAN2020` | Gilman and others (2020), Scientific Reports | Gilman et al. (2020), Scientific Reports |
 | `source.HAMILTON2013` | Hamilton (2013), Bulletin of Marine Science | Hamilton (2013), Bulletin of Marine Science |
 | `source.MACIAS2014` | Macías-Rodríguez and others (2014), Journal of Invertebrate Pathology | Macías-Rodríguez et al. (2014), Journal of Invertebrate Pathology |
 | `source.GSA2024` | Nicholls (2024), Global Seafood Alliance | Nicholls (2024), Global Seafood Alliance |
@@ -953,17 +1024,46 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.BRATVOLD2001` | Bratvold and Browdy (2001), Global Aquaculture Advocate | Bratvold et Browdy (2001), Global Aquaculture Advocate |
 | `source.ZHANG2010` | Zhang and others (2010), Turkish Journal of Fisheries and Aquatic Sciences | Zhang et al. (2010), Turkish Journal of Fisheries and Aquatic Sciences |
 | `source.ROSAS1998` | Rosas and others (1998), Marine Ecology Progress Series | Rosas et al. (1998), Marine Ecology Progress Series |
+| `source.LALITHADEVI1982` | Lalitha Devi (1982), Journal of the Marine Biological Association of India | Lalitha Devi (1982), Journal of the Marine Biological Association of India |
+| `source.DUMAS2006` | Dumas (2006), Annales de Limnologie | Dumas (2006), Annales de Limnologie |
+| `source.KUSKIE2026` | Kuskie and others (2026), Marine and Freshwater Research | Kuskie et al. (2026), Marine and Freshwater Research |
+| `source.DELLAPENNA2006` | Dellapenna and others (2006), Estuarine, Coastal and Shelf Science | Dellapenna et al. (2006), Estuarine, Coastal and Shelf Science |
+| `source.LOKKEBORG2005` | Løkkeborg (2005), FAO Fisheries Technical Paper 472 | Løkkeborg (2005), FAO Fisheries Technical Paper 472 |
+| `source.DURAN2023` | Durán and others (2023), Frontiers in Marine Science | Durán et al. (2023), Frontiers in Marine Science |
+| `source.SONNENHOLZNER2002` | Sonnenholzner, Massaut and Boyd (2002), Global Aquaculture Advocate | Sonnenholzner, Massaut et Boyd (2002), Global Aquaculture Advocate |
+| `source.PAUL1993` | Paul and others (1993), Bay of Bengal Programme | Paul et al. (1993), Bay of Bengal Programme |
+| `source.BARRAZA2014` | Barraza-Guardado and others (2014), Ciencias Marinas | Barraza-Guardado et al. (2014), Ciencias Marinas |
 | `source.DIRINGER2010` | Diringer and others (2010), Global Aquaculture Advocate | Diringer et al. (2010), Global Aquaculture Advocate |
+| `source.NOAATIDEPOOL` | NOAA, What is a tide pool? | NOAA, What is a tide pool? |
+| `source.HAYES2025` | Hayes, Robles and Duncan (2025), Revista de Biología Tropical | Hayes, Robles et Duncan (2025), Revista de Biología Tropical |
+| `source.AGUILAR2022` | Aguilar-Estrada and others (2022), Revista Mexicana de Biodiversidad | Aguilar-Estrada et autres (2022), Revista Mexicana de Biodiversidad |
+| `source.VANGIESEN2020` | van Giesen and others (2020), Cell | van Giesen et autres (2020), Cell |
+| `source.FWCMOLECRAB` | Florida Fish and Wildlife, Mole crab | Florida Fish and Wildlife, Mole crab |
+| `source.HART2016` | Hart and others (2016), Endangered Species Research | Hart et autres (2016), Endangered Species Research |
+| `source.DISANTO2020` | Di Santo and others (2020), Marine Biology | Di Santo et autres (2020), Marine Biology |
+| `source.HAYES2022` | Hayes and others (2022), Revista de Biología Tropical | Hayes et autres (2022), Revista de Biología Tropical |
+| `source.PATEKLAB` | Patek Lab, Duke University, Spiny lobsters | Patek Lab, Duke University, Spiny lobsters |
+| `source.EOSCUCUMBER` | Eos, The Excremental Heroes of Coral Reef Ecosystems | Eos, The Excremental Heroes of Coral Reef Ecosystems |
+| `source.GRUTTER2011` | Grutter and others (2011), Biology Letters | Grutter et autres (2011), Biology Letters |
+| `source.NOAAUPWELLING` | NOAA, What is upwelling? | NOAA, What is upwelling? |
 
 ## Menus and settings
 
 Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`, `notice.notKept`) are not repeated.
 
+`{key}` is Enter, or the button that confirms on the gamepad in hand (T276). The three texts for a gamepad among those keys:
+
+| Key | English | Français |
+|-----|---------|----------|
+| `title.keys.pad` | Stick to choose, {key} to confirm | Stick pour choisir, {key} pour valider |
+| `controls.column.pad` | Gamepad | Manette |
+| `controls.help.pad` | {accept} changes a key, {clear} clears it, {back} goes back. The gamepad's buttons stay as they are. | {accept} change une touche, {clear} la vide, {back} revient en arrière. Les boutons de la manette ne changent pas. |
+
 | Key | English | Français |
 |-----|---------|----------|
 | `title.menu.continue` | Continue | Continuer |
 | `title.menu.newLife` | New life | Nouvelle vie |
-| `title.newLife.confirm` | This ends the life under way. The carnet stays. Press Enter again. | Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur Entrée. |
+| `title.newLife.confirm` | This ends the life under way. The carnet stays. Press {key} again. | Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur {key}. |
 | `title.newLife.confirm.touch` | This ends the life under way. The carnet stays. Tap once more. | Cela met fin à la vie en cours. Le carnet reste. Touche encore une fois. |
 | `title.menu.settings` | Settings | Réglages |
 | `title.menu.about` | About | À propos |
@@ -1004,7 +1104,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `settings.on` | On | Oui |
 | `settings.off` | Off | Non |
 | `settings.startOver` | Start over | Tout recommencer |
-| `settings.startOver.confirm` | This erases the life, the carnet and the companions. Press Enter again to start over. | Cela efface la vie, le carnet et les compagnes. Appuie encore sur Entrée pour tout recommencer. |
+| `settings.startOver.confirm` | This erases the life, the carnet and the companions. Press {key} again to start over. | Cela efface la vie, le carnet et les compagnes. Appuie encore sur {key} pour tout recommencer. |
 | `settings.startOver.confirm.touch` | This erases the life, the carnet and the companions. Tap once more to start over. | Cela efface la vie, le carnet et les compagnes. Touche encore une fois pour tout recommencer. |
 | `settings.startOver.done` | Started over. | C'est recommencé. |
 | `about.title` | About | À propos |
@@ -1017,6 +1117,69 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `end.continued` | The rest of the life is being made. Stay here as long as you like. | La suite de la vie est en préparation. Reste ici autant que tu veux. |
 
 `end.continued` stands at the last way out that leads nowhere yet: the creek mouth in release 0.1, the lagoon's pass from release 0.2 until the channel exists (T100), the channel's bar until the shadow's story exists, and the shadow's edge toward the open sea until the open sea exists (T121). With the open sea's story (T123) every way out leads on, and the life goes on as the next generation, so the line waits for a place that leads nowhere yet.
+
+## The page for teachers
+
+Beside the game, at `enseignants.html` and `teachers.html` (D56, T280). It speaks to teachers, so French says "vous" where it must, and pupils are "tu" in the questions put to them. What the game already says is not repeated here: the questions, the answers, the places and the sources are the carnet's own keys.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `teach.title` | For teachers | Pour les enseignants |
+| `teach.description` | The Life of Shrimp in class: what it takes, two lessons, questions, answers and their sources. | La vie des crevettes en classe : le matériel, deux séances, des questions, leurs réponses et leurs sources. |
+| `teach.otherLang` | En français | In English |
+| `teach.intro` | In this game, the player lives the life of a whiteleg shrimp, from a drifting larva to an adult in the open sea. A second, shorter life then takes place on a farm. | Dans ce jeu, on est une crevette à pattes blanches, de la larve qui dérive à l'adulte en pleine mer. Une deuxième vie, plus courte, se passe ensuite dans un élevage. |
+| `teach.aim` | It is a personal project, made to help people see shrimp as animals that feel. The game tells nobody what to think or do, and each fact in it has a source. | C'est un projet personnel, fait pour aider à voir les crevettes comme des animaux qui ressentent. Le jeu ne dit à personne quoi penser ni quoi faire, et chaque fait y a sa source. |
+| `teach.play` | Open the game | Ouvrir le jeu |
+| `teach.farm` | Open the farm life | Ouvrir la vie en élevage |
+| `teach.glance` | In short | En bref |
+| `teach.age.name` | Age | Âge |
+| `teach.age.text` | From about 12. | À partir de 12 ans environ. |
+| `teach.time.name` | Time | Durée |
+| `teach.time.text` | About 20 minutes for the wild life, 6 for the farm. | Environ 20 minutes pour la vie sauvage, 6 pour l'élevage. |
+| `teach.subjects.name` | Subjects | Matières |
+| `teach.subjects.text` | Biology, geography, civics and ethics, languages. | Sciences de la vie, géographie, enseignement moral et civique, langues. |
+| `teach.gear.name` | Equipment | Matériel |
+| `teach.gear.text` | A computer with a keyboard, or a tablet or phone held sideways, and an internet connection. One between two pupils is enough. | Un ordinateur avec un clavier, ou une tablette ou un téléphone tenu à l'horizontale, et une connexion internet. Un appareil pour deux élèves suffit. |
+| `teach.cost.name` | Cost | Prix |
+| `teach.cost.text` | Free. No account, no advertising, nothing to install. | Gratuit. Ni compte, ni publicité, rien à installer. |
+| `teach.languages.name` | Languages | Langues |
+| `teach.languages.text` | French and English. The game follows the browser's language, and "{settings}" changes it. | Français et anglais. Le jeu suit la langue du navigateur, et elle se change dans « {settings} ». |
+| `teach.before` | Before the lesson | Avant la séance |
+| `teach.before.keys` | The keys: arrows to move, Space for a tail flip, E to eat, Q to sense, Left Shift to hide, F to greet, J to open the carnet, which is the game's notebook, Esc to pause. On a touch screen, buttons take their place. | Les touches : flèches pour se déplacer, Espace pour le coup de queue, E pour manger, A pour sentir (Q sur un clavier QWERTY ou QWERTZ), Maj gauche pour se cacher, F pour saluer, J pour ouvrir le carnet, Échap pour la pause. Sur un écran tactile, des boutons les remplacent. |
+| `teach.before.sound` | A narrator speaks, and her words are always written on the screen, so the sound can stay off. | Une narratrice parle, et ses mots sont toujours écrits à l'écran : le son peut rester coupé. |
+| `teach.before.kept` | The life under way is kept in the browser, on that device only, and can go on at the next lesson if the browser keeps its data. On a shared device, "{startOver}", in "{settings}", erases it. | La vie en cours est gardée dans le navigateur, sur cet appareil seulement, et peut reprendre à la séance suivante si le navigateur garde ses données. Sur un appareil partagé, « {startOver} », dans « {settings} », l'efface. |
+| `teach.before.comfort` | Also in "{settings}": "{gentle}" keeps hunters from chasing, "{names}" writes the shrimp's mood as a word, and the text can be made larger. | Dans « {settings} » aussi : « {gentle} » empêche les chasseurs de poursuivre, « {names} » écrit l'humeur de la crevette en un mot, et le texte peut être agrandi. |
+| `teach.before.farm` | The farm life is offered on the title screen, as "{otherLife}", once the wild life has been lived to its end. The link above opens it at once, and keeps nothing. | La vie en élevage est proposée à l'écran titre, sous le nom « {otherLife} », une fois la vie sauvage vécue jusqu'au bout. Le lien ci-dessus l'ouvre tout de suite, sans rien garder. |
+| `teach.see` | What pupils will see | Ce que les élèves verront |
+| `teach.see.wild` | Hunters chase the shrimp, an anemone can sting her, and a fishing net passes over. Nobody is caught on screen, and no wound is shown. | Des chasseurs poursuivent la crevette, une anémone peut la piquer, et un filet de pêche passe au-dessus d'elle. Personne n'est pris à l'écran, et aucune blessure n'est montrée. |
+| `teach.see.farm` | On the farm the shrimp are crowded, and their antennae are short and broken. That life ends in white while the pond is drained, before anything is shown. | Dans l'élevage, les crevettes sont serrées, et leurs antennes sont courtes et abîmées. Cette vie finit sur un écran blanc pendant que le bassin se vide, avant que rien ne soit montré. |
+| `teach.see.words` | The carnet says in words how many shrimp are killed each year, and how, and that breeding females usually have one eyestalk removed. | Le carnet dit avec des mots combien de crevettes sont tuées chaque année, et comment, et qu'on retire en général un pédoncule oculaire aux femelles reproductrices. |
+| `teach.true` | True, and made up | Le vrai et l'inventé |
+| `teach.true.real` | What the shrimp in the game do, real shrimp do too. It is made simpler. | Ce que font les crevettes du jeu, les vraies le font aussi. C'est simplifié. |
+| `teach.true.madeUp` | Made up: three companions with names and a lasting friendship, fear that eases beside them, and hunters and a net that never take anyone on screen. | Ce qui est inventé : trois compagnes qui ont un nom et une amitié qui dure, la peur qui s'apaise à côté d'elles, et des chasseurs et un filet qui ne prennent jamais personne à l'écran. |
+| `teach.true.others` | Shrimp have been studied less than crabs. Some facts come from crabs, crayfish or other kinds of shrimp, and the carnet says which. | Les crevettes ont été moins étudiées que les crabes. Certains faits viennent de crabes, d'écrevisses ou d'autres espèces de crevettes, et le carnet dit lesquels. |
+| `teach.lessons` | Two lessons of 55 minutes | Deux séances de 55 minutes |
+| `teach.minutes` | {n} min | {n} min |
+| `teach.one` | The wild life | La vie sauvage |
+| `teach.one.before` | Each pupil writes a few lines: what is a shrimp's life like? | Chaque élève écrit quelques lignes : à quoi ressemble la vie d'une crevette ? |
+| `teach.one.play` | In pairs, from the title screen. One plays, the other notes what the shrimp feels and how it shows. They swap in the lagoon. | À deux, depuis l'écran titre. L'un joue, l'autre note ce que ressent la crevette et à quoi ça se voit. On échange dans la lagune. |
+| `teach.one.after` | Back to the first lines: what would pupils change in them? Then the questions to talk about. | Retour aux premières lignes : qu'est-ce que les élèves y changeraient ? Puis les questions pour en parler. |
+| `teach.two` | The farm | L'élevage |
+| `teach.two.play` | The farm life, from the link above. It ends on a double page of the carnet, "{lives}". | La vie en élevage, par le lien ci-dessus. Elle finit sur une double page du carnet, « {lives} ». |
+| `teach.two.lives` | The double page sets the wild and the farm side by side. Pupils note what is the same and what is not. | La double page met côte à côte la vie sauvage et l'élevage. Les élèves notent ce qui est pareil et ce qui ne l'est pas. |
+| `teach.two.facts` | Each pair picks one of the twelve answers below, finds who observed it, in which animal and how, and tells the class. | Chaque binôme choisit une des douze réponses ci-dessous, cherche qui l'a observé, chez quel animal et comment, et le raconte à la classe. |
+| `teach.talk` | To talk about | Pour en parler |
+| `teach.talk.felt` | What did your shrimp feel? How could you tell? | Qu'a ressenti ta crevette ? À quoi l'as-tu vu ? |
+| `teach.talk.needs` | What did she need in the wild? When could she not find it? | De quoi avait-elle besoin dans la nature ? Quand ne le trouvait-elle pas ? |
+| `teach.talk.others` | Some facts are about crabs or crayfish. What do they tell us about shrimp, and what do they leave open? | Certains faits parlent de crabes ou d'écrevisses. Que nous disent-ils des crevettes, et que laissent-ils ouvert ? |
+| `teach.talk.pain` | What would you want to observe before saying that an animal feels pain? | Que voudrais-tu observer avant de dire qu'un animal ressent la douleur ? |
+| `teach.talk.law` | Since 2022, British law has recognised shrimp as sentient. What can a law like that change? | Depuis 2022, la loi britannique reconnaît les crevettes comme des êtres sensibles. Que peut changer une loi comme celle-là ? |
+| `teach.talk.madeUp` | What in the game is made up? How would you check? | Qu'est-ce qui est inventé dans le jeu ? Comment le vérifier ? |
+| `teach.facts` | Twelve questions and their answers | Douze questions et leurs réponses |
+| `teach.facts.intro` | They are the carnet's own. Each answer comes while playing, in the place named under it. | Ce sont celles du carnet. Chaque réponse arrive en jouant, dans le lieu indiqué dessous. |
+| `teach.facts.life` | A shrimp's life | La vie d'une crevette |
+| `teach.facts.place` | In the game: {place} | Dans le jeu : {place} |
+| `teach.sources` | All the game's sources are listed in "{about}", on its title screen. | Toutes les sources du jeu sont dans « {about} », à l'écran titre. |
 
 ## Counts
 

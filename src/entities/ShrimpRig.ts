@@ -161,9 +161,13 @@ const LEG_ANGLES = [-0.55, -0.28, 0, 0.3, 0.6];
 /** Seconds the gut takes to show a change in how full it is (doc 18, `gutLine`). */
 const GUT_EASE = 0.5;
 
-const LEG_COLOR = 0xf3f6f7;
+/** A leg is as clear as the body: its thick upper part, then the thin end it stands on. */
+const LEG_COLOR = 0xc3cfd0;
+const FOOT_COLOR = 0xd9e0dc;
+/** The thin end's width, as a share of the upper part's. */
+const FOOT_WIDTH = 0.6;
 const FEELER_COLOR = 0x8c8274;
-const SWIMMERET_COLOR = 0xe6edf0;
+const SWIMMERET_COLOR = 0xb9c7cb;
 const SHADOW_COLOR = 0x141e28;
 
 interface Point {
@@ -266,6 +270,7 @@ export class ShrimpRig {
   private gutFull: number | null = null;
   /** The legs' colour, the body's own over it. */
   private legColor = LEG_COLOR;
+  private footColor = FOOT_COLOR;
   private swimmeretColor = SWIMMERET_COLOR;
   /** The gut's look as last set, so the tint is changed only when it moves. */
   private gutSet = -1;
@@ -375,6 +380,7 @@ export class ShrimpRig {
     }
     for (const eye of this.eyes) eye.setTint(this.look.tint);
     this.legColor = multiplied(LEG_COLOR, this.look.tint);
+    this.footColor = multiplied(FOOT_COLOR, this.look.tint);
     this.swimmeretColor = multiplied(SWIMMERET_COLOR, this.look.tint);
   }
 
@@ -769,8 +775,8 @@ export class ShrimpRig {
     const reach = bl * lerp(0.115, 0.045, this.tuck) * this.shown.legReach;
     const spreadOut = 1 - 0.5 * this.shown.flat;
     const heading = pose.heading;
-    const width = 1.5 * stroke;
-    const alpha = lerp(0.9, 0.55, this.tuck);
+    const width = 1.7 * stroke;
+    const alpha = lerp(0.88, 0.55, this.tuck);
 
     for (const side of [-1, 1]) {
       for (let index = 0; index < LEG_ROOTS.length; index++) {
@@ -800,19 +806,10 @@ export class ShrimpRig {
         const kneeX = rootX + Math.cos(direction) * legReach * 0.58;
         const kneeY = rootY + Math.sin(direction) * legReach * 0.58;
         const shin = direction + side * 0.55;
-        this.stroke(
-          [
-            rootX,
-            rootY,
-            kneeX,
-            kneeY,
-            kneeX + Math.cos(shin) * legReach * 0.5,
-            kneeY + Math.sin(shin) * legReach * 0.5,
-          ],
-          width,
-          this.legColor,
-          alpha,
-        );
+        const footX = kneeX + Math.cos(shin) * legReach * 0.5;
+        const footY = kneeY + Math.sin(shin) * legReach * 0.5;
+        this.stroke([kneeX, kneeY, footX, footY], width * FOOT_WIDTH, this.footColor, alpha);
+        this.stroke([rootX, rootY, kneeX, kneeY], width, this.legColor, alpha);
       }
     }
   }

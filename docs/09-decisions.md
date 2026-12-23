@@ -1,6 +1,6 @@
 # 09. Decisions
 
-Status: 2026-12-22. One row per decision. Change a decision here first, then in the document it affects. The reasons behind the main decisions are in [16-history.md](16-history.md).
+Status: 2026-12-23. One row per decision. Change a decision here first, then in the document it affects. The reasons behind the main decisions are in [16-history.md](16-history.md).
 
 - **Decided**: the author chose it.
 - **Proposed**: Claude's default. Stands until the author says otherwise.
@@ -15,7 +15,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D3 | Message | Play never preaches. Little written text. Facts sit in an optional journal, and since D48 the narrator says each one in short when it comes. No closing card | Decided. Changed by D48 | 01, 07 |
 | D4 | Fishing | One short chapter: an engine and a net shadow that the player escapes. Nothing more is shown or explained | Decided | 01, 02 |
 | D5 | Ownership and timing | The author's personal project, tied to no organisation. None is named anywhere, the About page included. Wanted as soon as possible, so it ships in stages | Decided | 01, 07, 08 |
-| D5a | About page | Sources, credits and the visit-count note. Nothing else | Decided | 01, 07 |
+| D5a | About page | Sources, credits and the visit-count note. Nothing else, but for the way to the page for teachers (D56, open 116) | Decided. The last part proposed | 01, 07 |
 | D6 | Species | Whiteleg shrimp | Decided | 01 |
 | D7 | Realism | Only behaviours real shrimp show, simplified. One exception: they are never shown eating animals | Decided | 01, 02 |
 | D8 | Admitting simplifications | No journal card for this. The game also never claims shrimp eat only plants | Decided | 07 |
@@ -32,7 +32,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D17 | Feelings | Body language, colour, music and screen mood. No bars. Must be clear | Decided | 02 |
 | D18 | Goals | A journal of discoveries and friends, plus challenges and an achievements page | Decided | 01, 02 |
 | D19 | Words | Sparse second-person narration | Decided | 07 |
-| D20 | Devices | Keyboard, and since 2026-12-22 a finger too (D49) | Decided | 03 |
+| D20 | Devices | Keyboard, and since 2026-12-22 a finger too (D49), and since 2026-12-23 a gamepad (D55) | Decided | 03 |
 | D21 | Default keys | WASD or arrows, Space, E, Q, Shift, F, J, Esc. All rebindable | Decided | 03 |
 | D22 | Art style | Watercolour and gouache, anatomically correct | Decided | 04 |
 | D23 | Shrimp face | Realistic. Emotion by posture and antennae | Decided | 04 |
@@ -66,9 +66,14 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D47 | Spoken narration | The narration is spoken as well as shown, in English and in French. A deep, calm woman's voice, the same in both languages and as human as possible, made with a free voice tool. The text shows while she speaks. The voice is on from the start and has its own volume. The game plays a line's recording when there is one, and shows the text alone when there is not. The author's own recordings may take the place of any line. As simple as possible, never glitchy. See doc 05, "Voice" | Decided 2026-11-16 by the author. Changed 2026-12-22 by the author: until then the author was to record every line, with no generated voice | 05, 12, 13 |
 | D48 | Facts said in play | Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing, even without opening the journal. When a card comes, the narrator says its fact in short, as a subtitle now and as voice later (D47); the card in the journal keeps the full text and its reference. Card texts state the fact plainly, without "in a study". Numbers and the word "suffering" may be said where a source supports them. Still no appeals, no telling the player what to do, and rule 2 is unchanged. Play stays somewhat fun, and nature is not shown as idyllic (D41). Every card held back is released, its sources checked online first and its text fixed where they did not support it. Changes D3 and rule 3 of `CLAUDE.md` | Decided 2026-11-28 by the author | 07, 13, 18, `CLAUDE.md` |
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
-| D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only (the wild life has its own since D57). Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
+| D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only (until D57). Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
 | D51 | Another pond | The farm's pond can be lived again, once its life has been lived to the end. After each night the player picks one of four things to change: fewer shrimp, a floor of sand, sheets to hide under, more air in the water. The changes add up. Each lets the shrimp do one thing that could not be done before, and brings one fact with its source. After the four comes one calm day, then the same gate. The farm life itself is unchanged. No text says which is better | Ordered 2026-12-23 by the author ("a different pond each night"). Its lines and facts accepted as written the same day. How it goes: Claude's defaults, open 70 to 72 | 07, 10 to 14, 18 |
-| D57 | Aims in the wild life | During the story, one small aim shows at the top left, as on the farm: what to do now, in a few words, struck through once done. Its prompt comes each time it can be done, and Sense leads the way to it. The narrator does not say the aims. None in the free life. Changes D50, where only the farm had them, and doc 12's rule that the steps are only narrated | Decided 2026-12-23 by the author, who did not understand what to do in each level and could not finish the mangrove. The lines: open 120 | 02, 03, 12, 13 |
+| D52 | The coast after the story | A much larger coast to explore once the story has been told, from doc 17. No story leads to it and nothing in the story needs it. It is built in parts that can each be played, the rocky coast first: tide pools, cove, reef, boulders, blue edge. Its places are made by hand and filled by rule between. The tide covers and leaves the rock. Where doc 17 leaves a choice open its default is taken, and listed under "Still open". The nineteen names, the ten lines and the twelve notes of the coast are accepted as written (doc 13, T229) | Asked for by the author 2026-12-23, to be played after the story. Changes D37 from a proposal to work under way | 02, 08, 11, 17 |
+| D53 | Five facts of the coast | Five more facts come in play, each with its card and its source: a parasite in the gills, the mangrove at high tide, the marks a trawl leaves, young shrimp caught on the coast for farms, what a pond lets out. The net leaves its marks on the bed (T250) | Decided 2026-12-23: yes to all five, as written | 18 |
+| D54 | Painted art | The game's pictures are painted ahead of time, stroke by stroke, by a program of the project's own, and kept as files. No image generator and nobody else's pictures (D26a). Tried first on the landing roots of the mangrove, which the author saw before and after. One place at a time: each is shown to the author, and players see it once the author merges it. A picture whose file does not come is drawn by code | Decided 2026-12-23 | 04, 14 |
+| D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
+| D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
+| D57 | Aims in the wild life | During the story, one small aim at the top left, as on the farm, with its key, and Sense leads the way. Never said, and none in the free life. Changes D50 | Decided 2026-12-23. The lines: open 120 | 02, 03, 12, 13 |
 
 ## Smaller choices
 
@@ -84,15 +89,7 @@ The numbers are kept, since other documents name them.
 |---|------|------------|
 | 8 | D32a, the counter: the author makes the GoatCounter account and gives its code | The game counts nothing, and About does not mention counting |
 | 9 | The playtest: five people who have not seen the game play it while the author watches without helping (doc 08). The author says when | Nothing waits for it |
-| 30 | Four facts say more than their sources, listed below. On the to-do list by the author's choice, 2026-12-22 | The texts stay as they are |
 | 50 | The double page "Two lives" (D50): the author judges it once it can be played | It is as shown to the author on 2026-12-23 |
-
-The four facts of 30:
-
-- `fact.feel` and `card.feel`: the 2022 Act calls decapods sentient beings and does not say they feel pain or suffering. The 2021 review it rests on found strong evidence in crabs, and little study of whiteleg and other penaeid shrimp.
-- `fact.withThem` and `card.withThem`: 2005 is the report's year. Its data run from 1992 to 2003 and give 62.3%. A 2020 paper gives about 55%.
-- `fact.howMany`: "No animal is killed more often" is not safe for farmed shrimp alone.
-- `fact.wildVirus`: one survey, on Mexico's Pacific coast.
 
 ### Still to check
 
@@ -104,7 +101,7 @@ The four facts of 30:
 
 ### Asked, and going by the default
 
-The author was asked, and said to go on. Say so if any is wrong.
+The author was asked, and said to go on, or to merge. Say so if any is wrong.
 
 | # | Default in use |
 |---|----------------|
@@ -121,6 +118,11 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 28 | T158: the farm's sounds as made by code, and a quiet title |
 | 29 | T159: the five challenges that teach, and "With the tide" in place of "Carried in" |
 | 70 to 72 | D51: "Another pond" is its own line on the title, once the farm's life has been lived to its end, and that life stays as it is; four changes, in any order, which add up; the same gate at the end, after one calm day |
+| 80 to 83, 85 | D52: the coast is made of named places, by hand, not drawn by chance (80); its way in is a creek at the bottom of the mangrove, in the free life only (81); one clock runs in every place of the free life, and the tide shows on the rocky coast alone (82); a tide of 2 minutes, with 26 s of low water, and a pool joined to nothing holds the shrimp until the sea is back (83); the tide pools borrow music and ambience until they have their own (85) |
+| 87 to 89 | The octopus's arm frightens and never takes hold, and stays in its den in gentle mode (87, T227); the gardener fish leaves its lawn for 9 to 13 s, and its bump does not hurt (88, T226); a cave hides her from the hunting fish (89, T230) |
+| 90 to 92 | D53: the net's marks stay on the bed for the visit and on later ones (90); the mangrove's edges do not drain at low tide, since the new coast's tide pools show it (91); the shoal does not drift with the rain, and fear lasts no longer after the net than after any other fright (92) |
+| 110 to 112 | D55: what each button of a gamepad does, as in doc 03 (110); they cannot be changed in the game (111); its five texts, as written (112, T276, T278) |
+| 115 to 119 | D56: the words of the page for teachers, as in doc 13 (115); its button on About, which changes D5a (116); it does not say that whiteleg shrimp also eat small animals (117); its link opens the farm life at once (118); from about 12 years old (119) |
 
 ### Asked on 2026-12-23, waiting
 
@@ -129,22 +131,13 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
-| 120 | D57: the aims of the wild life, in both languages (doc 13), and Sense leading the way to them | As sent to the author |
+| 93 | T254: at the first spawning, the view follows the egg about 24 s longer, so that its three facts are heard before the next life begins. The author has not seen it yet, and judges it when playing | Longer |
+| 100 | T260: `card.grooming` and `fact.grooming` say "far less" under an anaesthetic. The abstract of the 2008 paper says "inhibited", not by how much. "Less" in place of "far less". The spoken line is then recorded again | As it was |
+| 101 | T260: `card.balance` names common prawns beside crayfish, with LOVELL2007 in place of KREIDL1893, known at second hand only | As it was |
+| 102 | T260: `card.whereMangrove` says since when: the 1970s | As it was |
+| 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
+| 120 | D57: the lines of the aims (doc 13), and Sense's part | As sent |
 
 ### Answered
 
-2026-12-23: the 24 texts of the pieces dropped from the plan, accepted as sent: nineteen notes under discoveries, four cards with their facts and questions, and two lines in play (T165 to T167). Two of the cards then lost "In a 2020 study" and "In a 2013 study", by the author's own rule of 2026-11-28 (D48).
-
-2026-11-15: speech for companions (D13a), the next generation (D11a), the art information (D24), the licence (D27a), the direction of the coast (T24), the new creatures and things (D34), the third taste (T34), the length of wariness (T27), the egret and the snook (T38).
-
-2026-11-16: the pond life's farm, shape and entry (T50 to T52), litter (T53), the Drift (T54), the sting (D46), the hunters (D44), the foods (D45), the "How many" card (T17), the new goals (D36), the pistol shrimp and goby (D14), T35, T36, T40, `pulse` and `gutLine` (T55), thirty cards and those of "Among humans" (D38), the shoal's line (T56), naming each companion once, spoken narration (D47), the French reader (the author).
-
-2026-12-23, danger remembered as a scent (doc 08): yes to building it, and yes to its line, "You remember the danger, and the place." / "Tu te souviens du danger, et de l'endroit." (T207).
-
-2026-12-23, "Another pond": the eleven lines, the words on the title and the page, and the four facts with their cards, accepted as written (73, 74; D51).
-
-2026-12-23, the farm life: an aim in each place, said and shown; three nights; the narrator's lines; the double page and its opening at the end; the pond more crowded and better animated (D50).
-
-2026-12-22, sound: a generated voice for the narrator, deep, calm and a woman's, with a free tool (D47); music only by human composers under free licences (D26); recordings in the public domain wherever there are good ones; the voice on from the start, with the text always shown.
-
-2026-12-22: the review's ten choices. Yes to the fixes (T160), shorter documents, sound made by code, the title's shrimp and link picture, touch controls, the free life and the pieces dropped from the plan (doc 08, "Next").
+What the author has answered, by date, is in [log/answers.md](log/answers.md).

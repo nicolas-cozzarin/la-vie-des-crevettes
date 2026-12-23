@@ -496,7 +496,9 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
  * the bed's edge and full at the fade's end.
  */
 function drawSeaBed(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: number }): void {
-  const { zone, fade } = bed;
+  const { fade } = bed;
+  // With lobes it may lie anywhere: it is laid everywhere, and the water over it.
+  const zone = bed.lobes ? { x: 0, y: 0, ...size } : bed.zone;
   const left = zone.x > 0 ? Math.max(0, zone.x - fade) : zone.x;
   const top = zone.y > 0 ? Math.max(0, zone.y - fade) : zone.y;
   const right =
@@ -509,6 +511,10 @@ function drawSeaBed(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: n
     .setTileScale(1 / IMAGE_SCALE)
     .setTilePosition(left * IMAGE_SCALE, top * IMAGE_SCALE)
     .setDepth(DEPTH.bed + 0.4);
+  if (bed.lobes) {
+    drawRim(scene, bed, size);
+    return;
+  }
   const key = `fade.${bed.water}`;
   if (!scene.textures.exists(key)) {
     const texture = scene.textures.createCanvas(key, 256, 4);
@@ -538,6 +544,54 @@ function drawSeaBed(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: n
   if (zone.y - top > 0) band(midX, zone.y, zone.y - top, right - left, -Math.PI / 2);
   if (bottom - (zone.y + zone.h) > 0)
     band(midX, zone.y + zone.h, bottom - zone.y - zone.h, right - left, Math.PI / 2);
+}
+
+/** World pixels to one of the rim's picture. It is all soft edges, so it can be coarse. */
+const RIM_GRAIN = 20;
+
+/** The red, green and blue of a colour written `#RRGGBB`. */
+function rgbOf(color: string): readonly number[] {
+  return [1, 3, 5].map((at) => Number.parseInt(color.slice(at, at + 2), 16));
+}
+
+/**
+ * The water over a bed with a rim of its own shape (T233): clear over the
+ * bed, the dark of the rock where it falls away, and then the water's colour.
+ */
+function drawRim(scene: Phaser.Scene, bed: SeaBedDef, size: { w: number; h: number }): void {
+  const key = `rim.${bed.water}.${size.w}.${bed.zone.x}`;
+  if (!scene.textures.exists(key)) {
+    const w = Math.ceil(size.w / RIM_GRAIN);
+    const h = Math.ceil(size.h / RIM_GRAIN);
+    const texture = scene.textures.createCanvas(key, w, h);
+    if (!texture) throw new Error(`Could not create the image "${key}"`);
+    const water = rgbOf(bed.water);
+    const cliff = rgbOf(bed.cliff ?? bed.water);
+    const picture = texture.context.createImageData(w, h);
+    const ease = (from: number, to: number, value: number): number => {
+      const t = Math.min(1, Math.max(0, (value - from) / (to - from)));
+      return t * t * (3 - 2 * t);
+    };
+    for (let row = 0; row < h; row++) {
+      for (let column = 0; column < w; column++) {
+        const gone = 1 - overBed(bed, (column + 0.5) * RIM_GRAIN, (row + 0.5) * RIM_GRAIN);
+        const deep = ease(0.35, 1, gone);
+        const at = (row * w + column) * 4;
+        for (let index = 0; index < 3; index++) {
+          const [from = 0, to = 0] = [cliff[index], water[index]];
+          picture.data[at + index] = from + (to - from) * deep;
+        }
+        picture.data[at + 3] = 255 * ease(0, 0.55, gone);
+      }
+    }
+    texture.context.putImageData(picture, 0, 0);
+    texture.refresh();
+  }
+  scene.add
+    .image(0, 0, key)
+    .setOrigin(0)
+    .setDisplaySize(size.w, size.h)
+    .setDepth(DEPTH.bed + 0.45);
 }
 
 function wrap(value: number, min: number, max: number): number {
@@ -572,7 +626,8 @@ function addWall(scene: Phaser.Scene, area: AreaDef, wall: WallDef): void {
   const frame = scene.textures.getFrame(key);
   const solid = imageFit(wall.image).solid ?? 0.5;
   const scale = wall.depth / (solid * frame.height);
-  const thick = frame.height * scale;
+  // Two pixels short: the picture repeats, and its dark top would show as a thin line at its clear end.
+  const thick = (frame.height - 2) * scale;
   const { w, h } = area.size;
   const horizontal = wall.side === 'top' || wall.side === 'bottom';
   const length = horizontal ? w : h;
@@ -580,20 +635,29 @@ function addWall(scene: Phaser.Scene, area: AreaDef, wall: WallDef): void {
   const flipped = wall.side === 'bottom' || wall.side === 'left';
   const start = flipped ? length - wall.to : wall.from;
   const end = flipped ? length - wall.from : wall.to;
-  const at = {
-    top: { x: start, y: 0, rotation: 0 },
-    bottom: { x: w - start, y: h, rotation: Math.PI },
-    left: { x: 0, y: h - start, rotation: -Math.PI / 2 },
-    right: { x: w, y: start, rotation: Math.PI / 2 },
-  }[wall.side];
-  scene.add
-    .tileSprite(at.x, at.y, end - start, thick, key)
-    .setOrigin(0)
-    .setRotation(at.rotation)
-    .setTileScale(scale)
-    // The pattern starts at the edge's own start, not at the strip's.
-    .setTilePosition(start / scale, 0)
-    .setDepth(DEPTH.groundObjects);
+  const piece = (from: number, to: number, first = 1, last = 1): void => {
+    const at = {
+      top: { x: from, y: 0, rotation: 0 },
+      bottom: { x: w - from, y: h, rotation: Math.PI },
+      left: { x: 0, y: h - from, rotation: -Math.PI / 2 },
+      right: { x: w, y: from, rotation: Math.PI / 2 },
+    }[wall.side];
+    scene.add
+      .tileSprite(at.x, at.y, to - from, thick, key)
+      .setOrigin(0)
+      .setRotation(at.rotation)
+      .setTileScale(scale)
+      // The pattern starts at the edge's own start, not at the strip's.
+      .setTilePosition(from / scale, 0)
+      .setAlpha(first, last, first, last)
+      .setDepth(DEPTH.groundObjects);
+  };
+  const fade = wall.fades ?? 0;
+  piece(start + fade, end - fade);
+  if (fade > 0) {
+    piece(start, start + fade, 0, 1);
+    piece(end - fade, end, 1, 0);
+  }
 }
 
 /** A stone slab: a rectangle obstacle, as the sand flat has. */

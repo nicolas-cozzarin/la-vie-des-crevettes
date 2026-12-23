@@ -6,7 +6,7 @@ A calm browser game in which you live the life of a whiteleg shrimp: drifting to
 
 A personal project, made to help people see shrimp as animals that feel. The game never preaches. It lets you be one for a while.
 
-**Status:** the whole life can be played, from the drift to the open sea and on to the next generation, and after it another life, on a farm. It is played with a keyboard, or with fingers on a phone or tablet. It has no music and few sounds yet. What is next is in the [roadmap](docs/08-roadmap.md).
+**Status:** the whole life can be played, from the drift to the open sea and on to the next generation, and after it another life, on a farm. It is played with a keyboard, with a gamepad, or with fingers on a phone or tablet. It has no music and few sounds yet. What is next is in the [roadmap](docs/08-roadmap.md).
 
 **Play it:** https://nicolas-cozzarin.github.io/la-vie-des-crevettes/
 
@@ -25,7 +25,7 @@ Add these to the address to open a place straight away, with no story and nothin
 
 With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the next time of day, F8 the molt (with Shift, a companion's), F9 changes the mood, F10 brings the bird, the fish or the net.
 
-`atelier.html`, beside the game, shows every picture.
+`atelier.html`, beside the game, shows every picture. `enseignants.html` and `teachers.html` are the page for teachers.
 
 ## The documents
 
@@ -47,7 +47,7 @@ With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the 
 | 14 | [Art production](docs/14-art-production.md) | How pictures are painted by code, the shrimp's postures by mood, the list of every image |
 | 15 | [Implementation guide](docs/15-implementation-guide.md) | How to work on it: the folders, the patterns to keep, what is known of Phaser 4 |
 | 16 | [History and reasons](docs/16-history.md) | How the project got here, and why each main choice was made |
-| 17 | [The long coast](docs/17-the-long-coast.md) | Proposed: a much larger world to explore after the story |
+| 17 | [The long coast](docs/17-the-long-coast.md) | A much larger world to explore after the story, in part built |
 | 18 | [Learning by playing](docs/18-learning-by-playing.md) | Mostly built: how the player learns shrimp biology and behaviour through play, each fact with its source |
 | 19 | [Changing things safely](docs/19-changing-things-safely.md) | Where each thing lives, what else follows a change, and the checks that say what broke |
 | | [docs/log/](docs/log/) | To search, not to read through: every small choice, how each step was built, what each session did |
@@ -65,7 +65,7 @@ With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the 
 - One life runs through six short chapters, about twenty minutes.
 - After that, the next generation's life is open-ended.
 - Optional challenges, achievements and a journal give you things to find.
-- French and English. Keyboard. Free, open source, no cookies.
+- French and English. Keyboard, gamepad or touch. Free, open source, no cookies.
 
 ## Running it
 

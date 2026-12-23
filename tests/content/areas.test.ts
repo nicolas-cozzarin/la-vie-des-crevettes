@@ -8,8 +8,15 @@ import { AREA_IDS, FOOD_KINDS } from '../../src/core/world/kinds';
 import { channel } from '../../src/data/areas/channel';
 import { lagoon } from '../../src/data/areas/lagoon';
 import { mangrove } from '../../src/data/areas/mangrove';
-import { AREAS, areaFor, isPlayableArea, type PlayableArea } from '../../src/data/areas/index';
+import {
+  AREAS,
+  COAST_AREAS,
+  areaFor,
+  isPlayableArea,
+  type PlayableArea,
+} from '../../src/data/areas/index';
 import { mirrorArea } from '../../src/data/areas/mirror';
+import { opened } from '../../src/data/areas/openings';
 import type { AreaDef, WallDef, Zone } from '../../src/data/areas/types';
 import { changedPond } from '../../src/data/changedPond';
 import { POND_CHANGES } from '../../src/core/farm/changes';
@@ -18,8 +25,8 @@ import { POND_CHANGES } from '../../src/core/farm/changes';
  * Every file in src/data/areas is tested, including files added later, so
  * there is no list here to keep up to date. A file holds one area, exported
  * under the file's name, and the area's id is that name too. The types, the
- * list of playable areas, the mirror and the way back into an area are the
- * only other files there.
+ * list of playable areas, the mirror, the way back into an area and the
+ * openings to the coast are the only other files there.
  */
 const modules = import.meta.glob<Record<string, unknown>>(
   [
@@ -28,6 +35,7 @@ const modules = import.meta.glob<Record<string, unknown>>(
     '!../../src/data/areas/index.ts',
     '!../../src/data/areas/mirror.ts',
     '!../../src/data/areas/comingBack.ts',
+    '!../../src/data/areas/openings.ts',
   ],
   { eager: true },
 );
@@ -127,14 +135,22 @@ function wallEnds(area: AreaDef, wall: WallDef): { x: number; y: number; at: num
 /** The farm's pond with all four changes made (D51). */
 const changed = changedPond(AREAS.pond, POND_CHANGES);
 
-/** Each area as written, and turned round as it is when the coast is (D40, doc 19). */
+/**
+ * Each area as written, as the free life has it with its openings to the
+ * coast (T221), and turned round as it is when the coast is (D40, doc 19).
+ */
 const asPlayed: [string, AreaDef][] = [
   ...Object.entries(areas),
   ['pond, changed', changed] as [string, AreaDef],
-].flatMap(([name, area]): [string, AreaDef][] => [
-  [name, area],
-  [`${name}, mirrored`, mirrorArea(area)],
-]);
+].flatMap(([name, area]) => {
+  const free = opened(area);
+  const each: [string, AreaDef][] = [[name, area]];
+  if (free !== area) each.push([`${name}, opened`, free]);
+  return each.flatMap(([title, one]): [string, AreaDef][] => [
+    [title, one],
+    [`${title}, mirrored`, mirrorArea(one)],
+  ]);
+});
 
 describe.each(asPlayed)('area %s', (_name, area) => {
   const bl = area.bodyLengthPx ?? 110;
@@ -320,7 +336,7 @@ describe('the pond as it changes (D51, T211)', () => {
 
   it('is the same pond until something has changed, and each change is its own', () => {
     expect(changedPond(pond, [])).toBe(pond);
-    expect(areaFor('pond', undefined, ['sand']).sand).toBe(true);
+    expect(areaFor('pond', undefined, { changes: ['sand'] }).sand).toBe(true);
     expect(areaFor('pond').sand).not.toBe(true);
     const sand = changedPond(pond, ['sand']);
     expect(sand.cover).toEqual(pond.cover);
@@ -360,8 +376,10 @@ describe('the pond as it changes (D51, T211)', () => {
 });
 
 describe('the ways between places (T163)', () => {
-  const ways = (Object.keys(AREAS) as PlayableArea[]).flatMap((id) =>
-    (areaFor(id).exits ?? []).map((exit) => ({ from: id, ...exit })),
+  const places = Object.keys(AREAS) as PlayableArea[];
+  // Every way the free life has: the story's, and those of the coast beyond it (T221).
+  const ways = places.flatMap((id) =>
+    (areaFor(id, undefined, { free: true }).exits ?? []).map((exit) => ({ from: id, ...exit })),
   );
 
   it('lead both ways: each one out has one back', () => {
@@ -370,8 +388,38 @@ describe('the ways between places (T163)', () => {
       expect(other, `${way.to} has no way to ${way.from}`).toBeDefined();
       expect(other?.back === true, `${way.from} and ${way.to}`).toBe(way.back !== true);
     }
-    const out = ways.filter((way) => !way.back).map((way) => `${way.from} ${way.to}`);
-    expect(out).toEqual(['mangrove lagoon', 'lagoon channel', 'channel shadow', 'shadow openSea']);
+    const out = ways.filter((way) => !way.back);
+    const named = (some: typeof out) => some.map((way) => `${way.from} ${way.to}`);
+    expect(named(out.filter((way) => !way.coast))).toEqual([
+      'mangrove lagoon',
+      'lagoon channel',
+      'channel shadow',
+      'shadow openSea',
+    ]);
+    expect(named(out.filter((way) => way.coast))).toEqual([
+      'mangrove tidePools',
+      'tidePools cove',
+      'cove reef',
+      'reef boulders',
+      'boulders blueEdge',
+      'blueEdge openSea',
+    ]);
+  });
+
+  it('leave the story as it was: no place of it has a way to the coast (T221)', () => {
+    for (const id of places) {
+      if (COAST_AREAS.has(id)) continue;
+      expect(areaFor(id), id).toBe(AREAS[id]);
+      const toCoast = (areaFor(id).exits ?? []).filter((exit) => exit.coast);
+      expect(toCoast, id).toEqual([]);
+    }
+  });
+
+  it("are marked as the coast's wherever they touch it, so that the story keeps them shut (T221)", () => {
+    for (const way of ways) {
+      const touches = COAST_AREAS.has(way.from) || COAST_AREAS.has(way.to as PlayableArea);
+      expect(way.coast === true, `${way.from} to ${way.to}`).toBe(touches);
+    }
   });
 
   it.each(ways)(
@@ -385,6 +433,13 @@ describe('the ways between places (T163)', () => {
         expect(inside(area, x, y), id).toBe(true);
       }
       const { x, y } = area.spawn;
+      // By the way it came, not at the far end of the place.
+      const came = area.exits?.find((exit) => exit.to === way.from)?.zone;
+      if (came && way.coast) {
+        const dx = Math.max(came.x - x, 0, x - (came.x + came.w));
+        const dy = Math.max(came.y - y, 0, y - (came.y + came.h));
+        expect(Math.hypot(dx, dy) / bl, 'from the way it came').toBeLessThan(7);
+      }
       for (const exit of area.exits ?? []) {
         const { zone } = exit;
         const within = x >= zone.x && x <= zone.x + zone.w && y >= zone.y && y <= zone.y + zone.h;

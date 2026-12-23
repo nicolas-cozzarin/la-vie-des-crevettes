@@ -127,7 +127,7 @@ export class SoundOut {
     this.ending = probe?.canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'm4a';
   }
 
-  /** Start listening for the first key or click, and for the tab being hidden. */
+  /** Listen for keys and clicks, the first of which starts the sound, and for the tab being hidden. */
   attach(): void {
     window.addEventListener('keydown', this.unlock, true);
     window.addEventListener('pointerdown', this.unlock, true);
@@ -253,7 +253,11 @@ export class SoundOut {
     };
   }
 
-  private readonly unlock = (): void => {
+  /**
+   * Starts the sound, or tries again. Some browsers take a button of a
+   * gamepad for a key and some do not, and then the next key or click does it (T278).
+   */
+  readonly unlock = (): void => {
     if (this.context) {
       if (this.context.state === 'suspended' && !this.hidden) void this.context.resume();
       return;
@@ -269,7 +273,6 @@ export class SoundOut {
     this.followArea();
     for (const [name, level] of this.loopLevels) this.setLoop(name, level);
     for (const [name, level] of this.bedLevels) this.setBed(name, level);
-    window.removeEventListener('pointerdown', this.unlock, true);
     this.prepare();
   };
 

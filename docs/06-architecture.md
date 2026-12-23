@@ -39,6 +39,7 @@ Why Phaser: scenes, keyboard input, audio, asset loading, cameras, tweens and pa
 la-vie-des-crevettes/
 ├─ index.html
 ├─ atelier.html               a page that shows every picture, without the game (T41)
+├─ enseignants.html, teachers.html  the page for teachers, with no script (D56)
 ├─ package.json
 ├─ vite.config.ts
 ├─ tsconfig.json
@@ -80,7 +81,8 @@ la-vie-des-crevettes/
 │  ├─ systems/                AreaLoader, MoodPresenter, AudioDirector, ScentField, DayNight, Shoal, Narrator, Counter
 │  ├─ art/                    TextureFactory and the painters: code-drawn images (doc 14)
 │  ├─ atelier/                the code of atelier.html. No Phaser
-│  ├─ platform/               the browser: keyboard events, storage, keyboard layout, sound, fonts, the controls for a finger
+│  ├─ platform/               the browser: keyboard events, storage, keyboard layout, sound, fonts, the controls for a finger, gamepads
+│  ├─ teachers/               writes the page for teachers when the game is built (T280)
 │  └─ ui/                     prompts, panels, rebind dialog
 ├─ tests/
 │  ├─ unit/
@@ -135,7 +137,9 @@ export type Mood = 'calm' | 'hungry' | 'content' | 'curious' | 'social' | 'afrai
 export type LifeStage = 'larva' | 'juvenile' | 'subadult' | 'adult';
 
 /** Closed list. There is no animal food and no way to add one without changing this type. */
-export type FoodKind = 'microalgae' | 'algaeFilm' | 'mangroveLeaf' | 'seagrassFuzz' | 'sandFilm' | 'seaweed';
+export type FoodKind = 'microalgae' | 'algaeFilm' | 'mangroveLeaf' | 'seagrassFuzz' | 'sandFilm' | 'seaweed'
+  | 'seaLettuce' // the coast after the story (D45)
+  | 'turf';
 
 export interface SaveV1 {
   v: 1;
@@ -346,4 +350,4 @@ Every push to `main` publishes the game. Work on branches and merge when a step 
 
 ## Left out on purpose
 
-A server, accounts, cloud saves, gamepad, offline install. A gamepad is on the roadmap. The rest is not planned.
+A server, accounts, cloud saves, offline install. None is planned.

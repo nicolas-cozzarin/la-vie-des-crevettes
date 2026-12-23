@@ -27,7 +27,8 @@ Doc 19 says where each thing lives. The folders:
 | `src/scenes/` | Boot, Title, Drift, Play (every place from the mangrove to the open sea, and the farm pond), Tank, Bag, Hud, Pause, Journal, Settings, Controls, About. `games.ts` lists the ones a game is played in |
 | `src/art/` | The painters, and `TextureFactory`, which draws a picture when it is asked for by name |
 | `src/atelier/`, `atelier.html` | The page that shows the art |
-| `src/platform/` | The only code that touches the browser: keyboard, fingers, storage, address, sound, the page closing |
+| `src/teachers/`, `enseignants.html`, `teachers.html` | The page for teachers, written at the build by `vite.config.ts` |
+| `src/platform/` | The only code that touches the browser: keyboard, fingers, gamepads, storage, address, sound, the page closing |
 | `src/ui/` | Buttons, the menu list, text styles |
 | `tests/unit/`, `tests/content/`, `tests/e2e/` | The rules. The data, the texts and these documents. The game played in a browser |
 
@@ -61,7 +62,7 @@ Phaser 4 ships its own guides in `node_modules/phaser/skills/`, one folder per s
 |--------|----------------------|
 | Frame time | The game sets `fps: { smoothStep: false }`. With smoothing on, a slow machine plays in slow motion (T22) |
 | Frames in a test | A machine with no graphics card takes up to half a second to draw a picture. When a program plays, `src/keepTime.ts` plays that time in pieces of 0.1 s and draws only once it has caught up, so the game keeps to the clock a test waits by (T164) |
-| Keyboard | `input: { keyboard: false }`. The game reads keys itself by position, in `src/platform/KeyboardSource.ts` |
+| Keyboard | `input: { keyboard: false }`. The game reads keys itself by position, in `src/platform/KeyboardSource.ts`, and gamepads itself, in `GamepadSource.ts` |
 | Canvas images | `scene.textures.createCanvas(name, w, h)`, draw on `texture.context`, then `texture.refresh()` |
 | Screen effects | The v3 `preFX` and `postFX` are gone. Effects are **filters**: `camera.filters.internal.addBlur()`, `addVignette()`, `addColorMatrix()` and others, on a camera or on any object after `enableFilters()` |
 | Masks | `BitmapMask` is gone. Use the `Mask` filter: `object.filters.internal.addMask(maskObject)` |

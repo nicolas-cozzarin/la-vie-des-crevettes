@@ -43,9 +43,11 @@ const ANTENNA_POINTS = 14;
 const ANTENNA_BEND = 0.42;
 const LEG_ROOTS = [0.07, 0.115, 0.16, 0.205, 0.25];
 const LEG_ANGLES = [-0.55, -0.28, 0, 0.3, 0.6];
-const LEG_COLOR = '243,246,247';
+const LEG_COLOR = '195,207,208';
+const FOOT_COLOR = '217,224,220';
+const FOOT_WIDTH = 0.6;
 const FEELER_COLOR = '140,130,116';
-const SWIMMERET_COLOR = '230,237,240';
+const SWIMMERET_COLOR = '185,199,203';
 const SHADOW_COLOR = '20,30,40';
 
 const paleCache = new Map<string, HTMLCanvasElement>();
@@ -250,19 +252,10 @@ export function drawStillShrimp(ctx: CanvasRenderingContext2D, shrimp: StillShri
       const kneeX = rootX + Math.cos(direction) * reach * 0.58;
       const kneeY = rootY + Math.sin(direction) * reach * 0.58;
       const shin = direction + side * 0.55;
-      line(
-        [
-          rootX,
-          rootY,
-          kneeX,
-          kneeY,
-          kneeX + Math.cos(shin) * reach * 0.5,
-          kneeY + Math.sin(shin) * reach * 0.5,
-        ],
-        1.5 * stroke,
-        LEG_COLOR,
-        0.9,
-      );
+      const footX = kneeX + Math.cos(shin) * reach * 0.5;
+      const footY = kneeY + Math.sin(shin) * reach * 0.5;
+      line([kneeX, kneeY, footX, footY], 1.7 * FOOT_WIDTH * stroke, FOOT_COLOR, 0.88);
+      line([rootX, rootY, kneeX, kneeY], 1.7 * stroke, LEG_COLOR, 0.88);
     }
   }
 

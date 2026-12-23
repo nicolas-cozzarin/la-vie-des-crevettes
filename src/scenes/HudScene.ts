@@ -1,5 +1,5 @@
 import Phaser from 'phaser';
-import { app, PICTURE_GAP } from '../app';
+import { app, PICTURE_GAP, type Device } from '../app';
 import { ensureTexture } from '../art/TextureFactory';
 import type { Action } from '../core/input/actions';
 import { moveIn, type CornerTag } from '../core/input/moveIn';
@@ -12,13 +12,15 @@ import type { SmallLine } from '../core/progress/SmallLines';
 import { textStyle } from '../ui/text';
 
 /** The larva of the Drift only steers: its first hint is that, and it has no tail flip. */
-type Hint = 'move' | 'steer' | 'dart' | 'pause' | 'done';
+type Hint = 'sound' | 'move' | 'steer' | 'dart' | 'pause' | 'done';
 
 const HINT_Y = GAME_HEIGHT - 90;
 /** The mood's name at the top left, the caption at the top middle (doc 12, "What shows over play"). */
 const WORD_X = 60;
 const WORD_Y = 70;
 const CAPTION_Y = 70;
+/** Seconds at most that a line says how to start the sound (T278). */
+const SOUND_HINT = 8;
 /** How far below its place the mood's name goes while an aim shows (D50, D57). */
 const WORD_BELOW_AIM = 76;
 /** The aim's paper, from top to bottom. */
@@ -78,6 +80,10 @@ export class HudScene extends Phaser.Scene {
   private hintPicture!: Phaser.GameObjects.Image;
   private promptPicture!: Phaser.GameObjects.Image;
   private promptAction: Action | null = null;
+  /** What the prompt says, asked again when the player takes up another device (T276). */
+  private promptSays: (() => string) | null = null;
+  /** The device the hint and the prompt speak of now. */
+  private device: Device = 'keys';
   private narration!: Phaser.GameObjects.Text;
   private narrationPlate!: Phaser.GameObjects.Graphics;
   private narrationMark!: Phaser.GameObjects.Image;
@@ -151,7 +157,7 @@ export class HudScene extends Phaser.Scene {
       .setTileScale(2)
       .setAlpha(0.07);
 
-    this.hint = !this.hints ? 'done' : this.larva ? 'steer' : 'move';
+    this.hint = !this.hints ? 'done' : this.silent ? 'sound' : this.firstHint;
     this.movedFor = 0;
     this.hintClock = 0;
     this.hintPlate = this.add.graphics();
@@ -187,6 +193,8 @@ export class HudScene extends Phaser.Scene {
       .image(0, promptY(this.textScale), ensureTexture(this, 'touch.pause'))
       .setAlpha(0);
     this.promptAction = null;
+    this.promptSays = null;
+    this.device = app.device;
     this.promptShown = 0;
     this.promptWanted = false;
     this.narration = this.add
@@ -253,11 +261,23 @@ export class HudScene extends Phaser.Scene {
     });
   }
 
+  /** The keys are named one line at a time, moving first. */
+  private get firstHint(): Hint {
+    return this.larva ? 'steer' : 'move';
+  }
+
+  /** Played with a gamepad, in a browser that does not start the sound for one (T278). */
+  private get silent(): boolean {
+    return app.device === 'pad' && !app.sound.started;
+  }
+
   /** Told by the play scene what the player did on this frame. */
   track(dt: number, moving: boolean, darted: boolean): void {
     if (!this.ready) return;
     this.hintClock += dt;
-    if (this.hint === 'move' || this.hint === 'steer') {
+    if (this.hint === 'sound') {
+      if (!this.silent || this.hintClock > SOUND_HINT) this.nextHint(this.firstHint);
+    } else if (this.hint === 'move' || this.hint === 'steer') {
       if (moving) this.movedFor += dt;
       if (this.movedFor > 2.5) this.nextHint(this.larva ? 'pause' : 'dart');
     } else if (this.hint === 'dart') {
@@ -446,11 +466,14 @@ export class HudScene extends Phaser.Scene {
    * An activity's prompt, such as "Hold E to graze", or null to let it go.
    * The play scene decides when, and counts the first three times (doc 03).
    */
-  prompt(text: string | null, action: Action | null = null): void {
+  prompt(says: (() => string) | null, action: Action | null = null): void {
     if (!this.ready) return;
-    this.promptWanted = text !== null;
-    app.touch.ask(text === null ? null : action);
-    if (text === null || (text === this.promptText.text && action === this.promptAction)) return;
+    this.promptWanted = says !== null;
+    app.touch.ask(says === null ? null : action);
+    if (says === null) return;
+    this.promptSays = says;
+    const text = says();
+    if (text === this.promptText.text && action === this.promptAction) return;
     this.promptAction = action;
     this.promptText.setText(text);
     this.layPicture(this.promptPicture, this.promptText, action);
@@ -470,6 +493,7 @@ export class HudScene extends Phaser.Scene {
   override update(_time: number, deltaMs: number): void {
     if (!this.ready) return;
     if (app.settings.textScale !== this.textScale) this.rescale(app.settings.textScale);
+    if (app.device !== this.device) this.speakOf(app.device);
     this.keepClear();
     const dt = deltaMs / 1000;
     const prompt = this.promptWanted ? 1 : 0;
@@ -519,6 +543,13 @@ export class HudScene extends Phaser.Scene {
     this.wordTag.setX(Math.max(inLine, moveIn(word, pause, picture, TOUCH.beside)));
   }
 
+  /** The player has taken up the keys, the pad or the screen: what shows now names its buttons (T276). */
+  private speakOf(device: Device): void {
+    this.device = device;
+    if (this.promptWanted) this.prompt(this.promptSays, this.promptAction);
+    if (this.hint !== 'done') this.writeHint();
+  }
+
   /** "Text size" changed from the pause menu's settings: every line takes its new size. */
   private rescale(scale: number): void {
     this.textScale = scale;
@@ -535,14 +566,14 @@ export class HudScene extends Phaser.Scene {
     this.narration.setY(narrationY(scale));
     // The plates are drawn again at their new size when next shown.
     this.lineNow = null;
-    const prompt = this.promptText.text;
     this.promptText.setText('');
-    if (this.promptWanted) this.prompt(prompt, this.promptAction);
+    if (this.promptWanted) this.prompt(this.promptSays, this.promptAction);
     if (this.hint !== 'done') this.showHint();
   }
 
-  /** Prompts always name the player's own keys. */
+  /** Prompts always name the player's own keys, or the buttons of their gamepad. */
   private hintLine(): string {
+    if (this.hint === 'sound') return t('hint.sound');
     if (this.hint === 'move') {
       return t('play.hint.move', {
         up: app.actionKey('moveUp'),
@@ -560,6 +591,13 @@ export class HudScene extends Phaser.Scene {
   }
 
   private showHint(): void {
+    this.writeHint();
+    const shown = [this.hintText, this.hintPlate, this.hintPicture];
+    for (const one of shown) one.setAlpha(0);
+    this.tweens.add({ targets: shown, alpha: 1, duration: 600 });
+  }
+
+  private writeHint(): void {
     const line = this.hintLine();
     this.hintText.setText(line);
     this.hintPlate.clear();
@@ -572,9 +610,6 @@ export class HudScene extends Phaser.Scene {
     const action = this.hint === 'dart' ? 'tailFlip' : this.hint === 'pause' ? 'pause' : null;
     this.layPicture(this.hintPicture, this.hintText, action);
     app.touch.ask(action);
-    const shown = [this.hintText, this.hintPlate, this.hintPicture];
-    for (const one of shown) one.setAlpha(0);
-    this.tweens.add({ targets: shown, alpha: 1, duration: 600 });
   }
 
   /** Lays a button's picture in the room a line keeps for it, or hides it where there is none. */

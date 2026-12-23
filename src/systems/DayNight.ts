@@ -115,10 +115,11 @@ export class DayNight {
   /**
    * Draws the light of this moment over the view. `movers` are whatever
    * moves now, the player first: each leaves a wake the plankton lights up in.
+   * `moon`: how much of the night's is moonlight, where it is not all of it.
    */
   update(
     dt: number,
-    light: Readonly<DayLight>,
+    light: Readonly<DayLight & { moon?: number }>,
     view: Phaser.Geom.Rectangle,
     movers: readonly { id: string; x: number; y: number }[],
   ): void {
@@ -135,7 +136,7 @@ export class DayNight {
         .setVisible(strength > 0.005);
     }
     this.water.setDappleLevel(light.caustics);
-    this.water.setMoonLevel(DAY.night > 0 ? light.night / DAY.night : 0);
+    this.water.setMoonLevel(DAY.night > 0 ? (light.moon ?? light.night) / DAY.night : 0);
     this.stepWake(dt, movers);
     this.drawPlankton(dt, light.plankton, view, movers[0]);
   }

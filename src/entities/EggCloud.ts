@@ -40,6 +40,8 @@ export class EggCloud {
   private readonly larva: Phaser.GameObjects.Image;
   private readonly random = seededRandom(2111);
   private time = 0;
+  /** The part of its own speed the one followed drifts at now, from 0 to 1. */
+  private pace = 0;
   private readonly origin: { x: number; y: number };
   /** The way the one followed drifts: toward the coast. */
   private readonly away: { x: number; y: number };
@@ -139,14 +141,10 @@ export class EggCloud {
       egg.vy *= drag;
       let { vx, vy } = egg;
       if (chosen && phase !== 'rise') {
-        // The one followed drifts on by itself, out of the cloud, and slows as it opens.
-        const pace =
-          phase === 'follow'
-            ? Math.min(1, through * 2)
-            : phase === 'hatch'
-              ? 1 - 0.7 * Math.min(1, through * 1.5)
-              : 0.3;
-        const away = tuning.awaySpeed * bl * pace;
+        // The one followed drifts on by itself, out of the cloud, then slows.
+        if (phase === 'follow' && through < 1) this.pace = Math.min(1, through * 2);
+        else this.pace += (tuning.linger - this.pace) * Math.min(1, dt / 2);
+        const away = tuning.awaySpeed * bl * this.pace;
         vx += this.away.x * away;
         vy += this.away.y * away;
       }

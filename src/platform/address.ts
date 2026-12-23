@@ -1,4 +1,5 @@
 import type { DayPhase } from '../core/feelings/types';
+import { TIDE_PHASES, type TidePhase } from '../core/world/tide';
 
 /**
  * What the page's address asks for. Only this file reads it.
@@ -37,9 +38,27 @@ export function debugRequested(): boolean {
   return new URLSearchParams(window.location.search).has('debug');
 }
 
+/** Leaves the game for a page beside it, such as the one for teachers. The browser's Back returns. */
+export function openPage(file: string): void {
+  window.location.assign(file);
+}
+
+/** `&drawn`: every picture drawn by code, none from its painted file (D54), to compare the two. */
+export function drawnRequested(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).has('drawn');
+}
+
 /** `&time=dusk`: in explore mode, the time of day a place with a day cycle opens at. */
 export function exploreTime(): DayPhase | null {
   if (typeof window === 'undefined') return null;
   const time = new URLSearchParams(window.location.search).get('time');
   return time === 'day' || time === 'dusk' || time === 'night' || time === 'dawn' ? time : null;
+}
+
+/** `&tide=low`: in explore mode, the part of the tide a place on the open coast opens at. */
+export function exploreTide(): TidePhase | null {
+  if (typeof window === 'undefined') return null;
+  const asked = new URLSearchParams(window.location.search).get('tide');
+  return TIDE_PHASES.find((phase) => phase === asked) ?? null;
 }

@@ -1,6 +1,6 @@
 # 03. Controls and settings
 
-Status: 2026-12-22. Keyboard (D20), and fingers on a phone or tablet (D49). Default keys confirmed by the author (D21).
+Status: 2026-12-23. Keyboard (D20), fingers on a phone or tablet (D49), and a gamepad (D55). Default keys confirmed by the author (D21).
 
 ## Default bindings
 
@@ -82,7 +82,31 @@ The whole game can be played with fingers (D49, T162). The controls come over th
 - On a phone, the text starts at 150%, and beginning or continuing a life asks the browser for the whole screen, held sideways. An iPhone's browser does not allow it, and the game goes on in the page.
 - A phone held upright is too narrow to read: the game pauses and shows a phone being turned.
 
-A gamepad can come later as one more source behind the same interface.
+## With a gamepad
+
+The whole game can be played with a gamepad, menus and carnet included (D55, T275). Browsers hide a gamepad until one of its buttons is pressed. That press already counts: on the title it begins the game.
+
+| Button, by its place | Xbox | PlayStation | Nintendo | In play | In menus and the carnet |
+|----------------------|------|-------------|----------|---------|-------------------------|
+| Left stick, or the four arrows | | | | Move, in any direction. How far the stick goes makes no difference to the speed, as with the keys | Choose. Held, it goes on by itself |
+| Bottom | A | ✕ | B | Eat / interact | Confirm |
+| Right | B | ○ | A | Tail flip | Go back |
+| Left | X | □ | Y | Greet | Clears a key, on the Controls screen |
+| Top | Y | △ | X | Carnet | Closes the carnet |
+| Right trigger, or the button above it | RT, RB | R2, R1 | ZR, R | Sense | The button above it: right, the next page |
+| Left trigger, or the button above it | LT, LB | L2, L1 | ZL, L | Hide | The button above it: left, the page before |
+| Small, on the right | ☰ | Options | + | Pause | Closes the pause menu and the carnet |
+| Small, on the left | | | | Carnet | Closes the carnet |
+
+- A button acts for the game or for the menu that is open when it goes down, never for both. The one that chose Resume does not also eat, and turning a page does not also hide.
+- A stick held while a menu opens chooses nothing until it is let go.
+- What the player used last is what the texts name: the keys, the buttons as printed on the pad in hand, or for a finger none (T276). A key, a click or a finger puts the pad down, and a button or a clear push of the stick takes it up again. A worn stick that never quite rests takes nothing over.
+- Its make is read from the name the browser gives. One that is not known shows the letters of an Xbox pad.
+- One pad at a time is read, the one last pressed.
+- If the pad in hand goes, by its battery or its cable, the game pauses, as it does when the page loses focus (T277).
+- Its buttons cannot be changed in the game. The Controls screen shows what they do, in a third column, while a pad is there.
+- Some browsers do not start the sound for a gamepad's button. A line then says how to start it, on the title and at the start of play (T278).
+- "Hold or toggle" goes for its buttons too.
 
 ## Settings
 
@@ -126,4 +150,4 @@ export interface ActionInput {
 export type Bindings = Record<Action, [string | null, string | null]>; // KeyboardEvent.code values
 ```
 
-The keyboard (`KeyboardSource`) and the screen (`TouchPad`) both feed `ActionState`, which is the `ActionInput` the game reads. From the screen, `axis()` may point any way.
+The keyboard (`KeyboardSource`), the screen (`TouchPad`) and a gamepad (`GamepadSource`) all feed `ActionState`, which is the `ActionInput` the game reads. From the screen and the pad, `axis()` may point any way.

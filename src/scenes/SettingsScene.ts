@@ -266,7 +266,9 @@ export class SettingsScene extends Phaser.Scene {
     if (!this.startOverArmed) {
       this.startOverArmed = true;
       this.say(
-        t(app.touch.used ? 'settings.startOver.confirm.touch' : 'settings.startOver.confirm'),
+        app.touch.used
+          ? t('settings.startOver.confirm.touch')
+          : t('settings.startOver.confirm', { key: app.menuName('accept') }),
       );
       return;
     }

@@ -13,8 +13,12 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built. "Another pond" (D51), built |
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
 | Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
-| 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
-| Later | Painted art, a gamepad, more languages, the long coast (doc 17), a page for teachers | |
+| 1.0 Free life | Every place open, the next generation | Built (T163). Left: the check of speed below |
+| The coast after the story | D52, doc 17. In parts that can each be played: the tide and the tide pools (T220 to T224), the cove and the reef, the boulders and the blue edge, the coast's map in the carnet | The tide pools, the cove (T225), the reef (T226 to T228), the boulders (T230 to T232), the blue edge (T233, T234) and the map (T235) built, with their lines and notes, which the author accepted (T229). Left of them: the lines to be recorded, and their own music and sounds (T223) |
+| A gamepad | The whole game played with one, menus and carnet included (D55, doc 03, T275 to T278) | Built. Left: tried with a real one, and the author's eye on its few texts (doc 09, open 110 to 112) |
+| A page for teachers | `enseignants.html` and `teachers.html`, beside the game (D56, T280 to T283) | Built and published, on the defaults of open 115 to 119 |
+| Painted art | One place at a time (D54). The mangrove is painted whole (T265 to T270), and so are the shrimp (T271, T272), the lagoon (T273, T274), the channel (T285, T286), the open sea (T287), the farm (T288, T289), the animals (T290, T291), the litter (T293) and the Drift (T294). Left: the new places of the coast after the story (D52), still drawn by code | Under way |
+| Later | More languages, the other three stretches of doc 17 | |
 
 ## Next
 
@@ -23,10 +27,11 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Part | What | Done when |
 |------|------|-----------|
 | The farm life made clear | D50, built (T190 to T194): an aim in each place, three nights, a fuller and livelier pond, the double page "Two lives". Its lines are recorded (T178). Left: the author's eye on the double page (doc 09, open 50) | Someone new can say what they were trying to do in each place, and one thing they learned |
-| Another pond | D51, built (T210 to T212): the farm's pond lived again, one of four things changed after each night. The author accepted its lines and facts on 2026-12-23. Left: its lines are recorded | Someone who has played the farm can say what each change did for the shrimp |
-| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177, T178; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
+| Another pond | D51, built (T210 to T212): the farm's pond lived again, one of four things changed after each night. The author accepted its lines and facts on 2026-12-23, and they are recorded (T179) | Someone who has played the farm can say what each change did for the shrimp |
+| Five facts of the coast | D53, built (T250 to T252): five more facts on their moments, and the marks the net leaves on the bed. The author accepted the texts on 2026-12-23. Left: the five lines are recorded | Each fact is heard where it happens, and its card names its source |
+| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177 to T179; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
-**Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
+**Left of release 1.0.** Every "to check" in doc 07 is confirmed (T260); four small changes of wording wait for the author (doc 09, open 100 to 103). Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 
 **Planned, and not in the list above.** `stillSense` and `giveWay` of doc 18, the second without a source.
 

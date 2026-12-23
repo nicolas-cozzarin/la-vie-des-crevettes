@@ -25,24 +25,24 @@ Feelings are the inside. Moods, conditions and activities are what the player se
 
 Rule D7: only behaviours real shrimp show, simplified. Each behaviour below names its basis. Keys refer to the source table in [07-science-and-message.md](07-science-and-message.md). Nothing in this table is a journal text.
 
-| Behaviour in the game | Basis | Standing on 2026-11-14 |
+| Behaviour in the game | Basis | Standing on 2026-12-23 |
 |-----------------------|-------|------------------------|
 | Tail flip as escape, backward, with the tail fan and the antennal scales spread | ARNOTT1998, in the brown shrimp *Crangon crangon* | Citation and abstract read |
-| Tiring after several tail flips | Common in crustacean escape studies | To check a reference |
-| Freezing when something large passes | LSE2021 | Shown in several decapods. To check for shrimp |
+| Tiring after several tail flips | DUAN2022, whiteleg shrimp | Read: about 16 to 33 flips, then no answer. The game tires sooner |
+| Freezing when something large passes | LIDEN2010, crayfish | Read: a moving shadow made young crayfish flip the tail or freeze. Not found for shrimp |
 | Hiding, and leaving a shelter only when the cost of staying is high | ELWOOD2009, hermit crabs | Citation and abstract read |
-| Staying wary after a fright, keeping near cover | FOSSAT2014, crayfish | Read at second hand on 2026-11-16: the state lasted about an hour. The paper is still to read |
-| Avoiding the place where the fright happened | LSE2021 | To check which study |
-| Finding food by scent, with the antennules flicking faster when food is near | CHEMO2020, whiteleg shrimp | Read 2026-11-16: the short antennae lead the search for food. Faster flicking near food is not in what was read |
-| Grooming the antennae | BARR2008, the prawn *Palaemon elegans* | Reference confirmed |
+| Staying wary after a fright, keeping near cover | FOSSAT2014, crayfish | Abstract read. That the state lasted about an hour is from the CNRS press release |
+| Avoiding the place where the fright happened | MAGEE2013, shore crabs | Text read: they learned to avoid the shelter where they were shocked |
+| Finding food by scent, with the antennules flicking faster when food is near | CHEMO2020, whiteleg shrimp | Read 2026-11-16: the short antennae lead the search for food. Flicking them is how crustaceans sniff, the grass shrimp among them (KOEHL2011). No source found says that they flick faster near food |
+| Grooming the antennae | BARR2008, the prawn *Palaemon elegans* | Abstract read |
 | Burrowing in sand by day, active at night | SANTOS2013 and PONTES2006, two studies of whiteleg shrimp | Read 2026-11-16, abstracts: burial mostly by day, more moving and swimming in the dark |
-| Molting in shelter, soft and slow afterwards | Crustacean biology | Established. To check a reference |
+| Molting in shelter, soft and slow afterwards | SCHAFER, pink shrimp; WASSENBERG1984, tiger prawns | Read: a very soft shell at first, and after the molt still for about six hours, then buried. Tiger prawns molt in the open, at night: the shelter is a design choice |
 | Larvae that do not eat at first | FAO: "Nauplii do not feed, but live on their yolk reserves" | Read |
 | Body tint follows the ground | FAO | Read |
-| Gathering in groups | To check a reference for whiteleg shrimp | To check |
+| Gathering in groups | BLACIO2026, whiteleg shrimp in ponds; LINDNER, wild Atlantic white shrimp | Read, the first at second hand. The groups are loose |
 | Fear easing beside a companion | None for shrimp | Design choice |
 | One favourite food per individual | None for shrimp | Design choice |
-| Alarm spreading through a group | Common in group-living animals | Design choice until checked |
+| Alarm spreading through a group | CRANE2022, crayfish and hermit crabs | Read: disturbed ones put others on their guard, by something in the water. Not found for shrimp |
 
 If a "to check" does not hold, the behaviour stays in the game only if it is harmless to the truth of the animal, and no journal card may rest on it.
 
@@ -76,6 +76,8 @@ Eating lowers hunger steadily for as long as the graze lasts, so letting go earl
 | Seagrass fuzz | 0.20 | 3 s | |
 | Golden sand film | 0.25, or 0.35 at dusk | 4 s | |
 | Drifting seaweed | 0.15 | on touch, while moving | No stop needed |
+| Sea lettuce | 0.35 | 6 s | The coast after the story (D45) |
+| Turf | 0.3 | 5 s | The coast after the story (D45) |
 
 Levels:
 
@@ -225,7 +227,7 @@ In "Another pond" (D51, T210), comfort's target may go 0.16 higher for each chan
 
 ### Wary
 
-After a bad moment the shrimp is not calm again at once. This is the game's version of what was observed in crayfish (FOSSAT2014, read at second hand).
+After a bad moment the shrimp is not calm again at once. This is the game's version of what was observed in crayfish (FOSSAT2014).
 
 - Starts when the afraid mood ends.
 - Lasts 20 s. After being cornered, 40 s. After a harmless startle, 10 s.
@@ -498,9 +500,11 @@ How it plays:
 1. **Cue.** The throb. The specks in the water start to tremble. Companions stop.
 2. **Hull.** The long shadow crosses. Fear +0.3.
 3. **Grid.** It comes on. Everyone scatters. The grid is slower than a swimming shrimp along its path, so the player has time, but running ahead of it only delays things. The way out is to the side, or down into rock.
-4. **Release.** The throb fades. A cloud of stirred silt hangs for 20 s. Nothing else is left behind. The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
+4. **Release.** The throb fades. A cloud of stirred silt hangs for 20 s. The marks on the bed stay (below). The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
 
 No animal is inside the grid when it leaves. Nothing is explained (D4).
+
+**The marks it leaves** (T250). Behind the grid's back edge the bed is no longer the same: its ripples are dragged flat, with long scrapes the way the net went, between two furrows 14 BL apart. The strip begins at the edge of the place the net came in by, grows with the net and goes on to the far edge once the net is out of sight. It passes under the rocks, which stand as they were. It stays for the whole visit, and it is there on every later visit once the net has passed in the story. It changes nothing for the shrimp: she walks over it as over any bed.
 
 ### Cornered
 

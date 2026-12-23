@@ -52,6 +52,7 @@ import {
 } from '../data/tuning';
 import { NpcShrimp } from '../entities/NpcShrimp';
 import type { CoverHandle } from './AreaLoader';
+import type { Water } from '../core/world/shore';
 
 /** A threat, as the other shrimp feel it (step 7). */
 export interface ShoalThreat {
@@ -97,6 +98,8 @@ export interface ShoalOptions {
   bounds: Bounds;
   covers: readonly CoverHandle[];
   foods: readonly FoodPatch[];
+  /** Where the tide leaves rock bare: what of the place holds water (T220). */
+  water?: Water;
   bonds: Bonds;
   bus: EventBus<GameEvents>;
   depth: number;
@@ -180,6 +183,10 @@ export class Shoal {
   /** Until when companions answer the player's call. */
   private calledUntil = -Infinity;
   private player: PlayerView | null = null;
+  /** The food with water over it on this step. */
+  private foods: readonly FoodPatch[] = [];
+  /** The shelter with water over it on this step. */
+  private covers: readonly CoverHandle[] = [];
   /** Alarms that reached the player, for the scene to give to its feelings. */
   private forPlayer: Alarm[] = [];
   private time = 0;
@@ -312,6 +319,7 @@ export class Shoal {
         home: { x: def.x, y: def.y },
         obstacles: options.obstacles,
         bounds,
+        water: options.water,
         random,
         firstChoice: firstChoice * NPC.decideEvery,
       },
@@ -335,12 +343,14 @@ export class Shoal {
       look,
       hunger,
       options.depth,
-      area.sand ? area.ground : null,
+      area.sand ? (area.bed?.image ?? area.ground) : null,
     );
     npc.traveller = traveller !== null;
-    this.movers.set(npc, (x, y, dx, dy) =>
-      moveCircle(x, y, dx, dy, npc.motion.radiusPx, options.obstacles, bounds),
-    );
+    const { water } = options;
+    this.movers.set(npc, (x, y, dx, dy) => {
+      const to = moveCircle(x, y, dx, dy, npc.motion.radiusPx, options.obstacles, bounds);
+      return water ? water.keep(to.x, to.y, npc.motion.radiusPx) : to;
+    });
     return npc;
   }
 
@@ -415,6 +425,9 @@ export class Shoal {
   step(dt: number, time: number, player: PlayerView): void {
     this.time = time;
     this.player = player;
+    const { water, foods, covers } = this.options;
+    this.foods = water ? water.wet(foods) : foods;
+    this.covers = water ? water.wet(covers) : covers;
     const route = this.options.area.journey;
     this.goal =
       this.gathering ??
@@ -501,11 +514,11 @@ export class Shoal {
         const favourite = this.favourites.get(npc.id);
         // She leads nobody to where danger was.
         const marks = this.threat?.marks ?? [];
-        const safe = this.options.foods.filter(
+        const safe = this.foods.filter(
           (patch) => !isMarked(patch, marks, NPC.danger.keep * npc.bodyLengthPx),
         );
         const spot = favourite ? leadTo(npc, favourite, safe, bl, CLOSE.lead) : null;
-        const food = this.options.foods.find((patch) => patch === spot);
+        const food = this.foods.find((patch) => patch === spot);
         // Not when the player is there already.
         if (!food || Math.hypot(food.x - player.x, food.y - player.y) <= CLOSE.lead.wait * bl) {
           continue;
@@ -784,7 +797,7 @@ export class Shoal {
     const values = npc.feelings.values;
     const restBeside = this.restBesideFor(npc, player);
     const breathless = inThin(this.thin, npc.x, npc.y) ? this.wayOutOfThin(npc) : null;
-    const foods = breathless ? [] : this.options.foods;
+    const foods = breathless ? [] : this.foods;
     npc.motion.bed = overBed(this.options.area.bed, npc.x, npc.y);
     const result = npc.step(
       dt,
@@ -799,7 +812,7 @@ export class Shoal {
         wary: npc.feelings.has('wary'),
         activity: npc.activity.name,
         tucked: npc.activity.tucked,
-        covers: this.options.covers,
+        covers: this.covers,
         foods,
         others,
         cue: this.threat?.cue ?? false,
@@ -822,7 +835,7 @@ export class Shoal {
           breathless ??
           (npc.traveller ? this.travellersGoal : (this.gate?.goalFor(npc.id, npc) ?? this.goal)),
       },
-      this.options.covers,
+      this.covers,
       foods,
       others,
       this.movers.get(npc) ?? ((x, y) => ({ x, y })),
@@ -880,6 +893,13 @@ export class Shoal {
   /** The water carries it as it carries the player: all off the bed, a share on it, none tucked (T110). */
   private drift(npc: NpcShrimp, dt: number): void {
     const water = currentAt(this.options.area.currents ?? [], npc.x, npc.y);
+    // As the tide goes down it takes them with it, wherever they rest (T220).
+    const left = this.options.water?.holds(npc.x, npc.y, npc.motion.radiusPx) === false;
+    const kept = left ? this.movers.get(npc)?.(npc.x, npc.y, 0, 0) : undefined;
+    if (kept) {
+      npc.motion.x = kept.x;
+      npc.motion.y = kept.y;
+    }
     if (water.vx === 0 && water.vy === 0) {
       npc.downstream = null;
       return;

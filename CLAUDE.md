@@ -28,7 +28,7 @@ It is not affiliated with any organisation. Do not add an organisation's name, l
 | How pictures are painted, rig postures, the list of images | `docs/14-art-production.md` |
 | How to work: folders, patterns, Phaser 4 | `docs/15-implementation-guide.md` |
 | Why things are the way they are, and what cost time | `docs/16-history.md` |
-| A much larger world after the story, proposed | `docs/17-the-long-coast.md` |
+| A much larger world after the story, in part built | `docs/17-the-long-coast.md` |
 | Facts the player learns by playing, mostly built | `docs/18-learning-by-playing.md` |
 | Where each thing lives, and the checks that guard it | `docs/19-changing-things-safely.md` |
 
@@ -39,6 +39,7 @@ Start with docs 08, 09 and 15: they are short. Then find the row in doc 19 for w
 - `choices.md`: one row for each T number. `grep '^| T123 ' docs/log/choices.md`
 - `steps-built.md`: how each finished step was built, with its pitfalls
 - `timeline.md`: what each session did
+- `answers.md`: what the author has answered, by date
 
 If code and docs disagree, stop and ask which is right. If a decision in `docs/09-decisions.md` must change, change it there first.
 
@@ -79,6 +80,7 @@ npm run lint       lint and format check
 npm run check      lint, tests and build together
 npm run voice      which narrated lines to record again
 npm run sound      make the sound files from their recordings
+npm run paint      paint the pictures kept as files
 ```
 
 ## Done means

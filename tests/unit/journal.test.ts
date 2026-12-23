@@ -9,6 +9,7 @@ import {
   lastLived,
   lifeRows,
   journalPages,
+  mapEntries,
   moveCursor,
   pinChallenge,
   unlockedMarks,
@@ -22,6 +23,7 @@ import { PROGRESS_DEFS } from '../../src/data/progress';
 
 const COUNTS: Record<JournalPage, number> = {
   discoveries: 4,
+  coast: 0,
   companions: 3,
   body: 15,
   do: 22,
@@ -93,6 +95,24 @@ describe('the journal', () => {
     expect(moveCursor({ page: 'humans', index: 0 }, 'right', found).page).toBe('lives');
     expect(moveCursor({ page: 'lives', index: 0 }, 'right', found).page).toBe('challenges');
     expect(moveCursor({ page: 'lives', index: 0 }, 'up', found).index).toBe(7);
+  });
+
+  it('has the page "The coast" only once the coast is open, after the discoveries (T235)', () => {
+    expect(journalPages(COUNTS)).not.toContain('coast');
+    const open = { ...COUNTS, coast: 10 };
+    expect(moveCursor({ page: 'discoveries', index: 0 }, 'right', open).page).toBe('coast');
+    expect(moveCursor({ page: 'coast', index: 0 }, 'right', open).page).toBe('companions');
+    expect(moveCursor({ page: 'coast', index: 0 }, 'up', open).index).toBe(9);
+  });
+
+  it('paints a place of the map once it is reached, and counts what it holds wherever that was found (T235)', () => {
+    const holds = { here: ['food.film', 'thing.den'], there: ['food.film', 'thing.shell'] };
+    const finds = (place: 'here' | 'there') => holds[place].map((id) => ({ id }));
+    const known = new Set(['place.here', 'food.film', 'thing.den']);
+    expect(mapEntries(['here', 'there'] as const, finds, known)).toEqual([
+      { place: 'here', reached: true, found: 2, total: 2 },
+      { place: 'there', reached: false, found: 1, total: 2 },
+    ]);
   });
 
   it('fills the farm side of "Two lives" as its cards come (T194)', () => {

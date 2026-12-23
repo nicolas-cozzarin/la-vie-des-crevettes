@@ -5,12 +5,15 @@ import { currentAt } from '../core/movement/currents';
 import { seededRandom } from '../core/random';
 import { shelterFor, type Shelter } from '../core/threat/cornered';
 import { DangerMemory, type DangerMark } from '../core/threat/memory';
+import { Net } from '../core/threat/net';
+import { NetTrail } from '../core/threat/netTrail';
 import { ThreatDirector, type ThreatEvent, type ThreatPlayer } from '../core/threat/ThreatDirector';
 import { ZoneTracker } from '../core/world/zones';
 import type { AreaDef } from '../data/areas/types';
 import { BIRD, CORNERED, DANGER_MEMORY, FISH, HIDE, NET, THREAT, WORLD } from '../data/tuning';
 import { Bird } from '../entities/Bird';
 import { Hunter } from '../entities/Hunter';
+import { NetFurrows } from '../entities/NetFurrows';
 import { NetShadow } from '../entities/NetShadow';
 import type { CoverHandle, LoadedArea } from './AreaLoader';
 import { CorneredSequence } from './CorneredSequence';
@@ -28,6 +31,8 @@ export interface ThreatsOptions {
   armed?: (id: string) => boolean;
   /** How many ambient threats may come. Without a number, any. */
   ambient?: number;
+  /** A net has passed here before this visit: its marks are on the bed (T250). */
+  netPassed?: boolean;
 }
 
 /**
@@ -43,6 +48,9 @@ export class Threats {
   private readonly bird: Bird | null;
   private readonly hunter: Hunter | null;
   private readonly netShadow: NetShadow | null;
+  /** What each net leaves on the bed, and its picture (T250). */
+  private readonly trail: NetTrail;
+  private readonly furrows: NetFurrows | null;
   private readonly triggers: ZoneTracker;
   private readonly fired = new Set<string>();
   private frameEvents: ThreatEvent[] = [];
@@ -71,6 +79,18 @@ export class Threats {
     this.bird = kinds.includes('bird') ? new Bird(scene, bodyLengthPx) : null;
     this.hunter = kinds.includes('fish') ? new Hunter(scene, bodyLengthPx) : null;
     this.netShadow = kinds.includes('net') ? new NetShadow(scene, bodyLengthPx) : null;
+    this.furrows = kinds.includes('net') ? new NetFurrows(scene, bodyLengthPx) : null;
+    this.trail = new NetTrail(
+      { across: NET.grid.across, speed: NET.grid.speed, near: NET.trail.near },
+      bodyLengthPx,
+      area.size,
+    );
+    if (options.netPassed && kinds.includes('net')) {
+      const { x, y } = area.spawn;
+      // It came from the sea.
+      const way = Math.cos(this.seaward(x, y) ?? 0) > 0 ? -1 : 1;
+      this.trail.passedBefore(Net.laneFor(NET, bodyLengthPx, y, area.size.h), way);
+    }
     this.cornered = new CorneredSequence(scene, options.camera, CORNERED, options.reducedMotion);
     this.triggers = new ZoneTracker(area.triggers ?? []);
   }
@@ -167,6 +187,11 @@ export class Threats {
     return this.director.ongoing(x, y, dt);
   }
 
+  /** Whether a shrimp at (x, y) has come upon the marks of a net that has gone (T250). */
+  onNetMarks(x: number, y: number): boolean {
+    return this.director.stage === 'idle' && this.trail.isOn(x, y);
+  }
+
   /** Whether (x, y) is under the net's grid. */
   underGrid(x: number, y: number): boolean {
     return this.director.net?.isUnder(x, y) === true;
@@ -180,12 +205,12 @@ export class Threats {
     return this.director.felt(id, x, y);
   }
 
-  /** Where the player wakes after being cornered. */
-  shelter(from: Point): Shelter<CoverHandle> {
+  /** Where the player wakes after being cornered: under one of these. */
+  shelter(from: Point, covers: readonly CoverHandle[]): Shelter<CoverHandle> {
     return shelterFor(
       from,
       this.director.predator,
-      this.options.loaded.covers,
+      covers,
       CORNERED.away * this.options.bodyLengthPx,
       HIDE.tuck,
       this.options.area.spawn,
@@ -197,6 +222,10 @@ export class Threats {
     this.bird?.update(dt, this.director, this.director.fish ? [] : this.frameEvents);
     this.hunter?.update(dt, this.director);
     this.netShadow?.update(dt, this.director, this.options.camera.worldView);
+    if (this.furrows) {
+      this.trail.step(dt, this.director.net);
+      this.furrows.update(this.trail);
+    }
     this.frameEvents = [];
   }
 
@@ -208,6 +237,7 @@ export class Threats {
       silt: net?.silt ?? 0,
       throb: net?.throb ?? 0,
       marks: this.marks.map(({ id, x, y }) => ({ id, x, y })),
+      netPasses: this.trail.passes.map((pass) => ({ ...pass })),
     };
   }
 
@@ -215,6 +245,7 @@ export class Threats {
     this.bird?.destroy();
     this.hunter?.destroy();
     this.netShadow?.destroy();
+    this.furrows?.destroy();
     this.cornered.destroy();
   }
 }

@@ -1,7 +1,7 @@
 import { imageFit } from '../art/fit';
 import { PAINTERS, PAINTER_GROUPS, type PainterGroup } from '../art/painters';
 import { loadFonts } from '../platform/fonts';
-import { paintImage } from '../art/paintImage';
+import { paintImage, useFiles } from '../art/paintImage';
 import { linkPicture, tabIcon } from './links';
 import {
   LAGOON_SCENES,
@@ -15,6 +15,7 @@ import {
   sceneCanvas,
   type NamedScene,
 } from './scenes';
+import { PAINTED_FILES, paintedFile } from '../data/painted';
 import { lagoon } from '../data/areas/lagoon';
 import { mangrove } from '../data/areas/mangrove';
 
@@ -202,6 +203,11 @@ const sections: Section[] = [
     build: () => sheet(group),
   })),
 ];
+
+// &painted shows the pictures kept as files in place of the ones drawn by code.
+if (new URLSearchParams(location.search).has('painted')) {
+  await useFiles(Object.fromEntries(PAINTED_FILES.map((name) => [name, paintedFile(name)])));
+}
 
 for (const section of sections) {
   const link = element('a', section.title);

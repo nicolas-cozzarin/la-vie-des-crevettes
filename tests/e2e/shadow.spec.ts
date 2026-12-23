@@ -122,6 +122,14 @@ test.describe('chapter 4, the shadow', () => {
     const me = await page.evaluate(() => window.__lvdc?.player());
     expect(me?.steps).not.toContain('s4.shoal');
     expect((await page.evaluate(() => window.__lvdc?.progress()?.stats.netEdge)) ?? 0).toBe(1);
+    // The net has left its marks from the sea's edge on, and the shrimp stands beside a furrow (T250, T251).
+    const passes = await page.evaluate(() => window.__lvdc?.threat()?.netPasses ?? []);
+    expect(passes).toHaveLength(1);
+    expect(passes[0]?.from).toBe(0);
+    expect(passes[0]?.to).toBeGreaterThan(5600);
+    await page.waitForFunction(() => window.__lvdc?.progress()?.stats.netMarks === 1, null, {
+      timeout: 60_000,
+    });
     expect(errors).toEqual([]);
   });
 
@@ -137,6 +145,10 @@ test.describe('chapter 4, the shadow', () => {
         narrated: [...lifeAt(0, 0).narrated, 'narr.c4.sound', 'narr.c4.after'],
       }),
     );
+    // The marks of the net that has passed are still there (T250).
+    expect(await page.evaluate(() => window.__lvdc?.threat()?.netPasses)).toMatchObject([
+      { from: 0, to: 7000, lane: 1600 },
+    ]);
     // The shoal is not here: it has gone on ahead.
     expect((await page.evaluate(() => window.__lvdc?.player()))?.steps).not.toContain('s4.shoal');
     await page.keyboard.down('ArrowLeft');

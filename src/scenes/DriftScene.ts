@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { loadPainted } from '../art/paintedFiles';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH, GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { Drifters, type Bell, type Copepod } from '../core/drift/drifters';
@@ -12,13 +13,14 @@ import { approach } from '../core/movement/angles';
 import { DriftMotion, type LarvaShape } from '../core/movement/DriftMotion';
 import { newLife, type Life } from '../core/progress/life';
 import { WithTheTide } from '../core/progress/teach';
-import { debugRequested } from '../platform/address';
+import { debugRequested, drawnRequested } from '../platform/address';
 import { onPageLeave } from '../platform/pageLeave';
 import { seededRandom } from '../core/random';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { inRect } from '../core/world/zones';
 import { driftFor, driftPoint, type DriftDef } from '../data/drift';
 import { FOODS } from '../data/foods';
+import { paintedFile, paintedIn } from '../data/painted';
 import { CAMERA, CURIOSITY, DRIFT, FEELINGS, FRAME, HUNGER, MOOD, TEACH } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
@@ -118,6 +120,10 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.explore = data.explore === true;
     this.at = this.explore && data.at ? driftPoint(data.at.x, data.at.y) : null;
     this.life = !this.explore && data.life ? data.life : newLife();
+  }
+
+  preload(): void {
+    loadPainted(this, drawnRequested() ? [] : paintedIn('drift'), paintedFile);
   }
 
   create(): void {

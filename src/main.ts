@@ -76,4 +76,5 @@ window.__lvdc = {
   progress: () => debugState.progress?.() ?? null,
   audio: () => debugState.audio?.() ?? null,
   day: () => debugState.day?.() ?? null,
+  hud: () => debugState.hud?.() ?? null,
 };

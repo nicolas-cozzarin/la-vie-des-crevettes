@@ -80,9 +80,14 @@ export class Narrator {
     return this.say(`fact.${card}`);
   }
 
-  /** While held, no card's fact begins: a line of the story is soon to come. */
+  /** While held, no card's fact begins: the life is about to end. */
   holdFacts(held: boolean): void {
     this.queue.holdYielding = held;
+  }
+
+  /** Whether a card's fact is being said, or waits and may begin. */
+  get tellsFacts(): boolean {
+    return this.queue.yielding;
   }
 
   /** The key of the line on screen, or null. */

@@ -39,6 +39,25 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('fact');
   });
 
+  it('tells whether a line that yields is on screen, or waits and may begin (T254)', () => {
+    const narration = queue();
+    expect(narration.yielding).toBe(false);
+    narration.say('must');
+    expect(narration.yielding).toBe(false);
+    narration.say('fact');
+    expect(narration.yielding).toBe(true);
+    narration.holdYielding = true;
+    expect(narration.yielding).toBe(false);
+    narration.holdYielding = false;
+    run(narration, 7);
+    expect(narration.current?.key).toBe('fact');
+    // Begun already, it is said to its end.
+    narration.holdYielding = true;
+    expect(narration.yielding).toBe(true);
+    run(narration, 7);
+    expect(narration.yielding).toBe(false);
+  });
+
   it('shows a line for 4 s plus 0.06 s a letter, with its fades', () => {
     const narration = queue();
     expect(narration.lengthOf('plain')).toBeCloseTo(6);

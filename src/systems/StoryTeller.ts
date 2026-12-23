@@ -449,18 +449,10 @@ export class StoryTeller {
     this.narrator.say('narr.c5.notYet');
   }
 
-  /**
-   * A part of the spawning began: the eggs rising, and the one that opens
-   * (doc 13). The life ends soon after, so no fact begins that could still be
-   * said when the last line comes (T253).
-   */
+  /** A part of the spawning began: the eggs rising, and the one that opens (doc 13). */
   spawnPhase(phase: string): void {
     if (phase === 'rise') this.narrator.say('narr.c5.spawn');
-    if (phase === 'follow') this.narrator.holdFacts(true);
-    if (phase === 'hatch') {
-      this.narrator.say('narr.c5.one');
-      this.narrator.holdFacts(false);
-    }
+    if (phase === 'hatch') this.narrator.say('narr.c5.one');
   }
 
   destroy(): void {

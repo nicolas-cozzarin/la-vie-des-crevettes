@@ -130,6 +130,7 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
+| 93 | T254: at the first spawning, the view follows the egg about 24 s longer, so that its three facts are heard before the next life begins. The author has not seen it yet, and judges it when playing | Longer |
 
 ### Answered
 

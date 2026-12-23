@@ -42,7 +42,7 @@ interface Showing {
 }
 
 export class NarrationQueue {
-  /** While true, no line that yields begins, so that one soon to come finds nothing in its way. */
+  /** While true, no line that yields begins, as when the life is about to end. */
   holdYielding = false;
   private readonly waiting: string[] = [];
   private showing: Showing | null = null;
@@ -109,6 +109,13 @@ export class NarrationQueue {
     const left = showing.length - showing.age;
     const alpha = Math.max(0, Math.min(1, showing.age / fadeIn, left / fadeOut));
     return { key: showing.key, alpha };
+  }
+
+  /** Whether a line that yields is showing, or waits and may begin. */
+  get yielding(): boolean {
+    const yields = (key: string) => this.lines[key]?.yields === true;
+    if (this.showing && yields(this.showing.key)) return true;
+    return !this.holdYielding && this.waiting.some(yields);
   }
 
   /** Whether a line is showing or waiting. */

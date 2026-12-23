@@ -95,8 +95,10 @@ export const SPAWN = {
   still: 3,
   /** The eggs rise from her, the view on her. Long enough for the line to be read. */
   rise: 9,
-  /** The view leaves her and follows one egg. */
+  /** The view leaves her and follows one egg, for this long or until the facts have been said (T254). */
   follow: 8,
+  /** No fact begins later than this into the following. Three fit in both languages, the last at about 20. */
+  lastFact: 24,
   /** That one opens into a larva. */
   hatch: 7,
   /** The view fades into the Drift. */
@@ -119,8 +121,13 @@ export const SPAWN = {
     alpha: [0.45, 0.9] as const,
     /** BL a second: the water carries them all slowly toward the coast. */
     drift: 0.06,
-    /** BL a second the one followed drifts on by itself. */
+    /**
+     * BL a second the one followed drifts on by itself, and the part of it
+     * left once the view has closed in: slower, so that it stays over the blue
+     * however long the facts take (T254).
+     */
     awaySpeed: 0.22,
+    linger: 0.3,
     /** Painted clouds of points, and how wide they spread. BL. */
     clouds: 4,
     cloudSize: [3.5, 6] as const,

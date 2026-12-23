@@ -416,7 +416,7 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 | `thing.eggs` | Effect, discovery | A cloud of thousands of pale points | Rises from the player and spreads, like dust in light |
 | `thing.longSound` | Sound, discovery, *added* | No image. A long low call, far away | Once, in the deep. Never explained |
 
-Spawning: the eggs rise. The view follows one point of light as it drifts. It becomes `larva.early`. The drift begins again, with the generation count one higher.
+Spawning: the eggs rise. The view follows one point of light as it drifts, for 8 s or until the facts that come with the spawning have been said, about 32 s the first time (T254). It becomes `larva.early`. The drift begins again, with the generation count one higher.
 
 ## Every discovery
 

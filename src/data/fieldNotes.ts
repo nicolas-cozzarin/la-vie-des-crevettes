@@ -37,7 +37,7 @@ export const FIELD_NOTES: readonly FieldNote[] = [
   note('clean', 'body', [{ stat: 'grooms' }, { stat: 'stingRubs' }], 'grooming'),
   note('molt', 'body', [{ stat: 'molts' }], 'molt'),
   note('hideSoft', 'body'),
-  note('burrow', 'body'),
+  note('burrow', 'body', [], 'rightSand'),
   note('sleep', 'body', [{ stat: 'slept' }], 'sleep'),
   note('freeze', 'danger', [{ stat: 'escapedStill' }]),
   note('hide', 'danger'),
@@ -48,7 +48,7 @@ export const FIELD_NOTES: readonly FieldNote[] = [
   note('touch', 'others', [{ stat: 'greetings' }]),
   note('follow', 'others'),
   note('grazeTogether', 'others'),
-  note('alarm', 'others'),
+  note('alarm', 'others', [], 'notAllSame'),
   note('spawn', 'others', [{ stat: 'spawned' }], 'nextOnes'),
 ];
 

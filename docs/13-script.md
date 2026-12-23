@@ -29,7 +29,7 @@ There are more lines here than a life has room for, on purpose. Lines are of two
 - **Must** lines carry the story or name a mood for the first time. They wait their turn and always show.
 - Every other line is dropped if another line showed in the last 20 s. A dropped line gets another chance the next time its event happens.
 
-The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.dusk`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay` (T124), `narr.c4.sound`, `narr.c4.hull` (the author, 2026-11-28), `narr.c4.after`, `narr.c4.all`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.spawn`, `narr.c5.one` (T123), the six `narr.mood.*` lines and `narr.cornered`.
+The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.dusk`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay` (T124), `narr.c4.sound`, `narr.c4.hull` (the author, 2026-11-28), `narr.c4.after`, `narr.c4.all`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.notYet` (T167), `narr.c5.spawn`, `narr.c5.one` (T123), the six `narr.mood.*` lines and `narr.cornered`.
 
 ### Chapter 0. Drift
 
@@ -122,6 +122,7 @@ The pond's three lines come from doc 18, "Level 3". The author was asked about t
 | `narr.c5.grown` | You are as large as you will ever be. | Tu es aussi grande que tu le seras jamais. | Hardened |
 | `narr.c5.deep` | Down here the water is heavy and still. | Ici, l'eau est lourde et calme. | The deepest point |
 | `narr.c5.others` | Others have come. You know why without knowing. | D'autres sont venues. Tu sais pourquoi sans le savoir. | Entering the gathering |
+| `narr.c5.notYet` | Not yet. You are still growing. | Pas encore. Tu grandis encore. | The free life only: keeping still in the gathering before she is full grown. Each time, at most every 40 s (T167) |
 | `narr.c5.spawn` | They rise from you like dust in light. | Ils montent de toi comme une poussière dans la lumière. | Spawning. doc 07 |
 | `narr.c5.one` | One of them opens. | L'un d'eux s'ouvre. | The egg hatches |
 
@@ -180,6 +181,8 @@ The first three exist already. Check the existing French against these before ch
 |-----|---------|----------|------|
 | `line.discovery` | New in the carnet: {name} | Nouveau dans le carnet : {name} | A discovery |
 | `line.card` | A new page: {name} | Une nouvelle page : {name} | A fact card unlocks |
+| `line.firstCard` | A new page in the carnet: {name}. {key} to open. | Une nouvelle page dans le carnet : {name}. {key} pour l'ouvrir. | The first card ever found (T167) |
+| `line.firstCard.touch` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The same, played with fingers: the button is on the screen |
 | `line.progress` | {name} {value}/{target} | {name} {value}/{target} | A challenge moves |
 | `line.done` | Done: {name} | Fait : {name} | A challenge is completed |
 | `line.achievement` | {name} | {name} | An achievement, with its stamp |
@@ -281,6 +284,32 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.creature.seaStar` | Sea star | Étoile de mer |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
+
+### Notes
+
+One line under the name of a discovery, in the carnet, once it is found, with its source under it (T165). The author accepted them on 2026-12-23. A note is a fact: it is not changed without the author, and its sources are in doc 07, "Sources". The snail, the lagoon, the open sea, the deep, the hollow, the wall, the channel, the shadow, the other shrimp, the foods and the farm's places have none, by choice.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `note.drift.copepod` | A copepod, a crustacean like you. Startled, it jumps at half a metre a second. | Un copépode, un crustacé comme toi. Surpris, il bondit à un demi-mètre par seconde. |
+| `note.drift.bell` | A small jellyfish. It has no brain and no heart, yet it senses light. | Une petite méduse. Elle n'a ni cerveau ni cœur, et pourtant elle sent la lumière. |
+| `note.creature.fiddlerCrab` | The male waves his large claw to court the females. | Le mâle agite sa grande pince pour séduire les femelles. |
+| `note.creature.smallFish` | Sensors along their sides let them feel their neighbours move, and stay together. | Des capteurs le long de leurs flancs leur font sentir les mouvements des voisins, et rester ensemble. |
+| `note.creature.bird` | A snowy egret: black legs, bright yellow feet. It lives among mangroves and mudflats. | Une aigrette neigeuse : pattes noires, doigts jaune vif. Elle vit dans les mangroves et les vasières. |
+| `note.creature.hermitCrab` | Its belly is soft. An empty snail shell protects it, and it trades shells for a better fit. | Son ventre est mou. Une coquille d'escargot vide le protège, et il en change pour une mieux ajustée. |
+| `note.creature.barnacles` | Relatives of shrimp, cemented in place. They comb the water with feathery limbs. | Des parentes des crevettes, cimentées sur place. Elles peignent l'eau avec des membres en plumes. |
+| `note.creature.anemone` | An animal, not a flower. Corals and jellyfish are its relatives. | Un animal, pas une fleur. Les coraux et les méduses sont ses parents. |
+| `note.creature.turtle` | Adult green turtles graze on seagrass. | Adultes, les tortues vertes broutent les herbiers. |
+| `note.creature.pistolAndGoby` | They share a burrow. The shrimp digs. The fish, which sees better, keeps watch. | Ils partagent un terrier. La crevette creuse. Le poisson, qui voit mieux, monte la garde. |
+| `note.creature.huntingFish` | The dark line along its side is a sense: it feels the water move. | La ligne sombre sur son flanc est un sens : elle sent l'eau bouger. |
+| `note.creature.seaStar` | It has no blood. Seawater runs through its body, and it walks on tiny tube feet. | Elle n'a pas de sang. L'eau de mer circule dans son corps, et elle marche sur de minuscules pieds. |
+| `note.place.drift` | Plankton means drifter. Young fish drift too, until they can swim against the current. | Plancton veut dire « errant ». Les jeunes poissons dérivent aussi, jusqu'à pouvoir nager contre le courant. |
+| `note.place.mangrove` | Many young sea animals find shelter among mangrove roots. | Beaucoup de jeunes animaux marins s'abritent entre les racines des palétuviers. |
+| `note.place.seagrass` | Seagrass is a flowering plant, not a seaweed. Its meadows shelter the young too. | L'herbier est fait de plantes à fleurs, pas d'algues. Il abrite aussi des jeunes. |
+| `note.thing.seedPod` | It sprouts on the tree, falls, floats for days, then sinks and takes root. | Elle germe sur l'arbre, tombe, flotte des jours, puis coule et prend racine. |
+| `note.thing.breathingRoots` | These roots stand up out of the mud to take in air for the roots below. | Ces racines sortent de la vase et prennent de l'air pour celles du dessous. |
+| `note.thing.glowingPlankton` | Some plankton light up when the water around them moves. | Certains planctons s'allument quand l'eau bouge autour d'eux. |
+| `note.thing.crackle` | The crackling of warm, shallow seas comes from snapping shrimp. | Le crépitement des mers chaudes et peu profondes vient des crevettes-pistolets. |
 
 ### Companions
 
@@ -424,11 +453,14 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.shapes` | Twelve stages in three forms, before a larva looks like a shrimp. | Douze stades en trois formes, avant qu'une larve ressemble à une crevette. |
 | `fact.rideTide` | Young shrimp rise on the incoming tide and rest when it runs out. | Les jeunes crevettes montent avec la marée qui rentre et se posent quand elle repart. |
 | `fact.scent` | Shrimp taste the water with their antennae, and know a female by the taste of her shell. | Les crevettes goûtent l'eau avec leurs antennes, et reconnaissent une femelle au goût de sa carapace. |
+| `fact.footTaste` | A shrimp finds food with its short antennae, and tastes it with its legs and mouth. | Une crevette trouve sa nourriture avec ses antennules, et la goûte avec ses pattes et sa bouche. |
 | `fact.heart` | Startled, a crayfish's heart slows for a few beats, then races. | Quand on surprend une écrevisse, son cœur ralentit quelques battements, puis s'emballe. |
 | `fact.fear` | Crabs avoid the place where they were hurt, even if it means leaving a good shelter. | Les crabes évitent l'endroit où ils ont eu mal, quitte à abandonner un bon abri. |
 | `fact.wary` | After a fright, crayfish stay anxious for about an hour. A human anxiety drug calms them. | Après une frayeur, les écrevisses restent anxieuses environ une heure. Un anxiolytique pour humains les apaise. |
+| `fact.notAllSame` | Tested several times, prawns each keep their own ways. The active ones stay active. | Testées plusieurs fois, des crevettes gardent chacune leur manière. Les actives restent actives. |
 | `fact.habit` | A crayfish touched again and again, with nothing bad following, soon hardly flips its tail. | Une écrevisse touchée encore et encore, sans que rien ne suive, ne fuit bientôt presque plus. |
 | `fact.weigh` | Shocked inside their shell, hermit crabs left it less often when it was the kind they prefer. | Sous une décharge, les bernard-l'ermite quittent moins souvent leur coquille quand elle est du type qu'ils préfèrent. |
+| `fact.rightSand` | Whiteleg shrimp bury themselves mostly by day, and they prefer fine sand. | Les crevettes à pattes blanches s'enfouissent surtout le jour, et préfèrent le sable fin. |
 | `fact.sleep` | Crayfish sleep. Asleep, they are harder to wake, and their brain waves slow. | Les écrevisses dorment. Endormies, elles sont plus difficiles à réveiller, et leurs ondes cérébrales ralentissent. |
 | `fact.nightEyes` | A prawn's eye works one way in daylight and another in the dark, where its facets work together. | L'œil d'une crevette fonctionne d'une façon au jour et d'une autre dans le noir, où ses facettes travaillent ensemble. |
 | `fact.noise` | Under the noise of boats, prawns meet each other less, and signs of stress rise in their bodies. | Sous le bruit des bateaux, les crevettes se rencontrent moins, et des signes de stress montent dans leur corps. |
@@ -438,6 +470,7 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.balance` | Grains of sand in a pocket by the antennae tell a crayfish which way is down. | Des grains de sable près des antennules disent à l'écrevisse où est le bas. |
 | `fact.seeThrough` | A whiteleg shrimp is almost see-through. Its tint follows the ground. | La crevette à pattes blanches est presque transparente. Sa teinte suit le fond. |
 | `fact.gut` | A shrimp's gut shows through its body. Empty, it can be a sign of stress or infection. | L'intestin d'une crevette se voit à travers son corps. Vide, il peut signaler un stress ou une infection. |
+| `fact.ebb` | Young pink shrimp rise near the surface when the tide runs out to sea. | Les jeunes crevettes roses montent près de la surface quand la marée descend vers la mer. |
 | `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
 | `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
 | `fact.feel` | Shrimp, crabs and lobsters can feel pain and suffer. British law has said so since 2022. | Crevettes, crabes et homards peuvent ressentir la douleur et souffrir. La loi britannique le reconnaît depuis 2022. |
@@ -472,16 +505,22 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.rideTide.text` | Young pink shrimp rise into the water at night when the tide runs toward the coast, and rest near the bottom when it runs back. The tide does the travelling. | De jeunes crevettes roses montent dans l'eau, la nuit, quand la marée porte vers la côte, et se posent près du fond quand elle repart. C'est la marée qui fait le voyage. |
 | `card.scent.name` | Scent | L'odorat |
 | `card.scent.text` | A shrimp's antennae are covered in sensors that taste the water. They lead it to food in the dark, and let a male know a female by the taste of her shell. | Les antennes d'une crevette sont couvertes de capteurs qui goûtent l'eau. Elles la guident vers sa nourriture dans le noir, et permettent au mâle de reconnaître une femelle au goût de sa carapace. |
+| `card.footTaste.name` | Taste in the legs | Le goût dans les pattes |
+| `card.footTaste.text` | A shrimp does not taste with its mouth alone. Whiteleg shrimp found food with their short antennae, and the sensors on their legs and mouthparts governed how much they ate. | Une crevette ne goûte pas qu'avec la bouche. Des crevettes à pattes blanches trouvaient leur nourriture avec leurs antennules, et les capteurs de leurs pattes et de leurs pièces buccales réglaient la quantité qu'elles mangeaient. |
 | `card.heart.name` | A skipped beat | Un battement manqué |
 | `card.heart.text` | When something startles a crayfish, its heart slows for a few beats, then races. The heart shows that an animal has noticed something, even when it does not move. | Quand quelque chose surprend une écrevisse, son cœur ralentit le temps de quelques battements, puis s'emballe. Le cœur montre qu'un animal a remarqué quelque chose, même s'il ne bouge pas. |
 | `card.fear.name` | Fear | La peur |
 | `card.fear.text` | Crabs and hermit crabs learn to avoid a place where something hurt them, and will give up a good shelter to stay away from it. | Les crabes et les bernard-l'ermite apprennent à éviter un endroit où quelque chose leur a fait mal, quitte à abandonner un bon abri. |
 | `card.wary.name` | Still wary | Encore inquiète |
 | `card.wary.text` | After a bad moment, crayfish keep to dark corners for about an hour. Given a medicine that eases anxiety in people, they go exploring again. | Après un mauvais moment, les écrevisses restent environ une heure dans les coins sombres. Avec un médicament qui calme l'anxiété chez l'humain, elles repartent explorer. |
+| `card.notAllSame.name` | Each her own way | Chacune sa manière |
+| `card.notAllSame.text` | Rock pool prawns tested several times each kept their own ways. The active ones stayed active and the explorers went on exploring. | Des crevettes de flaques, testées plusieurs fois, gardaient chacune leur manière. Les actives restaient actives, les exploratrices continuaient d'explorer. |
 | `card.habit.name` | Getting used to it | S'y habituer |
 | `card.habit.text` | A crayfish touched again and again, with nothing bad following, flips its tail less and less, until it hardly flips at all. After a day's rest, it flips again. | Une écrevisse touchée encore et encore, sans que rien de mauvais ne suive, donne de moins en moins de coups de queue, jusqu'à presque plus. Après un jour de repos, elle fuit de nouveau. |
 | `card.weigh.name` | Weighing it up | Peser le pour et le contre |
 | `card.weigh.text` | Given a small shock inside their shell, fewer hermit crabs left a shell of the kind they like best. What they stood to lose counted. | Sous une petite décharge dans leur coquille, moins de bernard-l'ermite quittaient une coquille du type qu'ils préfèrent. Ce qu'ils avaient à perdre comptait. |
+| `card.rightSand.name` | The right sand | Le bon sable |
+| `card.rightSand.text` | Whiteleg shrimp buried themselves mostly while it was light and swam mostly in the dark. Given the choice, they settled on fine sand. | Des crevettes à pattes blanches s'enfouissaient surtout à la lumière et nageaient surtout dans le noir. Quand elles avaient le choix, elles s'installaient sur du sable fin. |
 | `card.noise.name` | The far engine | Le moteur au loin |
 | `card.noise.text` | Common prawns played the noise of boats for half an hour met each other less and stayed out of their shelter more. Signs of stress rose in their bodies. | Des crevettes bouquet exposées une demi-heure à des bruits de bateaux se rencontraient moins et restaient davantage hors de leur abri. Les signes de stress montaient dans leur corps. |
 | `card.sleep.name` | The first sleep | Le premier sommeil |
@@ -500,6 +539,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.seeThrough.text` | A whiteleg shrimp is nearly transparent. Its tint shifts with the ground beneath it and the water around it. | La crevette à pattes blanches est presque transparente. Sa teinte change selon le fond et l'eau qui l'entoure. |
 | `card.gut.name` | Seen from outside | Vu du dehors |
 | `card.gut.text` | A shrimp's body lets the light through, so its gut can be seen from outside: dark brown when it has eaten, clear when it has not. An empty gut can come with the molt, or with stress or infection. On the farms checked, about 3 shrimp in 10 had a gut partly empty. | Le corps d'une crevette laisse passer la lumière : on voit son intestin du dehors, brun foncé quand elle a mangé, clair sinon. Un intestin vide peut venir avec la mue, ou avec le stress ou une infection. Dans les élevages examinés, environ 3 crevettes sur 10 avaient l'intestin en partie vide. |
+| `card.ebb.name` | When the tide runs out | Quand la marée descend |
+| `card.ebb.text` | When the time came to leave for the sea, young pink shrimp were found near the surface almost only while the tide ran out. | Au moment de gagner la mer, de jeunes crevettes roses se tenaient près de la surface presque uniquement quand la marée descendait. |
 | `card.journey.name` | The journey | Le voyage |
 | `card.journey.text` | Whiteleg shrimp are born in the open ocean. The larvae drift to the coast, grow up in lagoons and mangroves, and return to sea as adults at six or seven months. | Les crevettes à pattes blanches naissent en pleine mer. Les larves dérivent vers la côte, grandissent dans les lagunes et les mangroves, puis regagnent le large, adultes, à six ou sept mois. |
 | `card.nextOnes.name` | The next ones | Les suivantes |
@@ -559,11 +600,14 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.shapes.question` | How many shapes does a larva take before it looks like a shrimp? | Combien de formes prend une larve avant de ressembler à une crevette ? |
 | `card.rideTide.question` | How does something so small reach the coast? | Comment un être si petit atteint-il la côte ? |
 | `card.scent.question` | How does a shrimp find food in the dark? | Comment une crevette trouve-t-elle sa nourriture dans le noir ? |
+| `card.footTaste.question` | Where is a shrimp's sense of taste? | Où est le goût, chez une crevette ? |
 | `card.heart.question` | What does a fright do to a heart? | Que fait une frayeur au cœur ? |
 | `card.fear.question` | Does a crab remember where it was hurt? | Un crabe se souvient-il de l'endroit où il a eu mal ? |
 | `card.wary.question` | How long does a fright last? | Combien de temps dure une frayeur ? |
+| `card.notAllSame.question` | Are all shrimp alike? | Les crevettes sont-elles toutes pareilles ? |
 | `card.habit.question` | Does a harmless fright stay frightening when it comes again? | Une frayeur sans danger fait-elle toujours peur quand elle revient ? |
 | `card.weigh.question` | Does an animal that is hurting weigh what it would lose? | Un animal qui a mal pèse-t-il ce qu'il perdrait ? |
+| `card.rightSand.question` | Where does a shrimp spend the day? | Où une crevette passe-t-elle la journée ? |
 | `card.noise.question` | What does the noise of boats do to a prawn? | Que fait le bruit des bateaux à une crevette ? |
 | `card.sleep.question` | Do shrimp sleep? | Les crevettes dorment-elles ? |
 | `card.nightEyes.question` | Is a shrimp's eye made for the day? | L'œil d'une crevette est-il fait pour le jour ? |
@@ -573,6 +617,7 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.balance.question` | How does a shrimp know which way is down? | Comment une crevette sait-elle où est le bas ? |
 | `card.seeThrough.question` | Why is a shrimp so hard to see? | Pourquoi une crevette est-elle si difficile à voir ? |
 | `card.gut.question` | Can a shrimp's meal be seen from outside? | Le repas d'une crevette se voit-il du dehors ? |
+| `card.ebb.question` | How does a young shrimp leave for the sea? | Comment une jeune crevette part-elle vers la mer ? |
 | `card.journey.question` | Where does a shrimp spend its life? | Où une crevette passe-t-elle sa vie ? |
 | `card.nextOnes.question` | How many eggs does a female release at once? | Combien d'œufs une femelle libère-t-elle à la fois ? |
 | `card.feel.question` | Can a shrimp feel pain? | Une crevette peut-elle ressentir la douleur ? |
@@ -710,10 +755,32 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.FILICIOTTO2016` | Filiciotto and others (2016), Journal of Experimental Marine Biology and Ecology | Filiciotto et al. (2016), Journal of Experimental Marine Biology and Ecology |
 | `source.RAMON2004` | Ramón and others (2004), Proceedings of the National Academy of Sciences | Ramón et al. (2004), Proceedings of the National Academy of Sciences |
 | `source.NICOL1982` | Nicol and Yan (1982), Bulletin of the Institute of Zoology, Academia Sinica | Nicol et Yan (1982), Bulletin of the Institute of Zoology, Academia Sinica |
+| `source.SANTOS2013` | Santos, Freire and Pontes (2013), Pesquisa Agropecuária Brasileira | Santos, Freire et Pontes (2013), Pesquisa Agropecuária Brasileira |
+| `source.CHAPMAN2013` | Chapman, Hegg and Ljungberg (2013), PLoS ONE | Chapman, Hegg et Ljungberg (2013), PLoS ONE |
 | `source.TYLER2009` | Tyler, Brady and Targett (2009), Estuaries and Coasts | Tyler, Brady et Targett (2009), Estuaries and Coasts |
 | `source.WANNAMAKER2000` | Wannamaker and Rice (2000), Journal of Experimental Marine Biology and Ecology | Wannamaker et Rice (2000), Journal of Experimental Marine Biology and Ecology |
 | `source.STICKLE1989` | Stickle and others (1989), Biological Bulletin | Stickle et al. (1989), Biological Bulletin |
 | `source.FOX2001` | Fox (2001), Invertebrate Anatomy OnLine, brown shrimp | Fox (2001), Invertebrate Anatomy OnLine, crevette brune |
+| `source.KIORBOE2010` | Kiørboe and others (2010), Journal of the Royal Society Interface | Kiørboe et al. (2010), Journal of the Royal Society Interface |
+| `source.WHOICOPEPOD` | Woods Hole Oceanographic Institution, Copepod | Woods Hole Oceanographic Institution, Copepod |
+| `source.NHMJELLYFISH` | Natural History Museum, London, Jellyfish | Natural History Museum, Londres, Jellyfish |
+| `source.MURAI2006` | Murai and Backwell (2006), Behavioral Ecology and Sociobiology | Murai et Backwell (2006), Behavioral Ecology and Sociobiology |
+| `source.UTFISHSENSE` | University of Texas Marine Science Institute, Fish Sense | University of Texas Marine Science Institute, Fish Sense |
+| `source.ADWEGRET` | Weslosky (2002), Animal Diversity Web | Weslosky (2002), Animal Diversity Web |
+| `source.SIHERMITCRAB` | Smithsonian Ocean, Hermit Crab Without a Shell | Smithsonian Ocean, Hermit Crab Without a Shell |
+| `source.NOAABARNACLES` | NOAA, What are barnacles? | NOAA, What are barnacles? |
+| `source.SIANEMONES` | Smithsonian Ocean, Sea Anemones | Smithsonian Ocean, Sea Anemones |
+| `source.NOAATURTLE` | NOAA, What makes the green turtle green? | NOAA, What makes the green turtle green? |
+| `source.UTCOOPERATION` | University of Texas Marine Science Institute, Cooperation | University of Texas Marine Science Institute, Cooperation |
+| `source.FWCSNOOK` | Florida Fish and Wildlife, Snook | Florida Fish and Wildlife, Snook |
+| `source.NOAASTARFISH` | NOAA, Are starfish really fish? | NOAA, Are starfish really fish? |
+| `source.NOAAPLANKTON` | NOAA, What are plankton? | NOAA, What are plankton? |
+| `source.NOAAMANGROVE` | NOAA, Florida Keys, Mangrove Forest | NOAA, Florida Keys, Mangrove Forest |
+| `source.NOAASEAGRASS` | NOAA, Seagrass Meadows | NOAA, Seagrass Meadows |
+| `source.SIPROPAGULES` | Smithsonian Ocean, Floating Propagules | Smithsonian Ocean, Floating Propagules |
+| `source.FLMANGROVE` | Florida Museum, Adaptations of mangroves | Florida Museum, Adaptations of mangroves |
+| `source.SCRIPPS2015` | Scripps Institution of Oceanography (2015), The Force behind Nature's Light | Scripps Institution of Oceanography (2015), The Force behind Nature's Light |
+| `source.HATCH2021` | Hatch (2021), NOAA, National Marine Sanctuaries | Hatch (2021), NOAA, National Marine Sanctuaries |
 
 ## Menus and settings
 

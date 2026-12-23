@@ -46,6 +46,29 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   FILICIOTTO2016: 'read',
   RAMON2004: 'read',
   NICOL1982: 'read',
+  SANTOS2013: 'read',
+  CHAPMAN2013: 'read',
+  // Those of the notes under discoveries (T165). The copepods' paper is known by a report of it.
+  KIORBOE2010: 'secondHand',
+  WHOICOPEPOD: 'read',
+  NHMJELLYFISH: 'read',
+  MURAI2006: 'read',
+  UTFISHSENSE: 'read',
+  ADWEGRET: 'read',
+  SIHERMITCRAB: 'read',
+  NOAABARNACLES: 'read',
+  SIANEMONES: 'read',
+  NOAATURTLE: 'read',
+  UTCOOPERATION: 'read',
+  FWCSNOOK: 'read',
+  NOAASTARFISH: 'read',
+  NOAAPLANKTON: 'read',
+  NOAAMANGROVE: 'read',
+  NOAASEAGRASS: 'read',
+  SIPROPAGULES: 'read',
+  FLMANGROVE: 'read',
+  SCRIPPS2015: 'read',
+  HATCH2021: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -86,6 +109,12 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'senses' }, atLeast: 1 },
     sources: ['CHEMO2020', 'GUTIERREZ2024'],
   },
+  // The fifth patch found by walking onto it (doc 18, `footTaste`; T166). CHEMO2020 is its EAP2020.
+  {
+    id: 'footTaste',
+    when: { count: { distinct: 'underfoot.' }, atLeast: 5 },
+    sources: ['CHEMO2020'],
+  },
   { id: 'heart', when: { count: { stat: 'frights' }, atLeast: 1 }, sources: ['SCHAPKER2002'] },
   {
     id: 'fear',
@@ -99,6 +128,12 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['FOSSAT2014'],
     byAuthor: true,
   },
+  // Two seen to answer the same alarm differently (doc 18, `notAllSame`; T166). The paper is read.
+  {
+    id: 'notAllSame',
+    when: { count: { stat: 'answeredApart' }, atLeast: 1 },
+    sources: ['CHAPMAN2013'],
+  },
   // A leaf shadow that no longer startles (doc 18, `habit`; T133). The abstract is read.
   { id: 'habit', when: { count: { stat: 'usedTo' }, atLeast: 1 }, sources: ['WINE1975'] },
   // Weighing one need against another (doc 18, `weigh`; T134): out to eat while wary, or hidden and very hungry.
@@ -111,6 +146,12 @@ const CARD_SPECS: readonly CardSpec[] = [
       ],
     },
     sources: ['ELWOOD2009'],
+  },
+  // Dug into fine sand by day (doc 18, `rightSand`; T166). The abstract is read.
+  {
+    id: 'rightSand',
+    when: { count: { stat: 'buriedByDay' }, atLeast: 1 },
+    sources: ['SANTOS2013'],
   },
   // The first sleep, by day, tucked in or dug in (doc 18, `sleep`; T136). The paper is read.
   { id: 'sleep', when: { count: { stat: 'slept' }, atLeast: 1 }, sources: ['RAMON2004'] },
@@ -145,6 +186,12 @@ const CARD_SPECS: readonly CardSpec[] = [
   },
   // The gut seen through the body, the first time it fills while grazing (T128).
   { id: 'gut', when: { count: { stat: 'gutFull' }, atLeast: 1 }, sources: ['GAMBERONI2026'] },
+  // The bar, where the channel opens on the sea (doc 18, `card.ebb`; T166). The abstract is read.
+  {
+    id: 'ebb',
+    when: { count: { stat: 'crossed.channel' }, atLeast: 1 },
+    sources: ['CRIALES2011'],
+  },
   { id: 'journey', when: { count: { stat: 'reached.openSea' }, atLeast: 1 }, sources: ['FAO'] },
   { id: 'nextOnes', when: { count: { stat: 'spawned' }, atLeast: 1 }, sources: ['FAO'] },
   {

@@ -314,6 +314,29 @@ describe('cards', () => {
       id: 'molt',
     });
   });
+
+  it('of T166 come with their moments: a taste underfoot, a dig by day, two answers', () => {
+    const p = progress();
+    for (let patch = 1; patch <= 4; patch++) p.hear({ kind: 'stat', stat: `underfoot.${patch}` });
+    // The same patch again is not a fifth.
+    p.hear({ kind: 'stat', stat: 'underfoot.4' });
+    expect(p.record.cards.has('footTaste')).toBe(false);
+    p.hear({ kind: 'stat', stat: 'underfoot.5' });
+    expect(p.record.cards.has('footTaste')).toBe(true);
+    p.hear({ kind: 'stat', stat: 'buriedByDay' });
+    p.hear({ kind: 'stat', stat: 'answeredApart' });
+    expect([...p.record.cards]).toEqual(['footTaste', 'rightSand', 'notAllSame']);
+  });
+
+  it('of the ebb comes on reaching the bar, cornered on the way or not', () => {
+    const p = progress();
+    p.hear({ kind: 'area', area: 'channel' });
+    p.hear({ kind: 'cornered', area: 'channel' });
+    p.hear({ kind: 'zone', area: 'channel', zone: 'E' });
+    expect(p.record.cards.has('ebb')).toBe(false);
+    p.hear({ kind: 'zone', area: 'channel', zone: 'F' });
+    expect(p.record.cards.has('ebb')).toBe(true);
+  });
 });
 
 describe('the record', () => {

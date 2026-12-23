@@ -72,6 +72,8 @@ const NEW_DOT = 0xd9a441;
 const PENCIL = 0x2a2a2a;
 /** A question of a card not found yet, in pencil (doc 18, "Questions"; T129). */
 const QUESTION = { size: 24, alpha: 0.55, chosen: 0.8 };
+/** Discoveries: where the name of the chosen one is written, under its drawing. */
+const NAME_Y = 660;
 /** "Your body": where the drawing's frame sits on the left page (T131). */
 const BODY_TOP = 160;
 const BODY_LEFT = (LEFT.left + LEFT.right) / 2 - BODY_FRAME.width / 2;
@@ -172,6 +174,9 @@ export class JournalScene extends Phaser.Scene {
       pinned: this.life.pinned,
       fresh: this.entryIds(this.cursor.page).filter((id) => this.isNew(this.cursor.page, id)),
       inked: this.entryIds(this.cursor.page).filter((id) => this.inked(this.cursor.page, id)),
+      written: this.drawn
+        .filter((one) => one instanceof Phaser.GameObjects.Text && one.x === RIGHT_X)
+        .map((one) => (one as Phaser.GameObjects.Text).text),
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       debugState.journal = null;
@@ -587,10 +592,17 @@ export class JournalScene extends Phaser.Scene {
       this.write(t('journal.notYet'), 680, 26, 0.7);
       return;
     }
-    const y = this.write(t(`name.${chosen.id}`), 660, 34, 1, FONTS.title);
+    let y = this.write(t(`name.${chosen.id}`), NAME_Y, 34, 1, FONTS.title);
+    if (chosen.note) y = this.write(t(`note.${chosen.id}`), y + 20, 26);
     const where =
       chosen.group === 'places' ? null : whereFrom(this.life, 'foundIn', chosen.id, AREA_IDS);
-    if (where) this.write(t('journal.where', { place: t(`name.place.${where}`) }), y + 24, 26);
+    if (where) {
+      const place = t('journal.where', { place: t(`name.place.${where}`) });
+      y = this.write(place, y + (chosen.note ? 16 : 24), 26, chosen.note ? 0.85 : 1);
+    }
+    if (!chosen.note) return;
+    const source = chosen.note.map((key) => t(`source.${key}`)).join('; ');
+    this.write(t('journal.source', { source }), y + 16, 20, 0.7);
   }
 
   /**

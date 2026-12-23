@@ -86,7 +86,7 @@ Notes:
 - `c1.tastes` needs three foods and doc 02 lists two for the mangrove. The third is a patch of golden film on the sandy mud of the creek mouth, the first hint of the lagoon. If the author prefers, the challenge becomes "Both tastes" with a target of 2.
 - `c4.edge` and `c4.crevice` cannot both be done in one pass of the net. The second waits for the free life, where the net returns.
 - A challenge shows in the journal from the moment its chapter is reached. Before that its line is hidden.
-- `c0.tide`, `c1.foot`, `c1.notAgain`, `c2.daySleep` and `c2.breath` are the challenges that teach (T159). Each asks the player to do one true thing on purpose: the tide does the travelling, a shrimp tastes with its legs, it learns to keep away from what hurt it, it buries and rests by day, it leaves water short of oxygen. Their facts are on the cards `rideTide`, `grooming`, `sleep` and `thinWater`. Doc 18's card `footTaste`, which waits, would read the same count as `c1.foot`.
+- `c0.tide`, `c1.foot`, `c1.notAgain`, `c2.daySleep` and `c2.breath` are the challenges that teach (T159). Each asks the player to do one true thing on purpose: the tide does the travelling, a shrimp tastes with its legs, it learns to keep away from what hurt it, it buries and rests by day, it leaves water short of oxygen. Their facts are on the cards `rideTide`, `footTaste`, `grooming`, `sleep` and `thinWater`. The card `footTaste` reads the same count as `c1.foot` (T166).
 - `c2.daySleep` can only be done in the lagoon, the one place of chapter 2 with sand and a day. The lagoon opens by day, so the first day needs digging in at once. "Rest until dusk" may be chosen at dawn, dug in, and carries the sleep through the day. A hunter that wakes the shrimp ends that day's try.
 
 ### Pinning
@@ -213,7 +213,7 @@ The mouse can click tabs and entries. It is never required.
 
 | # | Page | Left page | Right page |
 |---|------|-----------|------------|
-| 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if one exists. Where it was found |
+| 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if it has one (doc 13, "Notes"; T165). Where it was found. The source of the note, small |
 | 2 | Companions | Three small portraits from above, each with its marking | The chosen companion: see below |
 | | Your body | A drawing of the shrimp from above, head up, 520 by 720. Each of its fifteen parts is faint until it is first used, then inked. The chosen part has a wash behind it. A count: "4 / 15" (doc 18; T131) | The chosen part: its name; once used, one line on what it is, how it was used, its source, and the card that goes with it (its title once found, or else its question in pencil). Before: "Not used yet" |
 | | What shrimp do | The behaviours the game has, by group, each with a small figure; in pencil until the shrimp does it, or sees another do it within 4 BL, then inked. A count (doc 18; T130) | The chosen behaviour: its figure, large, its name, where it was first done or seen, and the card that goes with it |
@@ -268,7 +268,7 @@ Almost nothing. Design positions:
 |------|------|------|--------|
 | Narration | Story moments, first moods | Fraunces 36 px, paper colour, soft dark shadow, no plate | In 0.6 s. Holds 4 s plus 0.06 s per letter, or until its spoken line ends plus 1 s if that is longer (D47). Out 0.8 s. At least 20 s between lines, except a first-mood line, which may come at once |
 | Prompt | An action is possible, first three times | Atkinson 30 px on a paper pill, as built | Stays while possible. In and out 0.5 s |
-| Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s. One at a time, queued. A low bell, two for an achievement |
+| Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s, or 7 s for the first card ever, which also says the key of the carnet (T167). One at a time, queued. A low bell, two for an achievement |
 | Caption | "Captions for sounds" is on | Atkinson 26 px in square brackets, at 85% | As long as the sound, at least 2 s |
 | Mood word | "Name feelings on screen" is on | Atkinson 28 px | 3 s at each change of mood |
 
@@ -281,16 +281,20 @@ From doc 07, with ids for the code.
 | Id | Card | Unlocks on |
 |----|------|------------|
 | `card.scent` | Scent | First use of Sense |
+| `card.footTaste` | Taste in the legs | The fifth patch found by walking onto it (doc 18, `footTaste`; T166) |
 | `card.tailflip` | The tail flip | Third tail flip |
 | `card.fear` | Fear | The first time the afraid mood ends |
 | `card.wary` | Still wary | Leaving cover while wary after a chase |
+| `card.notAllSame` | Each her own way | Two seen to answer the same alarm differently: one makes off, one holds (doc 18, `notAllSame`; T166) |
 | `card.habit` | Getting used to it | The first leaf shadow not minded (doc 18, `habit`; T133) |
 | `card.weigh` | Weighing it up | The first meal begun out of cover while wary, or 20 s hidden while very hungry (doc 18, `weigh`; T134) |
+| `card.rightSand` | The right sand | Dug into sand while it is day (doc 18, `rightSand`; T166) |
 | `card.sleep` | The first sleep | The first time the shrimp falls asleep by day (doc 18, `sleep`; T136) |
 | `card.nightEyes` | The first dusk | The first dusk after a day with glare on open sand (doc 18, `nightEyes`; T137) |
 | `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
 | `card.molt` | A new shell | First molt |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |
+| `card.ebb` | When the tide runs out | Reaching the bar, at the channel's far end (doc 18; T166) |
 | `card.journey` | The journey | Reaching the open sea |
 | `card.nextOnes` | The next ones | Spawning |
 | `card.feel` | Able to feel | Finishing chapter 2 |

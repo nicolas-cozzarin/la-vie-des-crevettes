@@ -893,6 +893,13 @@ export const ALARM = {
   every: 5,
 };
 
+/** Two shrimp seen answering the same alarm differently (doc 18, `notAllSame`; T166). BL, and seconds. */
+export const ANSWERS = {
+  seen: 5,
+  within: 1.5,
+  same: 5,
+};
+
 /** The shoal's pulls, from chapter 2. See doc 10, "The shoal". */
 export const SHOAL = {
   middle: 4,
@@ -1285,6 +1292,8 @@ export const SAVE = {
 /** The small line at the top right (doc 12, "What shows over play"). Seconds. */
 export const SMALL_LINE = {
   hold: 4,
+  /** The first card's line, which also says how the carnet opens (T167). */
+  firstCard: 7,
   fade: 0.4,
 };
 

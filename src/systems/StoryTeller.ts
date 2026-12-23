@@ -440,6 +440,11 @@ export class StoryTeller {
     }
   }
 
+  /** The free life: still among the others at sea, and not full grown yet (T163, T167). */
+  notYetGrown(): void {
+    this.narrator.say('narr.c5.notYet');
+  }
+
   /** A part of the spawning began: the eggs rising, and the one that opens (doc 13). */
   spawnPhase(phase: string): void {
     if (phase === 'rise') this.narrator.say('narr.c5.spawn');

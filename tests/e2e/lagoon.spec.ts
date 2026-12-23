@@ -232,6 +232,13 @@ test.describe('burrowing and resting', () => {
         window.__lvdc?.player()?.tucked === true &&
         window.__lvdc?.feelings()?.conditions.includes('burrowed'),
     );
+    // Dug in by day: the card of the right sand (T166). The first card found names the carnet's key (T167).
+    await page.waitForFunction(() => window.__lvdc?.progress()?.line === 'card.rightSand', null, {
+      timeout: 30_000,
+    });
+    const progress = await page.evaluate(() => window.__lvdc?.progress() ?? null);
+    expect(progress?.cards).toEqual(['rightSand']);
+    expect(progress?.lineText).toBe('A new page in the carnet: The right sand. J to open.');
     await page.keyboard.up('ShiftLeft');
     await page.waitForFunction(() => window.__lvdc?.player()?.activity === 'free');
     expect((await player(page))?.tucked).toBe(false);

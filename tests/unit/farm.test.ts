@@ -13,7 +13,7 @@ import { TankMotion } from '../../src/core/farm/tankMotion';
 import { seededRandom } from '../../src/core/random';
 import { DayCycle, next } from '../../src/core/world/dayCycle';
 import type { DayPhase } from '../../src/core/feelings/types';
-import { DAY, FARM } from '../../src/data/tuning';
+import { DAY, FARM, GREET } from '../../src/data/tuning';
 
 describe('the other life, its parts (release 1.1)', () => {
   it('goes from the tank to the bag to the pond, and then back to the title', () => {
@@ -321,6 +321,23 @@ describe('the pond and its strangers (T155)', () => {
     const before = one.near(at.x, at.y, 3 * BL);
     settle(one, at, 90);
     expect(one.near(at.x, at.y, 3 * BL)).toBeGreaterThan(before * 0.8);
+  });
+
+  it('one being greeted stays among those Greet can reach, however many cross (T195)', () => {
+    const at = { x: 6000, y: 4200 };
+    for (let seed = 1; seed <= 6; seed++) {
+      const one = new PondCrowd(FARM.pond.crowd, floor, BL, seed);
+      one.setNight(true);
+      settle(one, at, 5);
+      for (let time = 0; time < 8; time++) {
+        const [greeted] = one.nearest(at.x, at.y, GREET.reach * BL, 1);
+        expect(greeted).toBeDefined();
+        for (let held = 0; held < GREET.seconds; held += 1 / 30) {
+          settle(one, at, 1 / 30);
+          expect(one.within(at.x, at.y, FARM.pond.greet * BL)).toContain(greeted);
+        }
+      }
+    }
   });
 
   it('each does something of its own, and by night more of them move (T193)', () => {

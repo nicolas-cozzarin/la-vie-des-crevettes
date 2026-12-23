@@ -322,7 +322,7 @@ export class FarmPond {
   /** The strangers near enough to greet, for Greet. */
   greetable(x: number, y: number): OtherShrimp[] {
     return this.crowd
-      .nearest(x, y, 2.2 * this.bl, 4)
+      .within(x, y, FARM.pond.greet * this.bl)
       .map((one) => ({ id: one.id, x: one.x, y: one.y }));
   }
 

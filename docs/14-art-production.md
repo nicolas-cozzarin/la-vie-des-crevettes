@@ -312,21 +312,21 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `thing.breathingRoot` | 64 | Built. Added. One peg. A field is many of them, each a small round obstacle |
 | `light.dapple` | 1024, tile | Built |
 | `mangrove.murk` | 512 by 288 | Built. Drawn at twice the size of the view |
-| `crab.body` | 220 by 190 | Built |
-| `crab.claw` | 170 by 90 | Built. Joint at (16, 45) |
-| `crab.burrow` | 128 | Built |
-| `thing.crabPellets` | 160 | Built. Added. The centre is left clear for the burrow |
+| `crab.body` | 220 by 190 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `crab.claw` | 170 by 90 | Built. Joint at (16, 45). Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `crab.burrow` | 128 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `thing.crabPellets` | 160 | Built. Added. The centre is left clear for the burrow. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
 | `snail.shell` | 160 by 90 | Built |
-| `hermit.legs` | 130 by 110 | Built. Added. Laid over the front of `snail.shell` |
-| `barnacle` | 48 | Built. Added. `paintBarnacle` in `painters/creatures.ts` draws one at any size |
-| `anemone.crown` | 256 | Built. Added (T127). The pale anemone's open tentacles, slender and glassy brown, in two rings round the middle. Drawn twice, the second smaller and turned, the two swaying apart |
-| `anemone.disc` | 96 | Built. Added (T127). The disc in the middle of the crown, with pale lines and the mouth |
-| `anemone.shut` | 96 | Built. Added (T127). Folded in after a touch: a small knob with its folds |
-| `fish.small` | 110 by 44 | Built |
+| `hermit.legs` | 130 by 110 | Built. Added. Laid over the front of `snail.shell`. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `barnacle` | 48 | Built. Added. `paintBarnacle` in `painters/creatures.ts` draws one at any size. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `anemone.crown` | 256 | Built. Added (T127). The pale anemone's open tentacles, slender and glassy brown, in two rings round the middle. Drawn twice, the second smaller and turned, the two swaying apart. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `anemone.disc` | 96 | Built. Added (T127). The disc in the middle of the crown, with pale lines and the mouth. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `anemone.shut` | 96 | Built. Added (T127). Folded in after a touch: a small knob with its folds. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `fish.small` | 110 by 44 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
 | `bird.shadow.body` | 1024 by 720 | Built |
 | `bird.shadow.head` | 470 by 220 | Built |
-| `bird.foot` | 440 | Built |
-| `bird.beak` | 200 by 70 | Built |
+| `bird.foot` | 440 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
+| `bird.beak` | 200 by 70 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
 | `bird.splash` | 320 | Built |
 
 ### Lagoon
@@ -346,16 +346,16 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `light.caustics` | 1024, tile | Built |
 | `fx.glow` | 32 | Built |
 | `thing.sandVolcano` | 110 | Built. Added |
-| `seaStar` | 260 | Built. Added. The cushion sea star of zone H. It has no front |
-| `turtle.shell` | 860 by 720 | Built. Head end to the right. Five middle plates, four side plates on each side, a rim of small ones, pale streaks fanning across each |
-| `turtle.head` | 220 by 180 | Built. The neck comes from the left edge |
-| `turtle.flipper.front` | 480 by 210 | Built. Joint at the left, tip curving back |
-| `turtle.flipper.rear` | 250 by 170 | Built |
-| `fish.hunter.body` | 600 by 170 | Built. The tail root at the left, the snout at the right |
-| `fish.hunter.tail` | 170 by 170 | Built. Its joint is at the right |
-| `goby` | 130 by 60 | Built |
-| `pistol.body` | 100 by 60 | Built. The small claw is part of it |
-| `pistol.claw` | 70 by 44 | Built. Joint at the left |
+| `seaStar` | 260 | Built. Added. The cushion sea star of zone H. It has no front. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.shell` | 860 by 720 | Built. Head end to the right. Five middle plates, four side plates on each side, a rim of small ones, pale streaks fanning across each. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.head` | 220 by 180 | Built. The neck comes from the left edge. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.flipper.front` | 480 by 210 | Built. Joint at the left, tip curving back. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `turtle.flipper.rear` | 250 by 170 | Built. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `fish.hunter.body` | 600 by 170 | Built. The tail root at the left, the snout at the right. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `fish.hunter.tail` | 170 by 170 | Built. Its joint is at the right. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `goby` | 130 by 60 | Built. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `pistol.body` | 100 by 60 | Built. The small claw is part of it. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
+| `pistol.claw` | 70 by 44 | Built. Joint at the left. Painted file (T291), `src/atelier/painted/lagoonAnimals.ts` |
 | `sand.load` | 96 | Built. Added. A load of wet sand the pistol shrimp pushes out, drawn 0.4 BL wide (T107) |
 | `fx.sandPuff` | 128 | Built. Added. A puff of pale silt from a sand volcano, lighter than the bed, swelling to 1.1 BL as it thins (T108). Also the silt the shrimp stirs, tinted by the place (T141) |
 
@@ -518,7 +518,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 
 ## Painted files (D54)
 
-The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea and the farm are done. The Drift, the other animals and the litter are still drawn by code.
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea, the farm and the animals are done. The Drift and the litter are still drawn by code.
 
 | Step | Where | What |
 |------|-------|------|
@@ -540,10 +540,13 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `pondBank.ts` | The farm pond's bank and gate as the channel sees them |
 | `farmPond.ts` | The farm's pond from inside: the liner, its bank, the sludge, a wheel, the gate with its boards and screen, and the sand, the mound and the sheet of "Another pond". `alongFolds` turns the brush along folds |
 | `farmRooms.ts` | The hatchery's tank and the inside of the bag |
+| `animals.ts` | What the animals share: light from nearly straight above, a rounded shape (`addShape`), a long body (`spindle`), and how much of a small mark shows through the brush (`crisp`) |
+| `mangroveAnimals.ts` | The fiddler crab, its burrow and its pellets, the hermit crab's legs, the young fish, the barnacle, the anemone, the bird's foot and beak |
+| `lagoonAnimals.ts` | The turtle, the hunting fish, the goby, the pistol shrimp, the sea star |
 | `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
-`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 26 for the mangrove, 1.4 MB, 23 for the lagoon, 0.9 MB, seven of them the mangrove's too, and 11 for the channel, 0.7 MB, two of them the lagoon's too. The place where the net passes shows six of the channel's, and the open sea the channel's bed and one rock of its own. The farm has three for the tank, one for the bag and 11 for the pond, 0.7 MB in all: the tank and the bag are not areas, so `FarmRoomScene` loads theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 38 for the mangrove, 1.4 MB, 37 for the lagoon, 1 MB, 11 of them the mangrove's too, and 11 for the channel, 0.7 MB, two of them the lagoon's too. The place where the net passes shows six of the channel's, and the open sea the channel's bed and one rock of its own. The farm has three for the tank, one for the bag and 11 for the pond, 0.7 MB in all: the tank and the bag are not areas, so `FarmRoomScene` loads theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
 
 The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 
@@ -554,10 +557,12 @@ The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded
 - A wall of rock is laid stone by stone, long flat slabs in rows that step down. Ledges worked out as lines, with joints between them, read as brick.
 - Along a fold, the strokes run along it (`alongFolds`). Laid across, they cut it into pieces that read as stitches.
 - Clear plastic only shows where it turns: thin hard gleams on its folds, and small flat faces between them. Soft shading alone reads as cloth.
+- An animal turns every way, so its light falls from nearly straight above, and it has no shade of its own: `shadow.soft` lies under it.
+- Marks smaller than the brush, such as a turtle's scales, a pistol shrimp's bands or a sea star's knobs, are lost under the strokes. Let what is under the strokes show through (`crisp`). On a hard shell, short strokes: long ones read as fur, and strokes in rings read as cut wood.
 - Where an edge strip ends inside a place, a rock hides the end and the strip thins out behind it (`fades` in `WallDef`).
 - The seagrass is painted on the lines of the drawn clumps (`bladesOf` in `painters/lagoon.ts`), so that the fuzz, which is a food and a picture of its own, lies on its blades.
 - Little shade of its own on a thing the journal has an entry for. The pale rim of what the shrimp notices shows through a wide soft shade, and reads as fog.
-- A painted picture keeps the name, the direction, the shape and the solid part of the one it stands for (`fit.ts`). Its size may differ, except `snail.shell`, on which the hermit crab's joint is measured.
+- A painted picture keeps the name, the direction, the shape and the solid part of the one it stands for (`fit.ts`). Its size may differ, except where a joint is measured on it: `snail.shell` and the parts of the crab, the hermit crab, the turtle, the hunting fish and the pistol shrimp.
 - Colours come from the same palette, a little greyer. No shadow is painted in, but for the thin shade that roots throw on the mud beneath them.
 - Measured on 2026-12-23 on a machine with no graphics card, from opening the address to playing: 2.1 to 2.4 s before and 1.2 to 1.3 s after on a computer; 6.6 to 7.2 s before and 5.3 to 5.4 s after as a phone on a 9 Mbit/s line with a processor four times slower. The files take longer to come and nothing is left to draw. The frame rate is the same.
 

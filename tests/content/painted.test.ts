@@ -49,7 +49,21 @@ describe('the painted files', () => {
   });
 
   it('keeps the exact size where a joint is measured on the picture', () => {
-    for (const name of ['snail.shell', ...PAINTED_BODY]) {
+    const jointed = [
+      'snail.shell',
+      'hermit.legs',
+      'crab.body',
+      'crab.claw',
+      'turtle.shell',
+      'turtle.head',
+      'turtle.flipper.front',
+      'turtle.flipper.rear',
+      'fish.hunter.body',
+      'fish.hunter.tail',
+      'pistol.body',
+      'pistol.claw',
+    ];
+    for (const name of [...jointed, ...PAINTED_BODY]) {
       const { width: w, height: h } = PAINTERS[name] ?? {};
       expect(sizeOf(name), name).toEqual({ w, h });
     }

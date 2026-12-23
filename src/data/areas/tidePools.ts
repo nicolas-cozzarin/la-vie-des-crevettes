@@ -268,10 +268,10 @@ export const tidePools: AreaDef = {
     // On the bare rock: out of reach until the sea comes back over it.
     lettuce('lettuce.high.1', 8620, 1760, 240, 0.4),
     lettuce('lettuce.high.2', 6480, 4760, 250, -0.6),
-    lettuce('lettuce.high.3', 9350, 3300, 230, 0.9),
+    lettuce('lettuce.high.3', 9100, 2900, 230, 0.9),
     lettuce('lettuce.high.4', 2500, 2650, 240, 0.1),
     lettuce('lettuce.high.5', 4400, 5700, 250, -0.2),
-    lettuce('lettuce.high.6', 9700, 7000, 240, 0.7),
+    lettuce('lettuce.high.6', 9120, 6720, 240, 0.7),
   ],
 
   // Zone L: clumps of seaweed that go out with the ebb and come in with the flood.

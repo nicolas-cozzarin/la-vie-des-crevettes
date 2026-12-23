@@ -13,6 +13,8 @@ export interface DiscoveryEntry {
   image: string | null;
   /** The sources of its note, `note.<id>` (doc 13, "Notes"; T165). Without them it has no note. */
   note?: readonly string[];
+  /** Of the coast beyond the story: listed in the free life only, or once one is found (T221). */
+  coast?: true;
 }
 
 /** The places of the other life: the only discoveries it keeps (doc 12; T158). */
@@ -37,7 +39,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'food.sandFilm', group: 'foods', image: 'food.sandFilm' },
   { id: 'food.seagrassFuzz', group: 'foods', image: 'food.seagrassFuzz' },
   { id: 'food.seaweed', group: 'foods', image: 'food.seaweed' },
-  { id: 'food.seaLettuce', group: 'foods', image: 'food.seaLettuce' },
+  { id: 'food.seaLettuce', group: 'foods', image: 'food.seaLettuce', coast: true },
   { id: 'place.drift', group: 'places', image: 'drift.shaft', note: ['NOAAPLANKTON'] },
   { id: 'place.mangrove', group: 'places', image: 'mangrove.tangle.a', note: ['NOAAMANGROVE'] },
   { id: 'place.hollow', group: 'places', image: 'mangrove.hollow' },
@@ -48,7 +50,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'place.shadow', group: 'places', image: 'shadow.hull' },
   { id: 'place.openSea', group: 'places', image: null },
   { id: 'place.deep', group: 'places', image: null },
-  { id: 'place.tidePools', group: 'places', image: 'pools.boulder.b' },
+  { id: 'place.tidePools', group: 'places', image: 'pools.boulder.b', coast: true },
   // The other life's four places (T52), drawings with no words (T158).
   { id: 'place.tank', group: 'places', image: 'farm.place.tank' },
   { id: 'place.bag', group: 'places', image: 'farm.bag' },
@@ -83,8 +85,8 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
     note: ['UTFISHSENSE', 'FWCSNOOK'],
   },
   { id: 'creature.seaStar', group: 'creatures', image: 'seaStar', note: ['NOAASTARFISH'] },
-  { id: 'creature.urchin', group: 'creatures', image: 'pools.urchin' },
-  { id: 'creature.chiton', group: 'creatures', image: 'pools.chiton' },
+  { id: 'creature.urchin', group: 'creatures', image: 'pools.urchin', coast: true },
+  { id: 'creature.chiton', group: 'creatures', image: 'pools.chiton', coast: true },
   { id: 'thing.seedPod', group: 'things', image: 'thing.seedPod.lying', note: ['SIPROPAGULES'] },
   { id: 'thing.sunkenBranch', group: 'things', image: 'thing.sunkenBranch' },
   { id: 'thing.crabPellets', group: 'things', image: 'thing.crabPellets' },
@@ -100,8 +102,25 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'thing.crackle', group: 'things', image: null, note: ['HATCH2021'] },
   { id: 'thing.longSound', group: 'things', image: null },
   { id: 'thing.eggs', group: 'things', image: 'thing.eggs' },
-  { id: 'thing.den', group: 'things', image: 'pools.den' },
-  { id: 'thing.blowhole', group: 'things', image: 'pools.blowhole' },
+  { id: 'thing.den', group: 'things', image: 'pools.den', coast: true },
+  { id: 'thing.blowhole', group: 'things', image: 'pools.blowhole', coast: true },
 ];
 
 export const DISCOVERY_IDS: readonly string[] = DISCOVERIES.map((entry) => entry.id);
+
+/** Those of the story's places, the Drift and the other life: what a full carnet asks for. */
+export const STORY_DISCOVERY_IDS: readonly string[] = DISCOVERIES.filter(
+  (entry) => !entry.coast,
+).map((entry) => entry.id);
+
+/**
+ * Those the Discoveries page lists. The coast's do not show as empty places
+ * before the coast can be reached, so the story's page is as it was (T221).
+ */
+export function listedDiscoveries(
+  free: boolean,
+  found: ReadonlySet<string>,
+): readonly DiscoveryEntry[] {
+  const coast = free || DISCOVERIES.some((entry) => entry.coast && found.has(entry.id));
+  return coast ? DISCOVERIES : DISCOVERIES.filter((entry) => !entry.coast);
+}

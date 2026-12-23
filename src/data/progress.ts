@@ -1,7 +1,7 @@
 import type { ProgressDefs } from '../core/progress/Progress';
 import { ACHIEVEMENTS } from './achievements';
 import { CHALLENGES, CHAPTERS } from './challenges';
-import { DISCOVERY_IDS } from './discoveries';
+import { STORY_DISCOVERY_IDS } from './discoveries';
 import { CARDS } from './journal';
 import { COMPANIONS } from './shrimp';
 import { BOND } from './tuning';
@@ -12,7 +12,7 @@ export const PROGRESS_DEFS: ProgressDefs = {
   achievements: ACHIEVEMENTS,
   cards: CARDS,
   chapters: CHAPTERS,
-  discoveries: DISCOVERY_IDS,
+  discoveries: STORY_DISCOVERY_IDS,
   bondStages: BOND.stages,
   companions: Object.keys(COMPANIONS),
 };

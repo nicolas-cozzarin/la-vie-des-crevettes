@@ -1,0 +1,144 @@
+import { expect, test, type Page } from '@playwright/test';
+
+/** The coast beyond the story (doc 17; D52): its ways, its tide, and what it adds to the carnet. */
+
+function watchErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
+async function waitForScene(page: Page, key: string): Promise<void> {
+  await page.waitForFunction((scene) => window.__lvdc?.scenes().includes(scene), key);
+}
+
+/** A life kept in a place: the second of its line, or the first, still in its story. */
+function lifeIn(area: string, x: number, y: number, generation = 2) {
+  return {
+    v: 1,
+    generation,
+    area,
+    stage: 'subAdult',
+    at: { x, y },
+    stepsDone: [],
+    bonds: { nacre: 0.6, brise: 0.3 },
+    discoveries: ['place.drift', 'place.mangrove'],
+    challenges: {},
+    achievements: [],
+    stats: { generation },
+    playSeconds: 6000,
+    pinned: null,
+    moodsNamed: ['calm', 'hungry', 'content', 'curious', 'social', 'afraid'],
+    promptsShown: {},
+    cardsUnlocked: [],
+    narrated: ['narr.c1.arrive', 'narr.c1.meet', 'narr.c1.tight'],
+    placesSeen: [],
+    molts: 1,
+    hunger: 0.3,
+    favourite: null,
+    journalSeen: [],
+  };
+}
+
+type Kept = ReturnType<typeof lifeIn>;
+
+async function continueLife(page: Page, life: Kept): Promise<void> {
+  await page.goto('./');
+  await waitForScene(page, 'Title');
+  await page.evaluate((save) => {
+    localStorage.setItem('lvdc.save.v1', JSON.stringify(save));
+  }, life);
+  await page.reload();
+  await waitForScene(page, 'Title');
+  await page.keyboard.press('Enter');
+  await inPlace(page, life.area);
+}
+
+const inPlace = (page: Page, area: string) =>
+  page.waitForFunction((id) => window.__lvdc?.player()?.area === id, area, { timeout: 40_000 });
+
+const player = (page: Page) => page.evaluate(() => window.__lvdc?.player());
+
+const kept = (page: Page): Promise<Kept> =>
+  page.evaluate(() => JSON.parse(localStorage.getItem('lvdc.save.v1') ?? '{}'));
+
+test.describe('the coast beyond the story', () => {
+  test('in the free life a creek leads from the mangrove to the tide pools, and back', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('mangrove', 3800, 3700));
+    await page.keyboard.down('ArrowDown');
+    await inPlace(page, 'tidePools');
+    await page.keyboard.up('ArrowDown');
+    const save = await kept(page);
+    expect(save.area).toBe('tidePools');
+    expect(save.discoveries).toContain('place.tidePools');
+    // One clock for the whole coast: the tide is the seconds this line has lived.
+    expect(await page.evaluate(() => window.__lvdc?.tide()?.level)).toBeGreaterThanOrEqual(0);
+
+    await page.keyboard.down('ArrowUp');
+    await inPlace(page, 'mangrove');
+    await page.keyboard.up('ArrowUp');
+    // She comes in where she went out, and the ones with her come too.
+    const back = await player(page);
+    expect(back?.y).toBeGreaterThan(3300);
+    expect(back?.x).toBeGreaterThan(3400);
+    expect(back?.x).toBeLessThan(4200);
+    expect(errors).toEqual([]);
+  });
+
+  test('in the story the same wall of roots is shut', async ({ page }) => {
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('mangrove', 3800, 3560, 1));
+    await page.keyboard.down('ArrowDown');
+    await page.waitForTimeout(5000);
+    await page.keyboard.up('ArrowDown');
+    const still = await player(page);
+    expect(still?.area).toBe('mangrove');
+    expect(still?.y).toBeLessThan(3900);
+    expect(errors).toEqual([]);
+  });
+
+  test('the rock between two pools is crossed at high tide only', async ({ page }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    // Pool I, joined to nothing while the sea is out.
+    await page.goto('./?explore=tidePools&at=10900,6700&tide=low&debug');
+    await inPlace(page, 'tidePools');
+    await page.keyboard.down('ArrowUp');
+    await page.waitForTimeout(6000);
+    const low = await player(page);
+    expect(low?.y).toBeGreaterThan(6400);
+
+    await page.goto('./?explore=tidePools&at=10900,6700&tide=high&debug');
+    await inPlace(page, 'tidePools');
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.y ?? 9999) < 6200, null, {
+      timeout: 40_000,
+    });
+    await page.keyboard.up('ArrowUp');
+    expect(errors).toEqual([]);
+  });
+
+  test('what is on the rock goes down with the water', async ({ page }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    // Between pools E and J, over rock that stands well above the low tide.
+    await page.goto('./?explore=tidePools&at=8620,1760&tide=falling&debug');
+    await inPlace(page, 'tidePools');
+    const start = await player(page);
+    await page.waitForFunction(() => (window.__lvdc?.tide()?.level ?? 1) < 0.15, null, {
+      timeout: 90_000,
+    });
+    const end = await player(page);
+    expect(
+      Math.hypot((end?.x ?? 0) - (start?.x ?? 0), (end?.y ?? 0) - (start?.y ?? 0)),
+    ).toBeGreaterThan(100);
+    expect(errors).toEqual([]);
+  });
+});

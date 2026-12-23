@@ -28,12 +28,12 @@ import {
   type LifeRow,
 } from '../core/journal/journal';
 import { Progress } from '../core/progress/Progress';
-import type { Life } from '../core/progress/life';
+import { isFree, type Life } from '../core/progress/life';
 import { AREA_IDS, type PlaceId } from '../core/world/kinds';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { BODY_PARTS } from '../data/body';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
-import { DISCOVERIES, DISCOVERY_GROUPS, type DiscoveryEntry } from '../data/discoveries';
+import { DISCOVERY_GROUPS, listedDiscoveries, type DiscoveryEntry } from '../data/discoveries';
 import { FIELD_NOTES, NOTE_GROUPS } from '../data/fieldNotes';
 import { CARDS, type CardPage } from '../data/journal';
 import { LIFE_LINES } from '../data/lives';
@@ -341,7 +341,7 @@ export class JournalScene extends Phaser.Scene {
 
   private counts(): Record<JournalPage, number> {
     return {
-      discoveries: DISCOVERIES.length,
+      discoveries: this.discoveries().length,
       companions: this.companions().length,
       body: BODY_PARTS.length,
       do: FIELD_NOTES.length,
@@ -357,7 +357,7 @@ export class JournalScene extends Phaser.Scene {
   private entryIds(page: JournalPage): string[] {
     switch (page) {
       case 'discoveries':
-        return DISCOVERIES.map((one) => one.id);
+        return this.discoveries().map((one) => one.id);
       case 'companions':
         return this.companions();
       case 'body':
@@ -669,15 +669,21 @@ export class JournalScene extends Phaser.Scene {
     return y + shown.height;
   }
 
+  /** What the page lists: the coast's finds join in the free life (T221). */
+  private discoveries(): readonly DiscoveryEntry[] {
+    return listedDiscoveries(isFree(this.life), this.life.discoveries);
+  }
+
   private drawDiscoveries(): void {
-    const found = DISCOVERIES.filter((one) => this.life.discoveries.has(one.id)).length;
-    this.count(t('journal.count', { found, total: DISCOVERIES.length }));
+    const all = this.discoveries();
+    const found = all.filter((one) => this.life.discoveries.has(one.id)).length;
+    this.count(t('journal.count', { found, total: all.length }));
     const rows: Row[] = [];
     for (const group of DISCOVERY_GROUPS) {
       rows.push({ height: 52, heading: t(`journal.group.${group}`) });
-      const ids = DISCOVERIES.map((one, index) => ({ one, index })).filter(
-        (entry) => entry.one.group === group,
-      );
+      const ids = all
+        .map((one, index) => ({ one, index }))
+        .filter((entry) => entry.one.group === group);
       for (let at = 0; at < ids.length; at += 4) {
         rows.push({ height: 130, entries: ids.slice(at, at + 4).map((entry) => entry.index) });
       }
@@ -694,7 +700,7 @@ export class JournalScene extends Phaser.Scene {
         continue;
       }
       (row.entries ?? []).forEach((index, column) => {
-        const entry = DISCOVERIES[index] as DiscoveryEntry;
+        const entry = all[index] as DiscoveryEntry;
         const x = LEFT.left + INNER + cell * column + cell / 2;
         const middle = y + 62;
         if (index === this.cursor.index) this.ring(x - cell / 2 + 6, y + 6, cell - 12, 116);
@@ -703,7 +709,7 @@ export class JournalScene extends Phaser.Scene {
         this.chooseOnClick(this.keep(this.add.zone(x, middle, cell, 124)), index);
       });
     }
-    const chosen = DISCOVERIES[this.cursor.index];
+    const chosen = all[this.cursor.index];
     if (!chosen) return;
     const known = this.life.discoveries.has(chosen.id);
     const wash = this.keep(this.add.graphics());

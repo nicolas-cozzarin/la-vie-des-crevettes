@@ -1,5 +1,5 @@
 import { rgba, sampleCurve, type Painter, type Point, type Rgb } from '../../art/paint';
-import { addShape, animal, corners, limb, seam, setTo, spindle, type Colour } from './animals';
+import { addShape, figure, corners, limb, seam, setTo, spindle, type Colour } from './figures';
 import { blend, lineOf, sheetOf, TAU } from './kit';
 import { addTube, clamp, ease, layered, noise, type Relief, type Skin } from './relief';
 
@@ -98,7 +98,7 @@ const crabShape = (cy: number): Point[] => [
   { x: CRAB_X - 44, y: cy - 16 },
 ];
 
-const crabBody: Painter = animal({
+const crabBody: Painter = figure({
   width: 220,
   height: 190,
   seed: 503,
@@ -271,7 +271,7 @@ const crabBody: Painter = animal({
 });
 
 /** The big claw: a swollen hand, granular, and two long fingers with a gap between them. */
-const crabClaw: Painter = animal({
+const crabClaw: Painter = figure({
   width: 170,
   height: 90,
   seed: 509,
@@ -382,7 +382,7 @@ const crabClaw: Painter = animal({
 
 // ---------------------------------------------------------------- the hermit crab
 
-const hermitLegs: Painter = animal({
+const hermitLegs: Painter = figure({
   width: 130,
   height: 110,
   seed: 571,
@@ -501,7 +501,7 @@ const hermitLegs: Painter = animal({
 
 // ------------------------------------------------------------------ the young fish
 
-const smallFish: Painter = animal({
+const smallFish: Painter = figure({
   width: 110,
   height: 44,
   seed: 557,
@@ -575,7 +575,7 @@ const smallFish: Painter = animal({
 // ------------------------------------------------------------------- the barnacle
 
 /** One barnacle: a low cone of pale ridged plates, and the shut lid at the top. */
-const barnacle: Painter = animal({
+const barnacle: Painter = figure({
   width: 48,
   height: 48,
   seed: 561,
@@ -650,7 +650,7 @@ const tentacleSkin =
 const crownKeep = (x: number, y: number): number =>
   0.94 - 0.4 * ease(34, 118, Math.hypot(x - 128, y - 128));
 
-const anemoneCrown: Painter = animal({
+const anemoneCrown: Painter = figure({
   width: 256,
   height: 256,
   seed: 4127,
@@ -686,7 +686,7 @@ const anemoneCrown: Painter = animal({
   },
 });
 
-const anemoneDisc: Painter = animal({
+const anemoneDisc: Painter = figure({
   width: 96,
   height: 96,
   seed: 4129,
@@ -728,7 +728,7 @@ const anemoneDisc: Painter = animal({
 });
 
 /** Drawn in: a knob with folds that run into a small pucker at the top. */
-const anemoneShut: Painter = animal({
+const anemoneShut: Painter = figure({
   width: 96,
   height: 96,
   seed: 4128,
@@ -802,7 +802,7 @@ const birdFoot: Painter = {
   },
 };
 
-const toes: Painter = animal({
+const toes: Painter = figure({
   width: 440,
   height: 440,
   seed: 613,
@@ -899,7 +899,7 @@ const toes: Painter = animal({
 });
 
 /** The tip of the beak, coming down out of the splash: its base is lost. */
-const birdBeak: Painter = animal({
+const birdBeak: Painter = figure({
   width: 200,
   height: 70,
   seed: 623,
@@ -930,7 +930,7 @@ const birdBeak: Painter = animal({
 const wetMud: Rgb = [98, 76, 53];
 
 /** The mouth of its burrow: a hole with a low rim of balls of mud pushed out of it. */
-const crabBurrow: Painter = animal({
+const crabBurrow: Painter = figure({
   width: 128,
   height: 128,
   seed: 521,
@@ -992,7 +992,7 @@ function ball(relief: Relief, x: number, y: number, r: number, z: number, seed: 
   );
 }
 
-const crabPellets: Painter = animal({
+const crabPellets: Painter = figure({
   width: 160,
   height: 160,
   seed: 581,

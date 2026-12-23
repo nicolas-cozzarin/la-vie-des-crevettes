@@ -45,6 +45,8 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'anemone.shut',
     'bird.foot',
     'bird.beak',
+    'waste.bottle',
+    'waste.foam',
     // Seen in the journal alone, for now.
     'barnacle',
     'thing.crabPellets',
@@ -87,6 +89,11 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'anemone.crown',
     'anemone.disc',
     'anemone.shut',
+    'waste.bottle',
+    'waste.bag',
+    'waste.rope',
+    'waste.sandal',
+    'waste.foam',
   ],
   channel: [
     'channel.bed',
@@ -100,6 +107,12 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'lagoon.bed',
     'pond.wall',
     'pond.outlet',
+    'waste.bottle',
+    'waste.bag',
+    'waste.foam',
+    'waste.sandal',
+    'waste.sack',
+    'waste.pipe',
   ],
   // The net passes here, over the channel's own bed and rocks.
   shadow: [
@@ -109,8 +122,12 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'channel.crevice',
     'food.algaeFilm',
     'lagoon.bed',
+    'waste.bottle',
+    'waste.bag',
+    'waste.rope',
+    'waste.foam',
   ],
-  openSea: ['channel.bed', 'sea.ledge'],
+  openSea: ['channel.bed', 'sea.ledge', 'waste.bottle', 'waste.bag', 'waste.foam'],
   tank: ['farm.tank.floor', 'farm.tank.wall', 'farm.tank.drain'],
   bag: ['farm.bag'],
   pond: [

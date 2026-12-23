@@ -7,7 +7,7 @@ import {
   type Point,
   type Rgb,
 } from '../../art/paint';
-import { addShape, animal, corners, limb, seam, setTo, spindle, type Colour } from './animals';
+import { addShape, figure, corners, limb, seam, setTo, spindle, type Colour } from './figures';
 import { blend, lineOf, TAU } from './kit';
 import { addTube, clamp, ease, layered, noise, type Skin } from './relief';
 
@@ -185,7 +185,7 @@ function platesOf(): { inner: Plate[]; rim: Plate[] } {
   return { inner, rim };
 }
 
-const turtleShell: Painter = animal({
+const turtleShell: Painter = figure({
   width: 860,
   height: 720,
   seed: 811,
@@ -337,7 +337,7 @@ const flipper = (
   wide: (t: number) => number,
   after?: (ctx: CanvasRenderingContext2D) => void,
 ): Painter =>
-  animal({
+  figure({
     ...how,
     steep: 2,
     brush: 0.8,
@@ -478,7 +478,7 @@ const HEAD_PLATES: readonly (readonly Point[])[] = [
   ],
 ];
 
-const turtleHead: Painter = animal({
+const turtleHead: Painter = figure({
   width: 220,
   height: 180,
   seed: 812,
@@ -568,7 +568,7 @@ const HUNTER_BACK: Rgb = [58, 68, 62];
 const HUNTER_SIDE: Rgb = [194, 201, 184];
 const HUNTER_LINE: Rgb = [28, 32, 30];
 
-const hunterBody: Painter = animal({
+const hunterBody: Painter = figure({
   width: 600,
   height: 170,
   seed: 821,
@@ -716,7 +716,7 @@ const hunterBody: Painter = animal({
   },
 });
 
-const hunterTail: Painter = animal({
+const hunterTail: Painter = figure({
   width: 170,
   height: 170,
   seed: 823,
@@ -767,7 +767,7 @@ const GOBY: Rgb = [198, 187, 156];
 const GOBY_PALE: Rgb = [234, 225, 197];
 const GOBY_DASH: Rgb = [92, 78, 57];
 
-const goby: Painter = animal({
+const goby: Painter = figure({
   width: 130,
   height: 60,
   seed: 831,
@@ -875,7 +875,7 @@ const pistolLimb =
     return 0;
   };
 
-const pistolBody: Painter = animal({
+const pistolBody: Painter = figure({
   width: 100,
   height: 60,
   seed: 841,
@@ -970,7 +970,7 @@ const pistolBody: Painter = animal({
   },
 });
 
-const pistolClaw: Painter = animal({
+const pistolClaw: Painter = figure({
   width: 70,
   height: 44,
   seed: 842,
@@ -1027,7 +1027,7 @@ const STAR_LIGHT: Rgb = [220, 200, 162];
 const STAR_DARK: Rgb = [120, 88, 60];
 const KNOB: Rgb = [164, 94, 56];
 
-const seaStar: Painter = animal({
+const seaStar: Painter = figure({
   width: 260,
   height: 260,
   seed: 851,

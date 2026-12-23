@@ -1,7 +1,7 @@
 import { sampleProfile, type Painter, type Point, type Rgb } from '../../art/paint';
 import { seededRandom } from '../../core/random';
 import { finish, lookOf, paintPass, underpaint, type Pass } from './brush';
-import { LIGHT, maskOf, setColour, sheetOf } from './kit';
+import { LIGHT, maskOf, setColour, shadeOnBed, sheetOf } from './kit';
 import {
   blurField,
   clamp,
@@ -13,10 +13,10 @@ import {
 } from './relief';
 
 /**
- * What the painted animals share. The game turns them every way, so the light
- * on them comes from nearly straight above, and the shade they throw is a
- * picture of its own (`shadow.soft`). Same outlines and joints as the ones the
- * game draws, so that their parts still meet.
+ * What the painted animals and the litter share. The game turns the animals
+ * every way, so the light on them comes from nearly straight above, and the
+ * shade they throw is a picture of its own (`shadow.soft`). Same outlines and
+ * joints as the ones the game draws, so that their parts still meet.
  */
 export type Colour = { r: number; g: number; b: number };
 
@@ -165,7 +165,7 @@ const PASSES: readonly Pass[] = [
   { size: 1.3, length: 5, gap: 1, alpha: 0.6, stray: 0.1, where: 11 },
 ];
 
-export interface Animal {
+export interface Figure {
   width: number;
   height: number;
   seed: number;
@@ -175,9 +175,9 @@ export interface Animal {
    * marks, such as scales and bands, are lost under a brush wider than they are.
    */
   crisp?: number;
-  /** Drawn first, under the animal: thin legs. */
+  /** Drawn first, under it: thin legs. */
   under?: (ctx: CanvasRenderingContext2D) => void;
-  /** Drawn over the strokes, on the animal alone. */
+  /** Drawn over the strokes, on the thing alone. */
   after?: (ctx: CanvasRenderingContext2D, random: () => number) => void;
   /** Drawn last, wherever it is: eyes, feelers. */
   over?: (ctx: CanvasRenderingContext2D, random: () => number) => void;
@@ -191,6 +191,10 @@ export interface Animal {
   /** How long the strokes are. Short on a hard shell, where long ones read as fur or wood. */
   stroke?: number;
   rim?: number;
+  /** The thin shade it throws on the bed, 0 to 1: for what lies there and never turns. */
+  shade?: number;
+  /** Changes the light on it, once worked out: a gleam on wet plastic. */
+  shine?: (relief: Relief, lit: Lit) => void;
   /** How far its edge wanders. */
   wander?: number;
 }
@@ -209,7 +213,7 @@ function showThrough(ctx: CanvasRenderingContext2D, lit: Lit, share: number): vo
   ctx.putImageData(image, 0, 0);
 }
 
-export function animal(how: Animal): Painter {
+export function figure(how: Figure): Painter {
   const { width, height, seed } = how;
   return {
     width,
@@ -226,6 +230,8 @@ export function animal(how: Animal): Painter {
         light: [1.12, 1.07, 0.97],
         shade: [0.86, 0.92, 1],
       });
+      if (how.shade) shadeOnBed(ctx, relief, lit, how.shade, seed);
+      how.shine?.(relief, lit);
       const look = lookOf(relief, lit);
       const [canvas, sheet] = sheetOf(width, height);
       underpaint(sheet, look, 2);

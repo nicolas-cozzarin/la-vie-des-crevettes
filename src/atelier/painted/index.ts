@@ -4,6 +4,7 @@ import { FARM_POND } from './farmPond';
 import { FARM_ROOMS } from './farmRooms';
 import { LAGOON } from './lagoon';
 import { LAGOON_ANIMALS } from './lagoonAnimals';
+import { LITTER } from './litter';
 import { MANGROVE_LANDING } from './mangrove';
 import { MANGROVE_ANIMALS } from './mangroveAnimals';
 import { MANGROVE_EDGES } from './mangroveEdges';
@@ -28,4 +29,5 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...SEA,
   ...FARM_POND,
   ...FARM_ROOMS,
+  ...LITTER,
 };

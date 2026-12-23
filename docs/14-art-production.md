@@ -365,13 +365,13 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 
 | Name | Size | Status |
 |------|------|--------|
-| `waste.bottle` | 640 by 220 | Built. Neck to the right, cap gone |
-| `waste.bag` | 600 by 520 | Built. Handles at the left, one torn |
-| `waste.rope` | 720 by 260 | Built |
-| `waste.sandal` | 560 by 240 | Built. Toe to the right |
-| `waste.foam` | 300 by 260 | Built |
-| `waste.sack` | 760 by 640 | Built. Open end at the left |
-| `waste.pipe` | 720 by 200 | Built. Open end to the right |
+| `waste.bottle` | 640 by 220 | Built. Neck to the right, cap gone. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.bag` | 600 by 520 | Built. Handles at the left, one torn. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.rope` | 720 by 260 | Built. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.sandal` | 560 by 240 | Built. Toe to the right. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.foam` | 300 by 260 | Built. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.sack` | 760 by 640 | Built. Open end at the left. Painted file (T293), `src/atelier/painted/litter.ts` |
+| `waste.pipe` | 720 by 200 | Built. Open end to the right. Painted file (T293), `src/atelier/painted/litter.ts` |
 
 ### Channel, shadow, open sea
 
@@ -518,7 +518,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 
 ## Painted files (D54)
 
-The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea, the farm and the animals are done. The Drift and the litter are still drawn by code.
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea, the farm, the animals and the litter are done. The Drift is still drawn by code.
 
 | Step | Where | What |
 |------|-------|------|
@@ -540,13 +540,14 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `pondBank.ts` | The farm pond's bank and gate as the channel sees them |
 | `farmPond.ts` | The farm's pond from inside: the liner, its bank, the sludge, a wheel, the gate with its boards and screen, and the sand, the mound and the sheet of "Another pond". `alongFolds` turns the brush along folds |
 | `farmRooms.ts` | The hatchery's tank and the inside of the bag |
-| `animals.ts` | What the animals share: light from nearly straight above, a rounded shape (`addShape`), a long body (`spindle`), and how much of a small mark shows through the brush (`crisp`) |
+| `figures.ts` | What the animals and the litter share: light from nearly straight above, a rounded shape (`addShape`), a long body (`spindle`), and how much of a small mark shows through the brush (`crisp`) |
 | `mangroveAnimals.ts` | The fiddler crab, its burrow and its pellets, the hermit crab's legs, the young fish, the barnacle, the anemone, the bird's foot and beak |
 | `lagoonAnimals.ts` | The turtle, the hunting fish, the goby, the pistol shrimp, the sea star |
+| `litter.ts` | The litter: the bottle, the bag, the rope, the sandal, the foam, the sack, the pipe |
 | `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
-`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 38 for the mangrove, 1.4 MB, 37 for the lagoon, 1 MB, 11 of them the mangrove's too, and 11 for the channel, 0.7 MB, two of them the lagoon's too. The place where the net passes shows six of the channel's, and the open sea the channel's bed and one rock of its own. The farm has three for the tank, one for the bag and 11 for the pond, 0.7 MB in all: the tank and the bag are not areas, so `FarmRoomScene` loads theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 40 for the mangrove, 1.5 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own and three pieces of litter. The farm has three for the tank, one for the bag and 11 for the pond, 0.7 MB in all: the tank and the bag are not areas, so `FarmRoomScene` loads theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
 
 The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 
@@ -559,6 +560,7 @@ The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded
 - Clear plastic only shows where it turns: thin hard gleams on its folds, and small flat faces between them. Soft shading alone reads as cloth.
 - An animal turns every way, so its light falls from nearly straight above, and it has no shade of its own: `shadow.soft` lies under it.
 - Marks smaller than the brush, such as a turtle's scales, a pistol shrimp's bands or a sea star's knobs, are lost under the strokes. Let what is under the strokes show through (`crisp`). On a hard shell, short strokes: long ones read as fur, and strokes in rings read as cut wood.
+- Thin plastic film reads as leather when its creases close into cells, and as a bag when they are long and gather toward the handles. A pipe or a bottle needs short strokes and few scuffs: long streaks along it read as wood.
 - Where an edge strip ends inside a place, a rock hides the end and the strip thins out behind it (`fades` in `WallDef`).
 - The seagrass is painted on the lines of the drawn clumps (`bladesOf` in `painters/lagoon.ts`), so that the fuzz, which is a food and a picture of its own, lies on its blades.
 - Little shade of its own on a thing the journal has an entry for. The pale rim of what the shrimp notices shows through a wide soft shade, and reads as fog.

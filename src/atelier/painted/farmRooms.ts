@@ -331,7 +331,7 @@ const FILM_PASSES: readonly Pass[] = [
  * Wet plastic shines where it faces the lamp: a hard small gleam on each fold
  * that turns that way, and a soft one round it.
  */
-function gleams(relief: Relief, lit: Lit, strength: number): void {
+export function gleams(relief: Relief, lit: Lit, strength: number, tone: Rgb = GLEAM): void {
   const { w, h } = relief;
   const z = blurField(relief.z, w, h, 2);
   for (let y = 1; y < h - 1; y++) {
@@ -343,9 +343,9 @@ function gleams(relief: Relief, lit: Lit, strength: number): void {
       const off = Math.hypot(gx - 0.35, gy - 0.45);
       const shine = Math.exp(-off * off * 26) * 0.75 + Math.exp(-off * off * 4) * 0.2;
       const share = shine * strength * (1 - (lit.shadow[i] as number) * 0.8);
-      lit.r[i] = (lit.r[i] as number) + (GLEAM[0] / 255 - (lit.r[i] as number)) * share;
-      lit.g[i] = (lit.g[i] as number) + (GLEAM[1] / 255 - (lit.g[i] as number)) * share;
-      lit.b[i] = (lit.b[i] as number) + (GLEAM[2] / 255 - (lit.b[i] as number)) * share;
+      lit.r[i] = (lit.r[i] as number) + (tone[0] / 255 - (lit.r[i] as number)) * share;
+      lit.g[i] = (lit.g[i] as number) + (tone[1] / 255 - (lit.g[i] as number)) * share;
+      lit.b[i] = (lit.b[i] as number) + (tone[2] / 255 - (lit.b[i] as number)) * share;
     }
   }
 }

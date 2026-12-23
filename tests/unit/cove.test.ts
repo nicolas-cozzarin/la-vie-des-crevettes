@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Plunge } from '../../src/core/coast/plunge';
 import { SandCrab } from '../../src/core/coast/sandCrab';
-import { Sleeper } from '../../src/core/coast/sleeper';
+import { outFrom, Sleeper } from '../../src/core/coast/sleeper';
 import { surfAt, surfShare } from '../../src/core/coast/surf';
 import { seededRandom } from '../../src/core/random';
 import { PLUNGE, SAND_CRAB, SURF } from '../../src/data/tuning';
@@ -97,5 +97,24 @@ describe('the turtle and its hollow (T225)', () => {
     expect(turtle.here).toBe(true);
     turtle.step(false, false);
     expect(turtle.here).toBe(false);
+  });
+
+  it('has nobody under it, whatever way they came', () => {
+    const body = { x: 100, y: 200, heading: 0.7, long: 300, wide: 240 };
+    for (const [dx, dy] of [
+      [0, 0],
+      [1, 0],
+      [0, -40],
+      [200, 90],
+      [-150, 150],
+    ] as const) {
+      const to = outFrom(body, { x: 100 + dx, y: 200 + dy }, 30);
+      expect(to).not.toBeNull();
+      if (to)
+        expect(
+          outFrom(body, { x: to.x + (to.x - 100) * 0.001, y: to.y + (to.y - 200) * 0.001 }, 30),
+        ).toBeNull();
+    }
+    expect(outFrom(body, { x: 500, y: 200 }, 30)).toBeNull();
   });
 });

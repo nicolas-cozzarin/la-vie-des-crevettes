@@ -4,7 +4,7 @@ import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
 import { Plunge } from '../core/coast/plunge';
 import { SandCrab } from '../core/coast/sandCrab';
-import { Sleeper } from '../core/coast/sleeper';
+import { outFrom, Sleeper } from '../core/coast/sleeper';
 import { surfAt, surfShare, type SurfNow } from '../core/coast/surf';
 import type { Obstacle, Point } from '../core/movement/collision';
 import type { Current } from '../core/movement/currents';
@@ -252,7 +252,6 @@ class TurtleAsleep {
   /** Returns where the player must be moved to, out from under it. */
   update(dt: number, { player, dark, view }: CoastAround): Point | null {
     this.time += dt;
-    const { x, y } = this.at;
     this.rule.step(dark, seen(this.at, this.width / 2, view));
     this.image.setVisible(this.rule.here);
     if (!this.rule.here) return null;
@@ -262,14 +261,8 @@ class TurtleAsleep {
     const frame = this.image.frame;
     this.image.setDisplaySize(width, (width * frame.height) / frame.width);
     const { long, wide } = TURTLE_ASLEEP.body;
-    const [cos, sin] = [Math.cos(this.at.heading), Math.sin(this.at.heading)];
-    const [dx, dy] = [player.x - x, player.y - y];
-    const along = (dx * cos + dy * sin) / (long * this.bl + player.radiusPx);
-    const aside = (dy * cos - dx * sin) / (wide * this.bl + player.radiusPx);
-    const within = Math.hypot(along, aside);
-    if (within >= 1) return null;
-    const out = 1 / Math.max(within, 0.05);
-    return { x: x + dx * out, y: y + dy * out };
+    const body = { ...this.at, long: long * this.bl, wide: wide * this.bl };
+    return outFrom(body, player, player.radiusPx);
   }
 }
 

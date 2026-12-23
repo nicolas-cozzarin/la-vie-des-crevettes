@@ -631,8 +631,7 @@ function whorls(ctx: CanvasRenderingContext2D, random: () => number): void {
   ctx.restore();
 }
 
-/** Every painted picture, by the name the game asks for. */
-export const PAINTED: Readonly<Record<string, Painter>> = {
+export const MANGROVE_LANDING: Readonly<Record<string, Painter>> = {
   'mangrove.mud': bed(101, 1024, mudBed, BED_LIGHT, BED_PASSES, (ctx, random) => {
     crumbs(ctx, random, 1024, 420, [PEAT, BARK_DARK, [112, 82, 48], [94, 70, 44]], [1.2, 8]);
     crumbs(ctx, random, 1024, 150, [[158, 144, 118]], [0.8, 2.6]);
@@ -659,8 +658,8 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   'mangrove.root.d': shrunk(root(167, [1.4], 7), 512),
   'mangrove.root.e': shrunk(root(179, [-1.75], 8), 512),
   'mangrove.root.f': shrunk(root(193, [0.25], 7), 512),
-  'mangrove.tangle.a': tangle(191, 7, 11),
-  'mangrove.tangle.b': tangle(197, 7, 10),
+  'mangrove.tangle.a': shrunk(tangle(191, 7, 11), 760),
+  'mangrove.tangle.b': shrunk(tangle(197, 7, 10), 760),
   'mangrove.litter.a': small(160, 160, 331, leafScrap),
   'mangrove.litter.b': small(160, 160, 337, twig),
   'mangrove.litter.c': small(160, 160, 347, barkFlake),

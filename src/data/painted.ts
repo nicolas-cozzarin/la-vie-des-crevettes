@@ -1,26 +1,50 @@
+import type { AreaId } from '../core/world/kinds';
+
 /**
  * Pictures painted ahead of time and kept as files in `public/assets/images/`,
- * by the name the game asks for (doc 14, "Painted files"). A trial on one
- * scene, the landing roots of the mangrove: they are loaded only when the
- * page's address says `&painted`, until the author has judged them. A file
- * that does not come is painted by code, as every other picture is.
+ * by the name the game asks for (doc 14, "Painted files"; D54). Each place
+ * lists its own: a place is painted whole, shown to the author, and added
+ * here. In a place that lists nothing, every picture is drawn by code, and so
+ * is one whose file does not come.
  */
+export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
+  mangrove: [
+    'mangrove.mud',
+    'mangrove.sandmud',
+    'mangrove.bank',
+    'mangrove.wall',
+    'mangrove.clump',
+    'mangrove.root.a',
+    'mangrove.root.b',
+    'mangrove.root.c',
+    'mangrove.root.d',
+    'mangrove.root.e',
+    'mangrove.root.f',
+    'mangrove.tangle.a',
+    'mangrove.tangle.b',
+    'mangrove.hollow',
+    'mangrove.leaf.floating.a',
+    'mangrove.leaf.floating.b',
+    'mangrove.litter.a',
+    'mangrove.litter.b',
+    'mangrove.litter.c',
+    'food.algaeFilm',
+    'food.mangroveLeaf',
+    'food.sandFilm',
+    'snail.shell',
+    'thing.seedPod.lying',
+    'thing.seedPod.standing',
+    'thing.sunkenBranch',
+  ],
+};
+
+/** The painted pictures of one place. None, if it is not painted yet. */
+export const paintedIn = (place: string): readonly string[] =>
+  (PAINTED_IN as Readonly<Record<string, readonly string[] | undefined>>)[place] ?? [];
+
+/** Every painted picture, once each. */
 export const PAINTED_FILES: readonly string[] = [
-  'mangrove.mud',
-  'mangrove.sandmud',
-  'mangrove.root.a',
-  'mangrove.root.b',
-  'mangrove.root.c',
-  'mangrove.root.d',
-  'mangrove.root.e',
-  'mangrove.root.f',
-  'mangrove.tangle.a',
-  'mangrove.tangle.b',
-  'mangrove.litter.a',
-  'mangrove.litter.b',
-  'mangrove.litter.c',
-  'food.algaeFilm',
-  'snail.shell',
+  ...new Set(Object.values(PAINTED_IN).flatMap((names) => [...(names ?? [])])),
 ];
 
 export const paintedFile = (name: string): string => `assets/images/${name}.webp`;

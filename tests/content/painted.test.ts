@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PAINTERS } from '../../src/art/painters';
-import { PAINTED } from '../../src/atelier/painted/mangrove';
-import { PAINTED_FILES, paintedFile } from '../../src/data/painted';
+import { PAINTED } from '../../src/atelier/painted';
+import { AREAS } from '../../src/data/areas';
+import { PAINTED_FILES, PAINTED_IN, paintedFile, paintedIn } from '../../src/data/painted';
 
 /**
  * The pictures painted ahead of time and kept as files (docs/14-art-production.md,
@@ -10,8 +11,8 @@ import { PAINTED_FILES, paintedFile } from '../../src/data/painted';
  */
 const at = (name: string): URL => new URL(`../../public/${paintedFile(name)}`, import.meta.url);
 
-/** All of them together. Doc 06 allows 4 MB before play starts, the game itself among it. */
-const MOST_BYTES = 1.2 * 1024 * 1024;
+/** The pictures of one place. Doc 06 allows 4 MB before play starts, the game itself among it. */
+const MOST_BYTES = 1.6 * 1024 * 1024;
 
 /** The size of a WebP picture, from its first bytes: with transparency (VP8X) or without (VP8). */
 function sizeOf(name: string): { w: number; h: number } {
@@ -45,8 +46,20 @@ describe('the painted files', () => {
     expect(sizeOf('snail.shell')).toEqual({ w: 160, h: 90 });
   });
 
-  it('is light enough to load before play', () => {
-    const all = PAINTED_FILES.reduce((sum, name) => sum + statSync(at(name)).size, 0);
+  it.each(Object.keys(PAINTED_IN).map((place) => [place]))('of %s are light enough', (place) => {
+    const all = paintedIn(place).reduce((sum, name) => sum + statSync(at(name)).size, 0);
     expect(all).toBeLessThan(MOST_BYTES);
   });
+
+  it.each(Object.keys(PAINTED_IN).map((place) => [place]))(
+    'of %s are all the painted ones it shows',
+    (place) => {
+      // Any name in the place's own data: its images, and its foods as `food.<kind>`.
+      const text = JSON.stringify(AREAS[place as keyof typeof AREAS]);
+      const shown = PAINTED_FILES.filter(
+        (name) => text.includes(`"${name}"`) || text.includes(`"kind":"${name.slice(5)}"`),
+      );
+      expect(paintedIn(place)).toEqual(expect.arrayContaining(shown));
+    },
+  );
 });

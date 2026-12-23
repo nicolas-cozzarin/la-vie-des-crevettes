@@ -113,8 +113,9 @@ import { PondNights } from '../core/farm/pondNights';
 import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
 import { i18n, t } from '../i18n';
-import { debugRequested, exploreTime, paintedRequested } from '../platform/address';
-import { PAINTED_FILES, paintedFile } from '../data/painted';
+import { debugRequested, drawnRequested, exploreTime } from '../platform/address';
+import { paintedFile, paintedIn } from '../data/painted';
+import { loadPainted } from '../art/paintedFiles';
 import { onPageLeave } from '../platform/pageLeave';
 import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
 import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
@@ -434,10 +435,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   }
 
   preload(): void {
-    if (this.areaId !== 'mangrove' || !paintedRequested()) return;
-    for (const name of PAINTED_FILES) {
-      if (!this.textures.exists(name)) this.load.image(name, paintedFile(name));
-    }
+    loadPainted(this, drawnRequested() ? [] : paintedIn(this.areaId), paintedFile);
   }
 
   create(): void {

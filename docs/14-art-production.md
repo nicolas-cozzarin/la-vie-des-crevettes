@@ -516,9 +516,9 @@ How the numbers in an area file become pictures on the screen. The reference is 
 | Night | `#1B2350` with MULTIPLY at 86%, over the murk too. No caustics. Where the place sees the sky, `light.moon` in the dapple's two layers over that, with the SCREEN blend at 35% of `sky` as the night deepens, shivering (T139). Then glowing plankton: `fx.glow` points 0.1 to 0.22 BL wide with the SCREEN blend at 22%, two for each square BL in the bright shallows and a third as many elsewhere. Within 1.5 BL of the wake of anything moving, up to full strength and 2.6 times wider |
 | Over everything | `fx.vignette` stretched to the screen, then `fx.grain` at 7% |
 
-## Painted files (D54, a trial)
+## Painted files (D54)
 
-The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The landing roots of the mangrove are painted this way, as a trial.
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove is done. The other places are still drawn by code.
 
 | Step | Where | What |
 |------|-------|------|
@@ -527,9 +527,20 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | 3. Paint | `src/atelier/painted/brush.ts` | Thousands of strokes, broad ones first and fine ones last. Each has one colour, follows the surface and shows its bristles. Then the pores, a darker rim, an edge that wanders, the paper's grain |
 | 4. Keep | `npm run paint`, or `npm run paint -- mangrove.mud` | `tools/paint/paint.mjs` paints them in a browser and saves `public/assets/images/<name>.webp`. The same picture comes out every time |
 
-The pictures are in `src/atelier/painted/mangrove.ts`, and the list the game loads is `PAINTED_FILES` in `src/data/painted.ts`: `mangrove.mud`, `mangrove.sandmud`, the six roots, the two tangles, the three kinds of litter, `food.algaeFilm` and `snail.shell`. Fifteen files, 0.85 MB. The painters of the same names stay in place: they are what players see, and what stands in if a file does not come.
+| Where in `src/atelier/painted/` | What |
+|---|---|
+| `kit.ts` | What the places share: the colours of mud, bark and algae, bent and sunk roots, beds that repeat, strips that repeat sideways, small things on their own |
+| `mangrove.ts` | The mud, the sand, the roots, the tangles, the litter, the algae film, the snail |
+| `mangroveEdges.ts` | The wall of roots, the bank, the clumps at the creek's mouth, the hollow |
+| `mangroveThings.ts` | The green leaves on the surface, the fallen ones, the golden film, the seedlings, the sunken branch |
+| `index.ts` | All of them by name, for `npm run paint` |
 
-- See it in the game: `?explore=mangrove&at=1196,1766&painted`. In the atelier: `atelier.html?show=scenes&painted`.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 26 for the mangrove, 1.4 MB. `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+
+- See it in the game: `?explore=mangrove`, and `&drawn` for the same place drawn by code. In the atelier: `atelier.html?show=scenes&painted`.
+- To paint another place: paint all it shows, look at it in the game, show the author, and add its names to `PAINTED_IN`.
+- Paint a large picture larger than it is kept (`shrunk`), and keep it close to the size the game shows it at: 1.13 pixels for each pixel of the place.
+- Little shade of its own on a thing the journal has an entry for. The pale rim of what the shrimp notices shows through a wide soft shade, and reads as fog.
 - A painted picture keeps the name, the direction, the shape and the solid part of the one it stands for (`fit.ts`). Its size may differ, except `snail.shell`, on which the hermit crab's joint is measured.
 - Colours come from the same palette, a little greyer. No shadow is painted in, but for the thin shade that roots throw on the mud beneath them.
 - Measured on 2026-12-23 on a machine with no graphics card, from opening the address to playing: 2.1 to 2.4 s before and 1.2 to 1.3 s after on a computer; 6.6 to 7.2 s before and 5.3 to 5.4 s after as a phone on a 9 Mbit/s line with a processor four times slower. The files take longer to come and nothing is left to draw. The frame rate is the same.
@@ -538,7 +549,7 @@ The pictures are in `src/atelier/painted/mangrove.ts`, and the list the game loa
 
 1. Paint the picture at the size in the manifest, facing right, with the same origin.
 2. Save it as `public/assets/images/<name>.webp`, or `.png` if it needs a clean transparent edge.
-3. Add the name to `PAINTED_FILES` in `src/data/painted.ts`.
+3. Add the name to each place that shows it in `PAINTED_IN`, in `src/data/painted.ts`.
 4. If someone else made it, add a row to `CREDITS.md` in the same commit. The content test fails without it.
 5. Leave the painter in place. It is the fallback, and the atelier still shows it.
 

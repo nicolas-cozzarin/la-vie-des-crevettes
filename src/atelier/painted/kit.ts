@@ -167,8 +167,8 @@ export function shadeOnBed(
   lit: Lit,
   strength: number,
   seed: number,
-  /** How far from the middle the shade is gone, as a share of half the picture. */
-  gone = 0.99,
+  /** How far from the middle the shade is gone, as a share of half the picture, or how much is left at a pixel. */
+  gone: number | ((x: number, y: number) => number) = 0.99,
 ): void {
   const { w, h } = relief;
   const image = ctx.createImageData(w, h);
@@ -183,7 +183,7 @@ export function shadeOnBed(
         clamp((cast[i] as number) * 0.8 + (close[i] as number) * 0.55) *
         strength *
         uneven *
-        (1 - ease(gone * 0.7, gone, rim));
+        (typeof gone === 'number' ? 1 - ease(gone * 0.7, gone, rim) : gone(x, y));
       image.data[i * 4] = 30;
       image.data[i * 4 + 1] = 23;
       image.data[i * 4 + 2] = 20;
@@ -212,12 +212,14 @@ export function layDown(
   passes: readonly Pass[],
   seed: number,
   keep?: (x: number, y: number) => number,
+  /** Bark has pores. Mud and leaves have none. */
+  porous = true,
 ): void {
   const [canvas, sheet] = sheetOf(relief.w, relief.h);
   const look = lookOf(relief, lit);
   underpaint(sheet, look, 5);
   for (const pass of passes) paintPass(sheet, random, look, pass);
-  pores(sheet, random, look, lit, LENTICEL);
+  if (porous) pores(sheet, random, look, lit, LENTICEL);
   finish(sheet, look, { grain: 0.13, rim: 0.3, wander: 1, seed, keep });
   ctx.drawImage(canvas, 0, 0);
 }
@@ -226,17 +228,19 @@ export function layDown(
 export function algae(
   ctx: CanvasRenderingContext2D,
   random: () => number,
-  size: number,
+  /** The sheet's size: one number for a square. */
+  size: number | { w: number; h: number },
   /** How thick the film is at a point, 0 to 1. */
   thick: (x: number, y: number) => number,
   seed: number,
   scale: number,
   strength: number,
 ): void {
+  const { w, h } = typeof size === 'number' ? { w: size, h: size } : size;
   const step = 3.1 * scale;
   const spots: [number, number, number][] = [];
-  for (let y = 4; y < size - 4; y += step) {
-    for (let x = 4; x < size - 4; x += step) {
+  for (let y = 4; y < h - 4; y += step) {
+    for (let x = 4; x < w - 4; x += step) {
       const px = x + (random() - 0.5) * step * 1.6;
       const py = y + (random() - 0.5) * step * 1.6;
       const film = thick(px, py);
@@ -405,6 +409,33 @@ export function crumbs(
   tones: readonly Rgb[],
   length: readonly [number, number],
 ): void {
+  scatter(ctx, random, count, tones, length, (reach, draw) =>
+    wrapped(size, random() * size, random() * size, reach, draw),
+  );
+}
+
+/** The same in one part of a picture that does not repeat. */
+export function crumbsIn(
+  ctx: CanvasRenderingContext2D,
+  random: () => number,
+  zone: { x: number; y: number; w: number; h: number },
+  count: number,
+  tones: readonly Rgb[],
+  length: readonly [number, number],
+): void {
+  scatter(ctx, random, count, tones, length, (_reach, draw) =>
+    draw(zone.x + random() * zone.w, zone.y + random() * zone.h),
+  );
+}
+
+function scatter(
+  ctx: CanvasRenderingContext2D,
+  random: () => number,
+  count: number,
+  tones: readonly Rgb[],
+  length: readonly [number, number],
+  place: (reach: number, draw: (x: number, y: number) => void) => void,
+): void {
   for (let index = 0; index < count; index++) {
     const tone = tones[Math.floor(random() * tones.length)] as Rgb;
     const long = length[0] + random() * random() * (length[1] - length[0]);
@@ -416,7 +447,7 @@ export function crumbs(
       return { x: Math.cos(turn) * long * far, y: Math.sin(turn) * wide * far };
     });
     const alpha = 0.45 + random() * 0.4;
-    wrapped(size, random() * size, random() * size, long * 2, (x, y) => {
+    place(long * 2, (x, y) => {
       for (const [ox, oy, colour, strength] of [
         [long * 0.18 + 0.6, long * 0.24 + 0.8, [30, 22, 16] as Rgb, 0.4],
         [0, 0, tone, alpha],
@@ -500,16 +531,95 @@ export function maskOf(
   return Float32Array.from({ length: w * h }, (_, i) => (data[i * 4 + 3] as number) / 255);
 }
 
-/** A square picture painted at its own size and kept smaller. */
-export function shrunk(painter: Painter, size: number): Painter {
+/** A picture painted at its own size and kept smaller, `width` pixels wide. */
+export function shrunk(painter: Painter, width: number): Painter {
+  const height = Math.round((painter.height * width) / painter.width);
   return {
-    width: size,
-    height: size,
+    width,
+    height,
     paint(ctx) {
       const [canvas, sheet] = sheetOf(painter.width, painter.height);
       painter.paint(sheet, painter.width, painter.height);
       ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(canvas, 0, 0, size, size);
+      ctx.drawImage(canvas, 0, 0, width, height);
     },
   };
+}
+
+/** Take the light away from what is lit, as deep under a tree. `left` is how much stays at a pixel. */
+export function dim(lit: Lit, w: number, left: (x: number, y: number) => number): void {
+  for (let i = 0; i < lit.r.length; i++) {
+    const share = left(i % w, Math.floor(i / w));
+    // The red goes first under water.
+    lit.r[i] = (lit.r[i] as number) * share;
+    lit.g[i] = (lit.g[i] as number) * (share + (1 - share) * 0.04);
+    lit.b[i] = (lit.b[i] as number) * (share + (1 - share) * 0.07);
+  }
+}
+
+/** How much of itself a strip is painted with on either side, so that its ends meet. */
+const SIDE = 128;
+/** Over how many pixels the two ends are mixed. */
+const MIX = 72;
+
+/**
+ * A strip that repeats sideways. `draw` paints it on a wider sheet, where
+ * whatever crosses one end must be there at the other: `again` calls back for
+ * each place a thing stands in. The strokes of the two ends differ, so they are
+ * mixed over a few pixels.
+ */
+export function strip(
+  width: number,
+  height: number,
+  draw: (
+    sheet: CanvasRenderingContext2D,
+    w: number,
+    again: (put: (shift: number) => void) => void,
+  ) => void,
+): Painter {
+  return {
+    width,
+    height,
+    paint(ctx) {
+      const wide = width + SIDE * 2;
+      const [, sheet] = sheetOf(wide, height);
+      draw(sheet, wide, (put) => {
+        for (const shift of [-width, 0, width]) put(SIDE + shift);
+      });
+      const from = sheet.getImageData(0, 0, wide, height).data;
+      const image = ctx.createImageData(width, height);
+      for (let y = 0; y < height; y++) {
+        for (let x = 0; x < width; x++) {
+          const here = (y * wide + x + SIDE) * 4;
+          const there = here + width * 4;
+          const other = x < MIX ? 1 - ease(0, MIX, x) : 0;
+          const a = from[here + 3] as number;
+          const b = other > 0 ? (from[there + 3] as number) : 0;
+          const alpha = a * (1 - other) + b * other;
+          const o = (y * width + x) * 4;
+          for (let c = 0; c < 3; c++) {
+            const one = (from[here + c] as number) * a * (1 - other);
+            const two = other > 0 ? (from[there + c] as number) * b * other : 0;
+            image.data[o + c] = alpha > 0 ? (one + two) / alpha : 0;
+          }
+          image.data[o + 3] = alpha;
+        }
+      }
+      ctx.putImageData(image, 0, 0);
+    },
+  };
+}
+
+/** Lay a tube at a distance from where its points say. */
+export function addTubeAt(
+  relief: Relief,
+  points: readonly TubePoint[],
+  dx: number,
+  skin: Skin,
+): void {
+  addTube(
+    relief,
+    points.map((point) => ({ ...point, x: point.x + dx })),
+    skin,
+  );
 }

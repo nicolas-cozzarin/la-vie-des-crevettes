@@ -37,10 +37,10 @@ export function debugRequested(): boolean {
   return new URLSearchParams(window.location.search).has('debug');
 }
 
-/** `&painted`: the pictures kept as files in place of the ones drawn by code (D54). A trial. */
-export function paintedRequested(): boolean {
+/** `&drawn`: every picture drawn by code, none from its painted file (D54), to compare the two. */
+export function drawnRequested(): boolean {
   if (typeof window === 'undefined') return false;
-  return new URLSearchParams(window.location.search).has('painted');
+  return new URLSearchParams(window.location.search).has('drawn');
 }
 
 /** `&time=dusk`: in explore mode, the time of day a place with a day cycle opens at. */

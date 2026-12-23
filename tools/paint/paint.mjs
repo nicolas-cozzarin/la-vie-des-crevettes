@@ -39,7 +39,7 @@ try {
   const all = await first.evaluate(async (from) => {
     const { PAINTED } = await import(/* @vite-ignore */ from);
     return Object.keys(PAINTED);
-  }, `${base}src/atelier/painted/mangrove.ts`);
+  }, `${base}src/atelier/painted/index.ts`);
   const asked = process.argv.slice(2);
   const unknown = asked.filter((name) => !all.includes(name));
   if (unknown.length > 0) throw new Error(`No painted picture called ${unknown.join(', ')}`);
@@ -56,7 +56,7 @@ try {
           paint(canvas.getContext('2d'), width, height);
           return canvas.toDataURL('image/webp', quality);
         },
-        [`${base}src/atelier/painted/mangrove.ts`, name, QUALITY],
+        [`${base}src/atelier/painted/index.ts`, name, QUALITY],
       );
       const bytes = Buffer.from(picture.split(',')[1], 'base64');
       writeFileSync(join(out, `${name}.webp`), bytes);

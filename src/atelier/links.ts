@@ -4,7 +4,7 @@ import { lagoon } from '../data/areas/lagoon';
 import en from '../locales/en.json';
 import fr from '../locales/fr.json';
 import { renderScene } from './scene';
-import { drawStillShrimp, type StillShrimp } from './stillShrimp';
+import { drawStillShrimp, type StillShrimp } from '../art/stillShrimp';
 
 /**
  * The two pictures that stand for the game outside it: the one shown beside a

@@ -35,7 +35,10 @@ interface Loop {
   grooming?: boolean;
 }
 
-const LOOPS: Readonly<Record<Doing, Loop>> = {
+/** What has pictures of its own. One dug into the sand (D51) lies still under it. */
+type Drawn = Exclude<Doing, 'dig'>;
+
+const LOOPS: Readonly<Record<Drawn, Loop>> = {
   rest: { count: 10, seconds: 2.5, mode: 'rest' },
   // One whole step of every leg: 0.4 BL of the bed.
   walk: { count: 8, seconds: 0.8, mode: 'walk', speed: 0.5 },
@@ -44,7 +47,7 @@ const LOOPS: Readonly<Record<Doing, Loop>> = {
   swim: { count: 6, seconds: 5 / 8.5, mode: 'swim', speed: 1.2 },
   flip: { count: 2, seconds: 0.24, mode: 'dart', speed: 6 },
 };
-const DOINGS = Object.keys(LOOPS) as Doing[];
+const DOINGS = Object.keys(LOOPS) as Drawn[];
 
 export class ShrimpFrames {
   /** The point of a picture the body is placed by, as an image's origin. */
@@ -74,7 +77,8 @@ export class ShrimpFrames {
   }
 
   /** The picture of a loop at a moment, in seconds of that loop. */
-  frame(doing: Doing, seconds: number): string {
+  frame(what: Doing, seconds: number): string {
+    const doing = what === 'dig' ? 'rest' : what;
     const { count, seconds: length } = LOOPS[doing];
     const through = seconds / length;
     return `${doing}.${Math.floor((through - Math.floor(through)) * count) % count}`;
@@ -99,7 +103,7 @@ export class ShrimpFrames {
   }
 
   /** Each picture's place in the texture, row by row. */
-  private each(call: (doing: Doing, index: number, x: number, y: number) => void): void {
+  private each(call: (doing: Drawn, index: number, x: number, y: number) => void): void {
     let at = 0;
     for (const doing of DOINGS) {
       for (let index = 0; index < LOOPS[doing].count; index++) {

@@ -2,5 +2,20 @@
   "fact.feel": "the fact is to be corrected",
   "fact.withThem": "the fact is to be corrected",
   "fact.howMany": "the fact is to be corrected",
-  "fact.wildVirus": "the fact is to be corrected"
+  "fact.wildVirus": "the fact is to be corrected",
+  "narr.p.start": "waits for the author's yes",
+  "narr.p.fewer": "waits for the author's yes",
+  "narr.p.still": "waits for the author's yes",
+  "narr.p.sand": "waits for the author's yes",
+  "narr.p.dug": "waits for the author's yes",
+  "narr.p.sheets": "waits for the author's yes",
+  "narr.p.under": "waits for the author's yes",
+  "narr.p.air": "waits for the author's yes",
+  "narr.p.ate": "waits for the author's yes",
+  "narr.p.last": "waits for the author's yes",
+  "narr.p.gate": "waits for the author's yes",
+  "fact.fewerOthers": "waits for the author's yes",
+  "fact.earthFloor": "waits for the author's yes",
+  "fact.hangingSheets": "waits for the author's yes",
+  "fact.moreAir": "waits for the author's yes"
 }

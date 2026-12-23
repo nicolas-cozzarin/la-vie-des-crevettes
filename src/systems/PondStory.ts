@@ -7,6 +7,11 @@ import type { FarmPond } from './FarmPond';
 export interface PondNow {
   /** The shrimp lies still on the liner. */
   still: boolean;
+  /** It is dug into the sand, or tucked in under a sheet, or on its way there; and eats (D51). */
+  dug: boolean;
+  tucked: boolean;
+  sheltering: boolean;
+  eating: boolean;
   /** The water has thinned, and here a wheel churns it. */
   thin: boolean;
   airy: boolean;
@@ -26,14 +31,14 @@ export interface PondNow {
 export class PondStory {
   /** The aims asked so far: tried later, one still brings its card. */
   private readonly asked = new Set<AimId>();
-  private readonly told = new Set<string>();
+  protected readonly told = new Set<string>();
   private bumps = 0;
   /** Seconds since the shell became too small, or null. */
   private tight: number | null = null;
 
   constructor(
-    private readonly guide: FarmGuide,
-    private readonly nights: PondNights,
+    protected readonly guide: FarmGuide,
+    protected readonly nights: PondNights,
     private readonly farm: FarmPond,
     /** The shell has become too small. */
     private readonly signal: () => void,
@@ -58,7 +63,7 @@ export class PondStory {
   }
 
   /** Seconds between two strangers sent into the shrimp now, or null for none sent. */
-  bother(now: { still: boolean; soft: boolean }): number | null {
+  bother(now: { still: boolean; soft: boolean; sheltering: boolean }): number | null {
     if (this.aim === 'rest' && now.still) return FARM.pond.rest.every;
     return now.soft ? FARM.pond.softEvery : null;
   }
@@ -126,7 +131,7 @@ export class PondStory {
     this.tell('lastMinutes');
   }
 
-  private bring(what: PondBeat, now: PondNow): void {
+  protected bring(what: PondBeat, now: PondNow): void {
     switch (what) {
       case 'hide':
         this.ask('hide', 'pond');
@@ -151,16 +156,19 @@ export class PondStory {
         this.ask('molt', 'narr.c1.tight');
         this.signal();
         return;
+      default:
+        // The rest is brought in "Another pond" (`ChangedPondStory`).
+        return;
     }
   }
 
-  private ask(aim: AimId, line: string): void {
+  protected ask(aim: AimId, line?: string): void {
     this.asked.add(aim);
     this.guide.ask(aim, line);
   }
 
   /** Something tried: in time it ends the aim, with its line; later it still brings its card. */
-  private tried(aim: AimId, line: string, card: string): void {
+  protected tried(aim: AimId, line: string, card: string): void {
     if (this.guide.finish(aim)) this.guide.say(line);
     else if (!this.asked.has(aim)) return;
     this.tell(card);

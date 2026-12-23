@@ -6,7 +6,7 @@ import { mirrorArea } from '../data/areas/mirror';
 import type { AreaDef, CoverDef, WallDef } from '../data/areas/types';
 import { WORLD } from '../data/tuning';
 import { paintImage } from '../art/paintImage';
-import { drawStillShrimp, type StillShrimp } from './stillShrimp';
+import { drawStillShrimp, type StillShrimp } from '../art/stillShrimp';
 
 /**
  * Draws a view of an area from its data, the way the game will: bed, things

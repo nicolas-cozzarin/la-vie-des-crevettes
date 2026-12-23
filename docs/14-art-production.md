@@ -468,7 +468,7 @@ A page that shows the art without starting the game. It is how the author looks 
 
 The scenes are pictures of how an area should look. They are not the game: nothing moves. But `src/atelier/scene.ts` draws an area from its data by the rules of the next section, and the game's area loader must follow the same rules, so that the game looks like the scenes.
 
-`src/atelier/stillShrimp.ts` draws a shrimp at rest from a `RigExpression` and a `RigLook`. It copies the attachment numbers of `ShrimpRig`. If one changes, change the other.
+`src/art/stillShrimp.ts` draws a shrimp at rest from a `RigExpression` and a `RigLook`. It copies the attachment numbers of `ShrimpRig`. If one changes, change the other.
 
 ### Links and tabs
 

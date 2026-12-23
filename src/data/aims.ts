@@ -39,6 +39,8 @@ export const AIM_PROMPTS: Readonly<Partial<Record<StoryAimId, string>>> = {
 export const AIM_LEADS: Readonly<Partial<Record<StoryAimId, AimLead>>> = {
   fill: 'food',
   deeper: { trigger: 'bird.first' },
+  shadow: 'cover',
+  fish: 'cover',
   greet: 'shrimp',
   shell: 'cover',
   salt: 'wayOut',

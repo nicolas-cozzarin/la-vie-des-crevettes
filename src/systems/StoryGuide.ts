@@ -6,13 +6,13 @@ import {
   type StoryAimId,
   type StoryMoment,
 } from '../core/progress/storyAims';
-import { SenseAsk } from '../core/progress/senseAsk';
+import { WayHint } from '../core/progress/wayHint';
 import type { ScentSource } from '../core/scent/ribbons';
 import { nearestCover, type CoverSpot } from '../core/world/cover';
 import { closestIn } from '../core/world/zones';
 import { AIM_LEADS } from '../data/aims';
 import type { AreaDef } from '../data/areas/types';
-import { AIM, AIM_SENSE } from '../data/tuning';
+import { AIM, AIM_ARROW } from '../data/tuning';
 import { t } from '../i18n';
 import type { HudScene } from '../scenes/HudScene';
 
@@ -34,7 +34,10 @@ export interface AimAround {
  */
 export class StoryGuide {
   private readonly aims = new Aims(AIM);
-  private readonly ask = new SenseAsk(AIM_SENSE);
+  private readonly hint = new WayHint(AIM_ARROW);
+  /** Where the aim leads, worked out a few times a second. */
+  private way: ScentSource | null = null;
+  private sinceWay = 0;
 
   constructor(private readonly hud: () => HudScene | null) {}
 
@@ -50,16 +53,32 @@ export class StoryGuide {
     return this.aims.shown;
   }
 
-  /** Whether the way of the aim is to be found with Sense, and it is time to say so (T304). */
-  get asksSense(): boolean {
-    return this.ask.due;
+  /** Where the arrow points: the way of the aim, once the player is lost, or null (T304). */
+  get arrow(): ScentSource | null {
+    return this.hint.due ? this.way : null;
   }
 
   /**
-   * Once a frame. `dark`: how far the picture has gone dark, 0 to 1, as when
-   * cornered. `sensing`: whether Sense is held.
+   * Once a frame, from (x, y), after `update`. `place` finds where the aim
+   * leads. `busy`: eating, hidden or the like.
    */
-  update(dt: number, now: StoryMoment, dark = 0, sensing = false): void {
+  watch(
+    dt: number,
+    { x, y, bl, busy }: { x: number; y: number; bl: number; busy: boolean },
+    place: () => ScentSource | null,
+  ): void {
+    this.sinceWay += dt;
+    if (this.sinceWay < AIM_ARROW.every) return;
+    this.way = place();
+    const away = this.way && Math.hypot(this.way.x - x, this.way.y - y) / bl;
+    const { current } = this;
+    const hurry = current !== null && isUrgent(current);
+    this.hint.step(this.sinceWay, current, away, { busy, hurry });
+    this.sinceWay = 0;
+  }
+
+  /** Once a frame. `dark`: how far the picture has gone dark, 0 to 1, as when cornered. */
+  update(dt: number, now: StoryMoment, dark = 0): void {
     const next = storyAim(now);
     const { current } = this;
     if (current !== next) {
@@ -69,9 +88,6 @@ export class StoryGuide {
       if (next && isUrgent(next)) this.aims.hurry();
     }
     this.aims.step(dt);
-    // Sense itself is an aim of the mangrove, and is not asked for before.
-    const led = next && now.done.has('s1.sense') && AIM_LEADS[next] ? next : null;
-    this.ask.step(dt, led, sensing);
     const shown = this.aims.shown;
     this.hud()?.aim(
       shown ? t(`line.aim.${shown.id}`) : null,

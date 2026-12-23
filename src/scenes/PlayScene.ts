@@ -142,6 +142,7 @@ import { FieldNotes } from '../systems/FieldNotes';
 import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
 import { StoryGuide } from '../systems/StoryGuide';
+import { WayArrow } from '../systems/WayArrow';
 import { StoryTeller, type StoryFrame } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
 import { TidalShore } from '../systems/TidalShore';
@@ -448,6 +449,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private teller: StoryTeller | null = null;
   /** The story's aim, small on the screen. None in the free life, nor on the farm, which has its own (D57). */
   private guide: StoryGuide | null = null;
+  private arrow: WayArrow | null = null;
 
   constructor() {
     super('Play');
@@ -814,6 +816,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.narrator = null;
     this.teller = null;
     this.guide = story ? new StoryGuide(() => this.hud) : null;
+    this.arrow = story ? new WayArrow(this) : null;
     if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
       this.narrator = narrator;
@@ -900,6 +903,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       steps: [...this.life.stepsDone],
       aim: this.guide?.current ?? null,
       aimsDone: [...(this.guide?.done ?? [])],
+      wayShown: this.arrow?.visible === true ? (this.guide?.arrow ?? null) : null,
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
       leaving: this.leavingTo,
@@ -1018,6 +1022,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.threats.destroy();
       this.molting.destroy();
       this.scent.destroy();
+      this.arrow?.destroy();
+      this.arrow = null;
       this.shoal.destroy();
       this.pond?.destroy();
       this.pond = null;
@@ -1669,12 +1675,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       if (this.free && together >= STORY.regrouped) this.shoal.regroupAt(null);
     }
-    this.guide?.update(
-      dt,
-      this.moment(),
-      this.threats.cornered.darkness,
-      this.activity.name === 'sensing',
-    );
+    const { guide } = this;
+    if (guide) {
+      const dark = this.threats.cornered.darkness;
+      const busy = this.activity.name !== 'free' || this.inPondWater;
+      guide.update(dt, this.moment(), dark);
+      guide.watch(dt, { x: this.motion.x, y: this.motion.y, bl: this.bodyLengthPx, busy }, () =>
+        this.aimPlace(),
+      );
+      this.arrow?.update(dt, this.motion, guide.arrow, dark, app.settings.reducedMotion);
+    }
     this.narrator?.update(dt);
   }
 
@@ -1796,15 +1806,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         action = 'greet';
       }
     }
-    // The way of an aim that is out of sight: Sense shows it (T304).
-    const led = key === null && !locked && this.activity.name === 'free' && !this.inPondWater;
-    const toSense = led && this.guide?.asksSense === true;
-    if (toSense) {
-      key = 'prompt.sense';
-      action = 'sense';
-    }
     if (key !== this.promptNow) {
-      const asked = changed !== null || toSense || key === `prompt.${aim}` || key === how;
+      const asked = changed !== null || key === `prompt.${aim}` || key === how;
       if (key !== null && !asked) {
         const shown = this.life.promptsShown;
         const times = shown[key] ?? 0;

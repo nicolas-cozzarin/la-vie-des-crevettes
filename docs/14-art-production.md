@@ -262,6 +262,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `shrimp.dot` | 29 | Built |
 | `shadow.soft` | 128 | Built |
 | `fx.vignette` | 480 by 270 | Built |
+| `fx.way` | 208 by 128 | Built. Added (T304). The arrow that shows the way to a player who is lost, pointing right: one brush stroke and two for its head, the white of the unknown ribbon, dark around so that it reads on sand and in the blue |
 | `fx.glare` | 480 by 270 | Built. Added (T137). The edges washed pale, in the colour of sunlit sand, reaching further in than `fx.vignette`: glare on open sand by day. Stretched to the screen in the HUD, in place of the usual edges as it comes. In `src/art/painters/world.ts` |
 | `fx.cloud` | 512 by 320 | Built (T138). A cloud's shadow on the bed: soft blue-grey puffs, `#182834` at most, fading to nothing at the rim. Stretched to each passing cloud and laid along the wind. In `src/art/painters/world.ts` |
 | `fx.grain` | 256, tile | Built |

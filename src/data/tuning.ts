@@ -1573,11 +1573,28 @@ export const AIM = {
   go: 0.8,
 };
 
-/**
- * When an aim that leads somewhere brings Sense's prompt (T304). Seconds in
- * which it is not done, from its start, and again from the last use of Sense.
- */
-export const AIM_SENSE = { after: 6, again: 20 };
+/** The arrow that shows the way of an aim to a player who is lost (T304). */
+export const AIM_ARROW = {
+  /** Seconds without getting nearer. */
+  after: 20,
+  /** The same with a hunter about, when shelter cannot wait. */
+  hurry: 2,
+  /** What counts as nearer. BL. */
+  step: 2,
+  /** Closer than this, it rests. BL. */
+  near: 3,
+  /** How often the way is worked out again. Seconds. */
+  every: 0.25,
+  /** Its length, and how far from the shrimp's middle it stands. Pixels. */
+  size: 104,
+  away: 185,
+  /** It moves this far back and forth, in this many seconds. */
+  sway: 9,
+  swayTime: 1.8,
+  alpha: 0.92,
+  /** Seconds to come and to go. */
+  fade: 0.6,
+};
 
 /** Molting (doc 10, "Molting"). Seconds unless said. */
 export const MOLT = {

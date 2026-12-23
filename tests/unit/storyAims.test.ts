@@ -6,7 +6,7 @@ import {
   storyAim,
   type StoryMoment,
 } from '../../src/core/progress/storyAims';
-import { SenseAsk } from '../../src/core/progress/senseAsk';
+import { WayHint } from '../../src/core/progress/wayHint';
 import { atSide } from '../../src/core/world/zones';
 import { AIM_LEADS, AIM_PROMPTS } from '../../src/data/aims';
 import { channel } from '../../src/data/areas/channel';
@@ -137,32 +137,49 @@ describe("the story's aims (doc 12, D57)", () => {
   });
 });
 
-describe('Sense asked for on the way of an aim (T304)', () => {
-  const tuning = { after: 6, again: 20 };
+describe('the arrow for a player who is lost (T304)', () => {
+  const tuning = { after: 20, hurry: 2, step: 2, near: 3 };
 
-  it('comes once the aim has stood a while, goes with Sense, and comes back later', () => {
-    const ask = new SenseAsk(tuning);
-    ask.step(5, 'shell', false);
-    expect(ask.due).toBe(false);
-    ask.step(1, 'shell', false);
-    expect(ask.due).toBe(true);
-    ask.step(0.1, 'shell', true);
-    expect(ask.due).toBe(false);
-    ask.step(19, 'shell', false);
-    expect(ask.due).toBe(false);
-    ask.step(1, 'shell', false);
-    expect(ask.due).toBe(true);
+  it('comes after a while without getting nearer, and stays until the aim is done', () => {
+    const hint = new WayHint(tuning);
+    hint.step(1, 'shell', 30);
+    hint.step(18, 'shell', 35);
+    expect(hint.due).toBe(false);
+    hint.step(1, 'shell', 35);
+    expect(hint.due).toBe(true);
+    // On the way at last, it still shows it.
+    hint.step(1, 'shell', 12);
+    expect(hint.due).toBe(true);
+    hint.step(1, 'shell', 2.5);
+    expect(hint.due).toBe(false);
+    hint.step(1, 'shell', 6);
+    expect(hint.due).toBe(true);
+    hint.step(1, 'join', 20);
+    expect(hint.due).toBe(false);
   });
 
-  it('begins again with each aim, and never without one', () => {
-    const ask = new SenseAsk(tuning);
-    ask.step(6, 'shell', false);
-    ask.step(1, 'join', false);
-    expect(ask.due).toBe(false);
-    ask.step(5, 'join', false);
-    expect(ask.due).toBe(true);
-    ask.step(60, null, false);
-    expect(ask.due).toBe(false);
+  it('never comes to someone who gets nearer, is busy, or has nowhere to go', () => {
+    const hint = new WayHint(tuning);
+    for (let away = 40; away > 4; away -= 2) hint.step(15, 'salt', away);
+    expect(hint.due).toBe(false);
+    hint.step(100, 'salt', 4, { busy: true });
+    expect(hint.due).toBe(false);
+    hint.step(100, 'look', null);
+    expect(hint.due).toBe(false);
+  });
+
+  it('comes much sooner to someone a hunter is after', () => {
+    const hint = new WayHint(tuning);
+    hint.step(1.9, 'fish', 8, { hurry: true });
+    expect(hint.due).toBe(false);
+    hint.step(0.2, 'fish', 8, { hurry: true });
+    expect(hint.due).toBe(true);
+  });
+
+  it('small steps to and fro are not progress', () => {
+    const hint = new WayHint(tuning);
+    for (let second = 0; second < 21; second++) hint.step(1, 'deeper', 20 - (second % 2));
+    expect(hint.due).toBe(true);
   });
 });
 

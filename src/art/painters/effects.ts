@@ -26,6 +26,7 @@ const SCENT_SHRIMP = hex('#E8B04A');
 const SCENT_DANGER = hex('#8E6BBF');
 const SCENT_DANGER_HEART = hex('#D8C6EE');
 const SCENT_UNKNOWN = hex('#F4F1E6');
+const WAY_DARK = hex('#0B2A33');
 const GOLD = hex('#C9A24B');
 const GOLD_LIGHT: Rgb = [232, 204, 124];
 const GOLD_DARK: Rgb = [140, 106, 44];
@@ -187,6 +188,48 @@ const scentDanger: Painter = {
 };
 
 /** Unknown: a thin line that coils in loose spirals. */
+/** The arrow that shows the way to a player who is lost, pointing right (T304). One brush stroke, and two for its head. */
+const way: Painter = {
+  width: 208,
+  height: 128,
+  paint(ctx, width, height) {
+    const mid = height / 2;
+    const tip = { x: width - 26, y: mid };
+    const shaft = sampleCurve(
+      [
+        { x: 24, y: mid + 5 },
+        { x: width * 0.32, y: mid - 5 },
+        { x: width * 0.6, y: mid + 3 },
+        { x: tip.x - 6, y: mid },
+      ],
+      40,
+    );
+    const barb = (side: number): Point[] =>
+      sampleCurve(
+        [{ x: tip.x - 58, y: mid + side * 40 }, { x: tip.x - 24, y: mid + side * 21 }, tip],
+        24,
+      );
+    // Dark around it, so that it reads on pale sand as it does in the blue.
+    const strokes: [Point[], (t: number) => number][] = [
+      [shaft, (t) => 5 + 11 * Math.sin(Math.min(1, t * 1.6 + 0.12) * Math.PI * 0.5)],
+      [barb(-1), (t) => 9 + 8 * t],
+      [barb(1), (t) => 9 + 8 * t],
+    ];
+    for (const [line, broad] of strokes) {
+      traceRibbon(ctx, line, (t) => broad(t) + 7);
+      softFill(ctx, rgba(WAY_DARK, 0.5), WAY_DARK, 12, 0.7);
+    }
+    for (const [line, broad] of strokes) {
+      traceRibbon(ctx, line, broad);
+      softFill(ctx, rgba(SCENT_UNKNOWN, 1), SCENT_UNKNOWN, 2, 0.5);
+    }
+    ctx.beginPath();
+    ctx.arc(tip.x - 2, tip.y, 8, 0, TAU);
+    ctx.fillStyle = rgba(SCENT_UNKNOWN, 1);
+    ctx.fill();
+  },
+};
+
 const scentUnknown: Painter = {
   width: 512,
   height: 64,
@@ -345,6 +388,7 @@ export const effectPainters: Record<string, Painter> = {
   'scent.dot': scentDot,
   'scent.danger': scentDanger,
   'scent.unknown': scentUnknown,
+  'fx.way': way,
   'food.sandFilm': sandFilm,
 };
 

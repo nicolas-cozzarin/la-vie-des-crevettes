@@ -67,6 +67,8 @@ export interface PlayerSnapshot {
   /** The story's aim now, and those struck through in this place (D57). */
   aim: string | null;
   aimsDone: string[];
+  /** Where the arrow for a player who is lost points, while it can be seen (T304). */
+  wayShown: { id: string; x: number; y: number } | null;
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */
   spawning: string;
   /** The line of narration on screen, by its key, or null. */

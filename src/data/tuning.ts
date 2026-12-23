@@ -1586,6 +1586,7 @@ export const FARM = {
       apart: 48,
       keep: 64,
       turn: 6,
+      beats: { rest: 0.9, burst: 4.5 },
     },
     motes: {
       clouds: 44,
@@ -1620,6 +1621,7 @@ export const FARM = {
       apart: 30,
       keep: 34,
       turn: 3,
+      beats: { rest: 0.4, burst: 2 },
     },
   },
   /**

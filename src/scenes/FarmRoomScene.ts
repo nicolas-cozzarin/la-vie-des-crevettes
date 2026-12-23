@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { LARVA_BEATS } from '../art/painters/farm';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
 import { EventBus } from '../core/events';
@@ -45,8 +46,8 @@ export interface RoomLook {
   background: string;
   /** Whether the view follows the postlarva, or stays on the room's middle. */
   follows: boolean;
-  /** A tint for the clear body where the ground is light, or null. */
-  bodyTint: number | null;
+  /** Whether the floor is so light that the narrator's words are written dark. */
+  lightFloor: boolean;
   /** How much of the usual dark edges of the view to take away, 0 to 1. */
   edges: number;
 }
@@ -91,6 +92,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   private shadow!: Phaser.GameObjects.Image;
   private look!: RoomLook;
   private view = { x: 0, y: 0 };
+  private larvae: string[] | null = null;
 
   init(data: FarmData): void {
     this.explore = data.explore === true;
@@ -167,6 +169,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   create(): void {
     const look = this.roomLook();
     this.look = look;
+    this.larvae = null;
     // The place goes into the journal's Discoveries, with no line said (doc 12; T158).
     this.life.discoveries.add(`place.${this.part}`);
     this.keepFound();
@@ -197,11 +200,10 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     this.shadow = this.add
       .image(start.x, start.y, ensureTexture(this, 'shadow.soft'))
       .setDepth(DEPTH.bedAnimals - 1)
-      .setAlpha(0.22);
+      .setAlpha(0.42);
     this.body = this.add
-      .image(start.x, start.y, ensureTexture(this, 'larva.late'))
+      .image(start.x, start.y, this.larvaPictures()[0] ?? '')
       .setDepth(DEPTH.midWater + 6);
-    if (look.bodyTint !== null) this.body.setTint(look.bodyTint);
 
     // The journal gains the place, with no line on screen (doc 18, "Journal").
     this.life.discoveries.add(`place.${this.part}`);
@@ -210,7 +212,7 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     camera.fadeIn(FARM.fade * 1000, 0, 0, 0);
 
     // The player knows the keys by now: no first hints here.
-    this.scene.launch('Hud', { larva: true, hints: false });
+    this.scene.launch('Hud', { larva: true, hints: false, dark: look.lightFloor });
     this.hud = this.scene.get('Hud') as HudScene;
     this.narrator = new Narrator(
       () => this.hud,
@@ -375,10 +377,25 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     }
   }
 
+  /** The postlarva's pictures, its limbs in the moments of one beat (T191). */
+  protected larvaPictures(): string[] {
+    this.larvae ??= Array.from({ length: LARVA_BEATS }, (_, beat) =>
+      ensureTexture(this, `farm.larva.${this.part}.${beat}`),
+    );
+    return this.larvae;
+  }
+
+  /** The picture for a point in the beat, counted in beats. */
+  protected larvaAt(beat: number): string {
+    const pictures = this.larvaPictures();
+    return pictures[Math.floor((beat - Math.floor(beat)) * pictures.length)] ?? '';
+  }
+
   private draw(): void {
     const { x, y, heading } = this.motion;
     // The body swells a little with each beat of its limbs.
     const beat = this.motion.push - 0.5;
+    this.body.setTexture(this.larvaAt(this.motion.beat / (Math.PI * 2)));
     const length = DRIFT.length.late;
     const scale = (length * 2) / this.body.width;
     this.body

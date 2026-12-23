@@ -1,4 +1,5 @@
 import { seededRandom } from '../../core/random';
+import { lateLarva, type Coat } from './drift';
 import { glow, hex, mix, rgba, speckle, wrapped, type Painter } from '../paint';
 
 /**
@@ -1052,7 +1053,31 @@ const placeGate: Painter = {
   },
 };
 
+/**
+ * The postlarva of the hatchery (T191): the Drift's last shape, as clear as
+ * there, with its edges drawn firmer so that it shows on a white floor. Its
+ * limbs in four moments of one beat.
+ */
+const FARM_COAT: Coat = {
+  glass: [216, 226, 226],
+  limb: [122, 142, 150],
+  edge: [138, 160, 168],
+  line: [82, 104, 114],
+  drawn: 0.75,
+};
+/** In the dim bag it is as clear as in the Drift. */
+export const LARVA_BEATS = 4;
+const beating = (name: string, coat?: Coat): Record<string, Painter> =>
+  Object.fromEntries(
+    Array.from({ length: LARVA_BEATS }, (_, beat) => [
+      `${name}.${beat}`,
+      lateLarva(beat / LARVA_BEATS, coat),
+    ]),
+  );
+
 export const farmPainters: Record<string, Painter> = {
+  ...beating('farm.larva.tank', FARM_COAT),
+  ...beating('farm.larva.bag'),
   'farm.tank.floor': tankFloor,
   'farm.tank.rim': tankRim,
   'farm.tank.wall': tankWall,

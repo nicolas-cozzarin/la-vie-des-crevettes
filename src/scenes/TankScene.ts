@@ -19,10 +19,8 @@ import { FarmRoomScene, type RoomLook } from './FarmRoomScene';
 const WALL_DEPTH = 150;
 /** Stretches of wall round the tank: enough that the straight pieces read as one curve. */
 const WALL_PIECES = 180;
-/** The postlarvae are clear: against white, what shows is the dark of their edges and gut. */
-const BODY_ON_WHITE = 0x4f5c59;
-/** The others a little paler than the player's own, so the player is found again at a glance. */
-const OTHERS_ON_WHITE = 0x6d7a76;
+/** The others a little fainter than the player's own, so the player is found again at a glance. */
+const OTHERS_ALPHA = 0.8;
 /** Mote pictures are drawn this much wider than the mote, for the halo (as in the Drift). */
 const MOTE_HALO = 1.6;
 /** BL within which the others are company. */
@@ -65,7 +63,7 @@ export class TankScene extends FarmRoomScene {
       slow: 1,
       background: TANK_WHITE,
       follows: true,
-      bodyTint: BODY_ON_WHITE,
+      lightFloor: true,
       edges: 1,
     };
   }
@@ -99,13 +97,12 @@ export class TankScene extends FarmRoomScene {
     const members = scatterCrowd(inside, FARM.tank.crowd, this.random, clear);
     this.crowd = new Crowd(members, FARM.tank.crowd, this.random);
     this.crowdImages = new Map();
-    const key = ensureTexture(this, 'larva.late');
+    const key = this.larvaAt(0);
     for (const one of members) {
       const image = this.add
         .image(one.x, one.y, key)
         .setDepth(DEPTH.midWater + 2)
-        .setTint(OTHERS_ON_WHITE)
-        .setAlpha(0.9)
+        .setAlpha(OTHERS_ALPHA)
         .setVisible(false);
       this.crowdImages.set(one, image);
     }
@@ -199,6 +196,7 @@ export class TankScene extends FarmRoomScene {
       const shown = one.x > left && one.x < right && one.y > top && one.y < bottom;
       image.setVisible(shown);
       if (!shown) continue;
+      image.setTexture(this.larvaAt(one.beat));
       const scale = (length * 2 * one.size) / image.width;
       image.setPosition(one.x, one.y).setRotation(one.heading).setScale(scale);
     }

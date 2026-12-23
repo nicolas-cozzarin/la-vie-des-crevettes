@@ -48,6 +48,8 @@ export class HudScene extends Phaser.Scene {
   private larva = false;
   /** Whether the first hints show: not in the other life, where the keys are known. */
   private hints = true;
+  /** Whether the narrator's words are dark, over a white floor (T191). */
+  private dark = false;
   private hint: Hint = 'move';
   private hintText!: Phaser.GameObjects.Text;
   private hintPlate!: Phaser.GameObjects.Graphics;
@@ -97,8 +99,9 @@ export class HudScene extends Phaser.Scene {
     super('Hud');
   }
 
-  init(data: { larva?: boolean; hints?: boolean }): void {
+  init(data: { larva?: boolean; hints?: boolean; dark?: boolean }): void {
     this.larva = data.larva === true;
+    this.dark = data.dark === true;
     this.hints = data.hints !== false;
   }
 
@@ -169,12 +172,12 @@ export class HudScene extends Phaser.Scene {
     this.promptWanted = false;
     this.narration = this.add
       .text(centerX, narrationY(this.textScale), '', {
-        ...textStyle(36 * this.textScale, COLORS.paper, FONTS.title),
+        ...textStyle(36 * this.textScale, this.dark ? COLORS.deepTeal : COLORS.paper, FONTS.title),
         align: 'center',
         wordWrap: { width: 1400 },
       })
       .setOrigin(0.5)
-      .setShadow(0, 2, '#000000', 10, false, true)
+      .setShadow(0, this.dark ? 0 : 2, this.dark ? '#FFFFFF' : '#000000', 10, false, true)
       .setAlpha(0);
     this.narrationPlate = this.add.graphics().setAlpha(0);
     this.narrationMark = this.add

@@ -60,7 +60,7 @@ export class BagScene extends FarmRoomScene {
       slow: FARM.bag.cold,
       background: OUTSIDE,
       follows: false,
-      bodyTint: null,
+      lightFloor: false,
       edges: 0,
     };
   }
@@ -94,7 +94,7 @@ export class BagScene extends FarmRoomScene {
     });
     this.crowd = new Crowd(members, FARM.bag.crowd, random);
     this.crowdImages = new Map();
-    const key = ensureTexture(this, 'larva.late');
+    const key = this.larvaAt(0);
     for (const one of members) {
       const image = this.add
         .image(one.x, one.y, key)
@@ -133,6 +133,7 @@ export class BagScene extends FarmRoomScene {
     const time = this.clock.time;
     const length = DRIFT.length.late;
     for (const [one, image] of this.crowdImages) {
+      image.setTexture(this.larvaAt(one.beat));
       const scale = (length * 2 * one.size) / image.width;
       image.setPosition(one.x, one.y).setRotation(one.heading).setScale(scale);
     }

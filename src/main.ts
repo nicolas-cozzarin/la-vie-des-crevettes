@@ -18,7 +18,7 @@ import { AboutScene } from './scenes/AboutScene';
 import { BagScene } from './scenes/BagScene';
 import { TankScene } from './scenes/TankScene';
 import { TitleScene } from './scenes/TitleScene';
-import { steadyTint } from './steadyTint';
+import { steadyShaders } from './steadyShaders';
 
 const game = new Phaser.Game({
   type: Phaser.AUTO,
@@ -53,7 +53,7 @@ const game = new Phaser.Game({
 });
 
 if (playedByAProgram()) keepTime(game);
-game.events.once(Phaser.Core.Events.READY, () => steadyTint(game));
+game.events.once(Phaser.Core.Events.READY, () => steadyShaders(game));
 
 // Once per frame, before any scene runs, so every scene sees the same presses.
 game.events.on(Phaser.Core.Events.PRE_STEP, () => {

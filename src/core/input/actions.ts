@@ -19,7 +19,7 @@ export function isAction(value: unknown): value is Action {
   return typeof value === 'string' && (ACTIONS as readonly string[]).includes(value);
 }
 
-/** What the game reads each frame. Keyboard is one source; others can follow. */
+/** What the game reads each frame. The keyboard, a finger and a gamepad all feed it. */
 export interface ActionInput {
   isDown(action: Action): boolean;
   justPressed(action: Action): boolean;

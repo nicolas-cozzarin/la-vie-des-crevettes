@@ -1156,6 +1156,19 @@ export const TOUCH = {
 };
 
 /**
+ * A gamepad (doc 03, "With a gamepad"; T275): how far a stick or a trigger
+ * goes before it counts, as shares of its whole way, and seconds in menus.
+ * What each button does is in `src/data/gamepad.ts`.
+ */
+export const PAD = {
+  dead: 0.25,
+  take: 0.5,
+  menu: { push: 0.6, keep: 0.35 },
+  trigger: { pull: 0.35, let: 0.2 },
+  repeat: { after: 0.45, every: 0.14 },
+};
+
+/**
  * Behind the words of the title (T161): the bed's own scale and how deep the
  * water over it looks, the light sliding in two layers, and one shrimp,
  * `length` pixels long, walking at `walk` BL a second between its stops, all

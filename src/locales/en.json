@@ -3,6 +3,7 @@
   "title.tagline": "A calm game about the life of a shrimp",
   "title.menu.play": "Play",
   "title.keys": "Arrow keys to choose, Enter to confirm",
+  "title.keys.pad": "Stick to choose, {key} to confirm",
   "notice.notKept": "This browser is not keeping settings. Changes last until the page is closed.",
 
   "pause.title": "Pause",
@@ -14,6 +15,7 @@
   "controls.column.action": "Action",
   "controls.column.key1": "Key 1",
   "controls.column.key2": "Key 2",
+  "controls.column.pad": "Gamepad",
   "controls.presets": "Presets",
   "controls.preset.wasd": "{up}{left}{down}{right}",
   "controls.preset.arrows": "Arrows",
@@ -23,6 +25,7 @@
   "controls.back": "Back",
   "controls.pressKey": "Press a key",
   "controls.help": "Arrows choose a slot. Enter changes it. Backspace clears it. Escape goes back. Changes save at once.",
+  "controls.help.pad": "{accept} changes a key, {clear} clears it, {back} goes back. The gamepad's buttons stay as they are.",
   "controls.msg.locked": "Escape always opens the pause menu.",
   "controls.msg.reserved": "That key belongs to the browser. Choose another.",
   "controls.msg.lastKey": "Every action keeps at least one key.",
@@ -30,7 +33,7 @@
   "controls.msg.unbound": "{key} was {other}. {other} is now unbound in slot {slot}.",
   "controls.msg.swapped": "{key} was {other}. {other} is now on {now}.",
   "controls.msg.preset": "Preset applied: {name}.",
-  "controls.msg.resetConfirm": "Press Enter again to restore the default keys.",
+  "controls.msg.resetConfirm": "Press {key} again to restore the default keys.",
   "controls.msg.resetDone": "Default keys restored.",
 
   "action.moveUp": "Move up",
@@ -65,6 +68,7 @@
   "key.NumpadDivide": "Num /",
   "key.NumpadDecimal": "Num .",
 
+  "hint.sound": "For the sound, click once or press a key.",
   "play.hint.move": "{up} {left} {down} {right} to move",
   "play.hint.dart": "{key} for a tail flip",
   "play.hint.pause": "{key} for the menu",
@@ -447,6 +451,7 @@
   "journal.best": "Best so far: {value}/{target}",
   "journal.later": "Later in the life",
   "journal.help": "Arrows to move. {pin} to pin. {close} to close.",
+  "journal.help.pad": "Stick to move. {pin} to pin. {close} to close.",
   "journal.notUsed": "Not used yet",
   "journal.notDone": "Not done or seen yet",
   "journal.done": "Done",
@@ -820,7 +825,7 @@
 
   "title.menu.continue": "Continue",
   "title.menu.newLife": "New life",
-  "title.newLife.confirm": "This ends the life under way. The carnet stays. Press Enter again.",
+  "title.newLife.confirm": "This ends the life under way. The carnet stays. Press {key} again.",
   "title.newLife.confirm.touch": "This ends the life under way. The carnet stays. Tap once more.",
 
   "pause.journal": "Carnet",
@@ -864,7 +869,7 @@
   "settings.on": "On",
   "settings.off": "Off",
   "settings.startOver": "Start over",
-  "settings.startOver.confirm": "This erases the life, the carnet and the companions. Press Enter again to start over.",
+  "settings.startOver.confirm": "This erases the life, the carnet and the companions. Press {key} again to start over.",
   "settings.startOver.confirm.touch": "This erases the life, the carnet and the companions. Tap once more to start over.",
   "settings.startOver.done": "Started over.",
   "about.title": "About",

@@ -1,4 +1,5 @@
 import type { Action } from './core/input/actions';
+import type { MenuKey } from './core/input/menuKeys';
 import { ActionState } from './core/input/ActionState';
 import { guessLayout, keyLabel } from './core/input/keyLabels';
 import { loadSettings, saveSettings, type SettingsV1 } from './core/save/settings';
@@ -6,6 +7,7 @@ import type { KeyValueStore } from './core/save/store';
 import { i18n, t } from './i18n';
 import { openBrowserStore } from './platform/browserStore';
 import { readLayoutMap } from './platform/keyboardLayout';
+import { GamepadSource } from './platform/GamepadSource';
 import { KeyboardSource } from './platform/KeyboardSource';
 import { SoundOut } from './platform/SoundOut';
 import { TouchPad } from './platform/TouchPad';
@@ -13,11 +15,18 @@ import { phoneSized, touchOnly } from './platform/device';
 import { paintImage } from './art/paintImage';
 import { TOUCH_BUTTONS, TOUCH_CORNERS, touchImage } from './data/touch';
 import { MADE_SOUNDS, soundFiles } from './data/sounds';
-import { SOUND, TOUCH } from './data/tuning';
+import { PAD_LAYOUT, padMenuName, padNames } from './data/gamepad';
+import { PAD, SOUND, TOUCH } from './data/tuning';
+
+/** What the player plays with: the last of them used. */
+export type Device = 'keys' | 'finger' | 'pad';
+
+/** The keys that say a menu's words, where the player has no gamepad in hand. */
+const MENU_KEYS = { accept: 'Enter', back: 'Escape', clear: 'Backspace' } as const;
 
 /** Two wide spaces: what a prompt holds where a button's picture goes. */
 export const PICTURE_GAP = '\u2003\u2003';
-/** What the stick is asked for, in the first hints. */
+/** What a stick is asked for, in the first hints. */
 const ARROW: Partial<Record<Action, string>> = {
   moveUp: '↑',
   moveDown: '↓',
@@ -27,8 +36,8 @@ const ARROW: Partial<Record<Action, string>> = {
 
 /**
  * The parts of the game that outlive any one scene: settings, storage, the
- * keyboard, the controls for a finger and the sound. Scenes reach them
- * through the `app` export.
+ * keyboard, the controls for a finger, the gamepad and the sound. Scenes
+ * reach them through the `app` export.
  */
 class App {
   readonly store: KeyValueStore;
@@ -39,6 +48,8 @@ class App {
   readonly keyboard: KeyboardSource;
   /** The controls on the screen, for a finger (T162). */
   readonly touch: TouchPad;
+  /** The gamepad, if there is one (T275). */
+  readonly pad: GamepadSource;
   /** The browser's sound. Systems ask it for sounds by name. */
   readonly sound: SoundOut;
 
@@ -91,6 +102,19 @@ class App {
     );
     this.sound.attach();
 
+    this.pad = new GamepadSource(this.actions, {
+      layout: PAD_LAYOUT,
+      tuning: PAD,
+      menuKey: (key) => this.keyboard.sayMenuKey(key),
+      inMenu: () => this.keyboard.inMenu,
+      taken: () => this.touch.putAway(),
+      pressed: () => {
+        if (!this.sound.started) this.sound.unlock();
+      },
+      lost: () => this.keyboard.leavePage(),
+    });
+    this.pad.attach();
+
     void readLayoutMap().then((layout) => {
       this.layout = layout;
     });
@@ -98,6 +122,12 @@ class App {
 
   get settings(): Readonly<SettingsV1> {
     return this.current;
+  }
+
+  /** What the player used last, for the words that name a key or a button. */
+  get device(): Device {
+    if (this.pad.used) return 'pad';
+    return this.touch.used ? 'finger' : 'keys';
   }
 
   /** Change settings, apply them and store them. Returns false if storing failed. */
@@ -130,12 +160,25 @@ class App {
 
   /**
    * The key to show in a prompt for an action: its first slot that has one.
-   * For a finger, room for the button's picture, which the HUD lays there (T162).
+   * For a finger, room for the button's picture, which the HUD lays there
+   * (T162). For a gamepad, what is printed on its button (T276).
    */
   actionKey(action: Action): string {
+    if (this.pad.used) return this.padButtons(action)[0] ?? '';
     if (this.touch.used) return touchImage(action) ? PICTURE_GAP : (ARROW[action] ?? '');
     const [first, second] = this.current.bindings[action];
     return this.keyName(first ?? second);
+  }
+
+  /** The gamepad's buttons for an action, as printed on it, the one to name first. */
+  padButtons(action: Action): string[] {
+    const arrow = ARROW[action];
+    return arrow ? [arrow] : padNames(action, this.pad.family);
+  }
+
+  /** The key, or the gamepad's button, that says a menu's word. */
+  menuName(key: keyof typeof MENU_KEYS & MenuKey): string {
+    return this.pad.used ? padMenuName(key, this.pad.family) : this.keyName(MENU_KEYS[key]);
   }
 
   private rememberLetter(code: string, letter: string): void {

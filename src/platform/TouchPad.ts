@@ -103,6 +103,11 @@ export class TouchPad {
     return this.inUse;
   }
 
+  /** The player has taken up something else, such as a gamepad: the controls go, as they do for a key. */
+  putAway(): void {
+    this.use(false);
+  }
+
   /** Where an action's button stands on the page now, or null while it does not show. */
   boxOf(action: Action): Box | null {
     return this.boxes.get(action) ?? null;

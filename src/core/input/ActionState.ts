@@ -3,6 +3,9 @@ import type { Bindings } from './bindings';
 
 export type ActionMode = 'hold' | 'toggle';
 
+/** What presses an action without a key: the controls on the screen (T162), a gamepad (T275). */
+export type Presser = 'finger' | 'pad';
+
 /**
  * Turns key presses into actions. It knows nothing about the browser: an
  * adapter feeds it `keyDown` and `keyUp`, and the game calls `update` once
@@ -12,10 +15,13 @@ export class ActionState implements ActionInput {
   private bindings: Bindings;
   private readonly modes = new Map<Action, ActionMode>();
   private readonly downCodes = new Set<string>();
-  /** Actions held by a button on the screen (T162). */
-  private readonly pressed = new Set<Action>();
-  /** Where the stick on the screen points, or nowhere. */
-  private stick = { x: 0, y: 0 };
+  /** Actions held by a button that is no key, for each that has some. */
+  private readonly pressed: Record<Presser, Set<Action>> = { finger: new Set(), pad: new Set() };
+  /** Where each one's stick points, or nowhere. */
+  private readonly sticks: Record<Presser, { x: number; y: number }> = {
+    finger: { x: 0, y: 0 },
+    pad: { x: 0, y: 0 },
+  };
   /** What the game sees as held, after hold or toggle is applied. */
   private readonly active = new Set<Action>();
   private readonly queuedPressed = new Set<Action>();
@@ -66,41 +72,48 @@ export class ActionState implements ActionInput {
     }
   }
 
-  /** A button on the screen goes down: the same as a key bound to the action. */
-  press(action: Action): void {
+  /** A button goes down, on the screen or on a pad: the same as a key bound to the action. */
+  press(action: Action, by: Presser = 'finger'): void {
     const held = this.isPhysicallyDown(action);
-    this.pressed.add(action);
+    this.pressed[by].add(action);
     if (held) return;
     this.setActive(action, this.modes.get(action) === 'toggle' ? !this.active.has(action) : true);
   }
 
-  release(action: Action): void {
-    if (!this.pressed.delete(action) || this.modes.get(action) === 'toggle') return;
+  release(action: Action, by: Presser = 'finger'): void {
+    if (!this.pressed[by].delete(action) || this.modes.get(action) === 'toggle') return;
     if (!this.isPhysicallyDown(action)) this.setActive(action, false);
   }
 
   /**
-   * The stick on the screen: a direction of length 1, or 0, 0. It may point
-   * any way. Pushing it comes out of a Hide that a tap began: the thumb says
-   * where to go, and needs no second tap first.
+   * A stick: a direction of length 1, or 0, 0. It may point any way. Pushing
+   * it comes out of a Hide that a tap began: the thumb says where to go, and
+   * needs no second tap first.
    */
-  steer(x: number, y: number): void {
-    const begins = this.stick.x === 0 && this.stick.y === 0 && (x !== 0 || y !== 0);
+  steer(x: number, y: number, by: Presser = 'finger'): void {
+    const stick = this.sticks[by];
+    const begins = stick.x === 0 && stick.y === 0 && (x !== 0 || y !== 0);
     if (begins && this.modes.get('hide') === 'toggle') this.setActive('hide', false);
-    this.stick = { x, y };
+    this.sticks[by] = { x, y };
+  }
+
+  /** One of them is put away or gone: everything it held is let go. */
+  letGo(by: Presser): void {
+    for (const action of [...this.pressed[by]]) this.release(action, by);
+    this.sticks[by] = { x: 0, y: 0 };
   }
 
   /** Let go of everything, for instance when the window loses focus. */
   releaseAll(): void {
     this.downCodes.clear();
-    this.letGoOfScreen();
+    this.forgetPressed();
     for (const action of ACTIONS) this.setActive(action, false);
   }
 
   /** Forget everything, including presses not yet seen by the game. */
   reset(): void {
     this.downCodes.clear();
-    this.letGoOfScreen();
+    this.forgetPressed();
     this.active.clear();
     this.queuedPressed.clear();
     this.queuedReleased.clear();
@@ -140,7 +153,9 @@ export class ActionState implements ActionInput {
   }
 
   axis(): { x: number; y: number } {
-    if (this.stick.x !== 0 || this.stick.y !== 0) return { ...this.stick };
+    for (const stick of [this.sticks.pad, this.sticks.finger]) {
+      if (stick.x !== 0 || stick.y !== 0) return { ...stick };
+    }
     const x = (this.isDown('moveRight') ? 1 : 0) - (this.isDown('moveLeft') ? 1 : 0);
     const y = (this.isDown('moveDown') ? 1 : 0) - (this.isDown('moveUp') ? 1 : 0);
     if (x !== 0 && y !== 0) return { x: x * Math.SQRT1_2, y: y * Math.SQRT1_2 };
@@ -166,15 +181,18 @@ export class ActionState implements ActionInput {
     }
   }
 
-  private letGoOfScreen(): void {
-    this.pressed.clear();
-    this.stick = { x: 0, y: 0 };
+  private forgetPressed(): void {
+    for (const by of ['finger', 'pad'] as const) {
+      this.pressed[by].clear();
+      this.sticks[by] = { x: 0, y: 0 };
+    }
   }
 
   private isPhysicallyDown(action: Action): boolean {
     const [first, second] = this.bindings[action];
     return (
-      this.pressed.has(action) ||
+      this.pressed.finger.has(action) ||
+      this.pressed.pad.has(action) ||
       (first !== null && this.downCodes.has(first)) ||
       (second !== null && this.downCodes.has(second))
     );

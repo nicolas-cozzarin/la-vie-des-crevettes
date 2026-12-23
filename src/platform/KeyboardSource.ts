@@ -77,7 +77,12 @@ export class KeyboardSource {
     return () => this.menuHandlers.delete(handler);
   }
 
-  /** Say a menu key without a keyboard: the way back on a touch screen, a swipe (T162). */
+  /** Whether a menu, or a page of the carnet, is listening. */
+  get inMenu(): boolean {
+    return this.menuHandlers.size > 0;
+  }
+
+  /** Say a menu key without a keyboard: the way back on a touch screen, a swipe (T162), a gamepad (T275). */
   sayMenuKey(key: MenuKey): void {
     for (const handler of [...this.menuHandlers]) handler(key);
   }

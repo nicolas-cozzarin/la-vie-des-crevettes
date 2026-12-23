@@ -542,7 +542,7 @@ x:  0          3000       6000       9000       12000      15000      18000
 | D. The heart | (9250, 5250) | Six great heads of coral, 4 to 5 BL across, small fish between them, a lobster by the lane | |
 | E. The holes | (5200, 1450) | Three spiny lobsters, each in its hole, antennae out | The antennae turn to whoever comes. Within 2.2 BL, or with a hunter about, it rasps |
 | F. The den | (4900, 6300) | An octopus's den and its ring of shells. Three cracks and a ledge, all in its reach | Whoever hides in one of them is found by touch. Open water is the way out |
-| G. The slope | (1850, 7400) | Sea fans, violet and gold, bent over by the swell | They part as seagrass does |
+| G. The slope | (1850, 7400) | Sea fans, violet and gold, bent over by the swell | They part as seagrass does. The way to the boulders is above it, on the left at y 4200 to 5800 |
 
 Four more lawns lie outside the gardens: (9500, 1700), (5300, 3500), (2100, 3000) and (8700, 8300). Everywhere else, by rule: heads of coral 7.6 BL apart and small ones between, cracks, fans and urchins in their lee, turf, film and golden film on the bare places.
 
@@ -555,6 +555,31 @@ Four more lawns lie outside the gardens: (9500, 1700), (5300, 3500), (2100, 3000
 | `reef.gardener` | Creature | 1.1 BL | Short, thick and dark, a blue line on its back | Swims about over its lawn. Bumps visitors off it (`GARDENER`) |
 | `reef.lobster` | Creature | Its hole 3.9 BL, its antennae 3.2 | A red-brown head full of small horns, looking out of the dark under a slab | Antennae sweep, turn and rasp (`LOBSTER`) |
 | `octopus.arm`, `octopus.eyes` | Hunter | It reaches 5 BL | Two eyes with a bar across each, and a long arm edged with suckers | After 2.5 s it feels its way to whoever hides within 5 BL of the den, or stays within 3 BL of it. When it touches her she jumps clear, and it draws back (`ARM`). It never takes hold |
+
+### The boulders
+
+**Mood:** still, vast, half in the dark. **Size:** 18000 by 12000, about 145 by 97 BL. **Time:** the whole day and night. **Threat:** the long fish outside, and an octopus in one cave. **Scale:** the lagoon's, 124 px. The bed is sand, so the shrimp can dig in, but for the bare rock under the caves.
+
+Rocks as large as houses lie on the sand, 8 to 11 BL across, with room to swim between any two. Some of them stand on others and are hollow underneath. From outside, a cave is a great rock with a dark arch in its side. Once the shrimp is in, the rock over her clears, it is as dark as night, and daylight shows at the ways out. The way from the reef to the blue edge goes through three caves that open into one another; there is always a way round them too.
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The way in | (16700, 6500) | Sand, a few stones, the first sea cucumber at (16100, 7300) | The way in and out, from the reef |
+| B. The first cave | (15000, 3300) | A cave with two ways in and a sea cucumber inside, and a gardener fish's lawn beyond it | |
+| C. The way through | (9000, 6000) | Three caves in one. A spiny lobster where the second meets the third, a crack to rest in at each end | Dark by day |
+| D. The sleepers' cave | (12800, 9500) | Two parrotfish, each in its bubble, from dusk to dawn | Nothing wakes them |
+| E. The den | (5200, 9300) | An octopus's den at the back of a cave, and three cracks in its reach | Hidden from the fish, and not from the arm |
+| G. The lobsters' caves | (3000, 2800), (6900, 2500) | Two spiny lobsters in the first. Nobody in the second | |
+
+Three more parrotfish sleep in the open at (14200, 7500), (11300, 3600) and (4200, 7300). Sea cucumbers creep round clearings at (11500, 7700), (6200, 4300) and (2100, 8300) too. Two more lawns lie at (1700, 4600) and (8500, 9300). Everywhere else, by rule: great rocks 13.4 BL apart at the least, stones between them, cracks, ledges and urchins at their feet, turf, film and golden film.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `boulders.giant.a`, `.b`, `.c` | Solid, or the roof of a cave | 8 to 13 BL | Broad worn faces, cracks, turf where the light falls and pink crust down the sides | The roof of a cave clears while the shrimp is in one |
+| `boulders.mouth` | The way into a cave | 3.9 BL | A dark arch in the side of a great rock | Goes with the roof |
+| `boulders.dark` | Effect | The view | Clear round the shrimp, dark further off | Comes on over 1.4 BL from the way in, and the eye takes a second to follow (`CAVE`) |
+| `boulders.seaCucumber`, `boulders.sandString` | Creature | 2.5 BL | A thick knobbly roll dusted with sand, and the string of clean sand it leaves | Creeps on without a stop, 0.06 BL a second (`CUCUMBER`) |
+| `boulders.parrotfish` | Creature | 5.2 BL with its bubble | A blue-green fish with large rose-edged scales in a clear bubble with specks of sand on it | Asleep from dusk to dawn. It comes and goes only while its place is out of view (`PARROTFISH`) |
 
 ## Every discovery
 
@@ -600,11 +625,11 @@ The long coast adds its own (D52). The page lists them in the free life only, or
 | Id | Name | Found by | Where | Note |
 |----|------|----------|-------|------|
 | `food.seaLettuce` | Sea lettuce | First taste | Tide pools | Name only |
-| `food.turf` | Turf | First taste | Reef | Name only |
+| `food.turf` | Turf | First taste | Reef, boulders | Name only |
 | `place.tidePools` | The tide pools | Arriving | Tide pools | Yes |
 | `creature.urchin` | Sea urchin | Near for 2 s | Tide pools | Yes |
 | `creature.chiton` | Chiton | Near for 2 s | Tide pools | Yes |
-| `thing.den` | A den | Reaching it | Tide pools, reef | Yes |
+| `thing.den` | A den | Reaching it | Tide pools, reef, boulders | Yes |
 | `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | Name only |
 | `place.cove` | The cove | Arriving | Cove | Name only |
 | `creature.sandCrab` | Sand crab | Near for 2 s | Cove | Yes |
@@ -613,7 +638,10 @@ The long coast adds its own (D52). The page lists them in the free life only, or
 | `creature.gardener` | The gardener fish | It comes within 3 BL | Reef | Yes |
 | `creature.longSpines` | Long-spined urchin | Reaching it | Reef | Yes |
 | `creature.lobster` | Spiny lobster | Reaching it | Reef | Yes |
-| `creature.arm` | The arm | It comes within 2 BL | Tide pools, reef | Name only |
+| `creature.arm` | The arm | It comes within 2 BL | Tide pools, reef, boulders | Name only |
+| `place.boulders` | The boulders | Arriving | Boulders | Name only |
+| `creature.seaCucumber` | Sea cucumber | Within 2.6 BL | Boulders | Yes |
+| `creature.parrotfish` | The fish in its bubble | Within 3.4 BL, at night | Boulders | Yes |
 
 ## Things added on 2026-11-15
 

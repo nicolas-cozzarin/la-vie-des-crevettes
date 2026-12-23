@@ -400,6 +400,7 @@ describe('the ways between places (T163)', () => {
       'mangrove tidePools',
       'tidePools cove',
       'cove reef',
+      'reef boulders',
     ]);
   });
 

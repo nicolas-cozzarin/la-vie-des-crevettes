@@ -1,11 +1,12 @@
 import { describe, expect, it } from 'vitest';
+import { Cucumber, WAVERS } from '../../src/core/coast/cucumber';
 import { isClear } from '../../src/core/npc/steer';
 import { Shore } from '../../src/core/world/shore';
 import { inRect } from '../../src/core/world/zones';
 import { AREAS, COAST_AREAS } from '../../src/data/areas/index';
 import { mirrorArea } from '../../src/data/areas/mirror';
 import type { AreaDef } from '../../src/data/areas/types';
-import { ARM, GARDENER, TURTLE_ASLEEP } from '../../src/data/tuning';
+import { ARM, CUCUMBER, GARDENER, PARROTFISH, TURTLE_ASLEEP } from '../../src/data/tuning';
 
 /**
  * The places of the coast beyond the story that the tide covers and leaves
@@ -256,6 +257,47 @@ describe.each(deeper)('the coast below the tide: %s', (_name, area) => {
         const away = Math.hypot(zone.x + zone.w / 2 - den.x, zone.y + zone.h / 2 - den.y);
         expect(away).toBeGreaterThan(2 * ARM.reach * bl);
       }
+    }
+  });
+
+  it('has caves with a way in for a shrimp, and a floor that is all within reach', () => {
+    const caves = area.coast?.caves ?? [];
+    for (const cave of caves) {
+      const at = `the cave at ${cave.x}, ${cave.y}`;
+      expect(water.at(cave.x, cave.y), at).toBe(home);
+      for (const angle of cave.doors) {
+        // Straight through the door, from inside to outside.
+        for (const away of [cave.r - 1.5 * bl, cave.r, cave.r + 1.5 * bl]) {
+          const [x, y] = [cave.x + Math.cos(angle) * away, cave.y + Math.sin(angle) * away];
+          expect(water.at(x, y), `${at}, door ${angle}`).toBe(home);
+        }
+      }
+    }
+    // Under a great rock there is always more than one way out.
+    for (const cave of caves) {
+      const joined = caves.filter(
+        (other) => Math.hypot(other.x - cave.x, other.y - cave.y) < cave.r + other.r,
+      );
+      expect(joined.flatMap((one) => one.doors).length).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it('leaves its sea cucumbers and its sleepers room', () => {
+    const solid = [...area.obstacles, ...(area.blocks ?? [])];
+    const { cucumbers = [], bubbles = [] } = area.coast ?? {};
+    for (const round of cucumbers) {
+      const one = new Cucumber(round, bl, CUCUMBER);
+      const once = (2 * Math.PI * round.r * (1 + WAVERS)) / (CUCUMBER.creeps * bl);
+      for (let now = 0; now < once; now += 4) {
+        one.step(4);
+        const at = `the round at ${round.x}, ${round.y}`;
+        // Room for the shrimp to be put out to the side of it.
+        expect(isClear(one.x, one.y, 0.8 * bl, solid, null), at).toBe(true);
+      }
+    }
+    for (const { x, y } of bubbles) {
+      const clear = (PARROTFISH.body.wide + 0.6) * bl;
+      expect(isClear(x, y, clear, solid, null), `the bubble at ${x}, ${y}`).toBe(true);
     }
   });
 

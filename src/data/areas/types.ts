@@ -1,4 +1,6 @@
 import type { ThreatKind } from '../../core/gameEvents';
+import type { Cave } from '../../core/coast/cave';
+import type { Round } from '../../core/coast/cucumber';
 import type { Obstacle } from '../../core/movement/collision';
 import type { BedDef } from '../../core/movement/openWater';
 import type { ShoreDef } from '../../core/world/shore';
@@ -269,6 +271,12 @@ export interface BlowholeDef {
   discovery: string;
 }
 
+/** A cave, and the great rock over it as it is seen from above. */
+export interface CaveDef extends Cave {
+  image: string;
+  rotation?: number;
+}
+
 /**
  * What only the coast after the story has (doc 17). Each has its rule in
  * `src/core/coast/`, and all are stepped and drawn by `CoastLife`.
@@ -288,6 +296,12 @@ export interface CoastDef {
   dens?: readonly { x: number; y: number }[];
   /** Spiny lobsters, each the middle of the picture of its hole, and the way that opens (T228). */
   lobsters?: readonly { x: number; y: number; heading: number }[];
+  /** Caves under great rocks. The stones round each are obstacles of the place (T230). */
+  caves?: readonly CaveDef[];
+  /** Sea cucumbers, each the round it creeps (T231). */
+  cucumbers?: readonly Round[];
+  /** Where a parrotfish sleeps in its bubble from dusk to dawn (T232). */
+  bubbles?: readonly { x: number; y: number; heading: number }[];
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */

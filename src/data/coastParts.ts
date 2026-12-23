@@ -1,5 +1,5 @@
 import type { Obstacle } from '../core/movement/collision';
-import type { CoverDef, FoodDef, LandmarkDef, ObstacleDef } from './areas/types';
+import type { CoverDef, FoodDef, GroundPatchDef, LandmarkDef, ObstacleDef } from './areas/types';
 
 /**
  * What the places of the coast after the story are made of (doc 17), so that
@@ -125,4 +125,41 @@ export function lobsterHole(
       r: Math.round(width * 0.25),
     },
   };
+}
+
+/** A gardener fish's lawn (T226): its middle, and from there to its edge. */
+export interface Lawn {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** A lawn: turf edge to edge, seven patches of it laid over one another so that no edge shows inside. */
+export function lawnTurf(lawn: Lawn, index: number): FoodDef[] {
+  return Array.from({ length: 7 }, (_, patch) => {
+    const angle = (patch / 6) * Math.PI * 2 + index * 1.3 + ((patch * 5) % 3) * 0.16;
+    const away = patch === 6 ? 0 : lawn.r * (0.46 + ((patch * 3) % 4) * 0.07);
+    return turf(
+      `turf.lawn.${index + 1}.${patch + 1}`,
+      Math.round(lawn.x + Math.cos(angle) * away),
+      Math.round(lawn.y + Math.sin(angle) * away),
+      Math.round(lawn.r * (1.02 + ((patch * 7 + index) % 5) * 0.06)),
+      angle * 2.7,
+    );
+  });
+}
+
+/** A lawn grows on bare rock. */
+export function lawnGround({ x, y, r }: Lawn): GroundPatchDef {
+  return {
+    image: 'pools.rock',
+    zone: { x: x - r - 130, y: y - r - 130, w: 2 * r + 260, h: 2 * r + 260 },
+    feather: 170,
+  };
+}
+
+/** A crack beside a lawn, close enough to wait in for the fish to go. */
+export function waitingCrack({ x, y, r }: Lawn, index: number): CoverDef {
+  const side = index % 2 === 0 ? 1 : -1;
+  return crevice(`crevice.lawn.${index + 1}`, x + side * (r + 200), y + 90, side);
 }

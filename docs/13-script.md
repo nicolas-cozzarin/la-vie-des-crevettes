@@ -187,6 +187,7 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 | `narr.coast.cove` | Sand again. The waves pull at it. | Du sable, de nouveau. Les vagues le tirent. | Arriving in the cove |
 | `narr.coast.reef` | Every hole is someone's. | Chaque trou est à quelqu'un. | Arriving on the reef |
 | `narr.coast.arm` | It feels its way in. Hiding does not help here. | Il entre à tâtons. Se cacher ne sert à rien ici. | The first time an octopus's arm comes into her shelter |
+| `narr.coast.boulders` | Under the rocks, it is night all day. | Sous les rochers, il fait nuit tout le jour. | Arriving among the boulders |
 
 ### Any chapter
 
@@ -322,6 +323,7 @@ With "Name feelings on screen" on.
 | `name.place.gate` | The gate | La vanne |
 | `name.place.cove` | The cove | L'anse |
 | `name.place.reef` | The reef | Le récif |
+| `name.place.boulders` | The boulders | Les rochers |
 
 A place name shows alone for 3 s, in Fraunces 56 px, when the player first enters it.
 
@@ -376,6 +378,8 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.creature.longSpines` | Long-spined urchin | Oursin à longs piquants |
 | `name.creature.lobster` | Spiny lobster | Langouste |
 | `name.creature.arm` | The arm | Le bras |
+| `name.creature.seaCucumber` | Sea cucumber | Concombre de mer |
+| `name.creature.parrotfish` | The fish in its bubble | Le poisson dans sa bulle |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
 
@@ -413,6 +417,8 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 | `note.creature.gardener` | It tends a garden of algae on the rock, and chases other fish out of it. | Il entretient un jardin d'algues sur la roche, et en chasse les autres poissons. |
 | `note.creature.longSpines` | Small crustaceans and fish shelter among its spines. The longer the spines, the more of them. | De petits crustacés et des poissons s'abritent entre ses piquants. Plus ils sont longs, plus il y a de monde. |
 | `note.creature.lobster` | A relative of shrimp. It rasps with the base of its antennae, mostly when a predator comes. | Une parente des crevettes. Elle crisse avec la base de ses antennes, surtout quand un prédateur approche. |
+| `note.creature.seaCucumber` | Sand goes in one end and out the other, and is stirred and aired on the way. | Le sable entre d'un côté et ressort de l'autre, remué et aéré au passage. |
+| `note.creature.parrotfish` | A parrotfish. At night it sleeps in its own mucus, and far fewer parasites reach it. | Un poisson-perroquet. La nuit, il dort dans son propre mucus, et bien moins de parasites l'atteignent. |
 
 ### Companions
 
@@ -973,6 +979,8 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.DISANTO2020` | Di Santo and others (2020), Marine Biology | Di Santo et autres (2020), Marine Biology |
 | `source.HAYES2022` | Hayes and others (2022), Revista de Biología Tropical | Hayes et autres (2022), Revista de Biología Tropical |
 | `source.PATEKLAB` | Patek Lab, Duke University, Spiny lobsters | Patek Lab, Duke University, Spiny lobsters |
+| `source.EOSCUCUMBER` | Eos, The Excremental Heroes of Coral Reef Ecosystems | Eos, The Excremental Heroes of Coral Reef Ecosystems |
+| `source.GRUTTER2011` | Grutter and others (2011), Biology Letters | Grutter et autres (2011), Biology Letters |
 
 ## Menus and settings
 

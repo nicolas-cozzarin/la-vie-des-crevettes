@@ -8,12 +8,15 @@ import {
   crevice,
   film,
   goldenFilm,
+  lawnGround,
+  lawnTurf,
   ledge,
   lobsterHole,
   longSpines,
   seaFan,
   turf,
   turned,
+  waitingCrack,
 } from '../coastParts';
 import { LOBSTER } from '../tuning';
 import type { AreaDef, CoverDef, FoodDef, LandmarkDef, ObstacleDef } from './types';
@@ -43,10 +46,7 @@ const LAWNS = [
 ];
 
 /** A crack beside each lawn, close enough to wait in for the fish to go. */
-const WAITING: CoverDef[] = LAWNS.map(({ x, y, r }, index) => {
-  const side = index % 2 === 0 ? 1 : -1;
-  return crevice(`crevice.lawn.${index + 1}`, x + side * (r + 200), y + 90, side);
-});
+const WAITING: CoverDef[] = LAWNS.map(waitingCrack);
 
 /** Zone F: the octopus's den, and the open floor round it. */
 const DEN = { x: 4900, y: 6300 };
@@ -97,9 +97,11 @@ function coral(x: number, y: number, r: number, which: (typeof CORALS)[number]):
 }
 
 const PLACED: ObstacleDef[] = [
-  // The ends of the edge strips, where the way in is.
+  // The ends of the edge strips, where the ways in and out are.
   boulder(17880, 4180, 190, 'a', 0.2),
   boulder(17880, 5820, 190, 'b', -0.2),
+  boulder(120, 4180, 190, 'b', 0.4),
+  boulder(120, 5820, 190, 'a', -0.3),
   // Zone A: the first heads, one of each.
   coral(16420, 4380, 200, 'b'),
   coral(16060, 5480, 230, 'a'),
@@ -202,20 +204,7 @@ const lee: CoverDef[] = fieldPoints({
 
 const COVER: CoverDef[] = [...SHELTERS, ...urchins, ...lee];
 
-/** A lawn: turf edge to edge, seven patches of it laid over one another so that no edge shows inside. */
-const lawns: FoodDef[] = LAWNS.flatMap((lawn, index) =>
-  Array.from({ length: 7 }, (_, patch) => {
-    const angle = (patch / 6) * Math.PI * 2 + index * 1.3 + ((patch * 5) % 3) * 0.16;
-    const away = patch === 6 ? 0 : lawn.r * (0.46 + ((patch * 3) % 4) * 0.07);
-    return turf(
-      `turf.lawn.${index + 1}.${patch + 1}`,
-      Math.round(lawn.x + Math.cos(angle) * away),
-      Math.round(lawn.y + Math.sin(angle) * away),
-      Math.round(lawn.r * (1.02 + ((patch * 7 + index) % 5) * 0.06)),
-      angle * 2.7,
-    );
-  }),
-);
+const lawns: FoodDef[] = LAWNS.flatMap(lawnTurf);
 
 /** Turf, film and golden film wherever there is a bare place between the heads. */
 const grazing: FoodDef[] = fieldPoints({
@@ -248,11 +237,7 @@ export const reef: AreaDef = {
   bodyLengthPx: BL,
   ground: 'reef.bed',
   // The lawns grow on bare rock.
-  groundPatches: LAWNS.map(({ x, y, r }) => ({
-    image: 'pools.rock',
-    zone: { x: x - r - 130, y: y - r - 130, w: 2 * r + 260, h: 2 * r + 260 },
-    feather: 170,
-  })),
+  groundPatches: LAWNS.map(lawnGround),
   spawn: { ...SPAWN, heading: Math.PI },
   light: { dapple: 'light.caustics', dappleStrength: 0.38 },
   sky: 1,
@@ -267,7 +252,8 @@ export const reef: AreaDef = {
     { image: 'lagoon.reef', side: 'right', from: 0, to: 4200, depth: 240 },
     { image: 'lagoon.reef', side: 'right', from: 5800, to: 10000, depth: 240 },
     { image: 'lagoon.reef', side: 'bottom', from: 0, to: 18000, depth: 240 },
-    { image: 'lagoon.reef', side: 'left', from: 0, to: 10000, depth: 240 },
+    { image: 'lagoon.reef', side: 'left', from: 0, to: 4200, depth: 240 },
+    { image: 'lagoon.reef', side: 'left', from: 5800, to: 10000, depth: 240 },
   ],
 
   obstacles: ROCKS,
@@ -334,7 +320,10 @@ export const reef: AreaDef = {
     { id: 'G', zone: { x: 300, y: 5200, w: 3100, h: 4400 } },
   ],
 
-  exits: [{ to: 'cove', zone: { x: 17910, y: 4200, w: 90, h: 1600 }, back: true, coast: true }],
+  exits: [
+    { to: 'cove', zone: { x: 17910, y: 4200, w: 90, h: 1600 }, back: true, coast: true },
+    { to: 'boulders', zone: { x: 0, y: 4200, w: 90, h: 1600 }, coast: true },
+  ],
 
   scatter: [
     // The reef's own rock comes through the sand on both sides of the lane, not on the flat.

@@ -82,6 +82,7 @@ const COAST_FIRST: Partial<Record<AreaId, string>> = {
   tidePools: 'narr.coast.pools',
   cove: 'narr.coast.cove',
   reef: 'narr.coast.reef',
+  boulders: 'narr.coast.boulders',
 };
 
 /**

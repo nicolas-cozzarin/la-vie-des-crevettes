@@ -455,6 +455,22 @@ In `src/art/painters/reef.ts`.
 | `octopus.eyes` | 260 by 150 | Built (T227). What shows of it in its den: a fold of skin and two eyes, a dark bar in each |
 | `food.turf` | 340 by 300 | Built (T226). A short dense lawn of algae, combed all ways |
 
+
+### The boulders
+
+In `src/art/painters/boulders.ts`.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `boulders.giant.a` | 1100 | Built (T230). The top of a rock as large as a house: worn faces, cracks, turf, pink crust. Solid, or the roof of a cave |
+| `boulders.giant.b` | 1100 | Built (T230). The same, flatter |
+| `boulders.giant.c` | 1100 | Built (T230). A third |
+| `boulders.mouth` | 460 by 560 | Built (T230). A way in under a great rock: a dark arch and the lip of rock over it. Opens to the right |
+| `boulders.dark` | 640 | Built (T230). The dark of a cave: clear in the middle, nearly black at the edge. Over the night, centred on the shrimp |
+| `boulders.seaCucumber` | 320 by 130 | Built (T231). A thick knobbly roll dusted with sand, feelers spread at its mouth. Faces right |
+| `boulders.sandString` | 90 by 60 | Built (T231). One heap of the string of sand it leaves |
+| `boulders.parrotfish` | 760 by 380 | Built (T232). A parrotfish asleep, and the bubble round it. Faces right |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.

@@ -12,9 +12,19 @@ import { isClear } from '../core/npc/steer';
 import { seededRandom, seedOf } from '../core/random';
 import { inRect } from '../core/world/zones';
 import type { AreaDef, CoastDef, Zone } from '../data/areas/types';
-import { ARM, GARDENER, PLUNGE, SAND_CRAB, SURF, TURTLE_ASLEEP } from '../data/tuning';
+import {
+  ARM,
+  CUCUMBER,
+  GARDENER,
+  PARROTFISH,
+  PLUNGE,
+  SAND_CRAB,
+  SURF,
+  TURTLE_ASLEEP,
+} from '../data/tuning';
 import type { LoadedArea, ViewRect } from './AreaLoader';
 import { Froth } from './Froth';
+import { BubbleView, CavesView, CucumberView } from './BoulderLife';
 import { DenView, GardenerView, leanSpines, LobsterView, seen } from './ReefLife';
 
 /** What the coast's own animals need to know on a frame. */
@@ -67,8 +77,8 @@ const BANDS = 5;
 /**
  * What lives on the coast after the story and nowhere else (doc 17): the
  * surf, the sand crabs in it, the turtle's hollow and the pelican (T225), and
- * those of the reef, drawn in `ReefLife.ts` (T226 to T228). It
- * draws them and steps their rules, which are in `src/core/coast/`. It tells
+ * those of the reef and the boulders, drawn in `ReefLife.ts` (T226 to T228)
+ * and `BoulderLife.ts` (T230 to T232). It draws them and steps their rules, which are in `src/core/coast/`. It tells
  * the play scene what they did to the player, and changes nothing itself.
  */
 export class CoastLife {
@@ -80,6 +90,9 @@ export class CoastLife {
   private readonly dens: DenView[];
   private readonly lobsters: LobsterView[];
   private readonly spines: LoadedArea['covers'];
+  private readonly caves: CavesView | null;
+  private readonly cucumbers: CucumberView[];
+  private readonly bubbles: BubbleView[];
   private now: SurfNow = surfAt(0, SURF);
   private seconds = 0;
 
@@ -116,6 +129,9 @@ export class CoastLife {
     this.dens = (coast.dens ?? []).map((den) => new DenView(scene, den, bl));
     this.lobsters = (coast.lobsters ?? []).map((one) => new LobsterView(scene, one, bl));
     this.spines = covers.filter((cover) => cover.def.image === 'reef.longSpines');
+    this.caves = coast.caves ? new CavesView(scene, coast.caves, bl) : null;
+    this.cucumbers = (coast.cucumbers ?? []).map((round) => new CucumberView(scene, round, bl));
+    this.bubbles = (coast.bubbles ?? []).map((one) => new BubbleView(scene, one, bl, dark));
   }
 
   update(dt: number, around: CoastAround): CoastDid {
@@ -123,11 +139,37 @@ export class CoastLife {
     this.now = surfAt(this.seconds, SURF);
     this.surf?.update(this.now, around.view);
     this.stepCrabs(dt, around);
+    const { player, dark, view } = around;
+    this.caves?.update(dt, player, dark, view);
+    // Out from under the turtle, or from over a sea cucumber, or off a sleeping fish.
+    let moved = this.turtle?.update(dt, around) ?? null;
+    for (const one of this.cucumbers) moved = one.update(dt, player, view) ?? moved;
+    for (const one of this.bubbles) moved = one.update(dt, player, dark, view) ?? moved;
+    const reef = this.stepReef(dt, around);
     return {
-      moved: this.turtle?.update(dt, around) ?? null,
+      ...reef,
+      moved,
       plunged: this.pelican?.update(dt, around) ?? null,
-      ...this.stepReef(dt, around),
+      met: [...reef.met, ...this.metAmongBoulders(player)],
     };
+  }
+
+  /** How far under a great rock the player is, 0 in the open to 1 (T230). */
+  get underRock(): number {
+    return this.caves?.dark ?? 0;
+  }
+
+  private metAmongBoulders(player: Point): string[] {
+    const near = (at: Point, by: number) =>
+      Math.hypot(at.x - player.x, at.y - player.y) <= by * this.bl;
+    const met: string[] = [];
+    if (this.cucumbers.some(({ rule }) => near(rule, CUCUMBER.met))) {
+      met.push('creature.seaCucumber');
+    }
+    if (this.bubbles.some(({ rule, at }) => rule.here && near(at, PARROTFISH.met))) {
+      met.push('creature.parrotfish');
+    }
+    return met;
   }
 
   /** The gardeners, the octopuses and the lobsters, and what they do to the player between them. */
@@ -171,6 +213,9 @@ export class CoastLife {
       gardeners: this.gardeners.map(({ rule }) => rule.part),
       arms: this.dens.map(({ rule }) => rule.part),
       rasping: this.lobsters.some(({ rule }) => rule.rasping !== null),
+      underRock: this.underRock,
+      cucumbers: this.cucumbers.map(({ rule }) => ({ x: rule.x, y: rule.y })),
+      bubbles: this.bubbles.map(({ rule }) => rule.here),
     };
   }
 

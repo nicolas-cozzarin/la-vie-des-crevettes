@@ -14,7 +14,7 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
 | Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
 | 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
-| The coast after the story | D52, doc 17. In parts that can each be played: the tide and the tide pools (T220 to T224), the cove and the reef, the boulders and the blue edge, the coast's map in the carnet | The tide pools, the cove (T225) and the reef (T226 to T228) built, with their lines and notes, which the author accepted (T229). Left of them: the lines to be recorded, and their own music and sounds (T223) |
+| The coast after the story | D52, doc 17. In parts that can each be played: the tide and the tide pools (T220 to T224), the cove and the reef, the boulders and the blue edge, the coast's map in the carnet | The tide pools, the cove (T225), the reef (T226 to T228) and the boulders (T230 to T232) built, with their lines and notes, which the author accepted (T229). Left of them: the lines to be recorded, and their own music and sounds (T223) |
 | Later | Painted art, a gamepad, more languages, the other three stretches of doc 17, a page for teachers | |
 
 ## Next

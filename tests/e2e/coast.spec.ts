@@ -199,6 +199,53 @@ test.describe('the coast beyond the story', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the reef leads on to the boulders, where it is dark under the rocks by day', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('reef', 420, 5000));
+    await page.keyboard.down('ArrowLeft');
+    await inPlace(page, 'boulders');
+    await page.keyboard.up('ArrowLeft');
+    await says(page, 'narr.coast.boulders');
+    expect((await kept(page)).discoveries).toContain('place.boulders');
+
+    // Through the first door, out of the day.
+    await page.goto('./?explore=boulders&at=11000,5430&time=day&debug');
+    await inPlace(page, 'boulders');
+    expect(await page.evaluate(() => window.__lvdc?.day()?.night)).toBe(0);
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForFunction(() => (window.__lvdc?.coast()?.underRock ?? 0) > 0.95, null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.up('ArrowLeft');
+    const inside = await page.evaluate(() => window.__lvdc?.day());
+    expect(inside?.phase).toBe('day');
+    expect(inside?.night).toBeGreaterThan(0.3);
+    expect(errors).toEqual([]);
+  });
+
+  test('a parrotfish sleeps among the boulders at night, and is not there by day', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    const asleep = () => page.evaluate(() => window.__lvdc?.coast()?.bubbles ?? []);
+    await page.goto('./?explore=boulders&at=14200,7230&time=day&debug');
+    await inPlace(page, 'boulders');
+    expect(await asleep()).not.toContain(true);
+    await page.goto('./?explore=boulders&at=14200,7230&time=night&debug');
+    await inPlace(page, 'boulders');
+    await page.waitForFunction(
+      () => window.__lvdc?.feelings()?.discovered.includes('creature.parrotfish'),
+      null,
+      { timeout: 30_000 },
+    );
+    expect(await asleep()).not.toContain(false);
+    expect(errors).toEqual([]);
+  });
+
   test('in the story the same wall of roots is shut', async ({ page }) => {
     const errors = watchErrors(page);
     await continueLife(page, lifeIn('mangrove', 3800, 3560, 1));

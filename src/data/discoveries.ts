@@ -60,6 +60,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   },
   { id: 'place.cove', group: 'places', image: 'lagoon.shore', coast: true },
   { id: 'place.reef', group: 'places', image: 'reef.coral.b', coast: true },
+  { id: 'place.boulders', group: 'places', image: 'boulders.giant.a', coast: true },
   // The other life's four places (T52), drawings with no words (T158).
   { id: 'place.tank', group: 'places', image: 'farm.place.tank' },
   { id: 'place.bag', group: 'places', image: 'farm.bag' },
@@ -137,6 +138,20 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
     coast: true,
   },
   { id: 'creature.arm', group: 'creatures', image: 'octopus.arm', coast: true },
+  {
+    id: 'creature.seaCucumber',
+    group: 'creatures',
+    image: 'boulders.seaCucumber',
+    note: ['EOSCUCUMBER'],
+    coast: true,
+  },
+  {
+    id: 'creature.parrotfish',
+    group: 'creatures',
+    image: 'boulders.parrotfish',
+    note: ['GRUTTER2011'],
+    coast: true,
+  },
   { id: 'thing.seedPod', group: 'things', image: 'thing.seedPod.lying', note: ['SIPROPAGULES'] },
   { id: 'thing.sunkenBranch', group: 'things', image: 'thing.sunkenBranch' },
   { id: 'thing.crabPellets', group: 'things', image: 'thing.crabPellets' },

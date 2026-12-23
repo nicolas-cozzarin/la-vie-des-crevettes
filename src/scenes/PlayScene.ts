@@ -35,6 +35,7 @@ import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/sc
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
 import type { ThreatEvent } from '../core/threat/ThreatDirector';
 import { distanceToCover, isUnder, nearestCover } from '../core/world/cover';
+import { underRock } from '../core/coast/cave';
 import { coastSeconds, dayAt, passTime, untilPhase } from '../core/world/coastClock';
 import { tideStart } from '../core/world/tide';
 import { DayCycle, next as nextPhase } from '../core/world/dayCycle';
@@ -68,6 +69,7 @@ import { FOODS } from '../data/foods';
 import { FARM_LINES, FARM_SAID, saidWithChange } from '../data/story';
 import {
   BLOWHOLE,
+  CAVE,
   PLUNGE,
   BOND,
   BURROW,
@@ -1852,7 +1854,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const context: FeelingsContext = {
       motion: this.motion.mode,
       activity: this.activity.name,
-      hidden: this.activity.tucked,
+      hidden: this.activity.tucked || this.inCave,
       nearCover: this.activity.canHide(x, y, this.shelters),
       moving,
       tired: this.motion.tired,
@@ -2037,6 +2039,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.area.sand === true &&
       // Under a farm pond's green water there is no glare (D51).
       !this.farm &&
+      !this.inCave &&
       !this.activity.tucked &&
       !this.activity.canHide(x, y, this.shelters);
     this.glare.step({ day: this.day?.phase === 'day', open });
@@ -2135,8 +2138,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       vx: this.motion.vx,
       vy: this.motion.vy,
       mode: this.motion.mode,
-      hidden: this.activity.tucked,
-      underCover,
+      hidden: this.activity.tucked || this.inCave,
+      underCover: underCover || this.inCave,
       darted,
       // No threat may start from the shelter of a molt until the shell is hard, a companion's too.
       soft: this.feelings.has('soft') || this.molting.molt.guarded || this.shoal.moltGuarded,
@@ -2231,7 +2234,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       passTime(this.life, time - frame);
     }
     const movers = [{ id: 'player', x: this.motion.x, y: this.motion.y }, ...this.shoal.greetable];
-    drawn.update(frame, day.light, this.cameras.main.worldView, movers);
+    // Under the great rocks of the coast it is dark by day too (T230).
+    const under = this.coast?.underRock ?? 0;
+    const light = under > 0 ? underRock(day.light, under, DAY.night) : day.light;
+    drawn.update(frame, light, this.cameras.main.worldView, movers);
     // The first time the water lights up in the shrimp's own wake.
     if (drawn.glowingByPlayer && this.discovery.add('thing.glowingPlankton')) {
       this.found('thing.glowingPlankton');
@@ -2292,6 +2298,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private get nowDark(): boolean {
     const phase = this.day?.phase;
     return phase === 'dusk' || phase === 'night';
+  }
+
+  /** In a cave of the boulders, as dark as night: nothing outside sees her there (T230). */
+  private get inCave(): boolean {
+    return (this.coast?.underRock ?? 0) >= CAVE.shelter;
   }
 
   /** The coast's own animals and its surf: what they do, and what the player feels of it (T225). */

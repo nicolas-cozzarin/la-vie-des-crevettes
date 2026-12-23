@@ -1,4 +1,6 @@
 import type { ArmTuning } from '../core/coast/arm';
+import type { WallTuning } from '../core/coast/cave';
+import type { CucumberTuning } from '../core/coast/cucumber';
 import type { GardenerTuning } from '../core/coast/gardener';
 import type { LobsterTuning } from '../core/coast/lobster';
 import type { PlungeTuning } from '../core/coast/plunge';
@@ -177,6 +179,55 @@ export const LOBSTER: LobsterTuning & { width: number; antenna: number } = {
 
 /** How far long spines lean toward a shrimp close by, in BL, and from how far off (T226). */
 export const SPINES = { lean: 0.09, from: 3 };
+
+/** Caves under the boulders (T230). `stone`, `door`: pixels, as in `caveWall`. */
+export const CAVE: WallTuning &
+  Record<
+    'over' | 'edge' | 'adapts' | 'left' | 'veil' | 'shelter' | 'glow' | 'shines' | 'daylight',
+    number
+  > = {
+  stone: 135,
+  door: 400,
+  /** How far the great rock reaches over the ring, as a share of a stone. */
+  over: 0.75,
+  /** BL from the ring in over which it grows dark, and the seconds the eye needs for all of it. */
+  edge: 1.4,
+  adapts: 1.1,
+  /** What is left of the rock overhead, and how thick the dark is, when all the way in. */
+  left: 0,
+  veil: 0.62,
+  /** Daylight at a way out, seen from inside: BL across, how strong, its colour. */
+  glow: 10,
+  shines: 0.34,
+  daylight: 0xbfe0d8,
+  /** This dark, a hunter outside does not see her. */
+  shelter: 0.5,
+};
+
+/** The sea cucumber on its round (T231). `width`, `heap`, `met`: BL. `body`: half its length and width. */
+export const CUCUMBER: CucumberTuning & {
+  width: number;
+  heap: number;
+  met: number;
+  body: { long: number; wide: number };
+} = {
+  creeps: 0.06,
+  heaps: 16,
+  apart: 0.42,
+  behind: 1.25,
+  width: 2.5,
+  heap: 0.62,
+  met: 2.6,
+  body: { long: 1.05, wide: 0.2 },
+};
+
+/** The parrotfish asleep in its bubble (T232). BL, and seconds a breath. */
+export const PARROTFISH = {
+  width: 5.2,
+  body: { long: 2.2, wide: 1.1 },
+  breath: 5,
+  met: 3.4,
+};
 
 /** The blowhole of the tide pools (T222). */
 export const BLOWHOLE = {

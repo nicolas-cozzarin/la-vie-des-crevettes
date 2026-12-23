@@ -103,6 +103,7 @@ export const AREA_SOUND: Record<
   tidePools: { music: 'music.lagoon', ambience: 'amb.sea' },
   cove: { music: 'music.lagoon', ambience: 'amb.sea' },
   reef: { music: 'music.lagoon', ambience: 'amb.sea' },
+  boulders: { music: 'music.lagoon', ambience: 'amb.sea' },
   // The other life has no music (doc 18, level 4); its beds are made by code (T158).
   tank: { music: null, ambience: 'amb.tank' },
   bag: { music: null, ambience: 'amb.bag' },

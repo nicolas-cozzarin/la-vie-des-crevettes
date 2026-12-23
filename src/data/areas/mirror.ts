@@ -125,6 +125,23 @@ export function mirrorArea(area: AreaDef): AreaDef {
         x: x(one.x),
         heading: Math.PI - one.heading,
       })),
+      caves: area.coast.caves?.map((cave) => ({
+        ...cave,
+        x: x(cave.x),
+        doors: cave.doors.map((angle) => Math.PI - angle),
+        rotation: turn(cave.rotation),
+      })),
+      cucumbers: area.coast.cucumbers?.map((round) => ({
+        ...round,
+        x: x(round.x),
+        from: Math.PI - round.from,
+        way: round.way === 1 ? (-1 as const) : (1 as const),
+      })),
+      bubbles: area.coast.bubbles?.map((one) => ({
+        ...one,
+        x: x(one.x),
+        heading: Math.PI - one.heading,
+      })),
     },
     anemones: area.anemones?.map((one) => ({ ...one, x: x(one.x) })),
     thinWater: area.thinWater?.map((thin) => ({ ...thin, zone: zone(thin.zone) })),

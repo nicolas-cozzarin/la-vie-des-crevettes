@@ -16,6 +16,7 @@ const MODES: readonly (readonly [scene: string, mode: TouchMode])[] = [
   ['Settings', 'menu'],
   ['Controls', 'menu'],
   ['About', 'menu'],
+  ['PondPage', 'menu'],
   ['Pause', 'off'],
   ['Title', 'off'],
   ['Play', 'play'],

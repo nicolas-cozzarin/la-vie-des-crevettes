@@ -1,4 +1,6 @@
+import type { PondChange } from '../../core/farm/changes';
 import type { AreaId, LifeStage } from '../../core/world/kinds';
+import { changedPond } from '../changedPond';
 import { WORLD } from '../tuning';
 import { channel } from './channel';
 import { comingBack } from './comingBack';
@@ -93,11 +95,20 @@ export const DRAWN_FOR: Record<PlayableArea, number> = {
  * An area as it is played: turned round if the coast is (`WORLD.mirror`).
  * `from` is the place the shrimp comes from: back from beyond it, in the
  * free life, it arrives on the far side (T163). `free`: in the free life the
- * place has its openings to the coast too (T221).
+ * place has its openings to the coast too (T221). `changes` are those made in
+ * the farm's pond so far, in "Another pond" (D51).
  */
-export function areaFor(id: PlayableArea, from?: PlayableArea, free = from !== undefined): AreaDef {
+export function areaFor(
+  id: PlayableArea,
+  from?: PlayableArea,
+  {
+    free = from !== undefined,
+    changes = [],
+  }: { free?: boolean; changes?: readonly PondChange[] } = {},
+): AreaDef {
   const place = from === undefined ? null : storyArea(from);
-  const played: AreaDef = free ? opened(AREAS[id]) : AREAS[id];
+  const own: AreaDef = farmPlace(id) ? changedPond(AREAS[id], changes) : AREAS[id];
+  const played = free ? opened(own) : own;
   const area = place ? comingBack(played, place) : played;
   return WORLD.mirror ? mirrorArea(area) : area;
 }

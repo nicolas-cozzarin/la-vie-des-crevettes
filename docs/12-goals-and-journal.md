@@ -309,6 +309,8 @@ The page "Among humans" and its cards come with D39. They are listed, with what 
 
 "Two lives" (D50, T194) is one page over both sides. Its lines and their sources are in `src/data/lives.ts`, its texts in doc 13. Up and Down choose a line across both sides. Opened on the farm, the carnet opens there, at the last line filled, and the lines filled since it was last opened write themselves. At the end of the farm's life it opens there by itself, after the white and the silence: the last line, "How it ends", writes itself as the narrator says `fact.howYoung`. It then closes on the title. Nothing new is kept in the save: the page is read from the cards.
 
+"Another pond" (D51, T211) has a page of its own, `PondPage`, which is not in the carnet: the carnet's paper, with four pictures side by side. After each night it asks "What will change?". What has changed is in colour with its name and its short fact. The rest is in pencil, with its card's question. Left and Right go from one to the next, Enter or a tap chooses it, and its colours come. Down, or Escape, goes to "Title screen". After the gate and the white it opens once more, "What changed", with all four in colour. A fact shown there unlocks its card. Nothing else is kept: the pond begins again each time.
+
 ## Icons
 
 One hand for all of them: a dark pencil-ink line of even weight, slightly wobbly, with one flat watercolour wash that does not quite fill the line. Drawn by code like everything else (doc 14).

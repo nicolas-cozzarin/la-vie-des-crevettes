@@ -320,7 +320,7 @@ export const COVER = {
  * light, at dusk, at night and under a cloud.
  */
 export const SHADE = {
-  kinds: ['tangle', 'hollow', 'overhang'] as const,
+  kinds: ['tangle', 'hollow', 'overhang', 'sheet'] as const,
   size: 2.1,
   offset: { x: 0.12, y: 0.18 },
   alpha: 0.7,
@@ -1628,6 +1628,7 @@ export const FARM = {
       hide: 34,
       greet: 30,
       rest: 34,
+      dig: 40,
       breathe: 40,
       molt: 40,
       gate: 45,
@@ -1735,6 +1736,7 @@ export const FARM = {
       made: 4.4,
       gone: 5.2,
       size: [0.86, 1.1] as [number, number],
+      shelter: { share: 0.7, reach: 2.6 },
       walk: 0.5,
       swim: 1.2,
       stray: 0.6,
@@ -1744,10 +1746,13 @@ export const FARM = {
         graze: [2.5, 6] as [number, number],
         groom: [2.5, 5] as [number, number],
         swim: [0.6, 1.4] as [number, number],
+        dig: [14, 40] as [number, number],
       },
+      out: 9,
+      // Nothing to dig into on plastic. On sand, see `FARM.changed`.
       chosen: {
-        day: { rest: 3, walk: 4, graze: 3, groom: 2, swim: 0.6 },
-        night: { rest: 1.5, walk: 5, graze: 2, groom: 1, swim: 2 },
+        day: { rest: 3, walk: 4, graze: 3, groom: 2, swim: 0.6, dig: 0 },
+        night: { rest: 1.5, walk: 5, graze: 2, groom: 1, swim: 2, dig: 0 },
       },
       drag: 0.4,
       apart: 0.54,
@@ -1825,6 +1830,29 @@ export const FARM = {
         zoom: 0.2,
       },
     },
+  },
+  /**
+   * "Another pond" (D51, T210): the pond again, and after each night one
+   * thing in it changes. Everything not here is the pond's own.
+   */
+  changed: {
+    /** Seconds of each phase, shorter than the pond's: one thing is asked in each day. */
+    day: { day: 18, dusk: 6, night: 16, dawn: 5 },
+    thinAt: 0.1,
+    /** Fewer: about an eighth as many on the same floor, and few swim above. On sand most lie dug in by day. */
+    crowd: { fewer: { spacing: 2.1, over: 2 }, sand: { day: 9, night: 0.4 } },
+    /** While there are as many as before: one walks into the shrimp every so many seconds as it lies still. */
+    bother: 4,
+    /** Seconds lying still with nobody bumping in, for "Find room to rest". */
+    still: 6,
+    /** Seconds of eating, for "Find food". */
+    eaten: 1.5,
+    /** Comfort goes no higher than `from`, and `each` more for every change. */
+    comfort: { from: 0.25, each: 0.16 },
+    /** With more air, fine bubbles all round the view, `count` of them; the water goes round this much faster. */
+    air: { bubbles: 95, stir: 1.8 },
+    /** The view darkens over `leave` s before the page, and comes back over `come` s after it. */
+    fade: { leave: 1.2, come: 1.2 },
   },
   white: { fade: 1, silence: 3 },
   fade: 1.5,

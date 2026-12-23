@@ -3,6 +3,7 @@ import { MOOD_EXPRESSIONS, STAGE_LOOKS, withConditions } from '../art/expression
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
 import type { OtherShrimp } from '../core/activity/Activity';
+import { changedCrowd, type PondChange } from '../core/farm/changes';
 import { Crowding, PondCrowd, swims, type PondFloor, type Stranger } from '../core/farm/pondCrowd';
 import { Scrape } from '../core/farm/scrape';
 import type { BondStage } from '../core/feelings/types';
@@ -43,6 +44,11 @@ const WHEEL_TURNS = 2.2;
 /** Seconds a stranger flinches after it has bumped the shrimp, or been met by its flip. */
 const FLINCH = 0.35;
 const STILL_FEEL = MOOD_EXPRESSIONS.calm;
+/**
+ * The sand over a stranger dug in (D51): the picture's width in BL, where
+ * the body's own point is along it, and the seconds it takes to dig in or out.
+ */
+const DUG = { width: 1.34, at: 0.7, time: 0.9 };
 /** Stranger ids begin so: a greeting with one bonds nobody. */
 export const STRANGER = 'stranger.';
 
@@ -62,6 +68,12 @@ interface Pictured {
   shown: number;
   /** Seconds into what it is doing, each its own. */
   time: number;
+}
+
+/** The sand over one dug in: 0 to 1, how far. */
+interface Mound {
+  image: Phaser.GameObjects.Image;
+  shown: number;
 }
 
 interface Wheel {
@@ -128,6 +140,7 @@ export class FarmPond {
   private readonly pictured = new Map<Stranger, Pictured>();
   /** Pictures let go, to be used again. */
   private readonly spare: Phaser.GameObjects.Image[] = [];
+  private readonly mounds = new Map<Stranger, Mound>();
   private readonly wheels: Wheel[] = [];
   /** The wheel the shrimp is drawn to on the thin night, or null. */
   private calling: Wheel | null = null;
@@ -149,8 +162,16 @@ export class FarmPond {
     private readonly scene: Phaser.Scene,
     private readonly area: AreaDef & { farmPond: FarmPondDef },
     private readonly bl: number,
+    /** What has changed in "Another pond" (D51). */
+    private readonly changes: readonly PondChange[] = [],
   ) {
-    this.crowd = new PondCrowd(FARM.pond.crowd, this.floor, bl, seedOf(`${area.id}:strangers`));
+    this.crowd = new PondCrowd(
+      changedCrowd(FARM.pond.crowd, changes, FARM.changed.crowd),
+      this.floor,
+      bl,
+      seedOf(`${area.id}:strangers`),
+      (area.cover ?? []).filter((cover) => cover.kind === 'sheet'),
+    );
     this.frames = new ShrimpFrames(
       scene,
       'farm.pond.others',
@@ -163,13 +184,19 @@ export class FarmPond {
     }
     for (const wheel of area.farmPond.wheels) this.addWheel(wheel.x, wheel.y, wheel.heading);
     const bubble = ensureTexture(scene, 'fx.bubble');
-    for (let index = 0; index < FARM.pond.air.count; index++) {
+    const count = this.stirred ? FARM.changed.air.bubbles : FARM.pond.air.count;
+    for (let index = 0; index < count; index++) {
       const image = scene.add
         .image(0, 0, bubble)
         .setDepth(DEPTH.midWater + 2)
         .setVisible(false);
       this.bubbles.push({ image, x: 0, y: 0, way: 0, age: 0, life: 0, size: 0 });
     }
+  }
+
+  /** The wheels stir the water everywhere, and bubbles go through all of it (D51). */
+  private get stirred(): boolean {
+    return this.changes.includes('air');
   }
 
   /** The pond's floor, inside its banks. */
@@ -348,6 +375,7 @@ export class FarmPond {
     }
     this.drawRigs(dt, player);
     this.drawPictures(dt, player);
+    if (this.area.sand) this.drawMounds(dt, player);
     this.drawWheels(dt, player);
   }
 
@@ -472,6 +500,49 @@ export class FarmPond {
     }
   }
 
+  /** The sand over those dug in, their eyes and antennae out of it (D51). */
+  private drawMounds(dt: number, player: { x: number; y: number }): void {
+    const reach = FARM.pond.seen * this.bl;
+    const near = new Set<Stranger>();
+    for (const one of this.crowd.members) {
+      if (Math.hypot(one.x - player.x, one.y - player.y) > reach) continue;
+      near.add(one);
+      const dug = one.doing === 'dig';
+      let mound = this.mounds.get(one);
+      if (!mound) {
+        if (!dug) continue;
+        // One that the view comes upon has been there a while.
+        const settled = !this.pictured.has(one) || this.time < DUG.time;
+        mound = {
+          image: this.scene.add
+            .image(0, 0, ensureTexture(this.scene, 'farm.pond.dug'))
+            .setOrigin(DUG.at, 0.5)
+            .setDepth(DEPTH.bedAnimals - 0.4),
+          shown: settled ? 1 : 0,
+        };
+        this.mounds.set(one, mound);
+      }
+      mound.shown = Math.min(1, Math.max(0, mound.shown + (dug ? dt : -dt) / DUG.time));
+      if (mound.shown === 0) {
+        mound.image.destroy();
+        this.mounds.delete(one);
+        continue;
+      }
+      const width = DUG.width * this.bl * one.size;
+      const { alpha } = this.seen(one, player);
+      mound.image
+        .setPosition(one.x, one.y)
+        .setRotation(one.heading)
+        .setDisplaySize(width, width * (mound.image.frame.height / mound.image.frame.width))
+        .setAlpha(mound.shown * Math.min(1, alpha * 1.6));
+    }
+    for (const [one, mound] of this.mounds) {
+      if (near.has(one)) continue;
+      mound.image.destroy();
+      this.mounds.delete(one);
+    }
+  }
+
   private takeImage(depth: number): Phaser.GameObjects.Image {
     const image = this.spare.pop() ?? this.scene.add.image(0, 0, this.frames.key(0));
     return image.setVisible(true).setDepth(depth);
@@ -495,6 +566,10 @@ export class FarmPond {
       one.age += dt;
       if (one.age >= one.life) {
         one.image.setVisible(false);
+        if (this.stirred) {
+          this.bubbleAnywhere(one, player);
+          continue;
+        }
         if (!wheel) continue;
         // Out from the paddles, most of them toward the shrimp, some already on their way.
         const toward = Math.atan2(player.y - wheel.y, player.x - wheel.x);
@@ -520,13 +595,29 @@ export class FarmPond {
     }
   }
 
+  /** Fine bubbles all round the view, going the way the water goes (D51). */
+  private bubbleAnywhere(one: Bubble, player: { x: number; y: number }): void {
+    const middle = { x: this.area.size.w / 2, y: this.area.size.h / 2 };
+    const round = Math.atan2(player.y - middle.y, player.x - middle.x) + Math.PI / 2;
+    const angle = this.random() * Math.PI * 2;
+    const out = Math.sqrt(this.random()) * FARM.pond.seen * 1.3 * this.bl;
+    one.way = round + (this.random() + this.random() - 1) * 0.6;
+    one.x = player.x + Math.cos(angle) * out;
+    one.y = player.y + Math.sin(angle) * out;
+    one.life = 2.5 + 2.5 * this.random();
+    // At first some are already on their way.
+    one.age = one.size === 0 ? this.random() * one.life * 0.8 : 0;
+    one.size = 0.06 + 0.13 * this.random() ** 2;
+  }
+
   /** For the browser test and the debug snapshot. */
-  get shown(): { rigs: number; pictures: number; above: number } {
+  get shown(): { rigs: number; pictures: number; above: number; dug: number } {
     const pictured = [...this.pictured.keys()];
     return {
       rigs: this.rigs.filter((drawn) => drawn.who !== null).length,
       pictures: pictured.filter((one) => !one.over).length,
       above: pictured.filter((one) => one.over).length,
+      dug: this.crowd.members.filter((one) => one.doing === 'dig').length,
     };
   }
 
@@ -541,6 +632,8 @@ export class FarmPond {
       a.destroy();
       b.destroy();
     }
+    for (const { image } of this.mounds.values()) image.destroy();
+    this.mounds.clear();
     for (const { image } of this.bubbles) image.destroy();
     this.rigs.length = 0;
     this.pictured.clear();

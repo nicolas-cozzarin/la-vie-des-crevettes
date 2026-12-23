@@ -11,13 +11,31 @@ import type { DayPhase } from '../feelings/types';
  */
 
 /** What the pond brings, by name: the aims, and the body turned dark. */
-export type PondBeat = 'hide' | 'greet' | 'dark' | 'rest' | 'breathe' | 'molt';
+export type PondBeat =
+  | 'hide'
+  | 'greet'
+  | 'dark'
+  | 'rest'
+  | 'breathe'
+  | 'molt'
+  // In "Another pond" (D51): the first night as it was, what each change brings, and the last calm day.
+  | 'again'
+  | 'room'
+  | 'sand'
+  | 'sheets'
+  | 'stirred'
+  | 'eat'
+  | 'stay';
 
 export interface PondNightsTuning {
+  /** The phase the first day opens at. Left out, day. */
+  start?: DayPhase;
   /** How many days and nights there are; the last night ends the pond. */
   nights: number;
-  /** The night on which the water thins, until the dawn has passed. */
-  thin: number;
+  /** The day after whose dawn the pond is left for a while, and something in it changes (D51). Left out, none. */
+  until?: number;
+  /** The night on which the water thins, until the dawn has passed; each night; or none. */
+  thin: number | 'each' | null;
   /** The share of that night after which it is thin. */
   thinAt: number;
   /** What each phase of each day brings, in order. */
@@ -31,7 +49,7 @@ export class PondNights {
   private due: PondBeat | null;
 
   constructor(private readonly tuning: PondNightsTuning) {
-    this.due = this.brought('day');
+    this.due = this.brought(tuning.start ?? 'day');
   }
 
   /**
@@ -42,6 +60,11 @@ export class PondNights {
     if (phase === 'day') this.day += 1;
     this.due = this.brought(phase);
     return phase === 'night' && this.day >= this.tuning.nights;
+  }
+
+  /** The dawn of the last day here has passed: something in the pond changes now (D51). */
+  get over(): boolean {
+    return this.tuning.until !== undefined && this.day > this.tuning.until;
   }
 
   /** What comes now, once: when `ready`, the narrator being free. */
@@ -60,7 +83,7 @@ export class PondNights {
   /** Whether the water is thin now, everywhere but where a wheel churns it. */
   thin(phase: DayPhase, along: number): boolean {
     const t = this.tuning;
-    if (this.day !== t.thin) return false;
+    if (t.thin !== 'each' && this.day !== t.thin) return false;
     return phase === 'dawn' || (phase === 'night' && along >= t.thinAt);
   }
 

@@ -1,5 +1,6 @@
 import type { NarrationLine } from '../core/narration/NarrationQueue';
 import type { StoryStep } from '../core/progress/Story';
+import { changesLeft, type PondChange } from '../core/farm/changes';
 import { CARDS } from './journal';
 
 /** The story steps: chapters 0 to 5 (doc 12, "Story steps"). */
@@ -146,6 +147,18 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.f.gate': { must: true },
   'narr.f.wild': { must: true },
   'narr.f.pull': { must: true },
+  // "Another pond": the same (D51, T212).
+  'narr.p.start': { must: true },
+  'narr.p.fewer': { must: true },
+  'narr.p.still': { must: true },
+  'narr.p.sand': { must: true },
+  'narr.p.dug': { must: true },
+  'narr.p.sheets': { must: true },
+  'narr.p.under': { must: true },
+  'narr.p.air': { must: true },
+  'narr.p.ate': { must: true },
+  'narr.p.last': { must: true },
+  'narr.p.gate': { must: true },
   'narr.fewer': {},
   'narr.mood.calm': { must: true },
   'narr.mood.hungry': { must: true },
@@ -197,3 +210,19 @@ export const FARM_SAID: Readonly<Record<'tank' | 'bag' | 'pond', readonly string
       'fact.lastMinutes',
     ),
 };
+
+/** The lines of each change in "Another pond" and its fact, to load ahead (D51). */
+const SAID_WITH: Readonly<Record<PondChange, readonly string[]>> = {
+  fewer: ['narr.p.fewer', 'narr.p.still', 'fact.fewerOthers'],
+  sand: ['narr.p.sand', 'narr.p.dug', 'fact.earthFloor'],
+  sheets: ['narr.p.sheets', 'narr.p.under', 'fact.hangingSheets'],
+  air: ['narr.p.air', 'narr.p.ate', 'fact.moreAir'],
+};
+
+/** What the narrator says in the pond with these changes: the last one's lines, and once all are made the end's. */
+export function saidWithChange(made: readonly PondChange[]): readonly string[] {
+  const last = made[made.length - 1];
+  if (!last) return ['narr.p.start'];
+  const end = ['narr.p.last', 'narr.p.gate', 'narr.f.wild', 'narr.f.pull', 'fact.lastMinutes'];
+  return [...SAID_WITH[last], ...(changesLeft(made).length === 0 ? end : [])];
+}

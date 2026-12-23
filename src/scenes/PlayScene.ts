@@ -34,7 +34,7 @@ import { seededRandom, seedOf } from '../core/random';
 import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/scent/ribbons';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
 import type { ThreatEvent } from '../core/threat/ThreatDirector';
-import { distanceToCover, isUnder } from '../core/world/cover';
+import { distanceToCover, isUnder, nearestCover } from '../core/world/cover';
 import { coastSeconds, dayAt, passTime, untilPhase } from '../core/world/coastClock';
 import { tideStart } from '../core/world/tide';
 import { DayCycle, next as nextPhase } from '../core/world/dayCycle';
@@ -65,7 +65,7 @@ import {
 } from '../data/areas';
 import type { AreaDef } from '../data/areas/types';
 import { FOODS } from '../data/foods';
-import { FARM_LINES, FARM_SAID } from '../data/story';
+import { FARM_LINES, FARM_SAID, saidWithChange } from '../data/story';
 import {
   BLOWHOLE,
   BOND,
@@ -113,6 +113,7 @@ import {
 } from '../data/tuning';
 import { debugState } from '../debug';
 import { LastNight, type LastNightEvent } from '../core/farm/lastNight';
+import { changedComfort, changedNights, opensAt, type PondChange } from '../core/farm/changes';
 import { PondNights } from '../core/farm/pondNights';
 import { SandLid } from '../entities/SandLid';
 import { ShrimpRig } from '../entities/ShrimpRig';
@@ -149,6 +150,7 @@ import { Pond, POND_ONE } from '../systems/Pond';
 import { FarmGate, WILD_ONE } from '../systems/FarmGate';
 import { FarmGuide } from '../systems/FarmGuide';
 import { FarmPond, STRANGER } from '../systems/FarmPond';
+import { ChangedPondStory } from '../systems/ChangedPondStory';
 import { PondStory } from '../systems/PondStory';
 import { WaterLight } from '../systems/WaterLight';
 import { WaterSpecks } from '../systems/WaterSpecks';
@@ -159,6 +161,7 @@ import { Clouds } from '../systems/Clouds';
 import type { GameHost } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
+import type { PondPageData } from './PondPageScene';
 
 export interface PlayData {
   area?: string;
@@ -176,6 +179,8 @@ export interface PlayData {
   from?: PlayableArea;
   /** The colour it fades in from: black, unless the place before ended in light, as the bag does. */
   arrivingFrom?: { r: number; g: number; b: number };
+  /** "Another pond" (D51): what has changed in the farm's pond so far. Left out, the farm's own life. */
+  changes?: readonly PondChange[];
 }
 
 /** The player's shrimp on the event bus. */
@@ -397,6 +402,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** Its gate in the bottom bank, and its last night, once begun (T157). */
   private gate: FarmGate | null = null;
   private lastNight: LastNight | null = null;
+  /** "Another pond" (D51): the changes made so far, or null in the farm's own life. */
+  private changes: readonly PondChange[] | null = null;
+  /** Ate on the last frame. */
+  private ate = false;
   /** The picture has gone white at its end: nothing more moves or sounds. */
   private white = false;
   /** The sand over the shrimp when it digs in, where the bed is sand. */
@@ -426,8 +435,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.areaId = data.area !== undefined && isPlayableArea(data.area) ? data.area : FIRST_AREA;
     this.explore = data.explore === true;
     this.resume = !this.explore && data.resume === true;
-    this.start =
-      (this.explore || this.resume) && data.at ? pointFor(this.areaId, data.at.x, data.at.y) : null;
+    this.changes = farmPlace(this.areaId) && data.changes ? [...data.changes] : null;
+    const starts = this.explore || this.resume || this.changes !== null;
+    this.start = starts && data.at ? pointFor(this.areaId, data.at.x, data.at.y) : null;
     this.keptAt = this.resume && data.at ? { ...data.at } : null;
     this.life = data.life ?? newLife();
     this.arriving = data.arriving === true;
@@ -438,7 +448,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
 
   create(): void {
     // The free life may come into a place from its far side (T163).
-    const placed = areaFor(this.areaId, this.free ? this.from : undefined, this.free);
+    const placed = areaFor(this.areaId, this.free ? this.from : undefined, {
+      free: this.free,
+      changes: this.changes ?? [],
+    });
     const usual = areaFor(this.areaId).spawn;
     const cameBack = placed.spawn.x !== usual.x || placed.spawn.y !== usual.y;
     // Currents that run with the tide change as it does: this place has its own.
@@ -540,10 +553,19 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const phase: DayPhase = (this.explore ? exploreTime() : null) ?? 'day';
       // The other life's pond has days of its own, shorter, and no glowing plankton (T156).
       const pond = farmPlace(this.areaId);
+      const changes = this.changes;
       this.day = new DayCycle(
-        pond ? { ...DAY, length: FARM.pond.day, night: FARM.pond.night } : DAY,
+        pond
+          ? {
+              ...DAY,
+              length: changes ? FARM.changed.day : FARM.pond.day,
+              night: FARM.pond.night,
+            }
+          : DAY,
         // In the free life the day goes on from place to place (T220).
-        this.free ? dayAt(coastSeconds(this.life), DAY.length) : { phase, into: 0 },
+        this.free && !pond
+          ? dayAt(coastSeconds(this.life), DAY.length)
+          : { phase: changes ? opensAt(changes) : phase, into: 0 },
       );
       this.dayNight = new DayNight(this, area, this.loaded.bodyLengthPx, this.light, {
         plankton: !pond,
@@ -555,8 +577,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // Feelings. What is found lives only as long as the scene until saving
     // comes in step 9.
     this.bus = new EventBus<GameEvents>();
+    // In "Another pond" it is hungry enough to eat at any time.
     const hunger =
-      this.life.hunger ?? (HUNGER.start as Record<string, number>)[area.id] ?? HUNGER.start.other;
+      (this.changes ? FARM.pond.feelings.hunger : null) ??
+      this.life.hunger ??
+      (HUNGER.start as Record<string, number>)[area.id] ??
+      HUNGER.start.other;
     this.feelings = new FeelingsModel(FEELINGS, MOOD, { hunger });
     const own = this.stage;
     const range = own === 'larva' ? CURIOSITY.range.juvenile : CURIOSITY.range[own];
@@ -635,7 +661,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.pond = area.pond ? new Pond(this, area.pond, this.bodyLengthPx, area.id) : null;
     this.farm =
       area.farmPond && farmPlace(this.areaId)
-        ? new FarmPond(this, { ...area, farmPond: area.farmPond }, this.bodyLengthPx)
+        ? new FarmPond(
+            this,
+            { ...area, farmPond: area.farmPond },
+            this.bodyLengthPx,
+            this.changes ?? [],
+          )
         : null;
     this.gate =
       this.farm && area.farmPond
@@ -648,9 +679,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const camera = this.cameras.main;
     // The other life's pond has no story, as explore mode has none (doc 18, level 4).
     const place = this.explore ? null : storyArea(this.areaId);
-    this.nights = farmPlace(this.areaId) ? new PondNights(FARM.pond.nights) : null;
+    this.nights = !farmPlace(this.areaId)
+      ? null
+      : new PondNights(
+          this.changes ? changedNights(this.changes, FARM.changed.thinAt) : FARM.pond.nights,
+        );
     this.pondStory = null;
     this.darkened = 0;
+    // In "Another pond" the body turned dark long ago.
+    if (this.changes) this.darken(1);
+    this.ate = false;
     this.white = false;
     const story = place !== null && !this.free;
     const life = this.life;
@@ -774,16 +812,18 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // The other life: an aim at a time, what comes of it, and the facts (D48, D50).
     if (this.farm && this.nights) {
       this.narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen, FARM_LINES);
-      this.narrator.prepareLines(FARM_SAID.pond);
+      this.narrator.prepareLines(this.changes ? saidWithChange(this.changes) : FARM_SAID.pond);
       const guide = new FarmGuide(
         this.narrator,
         () => this.hud,
         life,
         () => this.keepOtherLife(),
       );
-      this.pondStory = new PondStory(guide, this.nights, this.farm, () =>
-        this.answerMolt(this.molting.signal()),
-      );
+      this.pondStory = this.changes
+        ? new ChangedPondStory(guide, this.nights, this.farm, this.changes)
+        : new PondStory(guide, this.nights, this.farm, () =>
+            this.answerMolt(this.molting.signal()),
+          );
     }
     this.answerDay([]);
 
@@ -837,6 +877,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
             close: this.farm.close,
             crowded: this.farm.crowded,
             ...this.farm.shown,
+            changes: this.changes ? [...this.changes] : null,
             scraping: this.farm.scrape.scraping,
             cards: [...this.life.cards],
             day: this.nights?.day ?? 0,
@@ -1180,6 +1221,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       asleep: this.sleep.asleep,
     });
     if (beats > 0) this.audio.heartbeat(this.pulse.beatsPerSecond);
+    this.ate = eating;
     this.rig.update(frame, this.motion, this.feel(eating));
     this.lid?.update(this.motion.x, this.motion.y, this.motion.heading, this.activity.burrowDepth);
     const lift = this.feelings.mood === 'social' ? MOOD_SCREEN.socialLift : 0;
@@ -1495,6 +1537,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       shown = near.map((ribbon) => ({ ribbon, alpha: ribbon.strength * SENSE.hungryStrength }));
     }
+    // Asked to find food in "Another pond", the nearest film is tasted from further off (D51).
+    if (this.changes && this.pondStory?.aim === 'eat') {
+      const near = { foods: this.edible, shrimp: [], dangers: [], unknown: [] };
+      shown = ribbons(x, y, near, SENSE.hungryReach * bl, SENSE).map((ribbon) => ({
+        ribbon,
+        alpha: ribbon.strength,
+      }));
+    }
     // Near the gate the water tastes of the sea, and the taste leads there (T192).
     if (this.gate && this.pondStory?.aim === 'gate') {
       const { x: gx, y: gy } = this.gate.mouth;
@@ -1592,7 +1642,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // Tucked or dug in by day, calm: the rest can be chosen.
     // The farm's first aims bring their keys, each time (D50).
     const aim = this.pondStory?.aim;
-    if (aim === 'hide' && !locked && this.farm?.scrape.scraping === false) {
+    const changed = locked ? null : this.changedPrompt();
+    if (changed) {
+      ({ key, action } = changed);
+    } else if (aim === 'hide' && !this.changes && !locked && this.farm?.scrape.scraping === false) {
       key = 'prompt.hide';
       action = 'hide';
     } else if (
@@ -1640,7 +1693,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       }
     }
     if (key !== this.promptNow) {
-      const asked = key === `prompt.${aim}`;
+      const asked = changed !== null || key === `prompt.${aim}`;
       if (key !== null && !asked) {
         const shown = this.life.promptsShown;
         const times = shown[key] ?? 0;
@@ -1650,6 +1703,25 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.promptNow = key;
       this.hud?.prompt(key === null ? null : t(key, { key: app.actionKey(action) }), action);
     }
+  }
+
+  /** In "Another pond", the key of what is asked, once it can be done here (D51). */
+  private changedPrompt(): { key: string; action: 'interact' | 'hide' } | null {
+    if (!this.changes || this.activity.name !== 'free') return null;
+    const { x, y } = this.motion;
+    const { covers } = this.loaded;
+    const aim = this.pondStory?.aim;
+    if (aim === 'hide' && this.activity.canHide(x, y, covers)) {
+      return { key: 'prompt.hide', action: 'hide' };
+    }
+    if (aim === 'dig' && this.activity.canBurrow(x, y, covers, this.area.sand === true)) {
+      return { key: 'prompt.burrow', action: 'hide' };
+    }
+    const food =
+      aim === 'eat'
+        ? this.activity.grazeable(this.activityInput(0, { x: 0, y: 0 }, false), this.edible)
+        : null;
+    return food ? { key: 'prompt.graze', action: 'interact' } : null;
   }
 
   /**
@@ -1765,7 +1837,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       ...(this.farm
         ? {
             crowded: this.farm.crowded,
-            comfortCap: FARM.pond.feelings.comfort,
+            comfortCap: this.changes
+              ? changedComfort(this.changes, FARM.changed.comfort)
+              : FARM.pond.feelings.comfort,
             hungerCap: FARM.pond.feelings.hunger,
             fearAtLeast: this.lastNight?.fear,
           }
@@ -1928,6 +2002,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     const open =
       this.area.sand === true &&
+      // Under a farm pond's green water there is no glare (D51).
+      !this.farm &&
       !this.activity.tucked &&
       !this.activity.canHide(x, y, this.shelters);
     this.glare.step({ day: this.day?.phase === 'day', open });
@@ -2241,6 +2317,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         this.restingToDusk = false;
       }
       if (this.nights?.begin(one)) this.beginLastNight();
+      else if (this.nights?.over) this.changePond();
     }
   }
 
@@ -2257,6 +2334,46 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const t = FARM.pond.last;
     this.lastNight = new LastNight(t, t.screen, seededRandom(seedOf(`${this.areaId}:lastNight`)));
     this.cameras.main.fadeOut((t.cut / 2) * 1000, 0, 0, 0);
+  }
+
+  /**
+   * "Another pond" (D51): the night is over, and something changes. The view
+   * goes dark, and the page of what can change opens. Nothing is kept but
+   * the cards and the places.
+   */
+  private changePond(): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    this.keepOtherLife();
+    // As the data file writes it, whichever way round the coast is.
+    const at = pointFor(this.areaId, this.motion.x, this.motion.y);
+    this.toPondPage({ over: false, at }, FARM.changed.fade.leave, { r: 0, g: 0, b: 0 });
+  }
+
+  private toPondPage(
+    data: Pick<PondPageData, 'over' | 'at'>,
+    fade: number,
+    to: { r: number; g: number; b: number },
+    silence = 0,
+  ): void {
+    const camera = this.cameras.main;
+    camera.fadeOut(fade * 1000, to.r, to.g, to.b);
+    camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
+      this.white = true;
+      this.hud = null;
+      this.scene.stop('Hud');
+      if (data.over) this.audio.silence();
+      this.time.delayedCall(silence * 1000, () => {
+        app.actions.clearQueued();
+        const page: PondPageData = {
+          ...data,
+          made: this.changes ?? [],
+          life: this.life,
+          explore: this.explore,
+        };
+        this.scene.start('PondPage', page);
+      });
+    });
   }
 
   /** One step of the last night, and what it brings. */
@@ -2468,11 +2585,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const phase = this.day?.phase;
     const { x, y, mode } = this.motion;
     const soft = this.molting.molt.stage === 'soft';
+    const { sheltering } = this;
     this.farm.setState({
       night: phase === 'dusk' || phase === 'night',
       thin: this.thin.length > 0,
       soft,
-      bother: this.pondStory?.bother({ still: mode === 'rest', soft }) ?? null,
+      bother: this.pondStory?.bother({ still: mode === 'rest', soft, sheltering }) ?? null,
       pull: this.drainPull(x, y),
     });
     const currents = this.area.currents ?? [];
@@ -2491,6 +2609,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     }
   }
 
+  /** Dug into the sand, tucked in under a sheet, or on its way there (D51). */
+  private get sheltering(): boolean {
+    const { name } = this.activity;
+    return name === 'burrowing' || name === 'hiding' || name === 'resting';
+  }
+
   /** The pond's story moves on, and the body turns dark on the dark liner (D50, T192). */
   private stepPondStory(frame: number): void {
     const story = this.pondStory;
@@ -2500,6 +2624,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (!this.leaving) {
       story.update(frame, {
         still: mode === 'rest',
+        dug: this.activity.burrowDepth >= 1,
+        tucked: this.activity.tucked && this.activity.name !== 'burrowing',
+        sheltering: this.sheltering,
+        eating: this.ate,
         thin: this.thin.length > 0,
         airy: farm.airy(x, y),
         soft: this.molting.molt.stage === 'soft',
@@ -2512,7 +2640,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (this.darkened >= 1 || (nights.day === 1 && day.phase !== 'night' && day.phase !== 'dawn')) {
       return;
     }
-    this.darkened = Math.min(1, this.darkened + frame / FARM.pond.darken);
+    this.darken(Math.min(1, this.darkened + frame / FARM.pond.darken));
+  }
+
+  /** The body as dark as this, 0 to 1. */
+  private darken(share: number): void {
+    this.darkened = share;
     const dark = Phaser.Display.Color.IntegerToColor(FARM.pond.dark);
     const now = Phaser.Display.Color.Interpolate.ColorWithColor(
       Phaser.Display.Color.IntegerToColor(0xffffff),
@@ -2529,7 +2662,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
    * first time brings "Nowhere to dig".
    */
   private scrapeLiner(frame: number, locked: boolean, own: { x: number; y: number }): void {
-    if (!this.farm) return;
+    // On sand the legs dig instead (D51).
+    if (!this.farm || this.area.sand) return;
     const { x, y } = this.motion;
     const onLiner = this.motion.mode === 'rest' || this.motion.mode === 'walk';
     const may =
@@ -2683,7 +2817,18 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private get pondCall(): { x: number; y: number } | null {
     const aim = this.pondStory?.aim;
     if (aim === 'breathe') return this.farm?.air ?? null;
+    // In "Another pond", to the nearest sheet, or the nearest film to eat (D51).
+    if (this.changes && !this.sheltering) {
+      if (aim === 'hide') return this.nearestSheet();
+      if (aim === 'eat' && this.activity.name !== 'grazing') return this.nearestFood();
+    }
     return aim === 'gate' ? (this.gate?.mouth ?? null) : null;
+  }
+
+  /** The nearest of the sheets hung in the changed pond, or null (D51). */
+  private nearestSheet(): { x: number; y: number } | null {
+    const { x, y } = this.motion;
+    return nearestCover(x, y, this.loaded.covers, Infinity);
   }
 
   /** The way the water runs where the shrimp is, or null where it is still. */
@@ -2895,6 +3040,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private endFarm(): void {
     if (this.leaving) return;
     this.leaving = true;
+    if (this.changes) {
+      // "Another pond" ends as the farm's life does, on its own page (D51).
+      const { fade, silence } = FARM.white;
+      this.keepOtherLife();
+      this.toPondPage({ over: true, at: undefined }, fade, { r: 255, g: 255, b: 255 }, silence);
+      return;
+    }
     const camera = this.cameras.main;
     camera.fadeOut(FARM.white.fade * 1000, 255, 255, 255);
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {

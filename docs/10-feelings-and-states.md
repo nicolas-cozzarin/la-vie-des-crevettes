@@ -222,6 +222,8 @@ In the farm pond (doc 18, "Feelings in the pond life"; T155), comfort's target g
 
 Its days are 60 s, and there are three (T192). A part of the day waits until what it brought is over. On the second night the water thins over the whole pond, through dawn: `breathless` as in the lagoon, except within 3.2 BL of a paddle wheel. On the third day the molt is signalled. With no cover, it begins where the shrimp is, 12 s after the signal. While it is soft, a stranger walks into it every 5 s or so, each bump a startle, which the soft body feels twice as hard (`softFactor`). On the last night, once the gate opens, fear is held at 0.8 at least, reached over 8 s, hidden or not, and stays there to the end (T157; the context's `fearAtLeast`).
 
+In "Another pond" (D51, T210), comfort's target may go 0.16 higher for each change made, from 0.25 to 0.89. Fewer shrimp: never `crowded`, and nobody walks into it. Sand: it can dig in, as in the wild. Sheets: it can tuck in under one, as under a root. More air: the water never thins, and it eats by night. What has not been changed holds as before.
+
 ### Wary
 
 After a bad moment the shrimp is not calm again at once. This is the game's version of what was observed in crayfish (FOSSAT2014, read at second hand).

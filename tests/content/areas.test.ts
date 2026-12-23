@@ -18,6 +18,8 @@ import {
 import { mirrorArea } from '../../src/data/areas/mirror';
 import { opened } from '../../src/data/areas/openings';
 import type { AreaDef, WallDef, Zone } from '../../src/data/areas/types';
+import { changedPond } from '../../src/data/changedPond';
+import { POND_CHANGES } from '../../src/core/farm/changes';
 
 /**
  * Every file in src/data/areas is tested, including files added later, so
@@ -130,11 +132,17 @@ function wallEnds(area: AreaDef, wall: WallDef): { x: number; y: number; at: num
     });
 }
 
+/** The farm's pond with all four changes made (D51). */
+const changed = changedPond(AREAS.pond, POND_CHANGES);
+
 /**
  * Each area as written, as the free life has it with its openings to the
  * coast (T221), and turned round as it is when the coast is (D40, doc 19).
  */
-const asPlayed: [string, AreaDef][] = Object.entries(areas).flatMap(([name, area]) => {
+const asPlayed: [string, AreaDef][] = [
+  ...Object.entries(areas),
+  ['pond, changed', changed] as [string, AreaDef],
+].flatMap(([name, area]) => {
   const free = opened(area);
   const each: [string, AreaDef][] = [[name, area]];
   if (free !== area) each.push([`${name}, opened`, free]);
@@ -322,11 +330,56 @@ describe('the playable areas', () => {
   });
 });
 
+describe('the pond as it changes (D51, T211)', () => {
+  const { pond } = AREAS;
+  const bl = pond.bodyLengthPx ?? 110;
+
+  it('is the same pond until something has changed, and each change is its own', () => {
+    expect(changedPond(pond, [])).toBe(pond);
+    expect(areaFor('pond', undefined, { changes: ['sand'] }).sand).toBe(true);
+    expect(areaFor('pond').sand).not.toBe(true);
+    const sand = changedPond(pond, ['sand']);
+    expect(sand.cover).toEqual(pond.cover);
+    expect(sand.farmPond).toBe(pond.farmPond);
+    expect(changedPond(pond, ['sheets']).ground).toBe(pond.ground);
+    // Fewer shrimp is not in the place itself.
+    expect(changedPond(pond, ['fewer'])).toEqual(pond);
+  });
+
+  it('has a sheet close to wherever the shrimp is, and none over the sludge or at the gate', () => {
+    const hung = changed.cover ?? [];
+    const near = Math.min(
+      ...hung.map((one) => Math.hypot(one.x - pond.spawn.x, one.y - pond.spawn.y)),
+    );
+    expect(near).toBeLessThan(5 * bl);
+    const farm = pond.farmPond;
+    expect(farm).toBeDefined();
+    if (!farm) return;
+    for (const one of hung) {
+      expect(Math.hypot(one.x - farm.sludge.x, one.y - farm.sludge.y)).toBeGreaterThan(
+        farm.sludge.r,
+      );
+      expect(Math.hypot(one.x - farm.gate.x, one.y - farm.gate.y)).toBeGreaterThan(6 * bl);
+    }
+    // They hang where they hung before.
+    expect(changedPond(pond, ['sheets']).cover).toEqual(hung);
+  });
+
+  it('with more air has twice the wheels, inside the pond, and faster water', () => {
+    const wheels = changed.farmPond?.wheels ?? [];
+    expect(wheels).toHaveLength(2 * (pond.farmPond?.wheels.length ?? 0));
+    for (const wheel of wheels) expect(inside(changed, wheel.x, wheel.y)).toBe(true);
+    const speed = (area: AreaDef) =>
+      Math.max(...(area.currents ?? []).map((one) => Math.hypot(one.vx, one.vy)));
+    expect(speed(changed)).toBeGreaterThan(speed(pond));
+  });
+});
+
 describe('the ways between places (T163)', () => {
   const places = Object.keys(AREAS) as PlayableArea[];
   // Every way the free life has: the story's, and those of the coast beyond it (T221).
   const ways = places.flatMap((id) =>
-    (areaFor(id, undefined, true).exits ?? []).map((exit) => ({ from: id, ...exit })),
+    (areaFor(id, undefined, { free: true }).exits ?? []).map((exit) => ({ from: id, ...exit })),
   );
 
   it('lead both ways: each one out has one back', () => {

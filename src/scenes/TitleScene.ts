@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { app } from '../app';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
+import { otherPondOffered } from '../core/farm/changes';
 import { otherLifeOffered } from '../core/farm/farmLife';
 import { lifeAfter, newLife, type Life } from '../core/progress/life';
 import { lifeOf, loadSave, type SaveV1 } from '../core/save/save';
@@ -56,14 +57,20 @@ export class TitleScene extends Phaser.Scene {
     // Once a life has ended in spawning, the other life is offered (T52).
     const highest = Math.max(save?.generation ?? 1, save?.stats.generation ?? 1);
     const other = save !== null && otherLifeOffered(highest, FARM.open);
+    // Once that life has been lived to its end, its pond can be lived again, changed (D51).
+    const pond = other && otherPondOffered(save.cardsUnlocked, FARM.open);
+    const farm = [
+      ...(other ? [{ key: 'title.otherLife', run: () => this.otherLife(save) }] : []),
+      ...(pond ? [{ key: 'title.otherPond', run: () => this.otherPond(save) }] : []),
+    ];
     const entries = [
       ...life,
-      ...(other ? [{ label: t('title.otherLife'), run: () => this.otherLife(save) }] : []),
+      ...farm.map(({ key, run }) => ({ label: t(key), run })),
       { label: t('title.menu.settings'), run: () => this.toScene('Settings') },
       { label: t('title.menu.about'), run: () => this.toScene('About') },
     ];
-    const top = other ? 550 : save ? 580 : 610;
-    const gap = other ? 80 : save ? 76 : 84;
+    const top = pond ? 498 : other ? 550 : save ? 580 : 610;
+    const gap = pond ? 86 : other ? 80 : save ? 76 : 84;
     const menu = new MenuList(
       this,
       centerX,
@@ -74,18 +81,18 @@ export class TitleScene extends Phaser.Scene {
     );
     this.menu = menu;
     onMenuKey(this, (key) => menu.handle(key));
-    if (other) {
-      // Its one line, in small type under it.
+    // The one line of each, in small type under it.
+    farm.forEach(({ key }, index) => {
       this.add
         .text(
           centerX,
-          top + life.length * gap + 44,
-          t('title.otherLife.note'),
+          top + (life.length + index) * gap + 44,
+          t(`${key}.note`),
           textStyle(22, COLORS.paleGreen),
         )
         .setOrigin(0.5)
         .setAlpha(0.8);
-    }
+    });
 
     // A finger needs no keys named (doc 03).
     this.keys = this.add
@@ -175,6 +182,20 @@ export class TitleScene extends Phaser.Scene {
     fillScreen();
     app.actions.clearQueued();
     this.scene.start('Tank', { life: lifeAfter(lifeOf(save)) });
+  }
+
+  /** "Another pond" (D51): the farm's pond on its first night as it was, to change after each night. */
+  private otherPond(save: SaveV1): void {
+    if (this.leaving) return;
+    this.leaving = true;
+    fillScreen();
+    app.actions.clearQueued();
+    this.scene.start('Play', {
+      area: 'pond',
+      life: lifeAfter(lifeOf(save)),
+      arriving: true,
+      changes: [],
+    });
   }
 
   private toScene(key: 'Settings' | 'About'): void {

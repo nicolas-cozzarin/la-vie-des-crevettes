@@ -62,6 +62,8 @@ describe('what the screen shows a finger (T162)', () => {
     expect(touchModeFor(['Hud', 'Journal'])).toBe('book');
     expect(touchModeFor(['Settings'])).toBe('menu');
     expect(touchModeFor(['Title'])).toBe('off');
+    // The page of "Another pond" is tapped as a menu is (D51).
+    expect(touchModeFor(['PondPage'])).toBe('menu');
     expect(touchModeFor([])).toBe('off');
   });
 

@@ -382,4 +382,157 @@ test.describe('the other life', () => {
     });
     expect(errors).toEqual([]);
   });
+
+  test('another pond: one night as it was, one thing chosen, and the pond opens again with it (T210 to T212)', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    const SAVE = {
+      v: 1,
+      generation: 2,
+      area: 'lagoon',
+      stage: 'juvenile',
+      at: { x: 2400, y: 2600 },
+      stepsDone: ['s0.motes'],
+      bonds: {},
+      discoveries: ['place.drift', 'place.lagoon', 'place.pond'],
+      challenges: {},
+      achievements: ['landfall'],
+      stats: { generation: 2 },
+      playSeconds: 900,
+      pinned: null,
+      moodsNamed: [],
+      promptsShown: {},
+      cardsUnlocked: ['noSand', 'howYoung'],
+      narrated: [],
+      placesSeen: ['drift', 'mangrove', 'lagoon'],
+      molts: 1,
+      hunger: 0.3,
+      favourite: null,
+      journalSeen: [],
+    };
+    await page.goto('./?debug');
+    await waitForScene(page, 'Title');
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), SAVE);
+    await page.reload();
+    await waitForScene(page, 'Title');
+
+    // Continue, New life, Another life, Another pond: it opens at dusk, as the pond was.
+    for (let down = 0; down < 3; down++) await page.keyboard.press('ArrowDown');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'pond', null, {
+      timeout: 30_000,
+    });
+    expect(await when(page)).toBe('1:dusk');
+    expect((await pond(page))?.changes).toEqual([]);
+    await toPhase(page, '1:night');
+    await toPhase(page, '1:dawn');
+
+    // The night over, the page: four things, none made. The first is chosen, then the next.
+    await page.keyboard.press('F7');
+    await waitForScene(page, 'PondPage');
+    const first = await page.evaluate(() => window.__lvdc?.pondPage());
+    expect(first).toEqual({
+      over: false,
+      made: [],
+      left: ['fewer', 'sand', 'sheets', 'air'],
+      chosen: 'fewer',
+    });
+    await page.keyboard.press('ArrowRight');
+    await page.waitForFunction(() => window.__lvdc?.pondPage()?.chosen === 'sand');
+    await page.keyboard.press('Enter');
+
+    // The same pond by day, with sand: others lie in it, and so can the shrimp.
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.changes?.[0] === 'sand', null, {
+      timeout: 30_000,
+    });
+    expect(await when(page)).toBe('1:day');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.farm?.dug ?? 0) > 20, null, {
+      timeout: 20_000,
+    });
+    await waitForAim(page, 'dig');
+    await page.keyboard.down('Shift');
+    await waitForCard(page, 'earthFloor');
+    await page.keyboard.up('Shift');
+    expect((await pond(page))?.aimsDone).toEqual(['dig']);
+
+    // The page again, with one made: left goes round to the last. Then out, by the title.
+    await toPhase(page, '1:dusk');
+    await toPhase(page, '1:night');
+    await toPhase(page, '1:dawn');
+    await page.keyboard.press('F7');
+    await waitForScene(page, 'PondPage');
+    await page.keyboard.press('ArrowLeft');
+    expect(await page.evaluate(() => window.__lvdc?.pondPage())).toEqual({
+      over: false,
+      made: ['sand'],
+      left: ['fewer', 'sheets', 'air'],
+      chosen: 'air',
+    });
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'Title');
+
+    // Only the card is kept: the life saved is the same.
+    const after = await page.evaluate(
+      () => JSON.parse(localStorage.getItem('lvdc.save.v1') ?? 'null') as object,
+    );
+    expect(after).toEqual({ ...SAVE, cardsUnlocked: ['noSand', 'howYoung', 'earthFloor'] });
+    expect(errors).toEqual([]);
+  });
+
+  test('another pond with all four made: one calm day, then the same gate, and what changed (T210)', async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
+    const errors = watchErrors(page);
+    await page.goto('./?explore=pond&changes=fewer,air,sheets,sand&debug');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.changes?.length === 4, null, {
+      timeout: 30_000,
+    });
+    // Room all round, and never crowded.
+    expect((await pond(page))?.others).toBeLessThan(40);
+    await waitForAim(page, 'dig');
+    await toPhase(page, '1:dusk');
+    await toPhase(page, '1:night');
+    expect((await pond(page))?.crowded).toBe(false);
+    await toPhase(page, '1:dawn');
+    await toPhase(page, '2:day');
+    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.p.last', null, {
+      timeout: 30_000,
+    });
+    // The water never thinned.
+    expect((await pond(page))?.thin).toBe(false);
+    await toPhase(page, '2:dusk');
+
+    // The gate is the same.
+    await toPhase(page, '2:night');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'going', null, {
+      timeout: 20_000,
+    });
+    await waitForAim(page, 'gate');
+    await page.keyboard.press('F7');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.gate?.atScreen === true, null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.press('F7');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'draining', null, {
+      timeout: 10_000,
+    });
+    await page.keyboard.press('F7');
+
+    // White, a silence, and the page of what changed. It leads only to the title.
+    await waitForScene(page, 'PondPage');
+    expect(await page.evaluate(() => window.__lvdc?.pondPage())).toEqual({
+      over: true,
+      made: ['fewer', 'air', 'sheets', 'sand'],
+      left: [],
+      chosen: null,
+    });
+    await page.keyboard.press('Enter');
+    await waitForScene(page, 'Title');
+    // An explored life is never kept.
+    expect(await page.evaluate(() => localStorage.getItem('lvdc.save.v1'))).toBeNull();
+    expect(errors).toEqual([]);
+  });
 });

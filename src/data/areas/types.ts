@@ -82,7 +82,9 @@ export interface WallDef {
   depth: number;
 }
 
-export type CoverKind = 'tangle' | 'leaf' | 'hollow' | 'overhang' | 'seagrass' | 'crevice';
+/** `sheet` is a sheet of fabric hung in the farm's pond (D51). */
+export type CoverKind =
+  'tangle' | 'leaf' | 'hollow' | 'overhang' | 'seagrass' | 'crevice' | 'sheet';
 
 /** Something the shrimp can go under. Drawn above it, and faded while the player is beneath. */
 export interface CoverDef {

@@ -94,6 +94,9 @@ export interface PlayerSnapshot {
     rigs: number;
     pictures: number;
     above: number;
+    /** Strangers dug into the sand, and what has changed in "Another pond" (D51). Null in the farm's own life. */
+    dug: number;
+    changes: string[] | null;
     scraping: boolean;
     cards: string[];
     /** The pond's day, from 1; the water thin now; the one that stays near, BL off; soft after the molt (T156). */
@@ -191,6 +194,7 @@ export const debugState: {
   /** The tide, where the place has one (T220). */
   tide: (() => TideNow | null) | null;
   hud: (() => HudSnapshot) | null;
+  pondPage: (() => PondPageSnapshot) | null;
 } = {
   player: null,
   feelings: null,
@@ -206,7 +210,17 @@ export const debugState: {
   day: null,
   tide: null,
   hud: null,
+  pondPage: null,
 };
+
+/** What the browser test can ask about the page of "Another pond" (D51). */
+export interface PondPageSnapshot {
+  over: boolean;
+  /** What has changed, what can still change, and what is chosen now, or null for the way out. */
+  made: string[];
+  left: string[];
+  chosen: string | null;
+}
 
 /** A paper tag over the picture, by its edges, in the picture's pixels. */
 export interface TagSnapshot {

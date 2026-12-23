@@ -155,6 +155,24 @@ The other life has a voice since D50. Every line here is a must line. An aim is 
 | `narr.f.wild` | Another, like you. She is outside. | Une autre, comme toi. Elle est dehors. | The wild shoal at the screen |
 | `narr.f.pull` | The water pulls. There is nothing to hold on to. | L'eau t'emporte. Rien où t'accrocher. | The gate opens |
 
+### Another pond
+
+The farm's pond lived again, one thing changed after each night (D51). Lines come back from the farm too: `narr.f.wild`, `narr.f.pull` and `fact.lastMinutes`. Accepted by the author on 2026-12-23.
+
+| Key | English | French | When |
+|-----|---------|--------|------|
+| `narr.p.start` | The same pond. Night is coming. | Le même bassin. La nuit vient. | At dusk, before anything has changed |
+| `narr.p.fewer` | So much room. The others are far off. | Toute cette place. Les autres sont loin. | Fewer shrimp. Says the aim |
+| `narr.p.still` | You lie still. Nobody bumps into you. | Tu ne bouges plus. Personne ne te heurte. | Six seconds lying still |
+| `narr.p.sand` | Something soft, under your legs. | Quelque chose de doux, sous tes pattes. | A floor of sand. Says the aim |
+| `narr.p.dug` | It opens. This is sand. | Ça s'ouvre. C'est du sable. | Dug in |
+| `narr.p.sheets` | Something hangs in the water. There is shade beneath. | Quelque chose pend dans l'eau. Dessous, il y a de l'ombre. | Sheets to hide under. Says the aim |
+| `narr.p.under` | Here, nobody sees you. | Ici, personne ne te voit. | Tucked in under a sheet |
+| `narr.p.air` | The water moves, everywhere. | L'eau bouge, partout. | More air, at dusk |
+| `narr.p.ate` | It is night, and you can breathe. You eat. | C'est la nuit, et tu respires. Tu manges. | Has eaten, by night |
+| `narr.p.last` | You could stay here. | Tu pourrais rester ici. | The last morning, all four changed |
+| `narr.p.gate` | The gate is the same. | La vanne est la même. | The last night. Says the aim |
+
 ### Any chapter
 
 | Key | English | Français | When |
@@ -228,6 +246,7 @@ Shown small at the top left while an aim holds, on the farm only, and never spok
 | `line.aim.hide` | Find a place to hide | Trouver où se cacher |
 | `line.aim.greet` | Greet another shrimp | Saluer une autre crevette |
 | `line.aim.rest` | Find room to rest | Trouver la place de se reposer |
+| `line.aim.dig` | Dig into the sand | S'enfouir dans le sable |
 | `line.aim.breathe` | Find water you can breathe | Trouver une eau où respirer |
 | `line.aim.molt` | Find room to change shell | Trouver la place de muer |
 | `line.aim.gate` | Go to the gate | Aller à la vanne |
@@ -545,6 +564,10 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.shortAntennae` | On some farms, more than 95% of shrimp had damaged antennae. | Dans certains élevages, plus de 95 % des crevettes avaient les antennes abîmées. |
 | `fact.softAmong` | Just after a molt, a shrimp is soft, and easily hurt by the others. | Juste après la mue, une crevette est molle, et facilement blessée par les autres. |
 | `fact.howYoung` | Farmed shrimp are killed at three to six months, most before they could breed. | Les crevettes d'élevage sont tuées entre trois et six mois, la plupart avant d'avoir pu se reproduire. |
+| `fact.fewerOthers` | With fewer others in the tank, more shrimp live, and their antennae are less damaged. | Avec moins d'autres dans la cuve, plus de crevettes vivent, et leurs antennes sont moins abîmées. |
+| `fact.earthFloor` | Some farm ponds have a floor of earth, where shrimp can probably burrow. | Certains bassins d'élevage ont un fond de terre, où les crevettes peuvent sans doute s'enfouir. |
+| `fact.hangingSheets` | In crowded tanks, more shrimp live where sheets of fabric hang in the water. | Dans des cuves très peuplées, plus de crevettes vivent là où des toiles pendent dans l'eau. |
+| `fact.moreAir` | Short of oxygen, young white shrimp eat less and grow more slowly. | Quand l'oxygène manque, les jeunes crevettes blanches mangent moins et grandissent moins vite. |
 
 ## Journal cards
 
@@ -656,6 +679,14 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.softAmong.text` | Until her new shell hardens, a shrimp is more open to disease, and to being hurt in conflicts with others. | Tant que sa nouvelle carapace n'a pas durci, une crevette est plus exposée aux maladies, et aux blessures lors de conflits avec d'autres. |
 | `card.howYoung.name` | Three to six months | Trois à six mois |
 | `card.howYoung.text` | Shrimp are raised for three to six months in all, and most are killed before they are mature. An estimated four in ten whiteleg shrimp die before that. | Les crevettes sont élevées trois à six mois en tout, et la plupart sont tuées avant d'être adultes. On estime que quatre crevettes à pattes blanches sur dix meurent avant. |
+| `card.fewerOthers.name` | With fewer others | Avec moins d'autres |
+| `card.fewerOthers.text` | At three densities in tanks, more shrimp lived at the lowest, and their antennae were in the best state. Once the crowding ended, the injured ones recovered. | À trois densités, en cuve, plus de crevettes ont vécu à la plus basse, et leurs antennes y étaient en meilleur état. Une fois l'entassement fini, les blessées se sont remises. |
+| `card.earthFloor.name` | A floor of earth | Un fond de terre |
+| `card.earthFloor.text` | Some farm ponds have a floor of earth, where shrimp can probably burrow if it is not packed too hard. In a trial in tanks, sand alone did not help more of them to live. | Certains bassins d'élevage ont un fond de terre, où les crevettes peuvent sans doute s'enfouir s'il n'est pas trop tassé. Lors d'un essai en cuve, le sable seul n'en a pas fait vivre davantage. |
+| `card.hangingSheets.name` | Hanging sheets | Des toiles suspendues |
+| `card.hangingSheets.text` | In crowded tanks, 86.5% of the shrimp lived where three sheets of fabric hung in the water, and 63.5% where there were none. | Dans des cuves très peuplées, 86,5 % des crevettes ont vécu là où trois toiles pendaient dans l'eau, et 63,5 % là où il n'y en avait pas. |
+| `card.moreAir.name` | Enough air | Assez d'air |
+| `card.moreAir.text` | Raised for fifty days in water short of oxygen, young Atlantic white shrimp grew more slowly. They also seemed to eat less. | Élevées cinquante jours dans une eau pauvre en oxygène, de jeunes crevettes blanches de l'Atlantique ont grandi moins vite. Elles semblaient aussi manger moins. |
 
 ### Questions in pencil
 
@@ -707,6 +738,10 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.shortAntennae.question` | Why do farmed shrimp have short antennae? | Pourquoi les crevettes d'élevage ont-elles les antennes courtes ? |
 | `card.softAmong.question` | What does a soft shell change in a crowd? | Que change une carapace molle au milieu des autres ? |
 | `card.howYoung.question` | How long does a farmed shrimp live? | Combien de temps vit une crevette d'élevage ? |
+| `card.fewerOthers.question` | What does a little more room change? | Que change un peu plus de place ? |
+| `card.earthFloor.question` | Are all farm ponds lined with plastic? | Tous les bassins d'élevage sont-ils tapissés de plastique ? |
+| `card.hangingSheets.question` | Does something hanging in the water help? | Des toiles dans l'eau, est-ce que ça aide ? |
+| `card.moreAir.question` | What does too little oxygen do to a shrimp? | Que fait le manque d'oxygène à une crevette ? |
 
 ### Two lives
 
@@ -891,6 +926,10 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.RIVERA2008` | Rivera-Velázquez and others (2008), Revista de Biología Tropical | Rivera-Velázquez et al. (2008), Revista de Biología Tropical |
 | `source.WASSENBERG1984` | Wassenberg and Hill (1984), Australian Journal of Marine and Freshwater Research | Wassenberg et Hill (1984), Australian Journal of Marine and Freshwater Research |
 | `source.RPM2024` | McKay and McAuliffe (2024), Rethink Priorities | McKay et McAuliffe (2024), Rethink Priorities |
+| `source.GAMBERONI2026B` | Gamberoni and others (2026), Scientific Reports | Gamberoni et al. (2026), Scientific Reports |
+| `source.BRATVOLD2001` | Bratvold and Browdy (2001), Global Aquaculture Advocate | Bratvold et Browdy (2001), Global Aquaculture Advocate |
+| `source.ZHANG2010` | Zhang and others (2010), Turkish Journal of Fisheries and Aquatic Sciences | Zhang et al. (2010), Turkish Journal of Fisheries and Aquatic Sciences |
+| `source.ROSAS1998` | Rosas and others (1998), Marine Ecology Progress Series | Rosas et al. (1998), Marine Ecology Progress Series |
 | `source.DIRINGER2010` | Diringer and others (2010), Global Aquaculture Advocate | Diringer et al. (2010), Global Aquaculture Advocate |
 
 ## Menus and settings
@@ -908,6 +947,14 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `title.generation` | Life {n} | Vie {n} |
 | `title.otherLife` | Another life | Une autre vie |
 | `title.otherLife.note` | The same kind of shrimp, born on a farm. | La même espèce de crevette, née dans un élevage. |
+| `title.otherPond` | Another pond | Un autre bassin |
+| `title.otherPond.note` | The same farm. After each night, you change one thing. | Le même élevage. Après chaque nuit, tu changes une chose. |
+| `changes.ask` | What will change? | Qu'est-ce qui va changer ? |
+| `changes.fewer` | Fewer shrimp | Moins de crevettes |
+| `changes.sand` | A floor of sand | Un fond de sable |
+| `changes.sheets` | Sheets to hide under | Des toiles où se cacher |
+| `changes.air` | More air in the water | Plus d'air dans l'eau |
+| `changes.done` | What changed | Ce qui a changé |
 | `pause.journal` | Carnet | Carnet |
 | `pause.settings` | Settings | Réglages |
 | `settings.title` | Settings | Réglages |

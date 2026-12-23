@@ -11,6 +11,7 @@ import type {
   HudSnapshot,
   JournalSnapshot,
   PlayerSnapshot,
+  PondPageSnapshot,
   ProgressSnapshot,
   ThreatSnapshot,
 } from './debug';
@@ -54,6 +55,8 @@ export interface DebugHook {
   tide(): TideNow | null;
   /** The lines in the top corners of the picture, or null outside play. */
   hud(): HudSnapshot | null;
+  /** The page of "Another pond", or null when it is not open. */
+  pondPage(): PondPageSnapshot | null;
 }
 
 declare global {

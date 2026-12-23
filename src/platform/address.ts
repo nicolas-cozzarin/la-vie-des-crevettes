@@ -21,6 +21,17 @@ export function exploreStart(): { x: number; y: number } | null {
   return match ? { x: Number(match[1]), y: Number(match[2]) } : null;
 }
 
+/**
+ * `&changes=fewer,sand`: with `?explore=pond`, the pond of "Another pond" with
+ * these changes made (D51). Empty, its first night, before any. Null, the
+ * pond as the farm's life has it.
+ */
+export function exploreChanges(): string[] | null {
+  if (typeof window === 'undefined') return null;
+  const changes = new URLSearchParams(window.location.search).get('changes');
+  return changes === null ? null : changes.split(',').filter((one) => one !== '');
+}
+
 /** `?debug`: debug keys for the author, such as cycling the mood. Never in the game's menus. */
 export function debugRequested(): boolean {
   if (typeof window === 'undefined') return false;

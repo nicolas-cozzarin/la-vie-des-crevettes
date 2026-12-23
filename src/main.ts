@@ -13,6 +13,7 @@ import { HudScene } from './scenes/HudScene';
 import { JournalScene } from './scenes/JournalScene';
 import { PauseScene } from './scenes/PauseScene';
 import { PlayScene } from './scenes/PlayScene';
+import { PondPageScene } from './scenes/PondPageScene';
 import { SettingsScene } from './scenes/SettingsScene';
 import { AboutScene } from './scenes/AboutScene';
 import { BagScene } from './scenes/BagScene';
@@ -43,6 +44,7 @@ const game = new Phaser.Game({
     TankScene,
     BagScene,
     PlayScene,
+    PondPageScene,
     HudScene,
     PauseScene,
     JournalScene,
@@ -80,4 +82,5 @@ window.__lvdc = {
   day: () => debugState.day?.() ?? null,
   tide: () => debugState.tide?.() ?? null,
   hud: () => debugState.hud?.() ?? null,
+  pondPage: () => debugState.pondPage?.() ?? null,
 };

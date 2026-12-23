@@ -98,7 +98,8 @@ All small and soft.
 ## Levels
 
 - Music sits about 6 dB under the effects. Ambience sits under the music.
-- No sound reaches full scale. Peaks stay below -6 dBFS.
+- No sound reaches full scale. Peaks stay below -6 dBFS: a limiter at the end holds them there, whatever the sliders say.
+- As played with the sliders where they start: a calm place at about -30 LUFS, a fright at about -20, the voice at about -22 (T176).
 - The threat cue is felt more than heard. There are no jump scares.
 - Five volume sliders: master, music, ambience, effects, voice.
 - Sound pauses when the browser tab is hidden.

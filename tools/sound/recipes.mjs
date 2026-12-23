@@ -303,10 +303,10 @@ export const RECIPES = {
     // One slow breath of a far wave.
     { id: 539808, from: 20, for: 3.8, af: 'highpass=f=180,lowpass=f=1100', shape: [1.2, 2.4] },
   ]),
-  bell: once(-10, [
+  bell: once(-14, [
     { id: 170672, from: 0, for: 5, af: 'highpass=f=80,lowpass=f=1600', shape: [0.004, 4] },
   ]),
-  'threat-cue': once(-9, [
+  'threat-cue': once(-14, [
     {
       id: 616335,
       from: 1,
@@ -345,7 +345,7 @@ export const RECIPES = {
       shape: [0.01, 2.2],
     },
   ]),
-  startle: once(-9, [
+  startle: once(-11, [
     {
       id: 760849,
       from: 11.42,

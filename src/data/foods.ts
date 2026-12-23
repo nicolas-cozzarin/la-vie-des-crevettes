@@ -12,4 +12,6 @@ export const FOODS: Readonly<Record<FoodKind, FoodValue>> = {
   seagrassFuzz: { removes: 0.2, seconds: 3, regrow: 90 },
   sandFilm: { removes: 0.25, removesAtDusk: 0.35, seconds: 4, regrow: 90 },
   seaweed: { removes: 0.15, seconds: 0, regrow: 90 },
+  // The coast's (D45, doc 17): thin sheets, torn off a piece at a time.
+  seaLettuce: { removes: 0.35, seconds: 6, regrow: 90 },
 };

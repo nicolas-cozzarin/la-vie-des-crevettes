@@ -37,6 +37,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'food.sandFilm', group: 'foods', image: 'food.sandFilm' },
   { id: 'food.seagrassFuzz', group: 'foods', image: 'food.seagrassFuzz' },
   { id: 'food.seaweed', group: 'foods', image: 'food.seaweed' },
+  { id: 'food.seaLettuce', group: 'foods', image: 'food.seaLettuce' },
   { id: 'place.drift', group: 'places', image: 'drift.shaft', note: ['NOAAPLANKTON'] },
   { id: 'place.mangrove', group: 'places', image: 'mangrove.tangle.a', note: ['NOAAMANGROVE'] },
   { id: 'place.hollow', group: 'places', image: 'mangrove.hollow' },
@@ -47,6 +48,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'place.shadow', group: 'places', image: 'shadow.hull' },
   { id: 'place.openSea', group: 'places', image: null },
   { id: 'place.deep', group: 'places', image: null },
+  { id: 'place.tidePools', group: 'places', image: 'pools.boulder.b' },
   // The other life's four places (T52), drawings with no words (T158).
   { id: 'place.tank', group: 'places', image: 'farm.place.tank' },
   { id: 'place.bag', group: 'places', image: 'farm.bag' },
@@ -81,6 +83,8 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
     note: ['UTFISHSENSE', 'FWCSNOOK'],
   },
   { id: 'creature.seaStar', group: 'creatures', image: 'seaStar', note: ['NOAASTARFISH'] },
+  { id: 'creature.urchin', group: 'creatures', image: 'pools.urchin' },
+  { id: 'creature.chiton', group: 'creatures', image: 'pools.chiton' },
   { id: 'thing.seedPod', group: 'things', image: 'thing.seedPod.lying', note: ['SIPROPAGULES'] },
   { id: 'thing.sunkenBranch', group: 'things', image: 'thing.sunkenBranch' },
   { id: 'thing.crabPellets', group: 'things', image: 'thing.crabPellets' },
@@ -96,6 +100,8 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'thing.crackle', group: 'things', image: null, note: ['HATCH2021'] },
   { id: 'thing.longSound', group: 'things', image: null },
   { id: 'thing.eggs', group: 'things', image: 'thing.eggs' },
+  { id: 'thing.den', group: 'things', image: 'pools.den' },
+  { id: 'thing.blowhole', group: 'things', image: 'pools.blowhole' },
 ];
 
 export const DISCOVERY_IDS: readonly string[] = DISCOVERIES.map((entry) => entry.id);

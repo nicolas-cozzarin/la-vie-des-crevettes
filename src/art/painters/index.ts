@@ -11,6 +11,7 @@ import { lagoonPainters } from './lagoon';
 import { lagoonAnimalPainters } from './lagoonAnimals';
 import { mangrovePainters } from './mangrove';
 import { pondPainters } from './pond';
+import { poolPainters } from './pools';
 import { seaPainters } from './sea';
 import { shadowPainters } from './shadow';
 import { shrimpPainters } from './shrimp';
@@ -32,6 +33,7 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...farmPainters,
   ...shadowPainters,
   ...seaPainters,
+  ...poolPainters,
   ...wastePainters,
   ...effectPainters,
   ...iconPainters,
@@ -66,6 +68,12 @@ export const PAINTER_GROUPS: PainterGroup[] = [
   { id: 'farm', title: 'The other life', ground: '#E9ECE6', names: Object.keys(farmPainters) },
   { id: 'shadow', title: 'The net', ground: '#4A5058', names: Object.keys(shadowPainters) },
   { id: 'sea', title: 'Open sea', ground: '#0A2E6E', names: Object.keys(seaPainters) },
+  {
+    id: 'pools',
+    title: 'Tide pools (doc 17)',
+    ground: '#6F675E',
+    names: Object.keys(poolPainters),
+  },
   { id: 'waste', title: 'Litter (D43)', ground: '#A89C7C', names: Object.keys(wastePainters) },
   { id: 'effects', title: 'Effects', ground: '#3F4E52', names: Object.keys(effectPainters) },
   { id: 'icons', title: 'Journal marks', ground: '#F6F1E4', names: Object.keys(iconPainters) },

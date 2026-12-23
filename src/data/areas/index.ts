@@ -5,13 +5,23 @@ import { comingBack } from './comingBack';
 import { lagoon } from './lagoon';
 import { mangrove } from './mangrove';
 import { mirrorArea } from './mirror';
+import { opened } from './openings';
 import { openSea } from './openSea';
 import { pond } from './pond';
 import { shadow } from './shadow';
+import { tidePools } from './tidePools';
 import type { AreaDef } from './types';
 
 /** Every area that can be played. More join as their data is written (doc 11). */
-export const AREAS = { mangrove, lagoon, channel, shadow, openSea, pond } as const;
+export const AREAS = {
+  mangrove,
+  lagoon,
+  channel,
+  shadow,
+  openSea,
+  pond,
+  tidePools,
+} as const;
 
 export type PlayableArea = keyof typeof AREAS;
 
@@ -24,6 +34,8 @@ export const STAGE_IN: Record<PlayableArea, LifeStage> = {
   openSea: 'adult',
   // The other life's pond, at the lagoon's scale (doc 18, level 4).
   pond: 'subAdult',
+  // The coast is met by a shrimp that has left the mangrove.
+  tidePools: 'subAdult',
 };
 
 /**
@@ -37,6 +49,13 @@ export const STORY_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>([
   'shadow',
   'openSea',
 ]);
+
+/**
+ * The places of the coast beyond the story (doc 17; D52). No story leads to
+ * them. In the free life the story's places have openings to them
+ * (`openings.ts`), and they lead to one another.
+ */
+export const COAST_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>(['tidePools']);
 
 /** The area the story starts in, until the Drift is built (step 8). */
 export const FIRST_AREA: PlayableArea = 'mangrove';
@@ -67,16 +86,19 @@ export const DRAWN_FOR: Record<PlayableArea, number> = {
   // The last molt comes here, at the shelf's edge.
   openSea: 2,
   pond: 0,
+  tidePools: 1,
 };
 
 /**
  * An area as it is played: turned round if the coast is (`WORLD.mirror`).
  * `from` is the place the shrimp comes from: back from beyond it, in the
- * free life, it arrives on the far side (T163).
+ * free life, it arrives on the far side (T163). `free`: in the free life the
+ * place has its openings to the coast too (T221).
  */
-export function areaFor(id: PlayableArea, from?: PlayableArea): AreaDef {
+export function areaFor(id: PlayableArea, from?: PlayableArea, free = from !== undefined): AreaDef {
   const place = from === undefined ? null : storyArea(from);
-  const area: AreaDef = place ? comingBack(AREAS[id], place) : AREAS[id];
+  const played: AreaDef = free ? opened(AREAS[id]) : AREAS[id];
+  const area = place ? comingBack(played, place) : played;
   return WORLD.mirror ? mirrorArea(area) : area;
 }
 

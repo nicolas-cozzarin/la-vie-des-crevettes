@@ -1,6 +1,7 @@
 import type { Bindings } from './core/input/bindings';
 import type { Lang } from './core/i18n';
 import type { SettingsV1 } from './core/save/settings';
+import type { TideNow } from './core/world/tide';
 import type {
   CreaturesSnapshot,
   DaySnapshot,
@@ -49,6 +50,8 @@ export interface DebugHook {
   audio(): AudioSnapshot | null;
   /** The time of day, where the place has one. */
   day(): DaySnapshot | null;
+  /** The tide, where the place has one (T220). */
+  tide(): TideNow | null;
   /** The lines in the top corners of the picture, or null outside play. */
   hud(): HudSnapshot | null;
 }

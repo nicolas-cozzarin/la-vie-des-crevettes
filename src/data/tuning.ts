@@ -1,5 +1,6 @@
 import type { MotionTuning } from '../core/movement/ShrimpMotion';
 import type { DayTuning } from '../core/world/dayCycle';
+import type { TideTuning } from '../core/world/tide';
 
 /**
  * Every number that shapes how the game feels. Starting points for playtests.
@@ -53,6 +54,38 @@ export const CURRENT = {
     /** Seconds each one lives, fading in and out. */
     life: [1.2, 2.4] as [number, number],
   },
+};
+
+/**
+ * The tide on the open coast, in seconds (doc 17, "One clock for the whole
+ * coast"; T220): two minutes from one high water to the next, so two tides a
+ * day of four minutes.
+ */
+export const TIDE: TideTuning = { high: 26, falling: 36, low: 26, rising: 32 };
+
+/** The rock the tide covers and leaves (T220). */
+export const SHORE = {
+  /** Pixels of height a second that the wet rock dries, from the top down. */
+  drying: 14,
+};
+
+/** The blowhole of the tide pools (T222). */
+export const BLOWHOLE = {
+  from: 0.72,
+  every: [6, 10] as const,
+  lasts: 1.9,
+  push: 0.35,
+  shove: 5,
+  reach: 2.6,
+  /** BL. This close, a burst makes the shrimp start, and this close it is seen for what it is. */
+  startle: 4,
+  seen: 7,
+  /** The froth, in rounds: how wide in BL, how much shows, when in the burst it comes, how it lies. */
+  froth: [
+    { size: 4.6, alpha: 0.85, after: 0, turn: 0.2 },
+    { size: 3.1, alpha: 0.95, after: 0.06, turn: 1.9 },
+    { size: 5.6, alpha: 0.4, after: 0.16, turn: 3.4 },
+  ],
 };
 
 /** The shoal's journey with the tide (T113). */

@@ -9,11 +9,19 @@ export const FOOD_KINDS = [
   'seagrassFuzz',
   'sandFilm',
   'seaweed',
+  'seaLettuce',
 ] as const;
 export type FoodKind = (typeof FOOD_KINDS)[number];
 
 /** The six places of one life, in the order the shrimp lives them. */
-export const AREA_IDS = ['drift', 'mangrove', 'lagoon', 'channel', 'shadow', 'openSea'] as const;
+export const STORY_IDS = ['drift', 'mangrove', 'lagoon', 'channel', 'shadow', 'openSea'] as const;
+
+/** The places of the coast beyond the story, open in the free life (doc 17; D52). */
+export const COAST_IDS = ['tidePools'] as const;
+export type CoastId = (typeof COAST_IDS)[number];
+
+/** Every place a wild life can be in: the story's first, then the coast's. */
+export const AREA_IDS = [...STORY_IDS, ...COAST_IDS] as const;
 export type AreaId = (typeof AREA_IDS)[number];
 
 /**

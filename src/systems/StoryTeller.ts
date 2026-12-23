@@ -63,7 +63,7 @@ export interface StoryFrame {
 
 const PLAYER = 'player';
 
-/** The chapter each place tells. */
+/** The chapter each place tells. The coast beyond the story tells none: 0. */
 const CHAPTER_OF: Partial<Record<AreaId, number>> = {
   mangrove: 1,
   lagoon: 2,
@@ -136,7 +136,7 @@ export class StoryTeller {
     private readonly area: AreaId,
     private readonly favourite: FoodKind,
   ) {
-    this.chapter = CHAPTER_OF[area] ?? 1;
+    this.chapter = CHAPTER_OF[area] ?? 0;
     this.free = isFree(life);
     this.story = new Story(this.free ? [] : STORY_STEPS, life.stepsDone, life.stats);
     this.everBurrowed = life.narrated.has('narr.c2.burrowed') || this.story.has('s2.burrow');

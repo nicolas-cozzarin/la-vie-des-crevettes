@@ -1,6 +1,7 @@
 import type { ThreatKind } from '../../core/gameEvents';
 import type { Obstacle } from '../../core/movement/collision';
 import type { BedDef } from '../../core/movement/openWater';
+import type { ShoreDef } from '../../core/world/shore';
 import type { ThinWaterDef } from '../../core/world/thinWater';
 import type { AreaId, FoodKind } from '../../core/world/kinds';
 
@@ -191,6 +192,8 @@ export interface CurrentDef {
   zone: Zone;
   vx: number;
   vy: number;
+  /** Runs with the tide: this fast as the sea goes out quickest, the other way as it comes in, still between (T220). */
+  tide?: boolean;
 }
 
 /** A named part of the area. Entering one can move the story or the journal. */
@@ -216,6 +219,8 @@ export interface ExitDef {
   needsStep?: string;
   /** Leads back the way the story came: open in the free life only (T163). */
   back?: boolean;
+  /** Leads to the coast beyond the story, or from one of its places: open in the free life only (T221). */
+  coast?: boolean;
 }
 
 /**
@@ -250,6 +255,16 @@ export interface FarmPondDef {
    * channel beyond.
    */
   gate: { x: number; y: number };
+}
+
+/** A hole in the rock that the swell is driven up through at high tide (doc 11, `thing.blowhole`; T222). */
+export interface BlowholeDef {
+  x: number;
+  y: number;
+  /** Width its picture is drawn at. */
+  width: number;
+  /** What the journal finds once a burst is seen from near. */
+  discovery: string;
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */
@@ -369,6 +384,10 @@ export interface AreaDef {
   leaves?: { heading: number };
   /** Once a life, by day, an engine is heard far off (doc 18, `farEngine`; T135). Needs `dayCycle`. */
   farEngine?: boolean;
+  /** Bare rock the tide covers and leaves, and the pools worn in it (doc 17, "The shore"; T220). */
+  shore?: ShoreDef;
+  /** Needs a `shore`, whose tide it blows with. */
+  blowhole?: BlowholeDef;
   /** Sea anemones, which sting what brushes them (T127). */
   anemones?: readonly AnemoneDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */

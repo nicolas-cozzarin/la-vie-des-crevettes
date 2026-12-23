@@ -39,6 +39,7 @@ Why Phaser: scenes, keyboard input, audio, asset loading, cameras, tweens and pa
 la-vie-des-crevettes/
 ├─ index.html
 ├─ atelier.html               a page that shows every picture, without the game (T41)
+├─ enseignants.html, teachers.html  the page for teachers, with no script (D56)
 ├─ package.json
 ├─ vite.config.ts
 ├─ tsconfig.json
@@ -81,6 +82,7 @@ la-vie-des-crevettes/
 │  ├─ art/                    TextureFactory and the painters: code-drawn images (doc 14)
 │  ├─ atelier/                the code of atelier.html. No Phaser
 │  ├─ platform/               the browser: keyboard events, storage, keyboard layout, sound, fonts, the controls for a finger, gamepads
+│  ├─ teachers/               writes the page for teachers when the game is built (T280)
 │  └─ ui/                     prompts, panels, rebind dialog
 ├─ tests/
 │  ├─ unit/

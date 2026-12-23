@@ -1028,6 +1028,69 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 
 `end.continued` stands at the last way out that leads nowhere yet: the creek mouth in release 0.1, the lagoon's pass from release 0.2 until the channel exists (T100), the channel's bar until the shadow's story exists, and the shadow's edge toward the open sea until the open sea exists (T121). With the open sea's story (T123) every way out leads on, and the life goes on as the next generation, so the line waits for a place that leads nowhere yet.
 
+## The page for teachers
+
+Beside the game, at `enseignants.html` and `teachers.html` (D56, T280). It speaks to teachers, so French says "vous" where it must, and pupils are "tu" in the questions put to them. What the game already says is not repeated here: the questions, the answers, the places and the sources are the carnet's own keys.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `teach.title` | For teachers | Pour les enseignants |
+| `teach.description` | The Life of Shrimp in class: what it takes, two lessons, questions, answers and their sources. | La vie des crevettes en classe : le matériel, deux séances, des questions, leurs réponses et leurs sources. |
+| `teach.otherLang` | En français | In English |
+| `teach.intro` | In this game, the player lives the life of a whiteleg shrimp, from a drifting larva to an adult in the open sea. A second, shorter life then takes place on a farm. | Dans ce jeu, on est une crevette à pattes blanches, de la larve qui dérive à l'adulte en pleine mer. Une deuxième vie, plus courte, se passe ensuite dans un élevage. |
+| `teach.aim` | It is a personal project, made to help people see shrimp as animals that feel. The game tells nobody what to think or do, and each fact in it has a source. | C'est un projet personnel, fait pour aider à voir les crevettes comme des animaux qui ressentent. Le jeu ne dit à personne quoi penser ni quoi faire, et chaque fait y a sa source. |
+| `teach.play` | Open the game | Ouvrir le jeu |
+| `teach.farm` | Open the farm life | Ouvrir la vie en élevage |
+| `teach.glance` | In short | En bref |
+| `teach.age.name` | Age | Âge |
+| `teach.age.text` | From about 12. | À partir de 12 ans environ. |
+| `teach.time.name` | Time | Durée |
+| `teach.time.text` | About 20 minutes for the wild life, 6 for the farm. | Environ 20 minutes pour la vie sauvage, 6 pour l'élevage. |
+| `teach.subjects.name` | Subjects | Matières |
+| `teach.subjects.text` | Biology, geography, civics and ethics, languages. | Sciences de la vie, géographie, enseignement moral et civique, langues. |
+| `teach.gear.name` | Equipment | Matériel |
+| `teach.gear.text` | A computer with a keyboard, or a tablet or phone held sideways, and an internet connection. One between two pupils is enough. | Un ordinateur avec un clavier, ou une tablette ou un téléphone tenu à l'horizontale, et une connexion internet. Un appareil pour deux élèves suffit. |
+| `teach.cost.name` | Cost | Prix |
+| `teach.cost.text` | Free. No account, no advertising, nothing to install. | Gratuit. Ni compte, ni publicité, rien à installer. |
+| `teach.languages.name` | Languages | Langues |
+| `teach.languages.text` | French and English. The game follows the browser's language, and "{settings}" changes it. | Français et anglais. Le jeu suit la langue du navigateur, et elle se change dans « {settings} ». |
+| `teach.before` | Before the lesson | Avant la séance |
+| `teach.before.keys` | The keys: arrows to move, Space for a tail flip, E to eat, Q to sense, Left Shift to hide, F to greet, J to open the carnet, which is the game's notebook, Esc to pause. On a touch screen, buttons take their place. | Les touches : flèches pour se déplacer, Espace pour le coup de queue, E pour manger, A pour sentir (Q sur un clavier QWERTY ou QWERTZ), Maj gauche pour se cacher, F pour saluer, J pour ouvrir le carnet, Échap pour la pause. Sur un écran tactile, des boutons les remplacent. |
+| `teach.before.sound` | A narrator speaks, and her words are always written on the screen, so the sound can stay off. | Une narratrice parle, et ses mots sont toujours écrits à l'écran : le son peut rester coupé. |
+| `teach.before.kept` | The life under way is kept in the browser, on that device only, and can go on at the next lesson if the browser keeps its data. On a shared device, "{startOver}", in "{settings}", erases it. | La vie en cours est gardée dans le navigateur, sur cet appareil seulement, et peut reprendre à la séance suivante si le navigateur garde ses données. Sur un appareil partagé, « {startOver} », dans « {settings} », l'efface. |
+| `teach.before.comfort` | Also in "{settings}": "{gentle}" keeps hunters from chasing, "{names}" writes the shrimp's mood as a word, and the text can be made larger. | Dans « {settings} » aussi : « {gentle} » empêche les chasseurs de poursuivre, « {names} » écrit l'humeur de la crevette en un mot, et le texte peut être agrandi. |
+| `teach.before.farm` | The farm life is offered on the title screen, as "{otherLife}", once the wild life has been lived to its end. The link above opens it at once, and keeps nothing. | La vie en élevage est proposée à l'écran titre, sous le nom « {otherLife} », une fois la vie sauvage vécue jusqu'au bout. Le lien ci-dessus l'ouvre tout de suite, sans rien garder. |
+| `teach.see` | What pupils will see | Ce que les élèves verront |
+| `teach.see.wild` | Hunters chase the shrimp, an anemone can sting her, and a fishing net passes over. Nobody is caught on screen, and no wound is shown. | Des chasseurs poursuivent la crevette, une anémone peut la piquer, et un filet de pêche passe au-dessus d'elle. Personne n'est pris à l'écran, et aucune blessure n'est montrée. |
+| `teach.see.farm` | On the farm the shrimp are crowded, and their antennae are short and broken. That life ends in white while the pond is drained, before anything is shown. | Dans l'élevage, les crevettes sont serrées, et leurs antennes sont courtes et abîmées. Cette vie finit sur un écran blanc pendant que le bassin se vide, avant que rien ne soit montré. |
+| `teach.see.words` | The carnet says in words how many shrimp are killed each year, and how, and that breeding females usually have one eyestalk removed. | Le carnet dit avec des mots combien de crevettes sont tuées chaque année, et comment, et qu'on retire en général un pédoncule oculaire aux femelles reproductrices. |
+| `teach.true` | True, and made up | Le vrai et l'inventé |
+| `teach.true.real` | What the shrimp in the game do, real shrimp do too. It is made simpler. | Ce que font les crevettes du jeu, les vraies le font aussi. C'est simplifié. |
+| `teach.true.madeUp` | Made up: three companions with names and a lasting friendship, fear that eases beside them, and hunters and a net that never take anyone on screen. | Ce qui est inventé : trois compagnes qui ont un nom et une amitié qui dure, la peur qui s'apaise à côté d'elles, et des chasseurs et un filet qui ne prennent jamais personne à l'écran. |
+| `teach.true.others` | Shrimp have been studied less than crabs. Some facts come from crabs, crayfish or other kinds of shrimp, and the carnet says which. | Les crevettes ont été moins étudiées que les crabes. Certains faits viennent de crabes, d'écrevisses ou d'autres espèces de crevettes, et le carnet dit lesquels. |
+| `teach.lessons` | Two lessons of 55 minutes | Deux séances de 55 minutes |
+| `teach.minutes` | {n} min | {n} min |
+| `teach.one` | The wild life | La vie sauvage |
+| `teach.one.before` | Each pupil writes a few lines: what is a shrimp's life like? | Chaque élève écrit quelques lignes : à quoi ressemble la vie d'une crevette ? |
+| `teach.one.play` | In pairs, from the title screen. One plays, the other notes what the shrimp feels and how it shows. They swap in the lagoon. | À deux, depuis l'écran titre. L'un joue, l'autre note ce que ressent la crevette et à quoi ça se voit. On échange dans la lagune. |
+| `teach.one.after` | Back to the first lines: what would pupils change in them? Then the questions to talk about. | Retour aux premières lignes : qu'est-ce que les élèves y changeraient ? Puis les questions pour en parler. |
+| `teach.two` | The farm | L'élevage |
+| `teach.two.play` | The farm life, from the link above. It ends on a double page of the carnet, "{lives}". | La vie en élevage, par le lien ci-dessus. Elle finit sur une double page du carnet, « {lives} ». |
+| `teach.two.lives` | The double page sets the wild and the farm side by side. Pupils note what is the same and what is not. | La double page met côte à côte la vie sauvage et l'élevage. Les élèves notent ce qui est pareil et ce qui ne l'est pas. |
+| `teach.two.facts` | Each pair picks one of the twelve answers below, finds who observed it, in which animal and how, and tells the class. | Chaque binôme choisit une des douze réponses ci-dessous, cherche qui l'a observé, chez quel animal et comment, et le raconte à la classe. |
+| `teach.talk` | To talk about | Pour en parler |
+| `teach.talk.felt` | What did your shrimp feel? How could you tell? | Qu'a ressenti ta crevette ? À quoi l'as-tu vu ? |
+| `teach.talk.needs` | What did she need in the wild? When could she not find it? | De quoi avait-elle besoin dans la nature ? Quand ne le trouvait-elle pas ? |
+| `teach.talk.others` | Some facts are about crabs or crayfish. What do they tell us about shrimp, and what do they leave open? | Certains faits parlent de crabes ou d'écrevisses. Que nous disent-ils des crevettes, et que laissent-ils ouvert ? |
+| `teach.talk.pain` | What would you want to observe before saying that an animal feels pain? | Que voudrais-tu observer avant de dire qu'un animal ressent la douleur ? |
+| `teach.talk.law` | Since 2022, British law has recognised shrimp as sentient. What can a law like that change? | Depuis 2022, la loi britannique reconnaît les crevettes comme des êtres sensibles. Que peut changer une loi comme celle-là ? |
+| `teach.talk.madeUp` | What in the game is made up? How would you check? | Qu'est-ce qui est inventé dans le jeu ? Comment le vérifier ? |
+| `teach.facts` | Twelve questions and their answers | Douze questions et leurs réponses |
+| `teach.facts.intro` | They are the carnet's own. Each answer comes while playing, in the place named under it. | Ce sont celles du carnet. Chaque réponse arrive en jouant, dans le lieu indiqué dessous. |
+| `teach.facts.life` | A shrimp's life | La vie d'une crevette |
+| `teach.facts.place` | In the game: {place} | Dans le jeu : {place} |
+| `teach.sources` | All the game's sources are listed in "{about}", on its title screen. | Toutes les sources du jeu sont dans « {about} », à l'écran titre. |
+
 ## Counts
 
 | Group | Lines |

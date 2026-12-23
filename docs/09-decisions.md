@@ -15,7 +15,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D3 | Message | Play never preaches. Little written text. Facts sit in an optional journal, and since D48 the narrator says each one in short when it comes. No closing card | Decided. Changed by D48 | 01, 07 |
 | D4 | Fishing | One short chapter: an engine and a net shadow that the player escapes. Nothing more is shown or explained | Decided | 01, 02 |
 | D5 | Ownership and timing | The author's personal project, tied to no organisation. None is named anywhere, the About page included. Wanted as soon as possible, so it ships in stages | Decided | 01, 07, 08 |
-| D5a | About page | Sources, credits and the visit-count note. Nothing else | Decided | 01, 07 |
+| D5a | About page | Sources, credits and the visit-count note. Nothing else, but for the way to the page for teachers (D56, open 116) | Decided. The last part proposed | 01, 07 |
 | D6 | Species | Whiteleg shrimp | Decided | 01 |
 | D7 | Realism | Only behaviours real shrimp show, simplified. One exception: they are never shown eating animals | Decided | 01, 02 |
 | D8 | Admitting simplifications | No journal card for this. The game also never claims shrimp eat only plants | Decided | 07 |
@@ -70,6 +70,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D51 | Another pond | The farm's pond can be lived again, once its life has been lived to the end. After each night the player picks one of four things to change: fewer shrimp, a floor of sand, sheets to hide under, more air in the water. The changes add up. Each lets the shrimp do one thing that could not be done before, and brings one fact with its source. After the four comes one calm day, then the same gate. The farm life itself is unchanged. No text says which is better | Ordered 2026-12-23 by the author ("a different pond each night"). Its lines and facts accepted as written the same day. How it goes: Claude's defaults, open 70 to 72 | 07, 10 to 14, 18 |
 | D53 | Five facts of the coast | Five more facts come in play, each with its card and its source: a parasite in the gills, the mangrove at high tide, the marks a trawl leaves, young shrimp caught on the coast for farms, what a pond lets out. The net leaves its marks on the bed (T250) | Decided 2026-12-23: yes to all five, as written | 18 |
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
+| D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
 
 ## Smaller choices
 
@@ -132,6 +133,11 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 110 | D55: what each button of a gamepad does (doc 03, "With a gamepad") | As in the table there |
 | 111 | T275: the gamepad's buttons cannot be changed in the game, as the keys can | They stay as they are |
 | 112 | T276, T278: the five texts for a gamepad: `title.keys.pad`, `journal.help.pad`, `controls.column.pad`, `controls.help.pad`, `hint.sound` | As written |
+| 115 | D56: the words of the page for teachers, in both languages | As in doc 13. Not published before the author's yes |
+| 116 | D56: how teachers find it. A button on About, which changes D5a | The button is there |
+| 117 | D56: whether the page says that whiteleg shrimp also eat small animals, which the game never says (D8) | It does not say it |
+| 118 | D56: the page's link that opens the farm life at once, by `?explore=tank` | The link is there |
+| 119 | D56: the age it gives | From about 12 |
 
 ### Answered
 

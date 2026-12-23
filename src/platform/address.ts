@@ -37,6 +37,11 @@ export function debugRequested(): boolean {
   return new URLSearchParams(window.location.search).has('debug');
 }
 
+/** Leaves the game for a page beside it, such as the one for teachers. The browser's Back returns. */
+export function openPage(file: string): void {
+  window.location.assign(file);
+}
+
 /** `&time=dusk`: in explore mode, the time of day a place with a day cycle opens at. */
 export function exploreTime(): DayPhase | null {
   if (typeof window === 'undefined') return null;

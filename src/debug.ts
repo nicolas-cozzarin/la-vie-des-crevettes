@@ -2,6 +2,8 @@ import type { ActivityName } from './core/activity/Activity';
 import type { Mood } from './core/feelings/mood';
 import type { Condition, DayPhase, Feelings, ThreatStage } from './core/feelings/types';
 import type { DayLight } from './core/world/dayCycle';
+import type { TideNow } from './core/world/tide';
+import type { CoastLife } from './systems/CoastLife';
 import type { ThreatKind } from './core/gameEvents';
 import type { MotionMode } from './core/movement/ShrimpMotion';
 import type { AudioSnapshot } from './systems/AudioDirector';
@@ -190,6 +192,10 @@ export const debugState: {
   progress: (() => ProgressSnapshot) | null;
   audio: (() => AudioSnapshot) | null;
   day: (() => DaySnapshot | null) | null;
+  /** The tide, where the place has one (T220). */
+  tide: (() => TideNow | null) | null;
+  /** What lives only on the coast after the story, in its places (T225). */
+  coast: (() => CoastLife['snapshot'] | null) | null;
   hud: (() => HudSnapshot) | null;
   pondPage: (() => PondPageSnapshot) | null;
 } = {
@@ -205,6 +211,8 @@ export const debugState: {
   progress: null,
   audio: null,
   day: null,
+  tide: null,
+  coast: null,
   hud: null,
   pondPage: null,
 };

@@ -1,6 +1,6 @@
 # 17. The long coast
 
-Status: proposal 0.1, 2026-11-15. Written for decisions D37 and D34: the author wants the world as large as possible, with as many creatures and things as possible, so that there is a great deal to explore and find after the story. The shape below is proposed. Every animal and plant is believed to live on this coast and is **to check** before it is drawn.
+Status: 2026-12-23. Being built (D52): the author asked for it that day, to be played after the story. **Built: the tide, the one clock, the tide pools, the cove, the reef with the octopus, the boulders with their caves, the blue edge and the map in the carnet** (T220 to T235; doc 11, "The coast after the story"). The rest below is still a proposal, first written on 2026-11-15 for decisions D37 and D34: the author wants the world as large as possible, with as many creatures and things as possible, so that there is a great deal to explore and find after the story. The shape below is proposed. Every animal and plant is believed to live on this coast and is **to check** before it is drawn.
 
 This document gives the frame in full and each new place in outline. Before a place is built it gets a section in [11-world-catalogue.md](11-world-catalogue.md) with its zones, coordinates and sizes, as the mangrove has.
 
@@ -249,8 +249,8 @@ Rain on the surface: rings everywhere, and a patter. Thunder: one flash, one rol
 
 | Food | Where | Look |
 |------|-------|------|
-| Sea lettuce | Tide pools, river bar | Thin bright green sheets, ruffled |
-| Turf | Reef, boulders | A short dense lawn on rock. The farmer fish's lawn is the best of it |
+| Sea lettuce | Tide pools (built), river bar | Thin bright green sheets, ruffled |
+| Turf | Reef and boulders (built) | A short dense lawn on rock. The farmer fish's lawn is the best of it |
 | Log film | River mouth, the plume | A brown-green coat on drifting wood |
 
 With them, "Every taste" would ask for nine foods.
@@ -275,6 +275,8 @@ interface FieldDef {
 }
 ```
 
+As built (T224), a field gives points and the place's own file says what stands on them: `fieldPoints` in `src/core/world/fields.ts`. It goes on until no more fit, so shelter is within 7 BL of everywhere the sea comes.
+
 The expansion lives in `src/core/world/` and is tested: the same seed gives the same place, nothing lands inside something solid, every passage the player needs stays at least 1.2 BL wide, and cover is never more than 7 BL away. The area test of doc 19 runs on the expanded place, so a field cannot break a rule that a hand-placed thing could not.
 
 ## The journal's map
@@ -282,6 +284,8 @@ The expansion lives in `src/core/world/` and is tested: the same seed gives the 
 A new page, "The coast". The left page is the map above as twenty-five small watercolours in a grid. A place not yet visited is bare paper with a pencil outline. A visited one is painted, with a count beneath it: "7 / 11". The right page shows the chosen place larger, with its finds as small drawings, pencil or inked.
 
 There is no marker for where the shrimp is and no route. It is a record, not a guide.
+
+Built (T235) with the ten places there are: the story's stretch above, the rocky coast below. A new stretch is one more row in `COAST_ROWS`.
 
 ## Goals for the long coast
 
@@ -318,6 +322,12 @@ Drafts. Names and texts would go into doc 13, conditions into doc 12.
 - A threat still needs 60 s of quiet before the next. More kinds of hunter do not mean more frights an hour.
 - Every place has cover within 7 BL of any point, as doc 11 asks.
 - Nothing in the long coast is needed to finish anything in the story.
+
+## The clock and the shore as built (T220)
+
+- The day and the tide are built, the moon and the season are not. `src/core/world/tide.ts` gives the tide for a number of seconds, and `coastClock.ts` the seconds: those played, and those rested through.
+- Bare ground at low tide is not a zone that becomes solid, as first planned. The rock has a height at every point, worked out from the pools and gullies of the place's data (`src/core/world/shore.ts`), and the water a level. So the waterline is a smooth line that moves, and one level says what is dry.
+- `when` on a thing is not built. Nothing has needed it: what the tide does follows from where a thing lies on the rock.
 
 ## What it takes to build
 

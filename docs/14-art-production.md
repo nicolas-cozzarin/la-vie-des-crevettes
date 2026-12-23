@@ -401,6 +401,96 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `pond.plume` | 256 | Built. Changed (T116). One soft round stain of greener water with silt in it; the plume is a row of them from the gate, growing and thinning |
 | `pond.shape` | 252 by 112 | Built. Added (T116). One of the pond's shrimp seen through its water: a pale shape facing right, tail fan spread, the joins of the abdomen faint, the long antennae swept back. Never pink, never curled |
 
+### The coast after the story (D52)
+
+In `src/art/painters/pools.ts`. How the tide draws the rock: "The tide on the rock", below.
+
+| Name | Size | Status |
+|------|------|--------|
+| `pools.bed` | 1024, tile | Built (T222). The pools' floor: coarse sand and broken shell, small stones crusted with pink |
+| `pools.rock` | 1024, tile | Built (T222). Old lava from above, dry and pale: rounded lumps lit on the upper left, small dark pits, thin cracks. The tide darkens it where it is wet |
+| `pools.boulder.a`, `.b` | 560 | Built (T222). A stone in a pool: green turf on its top, a pink crust low on its sides, a few small barnacles. `b` is longer |
+| `pools.crevice` | 340 by 150 | Built (T222). A dark slot between two slabs of the same warm rock. Drawn as cover, over the shrimp |
+| `pools.urchin` | 220 | Built (T222). A violet urchin sunk in the round hole it has worn, short thick spines all round |
+| `pools.chiton` | 240 by 170 | Built (T222). An oval, eight plates down its back in a banded leathery rim |
+| `pools.barnacles` | 300 by 240 | Built (T222). A crowd of them, big and small, some grown on others |
+| `pools.blowhole` | 380 by 320 | Built (T222). A crack that opens on a dark shaft, its lips worn smooth |
+| `pools.den` | 620 by 520 | Built (T222). A dark hole under a slab, stones drawn up to it, empty shells in a ring about its mouth |
+| `food.seaLettuce` | 340 by 290 | Built (T222). Thin green sheets held at one point, ruffled at the edge, lying over one another |
+| `fx.spray` | 360 | Built (T222). Froth: a ring of small white bubbles, thin. Grows and fades over the blowhole |
+
+### The cove (doc 17, T225)
+
+In `src/art/painters/cove.ts`.
+
+| Name | Size | State |
+|------|------|-------|
+| `cove.sandCrab` | 150 by 100 | Built (T225). A smooth grey barrel, blunt at both ends, short flat legs folded along it, two eyes on thin stalks. Faces right |
+| `cove.sandCrab.feathers` | 130 | Built (T225). Its two feathery antennae, held up out of the sand once it has dug in. They open to the right |
+| `cove.hollow` | 900 by 760 | Built (T225). A wide dish in the sand with a pale rim, and the scrapes of flippers going out over it |
+| `cove.turtleAsleep` | 1000 by 720 | Built (T225). The lagoon's green turtle at rest, made of its own parts: flippers folded back along the shell, silt settled on it |
+| `fx.surf` | 1024 by 240, tile | Built (T225). The front of a wave as it runs up the sand: lace, thickest at its leading edge, which is the top |
+| `pelican.shadow` | 900 by 760 | Built (T225). A pelican from below: long bent wings, a long bill. Soft at its edges. Faces right |
+
+
+### The reef
+
+In `src/art/painters/reef.ts`.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `reef.bed` | 1024, tile | Built (T226). Pale coral sand with broken branches of coral in it |
+| `reef.pavement` | 900 by 820 | Built (T226). A stretch of the reef's own rock, knobbly and crusted pink, turf in its dips. Its edge runs out under the sand |
+| `reef.rubble` | 80 | Built (T226). A bit of branching coral, bleached and worn |
+| `reef.coral.a` | 560 | Built (T226). A massive head of round lobes, gold |
+| `reef.coral.b` | 560 | Built (T226). A bush of short thick branches seen end on, rose, pale at the tips |
+| `reef.coral.c` | 560 | Built (T226). A massive head of smaller lobes, green |
+| `reef.crust.a` | 200 by 180 | Built (T226). An encrusting sponge, orange, with a few dark mouths |
+| `reef.crust.b` | 200 by 180 | Built (T226). The same, violet |
+| `reef.seaFan.a` | 640 by 560 | Built (T226). A violet sea fan bent over by the swell, its foot at the left. A cover |
+| `reef.seaFan.b` | 640 by 560 | Built (T226). The same, gold |
+| `reef.longSpines` | 600 | Built (T226). An urchin with needles longer than a shrimp is wide, five pale marks on its ball. A cover |
+| `reef.gardener` | 230 by 120 | Built (T226). The gardener fish: short, thick, dark, a blue line along its back. Faces right |
+| `reef.lobster` | 480 by 380 | Built (T228). A slab, the hole under it, and the front of a spiny lobster looking out. Faces right |
+| `reef.lobster.antenna` | 620 by 30 | Built (T228). One antenna, ringed, its base at the left |
+| `octopus.arm` | 1000 by 150 | Built (T227). An arm laid out straight, base at the left, suckers showing along both edges |
+| `octopus.eyes` | 260 by 150 | Built (T227). What shows of it in its den: a fold of skin and two eyes, a dark bar in each |
+| `food.turf` | 340 by 300 | Built (T226). A short dense lawn of algae, combed all ways |
+
+
+### The boulders
+
+In `src/art/painters/boulders.ts`.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `boulders.giant.a` | 1100 | Built (T230). The top of a rock as large as a house: worn faces, cracks, turf, pink crust. Solid, or the roof of a cave |
+| `boulders.giant.b` | 1100 | Built (T230). The same, flatter |
+| `boulders.giant.c` | 1100 | Built (T230). A third |
+| `boulders.mouth` | 460 by 560 | Built (T230). A way in under a great rock: a dark arch and the lip of rock over it. Opens to the right |
+| `boulders.dark` | 640 | Built (T230). The dark of a cave: clear in the middle, nearly black at the edge. Over the night, centred on the shrimp |
+| `boulders.seaCucumber` | 320 by 130 | Built (T231). A thick knobbly roll dusted with sand, feelers spread at its mouth. Faces right |
+| `boulders.sandString` | 90 by 60 | Built (T231). One heap of the string of sand it leaves |
+| `boulders.parrotfish` | 760 by 380 | Built (T232). A parrotfish asleep, and the bubble round it. Faces right |
+
+
+### The blue edge
+
+In `src/art/painters/edge.ts`. The rest of it is the open sea's and the coast's.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `edge.cold` | 640 | Built (T233). A cloud of cold green water, soft all round. Shown very large, two of them turning against each other |
+
+### The map in the carnet (T235)
+
+Each is made of the place's own pictures drawn small on its own ground, seen from above, the land to the right. The edge is a wash's: uneven, paler, with the pigment gathered in a line. `src/art/painters/map.ts` lists what stands where.
+
+| Name | Size | Status |
+|------|------|--------|
+| `map.mangrove`, `.lagoon`, `.channel`, `.shadow`, `.openSea` | 360 × 540 | Built (T235). The story's stretch. The shadow shows the hull's shade only, never the net |
+| `map.tidePools`, `.cove`, `.reef`, `.boulders`, `.blueEdge` | 360 × 540 | Built (T235). The rocky coast |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.
@@ -439,6 +529,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `ui.paper` | 1024, tile | To paint |
 | `ui.keycap` | 96 | To paint |
 | `icon.tab.discoveries`, `.companions`, `.feel`, `.challenges`, `.achievements` | 64 | Built. A leaf, three small shrimp, an antenna tip with ripples, a spiral, a stamp ring |
+| `icon.tab.coast` | 64 | Built. Added (T235). A shore line winding down, the sea washed to its left, two rings of land to its right, for "The coast" |
 | `icon.tab.wild` | 64 | Built. Added (T126). A scatter of eight faint rings of eggs round one washed and inked, for "A wild life" |
 | `icon.tab.humans` | 64 | Built. Added (T124). A square of mesh with a green-grey wash, for "Among humans" |
 | `icon.tab.lives` | 64 | Built. Added (T194). Two shrimp side by side, one washed in open water, one inside a square with straight sides, for "Two lives" |

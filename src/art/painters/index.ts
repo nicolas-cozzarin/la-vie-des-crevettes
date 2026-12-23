@@ -11,7 +11,13 @@ import { notePainters } from './notes';
 import { lagoonPainters } from './lagoon';
 import { lagoonAnimalPainters } from './lagoonAnimals';
 import { mangrovePainters } from './mangrove';
+import { mapPainters } from './map';
 import { pondPainters } from './pond';
+import { boulderPainters } from './boulders';
+import { edgePainters } from './edge';
+import { covePainters } from './cove';
+import { poolPainters } from './pools';
+import { reefPainters } from './reef';
 import { seaPainters } from './sea';
 import { shadowPainters } from './shadow';
 import { shrimpPainters } from './shrimp';
@@ -34,11 +40,17 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...farmChangePainters,
   ...shadowPainters,
   ...seaPainters,
+  ...poolPainters,
+  ...covePainters,
+  ...reefPainters,
+  ...boulderPainters,
+  ...edgePainters,
   ...wastePainters,
   ...effectPainters,
   ...iconPainters,
   ...notePainters,
   ...bodyPainters,
+  ...mapPainters,
   ...touchPainters,
 };
 
@@ -74,6 +86,36 @@ export const PAINTER_GROUPS: PainterGroup[] = [
   },
   { id: 'shadow', title: 'The net', ground: '#4A5058', names: Object.keys(shadowPainters) },
   { id: 'sea', title: 'Open sea', ground: '#0A2E6E', names: Object.keys(seaPainters) },
+  {
+    id: 'pools',
+    title: 'Tide pools (doc 17)',
+    ground: '#6F675E',
+    names: Object.keys(poolPainters),
+  },
+  {
+    id: 'cove',
+    title: 'The cove (doc 17)',
+    ground: '#CDBE99',
+    names: Object.keys(covePainters),
+  },
+  {
+    id: 'reef',
+    title: 'The reef (doc 17)',
+    ground: '#DDD3BC',
+    names: Object.keys(reefPainters),
+  },
+  {
+    id: 'boulders',
+    title: 'The boulders (doc 17)',
+    ground: '#B4A992',
+    names: Object.keys(boulderPainters),
+  },
+  {
+    id: 'edge',
+    title: 'The blue edge (doc 17)',
+    ground: '#0A2E6E',
+    names: Object.keys(edgePainters),
+  },
   { id: 'waste', title: 'Litter (D43)', ground: '#A89C7C', names: Object.keys(wastePainters) },
   { id: 'effects', title: 'Effects', ground: '#3F4E52', names: Object.keys(effectPainters) },
   { id: 'icons', title: 'Journal marks', ground: '#F6F1E4', names: Object.keys(iconPainters) },
@@ -84,6 +126,7 @@ export const PAINTER_GROUPS: PainterGroup[] = [
     names: Object.keys(notePainters),
   },
   { id: 'body', title: 'Your body (T131)', ground: '#F6F1E4', names: Object.keys(bodyPainters) },
+  { id: 'map', title: 'The coast (T235)', ground: '#F6F1E4', names: Object.keys(mapPainters) },
   {
     id: 'touch',
     title: 'For a finger (T162)',

@@ -1,4 +1,5 @@
 import type { DayPhase } from '../core/feelings/types';
+import { TIDE_PHASES, type TidePhase } from '../core/world/tide';
 
 /**
  * What the page's address asks for. Only this file reads it.
@@ -47,4 +48,11 @@ export function exploreTime(): DayPhase | null {
   if (typeof window === 'undefined') return null;
   const time = new URLSearchParams(window.location.search).get('time');
   return time === 'day' || time === 'dusk' || time === 'night' || time === 'dawn' ? time : null;
+}
+
+/** `&tide=low`: in explore mode, the part of the tide a place on the open coast opens at. */
+export function exploreTide(): TidePhase | null {
+  if (typeof window === 'undefined') return null;
+  const asked = new URLSearchParams(window.location.search).get('tide');
+  return TIDE_PHASES.find((phase) => phase === asked) ?? null;
 }

@@ -173,6 +173,23 @@ The farm's pond lived again, one thing changed after each night (D51). Lines com
 | `narr.p.last` | You could stay here. | Tu pourrais rester ici. | The last morning, all four changed |
 | `narr.p.gate` | The gate is the same. | La vanne est la même. | The last night. Says the aim |
 
+### The coast after the story
+
+In the free life only (doc 17; T229). Each is said once in a line of shrimp. The author accepted them on 2026-12-23.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `narr.coast.door` | Past these roots, there is another coast. | Derrière ces racines, il y a une autre côte. | In the free life, near the creek at the bottom of the mangrove |
+| `narr.coast.pools` | Rock. The sea covers it, and leaves it. | De la roche. La mer la couvre, et la laisse. | Arriving in the tide pools |
+| `narr.coast.ebb` | The water is leaving. Go down with it. | L'eau s'en va. Descends avec elle. | The first time the tide goes out |
+| `narr.coast.alone` | This pool is alone now. The sea will be back. | Ce bassin est seul à présent. La mer reviendra. | Low tide, in a pool joined to nothing |
+| `narr.coast.passing` | Your kind lives over mud. Here, you are passing through. | Les tiennes vivent sur la vase. Ici, tu es de passage. | 75 s in the tide pools. SEALIFEBASE |
+| `narr.coast.cove` | Sand again. The waves pull at it. | Du sable, de nouveau. Les vagues le tirent. | Arriving in the cove |
+| `narr.coast.reef` | Every hole is someone's. | Chaque trou est à quelqu'un. | Arriving on the reef |
+| `narr.coast.arm` | It feels its way in. Hiding does not help here. | Il entre à tâtons. Se cacher ne sert à rien ici. | The first time an octopus's arm comes into her shelter |
+| `narr.coast.boulders` | Under the rocks, it is night all day. | Sous les rochers, il fait nuit tout le jour. | Arriving among the boulders |
+| `narr.coast.edge` | Cold water, coming up from far below. | De l'eau froide, montée de très bas. | Arriving at the blue edge |
+
 ### Any chapter
 
 | Key | English | Français | When |
@@ -301,10 +318,15 @@ With "Name feelings on screen" on.
 | `name.place.shadow` | The shadow | L'ombre |
 | `name.place.openSea` | The open sea | Le large |
 | `name.place.deep` | The deep | Le fond |
+| `name.place.tidePools` | The tide pools | Les bassins de marée |
 | `name.place.tank` | The tank | La cuve |
 | `name.place.bag` | The bag | Le sac |
 | `name.place.pond` | The pond | Le bassin |
 | `name.place.gate` | The gate | La vanne |
+| `name.place.cove` | The cove | L'anse |
+| `name.place.reef` | The reef | Le récif |
+| `name.place.boulders` | The boulders | Les rochers |
+| `name.place.blueEdge` | The blue edge | Le bord du bleu |
 
 A place name shows alone for 3 s, in Fraunces 56 px, when the player first enters it.
 
@@ -318,6 +340,8 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.food.seagrassFuzz` | Seagrass fuzz | Duvet d'herbier |
 | `name.food.sandFilm` | Golden film | Voile doré |
 | `name.food.seaweed` | Drifting seaweed | Algue dérivante |
+| `name.food.seaLettuce` | Sea lettuce | Laitue de mer |
+| `name.food.turf` | Turf | Gazon d'algues |
 
 ### Creatures and things
 
@@ -347,6 +371,18 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.thing.shedShell` | A shed shell | Une mue |
 | `name.thing.longSound` | A long call | Un long appel |
 | `name.creature.seaStar` | Sea star | Étoile de mer |
+| `name.creature.urchin` | Sea urchin | Oursin |
+| `name.creature.chiton` | Chiton | Chiton |
+| `name.thing.den` | A den | Une tanière |
+| `name.thing.blowhole` | The blowhole | Le trou souffleur |
+| `name.creature.sandCrab` | Sand crab | Crabe de sable |
+| `name.thing.turtleHollow` | Where the turtle sleeps | Là où dort la tortue |
+| `name.creature.gardener` | The gardener fish | Le poisson jardinier |
+| `name.creature.longSpines` | Long-spined urchin | Oursin à longs piquants |
+| `name.creature.lobster` | Spiny lobster | Langouste |
+| `name.creature.arm` | The arm | Le bras |
+| `name.creature.seaCucumber` | Sea cucumber | Concombre de mer |
+| `name.creature.parrotfish` | The fish in its bubble | Le poisson dans sa bulle |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
 
@@ -375,6 +411,18 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 | `note.thing.breathingRoots` | These roots stand up out of the mud to take in air for the roots below. | Ces racines sortent de la vase et prennent de l'air pour celles du dessous. |
 | `note.thing.glowingPlankton` | Some plankton light up when the water around them moves. | Certains planctons s'allument quand l'eau bouge autour d'eux. |
 | `note.thing.crackle` | The crackling of warm, shallow seas comes from snapping shrimp. | Le crépitement des mers chaudes et peu profondes vient des crevettes-pistolets. |
+| `note.place.tidePools` | When the sea is out, the water of a pool warms and its oxygen runs low. | Quand la mer s'est retirée, l'eau d'un bassin se réchauffe et l'oxygène y baisse. |
+| `note.creature.urchin` | Urchins of this family wear holes in the rock, and shelter in them. | Les oursins de cette famille creusent des trous dans la roche, et s'y abritent. |
+| `note.creature.chiton` | A mollusc that grazes the rocks between the tides. This one lives only on the Pacific coast of Mexico. | Un mollusque qui broute les rochers entre deux marées. Celui-ci ne vit que sur la côte pacifique du Mexique. |
+| `note.thing.den` | An octopus lives here. Its suckers taste what they touch. | Une pieuvre vit ici. Ses ventouses goûtent ce qu'elles touchent. |
+| `note.creature.sandCrab` | It digs in tail first where the waves run up, and sifts the water with feathery antennae. | Il s'enfonce à reculons là où montent les vagues, et filtre l'eau avec ses antennes en plumes. |
+| `note.thing.turtleHollow` | Young green turtles rest on the bottom, mostly at night. | Les jeunes tortues vertes se reposent au fond, surtout la nuit. |
+| `note.creature.gardener` | It tends a garden of algae on the rock, and chases other fish out of it. | Il entretient un jardin d'algues sur la roche, et en chasse les autres poissons. |
+| `note.creature.longSpines` | Small crustaceans and fish shelter among its spines. The longer the spines, the more of them. | De petits crustacés et des poissons s'abritent entre ses piquants. Plus ils sont longs, plus il y a de monde. |
+| `note.creature.lobster` | A relative of shrimp. It rasps with the base of its antennae, mostly when a predator comes. | Une parente des crevettes. Elle crisse avec la base de ses antennes, surtout quand un prédateur approche. |
+| `note.creature.seaCucumber` | Sand goes in one end and out the other, and is stirred and aired on the way. | Le sable entre d'un côté et ressort de l'autre, remué et aéré au passage. |
+| `note.creature.parrotfish` | A parrotfish. At night it sleeps in its own mucus, and far fewer parasites reach it. | Un poisson-perroquet. La nuit, il dort dans son propre mucus, et bien moins de parasites l'atteignent. |
+| `note.place.blueEdge` | Deep, cold water rises here. It carries what algae need to grow. | De l'eau froide et profonde remonte ici. Elle porte ce qu'il faut aux algues pour pousser. |
 
 ### Companions
 
@@ -480,6 +528,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 |-----|---------|----------|
 | `journal.title` | The carnet | Le carnet |
 | `journal.tab.discoveries` | Discoveries | Découvertes |
+| `journal.tab.coast` | The coast | La côte |
 | `journal.tab.companions` | Companions | Compagnes |
 | `journal.tab.body` | Your body | Ton corps |
 | `journal.tab.do` | What shrimp do | Ce que font les crevettes |
@@ -956,6 +1005,18 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.PAUL1993` | Paul and others (1993), Bay of Bengal Programme | Paul et al. (1993), Bay of Bengal Programme |
 | `source.BARRAZA2014` | Barraza-Guardado and others (2014), Ciencias Marinas | Barraza-Guardado et al. (2014), Ciencias Marinas |
 | `source.DIRINGER2010` | Diringer and others (2010), Global Aquaculture Advocate | Diringer et al. (2010), Global Aquaculture Advocate |
+| `source.NOAATIDEPOOL` | NOAA, What is a tide pool? | NOAA, What is a tide pool? |
+| `source.HAYES2025` | Hayes, Robles and Duncan (2025), Revista de Biología Tropical | Hayes, Robles et Duncan (2025), Revista de Biología Tropical |
+| `source.AGUILAR2022` | Aguilar-Estrada and others (2022), Revista Mexicana de Biodiversidad | Aguilar-Estrada et autres (2022), Revista Mexicana de Biodiversidad |
+| `source.VANGIESEN2020` | van Giesen and others (2020), Cell | van Giesen et autres (2020), Cell |
+| `source.FWCMOLECRAB` | Florida Fish and Wildlife, Mole crab | Florida Fish and Wildlife, Mole crab |
+| `source.HART2016` | Hart and others (2016), Endangered Species Research | Hart et autres (2016), Endangered Species Research |
+| `source.DISANTO2020` | Di Santo and others (2020), Marine Biology | Di Santo et autres (2020), Marine Biology |
+| `source.HAYES2022` | Hayes and others (2022), Revista de Biología Tropical | Hayes et autres (2022), Revista de Biología Tropical |
+| `source.PATEKLAB` | Patek Lab, Duke University, Spiny lobsters | Patek Lab, Duke University, Spiny lobsters |
+| `source.EOSCUCUMBER` | Eos, The Excremental Heroes of Coral Reef Ecosystems | Eos, The Excremental Heroes of Coral Reef Ecosystems |
+| `source.GRUTTER2011` | Grutter and others (2011), Biology Letters | Grutter et autres (2011), Biology Letters |
+| `source.NOAAUPWELLING` | NOAA, What is upwelling? | NOAA, What is upwelling? |
 
 ## Menus and settings
 

@@ -71,6 +71,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D53 | Five facts of the coast | Five more facts come in play, each with its card and its source: a parasite in the gills, the mangrove at high tide, the marks a trawl leaves, young shrimp caught on the coast for farms, what a pond lets out. The net leaves its marks on the bed (T250) | Decided 2026-12-23: yes to all five, as written | 18 |
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
+| D52 | The coast after the story | A much larger coast to explore once the story has been told, from doc 17. No story leads to it and nothing in the story needs it. It is built in parts that can each be played, the rocky coast first: tide pools, cove, reef, boulders, blue edge. Its places are made by hand and filled by rule between. The tide covers and leaves the rock. Where doc 17 leaves a choice open its default is taken, and listed under "Still open". The nineteen names, the ten lines and the twelve notes of the coast are accepted as written (doc 13, T229) | Asked for by the author 2026-12-23, to be played after the story. Changes D37 from a proposal to work under way | 02, 08, 11, 17 |
 
 ## Smaller choices
 
@@ -138,6 +139,14 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 117 | D56: whether the page says that whiteleg shrimp also eat small animals, which the game never says (D8) | It does not say it |
 | 118 | D56: the page's link that opens the farm life at once, by `?explore=tank` | The link is there |
 | 119 | D56: the age it gives | From about 12 |
+| 80 | D52: the shape of the coast: named places made by hand on a map that grows, not a world drawn by chance (doc 17, question 1) | As doc 17 |
+| 81 | T221: the way there: a creek at the bottom of the mangrove, open in the free life only | As built |
+| 82 | T220: the one clock also runs in the story's five places once the story is over. The tide shows only on the rocky coast (doc 17, question 4) | It runs |
+| 83 | T220: a tide of 2 minutes, with 26 s of low water. A pool joined to nothing holds the shrimp until the sea is back | As built |
+| 85 | T223: the tide pools play the lagoon's music and the open sea's ambience until they have their own | They do |
+| 87 | T227: what the octopus's arm does when it touches her: she jumps out of the hole with a fright, and it draws back. It never takes hold. In gentle mode it stays in its den | As built |
+| 89 | T230: in a cave of the boulders she counts as hidden: the hunting fish does not see her there, and she is at ease. An octopus lives in one of the caves all the same | As built |
+| 88 | T226: the gardener fish leaves its lawn for 9 to 13 s, every 22 to 36 s. A bump is a surprise, not a hurt | As built |
 
 ### Answered
 

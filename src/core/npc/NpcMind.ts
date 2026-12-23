@@ -19,6 +19,7 @@ import { shoalMiddle, shoalPull, type ShoalMember, type ShoalTuning } from './sh
 import { isClear, steer, type Axis, type SteerTuning } from './steer';
 import { steerClear } from '../creatures/anemone';
 import { isMarked, wayRound } from './keepOff';
+import type { Water } from '../world/shore';
 
 /**
  * The mind of another shrimp: every half second it weighs what it could do
@@ -101,6 +102,8 @@ export interface NpcSetup {
   home: { x: number; y: number };
   obstacles: readonly Obstacle[];
   bounds: Bounds | null;
+  /** Where the tide leaves rock bare: what of the place holds water (T220). */
+  water?: Water;
   random: () => number;
   /** Seconds before its first choice, so that not every shrimp chooses on the same step. */
   firstChoice: number;
@@ -698,6 +701,13 @@ export class NpcMind {
     world?: NpcWorld,
   ): Axis {
     const bl = this.setup.bodyLengthPx;
+    // Where the tide has left rock between, the way goes round by the gullies (T220).
+    const { water, radiusPx } = this.setup;
+    if (water) {
+      const by = water.toward(from, to, radiusPx);
+      if (!by) return { x: 0, y: 0 };
+      to = by;
+    }
     const gap = Math.hypot(to.x - from.x, to.y - from.y);
     if (gap < this.bestGap - 0.02 * bl) {
       this.bestGap = gap;
@@ -856,28 +866,29 @@ export class NpcMind {
         x = centre.x + ((x - centre.x) / fromCentre) * span * random();
         y = centre.y + ((y - centre.y) / fromCentre) * span * random();
       }
-      if (
-        !this.marked({ x, y }) &&
-        isClear(x, y, this.setup.radiusPx, this.setup.obstacles, this.setup.bounds)
-      ) {
+      if (!this.marked({ x, y }) && this.clearAt(x, y)) {
         return { x, y };
       }
     }
     return null;
   }
 
+  /** Whether it could stand here: not inside anything, and with water round it. */
+  private clearAt(x: number, y: number): boolean {
+    const { radiusPx, obstacles, bounds, water } = this.setup;
+    return isClear(x, y, radiusPx, obstacles, bounds) && (water?.holds(x, y, radiusPx) ?? true);
+  }
+
   /** A point near the one asked for that is not inside anything. */
   private freePoint(x: number, y: number, world: NpcWorld): { x: number; y: number } {
-    const radius = this.setup.radiusPx;
-    if (isClear(x, y, radius, this.setup.obstacles, this.setup.bounds)) return { x, y };
+    if (this.clearAt(x, y)) return { x, y };
     for (let turn = 1; turn <= 6; turn++) {
       for (const side of [1, -1]) {
         const angle = Math.atan2(y - world.y, x - world.x) + side * turn * 0.4;
         const distance = Math.hypot(x - world.x, y - world.y);
         const px = world.x + Math.cos(angle) * distance;
         const py = world.y + Math.sin(angle) * distance;
-        if (isClear(px, py, radius, this.setup.obstacles, this.setup.bounds))
-          return { x: px, y: py };
+        if (this.clearAt(px, py)) return { x: px, y: py };
       }
     }
     return { x, y };

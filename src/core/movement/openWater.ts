@@ -8,6 +8,8 @@
 /** Where the bed lies under a place's water, and how far its edge fades. */
 export interface BedDef {
   zone: { x: number; y: number; w: number; h: number };
+  /** Rounds of bed beyond the zone: a rim that runs in and out, tops of rock that stand alone (T233). */
+  lobes?: readonly { x: number; y: number; r: number }[];
   /** Pixels beyond the zone over which the bed fades into the blue. */
   fade: number;
 }
@@ -21,7 +23,10 @@ export function overBed(bed: BedDef | undefined, x: number, y: number): number {
   const { zone } = bed;
   const dx = Math.max(zone.x - x, 0, x - (zone.x + zone.w));
   const dy = Math.max(zone.y - y, 0, y - (zone.y + zone.h));
-  const gap = Math.hypot(dx, dy);
+  let gap = Math.hypot(dx, dy);
+  for (const lobe of bed.lobes ?? []) {
+    gap = Math.min(gap, Math.max(0, Math.hypot(x - lobe.x, y - lobe.y) - lobe.r));
+  }
   if (gap === 0) return 1;
   if (bed.fade <= 0) return 0;
   return Math.max(0, 1 - gap / bed.fade);

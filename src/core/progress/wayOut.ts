@@ -6,6 +6,8 @@ export interface WayOut {
   needsStep?: string;
   /** Leads back the way the story came: open in the free life only. */
   back?: boolean;
+  /** Leads to the coast beyond the story, or from one of its places: open in the free life only (T221). */
+  coast?: boolean;
 }
 
 /**
@@ -15,6 +17,6 @@ export interface WayOut {
  */
 export function isWayOpen(way: WayOut, life: Pick<Life, 'generation' | 'stepsDone'>): boolean {
   if (isFree(life)) return true;
-  if (way.back) return false;
+  if (way.back || way.coast) return false;
   return way.needsStep === undefined || life.stepsDone.has(way.needsStep);
 }

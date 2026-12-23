@@ -1,6 +1,10 @@
 import type { ThreatKind } from '../../core/gameEvents';
+import type { Cave } from '../../core/coast/cave';
+import type { Round } from '../../core/coast/cucumber';
+import type { Well } from '../../core/coast/well';
 import type { Obstacle } from '../../core/movement/collision';
 import type { BedDef } from '../../core/movement/openWater';
+import type { ShoreDef } from '../../core/world/shore';
 import type { ThinWaterDef } from '../../core/world/thinWater';
 import type { AreaId, FoodKind } from '../../core/world/kinds';
 
@@ -46,6 +50,8 @@ export interface SeaBedDef extends BedDef {
   image: string;
   /** The water's colour, `#RRGGBB`, which the bed fades into. */
   water: string;
+  /** The colour of the rock that falls away at the rim, for a bed with lobes, `#RRGGBB` (T233). */
+  cliff?: string;
 }
 
 /** A soft picture laid over the ground, centred on a point and `width` wide. */
@@ -193,6 +199,8 @@ export interface CurrentDef {
   zone: Zone;
   vx: number;
   vy: number;
+  /** Runs with the tide: this fast as the sea goes out quickest, the other way as it comes in, still between (T220). */
+  tide?: boolean;
 }
 
 /** A named part of the area. Entering one can move the story or the journal. */
@@ -218,6 +226,8 @@ export interface ExitDef {
   needsStep?: string;
   /** Leads back the way the story came: open in the free life only (T163). */
   back?: boolean;
+  /** Leads to the coast beyond the story, or from one of its places: open in the free life only (T221). */
+  coast?: boolean;
 }
 
 /**
@@ -252,6 +262,53 @@ export interface FarmPondDef {
    * channel beyond.
    */
   gate: { x: number; y: number };
+}
+
+/** A hole in the rock that the swell is driven up through at high tide (doc 11, `thing.blowhole`; T222). */
+export interface BlowholeDef {
+  x: number;
+  y: number;
+  /** Width its picture is drawn at. */
+  width: number;
+  /** What the journal finds once a burst is seen from near. */
+  discovery: string;
+}
+
+/** A cave, and the great rock over it as it is seen from above. */
+export interface CaveDef extends Cave {
+  image: string;
+  rotation?: number;
+}
+
+/**
+ * What only the coast after the story has (doc 17). Each has its rule in
+ * `src/core/coast/`, and all are stepped and drawn by `CoastLife`.
+ */
+export interface CoastDef {
+  /** Waves run up a beach here, and drain back. The beach is the zone's top edge (T225). */
+  surf?: Zone;
+  /** Sand crabs, each where it digs in. Needs `surf`. */
+  sandCrabs?: readonly { x: number; y: number }[];
+  /** The hollow a turtle comes back to from dusk to dawn, and the way it lies there. */
+  turtleHollow?: { x: number; y: number; heading: number };
+  /** A pelican fishes over this water by day. */
+  pelican?: Zone;
+  /** Lawns of turf, each with the fish that keeps it. `r`: from its middle to its edge (T226). */
+  gardeners?: readonly { x: number; y: number; r: number }[];
+  /** Where an octopus is at home: the mouth of its den (T227). */
+  dens?: readonly { x: number; y: number }[];
+  /** Spiny lobsters, each the middle of the picture of its hole, and the way that opens (T228). */
+  lobsters?: readonly { x: number; y: number; heading: number }[];
+  /** Caves under great rocks. The stones round each are obstacles of the place (T230). */
+  caves?: readonly CaveDef[];
+  /** Sea cucumbers, each the round it creeps (T231). */
+  cucumbers?: readonly Round[];
+  /** Where a parrotfish sleeps in its bubble from dusk to dawn (T232). */
+  bubbles?: readonly { x: number; y: number; heading: number }[];
+  /** Where cold water wells up from the deep (T233). */
+  wells?: readonly Well[];
+  /** The long call is heard here by whoever stays (T234). */
+  farCall?: Zone;
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */
@@ -303,8 +360,8 @@ export interface AreaDef {
    * (T113). It keeps a little ahead of the player along this line.
    */
   journey?: { x: number; y: number }[];
-  /** Marine snow sinks through the water (doc 11, `fx.snow`). */
-  snow?: boolean;
+  /** Marine snow sinks through the water, or rises where the water does (doc 11, `fx.snow`; T233). */
+  snow?: boolean | 'rises';
   /**
    * How much of the sky the place sees, 0 to 1 (section 11 of the plan):
    * cloud shadows pass over by day this strong (`fx.cloud`; T138), and where
@@ -371,6 +428,12 @@ export interface AreaDef {
   leaves?: { heading: number };
   /** Once a life, by day, an engine is heard far off (doc 18, `farEngine`; T135). Needs `dayCycle`. */
   farEngine?: boolean;
+  /** Bare rock the tide covers and leaves, and the pools worn in it (doc 17, "The shore"; T220). */
+  shore?: ShoreDef;
+  /** Needs a `shore`, whose tide it blows with. */
+  blowhole?: BlowholeDef;
+  /** What only the coast after the story has. */
+  coast?: CoastDef;
   /** Sea anemones, which sting what brushes them (T127). */
   anemones?: readonly AnemoneDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */

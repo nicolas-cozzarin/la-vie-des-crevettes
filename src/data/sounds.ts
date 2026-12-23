@@ -99,6 +99,12 @@ export const AREA_SOUND: Record<
   // The channel's water and track go on, with the engine over them when the net comes.
   shadow: { music: 'music.channel', ambience: 'amb.channel' },
   openSea: { music: 'music.sea', ambience: 'amb.sea' },
+  // The coast plays what is nearest to it until its own is made (doc 17; T223).
+  tidePools: { music: 'music.lagoon', ambience: 'amb.sea' },
+  cove: { music: 'music.lagoon', ambience: 'amb.sea' },
+  reef: { music: 'music.lagoon', ambience: 'amb.sea' },
+  boulders: { music: 'music.lagoon', ambience: 'amb.sea' },
+  blueEdge: { music: 'music.lagoon', ambience: 'amb.sea' },
   // The other life has no music (doc 18, level 4); its beds are made by code (T158).
   tank: { music: null, ambience: 'amb.tank' },
   bag: { music: null, ambience: 'amb.bag' },

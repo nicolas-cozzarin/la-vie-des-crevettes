@@ -205,12 +205,12 @@ export class Threats {
     return this.director.felt(id, x, y);
   }
 
-  /** Where the player wakes after being cornered. */
-  shelter(from: Point): Shelter<CoverHandle> {
+  /** Where the player wakes after being cornered: under one of these. */
+  shelter(from: Point, covers: readonly CoverHandle[]): Shelter<CoverHandle> {
     return shelterFor(
       from,
       this.director.predator,
-      this.options.loaded.covers,
+      covers,
       CORNERED.away * this.options.bodyLengthPx,
       HIDE.tuck,
       this.options.area.spawn,

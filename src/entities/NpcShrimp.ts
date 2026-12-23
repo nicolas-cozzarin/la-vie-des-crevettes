@@ -7,6 +7,7 @@ import { gutFullness } from '../core/feelings/gut';
 import { Pulse } from '../core/feelings/Pulse';
 import type { FeelingsContext } from '../core/feelings/types';
 import { rotateToward } from '../core/movement/angles';
+import { AFLOAT_BELOW } from '../core/movement/openWater';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
 import type { MoltEvent, MoltStage } from '../core/molt/Molt';
 import { NpcMind, type NpcIntent, type NpcWorld } from '../core/npc/NpcMind';
@@ -143,7 +144,7 @@ export class NpcShrimp {
         tasted: () => true,
         greet: intent.greet,
         others: intent.greetWith ? others.filter((one) => one.id === intent.greetWith) : [],
-        sand: this.sand !== null,
+        sand: this.sand !== null && this.motion.bed >= AFLOAT_BELOW,
       },
       covers,
       foods,

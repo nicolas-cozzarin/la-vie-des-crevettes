@@ -1,5 +1,15 @@
+import type { ArmTuning } from '../core/coast/arm';
+import type { WallTuning } from '../core/coast/cave';
+import type { CucumberTuning } from '../core/coast/cucumber';
+import type { FarCallTuning } from '../core/coast/farCall';
+import type { GardenerTuning } from '../core/coast/gardener';
+import type { LobsterTuning } from '../core/coast/lobster';
+import type { PlungeTuning } from '../core/coast/plunge';
+import type { SandCrabTuning } from '../core/coast/sandCrab';
+import type { SurfTuning } from '../core/coast/surf';
 import type { MotionTuning } from '../core/movement/ShrimpMotion';
 import type { DayTuning } from '../core/world/dayCycle';
+import type { TideTuning } from '../core/world/tide';
 
 /**
  * Every number that shapes how the game feels. Starting points for playtests.
@@ -53,6 +63,207 @@ export const CURRENT = {
     /** Seconds each one lives, fading in and out. */
     life: [1.2, 2.4] as [number, number],
   },
+};
+
+/**
+ * The tide on the open coast, in seconds (doc 17, "One clock for the whole
+ * coast"; T220): two minutes from one high water to the next, so two tides a
+ * day of four minutes.
+ */
+export const TIDE: TideTuning = { high: 26, falling: 36, low: 26, rising: 32 };
+
+/** The rock the tide covers and leaves (T220). */
+export const SHORE = {
+  /** Pixels of height a second that the wet rock dries, from the top down. */
+  drying: 14,
+};
+
+/** The surf along the cove's beach (doc 11, "The cove"; T225). The pull lasts longer than the shove and is slower. */
+export const SURF: SurfTuning & { breaks: number; lace: number } = {
+  every: 9,
+  runsIn: 0.28,
+  drains: [0.36, 0.78],
+  shove: 1.5,
+  pull: 1,
+  /** Where a wave's front begins to show, as a share of the zone, and how large its lace is drawn. */
+  breaks: 0.62,
+  lace: 1.7,
+};
+
+/** Sand crabs in the wash of it. */
+export const SAND_CRAB: SandCrabTuning & { width: number } = {
+  dig: 0.7,
+  feathers: 0.5,
+  shy: 1.3,
+  hides: 5,
+  ride: 1.1,
+  /** BL. Its picture, soft shadow and all. */
+  width: 0.62,
+};
+
+/** The turtle in its hollow (T225): its picture and its shell's halves in BL, and seconds a breath takes. */
+export const TURTLE_ASLEEP = {
+  width: 8.1,
+  body: { long: 3.1, wide: 2.45 },
+  breath: 7,
+};
+
+/** The pelican over the bay. `startle`: BL within which its strike makes the shrimp start. */
+export const PLUNGE = {
+  every: [38, 75] as const,
+  falls: 1.3,
+  bursts: 2.4,
+  away: [2.6, 4.8] as const,
+  startle: 5,
+  /** BL. How wide its shadow is as it strikes, and how far off it is first seen. */
+  shadow: 6.5,
+  glide: 7,
+  froth: [
+    { size: 5.2, alpha: 0.9, after: 0, turn: 0.7 },
+    { size: 3.4, alpha: 0.95, after: 0.05, turn: 2.6 },
+    { size: 6.4, alpha: 0.45, after: 0.14, turn: 4.1 },
+  ],
+} satisfies PlungeTuning & Record<string, unknown>;
+
+/** The gardener fish of the reef and its lawn (T226). A bump is worth a little less than one BL. */
+export const GARDENER: GardenerTuning & { width: number; met: number } = {
+  stays: [22, 36],
+  errand: [9, 13],
+  far: 4.5,
+  swims: 0.55,
+  dashes: 4.2,
+  minds: 0.3,
+  bumps: 0.75,
+  shove: 4.4,
+  shoved: 0.45,
+  draws: 1.1,
+  /** BL. Its picture, and how close it is known for what it is. */
+  width: 1.35,
+  met: 3,
+};
+
+/** The octopus's arm (T227): slower than a walk, and never past its reach. */
+export const ARM: ArmTuning &
+  Record<'winds' | 'eyes' | 'wary' | 'met' | 'shove' | 'shoved', number> = {
+  reach: 5,
+  near: 3,
+  waits: 2.5,
+  comes: 1.25,
+  draws: 3,
+  touch: 0.35,
+  gropes: 2.6,
+  rests: 7,
+  /** BL its winding goes to each side. */
+  winds: 0.5,
+  /** BL. How wide its eyes are drawn, how near the shrimp must be to see them, and to know the arm. */
+  eyes: 1.15,
+  wary: 4.5,
+  met: 2,
+  /** BL a second the shrimp jumps from its touch, at first, and the seconds that lasts. */
+  shove: 5,
+  shoved: 0.5,
+};
+
+/** The spiny lobster in its hole (T228). `width`, `antenna`: BL, of its pictures. */
+export const LOBSTER: LobsterTuning & { width: number; antenna: number } = {
+  notices: 4,
+  rasps: 2.2,
+  rasp: 1.1,
+  between: 6,
+  held: 0.55,
+  most: 1.1,
+  sweeps: 0.25,
+  turns: 3,
+  width: 3.9,
+  antenna: 3.2,
+};
+
+/** How far long spines lean toward a shrimp close by, in BL, and from how far off (T226). */
+export const SPINES = { lean: 0.09, from: 3 };
+
+/** Caves under the boulders (T230). `stone`, `door`: pixels, as in `caveWall`. */
+export const CAVE: WallTuning &
+  Record<
+    'over' | 'edge' | 'adapts' | 'left' | 'veil' | 'shelter' | 'glow' | 'shines' | 'daylight',
+    number
+  > = {
+  stone: 135,
+  door: 400,
+  /** How far the great rock reaches over the ring, as a share of a stone. */
+  over: 0.75,
+  /** BL from the ring in over which it grows dark, and the seconds the eye needs for all of it. */
+  edge: 1.4,
+  adapts: 1.1,
+  /** What is left of the rock overhead, and how thick the dark is, when all the way in. */
+  left: 0,
+  veil: 0.62,
+  /** Daylight at a way out, seen from inside: BL across, how strong, its colour. */
+  glow: 10,
+  shines: 0.34,
+  daylight: 0xbfe0d8,
+  /** This dark, a hunter outside does not see her. */
+  shelter: 0.5,
+};
+
+/** The sea cucumber on its round (T231). `width`, `heap`, `met`: BL. `body`: half its length and width. */
+export const CUCUMBER: CucumberTuning & {
+  width: number;
+  heap: number;
+  met: number;
+  body: { long: number; wide: number };
+} = {
+  creeps: 0.06,
+  heaps: 16,
+  apart: 0.42,
+  behind: 1.25,
+  width: 2.5,
+  heap: 0.62,
+  met: 2.6,
+  body: { long: 1.05, wide: 0.2 },
+};
+
+/** The parrotfish asleep in its bubble (T232). BL, and seconds a breath. */
+export const PARROTFISH = {
+  width: 5.2,
+  body: { long: 2.2, wide: 1.1 },
+  breath: 5,
+  met: 3.4,
+};
+
+/**
+ * Cold water welling up at the blue edge (T233). `strong`: BL a second it
+ * carries outward at the most, well under a swim. `motes`: how many specks
+ * rise in each, `mote` their size in BL, `rises` the seconds one takes.
+ */
+export const WELL = {
+  strong: 0.9,
+  turns: 0.05,
+  shows: 0.62,
+  motes: 46,
+  mote: [0.05, 0.13] as const,
+  rises: 7,
+};
+
+/** The long call over the deep, for whoever stays (T234). Seconds. */
+export const FAR_CALL: FarCallTuning = { first: 9, every: [70, 120] };
+
+/** The blowhole of the tide pools (T222). */
+export const BLOWHOLE = {
+  from: 0.72,
+  every: [6, 10] as const,
+  lasts: 1.9,
+  push: 0.35,
+  shove: 5,
+  reach: 2.6,
+  /** BL. This close, a burst makes the shrimp start, and this close it is seen for what it is. */
+  startle: 4,
+  seen: 7,
+  /** The froth, in rounds: how wide in BL, how much shows, when in the burst it comes, how it lies. */
+  froth: [
+    { size: 4.6, alpha: 0.85, after: 0, turn: 0.2 },
+    { size: 3.1, alpha: 0.95, after: 0.06, turn: 1.9 },
+    { size: 5.6, alpha: 0.4, after: 0.16, turn: 3.4 },
+  ],
 };
 
 /** The shoal's journey with the tide (T113). */
@@ -1319,6 +1530,10 @@ export const STORY = {
   allThree: 6,
   /** Chapter 4: seconds after the net has passed, the others can no longer be tasted (`narr.c4.alone`). */
   aloneAfter: 6,
+  /** The free life: a way to the coast this close is told of (`narr.coast.door`). BL. */
+  coastDoor: 6,
+  /** Seconds in the tide pools before the shrimp is told it is passing through (`narr.coast.passing`). */
+  coastPassing: 75,
   /** Chapter 5: seconds after arriving at the shelf's edge, the last molt's signal (T123). */
   moltAfterArrive: 20,
 };

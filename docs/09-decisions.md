@@ -83,15 +83,7 @@ The numbers are kept, since other documents name them.
 |---|------|------------|
 | 8 | D32a, the counter: the author makes the GoatCounter account and gives its code | The game counts nothing, and About does not mention counting |
 | 9 | The playtest: five people who have not seen the game play it while the author watches without helping (doc 08). The author says when | Nothing waits for it |
-| 30 | Four facts say more than their sources, listed below. On the to-do list by the author's choice, 2026-12-22 | The texts stay as they are |
 | 50 | The double page "Two lives" (D50): the author judges it once it can be played | It is as shown to the author on 2026-12-23 |
-
-The four facts of 30:
-
-- `fact.feel` and `card.feel`: the 2022 Act calls decapods sentient beings and does not say they feel pain or suffering. The 2021 review it rests on found strong evidence in crabs, and little study of whiteleg and other penaeid shrimp.
-- `fact.withThem` and `card.withThem`: 2005 is the report's year. Its data run from 1992 to 2003 and give 62.3%. A 2020 paper gives about 55%.
-- `fact.howMany`: "No animal is killed more often" is not safe for farmed shrimp alone.
-- `fact.wildVirus`: one survey, on Mexico's Pacific coast.
 
 ### Still to check
 
@@ -134,6 +126,8 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
 
 ### Answered
+
+2026-12-23: the four facts that said more than their sources (`feel`, `withThem`, `howMany`, `wildVirus`), corrected as sent, with the question of the card "Around the farms" (T200, T201). This was item 30.
 
 2026-12-23: the 24 texts of the pieces dropped from the plan, accepted as sent: nineteen notes under discoveries, four cards with their facts and questions, and two lines in play (T165 to T167). Two of the cards then lost "In a 2020 study" and "In a 2013 study", by the author's own rule of 2026-11-28 (D48).
 

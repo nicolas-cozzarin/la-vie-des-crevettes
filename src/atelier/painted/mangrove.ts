@@ -985,7 +985,7 @@ function barkFlake(relief: Relief, random: () => number): void {
 
 /** The long shell of a mud snail, its tip to the left, wound in ribbed whorls, silt in the seams. */
 function snailShell(relief: Relief): void {
-  const { w, h } = relief;
+  const { h } = relief;
   const mid = h / 2;
   const foot: Skin = (_along, round, _radius, _height, out) => {
     out.r = 0.55 - Math.abs(round) * 0.1;

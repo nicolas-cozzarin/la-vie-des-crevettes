@@ -68,6 +68,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 | D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
 | D51 | Another pond | The farm's pond can be lived again, once its life has been lived to the end. After each night the player picks one of four things to change: fewer shrimp, a floor of sand, sheets to hide under, more air in the water. The changes add up. Each lets the shrimp do one thing that could not be done before, and brings one fact with its source. After the four comes one calm day, then the same gate. The farm life itself is unchanged. No text says which is better | Ordered 2026-12-23 by the author ("a different pond each night"). Its lines and facts accepted as written the same day. How it goes: Claude's defaults, open 70 to 72 | 07, 10 to 14, 18 |
+| D54 | Painted art | Tried on one scene first, the landing roots of the mangrove: mud, sand, roots, root tangles, algae, litter and the snail, painted ahead of time stroke by stroke by a program of the project's own and kept as files. No image generator and nobody else's pictures (D26a). Seen only with `&painted` in the address. The other scenes are not touched until the author has judged this one | Proposed 2026-12-23, trial built | 04, 14 |
 
 ## Smaller choices
 
@@ -85,6 +86,7 @@ The numbers are kept, since other documents name them.
 | 9 | The playtest: five people who have not seen the game play it while the author watches without helping (doc 08). The author says when | Nothing waits for it |
 | 30 | Four facts say more than their sources, listed below. On the to-do list by the author's choice, 2026-12-22 | The texts stay as they are |
 | 50 | The double page "Two lives" (D50): the author judges it once it can be played | It is as shown to the author on 2026-12-23 |
+| 105 | D54: whether the painted landing roots are right, and whether the rest is painted the same way | The game keeps the pictures drawn by code. The painted ones show with `&painted` only |
 
 The four facts of 30:
 

@@ -204,6 +204,7 @@ Shown the first three times an action is possible.
 
 | Key | English | Français |
 |-----|---------|----------|
+| `hint.sound` | For the sound, click once or press a key. | Pour le son, clique une fois ou appuie sur une touche. |
 | `play.hint.move` | {up} {left} {down} {right} to move | {up} {left} {down} {right} pour te déplacer |
 | `play.hint.dart` | {key} for a tail flip | {key} pour un coup de queue |
 | `play.hint.pause` | {key} for the menu | {key} pour le menu |
@@ -501,6 +502,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 | `journal.best` | Best so far: {value}/{target} | Meilleur essai : {value}/{target} |
 | `journal.later` | Later in the life | Plus tard dans la vie |
 | `journal.help` | Arrows to move. {pin} to pin. {close} to close. | Flèches pour se déplacer. {pin} pour épingler. {close} pour fermer. |
+| `journal.help.pad` | Stick to move. {pin} to pin. {close} to close. | Stick pour se déplacer. {pin} pour épingler. {close} pour fermer. |
 | `journal.notUsed` | Not used yet | Pas encore servi |
 | `journal.notDone` | Not done or seen yet | Pas encore fait ni vu |
 | `journal.done` | Done | Fait |
@@ -930,11 +932,19 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 
 Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`, `notice.notKept`) are not repeated.
 
+`{key}` is Enter, or the button that confirms on the gamepad in hand (T276). The three texts for a gamepad among those keys:
+
+| Key | English | Français |
+|-----|---------|----------|
+| `title.keys.pad` | Stick to choose, {key} to confirm | Stick pour choisir, {key} pour valider |
+| `controls.column.pad` | Gamepad | Manette |
+| `controls.help.pad` | {accept} changes a key, {clear} clears it, {back} goes back. The gamepad's buttons stay as they are. | {accept} change une touche, {clear} la vide, {back} revient en arrière. Les boutons de la manette ne changent pas. |
+
 | Key | English | Français |
 |-----|---------|----------|
 | `title.menu.continue` | Continue | Continuer |
 | `title.menu.newLife` | New life | Nouvelle vie |
-| `title.newLife.confirm` | This ends the life under way. The carnet stays. Press Enter again. | Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur Entrée. |
+| `title.newLife.confirm` | This ends the life under way. The carnet stays. Press {key} again. | Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur {key}. |
 | `title.newLife.confirm.touch` | This ends the life under way. The carnet stays. Tap once more. | Cela met fin à la vie en cours. Le carnet reste. Touche encore une fois. |
 | `title.menu.settings` | Settings | Réglages |
 | `title.menu.about` | About | À propos |
@@ -975,7 +985,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `settings.on` | On | Oui |
 | `settings.off` | Off | Non |
 | `settings.startOver` | Start over | Tout recommencer |
-| `settings.startOver.confirm` | This erases the life, the carnet and the companions. Press Enter again to start over. | Cela efface la vie, le carnet et les compagnes. Appuie encore sur Entrée pour tout recommencer. |
+| `settings.startOver.confirm` | This erases the life, the carnet and the companions. Press {key} again to start over. | Cela efface la vie, le carnet et les compagnes. Appuie encore sur {key} pour tout recommencer. |
 | `settings.startOver.confirm.touch` | This erases the life, the carnet and the companions. Tap once more to start over. | Cela efface la vie, le carnet et les compagnes. Touche encore une fois pour tout recommencer. |
 | `settings.startOver.done` | Started over. | C'est recommencé. |
 | `about.title` | About | À propos |

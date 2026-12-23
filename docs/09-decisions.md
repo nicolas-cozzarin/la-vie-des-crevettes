@@ -32,7 +32,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D17 | Feelings | Body language, colour, music and screen mood. No bars. Must be clear | Decided | 02 |
 | D18 | Goals | A journal of discoveries and friends, plus challenges and an achievements page | Decided | 01, 02 |
 | D19 | Words | Sparse second-person narration | Decided | 07 |
-| D20 | Devices | Keyboard, and since 2026-12-22 a finger too (D49) | Decided | 03 |
+| D20 | Devices | Keyboard, and since 2026-12-22 a finger too (D49), and since 2026-12-23 a gamepad (D55) | Decided | 03 |
 | D21 | Default keys | WASD or arrows, Space, E, Q, Shift, F, J, Esc. All rebindable | Decided | 03 |
 | D22 | Art style | Watercolour and gouache, anatomically correct | Decided | 04 |
 | D23 | Shrimp face | Realistic. Emotion by posture and antennae | Decided | 04 |
@@ -68,6 +68,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 | D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
 | D51 | Another pond | The farm's pond can be lived again, once its life has been lived to the end. After each night the player picks one of four things to change: fewer shrimp, a floor of sand, sheets to hide under, more air in the water. The changes add up. Each lets the shrimp do one thing that could not be done before, and brings one fact with its source. After the four comes one calm day, then the same gate. The farm life itself is unchanged. No text says which is better | Ordered 2026-12-23 by the author ("a different pond each night"). Its lines and facts accepted as written the same day. How it goes: Claude's defaults, open 70 to 72 | 07, 10 to 14, 18 |
+| D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 
 ## Smaller choices
 
@@ -128,6 +129,10 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
+
+| 110 | D55: what each button of a gamepad does (doc 03, "With a gamepad") | As in the table there |
+| 111 | T275: the gamepad's buttons cannot be changed in the game, as the keys can | They stay as they are |
+| 112 | T276, T278: the five texts for a gamepad: `title.keys.pad`, `journal.help.pad`, `controls.column.pad`, `controls.help.pad`, `hint.sound` | As written |
 
 ### Answered
 

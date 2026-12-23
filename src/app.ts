@@ -1,5 +1,4 @@
 import type { Action } from './core/input/actions';
-import type { MenuKey } from './core/input/menuKeys';
 import { ActionState } from './core/input/ActionState';
 import { guessLayout, keyLabel } from './core/input/keyLabels';
 import { loadSettings, saveSettings, type SettingsV1 } from './core/save/settings';
@@ -177,7 +176,7 @@ class App {
   }
 
   /** The key, or the gamepad's button, that says a menu's word. */
-  menuName(key: keyof typeof MENU_KEYS & MenuKey): string {
+  menuName(key: keyof typeof MENU_KEYS): string {
     return this.pad.used ? padMenuName(key, this.pad.family) : this.keyName(MENU_KEYS[key]);
   }
 

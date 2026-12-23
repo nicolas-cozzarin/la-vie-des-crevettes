@@ -644,6 +644,7 @@
   "title.menu.continue": "Continue",
   "title.menu.newLife": "New life",
   "title.newLife.confirm": "This ends the life under way. The carnet stays. Press Enter again.",
+  "title.newLife.confirm.touch": "This ends the life under way. The carnet stays. Tap once more.",
 
   "pause.journal": "Carnet",
 
@@ -679,11 +680,11 @@
   "settings.off": "Off",
   "settings.startOver": "Start over",
   "settings.startOver.confirm": "This erases the life, the carnet and the companions. Press Enter again to start over.",
+  "settings.startOver.confirm.touch": "This erases the life, the carnet and the companions. Tap once more to start over.",
   "settings.startOver.done": "Started over.",
   "about.title": "About",
   "about.personal": "La vie des crevettes is a personal project.",
   "about.sources": "Sources for the carnet",
   "about.credits": "Credits",
-  "about.counter": "This site counts visits anonymously. No cookies.",
-  "notice.keyboard": "This game is played with a keyboard. Open it on a computer."
+  "about.counter": "This site counts visits anonymously. No cookies."
 }

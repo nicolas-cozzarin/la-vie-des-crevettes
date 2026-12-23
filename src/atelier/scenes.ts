@@ -4,7 +4,7 @@ import { seededRandom } from '../core/random';
 import { lagoon } from '../data/areas/lagoon';
 import { mangrove } from '../data/areas/mangrove';
 import type { AreaDef } from '../data/areas/types';
-import { paintImage } from './images';
+import { paintImage } from '../art/paintImage';
 import { renderScene, type SceneView } from './scene';
 import { drawStillShrimp, type StillShrimp } from './stillShrimp';
 

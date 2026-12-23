@@ -5,7 +5,7 @@ import { seededRandom } from '../core/random';
 import { mirrorArea } from '../data/areas/mirror';
 import type { AreaDef, CoverDef, WallDef } from '../data/areas/types';
 import { WORLD } from '../data/tuning';
-import { paintImage } from './images';
+import { paintImage } from '../art/paintImage';
 import { drawStillShrimp, type StillShrimp } from './stillShrimp';
 
 /**

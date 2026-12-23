@@ -8,12 +8,27 @@ import { openBrowserStore } from './platform/browserStore';
 import { readLayoutMap } from './platform/keyboardLayout';
 import { KeyboardSource } from './platform/KeyboardSource';
 import { SoundOut } from './platform/SoundOut';
+import { TouchPad } from './platform/TouchPad';
+import { phoneSized, touchOnly } from './platform/device';
+import { paintImage } from './art/paintImage';
+import { TOUCH_BUTTONS, TOUCH_CORNERS, touchImage } from './data/touch';
 import { MADE_SOUNDS, soundFiles } from './data/sounds';
-import { SOUND } from './data/tuning';
+import { SOUND, TOUCH } from './data/tuning';
+
+/** Two wide spaces: what a prompt holds where a button's picture goes. */
+export const PICTURE_GAP = '\u2003\u2003';
+/** What the stick is asked for, in the first hints. */
+const ARROW: Partial<Record<Action, string>> = {
+  moveUp: '↑',
+  moveDown: '↓',
+  moveLeft: '←',
+  moveRight: '→',
+};
 
 /**
  * The parts of the game that outlive any one scene: settings, storage, the
- * keyboard and the sound. Scenes reach them through the `app` export.
+ * keyboard, the controls for a finger and the sound. Scenes reach them
+ * through the `app` export.
  */
 class App {
   readonly store: KeyValueStore;
@@ -22,6 +37,8 @@ class App {
   /** Actions for the game to read. Never read keys. */
   readonly actions: ActionState;
   readonly keyboard: KeyboardSource;
+  /** The controls on the screen, for a finger (T162). */
+  readonly touch: TouchPad;
   /** The browser's sound. Systems ask it for sounds by name. */
   readonly sound: SoundOut;
 
@@ -36,6 +53,8 @@ class App {
     this.current = loadSettings(this.store, {
       lang: i18n.lang,
       reducedMotion: window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+      hideMode: touchOnly() ? 'toggle' : 'hold',
+      textScale: touchOnly() && phoneSized() ? 1.5 : 1,
     });
     i18n.setLang(this.current.lang);
 
@@ -48,6 +67,21 @@ class App {
       onLetter: (code, letter) => this.rememberLetter(code, letter),
     });
     this.keyboard.attach();
+    this.touch = new TouchPad(
+      this.actions,
+      {
+        buttons: TOUCH_BUTTONS,
+        corners: TOUCH_CORNERS,
+        stick: TOUCH.stick,
+        swipe: TOUCH.swipe,
+        paint: paintImage,
+        label: (action) => t(`action.${action}`),
+        menuKey: (key) => this.keyboard.sayMenuKey(key),
+        upright: () => this.keyboard.leavePage(),
+      },
+      touchOnly(),
+    );
+    this.touch.attach();
 
     this.sound = new SoundOut(
       soundFiles,
@@ -94,8 +128,12 @@ class App {
     });
   }
 
-  /** The key to show in a prompt for an action: its first slot that has one. */
+  /**
+   * The key to show in a prompt for an action: its first slot that has one.
+   * For a finger, room for the button's picture, which the HUD lays there (T162).
+   */
   actionKey(action: Action): string {
+    if (this.touch.used) return touchImage(action) ? PICTURE_GAP : (ARROW[action] ?? '');
     const [first, second] = this.current.bindings[action];
     return this.keyName(first ?? second);
   }

@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
-import { app } from '../app';
+import { app, PICTURE_GAP } from '../app';
 import { ensureTexture } from '../art/TextureFactory';
+import type { Action } from '../core/input/actions';
+import { touchImage } from '../data/touch';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import { t } from '../i18n';
 import type { SmallLine } from '../core/progress/SmallLines';
@@ -16,10 +18,10 @@ const WORD_Y = 70;
 const CAPTION_Y = 70;
 /** Captions show at 85%. */
 const CAPTION_ALPHA = 0.85;
-/** An activity's prompt sits above the line of hints. */
-const PROMPT_Y = HINT_Y - 72;
+/** An activity's prompt sits above the line of hints, further up the larger the text. */
+const promptY = (scale: number): number => HINT_Y - 72 * scale;
 /** The narration sits above the prompt (T82). */
-const NARRATION_Y = PROMPT_Y - 100;
+const narrationY = (scale: number): number => promptY(scale) - 100 * Math.sqrt(scale);
 /** The carnet's mark beside a fact the narrator says (D48). */
 const MARK_SIZE = 44;
 /** A place's name, alone, high in the view. */
@@ -57,6 +59,10 @@ export class HudScene extends Phaser.Scene {
   private wordPlate!: Phaser.GameObjects.Graphics;
   private promptText!: Phaser.GameObjects.Text;
   private promptPlate!: Phaser.GameObjects.Graphics;
+  /** For a finger, a button's picture stands in the line where a key would be named (T162). */
+  private hintPicture!: Phaser.GameObjects.Image;
+  private promptPicture!: Phaser.GameObjects.Image;
+  private promptAction: Action | null = null;
   private narration!: Phaser.GameObjects.Text;
   private narrationPlate!: Phaser.GameObjects.Graphics;
   private narrationMark!: Phaser.GameObjects.Image;
@@ -125,6 +131,7 @@ export class HudScene extends Phaser.Scene {
     this.hintText = this.add
       .text(centerX, HINT_Y, '', textStyle(30 * this.textScale, COLORS.deepTeal))
       .setOrigin(0.5);
+    this.hintPicture = this.add.image(0, HINT_Y, ensureTexture(this, 'touch.pause')).setAlpha(0);
     if (this.hint !== 'done') this.showHint();
 
     this.wordPlate = this.add.graphics().setAlpha(0);
@@ -136,13 +143,17 @@ export class HudScene extends Phaser.Scene {
 
     this.promptPlate = this.add.graphics().setAlpha(0);
     this.promptText = this.add
-      .text(centerX, PROMPT_Y, '', textStyle(30 * this.textScale, COLORS.deepTeal))
+      .text(centerX, promptY(this.textScale), '', textStyle(30 * this.textScale, COLORS.deepTeal))
       .setOrigin(0.5)
       .setAlpha(0);
+    this.promptPicture = this.add
+      .image(0, promptY(this.textScale), ensureTexture(this, 'touch.pause'))
+      .setAlpha(0);
+    this.promptAction = null;
     this.promptShown = 0;
     this.promptWanted = false;
     this.narration = this.add
-      .text(centerX, NARRATION_Y, '', {
+      .text(centerX, narrationY(this.textScale), '', {
         ...textStyle(36 * this.textScale, COLORS.paper, FONTS.title),
         align: 'center',
         wordWrap: { width: 1400 },
@@ -152,7 +163,7 @@ export class HudScene extends Phaser.Scene {
       .setAlpha(0);
     this.narrationPlate = this.add.graphics().setAlpha(0);
     this.narrationMark = this.add
-      .image(0, NARRATION_Y, ensureTexture(this, 'icon.tab.feel'))
+      .image(0, narrationY(this.textScale), ensureTexture(this, 'icon.tab.feel'))
       .setAlpha(0);
     this.captionText = this.add
       .text(centerX, CAPTION_Y, '', textStyle(26 * this.textScale, COLORS.paper))
@@ -178,6 +189,8 @@ export class HudScene extends Phaser.Scene {
       this.hintText,
       this.promptPlate,
       this.promptText,
+      this.hintPicture,
+      this.promptPicture,
     ]);
 
     this.ready = true;
@@ -247,11 +260,11 @@ export class HudScene extends Phaser.Scene {
       const x = GAME_WIDTH / 2 - this.narration.width / 2 - 20 - size / 2;
       this.narrationPlate.clear();
       this.narrationPlate.fillStyle(TINTS.paper, 0.85);
-      this.narrationPlate.fillCircle(x, NARRATION_Y, size * 0.66);
+      this.narrationPlate.fillCircle(x, narrationY(this.textScale), size * 0.66);
       this.narrationMark
         .setTexture(ensureTexture(this, mark))
         .setDisplaySize(size, size)
-        .setPosition(x, NARRATION_Y);
+        .setPosition(x, narrationY(this.textScale));
     }
     this.narrationPlate.setAlpha(shown);
     this.narrationMark.setAlpha(shown);
@@ -319,16 +332,25 @@ export class HudScene extends Phaser.Scene {
    * An activity's prompt, such as "Hold E to graze", or null to let it go.
    * The play scene decides when, and counts the first three times (doc 03).
    */
-  prompt(text: string | null): void {
+  prompt(text: string | null, action: Action | null = null): void {
     if (!this.ready) return;
     this.promptWanted = text !== null;
-    if (text === null || text === this.promptText.text) return;
+    app.touch.ask(text === null ? null : action);
+    if (text === null || (text === this.promptText.text && action === this.promptAction)) return;
+    this.promptAction = action;
     this.promptText.setText(text);
+    this.layPicture(this.promptPicture, this.promptText, action);
     const width = this.promptText.width + 56;
     this.promptPlate.clear();
     this.promptPlate.fillStyle(TINTS.paper, 0.72);
     const h = 56 * this.textScale;
-    this.promptPlate.fillRoundedRect(GAME_WIDTH / 2 - width / 2, PROMPT_Y - h / 2, width, h, h / 2);
+    this.promptPlate.fillRoundedRect(
+      GAME_WIDTH / 2 - width / 2,
+      promptY(this.textScale) - h / 2,
+      width,
+      h,
+      h / 2,
+    );
   }
 
   override update(_time: number, deltaMs: number): void {
@@ -343,6 +365,7 @@ export class HudScene extends Phaser.Scene {
           ? Math.min(1, this.promptShown + step)
           : Math.max(0, this.promptShown - step);
       this.promptText.setAlpha(this.promptShown);
+      this.promptPicture.setAlpha(this.promptShown);
       this.promptPlate.setAlpha(this.promptShown);
     }
     if (this.wordAge < 0) return;
@@ -365,11 +388,13 @@ export class HudScene extends Phaser.Scene {
     this.captionText.setFontSize(Math.max(20, 26 * scale));
     this.place.setFontSize(Math.max(20, 56 * scale));
     this.lineText.setFontSize(Math.max(20, 26 * scale));
+    this.promptText.setY(promptY(scale));
+    this.narration.setY(narrationY(scale));
     // The plates are drawn again at their new size when next shown.
     this.lineNow = null;
     const prompt = this.promptText.text;
     this.promptText.setText('');
-    if (this.promptWanted) this.prompt(prompt);
+    if (this.promptWanted) this.prompt(prompt, this.promptAction);
     if (this.hint !== 'done') this.showHint();
   }
 
@@ -401,9 +426,32 @@ export class HudScene extends Phaser.Scene {
       const h = 56 * this.textScale;
       this.hintPlate.fillRoundedRect(GAME_WIDTH / 2 - width / 2, HINT_Y - h / 2, width, h, h / 2);
     }
-    this.hintText.setAlpha(0);
-    this.hintPlate.setAlpha(0);
-    this.tweens.add({ targets: [this.hintText, this.hintPlate], alpha: 1, duration: 600 });
+    const action = this.hint === 'dart' ? 'tailFlip' : this.hint === 'pause' ? 'pause' : null;
+    this.layPicture(this.hintPicture, this.hintText, action);
+    app.touch.ask(action);
+    const shown = [this.hintText, this.hintPlate, this.hintPicture];
+    for (const one of shown) one.setAlpha(0);
+    this.tweens.add({ targets: shown, alpha: 1, duration: 600 });
+  }
+
+  /** Lays a button's picture in the room a line keeps for it, or hides it where there is none. */
+  private layPicture(
+    picture: Phaser.GameObjects.Image,
+    line: Phaser.GameObjects.Text,
+    action: Action | null,
+  ): void {
+    const at = line.text.indexOf(PICTURE_GAP);
+    const image = action === null ? null : touchImage(action);
+    picture.setVisible(at >= 0 && image !== null);
+    if (at < 0 || image === null) return;
+    // The line has just been drawn, so its canvas still holds its font.
+    const before = line.context.measureText(line.text.slice(0, at)).width;
+    const gap = line.context.measureText(PICTURE_GAP).width;
+    const size = 52 * this.textScale;
+    picture
+      .setTexture(ensureTexture(this, image))
+      .setDisplaySize(size, size)
+      .setPosition(line.x - line.width / 2 + before + gap / 2, line.y);
   }
 
   /** The first hints end now, as the spawning begins: nothing is asked of the player there. */
@@ -415,8 +463,9 @@ export class HudScene extends Phaser.Scene {
   private nextHint(next: Hint): void {
     this.hint = next;
     this.hintClock = 0;
+    app.touch.ask(null);
     this.tweens.add({
-      targets: [this.hintText, this.hintPlate],
+      targets: [this.hintText, this.hintPlate, this.hintPicture],
       alpha: 0,
       duration: 500,
       onComplete: () => {

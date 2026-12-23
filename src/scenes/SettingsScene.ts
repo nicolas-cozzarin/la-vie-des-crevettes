@@ -11,6 +11,7 @@ import {
   type SettingRow,
 } from '../core/save/settingsMenu';
 import { t } from '../i18n';
+import { touchOnly } from '../platform/device';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
 
@@ -22,9 +23,15 @@ const LABEL_X = 760;
 const VALUE_X = 1310;
 const ROW_TOP = 196;
 const ROW_GAP = 47;
+/** For a finger the rows open up as far as the panel lets them (T162). */
+const ROW_GAP_TOUCH = 62;
 /** Space before each group after the first. */
 const GROUP_GAP = 22;
 const MESSAGE_Y = 990;
+/** The lowest the last row may stand, above the message. */
+const ROW_LAST = 940;
+/** A press this far left of a value's middle, and up to its arrow, goes back by one. */
+const LESS = { from: 26, to: 150 };
 
 interface Line {
   row: SettingRow;
@@ -43,6 +50,7 @@ export class SettingsScene extends Phaser.Scene {
   private from: SettingsFrom = 'Title';
   private lines: Line[] = [];
   private index = 0;
+  private rowGap = ROW_GAP;
   private band!: Phaser.GameObjects.Graphics;
   private message!: Phaser.GameObjects.Text;
   private startOverArmed = false;
@@ -79,7 +87,19 @@ export class SettingsScene extends Phaser.Scene {
       .setOrigin(0.5);
 
     this.band = this.add.graphics();
-    const rows = SETTING_ROWS.filter((row) => this.from === 'Title' || row.id !== 'startOver');
+    // With nothing but a screen there are no keys to choose (doc 03).
+    const rows = SETTING_ROWS.filter(
+      (row) =>
+        (this.from === 'Title' || row.id !== 'startOver') &&
+        (row.id !== 'controls' || !touchOnly()),
+    );
+    const groups = new Set(rows.map((row) => row.group)).size;
+    this.rowGap = touchOnly()
+      ? Math.min(
+          ROW_GAP_TOUCH,
+          (ROW_LAST - ROW_TOP - (groups - 1) * GROUP_GAP) / Math.max(1, rows.length - 1),
+        )
+      : ROW_GAP;
     let y = ROW_TOP;
     let group: SettingGroup | null = null;
     rows.forEach((row, index) => {
@@ -95,15 +115,21 @@ export class SettingsScene extends Phaser.Scene {
         .setOrigin(0, 0.5);
       const value = this.add.text(VALUE_X, y, '', textStyle(30, COLORS.ink)).setOrigin(0.5);
       const zone = this.add
-        .zone(PANEL.x + PANEL.w / 2, y, PANEL.w - 80, ROW_GAP)
+        .zone(PANEL.x + PANEL.w / 2, y, PANEL.w - 80, this.rowGap)
         .setInteractive({ useHandCursor: true });
-      zone.on('pointerover', () => this.choose(index));
-      zone.on('pointerdown', () => {
-        this.choose(index);
-        this.onKey('accept');
+      // Chosen again it is left alone, so that Start over, pressed twice, is still armed.
+      const choose = () => {
+        if (index !== this.index) this.choose(index);
+      };
+      zone.on('pointerover', choose);
+      zone.on('pointerdown', (pointer: Phaser.Input.Pointer) => {
+        choose();
+        const left = VALUE_X - pointer.worldX;
+        const less = row.kind !== 'action' && left > LESS.from && left < LESS.to;
+        this.onKey(less ? 'left' : 'accept');
       });
       this.lines.push({ row, y, label, value });
-      y += ROW_GAP;
+      y += this.rowGap;
     });
 
     this.message = this.add
@@ -163,9 +189,9 @@ export class SettingsScene extends Phaser.Scene {
     this.band.fillStyle(TINTS.deepTeal, 0.1);
     this.band.fillRoundedRect(
       PANEL.x + 30,
-      line.y - ROW_GAP / 2 + 3,
+      line.y - this.rowGap / 2 + 3,
       PANEL.w - 60,
-      ROW_GAP - 6,
+      this.rowGap - 6,
       12,
     );
     this.say(line.row.id === 'gentleMode' ? t('settings.gentle.help') : '');
@@ -239,7 +265,9 @@ export class SettingsScene extends Phaser.Scene {
   private startOver(): void {
     if (!this.startOverArmed) {
       this.startOverArmed = true;
-      this.say(t('settings.startOver.confirm'));
+      this.say(
+        t(app.touch.used ? 'settings.startOver.confirm.touch' : 'settings.startOver.confirm'),
+      );
       return;
     }
     this.startOverArmed = false;

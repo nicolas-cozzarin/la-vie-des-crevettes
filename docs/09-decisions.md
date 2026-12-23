@@ -32,7 +32,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D17 | Feelings | Body language, colour, music and screen mood. No bars. Must be clear | Decided | 02 |
 | D18 | Goals | A journal of discoveries and friends, plus challenges and an achievements page | Decided | 01, 02 |
 | D19 | Words | Sparse second-person narration | Decided | 07 |
-| D20 | Devices | Keyboard only | Decided | 03 |
+| D20 | Devices | Keyboard, and since 2026-12-22 a finger too (D49) | Decided | 03 |
 | D21 | Default keys | WASD or arrows, Space, E, Q, Shift, F, J, Esc. All rebindable | Decided | 03 |
 | D22 | Art style | Watercolour and gouache, anatomically correct | Decided | 04 |
 | D23 | Shrimp face | Realistic. Emotion by posture and antennae | Decided | 04 |
@@ -65,6 +65,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D46 | The sting | Built (the author, 2026-11-16: yes, with the journal naming the animal each step was seen in). A sea anemone's tentacles sting the shrimp when it brushes them: a jolt, a tail flip, then long grooming of the touched antenna. It hurts for a few seconds and leaves no wound. Each step rests on a source, each in another animal. See doc 18, "One item apart: the sting" | Decided 2026-11-16 by the author | 18, `CLAUDE.md` |
 | D47 | Spoken narration | The narration is spoken as well as shown, in English and in French. A deep, calm woman's voice, the same in both languages and as human as possible, made with a free voice tool. The text shows while she speaks. The voice is on from the start and has its own volume. The game plays a line's recording when there is one, and shows the text alone when there is not. The author's own recordings may take the place of any line. As simple as possible, never glitchy. See doc 05, "Voice" | Decided 2026-11-16 by the author. Changed 2026-12-22 by the author: until then the author was to record every line, with no generated voice | 05, 12, 13 |
 | D48 | Facts said in play | Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing, even without opening the journal. When a card comes, the narrator says its fact in short, as a subtitle now and as voice later (D47); the card in the journal keeps the full text and its reference. Card texts state the fact plainly, without "in a study". Numbers and the word "suffering" may be said where a source supports them. Still no appeals, no telling the player what to do, and rule 2 is unchanged. Play stays somewhat fun, and nature is not shown as idyllic (D41). Every card held back is released, its sources checked online first and its text fixed where they did not support it. Changes D3 and rule 3 of `CLAUDE.md` | Decided 2026-11-28 by the author | 07, 13, 18, `CLAUDE.md` |
+| D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 
 ## Smaller choices
 

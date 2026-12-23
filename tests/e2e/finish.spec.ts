@@ -1,6 +1,6 @@
-import { devices, expect, test, type Page } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
-/** Step 11: the settings, About, and the notice for devices with no keyboard (docs 03, 07). */
+/** Step 11: the settings and About (docs 03, 07). */
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -164,21 +164,6 @@ test.describe('About', () => {
     await waitForScene(page, 'About');
     await page.keyboard.press('Escape');
     await waitForScene(page, 'Title');
-    expect(errors).toEqual([]);
-  });
-});
-
-test.describe('on a phone', () => {
-  // A touch screen and no mouse, in the same browser.
-  const { viewport, deviceScaleFactor, isMobile, hasTouch, userAgent } = devices['Pixel 7'];
-  test.use({ viewport, deviceScaleFactor, isMobile, hasTouch, userAgent });
-
-  test('the title says the game needs a keyboard, and offers no menu', async ({ page }) => {
-    const errors = watchErrors(page);
-    await openTitle(page);
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(500);
-    expect(await page.evaluate(() => window.__lvdc?.scenes())).toEqual(['Title']);
     expect(errors).toEqual([]);
   });
 });

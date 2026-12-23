@@ -77,6 +77,11 @@ export class KeyboardSource {
     return () => this.menuHandlers.delete(handler);
   }
 
+  /** Say a menu key without a keyboard: the way back on a touch screen, a swipe (T162). */
+  sayMenuKey(key: MenuKey): void {
+    for (const handler of [...this.menuHandlers]) handler(key);
+  }
+
   /** Hear when the page loses focus. Returns a function that stops listening. */
   onBlur(handler: () => void): () => void {
     this.blurHandlers.add(handler);
@@ -138,17 +143,20 @@ export class KeyboardSource {
     const moves =
       menuKey === 'up' || menuKey === 'down' || menuKey === 'left' || menuKey === 'right';
     if (event.repeat && !moves) return;
-    for (const handler of [...this.menuHandlers]) handler(menuKey);
+    this.sayMenuKey(menuKey);
   };
 
   private readonly handleKeyUp = (event: KeyboardEvent): void => {
     if (event.code) this.state.keyUp(event.code);
   };
 
-  private readonly handleBlur = (): void => {
+  /** Let go of everything and tell the game, which pauses. */
+  leavePage(): void {
     this.state.releaseAll();
     for (const handler of [...this.blurHandlers]) handler();
-  };
+  }
+
+  private readonly handleBlur = (): void => this.leavePage();
 
   private readonly handleVisibility = (): void => {
     if (document.hidden) this.handleBlur();

@@ -14,6 +14,7 @@ import { pondPainters } from './pond';
 import { seaPainters } from './sea';
 import { shadowPainters } from './shadow';
 import { shrimpPainters } from './shrimp';
+import { touchPainters } from './touch';
 import { wastePainters } from './waste';
 import { worldPainters } from './world';
 
@@ -36,6 +37,7 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...iconPainters,
   ...notePainters,
   ...bodyPainters,
+  ...touchPainters,
 };
 
 /** Painters by family, for the atelier. `ground` is the colour shown behind them. */
@@ -74,4 +76,10 @@ export const PAINTER_GROUPS: PainterGroup[] = [
     names: Object.keys(notePainters),
   },
   { id: 'body', title: 'Your body (T131)', ground: '#F6F1E4', names: Object.keys(bodyPainters) },
+  {
+    id: 'touch',
+    title: 'For a finger (T162)',
+    ground: '#F6F1E4',
+    names: Object.keys(touchPainters),
+  },
 ];

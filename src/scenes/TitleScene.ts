@@ -7,7 +7,7 @@ import { lifeOf, loadSave, type SaveV1 } from '../core/save/save';
 import { isPlayableArea } from '../data/areas/index';
 import { FARM } from '../data/tuning';
 import { t } from '../i18n';
-import { touchOnly } from '../platform/device';
+import { fillScreen } from '../platform/device';
 import { TitleWater } from '../systems/TitleWater';
 import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
@@ -21,6 +21,7 @@ export class TitleScene extends Phaser.Scene {
   private newLifeArmed = false;
   private water!: TitleWater;
   private menu: MenuList | null = null;
+  private keys!: Phaser.GameObjects.Text;
 
   constructor() {
     super('Title');
@@ -43,12 +44,6 @@ export class TitleScene extends Phaser.Scene {
       .text(centerX, 300, t('title.name'), textStyle(120, COLORS.paper, FONTS.title))
       .setOrigin(0.5);
     this.add.text(centerX, 420, t('title.tagline'), textStyle(40, COLORS.paleGreen)).setOrigin(0.5);
-
-    // A device with no keyboard sees the title and one line (doc 03).
-    if (touchOnly()) {
-      this.add.text(centerX, 640, t('notice.keyboard'), textStyle(36, COLORS.paper)).setOrigin(0.5);
-      return;
-    }
 
     // With a life kept, it goes on from there, or a new one begins.
     const save = loadSave(app.store);
@@ -91,7 +86,8 @@ export class TitleScene extends Phaser.Scene {
         .setAlpha(0.8);
     }
 
-    this.add
+    // A finger needs no keys named (doc 03).
+    this.keys = this.add
       .text(centerX, GAME_HEIGHT - 110, t('title.keys'), textStyle(24, COLORS.paleGreen))
       .setOrigin(0.5)
       .setAlpha(0.7);
@@ -104,6 +100,7 @@ export class TitleScene extends Phaser.Scene {
   /** The shrimp behind the words, and its antennae on the entry that is chosen. */
   override update(_time: number, deltaMs: number): void {
     this.water.update(deltaMs / 1000, this.menu?.chosen ?? null);
+    this.keys.setVisible(!app.touch.used);
   }
 
   /** The foot of the title: empty, unless the browser keeps nothing. */
@@ -126,7 +123,10 @@ export class TitleScene extends Phaser.Scene {
       return;
     }
     this.newLifeArmed = true;
-    this.foot.setText(t('title.newLife.confirm')).setColor(COLORS.paper).setAlpha(1);
+    this.foot
+      .setText(t(app.touch.used ? 'title.newLife.confirm.touch' : 'title.newLife.confirm'))
+      .setColor(COLORS.paper)
+      .setAlpha(1);
   }
 
   /**
@@ -136,6 +136,7 @@ export class TitleScene extends Phaser.Scene {
   private begin(save: SaveV1 | null): void {
     if (this.leaving) return;
     this.leaving = true;
+    fillScreen();
     // What one life counted toward its own story starts again (T123).
     const life: Life = save ? lifeAfter(lifeOf(save)) : newLife();
     // The key that chose must not also act inside the game.
@@ -147,6 +148,7 @@ export class TitleScene extends Phaser.Scene {
   private carryOn(save: SaveV1): void {
     if (this.leaving) return;
     this.leaving = true;
+    fillScreen();
     app.actions.clearQueued();
     const life = lifeOf(save);
     if (save.area !== 'drift' && isPlayableArea(save.area)) {
@@ -168,6 +170,7 @@ export class TitleScene extends Phaser.Scene {
   private otherLife(save: SaveV1): void {
     if (this.leaving) return;
     this.leaving = true;
+    fillScreen();
     app.actions.clearQueued();
     this.scene.start('Tank', { life: lifeAfter(lifeOf(save)) });
   }

@@ -34,6 +34,13 @@ describe('settings', () => {
     expect(defaultSettings({ lang: 'en', reducedMotion: true }).reducedMotion).toBe(true);
   });
 
+  it('start a phone with a tap to hide and the largest text, and keep what is chosen after (T162)', () => {
+    const phone = { ...defaults, hideMode: 'toggle', textScale: 1.5 } as const;
+    expect(defaultSettings(phone)).toMatchObject({ hideMode: 'toggle', textScale: 1.5 });
+    const chosen = JSON.stringify({ ...defaultSettings(phone), hideMode: 'hold', textScale: 1 });
+    expect(parseSettings(chosen, phone)).toMatchObject({ hideMode: 'hold', textScale: 1 });
+  });
+
   it('are the defaults when nothing is stored', () => {
     expect(loadSettings(new MemoryStore(), defaults)).toEqual(defaultSettings(defaults));
   });

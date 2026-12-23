@@ -1,4 +1,4 @@
-import { PAINTERS } from '../art/painters';
+import { PAINTERS } from './painters';
 
 const cache = new Map<string, HTMLCanvasElement>();
 

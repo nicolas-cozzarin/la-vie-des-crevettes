@@ -25,7 +25,13 @@ export interface SettingsV1 {
 export interface SettingsDefaults {
   lang: Lang;
   reducedMotion: boolean;
+  /** On a touch screen, a tap hides and another comes out: both thumbs are busy (T162). */
+  hideMode?: ActionMode;
+  /** On a phone, the text starts at its largest. */
+  textScale?: SettingsV1['textScale'];
 }
+
+const TEXT_SCALES = [1, 1.25, 1.5] as const;
 
 export function defaultSettings(defaults: SettingsDefaults): SettingsV1 {
   return {
@@ -33,12 +39,12 @@ export function defaultSettings(defaults: SettingsDefaults): SettingsV1 {
     lang: defaults.lang,
     bindings: DEFAULT_BINDINGS,
     senseMode: 'hold',
-    hideMode: 'hold',
+    hideMode: defaults.hideMode ?? 'hold',
     volume: { master: 0.8, music: 0.7, ambience: 0.8, effects: 0.8, voice: 0.9 },
     captions: false,
     gentleMode: false,
     reducedMotion: defaults.reducedMotion,
-    textScale: 1,
+    textScale: defaults.textScale ?? 1,
     nameFeelings: false,
     keyLabels: {},
   };
@@ -102,7 +108,7 @@ export function parseSettings(raw: string | null, defaults: SettingsDefaults): S
     captions: bool(data.captions, base.captions),
     gentleMode: bool(data.gentleMode, base.gentleMode),
     reducedMotion: bool(data.reducedMotion, base.reducedMotion),
-    textScale: data.textScale === 1.25 || data.textScale === 1.5 ? data.textScale : 1,
+    textScale: TEXT_SCALES.find((scale) => scale === data.textScale) ?? base.textScale,
     nameFeelings: bool(data.nameFeelings, base.nameFeelings),
     keyLabels: labels,
   };

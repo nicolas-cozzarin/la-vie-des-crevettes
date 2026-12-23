@@ -14,6 +14,9 @@ import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
 
+/** Seconds given to the sound to start before the foot of the title says how. */
+const SILENT_FOR = 1;
+
 /** Title screen: the name of the game and a short menu. */
 export class TitleScene extends Phaser.Scene {
   private leaving = false;
@@ -23,6 +26,9 @@ export class TitleScene extends Phaser.Scene {
   private water!: TitleWater;
   private menu: MenuList | null = null;
   private keys!: Phaser.GameObjects.Text;
+  /** Seconds a gamepad has been in the hand with the sound still off, and whether the foot says so. */
+  private silentFor = 0;
+  private silent = false;
 
   constructor() {
     super('Title');
@@ -33,6 +39,8 @@ export class TitleScene extends Phaser.Scene {
     app.sound.setArea(null, null);
     this.leaving = false;
     this.newLifeArmed = false;
+    this.silentFor = 0;
+    this.silent = false;
     this.cameras.main.setBackgroundColor(COLORS.deepTeal);
     document.title = t('title.name');
 
@@ -94,9 +102,8 @@ export class TitleScene extends Phaser.Scene {
         .setAlpha(0.8);
     });
 
-    // A finger needs no keys named (doc 03).
     this.keys = this.add
-      .text(centerX, GAME_HEIGHT - 110, t('title.keys'), textStyle(24, COLORS.paleGreen))
+      .text(centerX, GAME_HEIGHT - 110, '', textStyle(24, COLORS.paleGreen))
       .setOrigin(0.5)
       .setAlpha(0.7);
     this.foot = this.add
@@ -108,14 +115,29 @@ export class TitleScene extends Phaser.Scene {
   /** The shrimp behind the words, and its antennae on the entry that is chosen. */
   override update(_time: number, deltaMs: number): void {
     this.water.update(deltaMs / 1000, this.menu?.chosen ?? null);
-    this.keys.setVisible(!app.touch.used);
+    this.nameKeys(deltaMs / 1000);
   }
 
-  /** The foot of the title: empty, unless the browser keeps nothing. */
+  /** How to choose, for what the player holds. A finger needs no keys named (doc 03). */
+  private nameKeys(dt: number): void {
+    const { device } = app;
+    this.keys.setVisible(device !== 'finger');
+    const text =
+      device === 'pad' ? t('title.keys.pad', { key: app.menuName('accept') }) : t('title.keys');
+    if (text !== this.keys.text) this.keys.setText(text);
+    // Not every browser starts the sound for a gamepad's button (T278).
+    this.silentFor = device === 'pad' && !app.sound.started ? this.silentFor + dt : 0;
+    const silent = this.silentFor > SILENT_FOR;
+    if (silent === this.silent) return;
+    this.silent = silent;
+    if (!this.newLifeArmed) this.disarm();
+  }
+
+  /** The foot of the title: empty, unless the browser keeps nothing, or keeps the sound off. */
   private disarm(): void {
     this.newLifeArmed = false;
     this.foot
-      .setText(app.persistent ? '' : t('notice.notKept'))
+      .setText(this.silent ? t('hint.sound') : app.persistent ? '' : t('notice.notKept'))
       .setColor(COLORS.paleGreen)
       .setAlpha(0.6);
   }
@@ -132,7 +154,11 @@ export class TitleScene extends Phaser.Scene {
     }
     this.newLifeArmed = true;
     this.foot
-      .setText(t(app.touch.used ? 'title.newLife.confirm.touch' : 'title.newLife.confirm'))
+      .setText(
+        app.touch.used
+          ? t('title.newLife.confirm.touch')
+          : t('title.newLife.confirm', { key: app.menuName('accept') }),
+      )
       .setColor(COLORS.paper)
       .setAlpha(1);
   }

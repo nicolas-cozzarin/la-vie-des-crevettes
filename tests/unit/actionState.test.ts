@@ -236,5 +236,19 @@ describe('ActionState', () => {
       expect(state.isDown('sense')).toBe(false);
       expect(state.axis()).toEqual({ x: 0, y: 0 });
     });
+
+    it('a pad and the screen each let go of their own (T275)', () => {
+      const state = fresh();
+      state.press('hide');
+      state.press('hide', 'pad');
+      state.steer(1, 0, 'pad');
+      state.release('hide');
+      state.steer(0, 0);
+      expect(state.isDown('hide')).toBe(true);
+      expect(state.axis()).toEqual({ x: 1, y: 0 });
+      state.letGo('pad');
+      expect(state.isDown('hide')).toBe(false);
+      expect(state.axis()).toEqual({ x: 0, y: 0 });
+    });
   });
 });

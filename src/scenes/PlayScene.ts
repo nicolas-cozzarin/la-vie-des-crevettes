@@ -1656,7 +1656,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         else shown[key] = times + 1;
       }
       this.promptNow = key;
-      this.hud?.prompt(key === null ? null : t(key, { key: app.actionKey(action) }), action);
+      const says = key;
+      this.hud?.prompt(
+        says === null ? null : () => t(says, { key: app.actionKey(action) }),
+        action,
+      );
     }
   }
 

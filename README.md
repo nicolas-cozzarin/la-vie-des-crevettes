@@ -6,7 +6,7 @@ A calm browser game in which you live the life of a whiteleg shrimp: drifting to
 
 A personal project, made to help people see shrimp as animals that feel. The game never preaches. It lets you be one for a while.
 
-**Status:** the whole life can be played, from the drift to the open sea and on to the next generation, and after it another life, on a farm. It is played with a keyboard, or with fingers on a phone or tablet. It has no music and few sounds yet. What is next is in the [roadmap](docs/08-roadmap.md).
+**Status:** the whole life can be played, from the drift to the open sea and on to the next generation, and after it another life, on a farm. It is played with a keyboard, with a gamepad, or with fingers on a phone or tablet. It has no music and few sounds yet. What is next is in the [roadmap](docs/08-roadmap.md).
 
 **Play it:** https://nicolas-cozzarin.github.io/la-vie-des-crevettes/
 
@@ -65,7 +65,7 @@ With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the 
 - One life runs through six short chapters, about twenty minutes.
 - After that, the next generation's life is open-ended.
 - Optional challenges, achievements and a journal give you things to find.
-- French and English. Keyboard. Free, open source, no cookies.
+- French and English. Keyboard, gamepad or touch. Free, open source, no cookies.
 
 ## Running it
 

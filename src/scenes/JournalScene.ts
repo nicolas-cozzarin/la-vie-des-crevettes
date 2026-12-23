@@ -142,6 +142,8 @@ export class JournalScene extends Phaser.Scene {
   private title: Phaser.GameObjects.Text | null = null;
   private leaving = false;
   private help!: Phaser.GameObjects.Text;
+  /** Whether nothing is being said where the help line stands. */
+  private lastSaid = true;
   /** At the end of the farm's life the narrator says the last fact here. */
   private narrator: Narrator | null = null;
   /** On "Two lives", the lines that write themselves: when each begins, and how fast. */
@@ -160,6 +162,7 @@ export class JournalScene extends Phaser.Scene {
     this.lent = data.from === 'end' ? data.lent : null;
     if (data.from !== 'end') this.game_ = data.game;
     this.leaving = false;
+    this.lastSaid = true;
   }
 
   create(): void {
@@ -190,15 +193,10 @@ export class JournalScene extends Phaser.Scene {
     this.scene.setVisible(false, 'Hud');
     this.drawBook();
     this.help = this.add
-      .text(
-        GAME_WIDTH / 2,
-        HELP_Y,
-        t('journal.help', { pin: app.keyName('Enter'), close: app.keyName('Escape') }),
-        textStyle(22, COLORS.paper),
-      )
+      .text(GAME_WIDTH / 2, HELP_Y, '', textStyle(22, COLORS.paper))
       .setOrigin(0.5)
-      .setAlpha(0.7)
-      .setVisible(!app.touch.used);
+      .setAlpha(0.7);
+    this.nameKeys();
     this.narrator = ending ? this.sayLast() : null;
     this.render();
 
@@ -224,8 +222,21 @@ export class JournalScene extends Phaser.Scene {
   override update(_time: number, delta: number): void {
     this.narrator?.update(delta / 1000);
     this.writeOn();
+    this.nameKeys();
     // The Journal key, or the player's own pause key, closes it too.
     if (app.actions.justPressed('journal') || app.actions.justPressed('pause')) this.close();
+  }
+
+  /**
+   * The line at the foot, for what the player holds: nothing for a finger.
+   * At the end of the farm's life it waits for the last fact, said in its place.
+   */
+  private nameKeys(): void {
+    const { device } = app;
+    this.help.setVisible(this.lastSaid && device !== 'finger');
+    const names = { pin: app.menuName('accept'), close: app.menuName('back') };
+    const text = t(device === 'pad' ? 'journal.help.pad' : 'journal.help', names);
+    if (text !== this.help.text) this.help.setText(text);
   }
 
   private handle(key: MenuKey): void {
@@ -326,7 +337,7 @@ export class JournalScene extends Phaser.Scene {
         narrate: (text, alpha) => {
           if (text !== null && text !== line.text) line.setText(text);
           line.setAlpha(text === null ? 0 : alpha);
-          this.help.setVisible(text === null && !narrator.busy && !app.touch.used);
+          this.lastSaid = text === null && !narrator.busy;
         },
         placeName: () => {},
       }),

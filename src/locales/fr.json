@@ -3,6 +3,7 @@
   "title.tagline": "Un jeu calme sur la vie d'une crevette",
   "title.menu.play": "Jouer",
   "title.keys": "Flèches pour choisir, Entrée pour valider",
+  "title.keys.pad": "Stick pour choisir, {key} pour valider",
   "notice.notKept": "Ce navigateur ne garde pas les réglages. Les changements durent jusqu'à la fermeture de la page.",
 
   "pause.title": "Pause",
@@ -14,6 +15,7 @@
   "controls.column.action": "Action",
   "controls.column.key1": "Touche 1",
   "controls.column.key2": "Touche 2",
+  "controls.column.pad": "Manette",
   "controls.presets": "Préréglages",
   "controls.preset.wasd": "{up}{left}{down}{right}",
   "controls.preset.arrows": "Flèches",
@@ -23,6 +25,7 @@
   "controls.back": "Retour",
   "controls.pressKey": "Appuie sur une touche",
   "controls.help": "Les flèches choisissent une case. Entrée la modifie. Retour arrière la vide. Échap revient en arrière. Tout est enregistré aussitôt.",
+  "controls.help.pad": "{accept} change une touche, {clear} la vide, {back} revient en arrière. Les boutons de la manette ne changent pas.",
   "controls.msg.locked": "Échap ouvre toujours le menu pause.",
   "controls.msg.reserved": "Cette touche est réservée au navigateur. Choisis-en une autre.",
   "controls.msg.lastKey": "Chaque action garde au moins une touche.",
@@ -30,7 +33,7 @@
   "controls.msg.unbound": "{key} servait à {other}. {other} n'a plus de touche en case {slot}.",
   "controls.msg.swapped": "{key} servait à {other}. {other} passe sur {now}.",
   "controls.msg.preset": "Préréglage appliqué : {name}.",
-  "controls.msg.resetConfirm": "Appuie encore sur Entrée pour rétablir les touches par défaut.",
+  "controls.msg.resetConfirm": "Appuie encore sur {key} pour rétablir les touches par défaut.",
   "controls.msg.resetDone": "Touches par défaut rétablies.",
 
   "action.moveUp": "Aller en haut",
@@ -65,6 +68,7 @@
   "key.NumpadDivide": "Pavé /",
   "key.NumpadDecimal": "Pavé .",
 
+  "hint.sound": "Pour le son, clique une fois ou appuie sur une touche.",
   "play.hint.move": "{up} {left} {down} {right} pour te déplacer",
   "play.hint.dart": "{key} pour un coup de queue",
   "play.hint.pause": "{key} pour le menu",
@@ -447,6 +451,7 @@
   "journal.best": "Meilleur essai : {value}/{target}",
   "journal.later": "Plus tard dans la vie",
   "journal.help": "Flèches pour se déplacer. {pin} pour épingler. {close} pour fermer.",
+  "journal.help.pad": "Stick pour se déplacer. {pin} pour épingler. {close} pour fermer.",
   "journal.notUsed": "Pas encore servi",
   "journal.notDone": "Pas encore fait ni vu",
   "journal.done": "Fait",
@@ -849,7 +854,7 @@
 
   "title.menu.continue": "Continuer",
   "title.menu.newLife": "Nouvelle vie",
-  "title.newLife.confirm": "Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur Entrée.",
+  "title.newLife.confirm": "Cela met fin à la vie en cours. Le carnet reste. Appuie encore sur {key}.",
   "title.newLife.confirm.touch": "Cela met fin à la vie en cours. Le carnet reste. Touche encore une fois.",
 
   "pause.journal": "Carnet",
@@ -893,7 +898,7 @@
   "settings.on": "Oui",
   "settings.off": "Non",
   "settings.startOver": "Tout recommencer",
-  "settings.startOver.confirm": "Cela efface la vie, le carnet et les compagnes. Appuie encore sur Entrée pour tout recommencer.",
+  "settings.startOver.confirm": "Cela efface la vie, le carnet et les compagnes. Appuie encore sur {key} pour tout recommencer.",
   "settings.startOver.confirm.touch": "Cela efface la vie, le carnet et les compagnes. Touche encore une fois pour tout recommencer.",
   "settings.startOver.done": "C'est recommencé.",
   "about.title": "À propos",

@@ -9,8 +9,8 @@ The design is settled in docs 01 to 14. This document adds no rules of play. If 
 1. Read `CLAUDE.md`, then the part in doc 08, then the rows of doc 19 for what you will change. Read the part of another document that a row names, not the whole of it: most are long.
 2. Work on a branch. Merging to `main` publishes the game.
 3. Build the rules in `src/core/` first, with their unit tests. Then the drawing.
-4. Run `npm run check`. Then `npm run test:e2e`, which takes about 15 minutes.
-5. Play it in a browser. A headless browser has no graphics card and runs at about 7 frames a second: it shows how things look, not how they feel.
+4. Run `npm run check`. Then `npm run test:e2e`, which takes about 8 minutes.
+5. Play it in a browser. A headless browser has no graphics card and runs at 2 to 7 frames a second: it shows how things look, not how they feel.
 6. Any choice the documents do not cover goes into [log/choices.md](log/choices.md) as a new T row with its reason, and into the pull request text.
 7. Add a row to [log/timeline.md](log/timeline.md). Update the state in doc 08.
 
@@ -60,6 +60,7 @@ Phaser 4 ships its own guides in `node_modules/phaser/skills/`, one folder per s
 | Matter | What is true in 4.2.1 |
 |--------|----------------------|
 | Frame time | The game sets `fps: { smoothStep: false }`. With smoothing on, a slow machine plays in slow motion (T22) |
+| Frames in a test | A machine with no graphics card takes up to half a second to draw a picture. When a program plays, `src/keepTime.ts` plays that time in pieces of 0.1 s and draws only once it has caught up, so the game keeps to the clock a test waits by (T164) |
 | Keyboard | `input: { keyboard: false }`. The game reads keys itself by position, in `src/platform/KeyboardSource.ts` |
 | Canvas images | `scene.textures.createCanvas(name, w, h)`, draw on `texture.context`, then `texture.refresh()` |
 | Screen effects | The v3 `preFX` and `postFX` are gone. Effects are **filters**: `camera.filters.internal.addBlur()`, `addVignette()`, `addColorMatrix()` and others, on a camera or on any object after `enableFilters()` |

@@ -90,6 +90,10 @@ test.describe('the settings', () => {
     await waitForScene(page, 'Settings');
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction((was) => window.__lvdc?.lang() !== was, before);
+    // The settings are laid out again in the new language on the next frame, and hear no key until then.
+    await page.evaluate(
+      () => new Promise((heard) => requestAnimationFrame(() => requestAnimationFrame(heard))),
+    );
     await page.keyboard.press('Escape');
     await waitForScene(page, 'Title');
     await expect(page).toHaveTitle(before === 'fr' ? 'The Life of Shrimp' : 'La vie des crevettes');

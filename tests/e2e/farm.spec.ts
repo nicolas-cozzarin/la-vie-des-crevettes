@@ -168,9 +168,12 @@ test.describe('the other life', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'draining', null, {
       timeout: 10_000,
     });
+    // The wild ones are gone from the passage as soon as the next frame is played.
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.gate?.wild === 0, null, {
+      timeout: 5_000,
+    });
     const draining = await farm();
     expect(draining?.gate?.open).toBe(true);
-    expect(draining?.gate?.wild).toBe(0);
     expect(draining?.cards).toContain('lastMinutes');
     await page.waitForFunction(
       () => window.__lvdc?.player()?.narration === 'fact.lastMinutes',

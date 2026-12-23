@@ -347,7 +347,7 @@ One at a time. An activity sits on top of the motion mode.
 | `examining` | Interact is pressed within 1.5 BL of an undiscovered object | Antennae touch it for 1 s | Movement cancels | 1 s passes: discovery |
 | `hiding` | Hide is held within 1.5 BL of cover | Walks under it by itself and tucks in (about 1 to 1.6 s, T58). The cover fades to 40% | Release, tail flip | Hide released, or a tail flip, which throws it out of cover |
 | `burrowing` | Hide is held on sand, from chapter 2, not near cover | Digs in over 1.2 s. Eyes and antennae stay out | Release | Hide released: out in 0.5 s |
-| `greeting` | Greet is pressed within 2 BL of another shrimp | Turns to face it. Antennae reach and tap twice, 0.9 s | Nothing for 0.9 s | Done. Bond gain if allowed |
+| `greeting` | Greet is pressed within 2 BL of another shrimp, the nearest. At a pond's gate the one behind the mesh comes first, until it has been greeted (T164) | Turns to face it. Antennae reach and tap twice, 0.9 s | Nothing for 0.9 s | Done. Bond gain if allowed |
 | `calling` | Greet is held 0.6 s with no shrimp within 2 BL | Antennae wave in wide arcs | Release | Released. Companions within 14 BL start to come |
 | `resting` | "Rest until dusk" is chosen | Tucked, still | Any key wakes it | Dusk, or a key |
 | `molting` | The molt begins | The molt sequence | None for 6 s | The soft phase begins |

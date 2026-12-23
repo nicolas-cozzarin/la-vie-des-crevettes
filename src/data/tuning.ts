@@ -202,6 +202,14 @@ export const FRAME = {
   step: 1 / 30,
 };
 
+/** How the browser tests keep time on a machine that draws slowly (T164). Milliseconds. */
+export const TEST_CLOCK = {
+  /** The longest piece of time played at once. */
+  piece: 100,
+  /** The most the game catches up after one slow picture. */
+  most: 2000,
+};
+
 export const CAMERA = {
   /**
    * How much the view is enlarged. At 1.4 the juvenile is about 155 pixels long

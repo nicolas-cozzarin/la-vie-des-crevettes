@@ -255,6 +255,11 @@ export class Shoal {
     return this.gate?.stage ?? null;
   }
 
+  /** At a pond's gate, before the player has greeted the one behind the mesh. */
+  get meshWaits(): boolean {
+    return this.gate?.waits ?? false;
+  }
+
   /** The player's antennae touched the one behind the mesh. */
   pondGreeted(): void {
     this.gate?.greetedAtMesh();

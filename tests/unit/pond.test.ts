@@ -157,6 +157,15 @@ describe('the shoal passing the gate', () => {
     expect(moment.stage).toBe('after');
   });
 
+  it('keeps the one behind the mesh first for Greet, until it has been greeted', () => {
+    const moment = new GateMoment(plume, gate, tuning);
+    expect(moment.waits).toBe(false);
+    moment.step(0.1, { x: gate.x, y: gate.y });
+    expect(moment.waits).toBe(true);
+    moment.greetedAtMesh();
+    expect(moment.waits).toBe(false);
+  });
+
   it('after the greeting through the mesh, the tide pulls even if the player stays', () => {
     const moment = new GateMoment(plume, gate, tuning);
     moment.step(0.1, inWater);

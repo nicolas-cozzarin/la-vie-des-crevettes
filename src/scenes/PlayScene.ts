@@ -1244,7 +1244,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const { x, y } = this.motion;
       return [...this.farm.greetable(x, y), ...(this.gate?.greetable(x, y) ?? [])];
     }
-    return this.pond ? [...this.shoal.greetable, ...this.pond.greetable] : this.shoal.greetable;
+    if (!this.pond) return this.shoal.greetable;
+    // The one behind the mesh first, until antennae have touched. Brise goes to the
+    // mesh too and stands nearer, so Greet would always find her instead (T164).
+    const behind = this.pond.greetable;
+    const { x, y } = this.motion;
+    if (this.shoal.meshWaits && this.activity.greetable(x, y, behind)) return behind;
+    return [...this.shoal.greetable, ...behind];
   }
 
   private activityInput(dt: number, own: { x: number; y: number }, dart: boolean, locked = false) {
@@ -1265,7 +1271,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       hunger: this.feelings.values.hunger,
       fear: this.feelings.values.fear,
       tasted: (kind: FoodKind) => this.discovery.known.has(`food.${kind}`),
-      greet: held('greet'),
+      // One press greets, so a tap that begins and ends between two frames counts too.
+      greet: held('greet') || (!locked && actions.justPressed('greet')),
       others: this.greetable,
       sand: this.area.sand === true,
       // Any key wakes a resting shrimp, except the one that just chose to rest.

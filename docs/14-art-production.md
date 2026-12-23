@@ -399,6 +399,24 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `pond.plume` | 256 | Built. Changed (T116). One soft round stain of greener water with silt in it; the plume is a row of them from the gate, growing and thinning |
 | `pond.shape` | 252 by 112 | Built. Added (T116). One of the pond's shrimp seen through its water: a pale shape facing right, tail fan spread, the joins of the abdomen faint, the long antennae swept back. Never pink, never curled |
 
+### The coast after the story (D52)
+
+In `src/art/painters/pools.ts`. How the tide draws the rock: "The tide on the rock", below.
+
+| Name | Size | Status |
+|------|------|--------|
+| `pools.bed` | 1024, tile | Built (T222). The pools' floor: coarse sand and broken shell, small stones crusted with pink |
+| `pools.rock` | 1024, tile | Built (T222). Old lava from above, dry and pale: rounded lumps lit on the upper left, small dark pits, thin cracks. The tide darkens it where it is wet |
+| `pools.boulder.a`, `.b` | 560 | Built (T222). A stone in a pool: green turf on its top, a pink crust low on its sides, a few small barnacles. `b` is longer |
+| `pools.crevice` | 340 by 150 | Built (T222). A dark slot between two slabs of the same warm rock. Drawn as cover, over the shrimp |
+| `pools.urchin` | 220 | Built (T222). A violet urchin sunk in the round hole it has worn, short thick spines all round |
+| `pools.chiton` | 240 by 170 | Built (T222). An oval, eight plates down its back in a banded leathery rim |
+| `pools.barnacles` | 300 by 240 | Built (T222). A crowd of them, big and small, some grown on others |
+| `pools.blowhole` | 380 by 320 | Built (T222). A crack that opens on a dark shaft, its lips worn smooth |
+| `pools.den` | 620 by 520 | Built (T222). A dark hole under a slab, stones drawn up to it, empty shells in a ring about its mouth |
+| `food.seaLettuce` | 340 by 290 | Built (T222). Thin green sheets held at one point, ruffled at the edge, lying over one another |
+| `fx.spray` | 360 | Built (T222). Froth: a ring of small white bubbles, thin. Grows and fades over the blowhole |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.

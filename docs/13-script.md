@@ -281,6 +281,7 @@ With "Name feelings on screen" on.
 | `name.place.shadow` | The shadow | L'ombre |
 | `name.place.openSea` | The open sea | Le large |
 | `name.place.deep` | The deep | Le fond |
+| `name.place.tidePools` | The tide pools | Les bassins de marée |
 | `name.place.tank` | The tank | La cuve |
 | `name.place.bag` | The bag | Le sac |
 | `name.place.pond` | The pond | Le bassin |
@@ -298,6 +299,7 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.food.seagrassFuzz` | Seagrass fuzz | Duvet d'herbier |
 | `name.food.sandFilm` | Golden film | Voile doré |
 | `name.food.seaweed` | Drifting seaweed | Algue dérivante |
+| `name.food.seaLettuce` | Sea lettuce | Laitue de mer |
 
 ### Creatures and things
 
@@ -327,6 +329,10 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.thing.shedShell` | A shed shell | Une mue |
 | `name.thing.longSound` | A long call | Un long appel |
 | `name.creature.seaStar` | Sea star | Étoile de mer |
+| `name.creature.urchin` | Sea urchin | Oursin |
+| `name.creature.chiton` | Chiton | Chiton |
+| `name.thing.den` | A den | Une tanière |
+| `name.thing.blowhole` | The blowhole | Le trou souffleur |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
 

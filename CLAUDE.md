@@ -28,7 +28,7 @@ It is not affiliated with any organisation. Do not add an organisation's name, l
 | How pictures are painted, rig postures, the list of images | `docs/14-art-production.md` |
 | How to work: folders, patterns, Phaser 4 | `docs/15-implementation-guide.md` |
 | Why things are the way they are, and what cost time | `docs/16-history.md` |
-| A much larger world after the story, proposed | `docs/17-the-long-coast.md` |
+| A much larger world after the story, in part built | `docs/17-the-long-coast.md` |
 | Facts the player learns by playing, mostly built | `docs/18-learning-by-playing.md` |
 | Where each thing lives, and the checks that guard it | `docs/19-changing-things-safely.md` |
 

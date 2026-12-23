@@ -37,7 +37,7 @@ The shrimp stays about the same size on screen all its life. The world is drawn 
 |------|--------------|-----------------|------------------|--------------------|--------------------------------|
 | Drift | Larva | under 1 cm | 44 to 70 | not to scale | |
 | Mangrove | Juvenile | 3 cm | 110 | 37 | 4 BL: a roof |
-| Lagoon | Sub-adult | 8 cm | 124 | 15.5 | 1.5 BL |
+| Lagoon, tide pools | Sub-adult | 8 cm | 124 | 15.5 | 1.5 BL |
 | Channel, Shadow | Sub-adult | 12 cm | 140 | 11.7 | 1 BL |
 | Open sea | Adult | 17 cm | 158 | 9.3 | 0.7 BL: a scrap |
 
@@ -416,6 +416,62 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 
 Spawning: the eggs rise. The view follows one point of light as it drifts. It becomes `larva.early`. The drift begins again, with the generation count one higher.
 
+## The coast after the story (D52)
+
+Places no story leads to. They open in the free life, through a way that is shut while the story is told. Doc 17 is the plan for all of them. What each is made of is here once it is built.
+
+### Tide pools
+
+**Mood:** bright, busy, never the same for long. **Size:** 12000 by 8000, about 97 by 65 BL: three times the mangrove. **Time:** the whole day and night. **Threat:** the wading bird. **Scale:** the lagoon's, 124 px.
+
+Old lava that the sea covers and leaves twice a day. At high tide it is one water over the whole rock. At low tide it is a chain of pools joined by gullies, and two pools joined to nothing. The way in is a creek at the bottom of the mangrove, open in the free life only.
+
+```
+x:  0      1500    3000    4500    6000    7500    9000    10500   12000
+    +--------+-------+-------+-------+-------+-------+-------+-------+
+    |  L     |       |       |       |       |   creek from the      |
+    |  the   |     o F       |       |  B    |   A   mangrove        |  y 1500
+    |  gutter|  blow-|       D       |garden |       |       |       |
+    |        |  hole |     urchins   |       |       |    C          |  y 3000
+    |        |       |       |       |      E        |               |
+    |        |       |    G          |   great pool  |       H       |  y 4500
+    |        |       |   den         |               |  hermit crabs |
+    |        |       |       |       |    J          |               |  y 6000
+    |        |    K alone    |       |  meadow       |       I alone |
+    +--------+-------+-------+-------+-------+-------+-------+-------+
+```
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The creek | (9200, 600) | Sandy mud from the mangrove running out over rock | The way in and out |
+| B. The garden | (7300, 1650) | Seven anemones on the rock, a sea star | They sting (D46) |
+| C. | (10500, 2800) | A deep round pool, small fish | |
+| D. The urchins | (5500, 2450) | Ten urchins in the holes they have worn, a shed shell | A slalom |
+| E. The great pool | (8100, 4250) | Sand, four stones as large as hills, a ledge | The largest water at low tide |
+| F. | (3600, 1550) | A small pool under the ledge of the blowhole | |
+| G. The den | (4480, 4390) | A hole under a slab, empty shells about it | Nobody is home yet. The octopus comes with the reef (doc 17, "Hunters") |
+| H. The terrace | (10700, 5050) | Five hermit crabs | |
+| I. | (10900, 6900) | Joined to nothing at low tide. Sea lettuce, golden film | Whoever is there when the sea goes stays until it is back |
+| J. The meadow | (7500, 6700) | Six clumps of sea lettuce, a ledge | The best grazing at low tide |
+| K. | (3700, 6900) | As I. Two shed shells, a sea star | As I |
+| L. The gutter | x 750 to 2000 | The sea's own trench down the left side, always deep. Seaweed rides it | Out with the ebb, in with the flood |
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `pools.bed` | Ground | Tile | Coarse sand, broken shell, pink-crusted stones | Still |
+| `pools.rock` | The shore | Tile | Pale warm lava. Dark where it has just been under water, green and dim under it, a thin line of froth where the water ends | Covered and left by the tide (doc 02, "The tide") |
+| `pools.boulder.a`, `.b` | Obstacle | 1 to 2 BL across | Stones with turf on top and a pink crust below | Solid |
+| `pools.crevice` | Cover | 2 BL | A dark slot between two slabs | Shelter. Every 5 to 6 BL over the whole rock, by rule (T224) |
+| `rock.overhang` | Cover | 4 BL | As in the lagoon | Shelter |
+| `pools.urchin` | Creature | 1 BL | Violet, in its own hole | Solid. Does not move |
+| `pools.chiton` | Creature | 1 BL | An oval of eight plates | Holds to rock the tide leaves bare |
+| `pools.barnacles` | Creature | 2 BL | A crowd of small white cones | Higher on the rock. Found as `creature.barnacles` |
+| `pools.den` | Thing | 3.5 BL | A slab, stones, a ring of shells | Its slab is solid |
+| `pools.blowhole` | Thing | 2.4 BL | A crack on a dark shaft, at (2620, 1640) | Near high tide, a burst every 6 to 10 s. Within 4 BL the shrimp starts, and within 2.6 BL the water shoves it outward |
+| `food.seaLettuce` | Food | 2 BL | Thin ruffled green sheets | Grazed. Six clumps grow where only high tide reaches |
+
+Film also grows on the rock between the pools, by rule: out of reach at low tide, and the most of it once the sea is back.
+
 ## Every discovery
 
 The Discoveries page of the journal holds these. An entry appears as an outline until found. "Note" says whether it has one, in doc 13, "Notes" (T165).
@@ -453,7 +509,18 @@ The Discoveries page of the journal holds these. An entry appears as an outline 
 | `place.wall` | The wall | Passing the pond's gate | Channel | A drawing and a name. No text (D39). Its drawing is the gate, `pond.outlet` (T124) |
 | `place.tank`, `place.bag`, `place.pond`, `place.gate` | The tank, the bag, the pond, the gate | Living each part | The pond life | Drawings and names. No text (D39, T52) |
 
-Twenty-eight entries from the first design. The ones added below bring it to thirty-nine. The long coast adds many more (doc 17).
+Twenty-eight entries from the first design. The ones added below bring it to thirty-nine.
+
+The long coast adds its own (D52). The page lists them in the free life only, or once one is found, and "Full carnet" does not ask for them.
+
+| Id | Name | Found by | Where | Note |
+|----|------|----------|-------|------|
+| `food.seaLettuce` | Sea lettuce | First taste | Tide pools | None yet |
+| `place.tidePools` | The tide pools | Arriving | Tide pools | None yet |
+| `creature.urchin` | Sea urchin | Near for 2 s | Tide pools | None yet |
+| `creature.chiton` | Chiton | Near for 2 s | Tide pools | None yet |
+| `thing.den` | A den | Reaching it | Tide pools | None yet |
+| `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | None yet |
 
 ## Things added on 2026-11-15
 

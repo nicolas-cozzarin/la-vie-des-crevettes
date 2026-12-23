@@ -67,6 +67,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D48 | Facts said in play | Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing, even without opening the journal. When a card comes, the narrator says its fact in short, as a subtitle now and as voice later (D47); the card in the journal keeps the full text and its reference. Card texts state the fact plainly, without "in a study". Numbers and the word "suffering" may be said where a source supports them. Still no appeals, no telling the player what to do, and rule 2 is unchanged. Play stays somewhat fun, and nature is not shown as idyllic (D41). Every card held back is released, its sources checked online first and its text fixed where they did not support it. Changes D3 and rule 3 of `CLAUDE.md` | Decided 2026-11-28 by the author | 07, 13, 18, `CLAUDE.md` |
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 | D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
+| D52 | The coast after the story | A much larger coast to explore once the story has been told, from doc 17. No story leads to it and nothing in the story needs it. It is built in parts that can each be played, the rocky coast first: tide pools, cove, reef, boulders, blue edge. Its places are made by hand and filled by rule between. The tide covers and leaves the rock. Where doc 17 leaves a choice open its default is taken, and listed under "Still open" | Asked for by the author 2026-12-23, to be played after the story. Changes D37 from a proposal to work under way | 02, 08, 11, 17 |
 
 ## Smaller choices
 
@@ -126,6 +127,13 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
+| 80 | D52: the shape of the coast: named places made by hand on a map that grows, not a world drawn by chance (doc 17, question 1) | As doc 17 |
+| 81 | T221: the way there: a creek at the bottom of the mangrove, open in the free life only | As built |
+| 82 | T220: the one clock also runs in the story's five places once the story is over. The tide shows only on the rocky coast (doc 17, question 4) | It runs |
+| 83 | T220: a tide of 2 minutes, with 26 s of low water. A pool joined to nothing holds the shrimp until the sea is back | As built |
+| 84 | T222: the names of the tide pools and their finds, in both languages (doc 13) | As in doc 13 |
+| 85 | T223: the tide pools play the lagoon's music and the open sea's ambience until they have their own | They do |
+| 86 | D52: whiteleg shrimp live over mud and sand, so on the rocky coast she is a traveller among other animals' homes. Whether a line should say so | No line yet |
 
 ### Answered
 

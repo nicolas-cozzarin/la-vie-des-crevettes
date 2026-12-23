@@ -76,6 +76,7 @@ Eating lowers hunger steadily for as long as the graze lasts, so letting go earl
 | Seagrass fuzz | 0.20 | 3 s | |
 | Golden sand film | 0.25, or 0.35 at dusk | 4 s | |
 | Drifting seaweed | 0.15 | on touch, while moving | No stop needed |
+| Sea lettuce | 0.35 | 6 s | The coast after the story (D45) |
 
 Levels:
 

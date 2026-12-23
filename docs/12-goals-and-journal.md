@@ -118,7 +118,7 @@ Each has a stamp: a round ink drawing 160 px across, described here. Style in "I
 | `nextOnes` | The next ones | Spawning | A cloud of dots rising |
 | `secondTide` | Second tide | Starting generation 2 | Two wave lines |
 | `fifthTide` | Fifth tide | Starting generation 5 | Five wave lines |
-| `fullCarnet` | Full carnet | Every discovery found | An open notebook |
+| `fullCarnet` | Full carnet | Every discovery of the story and the other life found. Those of the coast after the story are not asked for (T221) | An open notebook |
 | `allOfIt` | All of it | Every challenge done | A full circle of small stamps |
 | `fieldNotes` | Field notes | Every entry of "What shrimp do" inked (doc 18; T130) | An open notebook, lines on one page and a small shrimp on the other |
 | `cleanAntennae` | **New.** Clean antennae | The shrimp grooms 10 times | One antenna drawn through two front legs |

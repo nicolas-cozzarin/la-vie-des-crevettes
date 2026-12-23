@@ -47,7 +47,7 @@ With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the 
 | 14 | [Art production](docs/14-art-production.md) | How pictures are painted by code, the shrimp's postures by mood, the list of every image |
 | 15 | [Implementation guide](docs/15-implementation-guide.md) | How to work on it: the folders, the patterns to keep, what is known of Phaser 4 |
 | 16 | [History and reasons](docs/16-history.md) | How the project got here, and why each main choice was made |
-| 17 | [The long coast](docs/17-the-long-coast.md) | Proposed: a much larger world to explore after the story |
+| 17 | [The long coast](docs/17-the-long-coast.md) | A much larger world to explore after the story, in part built |
 | 18 | [Learning by playing](docs/18-learning-by-playing.md) | Mostly built: how the player learns shrimp biology and behaviour through play, each fact with its source |
 | 19 | [Changing things safely](docs/19-changing-things-safely.md) | Where each thing lives, what else follows a change, and the checks that say what broke |
 | | [docs/log/](docs/log/) | To search, not to read through: every small choice, how each step was built, what each session did |

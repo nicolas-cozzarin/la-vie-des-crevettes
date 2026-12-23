@@ -81,7 +81,8 @@ Every food is algae or plant matter. This is enforced in code: the food type is 
 | Fallen mangrove leaf | Mangrove floor | Soft, slow to eat, very filling |
 | Seagrass fuzz | Seagrass blades | Algae growing on the leaves |
 | Golden sand film | Lagoon sand, and one patch at the mangrove's creek mouth (T34) | Best at dusk |
-| Drifting seaweed | Channel, open sea | Eaten on the move |
+| Drifting seaweed | Channel, open sea, the gutter of the tide pools | Eaten on the move |
+| Sea lettuce | Tide pools (D45) | Slow, filling. Some of it only the high tide reaches |
 
 Eating: stand at a patch and hold E. About 4 s clears it. Hunger falls by 0.25 and comfort rises. The patch regrows in 90 s. Each food has its own time and value: the table is in doc 10.
 
@@ -164,6 +165,17 @@ From chapter 2. One full cycle lasts 4 minutes.
 | Dusk | Gold | Shoal comes out. Best grazing |
 | Night | Indigo, glowing plankton | Calm |
 | Dawn | Pale | A predator pass is likely |
+
+## The tide
+
+On the rocky coast, after the story (doc 17; T220). One tide lasts 2 minutes, so there are two in a day: high for 26 s, going down for 36, low for 26, coming up for 32. The numbers are `TIDE` in `src/data/tuning.ts`.
+
+- The rock has a height everywhere. The water reaches a height, and the line where they meet creeps over the rock and back.
+- Whatever swims stays in the water. As it goes down, the shrimp is carried with it into the nearest pool, slowly enough to steer. It is never left dry and never hurt.
+- Pools joined by gullies can be walked between at low tide. A pool joined to nothing keeps whoever is in it until the sea is back, under a minute and a half later. It has food and shelter.
+- Food and shelter on bare rock cannot be reached, smelled or hidden in until the sea is over them again.
+- In the gullies the water runs out as the tide falls and in as it rises. It is quickest half way.
+- The other shrimp live by the same rules, and find their way by the gullies.
 
 ## Predators and chases
 
@@ -317,7 +329,8 @@ A new entry shows as one short line at the edge of the screen and a low bell. Th
 
 After the first spawning the player continues as the next generation.
 
-- Every area is open from the start. The passages at area edges lead both ways (T163). Coming back into a place from beyond it, the shrimp arrives on that side. Those who travel with it come too, the tide in the channel has turned, and in the lagoon it is dawn. Hunger goes on from place to place.
+- Every area is open from the start. The passages at area edges lead both ways (T163). Beyond them lies the coast after the story (D52, doc 17), through ways that the story keeps shut (T221). Coming back into a place from beyond it, the shrimp arrives on that side. Those who travel with it come too, the tide in the channel has turned, and in the lagoon it is dawn. Hunger goes on from place to place.
+- One clock runs for the whole coast: the time of day and the tide come from the seconds this line of shrimp has lived. They go on from place to place and from one sitting to the next (T220).
 - No story steps. Molts happen with time and feeding: one after every 12 meals (T37), a meal being a graze that leaves the shrimp full. After the third it is full grown: later molts change the shell and not the size.
 - The body has the size of its molts: a grown shrimp is large in the mangrove, a young one small at sea.
 - Predators, day and night, the shoal and the net all continue. The net comes each time the shadow is crossed.

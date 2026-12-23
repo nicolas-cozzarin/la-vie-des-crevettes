@@ -29,7 +29,7 @@ export interface PondPageData {
 /** Design positions: a sheet of the carnet, and four pictures across it. */
 const PAPER = { x: 90, y: 90, w: 1740, h: 830 };
 const TITLE_Y = 178;
-const COLUMN = { gap: 410, picture: { y: 416, w: 360, h: 281 }, name: 598, words: 640, width: 348 };
+const COLUMN = { gap: 410, picture: { y: 416, w: 360, h: 281 }, name: 600, words: 646, width: 348 };
 const RING = { x: 196, top: 256, height: 630 };
 const FOOT_Y = 980;
 /** A question not answered yet, in pencil, as on the carnet's pages (T129). */
@@ -130,11 +130,11 @@ export class PondPageScene extends Phaser.Scene {
       .strokeRect(x - w / 2, y - h / 2, w, h);
     const wrap = { align: 'center', wordWrap: { width: COLUMN.width, useAdvancedWrap: true } };
     this.add
-      .text(x, COLUMN.name, t(`changes.${id}`), textStyle(30, COLORS.ink, FONTS.title))
+      .text(x, COLUMN.name, t(`changes.${id}`), textStyle(32, COLORS.ink, FONTS.title))
       .setOrigin(0.5);
     this.add
       .text(x, COLUMN.words, t(lived ? `fact.${card}` : `card.${card}.question`), {
-        ...textStyle(25, COLORS.ink),
+        ...textStyle(28, COLORS.ink),
         ...wrap,
         lineSpacing: 8,
       })

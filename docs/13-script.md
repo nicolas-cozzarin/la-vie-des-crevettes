@@ -157,13 +157,13 @@ The other life has a voice since D50. Every line here is a must line. An aim is 
 
 ### Another pond
 
-The farm's pond lived again, one thing changed after each night (D51). Lines come back from the farm too: `narr.f.wild`, `narr.f.pull` and `fact.lastMinutes`. Waiting for the author's yes (doc 09, open item 73).
+The farm's pond lived again, one thing changed after each night (D51). Lines come back from the farm too: `narr.f.wild`, `narr.f.pull` and `fact.lastMinutes`. Waiting for the author's yes (doc 09, open items 73 and 74).
 
 | Key | English | French | When |
 |-----|---------|--------|------|
 | `narr.p.start` | The same pond. Night is coming. | Le même bassin. La nuit vient. | At dusk, before anything has changed |
 | `narr.p.fewer` | So much room. The others are far off. | Toute cette place. Les autres sont loin. | Fewer shrimp. Says the aim |
-| `narr.p.still` | You lie still. Nobody bumps into you. | Tu ne bouges plus. Personne ne te heurte. | Four seconds lying still |
+| `narr.p.still` | You lie still. Nobody bumps into you. | Tu ne bouges plus. Personne ne te heurte. | Six seconds lying still |
 | `narr.p.sand` | Something soft, under your legs. | Quelque chose de doux, sous tes pattes. | A floor of sand. Says the aim |
 | `narr.p.dug` | It opens. This is sand. | Ça s'ouvre. C'est du sable. | Dug in |
 | `narr.p.sheets` | Something hangs in the water. There is shade beneath. | Quelque chose pend dans l'eau. Dessous, il y a de l'ombre. | Sheets to hide under. Says the aim |
@@ -677,7 +677,7 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.earthFloor.name` | A floor of earth | Un fond de terre |
 | `card.earthFloor.text` | Some farm ponds have a floor of earth, where shrimp can probably burrow if it is not packed too hard. In a trial in tanks, sand alone did not help more of them to live. | Certains bassins d'élevage ont un fond de terre, où les crevettes peuvent sans doute s'enfouir s'il n'est pas trop tassé. Lors d'un essai en cuve, le sable seul n'en a pas fait vivre davantage. |
 | `card.hangingSheets.name` | Hanging sheets | Des toiles suspendues |
-| `card.hangingSheets.text` | In crowded tanks, 86.5% of the shrimp lived where three sheets of fabric hung in the water, and 63.5% where there were none. | Dans des cuves très peuplées, 86,5 % des crevettes ont vécu là où trois toiles pendaient dans l'eau, et 63,5 % là où il n'y en avait pas. |
+| `card.hangingSheets.text` | In crowded tanks, 86.5% of the shrimp lived where three sheets of fabric hung in the water, and 63.5% where there were none. | Dans des cuves très peuplées, 86,5 % des crevettes ont vécu là où trois toiles pendaient dans l'eau, et 63,5 % là où il n'y en avait pas. |
 | `card.moreAir.name` | Enough air | Assez d'air |
 | `card.moreAir.text` | Raised for fifty days in water short of oxygen, young Atlantic white shrimp grew more slowly. They also seemed to eat less. | Élevées cinquante jours dans une eau pauvre en oxygène, de jeunes crevettes blanches de l'Atlantique ont grandi moins vite. Elles semblaient aussi manger moins. |
 
@@ -731,10 +731,10 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.shortAntennae.question` | Why do farmed shrimp have short antennae? | Pourquoi les crevettes d'élevage ont-elles les antennes courtes ? |
 | `card.softAmong.question` | What does a soft shell change in a crowd? | Que change une carapace molle au milieu des autres ? |
 | `card.howYoung.question` | How long does a farmed shrimp live? | Combien de temps vit une crevette d'élevage ? |
-| `card.fewerOthers.question` | What does a little more room change? | Que change un peu plus de place ? |
-| `card.earthFloor.question` | Are all farm ponds lined with plastic? | Tous les bassins d'élevage sont-ils tapissés de plastique ? |
-| `card.hangingSheets.question` | Does something hanging in the water help? | Des toiles dans l'eau, est-ce que ça aide ? |
-| `card.moreAir.question` | What does too little oxygen do to a shrimp? | Que fait le manque d'oxygène à une crevette ? |
+| `card.fewerOthers.question` | What does a little more room change? | Que change un peu plus de place ? |
+| `card.earthFloor.question` | Are all farm ponds lined with plastic? | Tous les bassins d'élevage sont-ils tapissés de plastique ? |
+| `card.hangingSheets.question` | Does something hanging in the water help? | Des toiles dans l'eau, est-ce que ça aide ? |
+| `card.moreAir.question` | What does too little oxygen do to a shrimp? | Que fait le manque d'oxygène à une crevette ? |
 
 ### Two lives
 
@@ -942,7 +942,7 @@ Keys that exist already (`title.*`, `pause.*`, `controls.*`, `action.*`, `key.*`
 | `title.otherLife.note` | The same kind of shrimp, born on a farm. | La même espèce de crevette, née dans un élevage. |
 | `title.otherPond` | Another pond | Un autre bassin |
 | `title.otherPond.note` | The same farm. After each night, you change one thing. | Le même élevage. Après chaque nuit, tu changes une chose. |
-| `changes.ask` | What will change? | Qu'est-ce qui va changer ? |
+| `changes.ask` | What will change? | Qu'est-ce qui va changer ? |
 | `changes.fewer` | Fewer shrimp | Moins de crevettes |
 | `changes.sand` | A floor of sand | Un fond de sable |
 | `changes.sheets` | Sheets to hide under | Des toiles où se cacher |

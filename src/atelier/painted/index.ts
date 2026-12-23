@@ -6,6 +6,7 @@ import { MANGROVE_EDGES } from './mangroveEdges';
 import { MANGROVE_THINGS } from './mangroveThings';
 import { POND_BANK } from './pondBank';
 import { ROCKS } from './rocks';
+import { SEA } from './sea';
 import { SHRIMP_PARTS } from './shrimp';
 
 /** Every painted picture, by the name the game asks for. */
@@ -18,4 +19,5 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...LAGOON,
   ...CHANNEL,
   ...POND_BANK,
+  ...SEA,
 };

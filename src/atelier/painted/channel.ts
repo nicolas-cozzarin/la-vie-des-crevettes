@@ -13,6 +13,7 @@ import {
   layDown,
   setColour,
   shadeOnBed,
+  sheetOf,
   shrunk,
   strip,
   TAU,
@@ -461,7 +462,7 @@ const crevice: Painter = shrunk(
         const rim = Math.min(x, w - x, y, h - y);
         return ease(2, 34, rim);
       });
-      const [slot, slotCtx] = blank(w, h);
+      const [slot, slotCtx] = sheetOf(w, h);
       slotCtx.putImageData(image, 0, 0);
       ctx.drawImage(slot, 0, 0);
       layDown(ctx, random, relief, lit, ROCK_PASSES, 1319, undefined, false);
@@ -469,13 +470,6 @@ const crevice: Painter = shrunk(
   },
   476,
 );
-
-function blank(w: number, h: number): [HTMLCanvasElement, CanvasRenderingContext2D] {
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
-  return [canvas, canvas.getContext('2d') as CanvasRenderingContext2D];
-}
 
 const TWIG_PASSES: readonly Pass[] = [
   { size: 5, length: 5, gap: 0.55, alpha: 0.5, stray: 0.14 },

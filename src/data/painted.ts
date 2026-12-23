@@ -74,6 +74,16 @@ export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
     'pond.wall',
     'pond.outlet',
   ],
+  // The net passes here, over the channel's own bed and rocks.
+  shadow: [
+    'channel.bed',
+    'channel.boulder.a',
+    'channel.boulder.b',
+    'channel.crevice',
+    'food.algaeFilm',
+    'lagoon.bed',
+  ],
+  openSea: ['channel.bed', 'sea.ledge'],
 };
 
 /** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */

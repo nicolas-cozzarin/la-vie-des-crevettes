@@ -23,8 +23,8 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Part | What | Done when |
 |------|------|-----------|
 | The farm life made clear | D50, built (T190 to T194): an aim in each place, three nights, a fuller and livelier pond, the double page "Two lives". Its lines are recorded (T178). Left: the author's eye on the double page (doc 09, open 50) | Someone new can say what they were trying to do in each place, and one thing they learned |
-| Another pond | D51, built (T210 to T212): the farm's pond lived again, one of four things changed after each night. The author accepted its lines and facts on 2026-12-23. Left: its lines are recorded | Someone who has played the farm can say what each change did for the shrimp |
-| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177, T178; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
+| Another pond | D51, built (T210 to T212): the farm's pond lived again, one of four things changed after each night. The author accepted its lines and facts on 2026-12-23, and they are recorded (T179) | Someone who has played the farm can say what each change did for the shrimp |
+| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177 to T179; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
 **Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 

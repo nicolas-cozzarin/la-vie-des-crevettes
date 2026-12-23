@@ -454,7 +454,7 @@ x:  0      1500    3000    4500    6000    7500    9000    10500   12000
 | I. | (10900, 6900) | Joined to nothing at low tide. Sea lettuce, golden film | Whoever is there when the sea goes stays until it is back |
 | J. The meadow | (7500, 6700) | Six clumps of sea lettuce, a ledge | The best grazing at low tide |
 | K. | (3700, 6900) | As I. Two shed shells, a sea star | As I |
-| L. The gutter | x 750 to 2000 | The sea's own trench down the left side, always deep. Seaweed rides it | Out with the ebb, in with the flood |
+| L. The gutter | x 750 to 2000 | The sea's own trench down the left side, always deep. Seaweed rides it | Out with the ebb, in with the flood. Its mouth, on the left at y 6400, leads to the cove |
 
 | Id | Kind | Size | Look from above | Does |
 |----|------|------|-----------------|------|
@@ -471,6 +471,47 @@ x:  0      1500    3000    4500    6000    7500    9000    10500   12000
 | `food.seaLettuce` | Food | 2 BL | Thin ruffled green sheets | Grazed. Six clumps grow where only high tide reaches |
 
 Film also grows on the rock between the pools, by rule: out of reach at low tide, and the most of it once the sea is back.
+
+### The cove
+
+**Mood:** wide, pale, slow. **Size:** 16000 by 10000, about 129 by 81 BL. **Time:** the whole day and night. **Threat:** the long fish. **Scale:** the lagoon's, 124 px. The bed is sand, so the shrimp can dig in anywhere.
+
+A bay between two arms of rock. Along its top is a beach, where waves run up and drain back. The rock is under water at any tide.
+
+```
+x:  0        2000     4000     6000     8000     10000    12000    14000    16000
+    +--------+--------+--------+--------+--------+--------+--------+--------+
+    |  B  the beach, and the surf along it                                  |  y 1780
+    |        |        |        |        | rip    |        |        |        |
+    |        |      F |        |        |  |     |     E  the ring |        |
+    |        |  branch|        |        |  v     |     of rocks    |        |  y 4500
+    |        |        |        |        |        |        |        |   A  from the
+    |        |        |        | C  the hollow   |        |        |   tide pools
+    |  G  the far arm |        |        |        |        |        |        |  y 7000
+    |  rocks, cracks, |        |        |        |  D  the meadow  |        |
+    |  ledges         |        |        |        |  of seagrass    |        |
+    +--------+--------+--------+--------+--------+--------+--------+--------+
+```
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. | (14750, 6200) | The pools' coarse floor going under the sand, five rocks | The way in and out |
+| B. The beach | y 280 to 1780 | Eighty sand crabs, a shed shell | A wave every 9 s. It shoves toward the beach, stands, and pulls back out (`SURF`) |
+| C. The hollow | (7900, 6250) | A dish in the sand, 9 BL across, with rocks on both sides | From dusk to dawn a young turtle sleeps in it |
+| D. The meadow | (11750, 8500) | Seagrass, some with fuzz, small fish, a snail | |
+| E. The ring | (12050, 3850) | Seven rocks round a court: sea lettuce, golden film, small fish | |
+| F. The branch | (4700, 3500) | A branch from the mangrove, with film on it | Shelter under its lifted end |
+| G. The far arm | (2300, 7900) | Twelve rocks, seven cracks, two ledges, sea lettuce, film, hermit crabs | |
+| The rip | (8750, 2200) | A stream straight out from the beach. Seaweed rides it | |
+
+Between them, by rule: stones 11 BL apart, each with a crack at its foot, tufts of seagrass, golden film.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `fx.surf` | The surf | Tile | The lace of a wave's front | Runs up and back with the wave |
+| `cove.sandCrab` | Creature | 0.45 BL | A smooth grey barrel | Rides the wave in, digs in as it drains, and holds up two feathery antennae. Digs in whole when a shrimp comes within 1.3 BL |
+| `cove.turtleAsleep` | Creature | 6 BL of shell | The lagoon's turtle, flippers folded back | Breathes. Nothing wakes it. Solid. It comes and goes only while its hollow is out of view |
+| `pelican.shadow` | A fright | 6.5 BL across | A shadow of long bent wings | By day, every 38 to 75 s, it strikes the water 2.6 to 4.8 BL from the player. Within 5 BL the shrimp starts. It is no threat: it is after fish, and none is ever shown |
 
 ## Every discovery
 
@@ -521,6 +562,9 @@ The long coast adds its own (D52). The page lists them in the free life only, or
 | `creature.chiton` | Chiton | Near for 2 s | Tide pools | Yes |
 | `thing.den` | A den | Reaching it | Tide pools | Yes |
 | `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | Name only |
+| `place.cove` | The cove | Arriving | Cove | Name only |
+| `creature.sandCrab` | Sand crab | Near for 2 s | Cove | Yes |
+| `thing.turtleHollow` | Where the turtle sleeps | Reaching it | Cove | Yes |
 
 ## Things added on 2026-11-15
 

@@ -113,6 +113,51 @@ test.describe('the coast beyond the story', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the gutter leads on to the cove, whose waves pull and drain', async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('tidePools', 420, 6400));
+    await page.keyboard.down('ArrowLeft');
+    await inPlace(page, 'cove');
+    await page.keyboard.up('ArrowLeft');
+    await says(page, 'narr.coast.cove');
+    expect((await kept(page)).discoveries).toContain('place.cove');
+    // The surf goes round, and the sand crabs with it.
+    await page.waitForFunction(() => (window.__lvdc?.coast()?.crabs.out ?? 0) > 0, null, {
+      timeout: 40_000,
+    });
+    await page.waitForFunction(() => (window.__lvdc?.coast()?.crabs.sifting ?? 0) > 0, null, {
+      timeout: 40_000,
+    });
+    // By day the hollow is empty.
+    expect(await page.evaluate(() => window.__lvdc?.coast()?.turtle)).toBe(false);
+    expect(errors).toEqual([]);
+  });
+
+  test('a wave carries whoever rests at the beach', async ({ page }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await page.goto('./?explore=cove&at=6000,520&debug');
+    await inPlace(page, 'cove');
+    const start = (await player(page))?.y ?? 0;
+    await page.waitForFunction((y) => Math.abs((window.__lvdc?.player()?.y ?? y) - y) > 40, start, {
+      timeout: 40_000,
+    });
+    // At dusk the turtle is in its hollow, and nobody can stand under it.
+    await page.goto('./?explore=cove&at=7900,6250&time=dusk&debug');
+    await inPlace(page, 'cove');
+    await page.waitForFunction(
+      () => {
+        const at = window.__lvdc?.player();
+        return at !== null && at !== undefined && Math.hypot(at.x - 7900, at.y - 6250) > 250;
+      },
+      null,
+      { timeout: 40_000 },
+    );
+    expect(await page.evaluate(() => window.__lvdc?.coast()?.turtle)).toBe(true);
+    expect(errors).toEqual([]);
+  });
+
   test('in the story the same wall of roots is shut', async ({ page }) => {
     const errors = watchErrors(page);
     await continueLife(page, lifeIn('mangrove', 3800, 3560, 1));

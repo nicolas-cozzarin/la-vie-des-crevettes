@@ -81,6 +81,7 @@ window.__lvdc = {
   audio: () => debugState.audio?.() ?? null,
   day: () => debugState.day?.() ?? null,
   tide: () => debugState.tide?.() ?? null,
+  coast: () => debugState.coast?.() ?? null,
   hud: () => debugState.hud?.() ?? null,
   pondPage: () => debugState.pondPage?.() ?? null,
 };

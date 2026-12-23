@@ -4,6 +4,7 @@ import { changedPond } from '../changedPond';
 import { WORLD } from '../tuning';
 import { channel } from './channel';
 import { comingBack } from './comingBack';
+import { cove } from './cove';
 import { lagoon } from './lagoon';
 import { mangrove } from './mangrove';
 import { mirrorArea } from './mirror';
@@ -23,6 +24,7 @@ export const AREAS = {
   openSea,
   pond,
   tidePools,
+  cove,
 } as const;
 
 export type PlayableArea = keyof typeof AREAS;
@@ -38,6 +40,7 @@ export const STAGE_IN: Record<PlayableArea, LifeStage> = {
   pond: 'subAdult',
   // The coast is met by a shrimp that has left the mangrove.
   tidePools: 'subAdult',
+  cove: 'subAdult',
 };
 
 /**
@@ -57,7 +60,7 @@ export const STORY_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>([
  * them. In the free life the story's places have openings to them
  * (`openings.ts`), and they lead to one another.
  */
-export const COAST_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>(['tidePools']);
+export const COAST_AREAS: ReadonlySet<PlayableArea> = new Set<PlayableArea>(['tidePools', 'cove']);
 
 /** The area the story starts in, until the Drift is built (step 8). */
 export const FIRST_AREA: PlayableArea = 'mangrove';
@@ -89,6 +92,7 @@ export const DRAWN_FOR: Record<PlayableArea, number> = {
   openSea: 2,
   pond: 0,
   tidePools: 1,
+  cove: 1,
 };
 
 /**

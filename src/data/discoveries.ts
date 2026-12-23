@@ -57,6 +57,7 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
     note: ['NOAATIDEPOOL'],
     coast: true,
   },
+  { id: 'place.cove', group: 'places', image: 'lagoon.shore', coast: true },
   // The other life's four places (T52), drawings with no words (T158).
   { id: 'place.tank', group: 'places', image: 'farm.place.tank' },
   { id: 'place.bag', group: 'places', image: 'farm.bag' },
@@ -105,6 +106,13 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
     note: ['AGUILAR2022'],
     coast: true,
   },
+  {
+    id: 'creature.sandCrab',
+    group: 'creatures',
+    image: 'cove.sandCrab',
+    note: ['FWCMOLECRAB'],
+    coast: true,
+  },
   { id: 'thing.seedPod', group: 'things', image: 'thing.seedPod.lying', note: ['SIPROPAGULES'] },
   { id: 'thing.sunkenBranch', group: 'things', image: 'thing.sunkenBranch' },
   { id: 'thing.crabPellets', group: 'things', image: 'thing.crabPellets' },
@@ -121,6 +129,13 @@ export const DISCOVERIES: readonly DiscoveryEntry[] = [
   { id: 'thing.longSound', group: 'things', image: null },
   { id: 'thing.eggs', group: 'things', image: 'thing.eggs' },
   { id: 'thing.den', group: 'things', image: 'pools.den', note: ['VANGIESEN2020'], coast: true },
+  {
+    id: 'thing.turtleHollow',
+    group: 'things',
+    image: 'cove.turtleAsleep',
+    note: ['HART2016'],
+    coast: true,
+  },
   { id: 'thing.blowhole', group: 'things', image: 'pools.blowhole', coast: true },
 ];
 

@@ -269,6 +269,21 @@ export interface BlowholeDef {
   discovery: string;
 }
 
+/**
+ * What only the coast after the story has (doc 17). Each has its rule in
+ * `src/core/coast/`, and all are stepped and drawn by `CoastLife`.
+ */
+export interface CoastDef {
+  /** Waves run up a beach here, and drain back. The beach is the zone's top edge (T225). */
+  surf?: Zone;
+  /** Sand crabs, each where it digs in. Needs `surf`. */
+  sandCrabs?: readonly { x: number; y: number }[];
+  /** The hollow a turtle comes back to from dusk to dawn, and the way it lies there. */
+  turtleHollow?: { x: number; y: number; heading: number };
+  /** A pelican fishes over this water by day. */
+  pelican?: Zone;
+}
+
 /** What lies over the picture: light from above, and how far the eye reaches. */
 export interface LightDef {
   /** A tile of light patches, laid over the bed with a blend that only lightens. */
@@ -390,6 +405,8 @@ export interface AreaDef {
   shore?: ShoreDef;
   /** Needs a `shore`, whose tide it blows with. */
   blowhole?: BlowholeDef;
+  /** What only the coast after the story has. */
+  coast?: CoastDef;
   /** Sea anemones, which sting what brushes them (T127). */
   anemones?: readonly AnemoneDef[];
   /** The bed is sand the shrimp can dig into, anywhere away from cover (doc 02, from chapter 2). */

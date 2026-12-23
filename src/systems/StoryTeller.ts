@@ -80,6 +80,7 @@ const CHAPTER_OF: Partial<Record<AreaId, number>> = {
 /** The first line of each place of the coast after the story (doc 13; T229). */
 const COAST_FIRST: Partial<Record<AreaId, string>> = {
   tidePools: 'narr.coast.pools',
+  cove: 'narr.coast.cove',
 };
 
 /**

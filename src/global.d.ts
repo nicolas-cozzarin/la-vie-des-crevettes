@@ -2,6 +2,7 @@ import type { Bindings } from './core/input/bindings';
 import type { Lang } from './core/i18n';
 import type { SettingsV1 } from './core/save/settings';
 import type { TideNow } from './core/world/tide';
+import type { CoastLife } from './systems/CoastLife';
 import type {
   CreaturesSnapshot,
   DaySnapshot,
@@ -53,6 +54,8 @@ export interface DebugHook {
   day(): DaySnapshot | null;
   /** The tide, where the place has one (T220). */
   tide(): TideNow | null;
+  /** What lives only on the coast after the story, in its places (T225). */
+  coast(): CoastLife['snapshot'] | null;
   /** The lines in the top corners of the picture, or null outside play. */
   hud(): HudSnapshot | null;
   /** The page of "Another pond", or null when it is not open. */

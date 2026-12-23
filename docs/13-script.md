@@ -184,6 +184,7 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 | `narr.coast.ebb` | The water is leaving. Go down with it. | L'eau s'en va. Descends avec elle. | The first time the tide goes out |
 | `narr.coast.alone` | This pool is alone now. The sea will be back. | Ce bassin est seul à présent. La mer reviendra. | Low tide, in a pool joined to nothing |
 | `narr.coast.passing` | Your kind lives over mud. Here, you are passing through. | Les tiennes vivent sur la vase. Ici, tu es de passage. | 75 s in the tide pools. SEALIFEBASE |
+| `narr.coast.cove` | Sand again. The waves pull at it. | Du sable, de nouveau. Les vagues le tirent. | Arriving in the cove |
 
 ### Any chapter
 
@@ -317,6 +318,7 @@ With "Name feelings on screen" on.
 | `name.place.bag` | The bag | Le sac |
 | `name.place.pond` | The pond | Le bassin |
 | `name.place.gate` | The gate | La vanne |
+| `name.place.cove` | The cove | L'anse |
 
 A place name shows alone for 3 s, in Fraunces 56 px, when the player first enters it.
 
@@ -364,6 +366,8 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.creature.chiton` | Chiton | Chiton |
 | `name.thing.den` | A den | Une tanière |
 | `name.thing.blowhole` | The blowhole | Le trou souffleur |
+| `name.creature.sandCrab` | Sand crab | Crabe de sable |
+| `name.thing.turtleHollow` | Where the turtle sleeps | Là où dort la tortue |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
 
@@ -396,6 +400,8 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 | `note.creature.urchin` | Urchins of this family wear holes in the rock, and shelter in them. | Les oursins de cette famille creusent des trous dans la roche, et s'y abritent. |
 | `note.creature.chiton` | A mollusc that grazes the rocks between the tides. This one lives only on the Pacific coast of Mexico. | Un mollusque qui broute les rochers entre deux marées. Celui-ci ne vit que sur la côte pacifique du Mexique. |
 | `note.thing.den` | An octopus lives here. Its suckers taste what they touch. | Une pieuvre vit ici. Ses ventouses goûtent ce qu'elles touchent. |
+| `note.creature.sandCrab` | It digs in tail first where the waves run up, and sifts the water with feathery antennae. | Il s'enfonce à reculons là où montent les vagues, et filtre l'eau avec ses antennes en plumes. |
+| `note.thing.turtleHollow` | Young green turtles rest on the bottom, mostly at night. | Les jeunes tortues vertes se reposent au fond, surtout la nuit. |
 
 ### Companions
 
@@ -951,6 +957,8 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.HAYES2025` | Hayes, Robles and Duncan (2025), Revista de Biología Tropical | Hayes, Robles et Duncan (2025), Revista de Biología Tropical |
 | `source.AGUILAR2022` | Aguilar-Estrada and others (2022), Revista Mexicana de Biodiversidad | Aguilar-Estrada et autres (2022), Revista Mexicana de Biodiversidad |
 | `source.VANGIESEN2020` | van Giesen and others (2020), Cell | van Giesen et autres (2020), Cell |
+| `source.FWCMOLECRAB` | Florida Fish and Wildlife, Mole crab | Florida Fish and Wildlife, Mole crab |
+| `source.HART2016` | Hart and others (2016), Endangered Species Research | Hart et autres (2016), Endangered Species Research |
 
 ## Menus and settings
 

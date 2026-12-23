@@ -1,9 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { isClear } from '../../src/core/npc/steer';
 import { Shore } from '../../src/core/world/shore';
+import { inRect } from '../../src/core/world/zones';
 import { AREAS, COAST_AREAS } from '../../src/data/areas/index';
 import { mirrorArea } from '../../src/data/areas/mirror';
 import type { AreaDef } from '../../src/data/areas/types';
+import { TURTLE_ASLEEP } from '../../src/data/tuning';
 
 /**
  * The places of the coast beyond the story that the tide covers and leaves
@@ -23,8 +25,19 @@ const HALF_WIDTH = 0.26;
 /** Water is looked for on a grid this fine, in design pixels. */
 const GRID = 40;
 
+/** Whether a point is clear of the solid part of every edge strip. */
+function offWalls(area: AreaDef, x: number, y: number, radius: number): boolean {
+  return (area.walls ?? []).every(({ side, from, to, depth }) => {
+    const upright = side === 'left' || side === 'right';
+    const along = upright ? y : x;
+    if (along < from || along > to) return true;
+    const into = { left: x, right: area.size.w - x, top: y, bottom: area.size.h - y }[side];
+    return into >= depth + radius;
+  });
+}
+
 /** Which stretch of joined water each point of a grid is in, -1 where a shrimp cannot be. */
-function stretches(area: AreaDef, shore: Shore) {
+function stretches(area: AreaDef, shore: Shore | null) {
   const radius = HALF_WIDTH * (area.bodyLengthPx ?? 110);
   const solid = [...area.obstacles, ...(area.blocks ?? [])];
   const columns = Math.floor(area.size.w / GRID);
@@ -32,7 +45,8 @@ function stretches(area: AreaDef, shore: Shore) {
   const free = Array.from({ length: columns * rows }, (_, index) => {
     const x = (index % columns) * GRID;
     const y = Math.floor(index / columns) * GRID;
-    return shore.holds(x, y, radius) && isClear(x, y, radius, solid, null);
+    const wet = shore ? shore.holds(x, y, radius) : offWalls(area, x, y, radius);
+    return wet && isClear(x, y, radius, solid, null);
   });
   const of = new Array<number>(columns * rows).fill(-1);
   const sizes: number[] = [];
@@ -173,6 +187,55 @@ describe.each(shores)('the shore of %s', (_name, area) => {
       const x = Math.max(0, Math.min(area.size.w, exit.zone.x + exit.zone.w / 2));
       const y = Math.max(0, Math.min(area.size.h, exit.zone.y + exit.zone.h / 2));
       expect(height(x, y), exit.to).toBeLessThan(-HALF_WIDTH * bl);
+    }
+  });
+});
+
+/** The places of the coast that no tide leaves: under water all the time. */
+const deeper = [...COAST_AREAS]
+  .map((id): AreaDef => AREAS[id])
+  .filter((area) => !area.shore)
+  .flatMap((area): [string, AreaDef][] => [
+    [area.id, area],
+    [`${area.id}, mirrored`, mirrorArea(area)],
+  ]);
+
+describe.each(deeper)('the coast below the tide: %s', (_name, area) => {
+  const water = stretches(area, null);
+  const home = water.at(area.spawn.x, area.spawn.y);
+  const bl = area.bodyLengthPx ?? 110;
+
+  it('is one water, with every way out in it', () => {
+    for (const { to, zone } of area.exits ?? []) {
+      const inward = zone.x <= 0 ? zone.w + bl : zone.x + zone.w >= area.size.w ? -bl : zone.w / 2;
+      expect(water.at(zone.x + inward, zone.y + zone.h / 2), to).toBe(home);
+    }
+    // No pocket the player could be shoved into and not leave.
+    expect(water.sizes.filter((size) => size > 1).length).toBe(1);
+  });
+
+  it('has every food and every shelter within reach', () => {
+    for (const thing of [...(area.food ?? []), ...(area.cover ?? [])]) {
+      expect(water.at(thing.x, thing.y), thing.id).toBe(home);
+    }
+  });
+
+  it('keeps its own animals where they belong', () => {
+    const { surf, sandCrabs = [], turtleHollow, pelican } = area.coast ?? {};
+    if (sandCrabs.length > 0) expect(surf, 'sand crabs need surf').toBeDefined();
+    for (const crab of sandCrabs) {
+      if (surf) expect(inRect(crab.x, crab.y, surf)).toBe(true);
+      expect(water.at(crab.x, crab.y)).toBe(home);
+    }
+    if (turtleHollow) {
+      // The turtle's bulk pushes the shrimp out from under it: nothing solid may stand in the way.
+      const solid = [...area.obstacles, ...(area.blocks ?? [])];
+      const clear = (TURTLE_ASLEEP.body.long + 1) * bl;
+      expect(isClear(turtleHollow.x, turtleHollow.y, clear, solid, null)).toBe(true);
+    }
+    if (pelican) {
+      expect(inRect(pelican.x, pelican.y, { x: 0, y: 0, ...area.size })).toBe(true);
+      if (surf) expect(pelican.y).toBeGreaterThan(surf.y + surf.h);
     }
   });
 });

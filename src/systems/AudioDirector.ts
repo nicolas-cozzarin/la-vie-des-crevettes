@@ -171,6 +171,11 @@ export class AudioDirector {
     this.caption({ key: 'caption.longSound', params: {} }, this.play('longSound'));
   }
 
+  /** Something strikes the water close by, and it is no threat: the pelican (doc 17; T225). */
+  splash(): void {
+    this.caption({ key: 'caption.strike', params: {} }, this.play('splash'));
+  }
+
   /**
    * An engine far off, by day, comes or has gone (doc 18, `farEngine`; T135).
    */

@@ -9,6 +9,16 @@ import type {
   LandmarkDef,
   ObstacleDef,
 } from './types';
+import {
+  boulder,
+  clearOf,
+  clearOfRocks,
+  crevice,
+  film,
+  ledge,
+  lettuce,
+  turned,
+} from '../coastParts';
 
 /**
  * The coast beyond the story. The tide pools: old lava that the sea covers
@@ -29,26 +39,6 @@ function pool(id: string, x: number, y: number, r: number): PoolDef {
 
 function gully(x1: number, y1: number, x2: number, y2: number, r = 105): GullyDef {
   return { from: { x: x1, y: y1 }, to: { x: x2, y: y2 }, r };
-}
-
-function boulder(x: number, y: number, r: number, which: 'a' | 'b', rotation = 0): ObstacleDef {
-  return { shape: 'circle', x, y, r, image: `pools.boulder.${which}`, rotation };
-}
-
-function crevice(id: string, x: number, y: number, rotation = 0): CoverDef {
-  return { id, kind: 'crevice', x, y, r: 88, image: 'pools.crevice', width: 280, rotation };
-}
-
-function ledge(id: string, x: number, y: number, rotation = 0): CoverDef {
-  return { id, kind: 'overhang', x, y, r: 170, image: 'rock.overhang', width: 520, rotation };
-}
-
-function film(id: string, x: number, y: number, size = 210, rotation = 0): FoodDef {
-  return { id, kind: 'algaeFilm', x, y, size, rotation };
-}
-
-function lettuce(id: string, x: number, y: number, size = 230, rotation = 0): FoodDef {
-  return { id, kind: 'seaLettuce', x, y, size, rotation };
 }
 
 /** Urchins, each sunk in the hole it has worn: x, y and how wide. */
@@ -151,6 +141,9 @@ const SHORE: ShoreDef = {
     pool('L', 1400, 3800, 430),
     pool('L', 1250, 5100, 500),
     pool('L', 1500, 6500, 470),
+    // The gutter's mouth, on the left, where its bed goes down to the cove.
+    pool('L', 780, 6440, 420),
+    pool('L', 60, 6400, 430),
   ],
   gullies: [
     gully(8900, 1000, 8000, 1300, 130),
@@ -173,7 +166,10 @@ const SHORE: ShoreDef = {
   ],
   reach: 800,
   bank: 700,
-  mouths: [{ side: 'top', from: 8700, to: 9700 }],
+  mouths: [
+    { side: 'top', from: 8700, to: 9700 },
+    { side: 'left', from: 5950, to: 6850 },
+  ],
   ragged: 42,
 };
 
@@ -286,14 +282,10 @@ const ANEMONES: AnemoneDef[] = [
 /** The rock with the sea in, to fill what lies between the pools by rule (doc 17; T224). */
 const rock = new Shore(SHORE, SIZE);
 
-function clearOf(x: number, y: number, things: readonly { x: number; y: number }[], by: number) {
-  return things.every((one) => Math.hypot(one.x - x, one.y - y) >= by);
-}
-
 /** Where a crack can be: off the stones, the food and whatever else has its place. */
 function roomForShelter(x: number, y: number): boolean {
   return (
-    STONES.every((one) => one.shape !== 'circle' || clearOf(x, y, [one], one.r + 150)) &&
+    clearOfRocks(x, y, STONES, 150) &&
     clearOf(x, y, ANEMONES, 300) &&
     clearOf(x, y, FOOD, 230) &&
     clearOf(x, y, URCHIN_SPOTS, 220) &&
@@ -301,9 +293,6 @@ function roomForShelter(x: number, y: number): boolean {
     clearOf(x, y, [SPAWN], 420)
   );
 }
-
-/** Turned one way and another, each its own. */
-const turned = (index: number) => ((index * 37) % 21) * 0.05 - 0.5;
 
 /**
  * Cracks by rule, so that shelter is within 7 BL anywhere the sea comes: first
@@ -362,6 +351,8 @@ export const tidePools: AreaDef = {
     { image: 'mangrove.sandmud', zone: { x: 8450, y: -350, w: 1500, h: 1300 }, feather: 420 },
     // The great pool's sand.
     { image: 'lagoon.bed', zone: { x: 7250, y: 3450, w: 1900, h: 1450 }, feather: 520 },
+    // The cove's sand, washed in at the gutter's mouth.
+    { image: 'lagoon.bed', zone: { x: -350, y: 5800, w: 1200, h: 1250 }, feather: 380 },
   ],
   spawn: { ...SPAWN, heading: Math.PI / 2 },
   light: {
@@ -544,6 +535,8 @@ export const tidePools: AreaDef = {
   exits: [
     // Up the creek to the mangrove.
     { to: 'mangrove', zone: { x: 8750, y: 0, w: 900, h: 90 }, back: true, coast: true },
+    // Out by the gutter's mouth to the cove.
+    { to: 'cove', zone: { x: 0, y: 5950, w: 90, h: 900 }, coast: true },
   ],
 
   scatter: [

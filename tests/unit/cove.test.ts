@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { Plunge } from '../../src/core/coast/plunge';
 import { SandCrab } from '../../src/core/coast/sandCrab';
+import { Sleeper } from '../../src/core/coast/sleeper';
 import { surfAt, surfShare } from '../../src/core/coast/surf';
 import { seededRandom } from '../../src/core/random';
 import { PLUNGE, SAND_CRAB, SURF } from '../../src/data/tuning';
@@ -82,5 +83,19 @@ describe('the pelican (T225)', () => {
         expect(plunge.step(0.1, player, 124, light, () => spot)).toBe(false);
       }
     }
+  });
+});
+
+describe('the turtle and its hollow (T225)', () => {
+  it('comes and goes only while nobody can see its place', () => {
+    const turtle = new Sleeper(false);
+    turtle.step(true, true);
+    expect(turtle.here).toBe(false);
+    turtle.step(true, false);
+    expect(turtle.here).toBe(true);
+    turtle.step(false, true);
+    expect(turtle.here).toBe(true);
+    turtle.step(false, false);
+    expect(turtle.here).toBe(false);
   });
 });

@@ -68,6 +68,7 @@ import { FOODS } from '../data/foods';
 import { FARM_LINES, FARM_SAID, saidWithChange } from '../data/story';
 import {
   BLOWHOLE,
+  PLUNGE,
   BOND,
   BURROW,
   CAMERA,
@@ -158,6 +159,7 @@ import { Silt } from '../systems/Silt';
 import { Rain } from '../systems/Rain';
 import { Bubbles } from '../systems/Bubbles';
 import { Clouds } from '../systems/Clouds';
+import { CoastLife } from '../systems/CoastLife';
 import type { GameHost } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
@@ -223,6 +225,9 @@ function discoverables(area: AreaDef): Discoverable[] {
   for (const anemone of area.anemones ?? []) {
     things.push({ id: 'creature.anemone', kind: 'creature', x: anemone.x, y: anemone.y });
   }
+  for (const crab of area.coast?.sandCrabs ?? []) {
+    things.push({ id: 'creature.sandCrab', kind: 'creature', x: crab.x, y: crab.y });
+  }
   for (const cover of area.cover ?? []) {
     if (cover.discovery) {
       things.push({ id: cover.discovery, kind: 'thing', x: cover.x, y: cover.y, under: cover.r });
@@ -278,6 +283,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private shelters: readonly CoverHandle[] = [];
   /** The rock the tide covers and leaves, where the place has it (T220). */
   private tidal: TidalShore | null = null;
+  /** What lives on the coast after the story and nowhere else, or null in any other place (doc 17). */
+  private coast: CoastLife | null = null;
   private blowhole: BlowholeView | null = null;
   private foodImages = new Map<FoodPatch, Picture>();
   private scent!: ScentField;
@@ -454,10 +461,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     });
     const usual = areaFor(this.areaId).spawn;
     const cameBack = placed.spawn.x !== usual.x || placed.spawn.y !== usual.y;
-    // Currents that run with the tide change as it does: this place has its own.
-    const area: AreaDef = placed.shore
-      ? { ...placed, currents: placed.currents?.map((current) => ({ ...current })) }
-      : placed;
+    // Currents that run with the tide or the surf change as it does: this place has its own.
+    const area: AreaDef =
+      placed.shore || placed.coast
+        ? { ...placed, currents: (placed.currents ?? []).map((current) => ({ ...current })) }
+        : placed;
     this.area = area;
     this.setClock(cameBack);
     this.tidal = area.shore
@@ -571,6 +579,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         plankton: !pond,
       });
     }
+    this.coast = area.coast
+      ? new CoastLife(this, area, area.coast, this.bodyLengthPx, this.nowDark)
+      : null;
     this.leaving = false;
     this.leavingTo = null;
 
@@ -912,6 +923,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
             ...this.dayNight.snapshot,
           }
         : null;
+    debugState.coast = () => this.coast?.snapshot ?? null;
     debugState.tide = () => (this.tidal ? { ...this.tidal.tide } : null);
     debugState.scent = () => this.scent.snapshot;
     debugState.shrimp = () => this.shoal.snapshot;
@@ -968,6 +980,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       debugState.audio = null;
       debugState.day = null;
       debugState.tide = null;
+      debugState.coast = null;
       this.audio.destroy();
       this.dayNight?.destroy();
       this.lid?.destroy();
@@ -1173,6 +1186,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.leaveBy();
     this.stepDay(frame);
     this.stepTide(frame);
+    this.stepCoast(frame);
     this.stepSleep(frame, locked, stirring);
     this.stepGlare();
     this.threats.enter(this.motion.x, this.motion.y);
@@ -2267,6 +2281,35 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const to = this.mover(x, y, push.x * frame, push.y * frame);
     this.motion.x = to.x;
     this.motion.y = to.y;
+  }
+
+  /** Night, or the dusk before it: when the coast's animals sleep. */
+  private get nowDark(): boolean {
+    const phase = this.day?.phase;
+    return phase === 'dusk' || phase === 'night';
+  }
+
+  /** The coast's own animals and its surf: what they do, and what the player feels of it (T225). */
+  private stepCoast(frame: number): void {
+    const coast = this.coast;
+    if (!coast) return;
+    const { x, y, radiusPx } = this.motion;
+    const seen = this.cameras.main.worldView;
+    const { plunged, moved } = coast.update(frame, {
+      player: { x, y, radiusPx },
+      others: this.shoal.greetable,
+      dark: this.nowDark,
+      view: { x: seen.x, y: seen.y, w: seen.width, h: seen.height },
+    });
+    if (plunged !== null) {
+      this.audio.splash();
+      if (plunged <= PLUNGE.startle) this.feelings.stimulus('startle');
+    }
+    if (moved) {
+      const to = this.mover(x, y, moved.x - x, moved.y - y);
+      this.motion.x = to.x;
+      this.motion.y = to.y;
+    }
   }
 
   /** The middle of the zone where the scattered shoal gathers again, or null where there is none. */

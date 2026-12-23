@@ -396,7 +396,7 @@ describe('the ways between places (T163)', () => {
       'channel shadow',
       'shadow openSea',
     ]);
-    expect(named(out.filter((way) => way.coast))).toEqual(['mangrove tidePools']);
+    expect(named(out.filter((way) => way.coast))).toEqual(['mangrove tidePools', 'tidePools cove']);
   });
 
   it('leave the story as it was: no place of it has a way to the coast (T221)', () => {

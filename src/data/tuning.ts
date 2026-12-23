@@ -73,31 +73,51 @@ export const SHORE = {
 };
 
 /** The surf along the cove's beach (doc 11, "The cove"; T225). The pull lasts longer than the shove and is slower. */
-export const SURF: SurfTuning = {
+export const SURF: SurfTuning & { breaks: number; lace: number } = {
   every: 9,
   runsIn: 0.28,
   drains: [0.36, 0.78],
   shove: 1.5,
   pull: 1,
+  /** Where a wave's front begins to show, as a share of the zone, and how large its lace is drawn. */
+  breaks: 0.62,
+  lace: 1.7,
 };
 
 /** Sand crabs in the wash of it. */
-export const SAND_CRAB: SandCrabTuning = {
+export const SAND_CRAB: SandCrabTuning & { width: number } = {
   dig: 0.7,
   feathers: 0.5,
   shy: 1.3,
   hides: 5,
   ride: 1.1,
+  /** BL. Its picture, soft shadow and all. */
+  width: 0.62,
+};
+
+/** The turtle in its hollow (T225): its picture and its shell's halves in BL, and seconds a breath takes. */
+export const TURTLE_ASLEEP = {
+  width: 8.1,
+  body: { long: 3.1, wide: 2.45 },
+  breath: 7,
 };
 
 /** The pelican over the bay. `startle`: BL within which its strike makes the shrimp start. */
-export const PLUNGE: PlungeTuning & { startle: number } = {
-  every: [38, 75],
+export const PLUNGE = {
+  every: [38, 75] as const,
   falls: 1.3,
   bursts: 2.4,
-  away: [4, 8],
-  startle: 6,
-};
+  away: [2.6, 4.8] as const,
+  startle: 5,
+  /** BL. How wide its shadow is as it strikes, and how far off it is first seen. */
+  shadow: 6.5,
+  glide: 7,
+  froth: [
+    { size: 5.2, alpha: 0.9, after: 0, turn: 0.7 },
+    { size: 3.4, alpha: 0.95, after: 0.05, turn: 2.6 },
+    { size: 6.4, alpha: 0.45, after: 0.14, turn: 4.1 },
+  ],
+} satisfies PlungeTuning & Record<string, unknown>;
 
 /** The blowhole of the tide pools (T222). */
 export const BLOWHOLE = {

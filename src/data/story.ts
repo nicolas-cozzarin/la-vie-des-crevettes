@@ -180,6 +180,7 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.coast.ebb': { must: true },
   'narr.coast.alone': { must: true },
   'narr.coast.passing': {},
+  'narr.coast.cove': { must: true },
   'narr.cornered': { must: true, each: true },
   'end.continued': { must: true, each: true, every: 40 },
   // Each card's fact, said short when the card comes (D48). Must lines, since a

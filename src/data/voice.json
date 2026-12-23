@@ -4,9 +4,17 @@
       "of": "c58e0db9",
       "seconds": 5.17
     },
+    "fact.ebb": {
+      "of": "3c87db32",
+      "seconds": 4.41
+    },
     "fact.fear": {
       "of": "7afe8c35",
       "seconds": 5.04
+    },
+    "fact.footTaste": {
+      "of": "4f88f1fa",
+      "seconds": 4.86
     },
     "fact.fromSea": {
       "of": "b0e0812c",
@@ -52,6 +60,10 @@
       "of": "39843b08",
       "seconds": 6.24
     },
+    "fact.notAllSame": {
+      "of": "e4172c1c",
+      "seconds": 6.35
+    },
     "fact.oneEye": {
       "of": "905e444f",
       "seconds": 6.11
@@ -63,6 +75,10 @@
     "fact.rideTide": {
       "of": "4e0936ad",
       "seconds": 3.81
+    },
+    "fact.rightSand": {
+      "of": "4af6f491",
+      "seconds": 5.38
     },
     "fact.scent": {
       "of": "b4224a1f",
@@ -344,6 +360,10 @@
       "of": "da700c87",
       "seconds": 1.75
     },
+    "narr.c5.notYet": {
+      "of": "b97a7cf2",
+      "seconds": 2.59
+    },
     "narr.c5.one": {
       "of": "07df8143",
       "seconds": 1.36
@@ -418,9 +438,17 @@
       "of": "5078b0bf",
       "seconds": 3.58
     },
+    "fact.ebb": {
+      "of": "01e618ea",
+      "seconds": 4.6
+    },
     "fact.fear": {
       "of": "5a6f0574",
       "seconds": 5.72
+    },
+    "fact.footTaste": {
+      "of": "fcdf20b5",
+      "seconds": 6.19
     },
     "fact.fromSea": {
       "of": "91279702",
@@ -466,6 +494,10 @@
       "of": "d714ee78",
       "seconds": 7.47
     },
+    "fact.notAllSame": {
+      "of": "566d1057",
+      "seconds": 6.9
+    },
     "fact.oneEye": {
       "of": "26d2f229",
       "seconds": 6.87
@@ -477,6 +509,10 @@
     "fact.rideTide": {
       "of": "02f08274",
       "seconds": 5.54
+    },
+    "fact.rightSand": {
+      "of": "fbdf3608",
+      "seconds": 5.72
     },
     "fact.scent": {
       "of": "22ba9c29",
@@ -757,6 +793,10 @@
     "narr.c5.last": {
       "of": "9cbd4960",
       "seconds": 1.96
+    },
+    "narr.c5.notYet": {
+      "of": "0c4b1b04",
+      "seconds": 2.72
     },
     "narr.c5.one": {
       "of": "83d944cf",

@@ -38,6 +38,16 @@ describe('small lines', () => {
     expect(lines.step(3.4).alpha).toBeCloseTo(0.5, 5);
   });
 
+  it('hold longer when a line has more to read (T167)', () => {
+    const lines = new SmallLines(TUNING);
+    lines.push({ ...line('a', 'long'), hold: 7 });
+    lines.push(line('b', 'next'));
+    expect(run(lines, 7.7)).toEqual(['long']);
+    expect(run(lines, 0.2)).toEqual(['next']);
+    expect(run(lines, 5)).toEqual([]);
+    expect(lines.pending).toBe(0);
+  });
+
   it('let a newer line for the same thing replace one still waiting', () => {
     const lines = new SmallLines(TUNING);
     lines.push(line('find', 'New in the carnet'));

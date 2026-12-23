@@ -1,3 +1,4 @@
+import { app } from '../app';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
 import { Progress, type ProgressEvent, type ProgressNews } from '../core/progress/Progress';
@@ -128,6 +129,7 @@ export class ProgressKeeper {
       stats: { ...life.stats },
       pinned: life.pinned,
       line: this.lineNow?.id ?? null,
+      lineText: this.lineNow?.text ?? null,
     });
   }
 
@@ -174,7 +176,18 @@ export class ProgressKeeper {
     this.lines.push(line);
   }
 
+  /** The first card ever found says where it went, and which key opens it (T167). */
+  private cardText(id: string, first: boolean): string {
+    const name = t(`card.${id}.name`);
+    if (!first) return t('line.card', { name });
+    // For a finger, the carnet's button is on the screen.
+    if (app.touch.used) return t('line.firstCard.touch', { name });
+    return t('line.firstCard', { name, key: app.actionKey('journal') });
+  }
+
   private report(news: readonly ProgressNews[]): void {
+    const cards = news.filter((one) => one.kind === 'card');
+    const firstCard = this.progress.record.cards.size === cards.length ? cards[0] : undefined;
     for (const one of news) {
       if (one.kind === 'progress' || one.kind === 'done') {
         const def = CHALLENGES.find((challenge) => challenge.id === one.id);
@@ -205,10 +218,11 @@ export class ProgressKeeper {
         this.early?.push(one.id);
         this.line({
           id: `card.${one.id}`,
-          text: t('line.card', { name: t(`card.${one.id}.name`) }),
+          text: this.cardText(one.id, one === firstCard),
           // The tab of the page it is on.
           icon: `icon.tab.${CARDS.find((card) => card.id === one.id)?.page ?? 'feel'}`,
           bells: 1,
+          ...(one === firstCard ? { hold: SMALL_LINE.firstCard } : {}),
         });
       }
     }

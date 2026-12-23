@@ -129,6 +129,8 @@ The author was asked, and said to go on. Say so if any is wrong.
 
 ### Answered
 
+2026-12-23: the 24 texts of the pieces dropped from the plan, accepted as sent: nineteen notes under discoveries, four cards with their facts and questions, and two lines in play (T165 to T167). Two of the cards then lost "In a 2020 study" and "In a 2013 study", by the author's own rule of 2026-11-28 (D48).
+
 2026-11-15: speech for companions (D13a), the next generation (D11a), the art information (D24), the licence (D27a), the direction of the coast (T24), the new creatures and things (D34), the third taste (T34), the length of wariness (T27), the egret and the snook (T38).
 
 2026-11-16: the pond life's farm, shape and entry (T50 to T52), litter (T53), the Drift (T54), the sting (D46), the hunters (D44), the foods (D45), the "How many" card (T17), the new goals (D36), the pistol shrimp and goby (D14), T35, T36, T40, `pulse` and `gutLine` (T55), thirty cards and those of "Among humans" (D38), the shoal's line (T56), naming each companion once, spoken narration (D47), the French reader (the author).

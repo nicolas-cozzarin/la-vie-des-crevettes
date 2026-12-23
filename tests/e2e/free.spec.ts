@@ -146,6 +146,14 @@ test.describe('the free life', () => {
     test.setTimeout(240_000);
     const errors = watchErrors(page);
     await continueLife(page, lifeIn('openSea', 3200, 3050));
+    // Not grown yet: told so, and nothing more comes of keeping still (T167).
+    await page.waitForFunction(
+      () => window.__lvdc?.player()?.narration === 'narr.c5.notYet',
+      null,
+      {
+        timeout: 60_000,
+      },
+    );
     await page.waitForTimeout(8000);
     expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.spawned).toBeUndefined();
 

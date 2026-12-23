@@ -11,6 +11,7 @@ import { carried, currentAt, inCurrent } from '../core/movement/currents';
 import type { MotionMode } from '../core/movement/ShrimpMotion';
 import type { MoltEvent } from '../core/molt/Molt';
 import { AlarmNet, type Alarm } from '../core/npc/alarm';
+import { AlarmAnswers } from '../core/npc/answers';
 import { leadTo, sidestepNow, type Charge } from '../core/npc/close';
 import { pickMolter, StayingClose } from '../core/npc/companionMolt';
 import { overBed } from '../core/movement/openWater';
@@ -30,6 +31,7 @@ import type { AreaDef, ShrimpSpawnDef } from '../data/areas/types';
 import { COMPANIONS, UNNAMED, type ShrimpKind } from '../data/shrimp';
 import {
   ALARM,
+  ANSWERS,
   BOND,
   CLOSE,
   COMPANY,
@@ -165,6 +167,9 @@ function unnamed(seed: string, def: ShrimpSpawnDef): ShrimpKind {
 export class Shoal {
   readonly members: NpcShrimp[] = [];
   private readonly alarm: AlarmNet;
+  /** How those around the player answer an alarm, and whether two did so differently (T166). */
+  private readonly answers = new AlarmAnswers(ANSWERS);
+  private answeredApart = false;
   private readonly movers = new Map<
     NpcShrimp,
     (x: number, y: number, dx: number, dy: number) => { x: number; y: number }
@@ -443,6 +448,31 @@ export class Shoal {
     this.gainBonds(dt, time, player);
     this.watchMolts(dt, player);
     this.watchFavourites(player);
+    this.watchAnswers(dt, player);
+  }
+
+  /** One flees and another holds, at the same alarm: each has its own way (doc 18, `notAllSame`). */
+  private watchAnswers(dt: number, player: PlayerView): void {
+    if (!this.answers.running) return;
+    const bl = this.options.bodyLengthPx;
+    const seen = this.members.map((npc) => ({
+      id: npc.id,
+      gap: Math.hypot(npc.x - player.x, npc.y - player.y) / bl,
+      fleeing: npc.mind.behaviour === 'flee' || npc.mind.behaviour === 'hide',
+    }));
+    if (this.answers.step(dt, seen)) this.answeredApart = true;
+  }
+
+  /** The alarm has reached one of them. One already under cover or molting has nothing to answer. */
+  private hasAlarm(npc: NpcShrimp): void {
+    if (!npc.activity.tucked && npc.moltStage === 'none') this.answers.reached(npc.id);
+  }
+
+  /** Whether two were seen to answer the same alarm differently since the last call. */
+  takeAnswers(): boolean {
+    const apart = this.answeredApart;
+    this.answeredApart = false;
+    return apart;
   }
 
   /** Before each step: what the companions at Close and those with the player do for it (T105). */
@@ -877,6 +907,7 @@ export class Shoal {
     nacre.feelings.stimulus('alarm');
     const danger = this.threat?.danger ?? { x, y };
     nacre.mind.alarmed(time, danger.x, danger.y);
+    this.hasAlarm(nacre);
     return (
       this.options.bonds.value(nacre.id) >= BOND.stages.companion &&
       Math.hypot(nacre.x - x, nacre.y - y) <= ALARM.reach * bl
@@ -1174,6 +1205,7 @@ export class Shoal {
     if (!npc) return;
     npc.feelings.stimulus('alarm');
     npc.mind.alarmed(this.time, alarm.x, alarm.y);
+    this.hasAlarm(npc);
   }
 
   private greetingDone(npc: NpcShrimp, with_: string, time: number): void {

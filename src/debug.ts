@@ -203,6 +203,8 @@ export interface JournalSnapshot {
   fresh: string[];
   /** On "Your body" and "What shrimp do": the entries inked (T130, T131). */
   inked: string[];
+  /** What is written on the right page, from the top down. */
+  written: string[];
 }
 
 /** What the browser test can ask about the life's progress. */
@@ -215,6 +217,8 @@ export interface ProgressSnapshot {
   pinned: string | null;
   /** The small line on screen, by its id, or null. */
   line: string | null;
+  /** What it reads. */
+  lineText: string | null;
 }
 
 /** What the browser test can ask about the larva in the Drift. */

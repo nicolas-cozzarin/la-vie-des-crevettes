@@ -120,6 +120,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c5.grown': {},
   'narr.c5.deep': {},
   'narr.c5.others': {},
+  // The free life only. Said each time, or keeping still there would seem to do nothing (T167).
+  'narr.c5.notYet': { must: true, each: true, every: 40 },
   'narr.c5.spawn': { must: true },
   // A must line, or it would never show: the spawn's line began less than 20 s before (T123).
   'narr.c5.one': { must: true },

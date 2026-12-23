@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { nextFrame } from './frame';
 
 /** Step 9: the carnet, the small line, and the save (doc 12, doc 08). */
 
@@ -108,6 +109,38 @@ test.describe('the carnet', () => {
     await waitForScene(page, 'Pause');
     await page.keyboard.press('Escape');
     await waitForScene(page, 'Play');
+  });
+
+  test('a discovery with a note shows it, with its source; one without does not (T165)', async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    await keepLife(page);
+    await page.keyboard.press('Enter');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => window.__lvdc?.player() !== null);
+    await page.keyboard.press('KeyJ');
+    await waitForScene(page, 'Journal');
+    const shown = async (id: string) => {
+      const to = (await journal(page)).entries.indexOf(id);
+      expect(to, id).toBeGreaterThanOrEqual(0);
+      for (let guard = 0; guard < 60 && (await journal(page)).index !== to; guard++) {
+        await page.keyboard.press('ArrowDown');
+        await nextFrame(page);
+      }
+      return (await journal(page)).written;
+    };
+    const food = await shown('food.microalgae');
+    expect(food).toEqual(['Microalgae']);
+    const place = await shown('place.mangrove');
+    expect(place).toEqual([
+      'The mangrove',
+      'Many young sea animals find shelter among mangrove roots.',
+      'Source: NOAA, Florida Keys, Mangrove Forest',
+    ]);
+    // Not found yet: its note is not given away.
+    expect((await shown('creature.turtle')).join()).not.toContain('seagrass');
+    expect(errors).toEqual([]);
   });
 
   test('asks in pencil the questions of the cards not found yet (T129)', async ({ page }) => {

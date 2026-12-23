@@ -53,6 +53,26 @@ The full script, with every narration line and its key, is in [13-script.md](13-
 | NEMESIS2018 | Fofonoff, Ruiz, Steves, Simkanin, Carlton (2018). National Exotic Marine and Estuarine Species Information System, the page on *Exaiptasia pallida* | invasions.si.edu/nemesis | Read 2026-12-09: the pale anemone lives on rocks and mangrove roots, from warm-temperate to tropical water, with records on the Pacific coast from the Gulf of California and Acapulco to Pacific Panama. Not a card source: it places the game's anemones (doc 11) |
 | STICKLE1989 | Stickle, Kapper, Liu, Gnaiger, Wang (1989). Metabolic adaptations of several species of crustaceans and molluscs to hypoxia. *Biological Bulletin* 177, 303 to 312 | archive.org/details/biostor-10287 | Read 2026-12-09. Its introduction tells RENAUD1986 (doc 18): juveniles of brown and white shrimp "are capable of detecting hypoxic waters" and begin to avoid them |
 | MACIAS2014 | Macías-Rodríguez and others (2014). Prevalence of viral pathogens WSSV and IHHNV in wild organisms at the Pacific Coast of Mexico. *Journal of Invertebrate Pathology* | Abstract read 2026-11-16 and again 2026-11-28: around shrimp farms, IHHNV in 344 of 1,736 wild animals and WSSV in 65, among them crabs and blue, white and brown shrimp. The abstract gives 19.5% where its counts make 19.8%: the card uses the counts |
+| KIORBOE2010 | Kiørboe, Andersen, Langlois, Jakobsen (2010). Unsteady motion: escape jumps in planktonic copepods, their kinematics and energetics. *Journal of the Royal Society Interface* 7(52), 1591 to 1602 | doi.org/10.1098/rsif.2010.0176 | Read 2026-12-23: the abstract, and the report "The strongest animal in the world" (phys.org/news192911080.html, 12 May 2010), which gives the jump at half a metre a second. The abstract gives no speed |
+| WHOICOPEPOD | Woods Hole Oceanographic Institution. *Copepod* | whoi.edu/ocean-learning-hub/ocean-facts/copepod | Read 2026-12-23. Copepods are crustaceans |
+| NHMJELLYFISH | Natural History Museum, London. The page on jellyfish | nhm.ac.uk/discover/what-is-a-jellyfish.html | Read 2026-12-23. No brain, no heart, and organs that sense light |
+| MURAI2006 | Murai, Backwell (2006). A conspicuous courtship signal in the fiddler crab *Uca perplexa*: female choice based on display structure. *Behavioral Ecology and Sociobiology* 60(5), 736 to 741 | doi.org/10.1007/s00265-006-0217-x | Read 2026-12-23, the abstract. The male waves his large claw, and females choose by it |
+| UTFISHSENSE | University of Texas Marine Science Institute (2011). *Fish Sense* | utmsi.utexas.edu/science-and-the-sea/radio-program/fish-sense | Read 2026-12-23. The lateral line feels water move, and serves in keeping a school together |
+| ADWEGRET | Weslosky (2002). *Egretta thula*, snowy egret. *Animal Diversity Web*, University of Michigan | animaldiversity.org/accounts/Egretta_thula | Read 2026-12-23. Black legs, yellow feet, mangroves and mudflats among its places. The bird of the game is this egret (T38) |
+| SIHERMITCRAB | Smithsonian Ocean. *Hermit Crab Without a Shell* | ocean.si.edu/node/108232 | Read 2026-12-23. The soft belly, the empty snail shell, the trading of shells |
+| NOAABARNACLES | NOAA, National Ocean Service. *What are barnacles?* | oceanservice.noaa.gov/facts/barnacles.html | Read 2026-12-23. Crustaceans, cemented in place, feeding with feathery limbs |
+| SIANEMONES | Smithsonian Ocean. *Sea Anemones* | ocean.si.edu/node/109363 | Read 2026-12-23. Animals, related to corals and jellyfish |
+| NOAATURTLE | NOAA, National Ocean Service. *What makes the green turtle green?* | oceanservice.noaa.gov/facts/green-turtle.html | Read 2026-12-23. The adults graze on seagrass |
+| UTCOOPERATION | University of Texas Marine Science Institute (2019). *Cooperation* | utmsi.utexas.edu/science-and-the-sea/radio-program/cooperation | Read 2026-12-23. The pistol shrimp digs, the goby sees better and keeps watch |
+| FWCSNOOK | Florida Fish and Wildlife Conservation Commission. *Snook* | myfwc.com/wildlifehabitats/profiles/saltwater/snook/snook | Read 2026-12-23. "Black lateral line extends onto tail." The game's long fish is a snook (T38) |
+| NOAASTARFISH | NOAA, National Ocean Service. *Are starfish really fish?* | oceanservice.noaa.gov/facts/starfish.html | Read 2026-12-23. No blood, seawater in its place, tube feet |
+| NOAAPLANKTON | NOAA, National Ocean Service. *What are plankton?* | oceanservice.noaa.gov/facts/plankton.html | Read 2026-12-23. The word means drifter, and young fish are plankton until they swim against the current |
+| NOAAMANGROVE | NOAA, Florida Keys National Marine Sanctuary. *Mangrove Forest* | floridakeys.noaa.gov/plants/mangroves.html | Read 2026-12-23. The roots shelter the young of many sea animals |
+| NOAASEAGRASS | NOAA, National Marine Sanctuaries. *Seagrass Meadows* | sanctuaries.noaa.gov/visit/ecosystems/seagrass.html | Read 2026-12-23. Flowering plants and not seaweeds, and a nursery |
+| SIPROPAGULES | Smithsonian Ocean. *Floating Propagules* | ocean.si.edu/node/110141 | Read 2026-12-23. The seed sprouts on the tree, falls, floats for days, sinks and roots |
+| FLMANGROVE | Florida Museum. *Adaptations of mangroves* | floridamuseum.ufl.edu/southflorida/habitats/mangroves/adaptations | Read 2026-12-23. Roots that stand out of the mud take in air |
+| SCRIPPS2015 | Scripps Institution of Oceanography (2015). *The Force behind Nature's Light* | scripps.ucsd.edu/news/research-highlight-force-behind-natures-light | Read 2026-12-23. Plankton that light up when the water around them moves |
+| HATCH2021 | Hatch (2021). *Oh Snap*. NOAA, National Marine Sanctuaries | sanctuaries.noaa.gov/news/dec21/oh-snap.html | Read 2026-12-23. Snapping shrimp make the crackle of shallow waters, and snap more as the water warms. It does not say "warm seas" in so many words |
 | PARISENTI2011 | Parisenti, Beirão, Mouriño, Vieira, Buglione, Maraschim (2011). Effect of background color on shrimp pigmentation. *Boletim do Instituto de Pesca* 37(2), 177 to 182 | institutodepesca.org/index.php/bip/article/view/37_2_177-182 | Read 2026-12-23. Whiteleg shrimp kept 30 days in black tanks were significantly darker than those kept in white ones |
 | RIVERA2008 | Rivera-Velázquez, Soto, Salgado-Ugarte, Naranjo (2008). Growth, mortality and migratory pattern of white shrimp (*Litopenaeus vannamei*) in the Carretas-Pereyra coastal lagoon system, Mexico. *Revista de Biología Tropical* 56(2), 523 to 533 | redalyc.org/pdf/449/44918833010.pdf | Read 2026-12-23. Whiteleg shrimp in a lagoon. The paper disagrees with itself on the highest density: 0.302 a square metre in its text, 4.9 in its figure. The game says "at most about 5", the higher |
 | WASSENBERG1984 | Wassenberg, Hill (1984). Moulting behaviour of the tiger prawn *Penaeus esculentus*. *Australian Journal of Marine and Freshwater Research* 35(5), 561 to 571 | publish.csiro.au/MF/MF9840561 | Read 2026-12-23, abstract. Another species of the same family: still for about six hours after a molt, then buried |
@@ -135,17 +155,11 @@ First drafts in both languages. Each unlocks from the event listed. Doc 13 holds
 
 ## Journal cards: discoveries
 
-Short notes on places and creatures. All **to check** before release.
+One line under the name of a discovery, with its source (T165). The author accepted the texts on 2026-12-23. They are in doc 13, "Notes", and each entry names its sources in `src/data/discoveries.ts`. Every page was opened and compared with its line on the same day; the table above says what each supports.
 
-| Entry | Draft |
-|-------|-------|
-| Mangrove | Mangrove roots slow the water and shelter the young of many sea animals. |
-| Seagrass | Seagrass is a flowering plant, not a seaweed. Its meadows are nurseries too. |
-| Glowing plankton | Some plankton light up when the water around them moves. |
-| Pistol shrimp and goby | Some pistol shrimp share a burrow with a goby. The shrimp digs. The fish, which sees better, keeps watch. |
-| The crackle | The crackling of warm shallow seas is the sound of snapping shrimp, thousands at a time. |
-| Green turtle | Adult green turtles graze on seagrass. |
-| Fiddler crab | A male fiddler crab waves its large claw to be seen. |
+- A note follows the rules above, but for the copepod's, which says "like you" by the author's yes.
+- `drift.copepod`: the speed is from a report of the paper, not from the paper.
+- `thing.crackle`: its page says shallow waters, and more snapping as the water warms. The note says "warm, shallow seas".
 
 ## Narration
 

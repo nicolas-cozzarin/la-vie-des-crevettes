@@ -7,13 +7,19 @@ import { Button } from '../ui/Button';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
 
-const PANEL = { x: 360, y: 34, w: 1200, h: 1012 };
-const LIST_X = 460;
-const LINE_GAP = 40;
+const PANEL = { x: 90, y: 34, w: 1740, h: 1012 };
+const LIST_X = 170;
+/** The sources stand in two columns this far apart, so that each can be read (T174). */
+const COLUMN = 800;
+const COLUMNS = 2;
+const LIST_WIDTH = COLUMNS * COLUMN - 40;
+const LINE_GAP = 34;
 /** Where the lists start, and the lowest a line may sit, above the Back button. */
-const LIST_TOP = 300;
-const LIST_BOTTOM = 925;
-const HEADING_GAP = 52;
+const LIST_TOP = 218;
+const LIST_BOTTOM = 945;
+const HEADING_GAP = 44;
+const GROUP_GAP = 16;
+const TEXT_SIZE = 20;
 /** The lines the names of those who recorded the sounds take, together. */
 const RECORDISTS_LINES = 3;
 
@@ -38,55 +44,48 @@ export class AboutScene extends Phaser.Scene {
     panel.fillRoundedRect(PANEL.x, PANEL.y, PANEL.w, PANEL.h, 28);
 
     this.add
-      .text(centerX, 110, t('about.title'), textStyle(60, COLORS.ink, FONTS.title))
+      .text(centerX, 92, t('about.title'), textStyle(54, COLORS.ink, FONTS.title))
       .setOrigin(0.5);
     this.add
-      .text(centerX, 205, t('about.personal'), textStyle(32, COLORS.ink, FONTS.title))
+      .text(centerX, 158, t('about.personal'), textStyle(30, COLORS.ink, FONTS.title))
       .setOrigin(0.5);
 
     // The sources of the cards players can see: those read, and those the author released (D48).
     const cited = new Set(CARDS.filter((card) => card.released).flatMap((card) => card.sources));
     const sources = Object.entries(SOURCES).filter(([key]) => cited.has(key));
     // The lines close up as the lists grow, so that both fit above Back (T124).
-    const headings = CREDITS_SHOWN.length > 0 ? 2 : 1;
-    const lines = sources.length + CREDITS_SHOWN.length + RECORDISTS_LINES;
-    const room = LIST_BOTTOM - LIST_TOP - headings * HEADING_GAP - 24;
-    const gap = Math.min(LINE_GAP, room / Math.max(1, lines));
-    const size = Math.min(24, Math.round(gap * 0.62));
-    let y = LIST_TOP;
-    const heading = (key: string) => {
+    const perColumn = Math.ceil(sources.length / COLUMNS);
+    const lines = perColumn + CREDITS_SHOWN.length + RECORDISTS_LINES;
+    const room = LIST_BOTTOM - LIST_TOP - 2 * HEADING_GAP - GROUP_GAP;
+    const gap = Math.min(LINE_GAP, room / lines);
+    const heading = (key: string, y: number) =>
       this.add.text(LIST_X, y, t(key), textStyle(26, COLORS.inkSoft)).setOrigin(0, 0.5);
-      y += HEADING_GAP;
-    };
-    const line = (text: string) => {
+    /** A text whose first line sits at `y`. */
+    const line = (text: string, x: number, y: number, width: number) =>
       this.add
-        .text(LIST_X, y, text, {
-          ...textStyle(size, COLORS.ink),
-          wordWrap: { width: PANEL.w - 200 },
-        })
-        .setOrigin(0, 0.5);
-      y += gap;
-    };
-
-    heading('about.sources');
-    for (const [key] of sources) line(t(`source.${key}`));
-
-    if (CREDITS_SHOWN.length > 0) {
-      y += 24;
-      heading('about.credits');
-      for (const credit of CREDITS_SHOWN) {
-        line(`${credit.title}, ${credit.author}. ${credit.licence}`);
-      }
-      this.add
-        .text(LIST_X, y - gap / 2, `Freesound: ${RECORDISTS.join(', ')}. CC0 1.0`, {
-          ...textStyle(size, COLORS.ink),
-          wordWrap: { width: PANEL.w - 200 },
-          lineSpacing: Math.max(0, gap - size * 1.3),
+        .text(x, y - TEXT_SIZE * 0.65, text, {
+          ...textStyle(TEXT_SIZE, COLORS.ink),
+          wordWrap: { width },
+          lineSpacing: Math.max(0, gap - TEXT_SIZE * 1.3),
         })
         .setOrigin(0, 0);
-    }
 
-    const back = new Button(this, centerX, 980, 240, 50, t('controls.back'), {
+    heading('about.sources', LIST_TOP);
+    sources.forEach(([key], n) => {
+      const x = LIST_X + Math.floor(n / perColumn) * COLUMN;
+      line(t(`source.${key}`), x, LIST_TOP + HEADING_GAP + (n % perColumn) * gap, COLUMN - 40);
+    });
+
+    let y = LIST_TOP + HEADING_GAP + perColumn * gap + GROUP_GAP;
+    heading('about.credits', y);
+    y += HEADING_GAP;
+    for (const credit of CREDITS_SHOWN) {
+      line(`${credit.title}, ${credit.author}. ${credit.licence}`, LIST_X, y, LIST_WIDTH);
+      y += gap;
+    }
+    line(`Freesound: ${RECORDISTS.join(', ')}. CC0 1.0`, LIST_X, y, LIST_WIDTH);
+
+    const back = new Button(this, centerX, 1002, 240, 50, t('controls.back'), {
       onPress: () => this.back(),
     });
     back.setLook('selected');

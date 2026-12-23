@@ -1,6 +1,7 @@
 import type { Action } from '../core/input/actions';
 import type { ActionState } from '../core/input/ActionState';
 import type { MenuKey } from '../core/input/menuKeys';
+import type { Box } from '../core/input/moveIn';
 import { readStick, type StickTuning } from '../core/input/stick';
 import { Swipe, type SwipeTuning } from '../core/input/swipe';
 import type { TouchMode } from '../core/input/touchMode';
@@ -65,6 +66,8 @@ const STYLE = `
 export class TouchPad {
   private root: HTMLElement | null = null;
   private readonly faces = new Map<Action, HTMLElement>();
+  /** Where the shown buttons stand, measured only when they change. */
+  private readonly boxes = new Map<Action, Box>();
   private stick: HTMLElement | null = null;
   private knob: HTMLElement | null = null;
   private move: HTMLElement | null = null;
@@ -98,6 +101,11 @@ export class TouchPad {
   /** Whether the player is using a finger, for the words that name a key. */
   get used(): boolean {
     return this.inUse;
+  }
+
+  /** Where an action's button stands on the page now, or null while it does not show. */
+  boxOf(action: Action): Box | null {
+    return this.boxes.get(action) ?? null;
   }
 
   /** Told on every frame what is on the screen. */
@@ -162,6 +170,7 @@ export class TouchPad {
   private readonly onResize = (): void => this.show();
 
   private show(): void {
+    this.boxes.clear();
     if (!this.inUse) {
       if (this.root) this.root.hidden = true;
       return;
@@ -174,6 +183,7 @@ export class TouchPad {
       face.hidden = !(this.now === 'play' || (playing && corner));
       // The language may have changed since.
       face.setAttribute('aria-label', this.options.label(action));
+      if (!face.hidden) this.boxes.set(action, face.getBoundingClientRect());
     }
     if (this.move) this.move.hidden = !playing;
     if (this.back) this.back.hidden = this.now !== 'menu' && this.now !== 'book';

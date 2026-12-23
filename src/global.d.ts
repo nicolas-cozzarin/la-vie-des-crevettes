@@ -7,6 +7,7 @@ import type {
   DriftSnapshot,
   FarmSnapshot,
   FeelingsSnapshot,
+  HudSnapshot,
   JournalSnapshot,
   PlayerSnapshot,
   ProgressSnapshot,
@@ -48,6 +49,8 @@ export interface DebugHook {
   audio(): AudioSnapshot | null;
   /** The time of day, where the place has one. */
   day(): DaySnapshot | null;
+  /** The lines in the top corners of the picture, or null outside play. */
+  hud(): HudSnapshot | null;
 }
 
 declare global {

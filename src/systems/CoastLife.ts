@@ -51,6 +51,8 @@ export interface CoastAround {
 export interface CoastDid {
   /** The pelican struck the water, this many BL away. */
   plunged: number | null;
+  /** A wave begins to run in, on a beach this many BL away. */
+  wave: number | null;
   /** Where the player must be moved to: out from under an animal at rest. */
   moved: Point | null;
   /** What pushes the player, in pixels a second: a bump, or its own jump from a touch. */
@@ -59,8 +61,8 @@ export interface CoastDid {
   bumped: boolean;
   /** The octopus's arm touched it. */
   touched: boolean;
-  /** A lobster close by began to rasp. */
-  rasped: boolean;
+  /** A lobster began to rasp, this many BL away. */
+  rasped: number | null;
   /** The long call sounded, over the deep. */
   called: boolean;
   /** Animals that move, now close enough to be known, as discoveries. */
@@ -146,7 +148,9 @@ export class CoastLife {
 
   update(dt: number, around: CoastAround): CoastDid {
     this.seconds += dt;
+    const before = this.now.part;
     this.now = surfAt(this.seconds, SURF);
+    const runsIn = this.now.part === 'in' && before !== 'in';
     this.surf?.update(this.now, around.view);
     this.stepCrabs(dt, around);
     const { player, dark, view } = around;
@@ -164,6 +168,7 @@ export class CoastLife {
       push: { x: reef.push.x + swell.x, y: reef.push.y + swell.y },
       called: farCall !== undefined && this.farCall.step(dt, inRect(player.x, player.y, farCall)),
       moved,
+      wave: runsIn ? (this.surf?.away(player.y) ?? null) : null,
       plunged: this.pelican?.update(dt, around) ?? null,
       met: [...reef.met, ...this.metAmongBoulders(player)],
     };
@@ -195,7 +200,7 @@ export class CoastLife {
       Math.hypot(at.x - player.x, at.y - player.y) <= by * this.bl;
     let bumped = false;
     let touched = false;
-    let rasped = false;
+    let rasped: number | null = null;
     for (const gardener of this.gardeners) {
       bumped = gardener.update(dt, player, view) || bumped;
       push.x += gardener.rule.push.x;
@@ -209,7 +214,7 @@ export class CoastLife {
       if (den.rule.part !== 'home' && near(den.rule.tip, ARM.met)) met.push('creature.arm');
     }
     for (const lobster of this.lobsters) {
-      rasped = lobster.update(dt, player, hunted, view) || rasped;
+      rasped = lobster.update(dt, player, hunted, view) ?? rasped;
     }
     leanSpines(this.spines, player, this.bl);
     return { push, bumped, touched, rasped, met };
@@ -313,6 +318,11 @@ class SurfView {
     // What the wave leaves on the sand, thinning where it stood.
     const thin = part === 'stands' ? along * 0.4 : part === 'out' ? 0.4 * (1 - along) : 0;
     this.lay(this.left, view, y + 26, thin, 400);
+  }
+
+  /** BL from the beach to this height. */
+  away(y: number): number {
+    return Math.max(0, y - this.zone.y) / this.bl;
   }
 
   private lay(

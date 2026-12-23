@@ -93,6 +93,20 @@ test.describe('the sound', () => {
     expect(errors).toEqual([]);
   });
 
+  test('her steps are heard while she walks, and stop when she does (T181)', async ({ page }) => {
+    const errors = watchErrors(page);
+    await explore(page, 'mangrove&at=1150,1860');
+    expect((await audio(page)).steps).toEqual({ taps: 0, beats: 0 });
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => (window.__lvdc?.audio()?.steps.taps ?? 0) > 12);
+    await page.keyboard.up('ArrowRight');
+    await page.waitForFunction(() => window.__lvdc?.player()?.mode === 'rest');
+    const { taps } = (await audio(page)).steps;
+    await page.waitForTimeout(500);
+    expect((await audio(page)).steps.taps).toBe(taps);
+    expect(errors).toEqual([]);
+  });
+
   test('going under cover and a tail flip ask for their sounds, over the mangrove, with no error', async ({
     page,
   }) => {

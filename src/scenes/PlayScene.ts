@@ -776,7 +776,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       area: this.areaId,
       bus: this.bus,
       hud: () => this.hud,
-      walkSpeed: MOTION.walkSpeed * this.bodyLengthPx,
+      pace: {
+        walk: MOTION.walkSpeed * this.bodyLengthPx,
+        swim: MOTION.swimSpeed * this.bodyLengthPx,
+      },
       favourite: () => this.favourite,
       music: !farmPlace(this.areaId),
     });
@@ -1292,6 +1295,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       soft: this.feelings.has('soft'),
       dark: this.threats.cornered.darkness,
       asleep: this.sleep.asleep,
+      underRock: this.coast?.underRock ?? 0,
       mode: this.motion.mode,
       speed: Math.hypot(this.motion.vx, this.motion.vy),
       activity: this.activity.name,
@@ -2312,6 +2316,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     const away = Math.hypot(x - blowhole.rule.at.x, y - blowhole.rule.at.y) / bl;
     if (blowhole.update(frame, level, bl)) {
+      this.audio.near('blowhole', away);
       if (away <= BLOWHOLE.startle) this.feelings.stimulus('startle');
       if (away <= BLOWHOLE.seen && this.discovery.add(discovery)) this.found(discovery);
     }
@@ -2352,7 +2357,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       gentle: app.settings.gentleMode,
       view: { x: seen.x, y: seen.y, w: seen.width, h: seen.height },
     });
-    const { plunged, moved, push } = did;
+    const { wave, rasped, plunged, moved, push } = did;
+    if (wave !== null) this.audio.near('wave', wave);
+    if (rasped !== null) this.audio.near('rasp', rasped);
     if (plunged !== null) {
       this.audio.splash();
       if (plunged <= PLUNGE.startle) this.feelings.stimulus('startle');

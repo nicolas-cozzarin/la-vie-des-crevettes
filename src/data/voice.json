@@ -16,6 +16,10 @@
       "of": "7afe8c35",
       "seconds": 5.04
     },
+    "fact.feel": {
+      "of": "0d7bb6bb",
+      "seconds": 6.82
+    },
     "fact.fewerOthers": {
       "of": "bda0b24e",
       "seconds": 5.36
@@ -52,9 +56,17 @@
       "of": "b75015d8",
       "seconds": 5.3
     },
+    "fact.highTide": {
+      "of": "e246129a",
+      "seconds": 6.16
+    },
     "fact.howDense": {
       "of": "9e26326d",
       "seconds": 5.43
+    },
+    "fact.howMany": {
+      "of": "35857bca",
+      "seconds": 7.5
     },
     "fact.howYoung": {
       "of": "3e7ddf22",
@@ -79,6 +91,10 @@
     "fact.moreAir": {
       "of": "dc08e61c",
       "seconds": 5.12
+    },
+    "fact.netMarks": {
+      "of": "9bad3001",
+      "seconds": 6.16
     },
     "fact.nextOnes": {
       "of": "a533d471",
@@ -111,6 +127,14 @@
     "fact.paleDark": {
       "of": "bb39970b",
       "seconds": 5.22
+    },
+    "fact.parasite": {
+      "of": "7f86220c",
+      "seconds": 6.79
+    },
+    "fact.pondOut": {
+      "of": "f69a94f0",
+      "seconds": 6.92
     },
     "fact.pondWater": {
       "of": "40b24549",
@@ -175,6 +199,18 @@
     "fact.whereMangrove": {
       "of": "8086d45f",
       "seconds": 5.56
+    },
+    "fact.wildVirus": {
+      "of": "53e7ed71",
+      "seconds": 7.68
+    },
+    "fact.wildYoung": {
+      "of": "53271bc9",
+      "seconds": 5.12
+    },
+    "fact.withThem": {
+      "of": "42f5a467",
+      "seconds": 5.88
     },
     "narr.c0.brown": {
       "of": "03a2c7f9",
@@ -432,6 +468,46 @@
       "of": "ad5c44ed",
       "seconds": 2.27
     },
+    "narr.coast.alone": {
+      "of": "0f575a84",
+      "seconds": 3.45
+    },
+    "narr.coast.arm": {
+      "of": "02866ffd",
+      "seconds": 3.42
+    },
+    "narr.coast.boulders": {
+      "of": "3e67a3c6",
+      "seconds": 2.51
+    },
+    "narr.coast.cove": {
+      "of": "e71d5497",
+      "seconds": 2.85
+    },
+    "narr.coast.door": {
+      "of": "429802aa",
+      "seconds": 3
+    },
+    "narr.coast.ebb": {
+      "of": "44809924",
+      "seconds": 2.69
+    },
+    "narr.coast.edge": {
+      "of": "13cf18e2",
+      "seconds": 3.29
+    },
+    "narr.coast.passing": {
+      "of": "46f7da52",
+      "seconds": 3.79
+    },
+    "narr.coast.pools": {
+      "of": "efc604d5",
+      "seconds": 3.55
+    },
+    "narr.coast.reef": {
+      "of": "dc752ea6",
+      "seconds": 1.78
+    },
     "narr.cornered": {
       "of": "d93b726d",
       "seconds": 2.4
@@ -634,6 +710,10 @@
       "of": "5a6f0574",
       "seconds": 5.72
     },
+    "fact.feel": {
+      "of": "0760df70",
+      "seconds": 9.95
+    },
     "fact.fewerOthers": {
       "of": "40f4e13a",
       "seconds": 6.37
@@ -670,9 +750,17 @@
       "of": "d5f9adda",
       "seconds": 6.35
     },
+    "fact.highTide": {
+      "of": "601ea4b1",
+      "seconds": 7.5
+    },
     "fact.howDense": {
       "of": "473ef364",
       "seconds": 4.83
+    },
+    "fact.howMany": {
+      "of": "f5a223d8",
+      "seconds": 9.53
     },
     "fact.howYoung": {
       "of": "d6f32e09",
@@ -697,6 +785,10 @@
     "fact.moreAir": {
       "of": "f4617d23",
       "seconds": 6.4
+    },
+    "fact.netMarks": {
+      "of": "3cf14065",
+      "seconds": 7.03
     },
     "fact.nextOnes": {
       "of": "103f8da7",
@@ -729,6 +821,14 @@
     "fact.paleDark": {
       "of": "0ee1bd33",
       "seconds": 5.98
+    },
+    "fact.parasite": {
+      "of": "e7c49efa",
+      "seconds": 7.44
+    },
+    "fact.pondOut": {
+      "of": "3fff48bd",
+      "seconds": 6.69
     },
     "fact.pondWater": {
       "of": "f3a42f66",
@@ -793,6 +893,18 @@
     "fact.whereMangrove": {
       "of": "51842bc6",
       "seconds": 6.79
+    },
+    "fact.wildVirus": {
+      "of": "8af8ea41",
+      "seconds": 7.99
+    },
+    "fact.wildYoung": {
+      "of": "438165a0",
+      "seconds": 6.03
+    },
+    "fact.withThem": {
+      "of": "6eec936c",
+      "seconds": 7.05
     },
     "narr.c0.brown": {
       "of": "53f62472",
@@ -1049,6 +1161,46 @@
     "narr.c5.spawn": {
       "of": "c390563b",
       "seconds": 2.85
+    },
+    "narr.coast.alone": {
+      "of": "1cf10926",
+      "seconds": 4.15
+    },
+    "narr.coast.arm": {
+      "of": "549f2553",
+      "seconds": 4.94
+    },
+    "narr.coast.boulders": {
+      "of": "9b997623",
+      "seconds": 3.16
+    },
+    "narr.coast.cove": {
+      "of": "cec4bdd3",
+      "seconds": 4.62
+    },
+    "narr.coast.door": {
+      "of": "48b8ee80",
+      "seconds": 3.16
+    },
+    "narr.coast.ebb": {
+      "of": "c50eec2d",
+      "seconds": 3.06
+    },
+    "narr.coast.edge": {
+      "of": "a72a4df7",
+      "seconds": 2.72
+    },
+    "narr.coast.passing": {
+      "of": "8f6e220e",
+      "seconds": 6.03
+    },
+    "narr.coast.pools": {
+      "of": "10a4024d",
+      "seconds": 5.25
+    },
+    "narr.coast.reef": {
+      "of": "3ea499d0",
+      "seconds": 2.38
     },
     "narr.cornered": {
       "of": "ce679320",

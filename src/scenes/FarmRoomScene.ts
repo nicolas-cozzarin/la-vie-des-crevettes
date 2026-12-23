@@ -224,7 +224,6 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       area: this.part,
       bus: this.bus,
       hud: () => this.hud,
-      walkSpeed: 1,
       music: false,
     });
 

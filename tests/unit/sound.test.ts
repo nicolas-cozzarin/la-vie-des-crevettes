@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { CaptionLine } from '../../src/core/audio/captions';
-import { engineLevel, ownLoops, RELIEF, stageCue, strikeCue } from '../../src/core/audio/cues';
+import {
+  engineLevel,
+  ownLoops,
+  ownPace,
+  RELIEF,
+  stageCue,
+  strikeCue,
+} from '../../src/core/audio/cues';
 import { QUIET_INPUT, SoundMix, type MixInput } from '../../src/core/audio/mix';
+import { heardFrom } from '../../src/core/audio/near';
+import { Patter } from '../../src/core/audio/patter';
 import { busOf } from '../../src/core/audio/sounds';
 import { SOUND } from '../../src/data/tuning';
 import en from '../../src/locales/en.json';
@@ -21,11 +30,91 @@ function near(value: number, to: number, from: number, share = 0.06): boolean {
   return Math.abs(value - to) <= Math.abs(to - from) * share;
 }
 
+describe('her many small legs (T181)', () => {
+  /** Every foot that comes down in some seconds at a pace, by when it does. */
+  const falls = (seconds: number, pace: number, dt = DT) => {
+    const feet = new Patter(SOUND.steps);
+    const all: { at: number; level: number }[] = [];
+    for (let step = 0; step < Math.round(seconds / dt); step++) {
+      for (const { after, level } of feet.step(dt, pace))
+        all.push({ at: step * dt + after, level });
+    }
+    return all;
+  };
+
+  it('each foot is heard once a stride, and half as often at half the pace', () => {
+    const { strides, feet } = SOUND.steps;
+    const whole = 4 * strides * feet.length;
+    expect(Math.abs(falls(4, 1).length - whole)).toBeLessThanOrEqual(feet.length);
+    expect(Math.abs(falls(4, 0.5).length - whole / 2)).toBeLessThanOrEqual(feet.length);
+    expect(falls(4, 0)).toEqual([]);
+  });
+
+  it('slower steps are softer, and none is louder than its file', () => {
+    const loudest = (pace: number) => Math.max(...falls(2, pace).map(({ level }) => level));
+    expect(loudest(0.2)).toBeLessThan(loudest(1));
+    expect(loudest(1)).toBeLessThanOrEqual(1);
+  });
+
+  it('the patter is the same on a slow machine', () => {
+    const fast = falls(2, 0.7);
+    const slow = falls(2, 0.7, 1 / 15);
+    expect(Math.abs(slow.length - fast.length)).toBeLessThanOrEqual(1);
+    slow.slice(0, fast.length).forEach(({ at }, n) => expect(at).toBeCloseTo(fast[n]?.at ?? 0, 5));
+  });
+
+  it('the feet of the back legs come down apart, as the rig sets them', () => {
+    const at = SOUND.steps.feet.map((foot) => foot.at).sort((a, b) => a - b);
+    const gaps = at.map((one, n) => (at[n + 1] ?? (at[0] ?? 0) + 1) - one);
+    expect(Math.min(...gaps)).toBeGreaterThan(0.05);
+  });
+
+  it('walking and swimming are heard by their own full pace, and grazing and rest are not', () => {
+    const full = { walk: 165, swim: 275 };
+    expect(ownPace({ mode: 'walk', speed: 82.5, activity: 'free' }, full)).toEqual({
+      walk: 0.5,
+      swim: 0,
+    });
+    expect(ownPace({ mode: 'swim', speed: 400, activity: 'free' }, full).swim).toBe(1);
+    expect(ownPace({ mode: 'walk', speed: 20, activity: 'grazing' }, full).walk).toBe(0);
+    expect(ownPace({ mode: 'rest', speed: 0, activity: 'free' }, full)).toEqual({
+      walk: 0,
+      swim: 0,
+    });
+  });
+});
+
+describe('a sound that comes from one spot (T180)', () => {
+  it('is whole beside it, less with every step away, and gone at its reach', () => {
+    const { blowhole } = SOUND.reach;
+    expect(heardFrom(0, blowhole)).toBe(1);
+    let last = 1;
+    for (let away = 1; away < blowhole; away++) {
+      const now = heardFrom(away, blowhole);
+      expect(now).toBeGreaterThan(0);
+      expect(now).toBeLessThan(last);
+      last = now;
+    }
+    expect(heardFrom(blowhole, blowhole)).toBe(0);
+    expect(heardFrom(blowhole * 3, blowhole)).toBe(0);
+  });
+});
+
 describe('the music follows the shrimp', () => {
   it('starts calm: the area track as recorded, open, and nothing else', () => {
     const levels = new SoundMix(M).levels;
     expect(levels).toMatchObject({ area: 1, areaBright: M.bright.normal, uneasy: 0, chime: 0 });
     expect(levels.heard).toBe(1);
+  });
+
+  it('a cave muffles it by how far in she is, and cover there muffles it no less (T180)', () => {
+    const under = (underRock: number, hidden = false) =>
+      new SoundMix(M).target({ ...QUIET_INPUT, underRock, hidden }).muffle;
+    expect(under(0)).toBe(M.open);
+    expect(under(1)).toBeCloseTo(M.cave);
+    expect(under(0.5)).toBeLessThan(under(0.2));
+    expect(under(0.2, true)).toBe(M.hidden);
+    expect(under(1, true)).toBe(Math.min(M.hidden, M.cave));
   });
 
   it('fear dulls the area track and brings the uneasy track up, over 1.5 s', () => {
@@ -176,30 +265,16 @@ describe('what is heard, and what is captioned', () => {
   });
 
   it('the shrimp’s own lasting sounds follow what it does', () => {
-    const walk = 165;
-    expect(ownLoops({ mode: 'walk', speed: walk / 2, activity: 'free' }, walk)).toEqual({
-      walk: 0.5,
-      swim: 0,
-      graze: 0,
-      sense: 0,
-      burrow: 0,
-    });
-    expect(ownLoops({ mode: 'swim', speed: walk * 2, activity: 'free' }, walk).swim).toBe(1);
-    expect(ownLoops({ mode: 'walk', speed: 10, activity: 'grazing' }, walk)).toMatchObject({
-      walk: 0,
-      graze: 1,
-    });
-    expect(ownLoops({ mode: 'rest', speed: 0, activity: 'sensing' }, walk).sense).toBe(1);
-    expect(ownLoops({ mode: 'rest', speed: 0, activity: 'free' }, walk)).toEqual({
-      walk: 0,
-      swim: 0,
+    expect(ownLoops({ mode: 'walk', speed: 10, activity: 'grazing' }).graze).toBe(1);
+    expect(ownLoops({ mode: 'rest', speed: 0, activity: 'sensing' }).sense).toBe(1);
+    expect(ownLoops({ mode: 'rest', speed: 0, activity: 'free' })).toEqual({
       graze: 0,
       sense: 0,
       burrow: 0,
     });
     // The sand hisses while it digs, not while it lies dug in.
     const dig = (depth: number) =>
-      ownLoops({ mode: 'rest', speed: 0, activity: 'burrowing', depth }, walk).burrow;
+      ownLoops({ mode: 'rest', speed: 0, activity: 'burrowing', depth }).burrow;
     expect([dig(0), dig(0.5), dig(1)]).toEqual([0, 1, 0]);
   });
 
@@ -239,6 +314,6 @@ describe('what is heard, and what is captioned', () => {
     expect(busOf('layer.chime')).toBe('music');
     expect(busOf('amb.mangrove')).toBe('ambience');
     expect(busOf('bell')).toBe('effects');
-    expect(busOf('walk')).toBe('effects');
+    expect(busOf('tap')).toBe('effects');
   });
 });

@@ -11,7 +11,8 @@ export interface SettingsV1 {
   bindings: Bindings;
   senseMode: ActionMode;
   hideMode: ActionMode;
-  volume: { master: number; music: number; ambience: number; effects: number };
+  /** `voice` came with the narrator (T170). Settings kept before it take its default. */
+  volume: { master: number; music: number; ambience: number; effects: number; voice: number };
   captions: boolean;
   gentleMode: boolean;
   reducedMotion: boolean;
@@ -39,7 +40,7 @@ export function defaultSettings(defaults: SettingsDefaults): SettingsV1 {
     bindings: DEFAULT_BINDINGS,
     senseMode: 'hold',
     hideMode: defaults.hideMode ?? 'hold',
-    volume: { master: 0.8, music: 0.7, ambience: 0.8, effects: 0.8 },
+    volume: { master: 0.8, music: 0.7, ambience: 0.8, effects: 0.8, voice: 0.9 },
     captions: false,
     gentleMode: false,
     reducedMotion: defaults.reducedMotion,
@@ -102,6 +103,7 @@ export function parseSettings(raw: string | null, defaults: SettingsDefaults): S
       music: level(volume.music, base.volume.music),
       ambience: level(volume.ambience, base.volume.ambience),
       effects: level(volume.effects, base.volume.effects),
+      voice: level(volume.voice, base.volume.voice),
     },
     captions: bool(data.captions, base.captions),
     gentleMode: bool(data.gentleMode, base.gentleMode),

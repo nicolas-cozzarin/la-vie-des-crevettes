@@ -1403,13 +1403,36 @@ export const SOUND = {
   },
   /**
    * Each bus before its slider. Music sits about 6 dB under the effects and
-   * the ambience under the music. The last gain keeps every peak below -6 dBFS.
+   * the ambience under the music. The voice files are all as loud as each
+   * other (`tools/voice/`). The limiter after `ceiling` keeps every peak below -6 dBFS.
    */
-  bus: { music: 0.5, ambience: 0.35, effects: 1, ceiling: 0.5 },
+  bus: { music: 0.5, ambience: 0.35, effects: 1, voice: 1, ceiling: 0.9 },
   /** Seconds a new area's music and ambience take to cross over. */
   crossfade: 2.5,
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */
   loopEase: 0.15,
+  /**
+   * The trawler's engine (doc 05, "Ambience"): its share of its loudest far
+   * off in the lagoon, at the net's cue and with the hull overhead, and the
+   * seconds it takes to grow and to fade.
+   */
+  engine: { far: 0.3, cue: 0.5, near: 1, ease: 4 },
+  /** The small sounds heard often stray a little each time, in speed and level, so that none sounds stamped (T171). */
+  vary: {
+    tailFlip: { pitch: 0.06, level: 0.12 },
+    greeting: { pitch: 0.05, level: 0.15 },
+    rustle: { pitch: 0.08, level: 0.2 },
+    splash: { pitch: 0.06, level: 0.1 },
+    rush: { pitch: 0.06, level: 0.1 },
+    menuTap: { pitch: 0.04, level: 0.1 },
+  },
+  /**
+   * The narrator's voice (doc 05, "Voice"; T170), in seconds. It begins
+   * `lead` after its line starts to show. The line stays at least `rest` after
+   * the last word. A recording not loaded within `late` is left out that time.
+   * The music and the ambience drop to `duck` of their level while she speaks.
+   */
+  voice: { lead: 0.3, rest: 1, late: 1.2, duck: 0.45, duckEase: 0.6, fade: 0.25 },
   caption: { least: 2, fade: 0.3 },
   /**
    * The heartbeat (doc 18, `pulse`; T128): heard on each beat once the heart

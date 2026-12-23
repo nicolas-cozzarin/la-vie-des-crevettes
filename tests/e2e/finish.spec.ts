@@ -49,7 +49,7 @@ const SAVE = {
 const settings = (page: Page) => page.evaluate(() => window.__lvdc?.settings() ?? null);
 
 /** Rows of the settings, from the top: the row to reach with Down. */
-const ROW = { lang: 0, music: 5, captions: 8, gentle: 9, textScale: 11, startOver: 13 };
+const ROW = { lang: 0, music: 5, captions: 9, gentle: 10, textScale: 12, startOver: 14 };
 
 async function toRow(page: Page, row: number): Promise<void> {
   for (let step = 0; step < row; step++) await page.keyboard.press('ArrowDown');

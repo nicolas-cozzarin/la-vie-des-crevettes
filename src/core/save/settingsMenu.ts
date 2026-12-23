@@ -18,6 +18,7 @@ export type SettingId =
   | 'music'
   | 'ambience'
   | 'effects'
+  | 'voice'
   | 'captions'
   | 'gentleMode'
   | 'reducedMotion'
@@ -42,6 +43,7 @@ export const SETTING_ROWS: readonly SettingRow[] = [
   { id: 'music', group: 'sound', kind: 'level' },
   { id: 'ambience', group: 'sound', kind: 'level' },
   { id: 'effects', group: 'sound', kind: 'level' },
+  { id: 'voice', group: 'sound', kind: 'level' },
   { id: 'captions', group: 'sound', kind: 'toggle' },
   { id: 'gentleMode', group: 'comfort', kind: 'toggle' },
   { id: 'reducedMotion', group: 'comfort', kind: 'toggle' },
@@ -78,7 +80,8 @@ export function changeSetting(
     case 'master':
     case 'music':
     case 'ambience':
-    case 'effects': {
+    case 'effects':
+    case 'voice': {
       const next = Math.round((settings.volume[id] + dir * LEVEL_STEP) * 10) / 10;
       return { volume: { ...settings.volume, [id]: Math.min(1, Math.max(0, next)) } };
     }

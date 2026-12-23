@@ -12,7 +12,7 @@ import { TouchPad } from './platform/TouchPad';
 import { phoneSized, touchOnly } from './platform/device';
 import { paintImage } from './art/paintImage';
 import { TOUCH_BUTTONS, TOUCH_CORNERS, touchImage } from './data/touch';
-import { MADE_SOUNDS, SOUND_FILES } from './data/sounds';
+import { MADE_SOUNDS, soundFiles } from './data/sounds';
 import { SOUND, TOUCH } from './data/tuning';
 
 /** Two wide spaces: what a prompt holds where a button's picture goes. */
@@ -84,7 +84,7 @@ class App {
     this.touch.attach();
 
     this.sound = new SoundOut(
-      (name) => SOUND_FILES[name] ?? null,
+      soundFiles,
       SOUND,
       this.current.volume,
       (name) => MADE_SOUNDS[name] ?? null,

@@ -1,13 +1,21 @@
 import Phaser from 'phaser';
 import { app } from '../app';
 import { CaptionLine, type Caption } from '../core/audio/captions';
-import { ownLoops, RELIEF, stageCue, strikeCue, type Cue, type OwnDoing } from '../core/audio/cues';
+import {
+  engineLevel,
+  ownLoops,
+  RELIEF,
+  stageCue,
+  strikeCue,
+  type Cue,
+  type OwnDoing,
+} from '../core/audio/cues';
 import { SoundMix, type MixInput, type MixLevels } from '../core/audio/mix';
 import { LOOP_NAMES, type EffectName } from '../core/audio/sounds';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
 import type { FoodKind, PlaceId } from '../core/world/kinds';
-import { AREA_SOUND } from '../data/sounds';
+import { AREA_SOUND, LAYER_TUNE } from '../data/sounds';
 import { SOUND } from '../data/tuning';
 import { t } from '../i18n';
 
@@ -38,6 +46,8 @@ export interface AudioSnapshot {
   started: boolean;
   music: string | null;
   ambience: string | null;
+  /** The recording the narrator is saying, or null. */
+  voice: string | null;
   mix: MixLevels;
   /** The caption on screen, by its key, or null. None shows with captions off. */
   caption: string | null;
@@ -64,13 +74,16 @@ export class AudioDirector {
   private bellLeft = -1;
   private paused = false;
   private heartbeats = 0;
+  /** The engine's level now, and the one it is going to. */
+  private engine = { now: 0, to: 0 };
 
   constructor(
     scene: Phaser.Scene,
     private readonly options: AudioDirectorOptions,
   ) {
     const sound = AREA_SOUND[options.area];
-    app.sound.setArea(sound.music, sound.ambience);
+    const tune = sound.music ? LAYER_TUNE[sound.music] : undefined;
+    app.sound.setArea(sound.music, sound.ambience, tune);
     const bus = options.bus;
     const on = <K extends keyof GameEvents>(type: K, handler: (event: GameEvents[K]) => void) =>
       this.stops.push(bus.on(type, handler));
@@ -95,16 +108,25 @@ export class AudioDirector {
     on('condition:changed', ({ who, condition, on: now }) => {
       if (who === PLAYER && condition === 'startled' && now) this.play('startle');
     });
-    on('threat:stage', ({ kind, stage }) => this.cue(stageCue(kind, stage)));
+    on('threat:stage', ({ kind, stage }) => {
+      this.cue(stageCue(kind, stage));
+      this.engine.to = engineLevel(kind, stage, SOUND.engine) ?? this.engine.to;
+    });
     on('threat:strike', ({ kind }) => this.cue(strikeCue(kind)));
     on('threat:escaped', () => this.cue(RELIEF));
 
-    const onPause = () => this.hush();
-    scene.events.on(Phaser.Scenes.Events.PAUSE, onPause);
-    scene.events.on(Phaser.Scenes.Events.SLEEP, onPause);
+    // The narrator stops with the scene, and goes on with it from the same word.
+    const onPause = () => {
+      this.hush();
+      app.sound.voice.hold();
+    };
+    const onResume = () => app.sound.voice.goOn();
+    const { PAUSE, SLEEP, RESUME, WAKE } = Phaser.Scenes.Events;
+    for (const event of [PAUSE, SLEEP]) scene.events.on(event, onPause);
+    for (const event of [RESUME, WAKE]) scene.events.on(event, onResume);
     this.stops.push(() => {
-      scene.events.off(Phaser.Scenes.Events.PAUSE, onPause);
-      scene.events.off(Phaser.Scenes.Events.SLEEP, onPause);
+      for (const event of [PAUSE, SLEEP]) scene.events.off(event, onPause);
+      for (const event of [RESUME, WAKE]) scene.events.off(event, onResume);
     });
   }
 
@@ -117,6 +139,7 @@ export class AudioDirector {
     );
     const loops = ownLoops(state, this.options.walkSpeed);
     for (const name of LOOP_NAMES) app.sound.setLoop(name, loops[name]);
+    this.stepEngine(dt);
     if (this.bellLeft >= 0) {
       this.bellLeft -= dt;
       if (this.bellLeft < 0) this.play('bell');
@@ -142,19 +165,23 @@ export class AudioDirector {
 
   /**
    * The long call in the deep, found by staying there, once and never
-   * explained (doc 11, `thing.longSound`; T123). Until its sound file is
-   * found, the caption is all there is of it.
+   * explained (doc 11, `thing.longSound`; T123).
    */
   longSound(): void {
-    this.caption({ key: 'caption.longSound', params: {} }, null);
+    this.caption({ key: 'caption.longSound', params: {} }, this.play('longSound'));
   }
 
   /**
-   * An engine far off, by day (doc 18, `farEngine`; T135). Until its sound file
-   * is found, the caption is all there is of it.
+   * An engine far off, by day, comes or has gone (doc 18, `farEngine`; T135).
    */
-  farEngine(): void {
-    this.caption({ key: 'caption.engineFar', params: {} }, null);
+  farEngine(on: boolean): void {
+    this.engine.to = on ? SOUND.engine.far : 0;
+    if (on) this.caption({ key: 'caption.engineFar', params: {} }, null);
+  }
+
+  /** Rain on the surface, 0 to 1 (doc 05, "Ambience"; T149). */
+  rain(level: number): void {
+    app.sound.setBed('amb.rain', level);
   }
 
   /** Out of thin water: a warm note (doc 18, `thinWater`; T126). */
@@ -181,7 +208,7 @@ export class AudioDirector {
   /** The white at the end of the other life: nothing is heard (doc 18, level 4). */
   silence(): void {
     this.hush();
-    this.rush(0);
+    this.stopBeds();
     app.sound.setArea(null, null);
   }
 
@@ -202,7 +229,7 @@ export class AudioDirector {
 
   destroy(): void {
     this.hush();
-    this.rush(0);
+    this.stopBeds();
     for (const stop of this.stops) stop();
     this.stops.length = 0;
     this.captions.clear();
@@ -213,6 +240,22 @@ export class AudioDirector {
     if (this.paused) return;
     this.paused = true;
     for (const name of LOOP_NAMES) app.sound.setLoop(name, 0);
+  }
+
+  /** What lies over a place's own bed goes with the place. */
+  private stopBeds(): void {
+    this.engine = { now: 0, to: 0 };
+    this.rush(0);
+    this.rain(0);
+    app.sound.setBed('amb.engine', 0);
+  }
+
+  private stepEngine(dt: number): void {
+    const { engine } = this;
+    if (engine.now === engine.to) return;
+    const most = dt / SOUND.engine.ease;
+    engine.now += Math.max(-most, Math.min(most, engine.to - engine.now));
+    app.sound.setBed('amb.engine', engine.now);
   }
 
   private cue(cue: Cue | null): void {

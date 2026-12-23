@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
+import { voiceFor } from '../../src/core/audio/voice';
 
 /** Step 10: the sound follows the shrimp, and sounds that carry meaning are captioned (doc 05). */
 
@@ -91,7 +93,7 @@ test.describe('the sound', () => {
     expect(errors).toEqual([]);
   });
 
-  test('going under cover and a tail flip ask for their sounds, with no file and no error', async ({
+  test('going under cover and a tail flip ask for their sounds, over the mangrove, with no error', async ({
     page,
   }) => {
     const errors = watchErrors(page);
@@ -104,7 +106,8 @@ test.describe('the sound', () => {
     await page.waitForFunction(() => window.__lvdc?.audio()?.heard.includes('tailFlip'));
     // A key was pressed, so the browser lets sound play.
     expect((await audio(page)).started).toBe(true);
-    expect((await audio(page)).music).toBeNull();
+    await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.mangrove');
+    await page.waitForFunction(() => window.__lvdc?.audio()?.music === 'music.mangrove');
     expect(errors).toEqual([]);
   });
 
@@ -117,5 +120,38 @@ test.describe('the sound', () => {
     });
     await page.waitForTimeout(500);
     expect(await captions()).toEqual([]);
+  });
+
+  test('the narrator says a line while its text shows, and holds with the pause', async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    await page.addInitScript(() => {
+      localStorage.setItem('lvdc.settings.v1', JSON.stringify({ v: 1, lang: 'fr' }));
+    });
+    await page.goto('./');
+    await page.waitForFunction(() => window.__lvdc?.scenes().includes('Title'));
+    await page.keyboard.press('Enter');
+
+    // A new life begins with the tide's line. Changed and not yet recorded again, it is only shown.
+    const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+    const text = read('src/locales/fr.json')['narr.c0.start'];
+    if (!voiceFor(read('src/data/voice.json'), 'fr', 'narr.c0.start', text)) {
+      await page.waitForFunction(() => window.__lvdc?.drift()?.narration === 'narr.c0.start');
+      await page.waitForTimeout(1_500);
+      expect((await audio(page)).voice).toBeNull();
+      return;
+    }
+    await page.waitForFunction(() => window.__lvdc?.audio()?.voice?.includes('narr.c0.start'));
+    expect(await page.evaluate(() => window.__lvdc?.drift()?.narration)).toBe('narr.c0.start');
+
+    // Paused in the middle of it, she waits, and says the rest after.
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => window.__lvdc?.scenes().includes('Pause'));
+    await page.waitForTimeout(6_000);
+    expect((await audio(page)).voice).toContain('narr.c0.start');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !window.__lvdc?.audio()?.voice?.includes('narr.c0.start'));
+    expect(errors).toEqual([]);
   });
 });

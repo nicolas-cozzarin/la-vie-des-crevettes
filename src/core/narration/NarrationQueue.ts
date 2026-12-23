@@ -56,6 +56,8 @@ export class NarrationQueue {
     private readonly letters: (key: string) => number,
     /** Lines already shown in this life. */
     readonly shown: Set<string> = new Set(),
+    /** Seconds from a line's start to when its voice lets it go; 0 for a line that is only shown. */
+    private readonly spoken: (key: string) => number = () => 0,
   ) {}
 
   /** A line's moment has come. Returns whether it will show. */
@@ -112,10 +114,14 @@ export class NarrationQueue {
     return this.showing !== null || this.waiting.length > 0;
   }
 
-  /** Seconds a line stays, from the start of its fade in to the end of its fade out. */
+  /**
+   * Seconds a line stays, from the start of its fade in to the end of its fade
+   * out: time to read it, or until its voice has ended when that is longer.
+   */
   lengthOf(key: string): number {
     const t = this.tuning;
-    return t.fadeIn + t.hold + t.perLetter * this.letters(key) + t.fadeOut;
+    const read = t.fadeIn + t.hold + t.perLetter * this.letters(key);
+    return Math.max(read, this.spoken(key)) + t.fadeOut;
   }
 
   private next(): void {

@@ -680,6 +680,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
       this.narrator = narrator;
+      narrator.prepare(place);
       this.teller = new StoryTeller(this.bus, narrator, life, place, this.favourite);
       this.bus.on('step:done', ({ id }) => {
         if (id === 's1.bird') this.threats.director.ambientLeft = 1;
@@ -1123,6 +1124,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       mode: this.motion.mode,
       speed: Math.hypot(this.motion.vx, this.motion.vy),
       activity: this.activity.name,
+      depth: this.activity.burrowDepth,
     });
     this.follow(frame);
     this.hud?.track(frame, own.x !== 0 || own.y !== 0, darted && !locked);
@@ -1660,8 +1662,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (event === 'start') {
       this.keeper.count('farEngine');
       this.feelings.stimulus('engine', FAR_ENGINE.unease);
-      this.audio.farEngine();
+      this.audio.farEngine(true);
     }
+    if (event === 'end') this.audio.farEngine(false);
     this.shoal.hushed = this.farEngine?.on === true;
   }
 
@@ -1744,12 +1747,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.light.setShade(shade * CLOUDS.dims);
   }
 
-  /** Showers by day, and the brown water after them (T149, T150). Only seen. */
+  /** Showers by day, and the brown water after them (T149, T150). Seen and heard; nothing in play depends on them. */
   private stepRain(frame: number): void {
     if (!this.rain || !this.area.rain) return;
     const day = this.day;
     this.rain.update(frame, this.cameras.main.worldView, !day || day.phase === 'day');
     this.light.setRain(this.rain.showers.intensity);
+    this.audio.rain(this.rain.showers.intensity);
     this.light.setStain(this.rain.showers.stain, this.area.rain.stain);
   }
 

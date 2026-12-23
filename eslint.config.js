@@ -12,7 +12,7 @@ export default tseslint.config(
     },
   },
   {
-    files: ['*.config.ts', '*.config.js', 'tests/**/*.ts'],
+    files: ['*.config.ts', '*.config.js', 'tests/**/*.ts', 'tools/**/*.mjs'],
     languageOptions: {
       globals: { ...globals.node },
     },

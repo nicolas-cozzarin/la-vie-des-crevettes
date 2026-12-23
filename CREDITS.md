@@ -14,15 +14,64 @@ Every file under `public/assets/` that was not made for this game has a row here
 
 ### Music
 
+By people, never generated. The pieces are by Scott Buckley, released under CC BY 4.0 (creativecommons.org/licenses/by/4.0), www.scottbuckley.com.au. Each was cut to a part that loops, as the last column says; nothing else in them was changed. The two layers are recordings in the public domain. Checked on each page on 2026-12-23. `npm run sound -- credits` prints these rows.
+
 | File | Title | Author | Source | Licence | Changes |
 |------|-------|--------|--------|---------|---------|
-| | | | | | |
+| music-drift.ogg, music-drift.m4a | Meanwhile | Scott Buckley | www.scottbuckley.com.au/library/meanwhile | CC BY 4.0 | Cut, looped |
+| music-mangrove.ogg, music-mangrove.m4a | Solace | Scott Buckley | www.scottbuckley.com.au/library/solace | CC BY 4.0 | Cut, looped |
+| music-lagoon.ogg, music-lagoon.m4a | Petrichor | Scott Buckley | www.scottbuckley.com.au/library/petrichor | CC BY 4.0 | Cut, looped |
+| music-channel.ogg, music-channel.m4a | Permafrost | Scott Buckley | www.scottbuckley.com.au/library/permafrost | CC BY 4.0 | Cut, looped |
+| music-sea.ogg, music-sea.m4a | Aurora | Scott Buckley | www.scottbuckley.com.au/library/aurora | CC BY 4.0 | Cut, looped |
+| music-uneasy.ogg, music-uneasy.m4a | Computations in a Snowstorm (No Cello) | Scott Buckley | www.scottbuckley.com.au/library/computations | CC BY 4.0 | Cut, looped |
+| layer-chime.ogg, layer-chime.m4a | Wind Chimes 02.wav | Adelantemos | freesound.org/s/222893 | CC0 1.0 | Cut, filtered, looped |
+| layer-shimmer.ogg, layer-shimmer.m4a | Glass Harp.wav | BeeProductive | freesound.org/s/382286 | CC0 1.0 | Cut, filtered, looped |
 
 ### Ambience and sound effects
 
+All recorded by people and given to the public domain (CC0). Each file is made from its recordings by `tools/sound/`, which says how (`npm run sound -- credits` prints these rows). Checked on each recording's page on 2026-12-22.
+
 | File | Title | Author | Source | Licence | Changes |
 |------|-------|--------|--------|---------|---------|
-| | | | | | |
+| drift-bed.ogg, drift-bed.m4a | Underwater Ambience; OCEAN_FAR.aif | Kinoton; muse88 | freesound.org/s/393819; freesound.org/s/490339 | CC0 1.0 | Mixed, cut, filtered, looped |
+| mangrove-bed.ogg, mangrove-bed.m4a | Aquatic sound of the mangrove from the boat close to Punta Allen in the Sian Ka'an Biosphere Reserve; Mangrove Ambience at the Old Port - Cayenne, French Guiana; Water dripping after the rain | felix.blume; felix.blume; xkeril | freesound.org/s/328307; freesound.org/s/868855; freesound.org/s/628404 | CC0 1.0 | Mixed, cut, filtered, looped |
+| lagoon-bed.ogg, lagoon-bed.m4a | Underwater crackling sounds_Hydrophone.wav; Sea light surf_distant.wav | KaleidacousticsAudio; denkmal | freesound.org/s/630436; freesound.org/s/539808 | CC0 1.0 | Mixed, cut, filtered, looped |
+| channel-bed.ogg, channel-bed.m4a | Hydrophone under North Saskatchewan River, Edmonton; Underwater crackling sounds_Hydrophone.wav | darren154; KaleidacousticsAudio | freesound.org/s/148319; freesound.org/s/630436 | CC0 1.0 | Mixed, cut, filtered, looped |
+| sea-bed.ogg, sea-bed.m4a | Underwater Ambience; OCEAN_FAR.aif | Kinoton; muse88 | freesound.org/s/393819; freesound.org/s/490339 | CC0 1.0 | Mixed, cut, filtered, looped |
+| rain.ogg, rain.m4a | R30-25-Strange Rain into Water.wav; Underwater Beneath Waterfall or Rain (Loopable).wav | craigsmith; Osiruswaltz | freesound.org/s/486271; freesound.org/s/530167 | CC0 1.0 | Mixed, cut, filtered, looped |
+| engine.ogg, engine.m4a | Fishing trawler engine.wav | itinerantmonk108 | freesound.org/s/558764 | CC0 1.0 | Cut, filtered, looped |
+| walk.ogg, walk.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered, looped |
+| swim.ogg, swim.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered, looped |
+| graze.ogg, graze.m4a | tadpole munching on hydrophone | acs272 | freesound.org/s/194712 | CC0 1.0 | Cut, filtered, looped |
+| sense.ogg, sense.m4a | Glass Aquaphone Drone 2; Wine Glass Sustained Note F#6 | be-steele; spectral9 | freesound.org/s/322990; freesound.org/s/256251 | CC0 1.0 | Mixed, cut, filtered, looped |
+| burrow.ogg, burrow.m4a | sandfall5.wav | Wagna | freesound.org/s/326304 | CC0 1.0 | Cut, filtered, looped |
+| tail-1.ogg, tail-1.m4a | Underwater Motion; Twig being snapped (multiple takes) | NapierFreesound; ZoshP | freesound.org/s/760849; freesound.org/s/552006 | CC0 1.0 | Mixed, cut, filtered |
+| tail-2.ogg, tail-2.m4a | Underwater Motion; Twig being snapped (multiple takes) | NapierFreesound; ZoshP | freesound.org/s/760849; freesound.org/s/552006 | CC0 1.0 | Mixed, cut, filtered |
+| warm-note.ogg, warm-note.m4a | Kalimba (C-note) | foochie_foochie | freesound.org/s/331047 | CC0 1.0 | Cut, filtered |
+| greeting.ogg, greeting.m4a | soft knocks on door | DrFahrts | freesound.org/s/635282 | CC0 1.0 | Cut, filtered |
+| rustle-1.ogg, rustle-1.m4a | HAND-LEAF-CRUNCH.WAV | Emerare | freesound.org/s/447731 | CC0 1.0 | Cut, filtered |
+| rustle-2.ogg, rustle-2.m4a | HAND-LEAF-CRUNCH.WAV | Emerare | freesound.org/s/447731 | CC0 1.0 | Cut, filtered |
+| rustle-3.ogg, rustle-3.m4a | HAND-LEAF-CRUNCH.WAV | Emerare | freesound.org/s/447731 | CC0 1.0 | Cut, filtered |
+| molt-crack.ogg, molt-crack.m4a | crack nut.wav | gusgus26 | freesound.org/s/121193 | CC0 1.0 | Cut, filtered |
+| molt-release.ogg, molt-release.m4a | Sea light surf_distant.wav | denkmal | freesound.org/s/539808 | CC0 1.0 | Cut, filtered |
+| bell.ogg, bell.m4a | Singing bowl, low and quiet | eliasheuninck | freesound.org/s/170672 | CC0 1.0 | Cut, filtered |
+| threat-cue.ogg, threat-cue.m4a | Singing Bowl - Soft Stick Meditative Hit | Rimych | freesound.org/s/616335 | CC0 1.0 | Cut, filtered |
+| splash.ogg, splash.m4a | Water Impact | Kastenfrosch | freesound.org/s/521950 | CC0 1.0 | Cut, filtered |
+| rush.ogg, rush.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
+| relief.ogg, relief.m4a | G4 soft - kalimba | hollandm | freesound.org/s/691805 | CC0 1.0 | Cut, filtered |
+| startle.ogg, startle.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
+| step.ogg, step.m4a | Water Impact | Kastenfrosch | freesound.org/s/521950 | CC0 1.0 | Cut, filtered |
+| long-sound.ogg, long-sound.m4a | whale | cera.stes | freesound.org/s/695925 | CC0 1.0 | Cut, filtered |
+| menu-tap.ogg, menu-tap.m4a | Tiny_Soft_Lay_Down_Wood_Table_12.wav | Joao_Janz | freesound.org/s/551921 | CC0 1.0 | Cut, filtered |
+| menu-page.ogg, menu-page.m4a | Page Turn Free | AardsReal | freesound.org/s/842183 | CC0 1.0 | Cut, filtered |
+
+### The narrator's voice
+
+Generated, not recorded (D47), and the About page says so. The voice was made from a written description, not from anyone's voice. The model's licence asks for nothing on what it makes; its authors ask that it be labelled.
+
+| File | Title | Author | Source | Licence | Changes |
+|------|-------|--------|--------|---------|---------|
+| audio/voice/en/, audio/voice/fr/ | The narrator's lines | Generated with VoxCPM2, by OpenBMB | github.com/OpenBMB/VoxCPM | Apache 2.0, the model's | Trimmed, all at one loudness |
 
 ### Images and textures
 

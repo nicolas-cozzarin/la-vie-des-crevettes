@@ -12,6 +12,21 @@ Quiet, warm and slow. Ambient pads, soft piano or guitar, light lo-fi texture. U
 - Loops of 2 to 4 minutes that restart without a seam.
 - One calm track per area, plus one low, sparse "uneasy" track shared by all areas.
 
+The pieces are by one composer, Scott Buckley, so that the game sounds like one work (T175). Each is the quiet part of a longer piece, cut where it sounds most like itself again.
+
+| Where | Piece |
+|-------|-------|
+| Drift | Meanwhile: piano and synth, "a liquid, dreamy world to float in" |
+| Mangrove | Solace: strings, synth, piano and glass marimba |
+| Lagoon | Petrichor: synth pads and soft piano |
+| Channel, and on into the shadow | Permafrost: strings and synth that ebb |
+| Open sea | Aurora: slow synths and strings |
+| Afraid, anywhere | Computations in a Snowstorm, without its cello |
+| Social | Wind chimes, recorded in the wind |
+| Curious | A glass harp |
+
+The last two are in one key and move with the area's track, so that they always agree with it (`LAYER_TUNE` in `src/data/sounds.ts`). To try another piece: change its line in `tools/sound/recipes.mjs`, run `npm run sound -- <file>`, and set its key in `LAYER_TUNE`.
+
 ### Music that follows the shrimp
 
 Open-licence tracks usually come as one finished file, not as separate instrument layers. So the music reacts by mixing, not by rearranging:
@@ -39,14 +54,16 @@ One bed per area, looping, always on under the music.
 | Mangrove | Close water, muffled birds and insects from above the surface, drips |
 | Lagoon | Light surf far off, and the crackle of snapping shrimp, which is the real sound of warm shallow seas |
 | Channel | Moving water, a low rush |
-| The shadow | The channel, plus a diesel throb that grows and fades |
+| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it |
 | Open sea | Wide, very low, almost silent |
 | The tank (the other life) | A pump's steady hum, the hiss of air, bubbles breaking. Made by code (T158) |
 | The bag | Water heard through plastic, sloshing as the bag sways. Made by code (T158) |
 | The pond | The paddle wheels' churn heard through the water, beating as their paddles hit it, and a pump's hum under it. Made by code (T158) |
 | The pond, draining | The rush of water through the gate and its deep roar, laid over the pond's bed and growing with the pull. Made by code (T158) |
 
-Rain on the surface and a far-off storm are occasional layers.
+Rain on the surface lies over a place's bed as hard as it falls. So does an engine far off, once a life, in the lagoon. A far-off storm is not built.
+
+Every wild sound is cut from recordings by people, in the public domain. `npm run sound` makes the files from `tools/sound/recipes.mjs`, which says for each file which recording, from which second, through which filters and how loud. Change a line there and run it again.
 
 The other life has no music, not even the uneasy track (doc 18, level 4). Its beds are made by code in `src/core/audio/farmBeds.ts`, as the heartbeat is, so they need no file and no credit; a file can take a bed's place later. At the white that ends it nothing is heard. The title is quiet.
 
@@ -64,24 +81,27 @@ All small and soft.
 | Sense, hold | A soft, glassy wash while held |
 | Greeting | Two light taps |
 | Hiding under cover | A rustle |
-| Burrowing | Sand hiss |
+| Burrowing | Sand hiss, while digging in or out |
 | Molting | A soft crack, then a long breath-like release |
 | Discovery, challenge done | A single low bell |
 | Achievement | Two low bells |
 | Threat cue | A low swell. Not a sting |
+| Bird stepping in | One soft, heavy step in the water |
 | Bird strike | A splash, muffled |
 | Fish charge | A fast rush passing |
 | Cornered | Sound drops out, then returns slowly |
 | Relief | A falling, settling tone |
+| The long call in the deep | One low call, far away, never explained (doc 11, `thing.longSound`) |
 | Heartbeat | Two soft low thumps on each beat, heard only while the heart beats fast: wary, afraid, or racing after a fright. Made by code, not a file (doc 18, `pulse`; T128) |
 | Menus | Paper, soft taps |
 
 ## Levels
 
 - Music sits about 6 dB under the effects. Ambience sits under the music.
-- No sound reaches full scale. Peaks stay below -6 dBFS.
+- No sound reaches full scale. Peaks stay below -6 dBFS: a limiter at the end holds them there, whatever the sliders say.
+- As played with the sliders where they start: a calm place at about -30 LUFS, a fright at about -20, the voice at about -22 (T176).
 - The threat cue is felt more than heard. There are no jump scares.
-- Four volume sliders: master, music, ambience, effects.
+- Five volume sliders: master, music, ambience, effects, voice.
 - Sound pauses when the browser tab is hidden.
 
 ## Captions
@@ -118,16 +138,26 @@ Search words that help: ambient, underwater, lofi, calm, drone, pad, kalimba, fe
 
 ## Voice (D47)
 
-Decided by the author on 2026-11-16: the narration is spoken as well as shown, in English and in French, and must never sound robotic. The author records both languages, later. No AI voice. "As simple as possible without being glitchy."
+Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is spoken as well as shown, in English and in French, by a deep, calm woman's voice, as human as possible, made with a free voice tool. "As simple as possible without being glitchy."
 
-- The author's recordings are original work, credited in `CREDITS.md` like any other file.
-- One voice per language for all narration. Low, close, unhurried, as if from inside. Never acted.
-- The text still shows. The line holds until the voice ends, plus 1 s (doc 12).
-- Settings gain a "Voice" volume beside music and effects. At zero, the text shows alone.
-- One file per line, named by its key: `public/assets/audio/voice/en/narr.c1.arrive.ogg`. A missing file leaves the text alone, so a line can be written before it is spoken.
-- 76 lines in each language, about 3 s each: about 1.5 MB per language. The budget below grows to match.
-- A list made from doc 13 shows which lines have a recording and which do not, so a changed line is easy to record again.
-- Never two voices at once. A new line waits for the one being spoken.
+- One voice for all narration, the same in both languages. Low, close, unhurried, as if from inside. Never acted.
+- The text shows while she speaks. It holds until the voice ends, plus 1 s (doc 12).
+- The "Voice" volume is in the settings beside music and effects. At zero, the text shows alone, for its usual time.
+- The music and the ambience stand back while she speaks. Fear and hiding muffle the shrimp's world, not her.
+- Never two voices at once. A new line waits for the one being spoken. She stops with the pause menu and goes on from the same word.
+- The voice is generated with VoxCPM2 from a description, not from anyone's voice (T177). `tools/voice/speak.py` says new lines as the same woman, by the reference kept in `tools/voice/reference/`. The About page says that the voice is generated.
+- A recording made by a person can take the place of any line, in the same way.
+
+**When a line changes.** Each recording keeps a mark of the exact words it says (`src/data/voice.json`). Change the words in the locale files and the recording is no longer played: the line shows as text alone until it is recorded again. Nothing else has to be done, and nothing breaks. A new line needs nothing either.
+
+```
+npm run voice                      what is recorded, changed or missing, in both languages
+npm run voice -- list fr           what is left to record in French, with numbers in words
+npm run voice -- add fr <folder>   take in a folder of recordings, one file per line
+npm run voice -- prune             drop the recordings of lines that are gone
+```
+
+`tools/voice/README.md` says how to record. Lines whose words are not settled wait in `tools/voice/waiting.json`. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. 112 recordings in each language, about 4 MB per language. A chapter's lines load when it begins, and only in the language played.
 
 ## Credits process
 
@@ -136,9 +166,12 @@ A sound file is not added to the game until it has a row in `CREDITS.md` with: f
 ## Files
 
 - Two encodings of each file so every browser can play it: OGG and M4A.
-- Effects: mono. Music and ambience: stereo, about 112 kbps.
-- Budget: 12 MB of audio in total, 3 MB for the first release.
-- Each area's music and ambience load when the area loads, not at start-up.
+- Effects and the two music layers: mono. Ambience: stereo, about 112 kbps. Music: stereo, about 90 kbps.
+- Budget: 12 MB of audio in total in one encoding, 3 MB for the first release. It is nearly spent: 11.7 MB on 2026-12-23, of which 7.9 MB is music. A place loads about 2 MB.
+- Each area's music and ambience load when the area loads, not at start-up, and are let go of when it is left. The small sounds load as soon as sound may play, so that the first of each is heard.
+- A small sound heard often has two or three files, and strays a little in speed and level each time.
+- A name with nothing to play yet is on the `SILENT` list in `src/data/sounds.ts`, with what it waits for. A test fails on a name that is silent and not listed.
+- The voice is MP3 alone, which every browser plays. It is counted apart from the budget: about 4 MB per language, of which a player loads one.
 
 ## Sounds for the first release
 

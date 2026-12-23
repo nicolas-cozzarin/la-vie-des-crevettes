@@ -22,7 +22,7 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 |------|------|-----------|
 | The farm life made clear | What the author chooses among the three ways of doc 09, open 31. The lines go to the author first | Someone new can say what they were trying to do in each place, and one thing they learned |
 | The pieces dropped from the plan | A note under each discovery. The carnet's key, said once. The cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (doc 18). The texts go to the author first | Each shows in play, in both languages |
-| Sound, music and the voice | Being planned on its own. Doc 05 and D47 | |
+| Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (T177, the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
 **Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 

@@ -1,12 +1,17 @@
 import type { MixLevels } from '../core/audio/mix';
 import {
   busOf,
+  AMBIENCE_NAMES,
+  EFFECT_NAMES,
+  LOOP_NAMES,
+  MUSIC_NAMES,
   type AmbienceName,
   type EffectName,
   type LoopName,
   type MusicName,
   type SoundName,
 } from '../core/audio/sounds';
+import { VoiceOut, type VoiceTuning } from './VoiceOut';
 
 /**
  * The browser's sound, through Web Audio. It plays what the game asks for by
@@ -21,16 +26,20 @@ export interface Volumes {
   music: number;
   ambience: number;
   effects: number;
+  voice: number;
 }
 
 export interface SoundOutTuning {
-  bus: { music: number; ambience: number; effects: number; ceiling: number };
+  bus: { music: number; ambience: number; effects: number; voice: number; ceiling: number };
   crossfade: number;
   loopEase: number;
+  /** How far a repeated effect strays each time, so that it is never twice the same: shares of its speed and level. */
+  vary: Partial<Record<EffectName, { pitch: number; level: number }>>;
+  voice: VoiceTuning;
 }
 
-/** Where a name's file is, without its ending, or null when it has none. */
-export type FileOf = (name: SoundName) => string | null;
+/** Where a name's files are, without their ending. An effect with several plays a different one each time. */
+export type FilesOf = (name: SoundName) => readonly string[];
 
 /** A sound made by code: its samples at a sample rate, or null when it is a file. */
 export type MadeOf = (name: SoundName) => ((sampleRate: number) => Float32Array) | null;
@@ -56,6 +65,10 @@ interface Graph {
   effects: GainNode;
   own: GainNode;
   ownFilter: BiquadFilterNode;
+  /** The narrator: past the muffling and the silence of being cornered, which are the shrimp's. */
+  voice: GainNode;
+  /** The music and the ambience, which stand back while she speaks. */
+  duck: GainNode;
 }
 
 const OWN_EFFECTS: ReadonlySet<EffectName> = new Set([
@@ -68,13 +81,21 @@ const OWN_EFFECTS: ReadonlySet<EffectName> = new Set([
   'heartbeat',
 ]);
 
+/** The soft second sounds of the social and the curious mood. */
+const LAYERS = ['layer.chime', 'layer.shimmer'] as const;
+
+/** What a place brings with it, and lets go of. */
+const AREA_NAMES: readonly SoundName[] = [...MUSIC_NAMES, ...AMBIENCE_NAMES];
+
 /** Short enough that a level set on every frame follows without clicks. */
 const SMOOTH = 0.03;
 
 export class SoundOut {
   private context: AudioContext | null = null;
   private graph: Graph | null = null;
-  private readonly buffers = new Map<SoundName, AudioBuffer | 'loading' | 'none'>();
+  /** By file, or by name for a sound made by code. */
+  private readonly buffers = new Map<string, AudioBuffer | 'loading' | 'none'>();
+  private readonly lastTake = new Map<EffectName, number>();
   private readonly ending: 'ogg' | 'm4a';
   private volumes: Volumes;
   private mix: MixLevels | null = null;
@@ -86,18 +107,22 @@ export class SoundOut {
   private ambience: { name: AmbienceName; playing: Playing } | null = null;
   /** The uneasy track, the layers and the shrimp's own lasting sounds: always running, at their level. */
   private readonly held = new Map<SoundName, Playing>();
+  private layerTune = 0;
   private readonly loopLevels = new Map<LoopName, number>();
   /** Beds laid over the area's, at their level: the rush at the gate (T158). */
   private readonly bedLevels = new Map<AmbienceName, number>();
   private hidden = false;
+  /** The narrator's recordings. */
+  readonly voice: VoiceOut;
 
   constructor(
-    private readonly fileOf: FileOf,
+    private readonly filesOf: FilesOf,
     private readonly tuning: SoundOutTuning,
     volumes: Volumes,
     private readonly madeOf: MadeOf = () => null,
   ) {
     this.volumes = { ...volumes };
+    this.voice = new VoiceOut(tuning.voice);
     const probe = typeof Audio === 'function' ? new Audio() : null;
     this.ending = probe?.canPlayType('audio/ogg; codecs="vorbis"') ? 'ogg' : 'm4a';
   }
@@ -114,14 +139,30 @@ export class SoundOut {
     return this.context !== null && this.context.state === 'running';
   }
 
+  /** Whether a voice would be heard: sound plays and neither slider is at zero. */
+  get speaks(): boolean {
+    return this.started && this.volumes.master > 0 && this.volumes.voice > 0;
+  }
+
   setVolumes(volumes: Volumes): void {
     this.volumes = { ...volumes };
     this.applyVolumes();
   }
 
-  /** The area's calm track and its bed. They cross over when the area changes. */
-  setArea(music: MusicName | null, ambience: AmbienceName | null): void {
+  /**
+   * The area's calm track and its bed. They cross over when the area changes.
+   * `layerTune` moves the two layers, in semitones, into the track's key.
+   */
+  setArea(music: MusicName | null, ambience: AmbienceName | null, layerTune = 0): void {
     this.wanted = { music, ambience };
+    if (this.layerTune !== layerTune) {
+      this.layerTune = layerTune;
+      // They come back in the new key, as soon as the mood asks for them.
+      for (const layer of LAYERS) {
+        this.letGo(this.held.get(layer) ?? null);
+        this.held.delete(layer);
+      }
+    }
     this.followArea();
   }
 
@@ -176,23 +217,39 @@ export class SoundOut {
 
   /** Play a sound once. Returns its length in seconds, or null when it has no file yet. */
   play(name: EffectName): number | null {
-    const buffer = this.buffer(name);
+    const buffer = this.buffer(name, this.nextTake(name));
     const context = this.context;
     const graph = this.graph;
     if (!buffer || !context || !graph || this.hidden) return null;
     const source = context.createBufferSource();
     source.buffer = buffer;
-    source.connect(OWN_EFFECTS.has(name) ? graph.own : graph.effects);
+    const into = OWN_EFFECTS.has(name) ? graph.own : graph.effects;
+    const vary = this.tuning.vary[name];
+    if (vary) {
+      const stray = (share: number) => 1 + (Math.random() * 2 - 1) * share;
+      source.playbackRate.value = stray(vary.pitch);
+      const gain = context.createGain();
+      gain.gain.value = stray(vary.level);
+      source.connect(gain).connect(into);
+    } else {
+      source.connect(into);
+    }
     source.start();
-    return buffer.duration;
+    return buffer.duration / source.playbackRate.value;
   }
 
   /** What the browser test can ask. */
-  get snapshot(): { started: boolean; music: string | null; ambience: string | null } {
+  get snapshot(): {
+    started: boolean;
+    music: string | null;
+    ambience: string | null;
+    voice: string | null;
+  } {
     return {
       started: this.started,
       music: this.music?.name ?? null,
       ambience: this.ambience?.name ?? null,
+      voice: this.voice.saying,
     };
   }
 
@@ -206,12 +263,14 @@ export class SoundOut {
     const context = new Context();
     this.context = context;
     this.graph = this.build(context);
+    this.voice.connect(context, this.graph.voice, this.graph.duck);
     this.applyVolumes();
     if (this.mix) this.setMix(this.mix);
     this.followArea();
     for (const [name, level] of this.loopLevels) this.setLoop(name, level);
     for (const [name, level] of this.bedLevels) this.setBed(name, level);
     window.removeEventListener('pointerdown', this.unlock, true);
+    this.prepare();
   };
 
   private readonly onVisibility = (): void => {
@@ -243,9 +302,14 @@ export class SoundOut {
     const heard = gain();
     heard.connect(master);
 
+    const voice = gain();
+    voice.connect(master);
+    const duck = gain();
+    duck.connect(heard);
+
     const music = gain();
     const musicMuffle = lowpass(open);
-    musicMuffle.connect(music).connect(heard);
+    musicMuffle.connect(music).connect(duck);
     const areaFilter = lowpass(open);
     const area = gain();
     area.connect(areaFilter).connect(musicMuffle);
@@ -257,7 +321,7 @@ export class SoundOut {
     const ambience = gain();
     const ambienceMuffle = lowpass(open);
     const ambienceMix = gain();
-    ambienceMix.connect(ambienceMuffle).connect(ambience).connect(heard);
+    ambienceMix.connect(ambienceMuffle).connect(ambience).connect(duck);
 
     const effects = gain();
     effects.connect(heard);
@@ -281,6 +345,8 @@ export class SoundOut {
       effects,
       own,
       ownFilter,
+      voice,
+      duck,
     };
   }
 
@@ -293,6 +359,7 @@ export class SoundOut {
     this.to(graph.music.gain, v.music * bus.music);
     this.to(graph.ambience.gain, v.ambience * bus.ambience);
     this.to(graph.effects.gain, v.effects * bus.effects);
+    this.to(graph.voice.gain, v.voice * bus.voice);
   }
 
   /** The area's track and bed: start what is wanted, let go of what is not. */
@@ -335,6 +402,9 @@ export class SoundOut {
               ? graph.ambienceMix
               : graph.own;
     const playing = this.start(buffer, into, false);
+    if ((LAYERS as readonly string[]).includes(name)) {
+      playing.source.playbackRate.value = 2 ** (this.layerTune / 12);
+    }
     // The uneasy track and the layers follow their bus gains; own sounds start silent.
     playing.gain.gain.value = busOf(name) === 'music' ? 1 : 0;
     this.held.set(name, playing);
@@ -361,42 +431,85 @@ export class SoundOut {
     const { crossfade } = this.tuning;
     playing.gain.gain.setTargetAtTime(0, context.currentTime, crossfade / 3);
     playing.source.stop(context.currentTime + crossfade * 1.5);
+    window.setTimeout(() => this.release(), crossfade * 2000);
+  }
+
+  /**
+   * Let go of the tracks and beds of places left behind. Decoded, three
+   * minutes of music take about 60 MB; the browser keeps the packed file.
+   */
+  private release(): void {
+    const kept = new Set<SoundName>(this.held.keys());
+    for (const name of [this.wanted.music, this.wanted.ambience]) if (name) kept.add(name);
+    const files = new Set([...kept].flatMap((name) => this.filesOf(name)));
+    for (const name of AREA_NAMES) {
+      for (const file of this.filesOf(name)) {
+        if (!files.has(file) && this.buffers.get(file) instanceof AudioBuffer) {
+          this.buffers.delete(file);
+        }
+      }
+    }
+  }
+
+  /** The small sounds load as soon as sound may play, so that the first of each is heard. */
+  private prepare(): void {
+    const names: SoundName[] = [...EFFECT_NAMES, ...LOOP_NAMES];
+    // One at a time: a sound made by code takes some of a frame.
+    const next = () => {
+      const name = names.shift();
+      if (!name) return;
+      for (let take = 0; take < Math.max(1, this.filesOf(name).length); take++) {
+        this.buffer(name, take);
+      }
+      window.setTimeout(next, 0);
+    };
+    next();
+  }
+
+  /** Which of an effect's files plays now: any but the last one played. */
+  private nextTake(name: EffectName): number {
+    const count = this.filesOf(name).length;
+    if (count < 2) return 0;
+    const last = this.lastTake.get(name) ?? 0;
+    const take = (last + 1 + Math.floor(Math.random() * (count - 1))) % count;
+    this.lastTake.set(name, take);
+    return take;
   }
 
   /** The decoded sound, or null while it loads or when it has no file. Loading starts here. */
-  private buffer(name: SoundName): AudioBuffer | null {
-    const known = this.buffers.get(name);
+  private buffer(name: SoundName, take = 0): AudioBuffer | null {
+    const file = this.filesOf(name)[take];
+    const known = this.buffers.get(file ?? name);
     if (known instanceof AudioBuffer) return known;
     if (known !== undefined) return null;
     const context = this.context;
-    const made = this.madeOf(name);
-    if (made) {
-      if (!context) return null;
-      const samples = made(context.sampleRate);
+    if (!context) return null;
+    if (file === undefined) {
+      const samples = this.madeOf(name)?.(context.sampleRate);
+      if (!samples) {
+        this.buffers.set(name, 'none');
+        return null;
+      }
       const buffer = context.createBuffer(1, samples.length, context.sampleRate);
       buffer.getChannelData(0).set(samples);
       this.buffers.set(name, buffer);
       return buffer;
     }
-    const file = this.fileOf(name);
-    if (!file) {
-      this.buffers.set(name, 'none');
-      return null;
-    }
-    if (!context) return null;
-    this.buffers.set(name, 'loading');
+    this.buffers.set(file, 'loading');
     void fetch(`assets/audio/${file}.${this.ending}`)
       .then((response) => (response.ok ? response.arrayBuffer() : Promise.reject(response.status)))
       .then((data) => context.decodeAudioData(data))
       .then((decoded) => {
-        this.buffers.set(name, decoded);
+        this.buffers.set(file, decoded);
         // A track or a lasting sound asked for while it loaded starts now.
         this.followArea();
         if (this.mix) this.setMix(this.mix);
         for (const [loop, level] of this.loopLevels) this.setLoop(loop, level);
         for (const [bed, level] of this.bedLevels) this.setBed(bed, level);
+        // The place may have been left while its track loaded.
+        this.release();
       })
-      .catch(() => this.buffers.set(name, 'none'));
+      .catch(() => this.buffers.set(file, 'none'));
     return null;
   }
 

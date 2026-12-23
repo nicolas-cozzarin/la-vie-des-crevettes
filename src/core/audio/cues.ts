@@ -40,7 +40,7 @@ export function stageCue(kind: ThreatKind, stage: ThreatStage): Cue | null {
   if (stage === 'cue') {
     return { sound: 'threatCue', caption: kind === 'fish' ? null : 'caption.shadow' };
   }
-  if (stage === 'presence' && kind === 'bird') return { sound: null, caption: 'caption.step' };
+  if (stage === 'presence' && kind === 'bird') return { sound: 'step', caption: 'caption.step' };
   if (stage === 'chase' && kind === 'fish') return { sound: 'rush', caption: 'caption.rush' };
   return null;
 }
@@ -49,6 +49,28 @@ export function stageCue(kind: ThreatKind, stage: ThreatStage): Cue | null {
 export function strikeCue(kind: ThreatKind): Cue {
   if (kind === 'fish') return { sound: 'rush', caption: 'caption.rush' };
   return { sound: 'splash', caption: 'caption.strike' };
+}
+
+/**
+ * How loud the trawler's engine is as the net moves to a stage, as a share of
+ * its loudest: far off, then overhead, then gone. Null for any other threat.
+ */
+export function engineLevel(
+  kind: ThreatKind,
+  stage: ThreatStage,
+  levels: EngineLevels,
+): number | null {
+  if (kind !== 'net') return null;
+  if (stage === 'cue') return levels.cue;
+  return stage === 'idle' || stage === 'release' ? 0 : levels.near;
+}
+
+export interface EngineLevels {
+  /** Once a life in the lagoon, far off (T135). */
+  far: number;
+  /** The net's cue, and the hull overhead. */
+  cue: number;
+  near: number;
 }
 
 /** The threat has gone. */
@@ -60,21 +82,25 @@ export interface OwnDoing {
   /** Pixels per second. */
   speed: number;
   activity: ActivityName;
+  /** How deep in the sand it is, 0 out to 1 dug in. */
+  depth?: number;
 }
 
 /**
  * How loud each of the shrimp's own lasting sounds is, 0 to 1: faint ticks
  * while walking, a soft flutter while swimming, tiny crunches while grazing,
- * a glassy wash while sensing.
+ * a glassy wash while sensing, the hiss of the sand while digging in or out.
  */
 export function ownLoops(doing: OwnDoing, walkSpeed: number): Record<LoopName, number> {
   const pace = walkSpeed > 0 ? Math.min(1, doing.speed / walkSpeed) : 0;
   const grazing = doing.activity === 'grazing';
   const sensing = doing.activity === 'sensing';
+  const depth = doing.depth ?? 0;
   return {
     walk: doing.mode === 'walk' && !grazing ? pace : 0,
     swim: doing.mode === 'swim' || doing.mode === 'glide' ? Math.min(1, pace) : 0,
     graze: grazing ? 1 : 0,
     sense: sensing ? 1 : 0,
+    burrow: depth > 0 && depth < 1 ? 1 : 0,
   };
 }

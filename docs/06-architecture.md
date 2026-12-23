@@ -114,9 +114,9 @@ Settings opens from the title and from Pause, and goes back to where it was open
 | `AreaLoader` | Builds an area from its data file: ground, obstacles, cover, food, spawn points, triggers |
 | `ShrimpRig` | Draws and animates a shrimp from parts. Takes a mood and a movement state |
 | `MoodPresenter` | Applies the player's mood to the screen: darkened edges, colour, view width |
-| `AudioDirector` | Mixes music, ambience and effects from mood and events. The rules are `SoundMix` and the cues in `core/audio`, the captions too. The browser's sound is `SoundOut` in `src/platform/` (T93) |
+| `AudioDirector` | Mixes music, ambience and effects from mood and events. The rules are `SoundMix` and the cues in `core/audio`, the captions too. The browser's sound is `SoundOut` in `src/platform/` (T93), and the narrator's recordings `VoiceOut` beside it (T170) |
 | `ScentField` | Works out and draws scent ribbons while Sense is held |
-| `Narrator` | Shows one line of narration at a time, with a minimum gap |
+| `Narrator` | Shows one line of narration at a time, with a minimum gap, and says it when it has a recording of those words (T170) |
 | `DayNight` | Runs the light cycle from chapter 2 |
 | `Shoal` | Keeps the group loosely together |
 | `Counter` | Sends anonymous counts. See below |

@@ -1,0 +1,30 @@
+{
+  "en": {
+    "250,000": "two hundred and fifty thousand",
+    "2022": "twenty twenty-two",
+    "2020": "twenty twenty",
+    "440": "four hundred and forty",
+    "300": "three hundred",
+    "230": "two hundred and thirty",
+    "62": "sixty-two",
+    "25": "twenty-five",
+    "4": "four",
+    "2": "two",
+    "%": " percent",
+    "Nacre": "Naker",
+    "Écume": "Aykoom"
+  },
+  "fr": {
+    "250 000": "deux cent cinquante mille",
+    "25 000": "vingt-cinq mille",
+    "2022": "deux mille vingt-deux",
+    "2020": "deux mille vingt",
+    "440": "quatre cent quarante",
+    "300": "trois cents",
+    "230": "deux cent trente",
+    "62": "soixante-deux",
+    "4": "quatre",
+    "2": "deux",
+    "%": "pour cent"
+  }
+}

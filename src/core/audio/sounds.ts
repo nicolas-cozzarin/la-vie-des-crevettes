@@ -8,6 +8,10 @@
 export const MUSIC_NAMES = [
   'music.drift',
   'music.mangrove',
+  'music.lagoon',
+  /** The channel, and on into the shadow. */
+  'music.channel',
+  'music.sea',
   'music.uneasy',
   /** Joins while social: a slow chime pattern. */
   'layer.chime',
@@ -20,6 +24,12 @@ export type MusicName = (typeof MUSIC_NAMES)[number];
 export const AMBIENCE_NAMES = [
   'amb.drift',
   'amb.mangrove',
+  'amb.lagoon',
+  'amb.channel',
+  'amb.sea',
+  /** Laid over a place's own bed: rain on the surface, and an engine far off or overhead. */
+  'amb.rain',
+  'amb.engine',
   /** The other life's beds, made by code (T158). `amb.drain` lies over the pond's as it drains. */
   'amb.tank',
   'amb.bag',
@@ -29,7 +39,7 @@ export const AMBIENCE_NAMES = [
 export type AmbienceName = (typeof AMBIENCE_NAMES)[number];
 
 /** The shrimp's own sounds that last as long as what it does. */
-export const LOOP_NAMES = ['walk', 'swim', 'graze', 'sense'] as const;
+export const LOOP_NAMES = ['walk', 'swim', 'graze', 'sense', 'burrow'] as const;
 export type LoopName = (typeof LOOP_NAMES)[number];
 
 /** Sounds played once. */
@@ -46,6 +56,10 @@ export const EFFECT_NAMES = [
   'rush',
   'relief',
   'startle',
+  /** The heron's foot coming down in the water. */
+  'step',
+  /** The long call in the deep (doc 11, `thing.longSound`). */
+  'longSound',
   /** The heart, heard while it beats fast. Made by code, not a file (doc 18, `pulse`; T128). */
   'heartbeat',
   'menuTap',

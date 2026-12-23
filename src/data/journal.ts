@@ -25,7 +25,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   CRIALES2011: 'read',
   SCHAPKER2002: 'read',
   KREIDL1893: 'secondHand',
-  KELLEHER2005: 'read',
+  GILMAN2020: 'read',
   HAMILTON2013: 'read',
   MACIAS2014: 'read',
   GSA2024: 'read',
@@ -246,7 +246,7 @@ const CARD_SPECS: readonly CardSpec[] = [
   {
     id: 'withThem',
     when: { count: { step: 's4.shoal' }, atLeast: 1 },
-    sources: ['KELLEHER2005'],
+    sources: ['GILMAN2020'],
     humans: true,
   },
   {

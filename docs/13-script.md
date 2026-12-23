@@ -519,14 +519,14 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.ebb` | Young pink shrimp rise near the surface when the tide runs out to sea. | Les jeunes crevettes roses montent près de la surface quand la marée descend vers la mer. |
 | `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
 | `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
-| `fact.feel` | Shrimp, crabs and lobsters can feel pain and suffer. British law has said so since 2022. | Crevettes, crabes et homards peuvent ressentir la douleur et souffrir. La loi britannique le reconnaît depuis 2022. |
+| `fact.feel` | Since 2022, British law has recognised shrimp, crabs and lobsters as sentient, able to feel. | Depuis 2022, la loi britannique reconnaît crevettes, crabes et homards comme des êtres sensibles, capables de ressentir. |
 | `fact.thinWater` | Young brown shrimp can tell when water holds too little oxygen, and move away from it. | Les jeunes crevettes brunes sentent quand l'eau manque d'oxygène, et s'en éloignent. |
 | `fact.whereMangrove` | In eight countries, half the mangrove is gone, more than a quarter of it to farm ponds. | Dans huit pays, la moitié de la mangrove a disparu, plus d'un quart pour des bassins d'élevage. |
 | `fact.inPonds` | Right now, about 230 billion shrimp are living in farm ponds. | En ce moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
-| `fact.wildVirus` | Around shrimp farms, one wild animal in five carried a shrimp virus. | Autour des élevages, un animal sauvage sur cinq portait un virus de crevette. |
+| `fact.wildVirus` | Around shrimp farms on Mexico's Pacific coast, one in five wild animals tested carried a shrimp virus. | Autour des élevages de la côte pacifique du Mexique, un animal sauvage testé sur cinq portait un virus de crevette. |
 | `fact.fromSea` | About 25 trillion wild shrimp were caught in 2020 alone. | Rien qu'en 2020, environ 25 000 milliards de crevettes sauvages ont été pêchées. |
-| `fact.withThem` | Of all that shrimp trawls bring up, about 62% is thrown back into the sea. | De tout ce que remontent les chaluts à crevettes, environ 62 % est rejeté à la mer. |
-| `fact.howMany` | About 440 billion farmed shrimp are killed each year. No animal is killed more often. | Environ 440 milliards de crevettes d'élevage sont tuées chaque année. Aucun animal ne l'est plus souvent. |
+| `fact.withThem` | More than half of what shrimp trawls catch is thrown back into the sea, alive or dead. | Plus de la moitié de ce que prennent les chaluts à crevettes est rejetée à la mer, vivante ou morte. |
+| `fact.howMany` | Shrimp are the animals most often killed for food. On farms alone, about 440 billion each year. | Les crevettes sont les animaux les plus tués pour l'alimentation. Rien que dans les élevages, environ 440 milliards chaque année. |
 | `fact.oneEye` | In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner. | Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite. |
 | `fact.pondWater` | On farms, disease, water short of oxygen and crowding are among what weighs most on shrimp. | En élevage, maladies, manque d'oxygène et entassement sont parmi ce qui pèse le plus sur les crevettes. |
 | `fact.tankToPond` | Young shrimp leave the hatchery about three weeks after hatching, in bags of cooled water. | Les jeunes crevettes quittent l'écloserie environ trois semaines après l'éclosion, dans des sacs d'eau refroidie. |
@@ -597,9 +597,9 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.nextOnes.name` | The next ones | Les suivantes |
 | `card.nextOnes.text` | A female releases between 100,000 and 250,000 eggs at a time. They hatch about sixteen hours later. | Une femelle libère entre 100 000 et 250 000 œufs à la fois. Ils éclosent environ seize heures plus tard. |
 | `card.feel.name` | Able to feel | Capable de ressentir |
-| `card.feel.text` | Decapods, the group of shrimp, crabs and lobsters, can feel. The evidence of pain and distress is strong, and British law has recognised it since 2022. | Les décapodes, le groupe des crevettes, des crabes et des homards, peuvent ressentir. Les preuves de douleur et de détresse sont solides, et la loi britannique le reconnaît depuis 2022. |
+| `card.feel.text` | Since 2022, British law has recognised decapods, the group of shrimp, crabs and lobsters, as sentient: able to have feelings such as pain, pleasure or hunger. The evidence is strong in crabs, while whiteleg shrimp and their close relatives have barely been studied. | Depuis 2022, la loi britannique reconnaît les décapodes, le groupe des crevettes, des crabes et des homards, comme des êtres sensibles, capables de ressentir la douleur, le plaisir ou la faim. Les preuves sont solides chez les crabes, alors que la crevette à pattes blanches et ses proches parentes ont à peine été étudiées. |
 | `card.howMany.name` | How many | Combien |
-| `card.howMany.text` | Shrimp are the animals most often killed for food: about 440 billion farmed shrimp each year. | Les crevettes sont les animaux les plus tués pour l'alimentation : environ 440 milliards de crevettes d'élevage chaque année. |
+| `card.howMany.text` | Shrimp are the animals most often killed for food, and most of them are wild. On farms alone, about 440 billion are killed each year, around six times the number of chickens. | Les crevettes sont les animaux les plus tués pour l'alimentation, et la plupart sont sauvages. Rien que dans les élevages, environ 440 milliards sont tuées chaque année, soit environ six fois le nombre de poulets. |
 
 ### A wild life
 
@@ -625,7 +625,7 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.fromSea.name` | From the sea | De la mer |
 | `card.fromSea.text` | About 25 trillion wild shrimp were caught in 2020. Most belong to one very small species. | Environ 25 000 milliards de crevettes sauvages ont été pêchées en 2020. La plupart appartiennent à une seule espèce, très petite. |
 | `card.withThem.name` | What comes up with them | Ce qui remonte avec elles |
-| `card.withThem.text` | Shrimp trawls bring up more than shrimp. In 2005, 62% of what they caught was thrown back into the sea. | Les chaluts à crevettes ne remontent pas que des crevettes. En 2005, 62 % de ce qu'ils prenaient était rejeté à la mer. |
+| `card.withThem.text` | Shrimp trawls bring up more than shrimp. Between 2010 and 2014, about 55% of their catch by weight was thrown back into the sea, alive or dead. | Les chaluts à crevettes ne remontent pas que des crevettes. Entre 2010 et 2014, environ 55 % de leurs prises, en poids, ont été rejetées à la mer, vivantes ou mortes. |
 | `card.oneEye.name` | One eye | Un seul œil |
 | `card.oneEye.text` | In hatcheries worldwide, one eyestalk is usually removed from each breeding female, because her eggs then ripen sooner. Females that keep both have bred in a commercial hatchery, and their young grew as well. | Dans les écloseries du monde entier, on retire en général un pédoncule oculaire à chaque femelle reproductrice, car ses œufs mûrissent alors plus vite. Des femelles qui gardent les deux se sont reproduites dans une écloserie commerciale, et leurs petits ont grandi aussi bien. |
 | `card.pondWater.name` | Pond water | L'eau des bassins |
@@ -685,7 +685,7 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.thinWater.question` | What does a shrimp do when the water is poor? | Que fait une crevette quand l'eau devient pauvre ? |
 | `card.whereMangrove.question` | Where did the mangroves go? | Où sont passées les mangroves ? |
 | `card.inPonds.question` | How many shrimp live in farm ponds? | Combien de crevettes vivent dans les bassins d'élevage ? |
-| `card.wildVirus.question` | Does what happens on a farm stay on the farm? | Ce qui se passe dans un élevage y reste-t-il ? |
+| `card.wildVirus.question` | What do wild animals around shrimp farms carry? | Que portent les animaux sauvages autour des élevages de crevettes ? |
 | `card.fromSea.question` | How many wild shrimp are caught? | Combien de crevettes sauvages sont pêchées ? |
 | `card.withThem.question` | What else comes up in a shrimp trawl? | Que remonte d'autre un chalut à crevettes ? |
 | `card.howMany.question` | Which animal is killed for food most often? | Quel animal est le plus souvent tué pour l'alimentation ? |
@@ -838,7 +838,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.CRIALES2011` | Criales and others (2011), Journal of Crustacean Biology | Criales et al. (2011), Journal of Crustacean Biology |
 | `source.SCHAPKER2002` | Schapker and others (2002), Comparative Biochemistry and Physiology | Schapker et al. (2002), Comparative Biochemistry and Physiology |
 | `source.KREIDL1893` | Kreidl (1893) | Kreidl (1893) |
-| `source.KELLEHER2005` | Kelleher (2005), FAO Fisheries Technical Paper 470 | Kelleher (2005), FAO Fisheries Technical Paper 470 |
+| `source.GILMAN2020` | Gilman and others (2020), Scientific Reports | Gilman et al. (2020), Scientific Reports |
 | `source.HAMILTON2013` | Hamilton (2013), Bulletin of Marine Science | Hamilton (2013), Bulletin of Marine Science |
 | `source.MACIAS2014` | Macías-Rodríguez and others (2014), Journal of Invertebrate Pathology | Macías-Rodríguez et al. (2014), Journal of Invertebrate Pathology |
 | `source.GSA2024` | Nicholls (2024), Global Seafood Alliance | Nicholls (2024), Global Seafood Alliance |

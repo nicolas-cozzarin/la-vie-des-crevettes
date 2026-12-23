@@ -77,6 +77,7 @@ const FIT: Readonly<Record<string, ImageFit>> = {
   'farm.pond.sheet': { fill: 0.7, cover: true },
   'sea.blue': { tile: 'both' },
   'sea.ledge': { cover: true },
+  'fx.surf': { tile: 'x' },
   'pools.bed': { tile: 'both' },
   'pools.rock': { tile: 'both' },
   'pools.boulder.a': { fill: 0.8 },

@@ -1,3 +1,6 @@
+import type { PlungeTuning } from '../core/coast/plunge';
+import type { SandCrabTuning } from '../core/coast/sandCrab';
+import type { SurfTuning } from '../core/coast/surf';
 import type { MotionTuning } from '../core/movement/ShrimpMotion';
 import type { DayTuning } from '../core/world/dayCycle';
 import type { TideTuning } from '../core/world/tide';
@@ -67,6 +70,33 @@ export const TIDE: TideTuning = { high: 26, falling: 36, low: 26, rising: 32 };
 export const SHORE = {
   /** Pixels of height a second that the wet rock dries, from the top down. */
   drying: 14,
+};
+
+/** The surf along the cove's beach (doc 11, "The cove"; T225). The pull lasts longer than the shove and is slower. */
+export const SURF: SurfTuning = {
+  every: 9,
+  runsIn: 0.28,
+  drains: [0.36, 0.78],
+  shove: 1.5,
+  pull: 1,
+};
+
+/** Sand crabs in the wash of it. */
+export const SAND_CRAB: SandCrabTuning = {
+  dig: 0.7,
+  feathers: 0.5,
+  shy: 1.3,
+  hides: 5,
+  ride: 1.1,
+};
+
+/** The pelican over the bay. `startle`: BL within which its strike makes the shrimp start. */
+export const PLUNGE: PlungeTuning & { startle: number } = {
+  every: [38, 75],
+  falls: 1.3,
+  bursts: 2.4,
+  away: [4, 8],
+  startle: 6,
 };
 
 /** The blowhole of the tide pools (T222). */

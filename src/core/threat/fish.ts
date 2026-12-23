@@ -1,8 +1,9 @@
 /**
  * The hunting fish of the lagoon and the channel, seen from above: a long
  * spindle in mid-water with its shadow on the bed. How it comes in, circles,
- * turns to face the shrimp, holds still, charges, overshoots and leaves, and
- * whether a charge lands. The stages it goes through are the director's.
+ * follows the shrimp for as long as it sees it, holds still, charges,
+ * overshoots, looks about where it lost it, and leaves, and whether a charge
+ * lands. The stages it goes through are the director's.
  * See docs/10-feelings-and-states.md, "The hunting fish".
  * Nothing here knows about the engine.
  */
@@ -16,20 +17,37 @@ export interface FishTuning {
   length: number;
   /** On patrol: BL per second, and BL out from the middle it circles. */
   patrol: { speed: number; radius: number };
+  /** BL from the shrimp that the middle of its circle keeps within, so that it is seen. */
+  near: number;
   /** Coming in during the cue: BL beyond its circle it starts, and BL per second. */
   arrive: { from: number; speed: number };
   /** Radians a second it turns on patrol. */
   turn: number;
-  /** BL it keeps from the shrimp before it turns to face it: it needs room to charge. */
+  /** How fast it notices the shrimp, as the director's own numbers. */
+  notice: NoticeTuning;
+  /** The chase: BL per second and radians a second as it swims after the shrimp. */
+  follow: { speed: number; turn: number };
+  /**
+   * BL within which it sees the shrimp in a chase: one that moves, one that
+   * keeps still, and one that moves while it is looking about.
+   */
+  see: { moving: number; still: number; again: number };
+  /** Seconds after a tail flip begins for which it goes on toward where the shrimp was. */
+  flipLag: number;
+  /** Where it lost the shrimp: it is there within `at` BL, and circles `radius` BL out at this speed. */
+  search: { at: number; radius: number; speed: number };
+  /** It holds still for a charge from this close (BL), once it points at the shrimp within `aim` radians. */
+  strike: { from: number; aim: number };
+  /** BL it keeps from the shrimp before it holds still: it needs room to charge. */
   room: number;
   /**
    * BL further it swims, once too close, before it turns: turning to face
    * brings it a little nearer, and without this it would never finish.
    */
   roomMargin: number;
-  /** Seconds to turn and point at the shrimp, then seconds held dead straight: the warning. */
-  face: number;
+  /** Seconds held dead straight before a charge: the warning. The first one in a place is longer. */
   pause: number;
+  firstPause: number;
   /** The charge: BL per second, and BL at most. */
   charge: { speed: number; reach: number };
   /** BL from the line within which the head's passing lands. */
@@ -39,8 +57,8 @@ export interface FishTuning {
   recoverSpeed: number;
   /** Charges in one chase. */
   charges: number;
-  /** It gives up after the shrimp has hidden this long, is this far (BL) after a recovery, or this many seconds. */
-  giveUp: { hidden: number; far: number; seconds: number };
+  /** It gives up once it has not seen the shrimp for this long, or after a chase of this many seconds. */
+  giveUp: { unseen: number; seconds: number };
   /** BL. Movement this close raises notice. Beyond half of it, gains are halved. */
   range: number;
   /** BL. A shrimp this close sees the fish: the predator is in sight. */
@@ -54,20 +72,40 @@ export interface FishTuning {
   leave: { speed: number; bend: number };
 }
 
-export type FishPhase = 'arrive' | 'circle' | 'face' | 'pause' | 'charge' | 'recover' | 'leave';
+/** Notice, per second, and at once for a tail flip. `far` scales gains beyond half the range; `first` those of a first visit. */
+export interface NoticeTuning {
+  hidden: number;
+  still: number;
+  walk: number;
+  swim: number;
+  flip: number;
+  far: number;
+  first: number;
+}
+
+export type FishPhase =
+  | 'arrive'
+  | 'circle'
+  | 'follow'
+  | 'pause'
+  | 'charge'
+  | 'recover'
+  | 'search'
+  | 'leave';
 
 /** What the fish needs to know about the shrimp it hunts. */
 export interface FishPrey {
   x: number;
   y: number;
-  /** Tucked in, dug in, or under a cover's spread: the fish cannot reach it there. */
+  /** Tucked in, dug in, or under a cover's spread: the fish cannot see it or reach it there. */
   safe: boolean;
+  /** It walks, swims or flips. Keeping still, it is seen from close by only. */
+  moving: boolean;
   /** Seconds since its last tail flip began. */
   sinceFlip: number;
 }
 
 export type FishEvent =
-  | { type: 'faced'; x: number; y: number }
   | { type: 'charge'; x: number; y: number; heading: number }
   | { type: 'passed'; x: number; y: number; hit: boolean; near: boolean; sidestep: boolean }
   | { type: 'recovered' };
@@ -102,6 +140,11 @@ export class HuntingFish {
   private leaveWay = 1;
   /** Too close to charge: swimming away until it has room and a little more. */
   private makingRoom = false;
+  /** In a chase, where it last saw the shrimp, and the seconds since. */
+  private last: Point = { x: 0, y: 0 };
+  unseenFor = 0;
+  /** Seconds it holds still before the next charge. */
+  private warning: number;
 
   constructor(
     private readonly tuning: FishTuning,
@@ -118,6 +161,7 @@ export class HuntingFish {
     this.y = centre.y + Math.sin(from) * out;
     this.heading = from + Math.PI;
     this.speed = tuning.arrive.speed;
+    this.warning = tuning.pause;
   }
 
   /** The tip of its snout. */
@@ -137,62 +181,79 @@ export class HuntingFish {
     this.patrol(dt, centre, this.tuning.patrol.speed);
   }
 
-  /** The chase begins: it turns to face the shrimp. */
-  hunt(): void {
+  /** The chase begins: it has seen the shrimp at `at`. `first`: its first charge gives a longer warning. */
+  hunt(at: Point, first = false): void {
     this.makingRoom = false;
-    this.enter('face');
+    this.last = { x: at.x, y: at.y };
+    this.unseenFor = 0;
+    this.warning = first ? this.tuning.firstPause : this.tuning.pause;
+    this.enter('follow');
   }
 
   /**
-   * One step of the chase: face, pause, charge, recover, and again. A charge
-   * cannot go into cover or out of the place.
+   * One step of the chase: it follows the shrimp while it sees it, holds
+   * still, charges, recovers, and follows again. Out of its sight, it goes to
+   * where it last saw the shrimp and looks about. A charge cannot go into
+   * cover or out of the place.
    */
   chase(dt: number, prey: FishPrey, covers: readonly CoverSpot[], bounds: Bounds): FishEvent[] {
     const t = this.tuning;
     const events: FishEvent[] = [];
     this.phaseTime += dt;
-    const toPrey = Math.atan2(prey.y - this.y, prey.x - this.x);
+    const seen = this.look(dt, prey);
+    const toLast = Math.atan2(this.last.y - this.y, this.last.x - this.x);
+    const gap = Math.hypot(this.last.x - this.x, this.last.y - this.y) / this.bl;
     switch (this.phase) {
       case 'arrive':
       case 'circle':
       case 'leave':
-        this.enter('face');
+        this.enter('follow');
         break;
-      case 'face': {
-        // Too close to charge: it swims away first, to have room.
-        const gap = Math.hypot(prey.x - this.x, prey.y - this.y);
-        if (gap < t.room * this.bl) this.makingRoom = true;
-        else if (gap >= (t.room + t.roomMargin) * this.bl) this.makingRoom = false;
-        if (this.makingRoom) {
-          this.heading = rotateToward(this.heading, toPrey + Math.PI, t.turn * 3 * dt);
-          this.speed = approach(this.speed, t.patrol.speed, dt, 0.4);
-          this.glide(dt, bounds);
-          this.phaseTime = 0;
+      case 'follow': {
+        // Lost: it goes on to where it last saw the shrimp, then looks about.
+        if (!seen && gap <= t.search.at) {
+          this.enter('search');
           break;
         }
-        // Turns to point at the shrimp, finishing as the time runs out. The tail speeds up.
-        const left = Math.max(dt, t.face - (this.phaseTime - dt));
-        const turn = Math.abs(angleDiff(toPrey, this.heading));
-        this.heading = rotateToward(this.heading, toPrey, (turn * dt) / left);
-        this.speed = approach(this.speed, 0.5 * t.patrol.speed, dt, 0.4);
-        this.urgency = Math.min(1, this.phaseTime / t.face);
-        this.glide(dt);
-        if (this.phaseTime >= t.face) {
+        // Too close to charge: it swims away first, to have room.
+        if (seen && gap < t.room) this.makingRoom = true;
+        else if (!seen || gap >= t.room + t.roomMargin) this.makingRoom = false;
+        const way = this.makingRoom ? toLast + Math.PI : toLast;
+        this.heading = rotateToward(this.heading, way, t.follow.turn * dt);
+        this.speed = approach(this.speed, t.follow.speed, dt, 0.4);
+        this.urgency = approach(this.urgency, seen ? FOLLOWING : LOOKING, dt, 0.4);
+        this.glide(dt, bounds);
+        if (
+          seen &&
+          !this.makingRoom &&
+          gap <= t.strike.from &&
+          Math.abs(angleDiff(toLast, this.heading)) <= t.strike.aim
+        ) {
           this.enter('pause');
-          events.push({ type: 'faced', x: this.x, y: this.y });
         }
         break;
       }
+      case 'search':
+        if (seen) {
+          this.enter('follow');
+          break;
+        }
+        this.circleRound(this.last, t.search.radius, t.follow.turn, dt);
+        this.speed = approach(this.speed, t.search.speed, dt, 0.4);
+        this.urgency = approach(this.urgency, LOOKING, dt, 0.4);
+        this.glide(dt, bounds);
+        break;
       case 'pause':
         // Dead straight, and nearly still. This is the warning.
         this.speed = approach(this.speed, 0, dt, 0.2);
         this.urgency = 1;
         this.glide(dt);
-        if (this.phaseTime >= t.pause) {
-          // A straight line through where the shrimp is now.
-          this.heading = toPrey;
-          const dx = Math.cos(toPrey);
-          const dy = Math.sin(toPrey);
+        if (this.phaseTime >= this.warning) {
+          this.warning = t.pause;
+          // A straight line through where the shrimp is now, or was when it was last seen.
+          this.heading = toLast;
+          const dx = Math.cos(toLast);
+          const dy = Math.sin(toLast);
           this.line = { from: { x: this.x, y: this.y }, dx, dy, travelled: 0, passed: false };
           this.charges += 1;
           this.speed = t.charge.speed;
@@ -210,7 +271,7 @@ export class HuntingFish {
         this.urgency = Math.max(0, this.urgency - dt / t.recover);
         this.glide(dt, bounds);
         if (this.phaseTime >= t.recover) {
-          this.enter('face');
+          this.enter('follow');
           events.push({ type: 'recovered' });
         }
         break;
@@ -235,6 +296,26 @@ export class HuntingFish {
     this.speed = approach(this.speed, t.leave.speed, dt, 0.6);
     this.urgency = Math.max(0, this.urgency - dt);
     this.glide(dt);
+  }
+
+  /**
+   * Whether it sees the shrimp now. Not in cover or dug in, not out of its
+   * sight, and not for a moment after a tail flip, which is too quick for it.
+   * A shrimp that keeps still is seen from close by only.
+   */
+  private look(dt: number, prey: FishPrey): boolean {
+    const { see, flipLag } = this.tuning;
+    const gap = Math.hypot(prey.x - this.x, prey.y - this.y) / this.bl;
+    const moving = this.phase === 'search' ? see.again : see.moving;
+    const seen =
+      !prey.safe && prey.sinceFlip >= flipLag && gap <= (prey.moving ? moving : see.still);
+    if (seen) {
+      this.last = { x: prey.x, y: prey.y };
+      this.unseenFor = 0;
+    } else {
+      this.unseenFor += dt;
+    }
+    return seen;
   }
 
   private stepCharge(
@@ -293,24 +374,25 @@ export class HuntingFish {
     }
   }
 
-  /** Swims toward a point on its circle a little ahead of where it is. */
+  /** Swims round its circle. */
   private patrol(dt: number, centre: Point, speed: number): void {
     // The middle moves with the shoal, gently.
     const ease = 1 - Math.exp(-dt / 1.5);
     this.centre.x += (centre.x - this.centre.x) * ease;
     this.centre.y += (centre.y - this.centre.y) * ease;
-    const radius = this.tuning.patrol.radius * this.bl;
-    const around = Math.atan2(this.y - this.centre.y, this.x - this.centre.x);
-    const ahead = around + this.way * 0.6;
-    const target = {
-      x: this.centre.x + Math.cos(ahead) * radius,
-      y: this.centre.y + Math.sin(ahead) * radius,
-    };
-    const toward = Math.atan2(target.y - this.y, target.x - this.x);
-    this.heading = rotateToward(this.heading, toward, this.tuning.turn * dt);
+    this.circleRound(this.centre, this.tuning.patrol.radius, this.tuning.turn, dt);
     this.speed = approach(this.speed, speed, dt, 0.8);
     this.urgency = Math.max(0, this.urgency - dt);
     this.glide(dt);
+  }
+
+  /** Turns toward a point on a circle of `radius` BL round `centre`, a little ahead of where it is. */
+  private circleRound(centre: Point, radius: number, turn: number, dt: number): void {
+    const ahead = Math.atan2(this.y - centre.y, this.x - centre.x) + this.way * 0.6;
+    const x = centre.x + Math.cos(ahead) * radius * this.bl;
+    const y = centre.y + Math.sin(ahead) * radius * this.bl;
+    const toward = Math.atan2(y - this.y, x - this.x);
+    this.heading = rotateToward(this.heading, toward, turn * dt);
   }
 
   /** Moves along its heading at its speed, held inside the place when it is given. */
@@ -331,6 +413,10 @@ export class HuntingFish {
     this.phaseTime = 0;
   }
 }
+
+/** How hard the tail beats as it follows the shrimp, and as it looks about for it. */
+const FOLLOWING = 0.7;
+const LOOKING = 0.35;
 
 /** Moves `value` toward `goal` with a time constant of `tau` seconds. */
 function approach(value: number, goal: number, dt: number, tau: number): number {

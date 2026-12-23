@@ -32,6 +32,8 @@ export interface PondCrowdTuning {
   swim: number;
   /** Seconds each thing they do lasts, from and to. */
   lasts: Record<Chosen, [number, number]>;
+  /** Seconds within which those dug in come out as the night falls (D51). */
+  out: number;
   /** How often each is chosen next, against the others, by day and by night. */
   chosen: Record<'day' | 'night', Record<Chosen, number>>;
   /** BL from its own place at which one turns back. */
@@ -186,6 +188,11 @@ export class PondCrowd {
 
   /** By night they rest less and walk more (doc 18, "The pond": "At night they move"). */
   setNight(night: boolean): void {
+    if (night && !this.night) {
+      for (const one of this.members) {
+        if (one.doing === 'dig') one.wait = Math.min(one.wait, this.draw(one) * this.tuning.out);
+      }
+    }
     this.night = night;
   }
 

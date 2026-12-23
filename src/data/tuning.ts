@@ -1701,6 +1701,7 @@ export const FARM = {
         swim: [0.6, 1.4] as [number, number],
         dig: [14, 40] as [number, number],
       },
+      out: 9,
       // Nothing to dig into on plastic. On sand, see `FARM.changed`.
       chosen: {
         day: { rest: 3, walk: 4, graze: 3, groom: 2, swim: 0.6, dig: 0 },
@@ -1792,7 +1793,7 @@ export const FARM = {
     day: { day: 18, dusk: 6, night: 16, dawn: 5 },
     thinAt: 0.1,
     /** Fewer: about an eighth as many on the same floor, and few swim above. On sand most lie dug in by day. */
-    crowd: { fewer: { spacing: 2.1, over: 2 }, sand: { day: 9, night: 1.2 } },
+    crowd: { fewer: { spacing: 2.1, over: 2 }, sand: { day: 9, night: 0.4 } },
     /** While there are as many as before: one walks into the shrimp every so many seconds as it lies still. */
     bother: 4,
     /** Seconds lying still with nobody bumping in, for "Find room to rest". */

@@ -1,7 +1,7 @@
 import type { PondChange } from '../../core/farm/changes';
 import type { AreaId, LifeStage } from '../../core/world/kinds';
+import { changedPond } from '../changedPond';
 import { WORLD } from '../tuning';
-import { changedPond } from './changedPond';
 import { channel } from './channel';
 import { comingBack } from './comingBack';
 import { lagoon } from './lagoon';

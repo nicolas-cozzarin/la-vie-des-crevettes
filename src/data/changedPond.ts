@@ -1,7 +1,7 @@
-import type { PondChange } from '../../core/farm/changes';
-import { seededRandom, seedOf } from '../../core/random';
-import { FARM } from '../tuning';
-import type { AreaDef, CoverDef, FarmPondDef } from './types';
+import type { PondChange } from '../core/farm/changes';
+import { seededRandom, seedOf } from '../core/random';
+import { FARM } from './tuning';
+import type { AreaDef, CoverDef, FarmPondDef } from './areas/types';
 
 /**
  * The farm's pond with some things changed (doc 11, "Another pond"; D51,

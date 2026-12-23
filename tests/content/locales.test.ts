@@ -2,13 +2,20 @@ import { describe, expect, it } from 'vitest';
 import { ACTIONS } from '../../src/core/input/actions';
 import { PRESET_IDS } from '../../src/core/input/bindings';
 import en from '../../src/locales/en.json';
+import es from '../../src/locales/es.json';
 import fr from '../../src/locales/fr.json';
 
-const locales: Record<string, Record<string, string>> = { fr, en };
+const locales: Record<string, Record<string, string>> = { fr, en, es };
+/** The page for teachers is in French and English; in Spanish the game has only its button (T338). */
+const inSpanish = Object.keys(en).filter(
+  (key) => !key.startsWith('teach.') || key === 'teach.title',
+);
 
 describe('locale files', () => {
   it('have exactly the same keys in every language', () => {
     expect(Object.keys(en).sort()).toEqual(Object.keys(fr).sort());
+    // Doc 20 says how to write one that is missing. `npm run spanish` lists them.
+    expect(Object.keys(es).sort()).toEqual(inSpanish.sort());
   });
 
   it.each(Object.entries(locales))('%s has no empty text', (_lang, dictionary) => {
@@ -19,8 +26,11 @@ describe('locale files', () => {
 
   it('use the same placeholders in every language', () => {
     const placeholders = (text: string) => [...text.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort();
-    for (const key of Object.keys(en) as (keyof typeof en)[]) {
-      expect(placeholders(fr[key]), key).toEqual(placeholders(en[key]));
+    const english: Record<string, string> = en;
+    for (const dictionary of Object.values(locales)) {
+      for (const [key, text] of Object.entries(dictionary)) {
+        expect(placeholders(text), key).toEqual(placeholders(english[key] ?? ''));
+      }
     }
   });
 

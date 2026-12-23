@@ -1114,7 +1114,7 @@ Beside the game, at `enseignants.html` and `teachers.html` (D56, T280). It speak
 | `teach.cost.name` | Cost | Prix |
 | `teach.cost.text` | Free. No account, no advertising, nothing to install. | Gratuit. Ni compte, ni publicité, rien à installer. |
 | `teach.languages.name` | Languages | Langues |
-| `teach.languages.text` | French and English. The game follows the browser's language, and "{settings}" changes it. | Français et anglais. Le jeu suit la langue du navigateur, et elle se change dans « {settings} ». |
+| `teach.languages.text` | French, English and Spanish. The game follows the browser's language, and "{settings}" changes it. | Français, anglais et espagnol. Le jeu suit la langue du navigateur, et elle se change dans « {settings} ». |
 | `teach.before` | Before the lesson | Avant la séance |
 | `teach.before.keys` | The keys: arrows to move, Space for a tail flip, E to eat, Q to sense, Left Shift to hide, F to greet, J to open the carnet, which is the game's notebook, Esc to pause. On a touch screen, buttons take their place. | Les touches : flèches pour se déplacer, Espace pour le coup de queue, E pour manger, A pour sentir (Q sur un clavier QWERTY ou QWERTZ), Maj gauche pour se cacher, F pour saluer, J pour ouvrir le carnet, Échap pour la pause. Sur un écran tactile, des boutons les remplacent. |
 | `teach.before.sound` | A narrator speaks, and her words are always written on the screen, so the sound can stay off. | Une narratrice parle, et ses mots sont toujours écrits à l'écran : le son peut rester coupé. |

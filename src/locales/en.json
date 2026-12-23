@@ -981,7 +981,7 @@
   "teach.cost.name": "Cost",
   "teach.cost.text": "Free. No account, no advertising, nothing to install.",
   "teach.languages.name": "Languages",
-  "teach.languages.text": "French and English. The game follows the browser's language, and \"{settings}\" changes it.",
+  "teach.languages.text": "French, English and Spanish. The game follows the browser's language, and \"{settings}\" changes it.",
   "teach.before": "Before the lesson",
   "teach.before.keys": "The keys: arrows to move, Space for a tail flip, E to eat, Q to sense, Left Shift to hide, F to greet, J to open the carnet, which is the game's notebook, Esc to pause. On a touch screen, buttons take their place.",
   "teach.before.sound": "A narrator speaks, and her words are always written on the screen, so the sound can stay off.",

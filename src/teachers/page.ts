@@ -1,4 +1,4 @@
-import { Translator, type Lang } from '../core/i18n';
+import { Translator } from '../core/i18n';
 import { CARDS } from '../data/journal';
 import {
   BEFORE,
@@ -10,6 +10,7 @@ import {
   SOURCE_LINKS,
   TALK,
   TEACHERS_FILE,
+  type TeachersLang,
   TRUE_OR_MADE_UP,
 } from '../data/teachers';
 import en from '../locales/en.json';
@@ -27,7 +28,7 @@ const HOME = 'https://nicolas-cozzarin.github.io/la-vie-des-crevettes/';
 const NBSP = '\u00a0';
 
 /** Text made safe inside HTML, with the quotes and spaces of its language. */
-export function typeset(text: string, lang: Lang): string {
+export function typeset(text: string, lang: TeachersLang): string {
   let set = text
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -51,7 +52,7 @@ export interface TeachersPage {
   body: string;
 }
 
-export function teachersPage(lang: Lang): TeachersPage {
+export function teachersPage(lang: TeachersLang): TeachersPage {
   const words = new Translator({ fr, en }, lang);
   /** Between two sources: French puts a space before the semicolon. */
   const between = lang === 'fr' ? `${NBSP}; ` : '; ';
@@ -72,7 +73,7 @@ export function teachersPage(lang: Lang): TeachersPage {
   };
   const raw = (key: string, params?: Record<string, string | number>) =>
     plain(key, params).replace(TIED, '<span class="tied">$&</span>');
-  const other: Lang = lang === 'fr' ? 'en' : 'fr';
+  const other: TeachersLang = lang === 'fr' ? 'en' : 'fr';
 
   const list = (name: string, lines: readonly string[], tag: 'ul' | 'ol' = 'ul') => `
       <section>

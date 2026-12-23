@@ -6,11 +6,17 @@ import type { Lang } from '../core/i18n';
  * carnet's own, so that the page and the game always say the same.
  */
 
+/** The languages the page is written in. The game has one more (D64). */
+export type TeachersLang = 'fr' | 'en';
+
 /** The page's file in each language, beside the game. */
-export const TEACHERS_FILE: Readonly<Record<Lang, string>> = {
+export const TEACHERS_FILE: Readonly<Record<TeachersLang, string>> = {
   fr: 'enseignants.html',
   en: 'teachers.html',
 };
+
+/** Which of them opens from the game, by the game's language. From Spanish, its button says that it is in English (T338). */
+export const TEACHERS_FROM: Readonly<Record<Lang, TeachersLang>> = { fr: 'fr', en: 'en', es: 'en' };
 
 /** The farm life from its start, with nothing kept (`src/platform/address.ts`; T282). */
 export const FARM_ADDRESS = '?explore=tank';

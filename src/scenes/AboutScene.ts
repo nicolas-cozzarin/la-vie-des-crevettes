@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import { COLORS, FONTS, GAME_WIDTH, TINTS } from '../config';
 import { CREDITS_SHOWN, MUSIC_SHOWN, RECORDISTS } from '../data/credits';
 import { CARDS, SOURCES } from '../data/journal';
-import { TEACHERS_FILE } from '../data/teachers';
+import { TEACHERS_FILE, TEACHERS_FROM } from '../data/teachers';
 import { i18n, t } from '../i18n';
 import { openPage } from '../platform/address';
 import { Button } from '../ui/Button';
@@ -133,12 +133,12 @@ export class AboutScene extends Phaser.Scene {
   }
 
   /**
-   * The page for teachers, in the game's language, in place of the game. The
+   * The page for teachers, in the game's language where it has it, in place of the game. The
    * browser may keep the game as it is and bring it back, so nothing is closed.
    */
   private toTeachers(): void {
     if (this.leaving) return;
-    openPage(TEACHERS_FILE[i18n.lang]);
+    openPage(TEACHERS_FILE[TEACHERS_FROM[i18n.lang]]);
   }
 
   private back(): void {

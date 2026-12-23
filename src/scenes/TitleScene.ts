@@ -54,7 +54,8 @@ export class TitleScene extends Phaser.Scene {
         ]
       : [{ label: t('title.menu.play'), run: () => this.begin(null) }];
     // Once a life has ended in spawning, the other life is offered (T52).
-    const other = save !== null && otherLifeOffered(save.generation, FARM.open);
+    const highest = Math.max(save?.generation ?? 1, save?.stats.generation ?? 1);
+    const other = save !== null && otherLifeOffered(highest, FARM.open);
     const entries = [
       ...life,
       ...(other ? [{ label: t('title.otherLife'), run: () => this.otherLife(save) }] : []),
@@ -132,13 +133,14 @@ export class TitleScene extends Phaser.Scene {
   /**
    * A life begins in the Drift. A new life keeps the carnet: what was found,
    * the challenges, achievements and cards. Nothing is ever taken away (doc 12).
+   * It is a first life again, with its story, also after the free life (T163).
    */
   private begin(save: SaveV1 | null): void {
     if (this.leaving) return;
     this.leaving = true;
     fillScreen();
     // What one life counted toward its own story starts again (T123).
-    const life: Life = save ? lifeAfter(lifeOf(save)) : newLife();
+    const life: Life = save ? lifeAfter(lifeOf(save), 1) : newLife();
     // The key that chose must not also act inside the game.
     app.actions.clearQueued();
     this.scene.start('Drift', { life });

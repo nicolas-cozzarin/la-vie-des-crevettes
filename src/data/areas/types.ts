@@ -214,6 +214,8 @@ export interface ExitDef {
   zone: Zone;
   /** Closed until this story step is done. Open from the start in the free life. */
   needsStep?: string;
+  /** Leads back the way the story came: open in the free life only (T163). */
+  back?: boolean;
 }
 
 /**

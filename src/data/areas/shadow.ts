@@ -135,7 +135,11 @@ export const shadow: AreaDef = {
   regroup: 'after',
 
   // To the open sea, once the shoal is found again.
-  exits: [{ to: 'openSea', zone: { x: 0, y: 0, w: 90, h: 3200 }, needsStep: 's4.shoal' }],
+  exits: [
+    { to: 'openSea', zone: { x: 0, y: 0, w: 90, h: 3200 }, needsStep: 's4.shoal' },
+    // Back over the bar, in the free life.
+    { to: 'channel', zone: { x: 6910, y: 0, w: 90, h: 3200 }, back: true },
+  ],
 
   scatter: [],
 };

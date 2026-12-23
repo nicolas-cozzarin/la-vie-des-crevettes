@@ -17,7 +17,8 @@ export function partAfter(part: FarmPart): FarmPart | null {
 /**
  * Whether the title offers "Another life": once a life has ended in spawning,
  * so the next generation has begun (T52; doc 09, still open 22), and only
- * while the release is open.
+ * while the release is open. `generation` is the highest reached: beginning
+ * the story again does not take the other life away (T163).
  */
 export function otherLifeOffered(generation: number, open: boolean): boolean {
   return open && generation >= 2;

@@ -1295,6 +1295,10 @@ export const MOLT = {
   hunger: 0.2,
   /** The view eases out to this share of the zoom by each molt: 1.40, 1.30, 1.20, 1.10 (doc 10). */
   viewByMolts: [1.4, 1.3, 1.2, 1.1],
+  /** Full grown after this many: later molts change the shell and not the size (T163). */
+  grown: 3,
+  /** In the free life, a molt comes after this many full meals (T37). */
+  meals: 12,
   /** How far the body backs out of the old shell, in BL. */
   backOut: 0.9,
   /** Seconds the empty shell takes to drift off, and how far it goes, in BL. */

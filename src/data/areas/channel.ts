@@ -252,7 +252,11 @@ export const channel: AreaDef = {
   ],
 
   // Over the bar to the open bed outside, once the fish has been escaped twice.
-  exits: [{ to: 'shadow', zone: { x: 0, y: 0, w: 90, h: 2600 }, needsStep: 's3.fish2' }],
+  exits: [
+    { to: 'shadow', zone: { x: 0, y: 0, w: 90, h: 2600 }, needsStep: 's3.fish2' },
+    // Back up through the pass, in the free life.
+    { to: 'lagoon', zone: { x: 11910, y: 0, w: 90, h: 2600 }, back: true },
+  ],
 
   scatter: [],
 };

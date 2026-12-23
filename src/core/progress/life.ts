@@ -53,7 +53,19 @@ export const ONE_LIFE = [
   'chases.',
   'cleanRun.',
   'farEngine',
+  'mealsSinceMolt',
 ];
+
+/** The lines a new generation hears again, though the one before it did (doc 13). */
+const BEGINS_AGAIN = ['narr.c0.start', 'narr.c0.land'];
+
+/**
+ * The free life (doc 02, "Free life"; T163): from the second generation on,
+ * every way out is open, both ways, and there are no story steps.
+ */
+export function isFree(life: Pick<Life, 'generation'>): boolean {
+  return life.generation > 1;
+}
 
 /**
  * A new life that keeps the carnet of an old one: what was found, the
@@ -62,6 +74,9 @@ export const ONE_LIFE = [
  * counted toward its own story does not carry over: the threats that came
  * and went, the shoal's losses, who led to food, the times cornered (T123).
  * `generation` is the new one's, kept in the counts too for "Second tide".
+ * The next generation also keeps the bonds, and what was narrated is not said
+ * again (T163). A life of the same generation or an earlier one begins the
+ * story again, with neither.
  */
 export function lifeAfter(old: Life, generation = old.generation): Life {
   const stats: Record<string, number> = {};
@@ -72,8 +87,13 @@ export function lifeAfter(old: Life, generation = old.generation): Life {
     if (!ofOneLife) stats[key] = value;
   }
   stats.generation = Math.max(stats.generation ?? 0, generation);
+  const next = generation > old.generation;
+  const narrated = new Set(next ? old.narrated : []);
+  for (const line of BEGINS_AGAIN) narrated.delete(line);
   return {
     ...newLife(),
+    narrated,
+    bonds: next ? { ...old.bonds } : {},
     discoveries: new Set(old.discoveries),
     challenges: { ...old.challenges },
     achievements: new Set(old.achievements),

@@ -13,6 +13,7 @@ import { Pulse } from '../core/feelings/Pulse';
 import { MOODS, type Mood } from '../core/feelings/mood';
 import type { FeelingsContext } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
+import { stageAfter } from '../core/molt/growth';
 import type { MoltEvent } from '../core/molt/Molt';
 import { Unsteady } from '../core/molt/Unsteady';
 import { Habit } from '../core/feelings/habit';
@@ -38,11 +39,12 @@ import { DayCycle, next as nextPhase } from '../core/world/dayCycle';
 import type { DayPhase } from '../core/feelings/types';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { CHALLENGE_TARGETS } from '../data/challenges';
-import { FOOD_KINDS, type FoodKind } from '../core/world/kinds';
+import { FOOD_KINDS, type FoodKind, type LifeStage } from '../core/world/kinds';
 import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
 import { inRect, ZoneTracker, type Rect } from '../core/world/zones';
-import { lifeAfter, newLife, type Life } from '../core/progress/life';
+import { isFree, lifeAfter, newLife, type Life } from '../core/progress/life';
+import { isWayOpen } from '../core/progress/wayOut';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
 import { ACTIONS } from '../core/input/actions';
 import { RestSaver } from '../core/save/RestSaver';
@@ -52,6 +54,7 @@ import {
   isPlayableArea,
   farmPlace,
   pointFor,
+  DRAWN_FOR,
   STAGE_IN,
   STORY_AREAS,
   storyArea,
@@ -159,6 +162,8 @@ export interface PlayData {
   resume?: boolean;
   /** Arriving from the place before: the view fades in. */
   arriving?: boolean;
+  /** The place it arrives from. In the free life it may come back from beyond (T163). */
+  from?: PlayableArea;
   /** The colour it fades in from: black, unless the place before ended in light, as the bag does. */
   arrivingFrom?: { r: number; g: number; b: number };
 }
@@ -217,6 +222,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private explore = false;
   private resume = false;
   private arriving = false;
+  private from: PlayableArea | undefined;
+  /** The free life: every way out open, and no story steps (doc 02; T163). */
+  private free = false;
   private arrivingFrom = { r: 0, g: 0, b: 0 };
   private start: { x: number; y: number } | null = null;
   private area!: AreaDef;
@@ -344,8 +352,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private grooming!: Grooming;
   /** Glare out on open sand by day (doc 18, `nightEyes`; T137). */
   private glare!: Glare;
-  private viewScale = 1;
-  private viewFrom = 1;
 
   private hud: HudScene | null = null;
 
@@ -395,11 +401,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.keptAt = this.resume && data.at ? { ...data.at } : null;
     this.life = data.life ?? newLife();
     this.arriving = data.arriving === true;
+    this.from = data.from;
+    this.free = !this.explore && storyArea(this.areaId) !== null && isFree(this.life);
     this.arrivingFrom = data.arrivingFrom ?? { r: 0, g: 0, b: 0 };
   }
 
   create(): void {
-    const area = areaFor(this.areaId);
+    // The free life may come into a place from its far side (T163).
+    const area = areaFor(this.areaId, this.free ? this.from : undefined);
+    const cameBack = area.spawn.x !== areaFor(this.areaId).spawn.x;
     this.area = area;
     const bounds: Bounds = { x: 0, y: 0, w: area.size.w, h: area.size.h };
 
@@ -453,7 +463,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.mover = (x, y, dx, dy) =>
       moveCircle(x, y, dx, dy, this.motion.radiusPx, obstacles, bounds);
     const stage = STAGE_IN[this.areaId];
-    this.rig = new ShrimpRig(this, this.bodyLengthPx, DEPTH.bedAnimals, STAGE_LOOKS[stage]);
+    this.rig = new ShrimpRig(this, this.bodyLengthPx, DEPTH.bedAnimals, STAGE_LOOKS[this.stage]);
     this.rig.update(0, this.motion);
     this.activity = new Activity<CoverHandle, FoodPatch>(
       HIDE,
@@ -478,7 +488,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.day = null;
     this.dayNight = null;
     if (area.dayCycle) {
-      const phase: DayPhase = (this.explore ? exploreTime() : null) ?? 'day';
+      // Back from the channel, where it is always night, it is dawn (T163).
+      const phase: DayPhase = (this.explore ? exploreTime() : null) ?? (cameBack ? 'dawn' : 'day');
       // The other life's pond has days of its own, shorter, and no glowing plankton (T156).
       const pond = farmPlace(this.areaId);
       this.day = new DayCycle(pond ? { ...DAY, length: FARM.pond.day } : DAY, { phase, into: 0 });
@@ -495,7 +506,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const hunger =
       this.life.hunger ?? (HUNGER.start as Record<string, number>)[area.id] ?? HUNGER.start.other;
     this.feelings = new FeelingsModel(FEELINGS, MOOD, { hunger });
-    const range = stage === 'larva' ? CURIOSITY.range.juvenile : CURIOSITY.range[stage];
+    const own = this.stage;
+    const range = own === 'larva' ? CURIOSITY.range.juvenile : CURIOSITY.range[own];
     this.discovery = new DiscoveryTracker(
       { range, weights: CURIOSITY.weights, find: CURIOSITY.find },
       this.bodyLengthPx,
@@ -583,7 +595,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const place = this.explore ? null : storyArea(this.areaId);
     this.nights = farmPlace(this.areaId) ? new PondNights(FARM.pond.nights) : null;
     this.white = false;
-    const story = place !== null;
+    const story = place !== null && !this.free;
     const life = this.life;
     this.threats = new Threats(this, {
       area,
@@ -613,11 +625,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this,
       this.bodyLengthPx,
       DEPTH.bedAnimals,
-      STAGE_LOOKS[stage],
+      STAGE_LOOKS[this.stage],
       Date.now() >>> 0,
     );
-    this.viewScale = 1;
-    this.viewFrom = 1;
+    // The body has the size of its molts, and the view with it.
+    if (place) this.molting.restore(life.molts, DRAWN_FOR[this.areaId]);
     camera.setBackgroundColor(COLORS.deepTeal);
     this.presenter = new MoodPresenter(camera, {
       hud: () => this.hud,
@@ -662,15 +674,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (this.discovery.add(`place.${this.areaId}`)) this.found(`place.${this.areaId}`);
     this.keepOtherLife();
     this.restSaver = new RestSaver(SAVE);
-    if (this.resume) {
-      // The body keeps the size of its molts, and the view with it.
-      this.molting.restore(this.life.molts);
-      const by = MOLT.viewByMolts;
-      this.viewScale = (by[this.life.molts] ?? by[by.length - 1] ?? 1) / (by[0] ?? 1);
-      this.viewFrom = this.viewScale;
-    } else if (place) {
-      // Each chapter's start is kept (doc 02, "Saving").
-      keepLife(app.store, this.life, { area: place, stage, at: null });
+    if (!this.resume && place) {
+      // Each chapter's start is kept (doc 02, "Saving"), and in the free life each arrival.
+      if (cameBack) this.keptAt = pointFor(this.areaId, spawn.x, spawn.y);
+      keepLife(app.store, this.life, { area: place, stage: this.stage, at: this.keptAt });
       this.restSaver.savedNow();
     }
 
@@ -691,6 +698,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         // Still among the others, full grown: it happens (T31, T123).
         if (id === 's5.spawn') this.beginSpawning();
       });
+      // In the free life the net comes again, and the shoal gathers again after it.
+      if (this.free) {
+        this.bus.on('threat:stage', ({ kind, stage: at }) => {
+          if (kind === 'net' && at === 'release') this.shoal.regroupAt(this.regroupPoint());
+        });
+      }
       if (life.stepsDone.has('s4.net') && !life.stepsDone.has('s4.shoal')) {
         this.shoal.regroupAt(this.regroupPoint());
       }
@@ -712,6 +725,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       height: this.motion.height,
       area: this.area.id,
       explore: this.explore,
+      free: this.free,
+      size: this.molting.growth,
+      bedFills: this.loaded.bedUnder(this.cameras.main.worldView),
       activity: this.activity.name,
       tucked: this.activity.tucked,
       zones: [...this.zones.current],
@@ -838,8 +854,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.audio.destroy();
       this.dayNight?.destroy();
       this.lid?.destroy();
-      // The next place starts with its own hunger (doc 10, "Hunger").
-      this.life.hunger = this.leavingTo ? null : this.feelings.values.hunger;
+      // In the story the next place starts with its own hunger (doc 10, "Hunger").
+      this.life.hunger = this.leavingTo && !this.free ? null : this.feelings.values.hunger;
       this.teller?.destroy();
       this.keeper.destroy();
       this.narrator?.clear();
@@ -1202,7 +1218,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.life.hunger = this.feelings.values.hunger;
       const at = pointFor(this.areaId, x, y);
       this.keptAt = at;
-      if (keepLife(app.store, this.life, { area: place, stage: STAGE_IN[this.areaId], at })) {
+      if (keepLife(app.store, this.life, { area: place, stage: this.stage, at })) {
         this.keeper.say('saved', t('notice.saved'));
       }
     }
@@ -1396,7 +1412,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         veryHungry: has('veryHungry'),
         visit: this.threats.director.stage !== 'idle',
         nearestShrimp: nearest,
-        atWayOut: !this.leaving && (this.area.exits ?? []).some((exit) => inRect(x, y, exit.zone)),
+        atWayOut:
+          !this.leaving &&
+          (this.area.exits ?? []).some((exit) => !exit.back && inRect(x, y, exit.zone)),
         premolt: this.molting.molt.premolt,
         shoalNear: this.shoal.near(x, y, STORY.shoalNear * this.bodyLengthPx),
         burrowed: this.activity.name === 'burrowing' && this.activity.tucked,
@@ -1423,6 +1441,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           : undefined,
       });
       if (teller.takeMoltDue()) this.answerMolt(this.molting.signal());
+      // Together again after the net, the shoal goes on with the player.
+      const together = this.shoal.near(
+        this.motion.x,
+        this.motion.y,
+        STORY.shoalNear * this.bodyLengthPx,
+      );
+      if (this.free && together >= STORY.regrouped) this.shoal.regroupAt(null);
     }
     this.narrator?.update(dt);
   }
@@ -1617,14 +1642,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.motion.y = after.y;
     }
     this.answerMolt(events);
-    // The view eases out as the new shell hardens (doc 10, "Molting").
-    const hardening = this.molting.molt.hardening;
-    if (hardening > 0) {
-      const by = MOLT.viewByMolts;
-      const molts = this.life.molts;
-      const ratio = (by[molts + 1] ?? by[by.length - 1] ?? 1) / (by[molts] ?? 1);
-      this.viewScale = this.viewFrom * (1 + (ratio - 1) * hardening);
-    }
   }
 
   /**
@@ -1800,7 +1817,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     for (const event of events) {
       if (event.type === 'done') {
         this.life.molts += 1;
-        this.viewFrom = this.viewScale;
         this.bus.emit('molt:done', { who: PLAYER, molts: this.life.molts });
         // A companion close by as the shell comes off stays in the journal.
         for (const id of this.shoal.companionsNear(this.motion.x, this.motion.y)) {
@@ -2131,8 +2147,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   }
 
   /**
-   * In the story, a way out that is open leads on to the next place, when
-   * the story goes there yet: the view fades and the life goes on there.
+   * A way out that is open leads to the next place, when the story goes
+   * there yet: the view fades and the life goes on there. In the free life
+   * every one is open, and they lead both ways (T163).
    */
   private leaveBy(): void {
     if (this.explore || this.leaving) return;
@@ -2142,7 +2159,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         inRect(x, y, one.zone) &&
         isPlayableArea(one.to) &&
         STORY_AREAS.has(one.to) &&
-        (one.needsStep === undefined || this.life.stepsDone.has(one.needsStep)),
+        isWayOpen(one, this.life),
     );
     if (!exit || !isPlayableArea(exit.to)) return;
     const to = exit.to;
@@ -2153,9 +2170,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const camera = this.cameras.main;
     camera.fadeOut(STORY.leaveFade * 1000, 0, 0, 0);
     camera.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-      const data: PlayData = { area: to, life: this.life, arriving: true };
+      const data: PlayData = { area: to, life: this.life, arriving: true, from: this.areaId };
       this.scene.restart(data);
     });
+  }
+
+  /** The stage the shrimp is at: the place's in the story, its own molts' in the free life (T163). */
+  private get stage(): LifeStage {
+    return this.free ? stageAfter(this.life.molts, MOLT) : STAGE_IN[this.areaId];
   }
 
   /** Cornered: the body flips away from the bird. A tail flip goes backward, so it faces the bird first. */
@@ -2543,7 +2565,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       return;
     }
     const life = { ...this.life, hunger: this.feelings.values.hunger };
-    keepLife(app.store, life, { area, stage: STAGE_IN[this.areaId], at: this.keptAt });
+    keepLife(app.store, life, { area, stage: this.stage, at: this.keptAt });
   }
 
   /** The view trails the shrimp a little and looks slightly ahead of it. */
@@ -2575,6 +2597,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (this.spawning.running || this.leaving) return;
     const phases = this.spawning.begin();
     if (phases.length === 0) return;
+    // No step brings it in the free life, but leaving now must still go on as the next one (T160).
+    if (this.free) this.life.stepsDone.add('s5.spawn');
     const bed = this.area.bed;
     const coast = bed ? bed.zone.x + bed.zone.w / 2 - this.motion.x : 1;
     this.eggs = new EggCloud(this, this.bodyLengthPx, this.motion, coast);
@@ -2585,12 +2609,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** One step of the spawning: the eggs, the view closing in, and its end. */
   private stepSpawning(dt: number): void {
     const gathering = this.area.gathering;
-    if (
-      this.explore &&
-      gathering &&
-      this.zones.current.has(gathering) &&
-      this.stillFor >= SPAWN.still
-    ) {
+    // In the free life, once full grown.
+    const ready = this.explore || (this.free && this.stage === 'adult');
+    if (ready && gathering && this.zones.current.has(gathering) && this.stillFor >= SPAWN.still) {
       this.beginSpawning();
     }
     if (!this.spawning.running) return;
@@ -2699,7 +2720,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private aim(): void {
     // Fear zooms in a little (MoodPresenter).
     const zoom =
-      CAMERA.zoom * this.presenter.zoom * this.viewScale * this.spawnZoom * this.drainZoom;
+      CAMERA.zoom * this.presenter.zoom * this.molting.view * this.spawnZoom * this.drainZoom;
     this.cameras.main.setZoom(zoom);
     const halfW = GAME_WIDTH / zoom / 2;
     const halfH = GAME_HEIGHT / zoom / 2;
@@ -2710,12 +2731,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
 
     // The bed is one repeating image the size of the view. It moves with the
     // view and its pattern is slid the other way, so the sand stays put.
-    const left = this.view.x - halfW - 2;
-    const top = this.view.y - halfH - 2;
-    this.loaded.placeGround(left, top);
+    const seen = {
+      x: this.view.x - halfW - 2,
+      y: this.view.y - halfH - 2,
+      w: halfW * 2 + 4,
+      h: halfH * 2 + 4,
+    };
+    this.loaded.placeGround(seen);
     // The light the eye has is about what it watches: her, or the egg it follows.
     const eye = this.spawnFocus ?? this.motion;
-    this.light.update(this.game.loop.delta / 1000, left, top, eye.x, eye.y);
+    this.light.update(this.game.loop.delta / 1000, seen, eye.x, eye.y);
   }
 }
 

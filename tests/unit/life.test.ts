@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { lifeAfter, newLife } from '../../src/core/progress/life';
+import { isFree, lifeAfter, newLife } from '../../src/core/progress/life';
+import { isWayOpen } from '../../src/core/progress/wayOut';
 
 /** A life well on its way, with a carnet and counts of its own. */
 function lived() {
@@ -24,6 +25,7 @@ function lived() {
     'missing.lagoon': 1,
     'released.channel.fish': 2,
     'led.lagoon.brise': 1,
+    mealsSinceMolt: 7,
     'best.seaweedSwim': 2,
   };
   return life;
@@ -43,11 +45,9 @@ describe('the life after (T123)', () => {
     expect(next.promptsShown).toEqual({ sense: 2 });
   });
 
-  it('begins its own story, its own body and its own bonds', () => {
+  it('begins with its own body, and no step done', () => {
     const next = lifeAfter(lived(), 2);
     expect(next.stepsDone.size).toBe(0);
-    expect(next.narrated.size).toBe(0);
-    expect(next.bonds).toEqual({});
     expect(next.molts).toBe(0);
     expect(next.favourite).toBeNull();
   });
@@ -61,6 +61,7 @@ describe('the life after (T123)', () => {
       'missing.lagoon',
       'released.channel.fish',
       'led.lagoon.brise',
+      'mealsSinceMolt',
     ]) {
       expect(next.stats[key], key).toBeUndefined();
     }
@@ -80,6 +81,48 @@ describe('the life after (T123)', () => {
     next.discoveries.add('place.lagoon');
     next.challenges['c1.tastes'] = 3;
     expect(old.discoveries.has('place.lagoon')).toBe(false);
+    next.bonds.nacre = 0.9;
+    next.narrated.add('narr.c1.meet');
     expect(old.challenges['c1.tastes']).toBe(2);
+    expect(old.bonds.nacre).toBe(0.6);
+    expect(old.narrated.has('narr.c1.meet')).toBe(false);
+  });
+});
+
+describe('the free life (T163)', () => {
+  it('begins with the second generation', () => {
+    expect(isFree(newLife())).toBe(false);
+    expect(isFree(lifeAfter(lived(), 2))).toBe(true);
+  });
+
+  it('carries the bonds over, and says nothing twice but how a life begins', () => {
+    const old = lived();
+    old.narrated.add('narr.c0.start').add('narr.c0.land').add('narr.c0.yolk');
+    const next = lifeAfter(old, 2);
+    expect(next.bonds).toEqual({ nacre: 0.6 });
+    expect([...next.narrated].sort()).toEqual(['narr.c0.yolk', 'narr.c1.arrive']);
+  });
+
+  it('gives way to the story again in a new life, which knows no one yet', () => {
+    const free = lifeAfter(lived(), 3);
+    const again = lifeAfter(free, 1);
+    expect(isFree(again)).toBe(false);
+    expect(again.bonds).toEqual({});
+    expect(again.narrated.size).toBe(0);
+    expect(again.stats.generation).toBe(3);
+    expect([...again.discoveries]).toEqual(['place.mangrove']);
+  });
+
+  it('opens every way out, both ways; the story opens each with its step, and none back', () => {
+    const story = newLife();
+    const out = { needsStep: 's1.molt' };
+    const back = { back: true };
+    expect(isWayOpen(out, story)).toBe(false);
+    story.stepsDone.add('s1.molt');
+    expect(isWayOpen(out, story)).toBe(true);
+    expect(isWayOpen(back, story)).toBe(false);
+    const free = lifeAfter(story, 2);
+    expect(isWayOpen(out, free)).toBe(true);
+    expect(isWayOpen(back, free)).toBe(true);
   });
 });

@@ -37,6 +37,12 @@ export function debugRequested(): boolean {
   return new URLSearchParams(window.location.search).has('debug');
 }
 
+/** `&painted`: the pictures kept as files in place of the ones drawn by code (D54). A trial. */
+export function paintedRequested(): boolean {
+  if (typeof window === 'undefined') return false;
+  return new URLSearchParams(window.location.search).has('painted');
+}
+
 /** `&time=dusk`: in explore mode, the time of day a place with a day cycle opens at. */
 export function exploreTime(): DayPhase | null {
   if (typeof window === 'undefined') return null;

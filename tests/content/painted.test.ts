@@ -64,7 +64,8 @@ describe('the painted files', () => {
     'of %s are all the painted ones it shows',
     (place) => {
       // Any name in the place's own data: its images, and its foods as `food.<kind>`.
-      const text = JSON.stringify(AREAS[place as keyof typeof AREAS]);
+      // The tank and the bag are scenes of their own and have none.
+      const text = JSON.stringify(AREAS[place as keyof typeof AREAS] ?? {});
       const shown = PAINTED_FILES.filter(
         (name) =>
           text.includes(`"${name}"`) ||

@@ -1,4 +1,4 @@
-import type { AreaId } from '../core/world/kinds';
+import type { PlaceId } from '../core/world/kinds';
 
 /**
  * Pictures painted ahead of time and kept as files in `public/assets/images/`,
@@ -7,7 +7,7 @@ import type { AreaId } from '../core/world/kinds';
  * here. In a place that lists nothing, every picture is drawn by code, and so
  * is one whose file does not come.
  */
-export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
+export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
   mangrove: [
     'mangrove.mud',
     'mangrove.sandmud',
@@ -84,6 +84,22 @@ export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
     'lagoon.bed',
   ],
   openSea: ['channel.bed', 'sea.ledge'],
+  tank: ['farm.tank.floor', 'farm.tank.wall', 'farm.tank.drain'],
+  bag: ['farm.bag'],
+  pond: [
+    'farm.pond.liner',
+    'farm.pond.bank',
+    'farm.pond.sludge',
+    'farm.pond.wheel',
+    'farm.pond.gate',
+    'farm.pond.boards',
+    'farm.pond.screen',
+    // "Another pond": what can change in it (D51).
+    'farm.pond.sand',
+    'farm.pond.dug',
+    'farm.pond.sheet',
+    'food.algaeFilm',
+  ],
 };
 
 /** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */

@@ -18,6 +18,7 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | A gamepad | The whole game played with one, menus and carnet included (D55, doc 03, T275 to T278) | Built. Left: tried with a real one, and the author's eye on its few texts (doc 09, open 110 to 112) |
 | A page for teachers | `enseignants.html` and `teachers.html`, beside the game (D56, T280 to T283) | Built and published, on the defaults of open 115 to 119 |
 | Painted art | One place at a time (D54). The mangrove is painted whole (T265 to T270), and so are the shrimp (T271, T272), the lagoon (T273, T274), the channel (T285, T286), the open sea (T287), the farm (T288, T289), the animals (T290, T291), the litter (T293) and the Drift (T294). Left: the new places of the coast after the story (D52), still drawn by code | Under way |
+| Plain narration | Every hard line of the narrator in everyday words, each said only when it is true on the screen (D59, T310 to T312) | Built. Left: the changed lines to be recorded again, and the author's eye on them (doc 09, open 128) |
 | Later | More languages, the other three stretches of doc 17 | |
 
 ## Next

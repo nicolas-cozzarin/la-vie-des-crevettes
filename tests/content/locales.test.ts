@@ -33,6 +33,16 @@ describe('locale files', () => {
     }
   });
 
+  it('keep each line of the narrator to twelve words (doc 13; D59)', () => {
+    for (const dictionary of Object.values(locales)) {
+      for (const [key, text] of Object.entries(dictionary)) {
+        if (!key.startsWith('narr.')) continue;
+        const words = text.split(/\s+/).filter((word) => /[\p{L}\d]/u.test(word));
+        expect(words.length, `${key}: ${text}`).toBeLessThanOrEqual(12);
+      }
+    }
+  });
+
   it('contain no exclamation marks, as the writing rules ask', () => {
     for (const dictionary of Object.values(locales)) {
       for (const [key, text] of Object.entries(dictionary)) {

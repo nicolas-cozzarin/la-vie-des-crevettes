@@ -6,12 +6,13 @@ import {
   type StoryAimId,
   type StoryMoment,
 } from '../core/progress/storyAims';
+import { SenseAsk } from '../core/progress/senseAsk';
 import type { ScentSource } from '../core/scent/ribbons';
 import { nearestCover, type CoverSpot } from '../core/world/cover';
 import { closestIn } from '../core/world/zones';
 import { AIM_LEADS } from '../data/aims';
 import type { AreaDef } from '../data/areas/types';
-import { AIM } from '../data/tuning';
+import { AIM, AIM_SENSE } from '../data/tuning';
 import { t } from '../i18n';
 import type { HudScene } from '../scenes/HudScene';
 
@@ -33,6 +34,7 @@ export interface AimAround {
  */
 export class StoryGuide {
   private readonly aims = new Aims(AIM);
+  private readonly ask = new SenseAsk(AIM_SENSE);
 
   constructor(private readonly hud: () => HudScene | null) {}
 
@@ -48,8 +50,16 @@ export class StoryGuide {
     return this.aims.shown;
   }
 
-  /** Once a frame. `dark`: how far the picture has gone dark, 0 to 1, as when cornered. */
-  update(dt: number, now: StoryMoment, dark = 0): void {
+  /** Whether the way of the aim is to be found with Sense, and it is time to say so (T304). */
+  get asksSense(): boolean {
+    return this.ask.due;
+  }
+
+  /**
+   * Once a frame. `dark`: how far the picture has gone dark, 0 to 1, as when
+   * cornered. `sensing`: whether Sense is held.
+   */
+  update(dt: number, now: StoryMoment, dark = 0, sensing = false): void {
     const next = storyAim(now);
     const { current } = this;
     if (current !== next) {
@@ -59,6 +69,9 @@ export class StoryGuide {
       if (next && isUrgent(next)) this.aims.hurry();
     }
     this.aims.step(dt);
+    // Sense itself is an aim of the mangrove, and is not asked for before.
+    const led = next && now.done.has('s1.sense') && AIM_LEADS[next] ? next : null;
+    this.ask.step(dt, led, sensing);
     const shown = this.aims.shown;
     this.hud()?.aim(
       shown ? t(`line.aim.${shown.id}`) : null,

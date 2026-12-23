@@ -6,11 +6,14 @@ import {
   storyAim,
   type StoryMoment,
 } from '../../src/core/progress/storyAims';
+import { SenseAsk } from '../../src/core/progress/senseAsk';
+import { atSide } from '../../src/core/world/zones';
 import { AIM_LEADS, AIM_PROMPTS } from '../../src/data/aims';
 import { channel } from '../../src/data/areas/channel';
 import { lagoon } from '../../src/data/areas/lagoon';
 import { mangrove } from '../../src/data/areas/mangrove';
 import { openSea } from '../../src/data/areas/openSea';
+import { shadow } from '../../src/data/areas/shadow';
 import { STORY_STEPS } from '../../src/data/story';
 import en from '../../src/locales/en.json';
 
@@ -79,7 +82,9 @@ describe("the story's aims (doc 12, D57)", () => {
 
   it('the channel, the shadow and the open sea', () => {
     expect(storyAim(at(3))).toBe('tide');
-    expect(storyAim(at(3, ['s3.tide']))).toBe('sea');
+    // Closed until the fish has gone twice: nobody is sent to it before.
+    expect(storyAim(at(3, ['s3.tide']))).toBe('tide');
+    expect(storyAim(at(3, ['s3.tide', 's3.fish2']))).toBe('sea');
     expect(storyAim(at(4))).toBe('sea');
     expect(storyAim(at(4, ['s4.net']))).toBe('others');
     expect(storyAim(at(4, ['s4.net', 's4.shoal']))).toBe('sea');
@@ -118,15 +123,56 @@ describe("the story's aims (doc 12, D57)", () => {
   it('each aim has its words, and leads only to what its place has', () => {
     for (const aim of STORY_AIMS) expect(en).toHaveProperty([`line.aim.${aim}`]);
     for (const prompt of Object.values(AIM_PROMPTS)) expect(en).toHaveProperty([prompt]);
-    const { deeper, blue, join } = AIM_LEADS;
+    const { deeper, blue, join, others } = AIM_LEADS;
     expect(
       mangrove.triggers?.some(({ id }) => id === (deeper as { trigger: string }).trigger),
     ).toBe(true);
     for (const lead of [blue, join]) {
       expect(openSea.zones?.some(({ id }) => id === (lead as { zone: string }).zone)).toBe(true);
     }
-    for (const area of [mangrove, lagoon, channel]) {
+    expect((others as { zone: string }).zone).toBe(shadow.regroup);
+    for (const area of [mangrove, lagoon, channel, shadow]) {
       expect(area.exits?.some((exit) => !exit.back)).toBe(true);
     }
+  });
+});
+
+describe('Sense asked for on the way of an aim (T304)', () => {
+  const tuning = { after: 6, again: 20 };
+
+  it('comes once the aim has stood a while, goes with Sense, and comes back later', () => {
+    const ask = new SenseAsk(tuning);
+    ask.step(5, 'shell', false);
+    expect(ask.due).toBe(false);
+    ask.step(1, 'shell', false);
+    expect(ask.due).toBe(true);
+    ask.step(0.1, 'shell', true);
+    expect(ask.due).toBe(false);
+    ask.step(19, 'shell', false);
+    expect(ask.due).toBe(false);
+    ask.step(1, 'shell', false);
+    expect(ask.due).toBe(true);
+  });
+
+  it('begins again with each aim, and never without one', () => {
+    const ask = new SenseAsk(tuning);
+    ask.step(6, 'shell', false);
+    ask.step(1, 'join', false);
+    expect(ask.due).toBe(false);
+    ask.step(5, 'join', false);
+    expect(ask.due).toBe(true);
+    ask.step(60, null, false);
+    expect(ask.due).toBe(false);
+  });
+});
+
+describe('the open edges of a place (T303)', () => {
+  it('are felt close to the sides named, and only there', () => {
+    const { size, openEdges = [] } = openSea;
+    expect(openEdges).toEqual(['left', 'top', 'bottom']);
+    expect(atSide(41, 2300, size, openEdges, 90)).toBe(true);
+    expect(atSide(3000, 5960, size, openEdges, 90)).toBe(true);
+    expect(atSide(5990, 3000, size, openEdges, 90)).toBe(false);
+    expect(atSide(3000, 3000, size, openEdges, 90)).toBe(false);
   });
 });

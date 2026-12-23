@@ -78,7 +78,8 @@ export function storyAim(now: StoryMoment): StoryAimId | null {
     case 2:
       return lagoon(now);
     case 3:
-      return now.done.has('s3.tide') || now.done.has('s3.fish2') ? 'sea' : 'tide';
+      // The way out opens once the fish has gone twice. Until then, with the others, who go there too.
+      return now.done.has('s3.fish2') ? 'sea' : 'tide';
     case 4:
       return now.done.has('s4.net') && !now.done.has('s4.shoal') ? 'others' : 'sea';
     case 5:
@@ -127,7 +128,7 @@ const DONE_BY: Partial<Record<StoryAimId, string>> = {
   sand: 's2.burrow',
   dusk: 's2.dusk',
   bond: 's2.bond',
-  tide: 's3.tide',
+  tide: 's3.fish2',
   others: 's4.shoal',
   blue: 's5.blue',
   still: 's5.spawn',

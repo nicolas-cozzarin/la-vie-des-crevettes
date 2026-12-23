@@ -286,7 +286,7 @@ export class StoryTeller {
   /**
    * The molt signal is due: 60 s after the first greeting, once the bird has
    * gone; in the lagoon after the dawn fish; in the open sea a while after
-   * arriving, at the shelf's edge (T123). In the free life, after enough full
+   * arriving, or on leaving the shelf (T123, T303). In the free life, after enough full
    * meals since the last (T37). True once, on the frame it comes due.
    */
   takeMoltDue(): boolean {
@@ -294,7 +294,8 @@ export class StoryTeller {
     if (this.free) {
       if ((this.life.stats.mealsSinceMolt ?? 0) < MOLT.meals) return false;
     } else if (this.chapter === 5) {
-      if (this.story.has('s5.molt') || this.time < STORY.moltAfterArrive) return false;
+      if (this.story.has('s5.molt')) return false;
+      if (this.time < STORY.moltAfterArrive && !this.story.has('s5.blue')) return false;
     } else if (this.chapter === 2) {
       if (this.story.has('s2.molt')) return false;
       if (this.sinceFish === null || this.sinceFish < STORY.moltAfterFish) return false;

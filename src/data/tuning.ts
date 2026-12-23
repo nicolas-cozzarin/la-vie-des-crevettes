@@ -1536,8 +1536,14 @@ export const STORY = {
   coastDoor: 6,
   /** Seconds in the tide pools before the shrimp is told it is passing through (`narr.coast.passing`). */
   coastPassing: 75,
-  /** Chapter 5: seconds after arriving at the shelf's edge, the last molt's signal (T123). */
+  /**
+   * Chapter 5: seconds after arriving at the shelf's edge, the last molt's
+   * signal (T123). It comes sooner if the shrimp leaves the shelf, while its
+   * only shelter is still close (T303).
+   */
   moltAfterArrive: 20,
+  /** This close to a side where a place ends with nothing to see, it is said (T303). Pixels. */
+  openEdge: 90,
 };
 
 /** Saving at rest (doc 02, "Saving"). Seconds. */
@@ -1566,6 +1572,12 @@ export const AIM = {
   stay: 1.4,
   go: 0.8,
 };
+
+/**
+ * When an aim that leads somewhere brings Sense's prompt (T304). Seconds in
+ * which it is not done, from its start, and again from the last use of Sense.
+ */
+export const AIM_SENSE = { after: 6, again: 20 };
 
 /** Molting (doc 10, "Molting"). Seconds unless said. */
 export const MOLT = {

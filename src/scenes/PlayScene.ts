@@ -46,7 +46,7 @@ import { CHALLENGE_TARGETS } from '../data/challenges';
 import { COAST_FOODS, FOOD_KINDS, type FoodKind, type LifeStage } from '../core/world/kinds';
 import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
-import { gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
+import { atSide, gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { isFree, lifeAfter, newLife, type Life } from '../core/progress/life';
 import type { StoryMoment } from '../core/progress/storyAims';
 import { isWayOpen } from '../core/progress/wayOut';
@@ -1630,9 +1630,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         nearestShrimp: nearest,
         atWayOut:
           !this.leaving &&
-          (this.area.exits ?? []).some(
+          ((this.area.exits ?? []).some(
             (exit) => !exit.back && !exit.coast && inRect(x, y, exit.zone),
-          ),
+          ) ||
+            atSide(x, y, this.area.size, this.area.openEdges ?? [], STORY.openEdge)),
         premolt: this.molting.molt.premolt,
         shoalNear: this.shoal.near(x, y, STORY.shoalNear * this.bodyLengthPx),
         burrowed: this.activity.name === 'burrowing' && this.activity.tucked,
@@ -1668,7 +1669,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       if (this.free && together >= STORY.regrouped) this.shoal.regroupAt(null);
     }
-    this.guide?.update(dt, this.moment(), this.threats.cornered.darkness);
+    this.guide?.update(
+      dt,
+      this.moment(),
+      this.threats.cornered.darkness,
+      this.activity.name === 'sensing',
+    );
     this.narrator?.update(dt);
   }
 
@@ -1790,8 +1796,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         action = 'greet';
       }
     }
+    // The way of an aim that is out of sight: Sense shows it (T304).
+    const led = key === null && !locked && this.activity.name === 'free' && !this.inPondWater;
+    const toSense = led && this.guide?.asksSense === true;
+    if (toSense) {
+      key = 'prompt.sense';
+      action = 'sense';
+    }
     if (key !== this.promptNow) {
-      const asked = changed !== null || key === `prompt.${aim}` || key === how;
+      const asked = changed !== null || toSense || key === `prompt.${aim}` || key === how;
       if (key !== null && !asked) {
         const shown = this.life.promptsShown;
         const times = shown[key] ?? 0;

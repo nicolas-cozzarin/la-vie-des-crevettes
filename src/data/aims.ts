@@ -45,8 +45,9 @@ export const AIM_LEADS: Readonly<Partial<Record<StoryAimId, AimLead>>> = {
   dusk: 'shrimp',
   bond: 'companion',
   sea: 'wayOut',
-  tide: 'wayOut',
-  others: 'shrimp',
+  tide: 'shrimp',
+  // Where the shoal gathers again: none of them can be tasted from afar.
+  others: { zone: 'after' },
   blue: { zone: 'B' },
   join: { zone: 'D' },
 };

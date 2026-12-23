@@ -32,6 +32,18 @@ export function closestIn(rect: Rect, x: number, y: number): { x: number; y: num
   };
 }
 
+/** Whether a point is within `reach` of one of these sides of a place. */
+export function atSide(
+  x: number,
+  y: number,
+  size: { w: number; h: number },
+  sides: readonly ('left' | 'right' | 'top' | 'bottom')[],
+  reach: number,
+): boolean {
+  const away = { left: x, right: size.w - x, top: y, bottom: size.h - y };
+  return sides.some((side) => away[side] <= reach);
+}
+
 /** How far a point is from a rectangle: nought inside it. */
 export function gapToRect(x: number, y: number, rect: Rect): number {
   const dx = Math.max(rect.x - x, 0, x - rect.x - rect.w);

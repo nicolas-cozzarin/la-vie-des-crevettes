@@ -53,6 +53,8 @@ export interface TeachersPage {
 
 export function teachersPage(lang: Lang): TeachersPage {
   const words = new Translator({ fr, en }, lang);
+  /** Between two sources: French puts a space before the semicolon. */
+  const between = lang === 'fr' ? `${NBSP}; ` : '; ';
   // The names the game gives to what the page speaks of.
   const names = {
     about: words.t('title.menu.about'),
@@ -94,7 +96,7 @@ export function teachersPage(lang: Lang): TeachersPage {
             <h4>${raw(`card.${id}.question`)}</h4>
             <p>${raw(`card.${id}.text`)}</p>
             <p class="small">${raw('teach.facts.place', { place: words.t(`name.place.${place}`) })}<br />
-              ${raw('journal.source', { source: '{source}' }).replace('{source}', card.sources.map(source).join('; '))}</p>
+              ${raw('journal.source', { source: '{source}' }).replace('{source}', card.sources.map(source).join(between))}</p>
           </article>`;
   };
 

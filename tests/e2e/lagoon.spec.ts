@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { nextFrame } from './frame';
 
 /** Release 0.2: the lagoon, chapter 2 (doc 08). */
 
@@ -635,6 +636,8 @@ test.describe("a companion's molt", () => {
     }
     const brise = () =>
       page.evaluate(() => window.__lvdc?.shrimp()?.find((one) => one.id === 'brise') ?? null);
+    // The shoal must have seen the night before she begins, or she is let molt a second time in it.
+    await nextFrame(page);
     await page.keyboard.press('Shift+F8');
     await page.waitForFunction(() =>
       window.__lvdc?.shrimp()?.some((one) => one.id === 'brise' && one.molt === 'signal'),

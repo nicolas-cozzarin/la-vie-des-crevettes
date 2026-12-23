@@ -20,6 +20,10 @@
       "of": "b0e0812c",
       "seconds": 4.65
     },
+    "fact.greenWater": {
+      "of": "1aaa33d4",
+      "seconds": 2.95
+    },
     "fact.grooming": {
       "of": "9c75f828",
       "seconds": 6.3
@@ -36,6 +40,14 @@
       "of": "b75015d8",
       "seconds": 5.3
     },
+    "fact.howDense": {
+      "of": "9e26326d",
+      "seconds": 5.43
+    },
+    "fact.howYoung": {
+      "of": "3e7ddf22",
+      "seconds": 4.26
+    },
     "fact.inPonds": {
       "of": "049fbbe5",
       "seconds": 4.99
@@ -43,6 +55,10 @@
     "fact.journey": {
       "of": "81c92945",
       "seconds": 5.49
+    },
+    "fact.lastMinutes": {
+      "of": "9049c185",
+      "seconds": 4.91
     },
     "fact.molt": {
       "of": "226f51e4",
@@ -56,6 +72,14 @@
       "of": "81e67c15",
       "seconds": 6.19
     },
+    "fact.nightWater": {
+      "of": "cd73b286",
+      "seconds": 4.47
+    },
+    "fact.noSand": {
+      "of": "c80ef56b",
+      "seconds": 5.28
+    },
     "fact.noise": {
       "of": "39843b08",
       "seconds": 6.24
@@ -67,6 +91,10 @@
     "fact.oneEye": {
       "of": "905e444f",
       "seconds": 6.11
+    },
+    "fact.paleDark": {
+      "of": "bb39970b",
+      "seconds": 5.22
     },
     "fact.pondWater": {
       "of": "40b24549",
@@ -92,13 +120,25 @@
       "of": "0a2b2f3e",
       "seconds": 4.41
     },
+    "fact.shortAntennae": {
+      "of": "cb167b30",
+      "seconds": 4.78
+    },
     "fact.sleep": {
       "of": "8854e3a6",
       "seconds": 6.11
     },
+    "fact.softAmong": {
+      "of": "d6b950c0",
+      "seconds": 4.62
+    },
     "fact.tailflip": {
       "of": "a7ae4ff3",
       "seconds": 5.07
+    },
+    "fact.tankToPond": {
+      "of": "89eff362",
+      "seconds": 5.59
     },
     "fact.thinWater": {
       "of": "250cd13b",
@@ -380,6 +420,86 @@
       "of": "d93b726d",
       "seconds": 2.4
     },
+    "narr.f.breathe": {
+      "of": "c307af99",
+      "seconds": 1.44
+    },
+    "narr.f.cold": {
+      "of": "0d13db6f",
+      "seconds": 2.87
+    },
+    "narr.f.dark": {
+      "of": "3f4a8858",
+      "seconds": 3.16
+    },
+    "narr.f.drain": {
+      "of": "78485b9a",
+      "seconds": 2.38
+    },
+    "narr.f.eat": {
+      "of": "57c7a937",
+      "seconds": 3.71
+    },
+    "narr.f.edge": {
+      "of": "ea297c87",
+      "seconds": 1.72
+    },
+    "narr.f.gate": {
+      "of": "2c7d285e",
+      "seconds": 2.27
+    },
+    "narr.f.liner": {
+      "of": "c03bdcf0",
+      "seconds": 3
+    },
+    "narr.f.noRoom": {
+      "of": "67b72ce0",
+      "seconds": 4.36
+    },
+    "narr.f.others": {
+      "of": "31c51817",
+      "seconds": 3.4
+    },
+    "narr.f.pond": {
+      "of": "2c666ef0",
+      "seconds": 3.21
+    },
+    "narr.f.pull": {
+      "of": "3eeefca8",
+      "seconds": 3.27
+    },
+    "narr.f.rest": {
+      "of": "27cab21f",
+      "seconds": 2.64
+    },
+    "narr.f.short": {
+      "of": "9856a0fa",
+      "seconds": 2.69
+    },
+    "narr.f.soft": {
+      "of": "5058526e",
+      "seconds": 2.77
+    },
+    "narr.f.start": {
+      "of": "d9e2f9ac",
+      "seconds": 3.42
+    },
+    "narr.f.thin": {
+      "of": "58eed8b8",
+      "seconds": 3.32
+    },
+    "narr.f.wall": {
+      "of": "38d9047b",
+      "seconds": 3.32
+    },
+    "narr.f.warm": {
+      "of": "7524e88d",
+      "seconds": 2.93
+    },
+    "narr.f.wild": {
+      "of": "29f626f3",
+      "seconds": 3.27
+    },
     "narr.favourite": {
       "of": "5edf626c",
       "seconds": 2.85
@@ -454,6 +574,10 @@
       "of": "91279702",
       "seconds": 5.98
     },
+    "fact.greenWater": {
+      "of": "850e07dc",
+      "seconds": 3.92
+    },
     "fact.grooming": {
       "of": "e6efae81",
       "seconds": 8.54
@@ -470,6 +594,14 @@
       "of": "d5f9adda",
       "seconds": 6.35
     },
+    "fact.howDense": {
+      "of": "473ef364",
+      "seconds": 4.83
+    },
+    "fact.howYoung": {
+      "of": "d6f32e09",
+      "seconds": 6.84
+    },
     "fact.inPonds": {
       "of": "d92e8c59",
       "seconds": 6.56
@@ -477,6 +609,10 @@
     "fact.journey": {
       "of": "213c4fff",
       "seconds": 5.72
+    },
+    "fact.lastMinutes": {
+      "of": "a2404a2f",
+      "seconds": 5.51
     },
     "fact.molt": {
       "of": "8466b484",
@@ -490,6 +626,14 @@
       "of": "d43c8fbc",
       "seconds": 7.11
     },
+    "fact.nightWater": {
+      "of": "8df124e3",
+      "seconds": 4.31
+    },
+    "fact.noSand": {
+      "of": "455b5894",
+      "seconds": 6.35
+    },
     "fact.noise": {
       "of": "d714ee78",
       "seconds": 7.47
@@ -501,6 +645,10 @@
     "fact.oneEye": {
       "of": "26d2f229",
       "seconds": 6.87
+    },
+    "fact.paleDark": {
+      "of": "0ee1bd33",
+      "seconds": 5.98
     },
     "fact.pondWater": {
       "of": "f3a42f66",
@@ -526,13 +674,25 @@
       "of": "689c8c08",
       "seconds": 4.6
     },
+    "fact.shortAntennae": {
+      "of": "0ffe6bed",
+      "seconds": 6.11
+    },
     "fact.sleep": {
       "of": "c5e75835",
       "seconds": 8.44
     },
+    "fact.softAmong": {
+      "of": "b4fe5e24",
+      "seconds": 6.61
+    },
     "fact.tailflip": {
       "of": "809b5f1f",
       "seconds": 5.33
+    },
+    "fact.tankToPond": {
+      "of": "eb515b24",
+      "seconds": 6.58
     },
     "fact.thinWater": {
       "of": "c229f766",
@@ -813,6 +973,86 @@
     "narr.cornered": {
       "of": "ce679320",
       "seconds": 4.1
+    },
+    "narr.f.breathe": {
+      "of": "6c913a86",
+      "seconds": 2.09
+    },
+    "narr.f.cold": {
+      "of": "53f61d31",
+      "seconds": 3.6
+    },
+    "narr.f.dark": {
+      "of": "2f0b3b72",
+      "seconds": 4.65
+    },
+    "narr.f.drain": {
+      "of": "80c01e39",
+      "seconds": 2.85
+    },
+    "narr.f.eat": {
+      "of": "8de632af",
+      "seconds": 4
+    },
+    "narr.f.edge": {
+      "of": "9088bb33",
+      "seconds": 1.28
+    },
+    "narr.f.gate": {
+      "of": "3a2d236d",
+      "seconds": 3.16
+    },
+    "narr.f.liner": {
+      "of": "37988cc1",
+      "seconds": 3.34
+    },
+    "narr.f.noRoom": {
+      "of": "7d26f4c3",
+      "seconds": 4.73
+    },
+    "narr.f.others": {
+      "of": "488a1c6c",
+      "seconds": 5.07
+    },
+    "narr.f.pond": {
+      "of": "3db020a7",
+      "seconds": 3.32
+    },
+    "narr.f.pull": {
+      "of": "859fda74",
+      "seconds": 3.63
+    },
+    "narr.f.rest": {
+      "of": "3b47a3cb",
+      "seconds": 4.1
+    },
+    "narr.f.short": {
+      "of": "7971b301",
+      "seconds": 4.18
+    },
+    "narr.f.soft": {
+      "of": "ff8fa8c1",
+      "seconds": 3.53
+    },
+    "narr.f.start": {
+      "of": "c38615da",
+      "seconds": 3.89
+    },
+    "narr.f.thin": {
+      "of": "a5845a01",
+      "seconds": 3.21
+    },
+    "narr.f.wall": {
+      "of": "c45d106b",
+      "seconds": 3.4
+    },
+    "narr.f.warm": {
+      "of": "7742343c",
+      "seconds": 3.84
+    },
+    "narr.f.wild": {
+      "of": "880aad74",
+      "seconds": 3.84
     },
     "narr.favourite": {
       "of": "7183f251",

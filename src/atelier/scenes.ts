@@ -6,7 +6,7 @@ import { mangrove } from '../data/areas/mangrove';
 import type { AreaDef } from '../data/areas/types';
 import { paintImage } from '../art/paintImage';
 import { renderScene, type SceneView } from './scene';
-import { drawStillShrimp, type StillShrimp } from './stillShrimp';
+import { drawStillShrimp, type StillShrimp } from '../art/stillShrimp';
 
 /** What the game shows at once, in design pixels: 1920 by 1080 enlarged 1.4 times. */
 const VIEW_W = 1920 / 1.4;

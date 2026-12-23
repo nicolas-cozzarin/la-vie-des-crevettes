@@ -67,6 +67,7 @@ Status: 2026-12-22. One row per decision. Change a decision here first, then in 
 | D48 | Facts said in play | Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing, even without opening the journal. When a card comes, the narrator says its fact in short, as a subtitle now and as voice later (D47); the card in the journal keeps the full text and its reference. Card texts state the fact plainly, without "in a study". Numbers and the word "suffering" may be said where a source supports them. Still no appeals, no telling the player what to do, and rule 2 is unchanged. Play stays somewhat fun, and nature is not shown as idyllic (D41). Every card held back is released, its sources checked online first and its text fixed where they did not support it. Changes D3 and rule 3 of `CLAUDE.md` | Decided 2026-11-28 by the author | 07, 13, 18, `CLAUDE.md` |
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 | D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
+| D51 | Another pond | The farm's pond can be lived again, once its life has been lived to the end. After each night the player picks one of four things to change: fewer shrimp, a floor of sand, sheets to hide under, more air in the water. The changes add up. Each lets the shrimp do one thing that could not be done before, and brings one fact with its source. After the four comes one calm day, then the same gate. The farm life itself is unchanged. No text says which is better | Ordered 2026-12-23 by the author ("a different pond each night"). Its lines and facts accepted as written the same day. How it goes: Claude's defaults, open 70 to 72 | 07, 10 to 14, 18 |
 
 ## Smaller choices
 
@@ -118,6 +119,7 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 23 to 27 | T151 to T157: the farm life's five cards, their fact lines, their questions and when they come, and how the last night goes |
 | 28 | T158: the farm's sounds as made by code, and a quiet title |
 | 29 | T159: the five challenges that teach, and "With the tide" in place of "Carried in" |
+| 70 to 72 | D51: "Another pond" is its own line on the title, once the farm's life has been lived to its end, and that life stays as it is; four changes, in any order, which add up; the same gate at the end, after one calm day |
 
 ### Asked on 2026-12-23, waiting
 
@@ -136,6 +138,8 @@ The author was asked, and said to go on. Say so if any is wrong.
 2026-11-16: the pond life's farm, shape and entry (T50 to T52), litter (T53), the Drift (T54), the sting (D46), the hunters (D44), the foods (D45), the "How many" card (T17), the new goals (D36), the pistol shrimp and goby (D14), T35, T36, T40, `pulse` and `gutLine` (T55), thirty cards and those of "Among humans" (D38), the shoal's line (T56), naming each companion once, spoken narration (D47), the French reader (the author).
 
 2026-12-23, danger remembered as a scent (doc 08): yes to building it, and yes to its line, "You remember the danger, and the place." / "Tu te souviens du danger, et de l'endroit." (T207).
+
+2026-12-23, "Another pond": the eleven lines, the words on the title and the page, and the four facts with their cards, accepted as written (73, 74; D51).
 
 2026-12-23, the farm life: an aim in each place, said and shown; three nights; the narrator's lines; the double page and its opening at the end; the pond more crowded and better animated (D50).
 

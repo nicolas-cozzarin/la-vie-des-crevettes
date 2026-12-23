@@ -10,8 +10,8 @@ import { seededRandom } from '../random';
  * little way, or flips off when startled.
  */
 
-/** What a stranger is doing. `flip` is a tail flip, tail first. */
-export type Doing = 'rest' | 'walk' | 'graze' | 'groom' | 'swim' | 'flip';
+/** What a stranger is doing. `flip` is a tail flip, tail first; `dig` is lying dug into sand (D51). */
+export type Doing = 'rest' | 'walk' | 'graze' | 'groom' | 'swim' | 'dig' | 'flip';
 /** What one may choose to do next by itself. */
 type Chosen = Exclude<Doing, 'flip'>;
 
@@ -25,11 +25,15 @@ export interface PondCrowdTuning {
   gone: number;
   /** Their size against the player's, from and to. */
   size: [number, number];
+  /** Sheltering (D51): how many of those whose place is within `reach` BL of a shelter live under it. */
+  shelter: { share: number; reach: number };
   /** BL a second of a walk on the liner, and of a short swim. */
   walk: number;
   swim: number;
   /** Seconds each thing they do lasts, from and to. */
   lasts: Record<Chosen, [number, number]>;
+  /** Seconds within which those dug in come out as the night falls (D51). */
+  out: number;
   /** How often each is chosen next, against the others, by day and by night. */
   chosen: Record<'day' | 'night', Record<Chosen, number>>;
   /** BL from its own place at which one turns back. */
@@ -114,6 +118,13 @@ export interface PondFloor {
   h: number;
 }
 
+/** Something in the water to be under, in pixels. */
+export interface Shelter {
+  x: number;
+  y: number;
+  r: number;
+}
+
 /** What one step brought about. */
 export interface PondCrowdStep {
   /** The stranger that walked into the player, or null (doc 18, `crowded`: a harmless startle). */
@@ -125,11 +136,16 @@ export interface PondCrowdStep {
 const ROW = Math.sqrt(3) / 2;
 /** Lattice places are numbered row by row; no pond is this many places wide. */
 const ROW_SPAN = 65536;
-const DOINGS: readonly Chosen[] = ['rest', 'walk', 'graze', 'groom', 'swim'];
+const DOINGS: readonly Chosen[] = ['rest', 'walk', 'graze', 'groom', 'swim', 'dig'];
 
 /** A number from 0 to 1 that is this stranger's own, and never changes. */
 function ownShare(one: Stranger): number {
   return (Math.abs(one.cell) * 0.618034) % 1;
+}
+
+/** Whether what it is doing takes it somewhere. */
+function moves(one: Stranger): boolean {
+  return one.doing === 'walk' || one.doing === 'swim' || one.doing === 'flip';
 }
 
 /** Whether it is off the liner now, and drawn so. */
@@ -164,12 +180,19 @@ export class PondCrowd {
     private readonly floor: PondFloor,
     private readonly bodyLengthPx: number,
     private readonly seed: number,
+    /** Where some of them shelter: the hanging sheets of "Another pond" (D51). */
+    private readonly shelters: readonly Shelter[] = [],
   ) {
     this.px = (bl) => bl * bodyLengthPx;
   }
 
   /** By night they rest less and walk more (doc 18, "The pond": "At night they move"). */
   setNight(night: boolean): void {
+    if (night && !this.night) {
+      for (const one of this.members) {
+        if (one.doing === 'dig') one.wait = Math.min(one.wait, this.draw(one) * this.tuning.out);
+      }
+    }
     this.night = night;
   }
 
@@ -307,9 +330,18 @@ export class PondCrowd {
           if (one.follower) this.stayNear(one, player);
         }
       }
-      if (!one.risen && one.doing !== 'walk' && one.doing !== 'swim' && one.doing !== 'flip') {
+      if (!one.risen && !moves(one)) {
         one.vx *= fade;
         one.vy *= fade;
+      }
+      if (one.doing === 'dig') {
+        // In the sand the water does not carry it. Walked into, it comes out and goes.
+        one.vx = 0;
+        one.vy = 0;
+        const dx = one.x - player.x;
+        const dy = one.y - player.y;
+        if (Math.hypot(dx, dy) < touch) this.walk(one, Math.atan2(dy, dx));
+        else continue;
       }
       const water = carry(one.x, one.y);
       one.x += (one.vx + water.x) * dt;
@@ -445,7 +477,7 @@ export class PondCrowd {
     if (this.botherIn > 0) return;
     const reach = this.px(this.tuning.bother.reach);
     const one = this.nearest(player.x, player.y, reach, 6).find(
-      (each) => each.doing !== 'walk' && each.doing !== 'flip' && !each.follower,
+      (each) => !moves(each) && each.doing !== 'dig' && !each.follower,
     );
     if (!one) return;
     this.botherIn = this.every;
@@ -467,7 +499,7 @@ export class PondCrowd {
   /** Startled, perhaps: it flips off a moment later. */
   private startle(one: Stranger, passes: boolean): void {
     const t = this.tuning.flip;
-    if (one.startle || one.doing === 'flip' || one.follower) return;
+    if (one.startle || one.doing === 'flip' || one.doing === 'dig' || one.follower) return;
     const draw = this.draw(one);
     if (draw >= t.share) return;
     one.startle = { in: (draw / t.share) * t.late, passes };
@@ -590,8 +622,14 @@ export class PondCrowd {
     const reach = spacing * t.jitter;
     const angle = random() * Math.PI * 2;
     const off = Math.sqrt(random()) * reach;
-    const x = homeX + Math.cos(angle) * off;
-    const y = homeY + Math.sin(angle) * off;
+    const under = this.shelterFor(homeX, homeY, random);
+    // Under a shelter, anywhere under it; else a little off its place.
+    const x = under
+      ? under.x + Math.cos(angle) * under.r * 0.8 * (off / reach)
+      : homeX + Math.cos(angle) * off;
+    const y = under
+      ? under.y + Math.sin(angle) * under.r * 0.8 * (off / reach)
+      : homeY + Math.sin(angle) * off;
     const f = this.floor;
     const margin = this.px(t.apart) / 2;
     if (x < f.x + margin || x > f.x + f.w - margin || y < f.y + margin || y > f.y + f.h - margin) {
@@ -621,6 +659,21 @@ export class PondCrowd {
       from: null,
       home: { x, y },
     };
+  }
+
+  /** The shelter one lives under, for a share of those with one near their place, or null. */
+  private shelterFor(x: number, y: number, random: () => number): Shelter | null {
+    if (this.shelters.length === 0) return null;
+    const { share, reach } = this.tuning.shelter;
+    let best: Shelter | null = null;
+    let gap = this.px(reach);
+    for (const one of this.shelters) {
+      const away = Math.hypot(one.x - x, one.y - y);
+      if (away > gap) continue;
+      best = one;
+      gap = away;
+    }
+    return best && random() < share ? best : null;
   }
 
   /** What it does next: after anything that moves it, something that does not, and by night more moving. */
@@ -708,16 +761,21 @@ export class PondCrowd {
         const distance = Math.hypot(dx, dy);
         if (distance >= apart || distance === 0) continue;
         const push = ((apart - distance) / distance) * 0.25;
-        one.x -= dx * push;
-        one.y -= dy * push;
-        other.x += dx * push;
-        other.y += dy * push;
+        // One dug in stays where it is: the other goes round.
+        if (one.doing !== 'dig') {
+          one.x -= dx * push;
+          one.y -= dy * push;
+        }
+        if (other.doing !== 'dig') {
+          other.x += dx * push;
+          other.y += dy * push;
+        }
       }
       // At rest it gives way; one on a walk may walk into the player, and bumps it.
       const px = one.x - player.x;
       const py = one.y - player.y;
       const away = Math.hypot(px, py);
-      if (one.doing !== 'walk' && away < keep && away > 0) {
+      if (one.doing !== 'walk' && one.doing !== 'dig' && away < keep && away > 0) {
         const push = (keep - away) / away;
         one.x += px * push;
         one.y += py * push;

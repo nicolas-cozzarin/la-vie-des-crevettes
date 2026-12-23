@@ -419,6 +419,10 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `farm.pond.boards` | 640 by 660 | Built (T157). Clear but for the boards across the passage at 160 to 196 down: the top one's edge with its grain, and the water spilling over it, churned pale. Drawn over `farm.pond.gate`, under what swims over it; taken out as the gate opens |
 | `farm.pond.screen` | 640 by 660 | Built (T157). Clear but for the screen across the mouth at 26 to 56 down: a dark frame, a fine mesh, film and silt caught on it. Drawn over the wild shrimp that come up to it; lifted out as the gate opens |
 | `farm.pond.net` | 512 | Built (T157). The bag net's mesh as a shadow on the clay: a soft grid, its lines bowed where it sags, fading out toward the edges. Shown in the gate's passage once it is open, 3.2 BL across |
+| `farm.pond.sand` | 1024, tile | Built (T211). "Another pond": sand laid over the liner, under the same green water: pale brown, grains, short low ripples broken here and there. In `src/art/painters/farmChanges.ts` |
+| `farm.pond.dug` | 256 by 146 | Built (T211). The low mound over a shrimp dug into the sand, clear at its front, where the eyes and the antennae show. Laid over the picture of a shrimp at rest, 1.34 times its length |
+| `farm.pond.sheet` | 640 by 360 | Built (T211). A sheet of pale fabric hung from a float, from above and a little to one side: the float along the top, tied at five places, soft folds, green growth on it, an uneven hem. Laid over whoever is beneath, as a leaf is |
+| `farm.change.fewer`, `farm.change.sand`, `farm.change.sheets`, `farm.change.air` | 640 by 500 | Built (T211). The four pictures of the page of "Another pond": two shrimp far apart; one on the sand and one dug in; one coming out from under a sheet; a wheel's bubbles over two. In pencil until chosen: `ensurePencil` in `src/art/pencil.ts` makes the grey copy, so they are painted once |
 | `farm.pond.murk` | 512 by 288 | Built (T152). Opaque green `#3F5228`, clear only within about 3 BL of the centre. The pond's `light.murk`, drawn as the lagoon's murk is |
 | `farm.place.tank` | 512 | Built (T158). The journal's picture of the tank: its whole round from above, `farm.tank.floor` inside the wall, the drain (`farm.tank.drain`) in the middle, about 450 of the young as short grey strokes, the shade where the wall curves up, and the white lip round it |
 | `farm.place.pond` | 512 | Built (T158). The journal's picture of the pond: from above, a square of opaque green inside black banks creased at the seams, a paddle wheel (`farm.pond.wheel`) in the middle of each side turned with the current, clockwise, and the gate through the lower bank a third of the way along. The bag's picture is `farm.bag` |
@@ -468,7 +472,7 @@ A page that shows the art without starting the game. It is how the author looks 
 
 The scenes are pictures of how an area should look. They are not the game: nothing moves. But `src/atelier/scene.ts` draws an area from its data by the rules of the next section, and the game's area loader must follow the same rules, so that the game looks like the scenes.
 
-`src/atelier/stillShrimp.ts` draws a shrimp at rest from a `RigExpression` and a `RigLook`. It copies the attachment numbers of `ShrimpRig`. If one changes, change the other.
+`src/art/stillShrimp.ts` draws a shrimp at rest from a `RigExpression` and a `RigLook`. It copies the attachment numbers of `ShrimpRig`. If one changes, change the other.
 
 ### Links and tabs
 

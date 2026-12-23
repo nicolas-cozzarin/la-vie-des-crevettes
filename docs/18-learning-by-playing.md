@@ -325,6 +325,10 @@ Rules, on top of those of doc 07:
 | `card.shortAntennae` | Greeting another in the pond | GAMBERONI2026 | Of 129 shrimp checked on commercial farms, more than 95% had damaged antennae, and more than half were badly damaged. The cause is not certain: perhaps the walls, or the other shrimp. | Sur 129 crevettes examinées dans des élevages, plus de 95 % avaient les antennes abîmées, et plus de la moitié gravement. La cause n'est pas certaine : peut-être les parois, ou les autres crevettes. |
 | `card.softAmong` | Soft after the molt in the pond | RPW2023 | Until her new shell hardens, a shrimp is more open to disease, and to being hurt in conflicts with others. | Tant que sa nouvelle carapace n'a pas durci, une crevette est plus exposée aux maladies, et aux blessures lors de conflits avec d'autres. |
 | `card.howYoung` | The carnet at the end of the pond life | RPW2023, RPM2024 | Shrimp are raised for three to six months in all, and most are killed before they are mature. An estimated four in ten whiteleg shrimp die before that. | Les crevettes sont élevées trois à six mois en tout, et la plupart sont tuées avant d'être adultes. On estime que quatre crevettes à pattes blanches sur dix meurent avant. |
+| `card.fewerOthers` | Lying still where there are fewer others, in "Another pond" | GAMBERONI2026B | At three densities in tanks, more shrimp lived at the lowest, and their antennae were in the best state. Once the crowding ended, the injured ones recovered. | À trois densités, en cuve, plus de crevettes ont vécu à la plus basse, et leurs antennes y étaient en meilleur état. Une fois l'entassement fini, les blessées se sont remises. |
+| `card.earthFloor` | Digging into the sand, in "Another pond" | RPW2023, BRATVOLD2001 | Some farm ponds have a floor of earth, where shrimp can probably burrow if it is not packed too hard. In a trial in tanks, sand alone did not help more of them to live. | Certains bassins d'élevage ont un fond de terre, où les crevettes peuvent sans doute s'enfouir s'il n'est pas trop tassé. Lors d'un essai en cuve, le sable seul n'en a pas fait vivre davantage. |
+| `card.hangingSheets` | Tucking in under a sheet, in "Another pond" | ZHANG2010 | In crowded tanks, 86.5% of the shrimp lived where three sheets of fabric hung in the water, and 63.5% where there were none. | Dans des cuves très peuplées, 86,5 % des crevettes ont vécu là où trois toiles pendaient dans l'eau, et 63,5 % là où il n'y en avait pas. |
+| `card.moreAir` | Eating by night in the churned water, in "Another pond" | ROSAS1998 | Raised for fifty days in water short of oxygen, young Atlantic white shrimp grew more slowly. They also seemed to eat less. | Élevées cinquante jours dans une eau pauvre en oxygène, de jeunes crevettes blanches de l'Atlantique ont grandi moins vite. Elles semblaient aussi manger moins. |
 
 ### Level 3: the pond, seen
 
@@ -393,6 +397,29 @@ What the pond asks, and when (T192). A part of the day waits until what it broug
 **Why they look different** (the author's question). They are the same species. In the pond they are darker, as shrimp become over a dark floor (PARISENTI2011), and their antennae are short and broken, as found on real farms (GAMBERONI2026). They are drawn with the same body as the wild ones, near and far. Before D50 the far ones were flat shapes and those of the tank were tinted dark, which made them look like another animal.
 
 **The crowd** (T193). Each stranger rests, walks, grazes, grooms or swims, for a few seconds at a time. A startle passes once to those beside it. Some swim over the others. By day most lie still, and at night they move.
+
+#### Another pond (D51)
+
+"Change the pond after each night and feel the difference": the third way of making the farm clearer that was offered on 2026-12-22, ordered by the author on 2026-12-23. The farm's life says what is missing. This says what each missing thing does, by giving it back.
+
+**The entry.** On the title, under "Another life", once that life has been lived to its end (the card `howYoung`). It opens in the pond at dusk, with nothing changed: one night as it was, others walking into the shrimp and the water thinning. Then the page asks "What will change?" (doc 12).
+
+**What it asks, and when** (T212). A day is 45 s, and waits as the farm's does. Each change is lived for a day and its night, then the page opens again:
+
+| Change | The aim | What comes of it | Card |
+|--------|---------|------------------|------|
+| Fewer shrimp | Find room to rest | Six seconds lying still, and nobody bumps in | `fewerOthers` |
+| A floor of sand | Dig into the sand | The legs dig, and the sand opens. Most of the others lie dug in by day | `earthFloor` |
+| Sheets to hide under | Find a place to hide | Tucked in under a sheet, nobody comes | `hangingSheets` |
+| More air | Find food, by night | The water does not thin. The film can be eaten all night, which thin water prevents | `moreAir` |
+
+The changes add up, in the order chosen. What has not been changed yet stays as it was. An aim not done in its longest time goes, and its card comes all the same with the page, which shows its fact.
+
+**The end.** With all four made there is one day more, which asks nothing: "You could stay here." The night after it is the last, at the same gate, with the wild shoal and the draining. The page "What changed" closes it, and leads to the title.
+
+**What it is not.** Not a farm to run and not a score. No change is called better, and the page does not say why one would choose it. No order is the right one. What the sources do not show is said: sand alone did not make more shrimp live (BRATVOLD2001).
+
+**What the sources carry.** Fewer shrimp, sheets and sand were each tried with whiteleg shrimp in tanks, not in ponds, so the facts say "in the tank" or "in crowded tanks". Oxygen was tried with the Atlantic white shrimp. That shrimp can burrow in a pond with an earth floor is what RPW2023 expects, "if it is not too compacted", so the fact says "probably".
 
 #### Feelings in the pond life
 

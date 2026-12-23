@@ -1,4 +1,4 @@
-import { DEFAULT_LOOK, type RigExpression, type RigLook } from '../art/expressions';
+import { DEFAULT_LOOK, type RigExpression, type RigLook } from './expressions';
 import {
   EYE,
   MARKS,
@@ -9,8 +9,8 @@ import {
   eyeOriginX,
   partOriginX,
   type PartDef,
-} from '../art/shrimpParts';
-import { paintImage } from '../art/paintImage';
+} from './shrimpParts';
+import { paintImage } from './paintImage';
 
 /**
  * A shrimp drawn once, standing still, for the atelier's pictures. It places

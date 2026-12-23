@@ -1098,6 +1098,12 @@ export const NET = {
   dim: 0.22,
   /** Stirred silt (doc 11, `fx.silt`): a cloud every so many BL the grid goes, in BL across, hanging 20 s. */
   silt: { every: 1.6, size: [3, 6] as [number, number], hang: 20, thin: 4, alpha: 0.85 },
+  /**
+   * What it leaves on the bed (T250): swept sand at this strength between two
+   * furrows this many BL wide, thinning out over so many BL under the grid. A
+   * shrimp this many BL beyond a furrow comes upon it.
+   */
+  trail: { swept: 0.8, furrow: 0.8, end: 2.5, near: 2.5 },
   /** Specks in the water, trembling with the throb. Pixels at its loudest. */
   specks: { count: 34, tremble: 3.5, alpha: 0.3 },
 };

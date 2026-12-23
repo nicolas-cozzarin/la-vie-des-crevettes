@@ -319,6 +319,8 @@ export interface ThreatSnapshot {
   /** Clouds of silt the net has left hanging, and how loud its engine is, 0 to 1. */
   silt: number;
   throb: number;
+  /** The strips of bed the nets have passed over, from one x to another (T250). */
+  netPasses: { way: 1 | -1; lane: number; from: number; to: number }[];
 }
 
 /** What the browser test can ask about the animals: where each is, and how strong the rim is. */

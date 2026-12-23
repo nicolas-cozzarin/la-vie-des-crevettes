@@ -1,11 +1,22 @@
 import { seededRandom } from '../../core/random';
-import { glow, hex, mix, rgba, type Painter, type Point } from '../paint';
+import {
+  glow,
+  hex,
+  mix,
+  rgba,
+  speckle,
+  traceLine,
+  wrapped,
+  type Painter,
+  type Point,
+  type Rgb,
+} from '../paint';
 
 /**
  * The net (doc 10, "The net"; doc 11, "Chapter 4"). It is never drawn as an
  * object: a long hull's shadow, then a band of grid shadow sweeping the bed,
- * and the silt it stirs. The shadows have no light painted in, so they may
- * be turned any way.
+ * the silt it stirs, and the marks it leaves on the bed. The shadows have no
+ * light painted in, so they may be turned any way.
  */
 
 const TAU = Math.PI * 2;
@@ -171,8 +182,154 @@ const silt: Painter = {
   },
 };
 
+/** The bed the net runs over: the channel's, its colours a little evened out. */
+const BED = mix(hex('#2B3A55'), hex('#454C59'), 0.5);
+const BED_DARK: Rgb = [26, 31, 43];
+const BED_LIT = mix(hex('#454C59'), hex('#C9D6E8'), 0.38);
+
+/**
+ * A line across the picture that meets itself at the ends, so that the strip
+ * repeats sideways: whole waves only.
+ */
+function longLine(random: () => number, width: number, base: number, sway: number): Point[] {
+  const waves = [1, 2, 5, 11].map((count) => ({ count, phase: random() * TAU }));
+  const points: Point[] = [];
+  for (let x = -64; x <= width + 64; x += 8) {
+    let y = base;
+    for (const { count, phase } of waves) {
+      y += (Math.sin((x / width) * TAU * count + phase) * sway) / Math.sqrt(count);
+    }
+    points.push({ x, y });
+  }
+  return points;
+}
+
+const shifted = (points: readonly Point[], dy: number): Point[] =>
+  points.map(({ x, y }) => ({ x, y: y + dy }));
+
+/**
+ * One furrow, cut along the bed: a groove with its near wall in shade and its
+ * far wall lit, and a low bank of thrown sand along each side. The light
+ * comes from the upper left, so it may not be flipped. Repeats sideways.
+ */
+const furrow: Painter = {
+  width: 1024,
+  height: 160,
+  paint(ctx, width, height) {
+    const random = seededRandom(1804);
+    const middle = longLine(random, width, height / 2, 4);
+    const stroke = (dy: number, color: Rgb, alpha: number, lineWidth: number, blur: number) => {
+      ctx.save();
+      ctx.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+      ctx.strokeStyle = rgba(color, alpha);
+      ctx.lineWidth = lineWidth;
+      ctx.lineJoin = 'round';
+      traceLine(ctx, shifted(middle, dy));
+      ctx.stroke();
+      ctx.restore();
+    };
+    // The sand thrown to either side, thinning into the bed.
+    stroke(0, BED, 0.75, 96, 12);
+    // The banks: lit along the top, shaded where they fall away.
+    stroke(-34, BED_LIT, 0.55, 12, 4);
+    stroke(-24, BED_DARK, 0.35, 8, 3);
+    stroke(32, BED_LIT, 0.45, 12, 4);
+    stroke(44, BED_DARK, 0.4, 10, 4);
+    // The groove.
+    stroke(0, BED_DARK, 0.85, 34, 5);
+    stroke(-9, BED_DARK, 0.7, 10, 2);
+    stroke(13, BED_LIT, 0.4, 5, 1.6);
+    // Clods along the banks, each with its own small shade.
+    for (let index = 0; index < 90; index++) {
+      const x = random() * width;
+      const side = random() < 0.5 ? -1 : 1;
+      const at = middle[Math.round((x + 64) / 8)]?.y ?? height / 2;
+      const y = at + side * (24 + random() * 26);
+      const r = 1.6 + random() * 4.4;
+      const color = mix(BED, BED_LIT, random() * 0.9);
+      for (const px of [x - width, x, x + width]) {
+        ctx.fillStyle = rgba(BED_DARK, 0.45);
+        ctx.beginPath();
+        ctx.ellipse(px + 1.2, y + 1.6, r, r * 0.7, 0, 0, TAU);
+        ctx.fill();
+        ctx.fillStyle = rgba(color, 0.9);
+        ctx.beginPath();
+        ctx.ellipse(px, y, r, r * 0.7, 0, 0, TAU);
+        ctx.fill();
+      }
+    }
+  },
+};
+
+/**
+ * The bed between the furrows: its ripples dragged flat, with long low
+ * scrapes the way the net went. Laid over the bed, a little see-through.
+ * Repeats both ways.
+ */
+const swept: Painter = {
+  width: 1024,
+  height: 1024,
+  paint(ctx, size) {
+    const random = seededRandom(1805);
+    ctx.fillStyle = rgba(BED, 1);
+    ctx.fillRect(0, 0, size, size);
+    for (let index = 0; index < 46; index++) {
+      const radius = 80 + random() * 170;
+      const color = random() < 0.5 ? BED_DARK : mix(BED, BED_LIT, 0.5);
+      const alpha = 0.1 + random() * 0.12;
+      wrapped(size, random() * size, random() * size, radius, (x, y) =>
+        glow(ctx, x, y, radius, color, alpha),
+      );
+    }
+    // Scrapes, each a shaded line with a lit one under it, that thins out at both ends.
+    ctx.save();
+    ctx.filter = 'blur(1.6px)';
+    for (let index = 0; index < 46; index++) {
+      const long = size * (0.25 + random() * 0.5);
+      const from = random() * size;
+      const y = random() * size;
+      const sway = 1 + random() * 3;
+      const phase = random() * TAU;
+      const wide = 2 + random() * 7;
+      const strength = 0.14 + random() * 0.2;
+      for (const ox of [-size, 0]) {
+        for (const oy of [-size, 0, size]) {
+          const line: Point[] = [];
+          for (let step = 0; step <= 24; step++) {
+            const t = step / 24;
+            line.push({
+              x: from + ox + t * long,
+              y: y + oy + Math.sin(phase + t * long * 0.012) * sway,
+            });
+          }
+          for (const [shift, color] of [
+            [0, BED_DARK],
+            [wide * 0.8, BED_LIT],
+          ] as const) {
+            const fade = ctx.createLinearGradient(from + ox, 0, from + ox + long, 0);
+            fade.addColorStop(0, rgba(color, 0));
+            fade.addColorStop(0.2, rgba(color, strength));
+            fade.addColorStop(0.75, rgba(color, strength));
+            fade.addColorStop(1, rgba(color, 0));
+            ctx.strokeStyle = fade;
+            ctx.lineWidth = wide;
+            traceLine(ctx, shifted(line, shift));
+            ctx.stroke();
+          }
+        }
+      }
+    }
+    ctx.restore();
+    const all = { x: 0, y: 0, w: size, h: size };
+    speckle(ctx, random, 1500, all, [0.5, 1.4], BED_LIT, [0.12, 0.3]);
+    speckle(ctx, random, 1200, all, [0.5, 1.3], BED_DARK, [0.2, 0.4]);
+  },
+};
+
 export const shadowPainters: Record<string, Painter> = {
   'shadow.hull': hull,
   'shadow.grid': grid,
   'fx.silt': silt,
+  'shadow.furrow': furrow,
+  'shadow.swept': swept,
 };

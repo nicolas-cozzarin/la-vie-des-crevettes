@@ -20,6 +20,7 @@ import { Habit } from '../core/feelings/habit';
 import { Weighing } from '../core/feelings/weigh';
 import { Grooming } from '../core/feelings/grooming';
 import { Sleep } from '../core/feelings/sleep';
+import { CardMoments } from '../core/progress/moments';
 import { DaySleep, StingVisit } from '../core/progress/teach';
 import { FarEngine } from '../core/world/farEngine';
 import { Glare } from '../core/world/glare';
@@ -244,6 +245,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private light!: WaterLight;
   private activity!: Activity<CoverHandle, FoodPatch>;
   private zones!: ZoneTracker;
+  /** Moments that only a card waits for (T251). */
+  private moments!: CardMoments;
   private bodyLengthPx = 110;
   private motion!: ShrimpMotion;
   private rig!: ShrimpRig;
@@ -509,6 +512,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.restingToDusk = false;
     this.restBegunNow = false;
     this.zones = new ZoneTracker(this.loaded.zones);
+    this.moments = new CardMoments();
     this.light = new WaterLight(this, area.light, area.dayCycle ? (area.sky ?? 0) : 0, area.id);
     this.light.shadeUnder(this.loaded.shades);
     // A place with a day cycle opens by day; explore mode may ask for another time.
@@ -675,6 +679,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           }
         : undefined,
       ambient: story ? ambientInStory(area.id, life.stepsDone) : undefined,
+      netPassed: life.stepsDone.has('s4.net'),
     });
     this.shoal.watch(this.threats);
     this.molting = new Molting(
@@ -1145,6 +1150,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // Walking up to a hermit crab without sending it into its shell (doc 12, "Slowly").
     if (this.creatures.update(frame, this.motion) > 0) this.keeper.count('gentle.hermitCrab');
     this.watchTurtle();
+    this.watchMoments();
     this.volcanoes.update(frame);
     this.anemones.update(frame);
     this.shells.update(frame);
@@ -2034,6 +2040,21 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (!over) shade.first = false;
     shade.over = over;
     if (shade.first) this.teller?.turtleShadow();
+  }
+
+  /** Moments that only a card waits for, counted as they come (T251). */
+  private watchMoments(): void {
+    const { x, y } = this.motion;
+    const come = this.moments.step({
+      // The two zones between the roots and the creek mouth, once the first molt is over.
+      creekWay:
+        this.areaId === 'mangrove' &&
+        this.life.stepsDone.has('s1.molt') &&
+        (this.zones.current.has('A') || this.zones.current.has('B')),
+      inPondWater: this.inPondWater,
+      onNetMarks: this.threats.onNetMarks(x, y),
+    });
+    for (const moment of come) this.keeper.count(moment);
   }
 
   /** What the threat director needs from the player on this step. */

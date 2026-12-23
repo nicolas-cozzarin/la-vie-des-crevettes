@@ -71,6 +71,8 @@ const FIT: Readonly<Record<string, ImageFit>> = {
   'channel.boulder.a': { fill: 0.8 },
   'channel.boulder.b': { fill: 0.8 },
   'channel.crevice': { cover: true },
+  'shadow.furrow': { tile: 'x' },
+  'shadow.swept': { tile: 'both' },
   'pond.wall': { tile: 'x', solid: 0.7 },
   'farm.pond.bank': { tile: 'x', solid: 0.72 },
   'farm.pond.sand': { tile: 'both' },

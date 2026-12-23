@@ -19,8 +19,9 @@ test('a painted place loads its own pictures', async ({ page }) => {
 });
 
 test('a place that is not painted yet loads only the shrimp', async ({ page }) => {
-  const files = await open(page, './?explore=lagoon', 'lagoon');
-  expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('lagoon')].sort());
+  const files = await open(page, './?explore=channel', 'channel');
+  expect(paintedIn('channel')).toEqual([]);
+  expect(files.sort()).toEqual([...PAINTED_BODY].sort());
 });
 
 test('the place opens all the same when a painted picture does not come', async ({ page }) => {

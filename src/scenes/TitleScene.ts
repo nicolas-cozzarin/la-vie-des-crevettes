@@ -1,13 +1,16 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { loadPainted } from '../art/paintedFiles';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import { otherPondOffered } from '../core/farm/changes';
 import { otherLifeOffered } from '../core/farm/farmLife';
 import { lifeAfter, newLife, type Life } from '../core/progress/life';
 import { lifeOf, loadSave, type SaveV1 } from '../core/save/save';
 import { isPlayableArea } from '../data/areas/index';
+import { PAINTED_TITLE, paintedFile } from '../data/painted';
 import { FARM } from '../data/tuning';
 import { t } from '../i18n';
+import { drawnRequested } from '../platform/address';
 import { fillScreen } from '../platform/device';
 import { TitleWater } from '../systems/TitleWater';
 import { MenuList } from '../ui/MenuList';
@@ -26,6 +29,10 @@ export class TitleScene extends Phaser.Scene {
 
   constructor() {
     super('Title');
+  }
+
+  preload(): void {
+    loadPainted(this, drawnRequested() ? [] : PAINTED_TITLE, paintedFile);
   }
 
   create(): void {

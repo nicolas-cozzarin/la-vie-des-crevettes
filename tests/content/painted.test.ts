@@ -66,7 +66,9 @@ describe('the painted files', () => {
       // Any name in the place's own data: its images, and its foods as `food.<kind>`.
       const text = JSON.stringify(AREAS[place as keyof typeof AREAS]);
       const shown = PAINTED_FILES.filter(
-        (name) => text.includes(`"${name}"`) || text.includes(`"kind":"${name.slice(5)}"`),
+        (name) =>
+          text.includes(`"${name}"`) ||
+          (name.startsWith('food.') && text.includes(`"kind":"${name.slice(5)}"`)),
       );
       expect(paintedIn(place)).toEqual(expect.arrayContaining(shown));
     },

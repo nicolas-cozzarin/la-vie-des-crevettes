@@ -36,6 +36,31 @@ export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
     'thing.seedPod.standing',
     'thing.sunkenBranch',
   ],
+  lagoon: [
+    'lagoon.bed',
+    'lagoon.seagrass.a',
+    'lagoon.seagrass.b',
+    'lagoon.seagrass.c',
+    'lagoon.reef',
+    'lagoon.shore',
+    'lagoon.litter.a',
+    'lagoon.litter.b',
+    'rock.a',
+    'rock.b',
+    'rock.c',
+    'rock.overhang',
+    'pebble',
+    'burrow.mouth',
+    'food.algaeFilm',
+    'food.mangroveLeaf',
+    'food.sandFilm',
+    'food.seagrassFuzz',
+    'mangrove.clump',
+    'mangrove.litter.a',
+    'mangrove.sandmud',
+    'mangrove.wall',
+    'thing.sandVolcano',
+  ],
 };
 
 /** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */
@@ -47,6 +72,9 @@ export const PAINTED_BODY: readonly string[] = [
   'shrimp.scale',
   'shrimp.eye',
 ];
+
+/** The water behind the title lies over the lagoon's sand. */
+export const PAINTED_TITLE: readonly string[] = ['lagoon.bed'];
 
 /** The painted pictures of one place. None, if it is not painted yet. */
 export const paintedIn = (place: string): readonly string[] =>

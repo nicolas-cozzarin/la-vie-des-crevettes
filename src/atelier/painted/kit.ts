@@ -486,6 +486,8 @@ export function small(
   build: (relief: Relief, random: () => number) => void,
   shade = 0.4,
   after?: (ctx: CanvasRenderingContext2D, random: () => number) => void,
+  /** How much of it is kept at a pixel, for what thins out into the bed. */
+  keep?: (x: number, y: number) => number,
 ): Painter {
   return {
     width,
@@ -501,7 +503,7 @@ export function small(
       underpaint(sheet, look, 2);
       for (const pass of SMALL_PASSES) paintPass(sheet, random, look, pass);
       after?.(sheet, random);
-      finish(sheet, look, { grain: 0.12, rim: 0.22, wander: 0.8, seed });
+      finish(sheet, look, { grain: 0.12, rim: keep ? 0 : 0.22, wander: 0.8, seed, keep });
       ctx.drawImage(canvas, 0, 0);
     },
   };

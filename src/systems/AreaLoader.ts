@@ -572,7 +572,8 @@ function addWall(scene: Phaser.Scene, area: AreaDef, wall: WallDef): void {
   const frame = scene.textures.getFrame(key);
   const solid = imageFit(wall.image).solid ?? 0.5;
   const scale = wall.depth / (solid * frame.height);
-  const thick = frame.height * scale;
+  // Two pixels short: the picture repeats, and its dark top would show as a thin line at its clear end.
+  const thick = (frame.height - 2) * scale;
   const { w, h } = area.size;
   const horizontal = wall.side === 'top' || wall.side === 'bottom';
   const length = horizontal ? w : h;

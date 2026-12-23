@@ -68,7 +68,7 @@ interface Blade {
 }
 
 /** The middle of the patch a clump's blades leave the sand from, as shares of the image. */
-const CLUMP_ROOT = { x: 0.34, y: 0.5 };
+export const CLUMP_ROOT = { x: 0.34, y: 0.5 };
 
 /** The share of the image's half-width that the clump covers. */
 export const SEAGRASS_FILL = 0.8;
@@ -77,7 +77,7 @@ export const SEAGRASS_FILL = 0.8;
  * The blades of one clump. They fan from a patch of sand at the left and all
  * bend toward the right, as the water pushes them.
  */
-function bladesOf(seed: number, count: number, size: number): Blade[] {
+export function bladesOf(seed: number, count: number, size: number): Blade[] {
   const random = seededRandom(seed);
   const rootX = size * CLUMP_ROOT.x;
   const rootY = size * CLUMP_ROOT.y;
@@ -224,7 +224,7 @@ function seagrass(seed: number, count: number): Painter {
 }
 
 /** Seeds and counts of the three clumps. The fuzz is laid on the first. */
-const CLUMPS = { a: [311, 46], b: [313, 58], c: [317, 34] } as const;
+export const CLUMPS = { a: [311, 46], b: [313, 58], c: [317, 34] } as const;
 
 /** Soft tan-green fuzz along some blades: what grows on the older ones. Laid over a clump. */
 const seagrassFuzz: Painter = {

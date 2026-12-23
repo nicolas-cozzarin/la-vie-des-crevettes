@@ -558,9 +558,9 @@ const sunkenBranch: Painter = {
   },
 };
 
-const GOLD: Rgb = [150, 118, 52];
+const GOLD: Rgb = [186, 142, 48];
 const GOLD_PALE: Rgb = [196, 164, 88];
-const GOLD_DEEP: Rgb = [104, 80, 38];
+const GOLD_DEEP: Rgb = [146, 104, 36];
 
 /** The golden film on sand: living grains so small that only their colour shows, with bubbles of air. */
 const sandFilm: Painter = {
@@ -583,8 +583,8 @@ const sandFilm: Painter = {
     ctx.save();
     ctx.lineCap = 'round';
     for (const [count, wide, long, alpha] of [
-      [2600, 9, 12, 0.1],
-      [5200, 4.5, 9, 0.16],
+      [6500, 9, 9, 0.09],
+      [6500, 4.5, 8, 0.15],
       [7200, 2, 6, 0.28],
     ] as const) {
       for (let index = 0; index < count; index++) {

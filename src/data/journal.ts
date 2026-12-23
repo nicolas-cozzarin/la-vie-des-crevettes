@@ -74,6 +74,11 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   WASSENBERG1984: 'read',
   RPM2024: 'read',
   DIRINGER2010: 'read',
+  // The abstract is read (T210).
+  GAMBERONI2026B: 'read',
+  BRATVOLD2001: 'read',
+  ZHANG2010: 'read',
+  ROSAS1998: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -345,6 +350,31 @@ const CARD_SPECS: readonly CardSpec[] = [
     id: 'howYoung',
     when: { count: { stat: 'pondOver' }, atLeast: 1 },
     sources: ['RPW2023', 'RPM2024'],
+    humans: true,
+  },
+  // "Another pond" (D51, T212): each at the end of what its change allows.
+  {
+    id: 'fewerOthers',
+    when: { count: { stat: 'pondRoomy' }, atLeast: 1 },
+    sources: ['GAMBERONI2026B'],
+    humans: true,
+  },
+  {
+    id: 'earthFloor',
+    when: { count: { stat: 'pondDug' }, atLeast: 1 },
+    sources: ['RPW2023', 'BRATVOLD2001'],
+    humans: true,
+  },
+  {
+    id: 'hangingSheets',
+    when: { count: { stat: 'pondSheltered' }, atLeast: 1 },
+    sources: ['ZHANG2010'],
+    humans: true,
+  },
+  {
+    id: 'moreAir',
+    when: { count: { stat: 'pondFed' }, atLeast: 1 },
+    sources: ['ROSAS1998'],
     humans: true,
   },
 ];

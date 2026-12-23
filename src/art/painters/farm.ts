@@ -216,19 +216,19 @@ const tankWall: Painter = {
 };
 
 /** The pond's liner under its green water, and the film that grows on it. */
-const LINER = hex('#1E2418');
-const LINER_SHEEN = hex('#3A4430');
-const FILM = hex('#4E5C2E');
-const SEAM = hex('#12160E');
+export const LINER = hex('#1E2418');
+export const LINER_SHEEN = hex('#3A4430');
+export const FILM = hex('#4E5C2E');
+export const SEAM = hex('#12160E');
 /** The pond's water: opaque green (doc 11, "The other life"). */
-const POND_GREEN = hex('#3F5228');
+export const POND_GREEN = hex('#3F5228');
 
 /**
  * The pond's floor, a tile (T152): black plastic seen through green water,
  * smooth, a thin film of algae grown over it in soft patches, creased where
  * it sags, and one straight seam where two sheets overlap, welded.
  */
-const pondLiner: Painter = {
+export const pondLiner: Painter = {
   width: 1024,
   height: 1024,
   paint(ctx, size) {
@@ -431,7 +431,7 @@ const pondMurk: Painter = {
 /** The pond's banks, its sludge and its wheels (T155). */
 const SLUDGE = hex('#0B0D08');
 const SLUDGE_SHEEN = hex('#2E3324');
-const BUBBLE = hex('#C9D6C2');
+export const BUBBLE = hex('#C9D6C2');
 const FLOAT = hex('#101410');
 
 /** Share of the bank strip's height, from the top, that is solid: where the slope meets the floor. */
@@ -597,7 +597,7 @@ const pondSludge: Painter = {
  * with bubbles, the paddles dark across it, and a trail of bubbles after.
  * Soft all over: it is seen through the green water.
  */
-const pondWheel: Painter = {
+export const pondWheel: Painter = {
   width: 640,
   height: 360,
   paint(ctx, width, height) {
@@ -903,7 +903,7 @@ const pondNet: Painter = {
 };
 
 /** Draws one painter's picture into a box of this one, for the journal's drawings. */
-function inset(
+export function inset(
   ctx: CanvasRenderingContext2D,
   painter: Painter,
   box: { x: number; y: number; w: number; h: number },

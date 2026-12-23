@@ -514,6 +514,17 @@ A separate life on a farm, opened from the title screen once the story is finish
 
 Nothing here is a hiding place. No rock, root, leaf or seagrass. That is the point of the place, and it is never said.
 
+### Another pond (D51)
+
+The same pond, lived again. What each change adds to it, in any order:
+
+| Change | Look from above |
+|--------|-----------------|
+| Fewer shrimp | A shrimp about every 2.1 BL in place of 0.7, two swimming over the others: ten or so in view. The floor is seen between them |
+| A floor of sand | Sand over the plastic, pale brown through the green, in low ripples. By day most of the others lie dug in, eyes and antennae out, a low mound over each. They come out as night falls |
+| Sheets to hide under | Pale sheets of fabric hung from a float at the surface, 2.5 BL across, one about every 5.5 BL, none over the sludge or within 8 BL of the gate. More of the others stay under them. From above, one covers whoever is beneath |
+| More air | Twice the paddle wheels, the water going round 1.8 times as fast, fine bubbles everywhere |
+
 ## Sizes at a glance
 
 For whoever lays out an area. All in BL of that area.

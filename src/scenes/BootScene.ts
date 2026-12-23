@@ -1,7 +1,8 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { isPondChange } from '../core/farm/changes';
 import { isPlayableArea } from '../data/areas';
-import { exploreRequest, exploreStart } from '../platform/address';
+import { exploreChanges, exploreRequest, exploreStart } from '../platform/address';
 import { loadFonts } from '../platform/fonts';
 
 /** The longest the first screen waits for the fonts. */
@@ -31,7 +32,13 @@ export class BootScene extends Phaser.Scene {
       return;
     }
     if (explore !== null && isPlayableArea(explore)) {
-      this.scene.start('Play', { area: explore, explore: true, at: exploreStart() ?? undefined });
+      this.scene.start('Play', {
+        area: explore,
+        explore: true,
+        at: exploreStart() ?? undefined,
+        // "Another pond", with what has changed so far.
+        changes: exploreChanges()?.filter(isPondChange),
+      });
       return;
     }
     this.scene.start('Title');

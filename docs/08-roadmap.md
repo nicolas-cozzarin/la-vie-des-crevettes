@@ -10,7 +10,7 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | 0.2 Lagoon | Day and night, burrowing, the shoal, companions in full, the turtle, the hunting fish | Built and published |
 | 0.3 To the sea | Channel, The shadow, Open sea, spawning, the pond's gate, "Among humans" | Built and published |
 | More to learn | "Your body", "What shrimp do", questions in pencil, thin water, the sting, sleep, habit and the rest of doc 18, a livelier look, challenges that teach | Built and published |
-| 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built |
+| 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built. "Another pond" (D51), built |
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
 | Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
 | 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
@@ -23,6 +23,7 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Part | What | Done when |
 |------|------|-----------|
 | The farm life made clear | D50, built (T190 to T194): an aim in each place, three nights, a fuller and livelier pond, the double page "Two lives". Its lines are recorded (T178). Left: the author's eye on the double page (doc 09, open 50) | Someone new can say what they were trying to do in each place, and one thing they learned |
+| Another pond | D51, built (T210 to T212): the farm's pond lived again, one of four things changed after each night. The author accepted its lines and facts on 2026-12-23. Left: its lines are recorded | Someone who has played the farm can say what each change did for the shrimp |
 | Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177, T178; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
 **Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.

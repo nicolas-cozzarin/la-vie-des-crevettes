@@ -64,7 +64,9 @@ export function isUrgent(aim: StoryAimId): boolean {
 /** The aim of this moment, or null when there is none. */
 export function storyAim(now: StoryMoment): StoryAimId | null {
   if (now.over) return null;
-  if (now.hunter) return AWAY[now.hunter] ?? null;
+  // Full grown in the open sea there is nowhere to hide: the others are the way out.
+  const grown = now.chapter === 5 && now.done.has('s5.molt');
+  if (now.hunter && !grown) return AWAY[now.hunter] ?? null;
   if (now.molt === 'signal' || now.molt === 'shelter') return 'shell';
   if (now.molt === 'soft') return 'soft';
   // Out of the old shell, and hardening: seconds in which nothing is asked.

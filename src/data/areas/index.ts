@@ -1,6 +1,7 @@
 import type { AreaId, LifeStage } from '../../core/world/kinds';
 import { WORLD } from '../tuning';
 import { channel } from './channel';
+import { comingBack } from './comingBack';
 import { lagoon } from './lagoon';
 import { mangrove } from './mangrove';
 import { mirrorArea } from './mirror';
@@ -54,9 +55,28 @@ export function isPlayableArea(id: string): id is PlayableArea {
   return Object.hasOwn(AREAS, id);
 }
 
-/** An area as it is played: turned round if the coast is (`WORLD.mirror`). */
-export function areaFor(id: PlayableArea): AreaDef {
-  const area: AreaDef = AREAS[id];
+/**
+ * How many molts the shrimp each area is drawn for has had: its body is
+ * drawn at that size on arriving in the story (doc 11, "Scale"; T163).
+ */
+export const DRAWN_FOR: Record<PlayableArea, number> = {
+  mangrove: 0,
+  lagoon: 1,
+  channel: 2,
+  shadow: 2,
+  // The last molt comes here, at the shelf's edge.
+  openSea: 2,
+  pond: 0,
+};
+
+/**
+ * An area as it is played: turned round if the coast is (`WORLD.mirror`).
+ * `from` is the place the shrimp comes from: back from beyond it, in the
+ * free life, it arrives on the far side (T163).
+ */
+export function areaFor(id: PlayableArea, from?: PlayableArea): AreaDef {
+  const place = from === undefined ? null : storyArea(from);
+  const area: AreaDef = place ? comingBack(AREAS[id], place) : AREAS[id];
   return WORLD.mirror ? mirrorArea(area) : area;
 }
 

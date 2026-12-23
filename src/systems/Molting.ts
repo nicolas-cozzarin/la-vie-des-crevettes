@@ -1,5 +1,6 @@
 import type Phaser from 'phaser';
 import { MOOD_EXPRESSIONS, withConditions, type RigLook } from '../art/expressions';
+import { bodyScale, viewShare } from '../core/molt/growth';
 import { Molt, type MoltEvent } from '../core/molt/Molt';
 import { seededRandom } from '../core/random';
 import type { RigPose } from '../entities/ShrimpRig';
@@ -25,9 +26,12 @@ const STILL = withConditions(MOOD_EXPRESSIONS.calm, (condition) => condition ===
 export class Molting {
   readonly molt: Molt;
   private shell: Shell | null = null;
-  /** How much larger the body is drawn, from the molts of this place. */
+  /** How much larger the body is drawn than the place's own shrimp, and how far the view eases out with it. */
   growth = 1;
-  private grownFrom = 1;
+  view = 1;
+  /** Molts in this life, and how many the shrimp the place is drawn for has had (T163). */
+  private molts = 0;
+  private drawnFor = 0;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -43,10 +47,21 @@ export class Molting {
     return this.molt.signal();
   }
 
-  /** Coming back from the save: the body keeps the size its molts gave it. */
-  restore(molts: number): void {
-    this.growth = (1 + MOLT.growth) ** molts;
-    this.grownFrom = this.growth;
+  /** Coming into a place: the body has the size its molts gave it, at the place's scale. */
+  restore(molts: number, drawnFor: number): void {
+    this.molts = molts;
+    this.drawnFor = drawnFor;
+    this.growTo(0);
+  }
+
+  /** `share` of the way from the size of this many molts to the size of one more. */
+  private growTo(share: number): void {
+    const between = (at: typeof bodyScale) => {
+      const now = at(this.molts, this.drawnFor, MOLT);
+      return now + (at(this.molts + 1, this.drawnFor, MOLT) - now) * share;
+    };
+    this.growth = between(bodyScale);
+    this.view = between(viewShare);
   }
 
   /**
@@ -57,13 +72,13 @@ export class Molting {
     const before = this.molt.through;
     const events = this.molt.step(dt, tucked);
     for (const event of events) {
-      if (event.type !== 'phase') continue;
-      if (event.phase === 'molt') this.leaveShell(pose);
-      if (event.phase === 'hardened') this.grownFrom = this.growth;
+      if (event.type === 'phase' && event.phase === 'molt') this.leaveShell(pose);
+      if (event.type === 'done') {
+        this.molts += 1;
+        this.growTo(0);
+      }
     }
-    if (this.molt.stage === 'hardened') {
-      this.growth = this.grownFrom * (1 + MOLT.growth * this.molt.hardening);
-    }
+    if (this.molt.stage === 'hardened') this.growTo(this.molt.hardening);
     // The body backs out of the old shell over the second half of the molt.
     const after = this.molt.through;
     const share = (value: number) => Math.max(0, Math.min(1, (value - 0.5) / 0.5));

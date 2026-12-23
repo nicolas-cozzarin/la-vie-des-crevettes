@@ -4,6 +4,8 @@ import { touchModeFor } from './core/input/touchMode';
 import { COLORS, GAME_HEIGHT, GAME_WIDTH } from './config';
 import { debugState } from './debug';
 import { i18n } from './i18n';
+import { keepTime } from './keepTime';
+import { playedByAProgram } from './platform/device';
 import { BootScene } from './scenes/BootScene';
 import { ControlsScene } from './scenes/ControlsScene';
 import { DriftScene } from './scenes/DriftScene';
@@ -48,6 +50,8 @@ const game = new Phaser.Game({
     AboutScene,
   ],
 });
+
+if (playedByAProgram()) keepTime(game);
 
 // Once per frame, before any scene runs, so every scene sees the same presses.
 game.events.on(Phaser.Core.Events.PRE_STEP, () => {

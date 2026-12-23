@@ -323,7 +323,11 @@ export const lagoon: AreaDef = {
     { id: 'shell.3', x: 2250, y: 4180, heading: 2.7 },
   ],
 
-  exits: [{ to: 'channel', zone: { x: 0, y: 1900, w: 90, h: 1900 }, needsStep: 's2.molt' }],
+  exits: [
+    { to: 'channel', zone: { x: 0, y: 1900, w: 90, h: 1900 }, needsStep: 's2.molt' },
+    // Up the creek again, between the two clumps, in the free life.
+    { to: 'mangrove', zone: { x: 7910, y: 2020, w: 90, h: 1260 }, back: true },
+  ],
 
   scatter: [
     {

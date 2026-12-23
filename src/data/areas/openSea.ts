@@ -88,5 +88,8 @@ export const openSea: AreaDef = {
     },
   ],
 
+  // Back over the shelf, in the free life.
+  exits: [{ to: 'shadow', zone: { x: 5910, y: 0, w: 90, h: 6000 }, back: true }],
+
   scatter: [],
 };

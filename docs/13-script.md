@@ -125,7 +125,7 @@ The pond's three lines come from doc 18, "Level 3". The author was asked about t
 | `narr.c5.spawn` | They rise from you like dust in light. | Ils montent de toi comme une poussière dans la lumière. | Spawning. doc 07 |
 | `narr.c5.one` | One of them opens. | L'un d'eux s'ouvre. | The egg hatches |
 
-The next generation begins with `narr.c0.start` again.
+The next generation begins with `narr.c0.start` again, and lands with `narr.c0.land`. In its free life `narr.c1.tight` is said at each molt and `narr.c5.grown` at the third. The other lines are said only if no life before has heard them (T163).
 
 ### Any chapter
 

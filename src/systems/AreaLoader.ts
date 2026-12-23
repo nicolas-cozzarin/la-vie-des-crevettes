@@ -69,7 +69,9 @@ export interface LoadedArea {
   /** The foods, landmarks, covers and still animals that have a journal entry, for the pale rim. */
   spots: RimSpot[];
   /** Keep the bed under the view. Call after the camera moves. */
-  placeGround(left: number, top: number): void;
+  placeGround(view: ViewRect): void;
+  /** Whether the bed lies under all of this rectangle, for the browser test. */
+  bedUnder(view: Phaser.Geom.Rectangle): boolean;
   /** Fade the cover the player is under, move the drifting leaves, sway the seagrass. */
   update(dt: number, playerX: number, playerY: number): void;
   /** How far the seagrass has given way round the shrimp, 0 to 1, for the browser test. */
@@ -81,6 +83,18 @@ export interface LoadedArea {
 /** The view, in design pixels, at the game's zoom. */
 export const VIEW_W = GAME_WIDTH / CAMERA.zoom;
 export const VIEW_H = GAME_HEIGHT / CAMERA.zoom;
+
+/**
+ * What the camera sees now, in the area's pixels, with a little to spare on
+ * each side. Larger than `VIEW_W` by `VIEW_H` once the view has eased out
+ * after a molt: what is laid over the view must be as large as this (T163).
+ */
+export interface ViewRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
 
 export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
   const bl = area.bodyLengthPx ?? 110;
@@ -429,9 +443,11 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
     foods,
     zones: area.zones ?? [],
     spots,
-    placeGround(left, top) {
-      ground.setPosition(left, top).setTilePosition(left / groundScale, top / groundScale);
+    placeGround({ x, y, w, h }) {
+      if (ground.width !== w || ground.height !== h) ground.setSize(w, h);
+      ground.setPosition(x, y).setTilePosition(x / groundScale, y / groundScale);
     },
+    bedUnder: (view) => Phaser.Geom.Rectangle.ContainsRect(ground.getBounds(), view),
     update(dt, playerX, playerY) {
       for (const one of floating) {
         const drift = one.def.drift;

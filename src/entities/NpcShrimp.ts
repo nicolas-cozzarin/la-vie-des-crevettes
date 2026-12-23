@@ -199,7 +199,7 @@ export class NpcShrimp {
       if (event.type === 'done') {
         this.molts += 1;
         // It is drawn at the size of its kind: only the player's growth is followed.
-        this.molting?.restore(0);
+        this.molting?.restore(0, 0);
         continue;
       }
       const phase = event.phase;

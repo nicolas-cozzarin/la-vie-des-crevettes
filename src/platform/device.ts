@@ -5,6 +5,11 @@ export function touchOnly(): boolean {
   return window.matchMedia?.('(hover: none) and (pointer: coarse)').matches ?? false;
 }
 
+/** A program is playing, as in the browser tests: every browser says so. */
+export function playedByAProgram(): boolean {
+  return window.navigator.webdriver === true;
+}
+
 /** A screen the size of a phone's, whichever way it is held. In CSS pixels. */
 export function phoneSized(): boolean {
   return Math.min(window.screen.width, window.screen.height) < 540;

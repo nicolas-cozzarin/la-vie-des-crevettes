@@ -24,6 +24,11 @@ export interface PlayerSnapshot {
   tucked: boolean;
   /** Ids of the named zones the shrimp is in. */
   zones: string[];
+  /** The free life, and how large the body is drawn there: 1 is the place's own size (T163). */
+  free: boolean;
+  size: number;
+  /** Whether the bed fills the view, however far out it has eased (T163). */
+  bedFills: boolean;
   /** Where a molt is, and how many molts this life has had. */
   molt: string;
   molts: number;

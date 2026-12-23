@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { nextFrame } from './frame';
 
 /** Step 11: the settings and About (docs 03, 07). */
 
@@ -90,6 +91,8 @@ test.describe('the settings', () => {
     await waitForScene(page, 'Settings');
     await page.keyboard.press('ArrowRight');
     await page.waitForFunction((was) => window.__lvdc?.lang() !== was, before);
+    // The settings are laid out again in the new language on the next frame, and hear no key until then.
+    await nextFrame(page);
     await page.keyboard.press('Escape');
     await waitForScene(page, 'Title');
     await expect(page).toHaveTitle(before === 'fr' ? 'The Life of Shrimp' : 'La vie des crevettes');
@@ -117,7 +120,7 @@ test.describe('the settings', () => {
     await toRow(page, ROW.startOver - ROW.gentle);
     await page.keyboard.press('Enter');
     await page.waitForFunction((was) => window.__lvdc?.lang() !== was, lang);
-    await waitForScene(page, 'Settings');
+    await nextFrame(page);
     await page.keyboard.press('Escape');
     await waitForScene(page, 'Pause');
     await page.keyboard.press('Escape');

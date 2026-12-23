@@ -363,7 +363,8 @@ test.describe('explore', () => {
     page,
   }) => {
     test.setTimeout(90_000);
-    await explore(page, 'channel&at=5600,800');
+    // A little upstream of the gate, since its water pushes her down the bank as she goes up.
+    await explore(page, 'channel&at=5760,800');
     expect((await player(page)).pond).toEqual({ water: false, atMesh: false, moment: 'before' });
     // Up toward the gate, into the pond's water, until one comes to the mesh.
     await page.keyboard.down('ArrowUp');
@@ -379,6 +380,8 @@ test.describe('explore', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.pond?.atMesh === true, null, {
       timeout: 30_000,
     });
+    // It comes when the shrimp is 3 BL away. Greet needs 2, so on up to the gate.
+    await page.waitForFunction(() => (window.__lvdc?.player()?.y ?? 9999) < 480);
     await page.keyboard.up('ArrowUp');
     // Antennae touch through the mesh: a greeting.
     await page.waitForFunction(() => window.__lvdc?.player()?.prompt === 'prompt.greet', null, {

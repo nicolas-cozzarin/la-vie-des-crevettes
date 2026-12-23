@@ -6,7 +6,7 @@ import { seededRandom, seedOf } from '../core/random';
 import { Murk } from '../core/world/murk';
 import type { LightDef } from '../data/areas/types';
 import { MURK, RAIN, SHADE, WATER_LIGHT } from '../data/tuning';
-import { VIEW_H, VIEW_W } from './AreaLoader';
+import { VIEW_H, VIEW_W, type ViewRect } from './AreaLoader';
 
 /** One layer of the light patches, and how far it has slid. */
 interface DappleLayer {
@@ -159,8 +159,9 @@ export class WaterLight {
   }
 
   /** Lay the dapple over the view and centre the murk on the shrimp. */
-  update(dt: number, viewLeft: number, viewTop: number, shrimpX: number, shrimpY: number): void {
+  update(dt: number, view: ViewRect, shrimpX: number, shrimpY: number): void {
     this.time += dt;
+    const { x: viewLeft, y: viewTop } = view;
     const sway = WATER_LIGHT.sway;
     const shiver = WATER_LIGHT.moon.shiver;
     const turn = (rate: number, phase = 0) => Math.sin(this.time * rate * Math.PI * 2 + phase);
@@ -185,6 +186,8 @@ export class WaterLight {
           layer.sprite.setAlpha(layer.alpha * waver);
         }
         const scale = layer.scale / IMAGE_SCALE;
+        const { width, height } = layer.sprite;
+        if (width !== view.w || height !== view.h) layer.sprite.setSize(view.w, view.h);
         layer.sprite
           .setPosition(viewLeft, viewTop)
           .setTilePosition(
@@ -194,27 +197,26 @@ export class WaterLight {
       });
     }
     this.murk?.setPosition(shrimpX, shrimpY);
-    this.thicken(dt, viewLeft, viewTop);
+    this.thicken(dt, view);
   }
 
   /** The murk swells and ebbs (T146), and the water browns after rain (T150). */
-  private thicken(dt: number, viewLeft: number, viewTop: number): void {
+  private thicken(dt: number, view: ViewRect): void {
     if (!this.murk || !this.veil) return;
     this.thick?.step(dt);
     const thickness = this.thick?.thickness ?? 0;
+    // As the view eases out after a molt, the clear water about her widens with it.
+    const { clear } = MURK;
+    const scale = this.thick ? clear.scale + (1 - clear.scale) * thickness : 1;
+    const wide = 2 * scale * Math.max(1, view.w / (VIEW_W + 4));
+    this.murk.setDisplaySize(VIEW_W * wide, VIEW_H * wide);
     const changed =
       Math.abs(thickness - this.thickShown) > 0.002 ||
       Math.abs(this.stain - this.stainShown) > 0.002;
     if (changed) {
       this.thickShown = thickness;
       this.stainShown = this.stain;
-      if (this.thick) {
-        const { clear } = MURK;
-        const scale = clear.scale + (1 - clear.scale) * thickness;
-        this.murk
-          .setDisplaySize(VIEW_W * 2 * scale, VIEW_H * 2 * scale)
-          .setAlpha(clear.alpha + (1 - clear.alpha) * thickness);
-      }
+      if (this.thick) this.murk.setAlpha(clear.alpha + (1 - clear.alpha) * thickness);
       // The veil only in the thicker half, coming in softly; and the brown after rain.
       const thick = this.thick ? MURK.veil * Math.max(0, thickness * 2 - 1) ** 2 : 0;
       const alpha = thick + RAIN.stain.alpha * this.stain;
@@ -226,7 +228,7 @@ export class WaterLight {
       }
       this.veil.setAlpha(alpha).setVisible(alpha > 0.004);
     }
-    if (this.veil.visible) this.veil.setPosition(viewLeft - 2, viewTop - 2);
+    if (this.veil.visible) this.veil.setPosition(view.x, view.y).setSize(view.w, view.h);
   }
 }
 

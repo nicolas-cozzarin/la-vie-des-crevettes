@@ -14,7 +14,7 @@ Names and texts in both languages are in [13-script.md](13-script.md). Condition
 
 Rules for all three:
 - Worded as something a shrimp does, never as a task. "Eat your fill", not "Collect 3 food".
-- No timers that can run out. No way to fail one for good. Anything missed can be done in the free life.
+- No timers that can run out. No way to fail one for good. Anything missed can be done in the free life, or in a new life, which tells the story again (T163).
 - Nothing is ever taken away.
 - Being cornered never blocks a story step.
 

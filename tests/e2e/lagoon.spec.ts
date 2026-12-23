@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { nextFrame } from './frame';
 
 /** Release 0.2: the lagoon, chapter 2 (doc 08). */
 
@@ -111,7 +112,13 @@ test.describe('into the lagoon', () => {
     });
     await page.keyboard.up('ArrowUp');
     expect(await page.evaluate(() => window.__lvdc?.progress()?.stats.stings)).toBe(1);
-    // Away along the bank to the creek mouth, clear of the anemone.
+    // Away from the bank, up past the anemone at a distance, and out by the creek mouth.
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.x ?? 0) > 600);
+    await page.keyboard.up('ArrowRight');
+    await page.keyboard.down('ArrowUp');
+    await page.waitForFunction(() => (window.__lvdc?.player()?.y ?? 9999) < 2250);
+    await page.keyboard.up('ArrowUp');
     await page.keyboard.down('ArrowLeft');
     await page.waitForFunction(() => window.__lvdc?.player()?.area === 'lagoon', null, {
       timeout: 60_000,
@@ -454,9 +461,9 @@ test.describe('the turtle', () => {
     );
     const stats = () => page.evaluate(() => window.__lvdc?.progress()?.stats ?? {});
     expect((await stats()).turtleShadow).toBe(1);
-    expect((await page.evaluate(() => window.__lvdc?.feelings()?.conditions)) ?? []).toContain(
-      'wary',
-    );
+    await page.waitForFunction(() => window.__lvdc?.feelings()?.conditions.includes('wary'), null, {
+      timeout: 5_000,
+    });
     // It stops at the clump ahead and crops, its head in the blades.
     await page.waitForFunction(
       () =>
@@ -629,6 +636,8 @@ test.describe("a companion's molt", () => {
     }
     const brise = () =>
       page.evaluate(() => window.__lvdc?.shrimp()?.find((one) => one.id === 'brise') ?? null);
+    // The shoal must have seen the night before she begins, or she is let molt a second time in it.
+    await nextFrame(page);
     await page.keyboard.press('Shift+F8');
     await page.waitForFunction(() =>
       window.__lvdc?.shrimp()?.some((one) => one.id === 'brise' && one.molt === 'signal'),

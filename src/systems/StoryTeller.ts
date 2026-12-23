@@ -4,11 +4,11 @@ import type { DayPhase } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
 import type { GateMomentStage } from '../core/pond/moment';
 import { Story, type StoryEvent } from '../core/progress/Story';
-import type { Life } from '../core/progress/life';
+import { isFree, type Life } from '../core/progress/life';
 import type { AreaId, FoodKind } from '../core/world/kinds';
 import { CHAPTERS } from '../data/challenges';
 import { STORY_STEPS } from '../data/story';
-import { BURROW, STORY } from '../data/tuning';
+import { BURROW, MOLT, STORY } from '../data/tuning';
 import type { Narrator } from './Narrator';
 
 /** What the play scene tells the story on each frame. */
@@ -87,7 +87,8 @@ const ZONE_LINES: Readonly<Record<number, Readonly<Record<string, string>>>> = {
  * when its moment comes. Built for the mangrove, chapter 1, in step 8, the
  * lagoon, chapter 2, in release 0.2, and the channel, the shadow and the
  * open sea, chapters 3 to 5, in release 0.3. The lines of any chapter are
- * said in each.
+ * said in each. In the free life there are no steps: molts come by feeding,
+ * and what is still said is what this shrimp's line has not met yet (T163).
  */
 export class StoryTeller {
   readonly story: Story;
@@ -105,6 +106,8 @@ export class StoryTeller {
   private moltSignalled = false;
   private wokeNow = false;
   readonly chapter: number;
+  /** The free life: no steps, and no way out closed. */
+  private readonly free: boolean;
   /** The time of day, from chapter 2. */
   private phase: DayPhase | null = null;
   private shoalNear = 0;
@@ -132,7 +135,8 @@ export class StoryTeller {
     private readonly favourite: FoodKind,
   ) {
     this.chapter = CHAPTER_OF[area] ?? 1;
-    this.story = new Story(STORY_STEPS, life.stepsDone, life.stats);
+    this.free = isFree(life);
+    this.story = new Story(this.free ? [] : STORY_STEPS, life.stepsDone, life.stats);
     this.everBurrowed = life.narrated.has('narr.c2.burrowed') || this.story.has('s2.burrow');
     // Coming back from the save, the clocks between steps start again where they matter.
     if (this.chapter === 1) {
@@ -183,6 +187,7 @@ export class StoryTeller {
     });
     on('molt:done', ({ who }) => {
       if (who !== PLAYER) return;
+      if (this.free) this.moltSignalled = false;
       this.hear({ kind: 'molt', area: this.area });
     });
     on('zone:entered', ({ area: where, zone }) => {
@@ -233,6 +238,7 @@ export class StoryTeller {
 
   /** Chapter 2: at dawn the fish comes, until it has come and gone once (doc 12, `s2.fish`). */
   get wantsDawnFish(): boolean {
+    if (this.free) return false;
     return this.chapter === 2 && this.phase === 'dawn' && !this.story.has('s2.fish');
   }
 
@@ -262,11 +268,14 @@ export class StoryTeller {
   /**
    * The molt signal is due: 60 s after the first greeting, once the bird has
    * gone; in the lagoon after the dawn fish; in the open sea a while after
-   * arriving, at the shelf's edge (T123). True once, on the frame it comes due.
+   * arriving, at the shelf's edge (T123). In the free life, after enough full
+   * meals since the last (T37). True once, on the frame it comes due.
    */
   takeMoltDue(): boolean {
     if (this.moltSignalled) return false;
-    if (this.chapter === 5) {
+    if (this.free) {
+      if ((this.life.stats.mealsSinceMolt ?? 0) < MOLT.meals) return false;
+    } else if (this.chapter === 5) {
       if (this.story.has('s5.molt') || this.time < STORY.moltAfterArrive) return false;
     } else if (this.chapter === 2) {
       if (this.story.has('s2.molt')) return false;
@@ -376,7 +385,7 @@ export class StoryTeller {
     this.premoltFor = frame.premolt ? this.premoltFor + dt : 0;
     if (this.premoltFor >= STORY.notHere && !frame.tucked) this.narrator.say('narr.c1.notHere');
     // At a way out that is still closed. Beyond the channel, the life is still being made.
-    if (frame.atWayOut) {
+    if (frame.atWayOut && !this.free) {
       const end = CHAPTERS.find((one) => one.chapter === this.chapter)?.end;
       const open = end !== undefined && this.story.has(end);
       this.narrator.say(open ? 'end.continued' : 'narr.c1.closed');
@@ -409,8 +418,15 @@ export class StoryTeller {
 
   /** A phase of the player's molt began. The last one has its own lines (doc 13). */
   moltPhase(phase: string): void {
-    const last = this.chapter === 5;
-    if (phase === 'signal') this.narrator.say(last ? 'narr.c5.last' : 'narr.c1.tight');
+    // In the free life the last to make her grow may come anywhere, and each is told again.
+    const last = this.free ? this.life.molts + 1 === MOLT.grown : this.chapter === 5;
+    if (this.free) {
+      if (phase === 'signal') this.life.narrated.delete('narr.c1.tight');
+      if (phase === 'hardened' && last) this.life.narrated.delete('narr.c5.grown');
+    }
+    if (phase === 'signal') {
+      this.narrator.say(last && !this.free ? 'narr.c5.last' : 'narr.c1.tight');
+    }
     if (phase === 'molt') this.narrator.say('narr.c1.molt');
     if (phase === 'soft') this.narrator.say('narr.c1.soft');
     if (phase === 'hardened') {

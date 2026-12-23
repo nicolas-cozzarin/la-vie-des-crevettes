@@ -8,7 +8,7 @@ import { AREA_IDS, FOOD_KINDS } from '../../src/core/world/kinds';
 import { channel } from '../../src/data/areas/channel';
 import { lagoon } from '../../src/data/areas/lagoon';
 import { mangrove } from '../../src/data/areas/mangrove';
-import { AREAS, areaFor, isPlayableArea } from '../../src/data/areas/index';
+import { AREAS, areaFor, isPlayableArea, type PlayableArea } from '../../src/data/areas/index';
 import { mirrorArea } from '../../src/data/areas/mirror';
 import type { AreaDef, WallDef, Zone } from '../../src/data/areas/types';
 
@@ -16,7 +16,8 @@ import type { AreaDef, WallDef, Zone } from '../../src/data/areas/types';
  * Every file in src/data/areas is tested, including files added later, so
  * there is no list here to keep up to date. A file holds one area, exported
  * under the file's name, and the area's id is that name too. The types, the
- * list of playable areas and the mirror are the only other files there.
+ * list of playable areas, the mirror and the way back into an area are the
+ * only other files there.
  */
 const modules = import.meta.glob<Record<string, unknown>>(
   [
@@ -24,6 +25,7 @@ const modules = import.meta.glob<Record<string, unknown>>(
     '!../../src/data/areas/types.ts',
     '!../../src/data/areas/index.ts',
     '!../../src/data/areas/mirror.ts',
+    '!../../src/data/areas/comingBack.ts',
   ],
   { eager: true },
 );
@@ -301,6 +303,53 @@ describe('the playable areas', () => {
 
   it('are played as written while the coast is not turned round', () => {
     expect(areaFor('mangrove')).toBe(mangrove);
+  });
+});
+
+describe('the ways between places (T163)', () => {
+  const ways = (Object.keys(AREAS) as PlayableArea[]).flatMap((id) =>
+    (areaFor(id).exits ?? []).map((exit) => ({ from: id, ...exit })),
+  );
+
+  it('lead both ways: each one out has one back', () => {
+    for (const way of ways) {
+      const other = ways.find((one) => one.from === way.to && one.to === way.from);
+      expect(other, `${way.to} has no way to ${way.from}`).toBeDefined();
+      expect(other?.back === true, `${way.from} and ${way.to}`).toBe(way.back !== true);
+    }
+    const out = ways.filter((way) => !way.back).map((way) => `${way.from} ${way.to}`);
+    expect(out).toEqual(['mangrove lagoon', 'lagoon channel', 'channel shadow', 'shadow openSea']);
+  });
+
+  it.each(ways)(
+    'coming from $from into $to, all are in the clear and out of the way out',
+    (way) => {
+      const area = areaFor(way.to as PlayableArea, way.from);
+      const bl = area.bodyLengthPx ?? 110;
+      const places = [{ id: 'player', ...area.spawn }, ...(area.shrimp ?? [])];
+      for (const { id, x, y } of places) {
+        expect(blocked(area, x, y, 0.26 * bl), id).toBe(false);
+        expect(inside(area, x, y), id).toBe(true);
+      }
+      const { x, y } = area.spawn;
+      for (const exit of area.exits ?? []) {
+        const { zone } = exit;
+        const within = x >= zone.x && x <= zone.x + zone.w && y >= zone.y && y <= zone.y + zone.h;
+        expect(within, `${way.to} to ${exit.to}`).toBe(false);
+      }
+    },
+  );
+
+  it('bring the shoal, and turn the tide, on the way back up the channel', () => {
+    const back = areaFor('channel', 'shadow');
+    expect(back.spawn.x).toBeLessThan(500);
+    expect(Math.cos(back.spawn.heading ?? 0)).toBe(1);
+    for (const one of back.shrimp ?? []) {
+      expect(Math.hypot(one.x - back.spawn.x, one.y - back.spawn.y), one.id).toBeLessThan(8 * 140);
+    }
+    expect(currentAt(back.currents ?? [], 7000, 1300).vx).toBeGreaterThan(0);
+    expect(back.journey?.[0]).toEqual(channel.journey?.[channel.journey.length - 1]);
+    expect(areaFor('channel', 'lagoon')).toBe(channel);
   });
 });
 

@@ -11,7 +11,7 @@ Status: 2026-12-22. What is built, what is next, and how to know that a piece is
 | 0.3 To the sea | Channel, The shadow, Open sea, spawning, the pond's gate, "Among humans" | Built and published |
 | More to learn | "Your body", "What shrimp do", questions in pencil, thin water, the sting, sleep, habit and the rest of doc 18, a livelier look, challenges that teach | Built and published |
 | 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. To be made clearer (doc 09, open 31) |
-| 1.0 Free life | Every place open, the next generation | Not built |
+| 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
 | Later | Painted art, a gamepad, more languages, the long coast (doc 17), a page for teachers | |
 
 ## Next
@@ -21,20 +21,10 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Part | What | Done when |
 |------|------|-----------|
 | The farm life made clear | What the author chooses among the three ways of doc 09, open 31. The lines go to the author first | Someone new can say what they were trying to do in each place, and one thing they learned |
-| The free life | Release 1.0, below | Its checks below |
 | The pieces dropped from the plan | A note under each discovery. The carnet's key, said once. The cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (doc 18). The texts go to the author first | Each shows in play, in both languages |
 | Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (T177, the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
-**Release 1.0, the free life.** Rules in doc 02, "Free life".
-
-- After the first spawning, the next generation begins with every place open.
-- Ways out lead both ways between places.
-- Molts come by time and feeding, one after every 12 meals (T37). No story steps.
-- The companions of the new generation keep their names and marks. Bonds carry over.
-- Every "to check" in doc 07 confirmed or removed.
-- Loading times and frame rate against the budgets in doc 06.
-
-Checks: from the open sea, a life can walk back to the mangrove and out again. Twelve meals bring a molt. A save from the story loads.
+**Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 
 **Planned, and not in the list above.** Danger remembered as a scent in Sense (doc 02; the ribbons' `dangers` is always empty). `stillSense` and `giveWay` of doc 18, the second without a source.
 

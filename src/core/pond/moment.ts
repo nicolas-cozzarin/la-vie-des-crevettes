@@ -55,6 +55,11 @@ export class GateMoment {
     this.short = { x: plume.from.x + nx * away, y: plume.from.y + ny * away };
   }
 
+  /** The one behind the mesh is still to be greeted by the player. */
+  get waits(): boolean {
+    return this.stage === 'at' && !this.greeted;
+  }
+
   /** The player's antennae touched the one at the mesh: the tide pulls a little later. */
   greetedAtMesh(): void {
     if (this.stage === 'at') this.greeted = true;

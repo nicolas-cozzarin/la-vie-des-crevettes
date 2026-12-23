@@ -131,7 +131,7 @@ test.describe('with a finger', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.activity === 'free');
   });
 
-  test('the menus, the carnet and the settings answer to taps and swipes', async ({ page }) => {
+  test('the carnet opens with a tap and turns its pages with a swipe', async ({ page }) => {
     const errors = watchErrors(page);
     await page.goto('./?explore=mangrove');
     await waitForScene(page, 'Play');
@@ -154,6 +154,14 @@ test.describe('with a finger', () => {
     await expect.poll(async () => (await carnet())?.page).toBe('discoveries');
     await tap(page, await middle(page, 'back'));
     await waitForScene(page, 'Play');
+    expect(errors).toEqual([]);
+  });
+
+  test('the pause menu and the settings answer to taps', async ({ page }) => {
+    const errors = watchErrors(page);
+    await page.goto('./?explore=mangrove');
+    await waitForScene(page, 'Play');
+    await page.waitForFunction(() => window.__lvdc?.player() !== null);
 
     await tap(page, await middle(page, 'pause'));
     await waitForScene(page, 'Pause');

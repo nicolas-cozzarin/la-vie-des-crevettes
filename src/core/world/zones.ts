@@ -19,6 +19,13 @@ export function inRect(x: number, y: number, rect: Rect): boolean {
   return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
 }
 
+/** How far a point is from a rectangle: nought inside it. */
+export function gapToRect(x: number, y: number, rect: Rect): number {
+  const dx = Math.max(rect.x - x, 0, x - rect.x - rect.w);
+  const dy = Math.max(rect.y - y, 0, y - rect.y - rect.h);
+  return Math.hypot(dx, dy);
+}
+
 /** The first zone that holds the point, in the order given, or null. */
 export function zoneAt<T extends ZoneSpot>(x: number, y: number, zones: readonly T[]): T | null {
   return zones.find((spot) => inRect(x, y, spot.zone)) ?? null;

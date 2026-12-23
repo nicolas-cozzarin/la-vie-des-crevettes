@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { TIDE } from '../../src/data/tuning';
 
 /** The coast beyond the story (doc 17; D52): its ways, its tide, and what it adds to the carnet. */
 
@@ -62,6 +63,11 @@ const inPlace = (page: Page, area: string) =>
 
 const player = (page: Page) => page.evaluate(() => window.__lvdc?.player());
 
+const says = (page: Page, line: string) =>
+  page.waitForFunction((key) => window.__lvdc?.player()?.narration === key, line, {
+    timeout: 60_000,
+  });
+
 const kept = (page: Page): Promise<Kept> =>
   page.evaluate(() => JSON.parse(localStorage.getItem('lvdc.save.v1') ?? '{}'));
 
@@ -78,6 +84,8 @@ test.describe('the coast beyond the story', () => {
     const save = await kept(page);
     expect(save.area).toBe('tidePools');
     expect(save.discoveries).toContain('place.tidePools');
+    expect(save.narrated).toContain('narr.coast.door');
+    await says(page, 'narr.coast.pools');
     // One clock for the whole coast: the tide is the seconds this line has lived.
     expect(await page.evaluate(() => window.__lvdc?.tide()?.level)).toBeGreaterThanOrEqual(0);
 
@@ -89,6 +97,19 @@ test.describe('the coast beyond the story', () => {
     expect(back?.y).toBeGreaterThan(3300);
     expect(back?.x).toBeGreaterThan(3400);
     expect(back?.x).toBeLessThan(4200);
+    expect(errors).toEqual([]);
+  });
+
+  test('the narrator says that the water leaves, and that a pool is alone', async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    // Pool I, a little before the tide turns.
+    const life = lifeIn('tidePools', 10900, 6700);
+    life.playSeconds = 120 * 50 + TIDE.high - 2;
+    await continueLife(page, life);
+    await says(page, 'narr.coast.ebb');
+    await says(page, 'narr.coast.alone');
+    expect(await page.evaluate(() => window.__lvdc?.tide()?.phase)).toBe('low');
     expect(errors).toEqual([]);
   });
 

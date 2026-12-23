@@ -417,6 +417,19 @@ In `src/art/painters/pools.ts`. How the tide draws the rock: "The tide on the ro
 | `food.seaLettuce` | 340 by 290 | Built (T222). Thin green sheets held at one point, ruffled at the edge, lying over one another |
 | `fx.spray` | 360 | Built (T222). Froth: a ring of small white bubbles, thin. Grows and fades over the blowhole |
 
+### The cove (doc 17, T225)
+
+In `src/art/painters/cove.ts`.
+
+| Name | Size | State |
+|------|------|-------|
+| `cove.sandCrab` | 150 by 100 | Built (T225). A smooth grey barrel, blunt at both ends, short flat legs folded along it, two eyes on thin stalks. Faces right |
+| `cove.sandCrab.feathers` | 130 | Built (T225). Its two feathery antennae, held up out of the sand once it has dug in. They open to the right |
+| `cove.hollow` | 900 by 760 | Built (T225). A wide dish in the sand with a pale rim, and the scrapes of flippers going out over it |
+| `cove.turtleAsleep` | 1000 by 720 | Built (T225). The lagoon's green turtle at rest, made of its own parts: flippers folded back along the shell, silt settled on it |
+| `fx.surf` | 1024 by 240, tile | Built (T225). The front of a wave as it runs up the sand: lace, thickest at its leading edge, which is the top |
+| `pelican.shadow` | 900 by 760 | Built (T225). A pelican from below: long bent wings, a long bill. Soft at its edges. Faces right |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.

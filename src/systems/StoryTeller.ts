@@ -59,6 +59,11 @@ export interface StoryFrame {
    * its mesh with one of them there, and where the shoal is in passing it.
    */
   pond?: { water: boolean; atMesh: boolean; moment: GateMomentStage | null };
+  /**
+   * The coast after the story (doc 17): close to a way there from the
+   * story's places, the tide going out, and in a pool it has cut off.
+   */
+  coast?: { door: boolean; ebb: boolean; alone: boolean };
 }
 
 const PLAYER = 'player';
@@ -70,6 +75,11 @@ const CHAPTER_OF: Partial<Record<AreaId, number>> = {
   channel: 3,
   shadow: 4,
   openSea: 5,
+};
+
+/** The first line of each place of the coast after the story (doc 13; T229). */
+const COAST_FIRST: Partial<Record<AreaId, string>> = {
+  tidePools: 'narr.coast.pools',
 };
 
 /**
@@ -206,7 +216,9 @@ export class StoryTeller {
   arrive(): void {
     // The shadow has no first line: it begins with the open bed, and then the sound.
     // The open sea's first comes with the blue, past the shelf.
-    const first = { 1: 'narr.c1.arrive', 2: 'narr.c2.arrive', 3: 'narr.c3.start' }[this.chapter];
+    const first =
+      { 1: 'narr.c1.arrive', 2: 'narr.c2.arrive', 3: 'narr.c3.start' }[this.chapter] ??
+      COAST_FIRST[this.area];
     if (first) this.narrator.say(first);
     // A bond already made in the place before counts toward this chapter's.
     if (this.chapter === 2) {
@@ -340,6 +352,7 @@ export class StoryTeller {
         this.narrator.say('narr.c3.stay');
       }
     }
+    if (frame.coast) this.tellCoast(frame.coast);
     const zoneLines = ZONE_LINES[this.chapter];
     for (const zone of frame.zones ?? []) {
       const line = zoneLines?.[zone];
@@ -397,6 +410,16 @@ export class StoryTeller {
     if (this.wokeNow) {
       this.narrator.say('narr.cornered');
       this.wokeNow = false;
+    }
+  }
+
+  /** The coast after the story: the way to it, and what its tide does (doc 13; T229). */
+  private tellCoast({ door, ebb, alone }: NonNullable<StoryFrame['coast']>): void {
+    if (door && this.chapter > 0) this.narrator.say('narr.coast.door');
+    if (ebb) this.narrator.say('narr.coast.ebb');
+    if (alone) this.narrator.say('narr.coast.alone');
+    if (this.area === 'tidePools' && this.time >= STORY.coastPassing) {
+      this.narrator.say('narr.coast.passing');
     }
   }
 

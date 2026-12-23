@@ -201,6 +201,24 @@ export class Shore implements Water {
     return best && { x: best.x, y: best.y };
   }
 
+  /** Whether the pool here is joined to no way in or out once the tide is out. */
+  cutOff(x: number, y: number): boolean {
+    const here = this.near({ x, y }).find((index) =>
+      this.open({ x, y }, this.nodes[index] as Node, 0, 0),
+    );
+    if (here === undefined) return false;
+    const { far } = this.nodes[here] as Node;
+    return this.def.mouths.every(({ side, from, to }) => {
+      const along = (from + to) / 2;
+      const { w, h } = this.size;
+      const mouth =
+        side === 'left' || side === 'right'
+          ? { x: side === 'left' ? 0 : w, y: along }
+          : { x: along, y: side === 'top' ? 0 : h };
+      return far[this.near(mouth)[0] as number] === Infinity;
+    });
+  }
+
   private slope(x: number, y: number): Point {
     const d = 3;
     return {

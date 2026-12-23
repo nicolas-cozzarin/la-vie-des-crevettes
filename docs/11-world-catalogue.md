@@ -515,12 +515,12 @@ The long coast adds its own (D52). The page lists them in the free life only, or
 
 | Id | Name | Found by | Where | Note |
 |----|------|----------|-------|------|
-| `food.seaLettuce` | Sea lettuce | First taste | Tide pools | None yet |
-| `place.tidePools` | The tide pools | Arriving | Tide pools | None yet |
-| `creature.urchin` | Sea urchin | Near for 2 s | Tide pools | None yet |
-| `creature.chiton` | Chiton | Near for 2 s | Tide pools | None yet |
-| `thing.den` | A den | Reaching it | Tide pools | None yet |
-| `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | None yet |
+| `food.seaLettuce` | Sea lettuce | First taste | Tide pools | Name only |
+| `place.tidePools` | The tide pools | Arriving | Tide pools | Yes |
+| `creature.urchin` | Sea urchin | Near for 2 s | Tide pools | Yes |
+| `creature.chiton` | Chiton | Near for 2 s | Tide pools | Yes |
+| `thing.den` | A den | Reaching it | Tide pools | Yes |
+| `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | Name only |
 
 ## Things added on 2026-11-15
 

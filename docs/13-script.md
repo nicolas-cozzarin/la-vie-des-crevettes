@@ -173,6 +173,18 @@ The farm's pond lived again, one thing changed after each night (D51). Lines com
 | `narr.p.last` | You could stay here. | Tu pourrais rester ici. | The last morning, all four changed |
 | `narr.p.gate` | The gate is the same. | La vanne est la même. | The last night. Says the aim |
 
+### The coast after the story
+
+In the free life only (doc 17; T229). Each is said once in a line of shrimp. The author accepted them on 2026-12-23.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `narr.coast.door` | Past these roots, there is another coast. | Derrière ces racines, il y a une autre côte. | In the free life, near the creek at the bottom of the mangrove |
+| `narr.coast.pools` | Rock. The sea covers it, and leaves it. | De la roche. La mer la couvre, et la laisse. | Arriving in the tide pools |
+| `narr.coast.ebb` | The water is leaving. Go down with it. | L'eau s'en va. Descends avec elle. | The first time the tide goes out |
+| `narr.coast.alone` | This pool is alone now. The sea will be back. | Ce bassin est seul à présent. La mer reviendra. | Low tide, in a pool joined to nothing |
+| `narr.coast.passing` | Your kind lives over mud. Here, you are passing through. | Les tiennes vivent sur la vase. Ici, tu es de passage. | 75 s in the tide pools. SEALIFEBASE |
+
 ### Any chapter
 
 | Key | English | Français | When |
@@ -380,6 +392,10 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 | `note.thing.breathingRoots` | These roots stand up out of the mud to take in air for the roots below. | Ces racines sortent de la vase et prennent de l'air pour celles du dessous. |
 | `note.thing.glowingPlankton` | Some plankton light up when the water around them moves. | Certains planctons s'allument quand l'eau bouge autour d'eux. |
 | `note.thing.crackle` | The crackling of warm, shallow seas comes from snapping shrimp. | Le crépitement des mers chaudes et peu profondes vient des crevettes-pistolets. |
+| `note.place.tidePools` | When the sea is out, the water of a pool warms and its oxygen runs low. | Quand la mer s'est retirée, l'eau d'un bassin se réchauffe et l'oxygène y baisse. |
+| `note.creature.urchin` | Urchins of this family wear holes in the rock, and shelter in them. | Les oursins de cette famille creusent des trous dans la roche, et s'y abritent. |
+| `note.creature.chiton` | A mollusc that grazes the rocks between the tides. This one lives only on the Pacific coast of Mexico. | Un mollusque qui broute les rochers entre deux marées. Celui-ci ne vit que sur la côte pacifique du Mexique. |
+| `note.thing.den` | An octopus lives here. Its suckers taste what they touch. | Une pieuvre vit ici. Ses ventouses goûtent ce qu'elles touchent. |
 
 ### Companions
 
@@ -931,6 +947,10 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.ZHANG2010` | Zhang and others (2010), Turkish Journal of Fisheries and Aquatic Sciences | Zhang et al. (2010), Turkish Journal of Fisheries and Aquatic Sciences |
 | `source.ROSAS1998` | Rosas and others (1998), Marine Ecology Progress Series | Rosas et al. (1998), Marine Ecology Progress Series |
 | `source.DIRINGER2010` | Diringer and others (2010), Global Aquaculture Advocate | Diringer et al. (2010), Global Aquaculture Advocate |
+| `source.NOAATIDEPOOL` | NOAA, What is a tide pool? | NOAA, What is a tide pool? |
+| `source.HAYES2025` | Hayes, Robles and Duncan (2025), Revista de Biología Tropical | Hayes, Robles et Duncan (2025), Revista de Biología Tropical |
+| `source.AGUILAR2022` | Aguilar-Estrada and others (2022), Revista Mexicana de Biodiversidad | Aguilar-Estrada et autres (2022), Revista Mexicana de Biodiversidad |
+| `source.VANGIESEN2020` | van Giesen and others (2020), Cell | van Giesen et autres (2020), Cell |
 
 ## Menus and settings
 

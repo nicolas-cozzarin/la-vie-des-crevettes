@@ -79,6 +79,11 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   BRATVOLD2001: 'read',
   ZHANG2010: 'read',
   ROSAS1998: 'read',
+  // Those of the notes of the coast after the story (T229).
+  NOAATIDEPOOL: 'read',
+  HAYES2025: 'read',
+  AGUILAR2022: 'read',
+  VANGIESEN2020: 'secondHand',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */

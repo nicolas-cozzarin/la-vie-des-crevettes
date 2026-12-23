@@ -104,6 +104,10 @@ describe.each(shores)('the shore of %s', (_name, area) => {
       if (near !== home) alone.add(pool.id);
     }
     expect([...alone].sort()).toEqual(area.id === 'tidePools' ? ['I', 'K'] : []);
+    // The narrator says so in those, and in no other.
+    for (const pool of shore.def.pools) {
+      if (pool.y > 0) expect(shore.cutOff(pool.x, pool.y), pool.id).toBe(alone.has(pool.id));
+    }
   });
 
   it('keeps what lives in the water in a pool when the tide is out', () => {

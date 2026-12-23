@@ -1356,6 +1356,10 @@ export const STORY = {
   allThree: 6,
   /** Chapter 4: seconds after the net has passed, the others can no longer be tasted (`narr.c4.alone`). */
   aloneAfter: 6,
+  /** The free life: a way to the coast this close is told of (`narr.coast.door`). BL. */
+  coastDoor: 6,
+  /** Seconds in the tide pools before the shrimp is told it is passing through (`narr.coast.passing`). */
+  coastPassing: 75,
   /** Chapter 5: seconds after arriving at the shelf's edge, the last molt's signal (T123). */
   moltAfterArrive: 20,
 };

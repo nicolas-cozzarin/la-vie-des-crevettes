@@ -174,6 +174,12 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.tooFast': {},
   // Nothing else says what the violet ribbon is, and the place is soon forgotten (T207).
   'narr.sensedDanger': { must: true },
+  // The coast after the story (doc 17, T229). The first line of each place, and what a player must know.
+  'narr.coast.door': { must: true },
+  'narr.coast.pools': { must: true },
+  'narr.coast.ebb': { must: true },
+  'narr.coast.alone': { must: true },
+  'narr.coast.passing': {},
   'narr.cornered': { must: true, each: true },
   'end.continued': { must: true, each: true, every: 40 },
   // Each card's fact, said short when the card comes (D48). Must lines, since a

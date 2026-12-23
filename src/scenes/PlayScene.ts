@@ -44,7 +44,7 @@ import { CHALLENGE_TARGETS } from '../data/challenges';
 import { FOOD_KINDS, type FoodKind, type LifeStage } from '../core/world/kinds';
 import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
-import { inRect, ZoneTracker, type Rect } from '../core/world/zones';
+import { gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { isFree, lifeAfter, newLife, type Life } from '../core/progress/life';
 import { isWayOpen } from '../core/progress/wayOut';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
@@ -132,7 +132,7 @@ import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
 import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
-import { StoryTeller } from '../systems/StoryTeller';
+import { StoryTeller, type StoryFrame } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
 import { TidalShore } from '../systems/TidalShore';
 import { BlowholeView } from '../systems/BlowholeView';
@@ -1617,6 +1617,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
               moment: this.shoal.gateStage,
             }
           : undefined,
+        coast: this.free || this.tidal ? this.coastSeen(x, y) : undefined,
       });
       if (teller.takeMoltDue()) this.answerMolt(this.molting.signal());
       // Together again after the net, the shoal goes on with the player.
@@ -1628,6 +1629,19 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       if (this.free && together >= STORY.regrouped) this.shoal.regroupAt(null);
     }
     this.narrator?.update(dt);
+  }
+
+  /** What the coast after the story has the narrator tell (T229). */
+  private coastSeen(x: number, y: number): NonNullable<StoryFrame['coast']> {
+    const near = STORY.coastDoor * this.bodyLengthPx;
+    const tide = this.tidal?.tide.phase;
+    return {
+      door: (this.area.exits ?? []).some(
+        ({ coast, back, zone }) => coast && !back && gapToRect(x, y, zone) <= near,
+      ),
+      ebb: tide === 'falling',
+      alone: tide === 'low' && this.tidal?.shore.cutOff(x, y) === true,
+    };
   }
 
   /**

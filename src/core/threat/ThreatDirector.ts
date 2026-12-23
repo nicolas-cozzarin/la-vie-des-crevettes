@@ -196,6 +196,11 @@ export class ThreatDirector {
     return this.legs?.anyDown ? this.legs.middle : { x: this.shadow.x, y: this.shadow.y };
   }
 
+  /** Where a predator stands on the bed now, or null: only the bird does. */
+  get standing(): Point | null {
+    return this.legs?.standing ? this.legs.middle : null;
+  }
+
   /** Seconds since this director began. */
   get clock(): number {
     return this.time;

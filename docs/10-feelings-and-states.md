@@ -244,6 +244,17 @@ A flinch, 0.35 s. The body jerks 0.15 BL back and the antennae snap back, then b
 
 Where a predator struck, charged or stood, a mark stays on the bed for 60 s. Other shrimp will not walk within 3 BL of it. For the player the mark is the violet danger ribbon seen with Sense. The ribbon is the player's own memory of the place.
 
+As built (T205 to T207):
+
+| Rule | Value |
+|------|-------|
+| What leaves a mark | The bird, wherever it stands with both feet down. A strike of the bird or a charge of the fish, where it passed, landed or not. An anemone that stung the player. Not a shadow, a fish circling, or the net |
+| How long | 60 s from the last moment danger was there. An anemone: the rest of the visit (doc 18, the sting) |
+| The same place | Danger again within 2 BL of a mark starts its time again and adds none |
+| With Sense | A violet ribbon to each mark within the Sense range, the nearest three at most. It loses a quarter of its strength at the edge of the range, where a scent loses two thirds. An anemone that stung has the violet ribbon in place of the white one. In the pond's water nothing of it shows |
+| Other shrimp | A calm walk goes round a mark at 3 BL, and stops at that edge when it wants to be with someone inside. They choose no food, greeting or walk that lies inside. Inside already, one may walk out and not further in. Fleeing, hiding from a fright, coming when called, going with the tide and sheltering to molt come first. An anemone that stung the player is the player's memory alone |
+| Narration | `narr.sensedDanger`, the first time Sense shows a mark once the danger has gone |
+
 ## Mood
 
 The mood is the leading feeling. Checked in this order. The first that is true wins.

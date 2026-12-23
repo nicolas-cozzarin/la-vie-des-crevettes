@@ -18,6 +18,7 @@ import {
 import { shoalMiddle, shoalPull, type ShoalMember, type ShoalTuning } from './shoal';
 import { isClear, steer, type Axis, type SteerTuning } from './steer';
 import { steerClear } from '../creatures/anemone';
+import { isMarked, wayRound } from './keepOff';
 
 /**
  * The mind of another shrimp: every half second it weighs what it could do
@@ -74,6 +75,8 @@ export interface NpcWorld {
   journey?: { x: number; y: number } | null;
   /** An engine is heard far off: no one greets (doc 18, `farEngine`; T135). */
   hushed?: boolean;
+  /** Where danger was a short while ago: a calm walk keeps off these places (T206). */
+  dangers?: readonly { x: number; y: number }[];
 }
 
 /** What the shrimp presses on this step, as a player would. */
@@ -171,6 +174,8 @@ export class NpcMind {
   private rubLeft = 0;
   private readonly hurtAt = new Map<string, { x: number; y: number }>();
   private keepAway = 0;
+  /** The places its calm walks keep off now. None through a molt. */
+  private dangers: readonly { x: number; y: number }[] = [];
 
   constructor(
     private readonly setup: NpcSetup,
@@ -276,8 +281,10 @@ export class NpcMind {
 
   private decide(dt: number, world: NpcWorld): NpcIntent {
     const npc = this.tuning.npc;
+    this.dangers = world.dangers ?? [];
     // Through a molt it does nothing else (doc 10, "Molt: scripted").
     if (world.molting && world.molting !== 'none') {
+      this.dangers = [];
       this.dt = dt;
       this.pulse += dt;
       this.wasMolting = true;
@@ -421,7 +428,13 @@ export class NpcMind {
       case 'freeze':
         return !world.cue && time - this.lastAlarm >= npc.freeze.afterAlarm;
       case 'graze':
-        return !this.food || this.food.amount <= 0 || world.feelings.hunger < npc.graze.stop;
+        return (
+          !this.food ||
+          this.food.amount <= 0 ||
+          world.feelings.hunger < npc.graze.stop ||
+          // Danger came to the patch before it did.
+          (world.activity !== 'grazing' && this.marked(this.food))
+        );
       case 'greet':
         return (
           this.greetWith === null ||
@@ -693,18 +706,24 @@ export class NpcMind {
       this.stuckFor += this.dt;
     }
     if (paced && !this.pulseOn(world)) return { x: 0, y: 0 };
+    // A calm walk goes round where danger was. A flight, a call or the tide does not wait for that.
+    const { keep } = this.tuning.npc.danger;
+    const dangers = paced ? this.dangers : [];
+    const round = wayRound(from, to, dangers, keep * bl, this.setup.radiusPx);
+    if (!round) return { x: 0, y: 0 };
+    const outside = (axis: Axis): Axis => steerClear(dangers, from.x, from.y, axis, bl, keep);
     const axis = steer(
       from,
       to,
       bl,
       this.setup.radiusPx,
-      this.setup.obstacles,
+      round.length > 0 ? [...this.setup.obstacles, ...round] : this.setup.obstacles,
       this.setup.bounds,
       this.tuning.steer,
       strength,
     );
     const pulled = ['wander', 'follow', 'travel'].includes(this.behaviour);
-    if (!world?.shoal || !pulled) return axis;
+    if (!world?.shoal || !pulled) return outside(axis);
     if (axis.x === 0 && axis.y === 0) return axis;
     const self = world.shoal.find((member) => member.id === this.id) ?? {
       id: this.id,
@@ -713,8 +732,7 @@ export class NpcMind {
       heading: world.heading,
     };
     const pull = shoalPull(self, world.shoal, bl, this.tuning.shoal);
-    const x = axis.x + pull.x;
-    const y = axis.y + pull.y;
+    const { x, y } = outside({ x: axis.x + pull.x, y: axis.y + pull.y });
     const length = Math.hypot(x, y);
     return length > strength
       ? { x: (x / length) * strength, y: (y / length) * strength }
@@ -763,13 +781,19 @@ export class NpcMind {
     return best;
   }
 
-  /** The nearest patch with food within its range. */
+  /** Whether a point lies where danger was. */
+  private marked(point: { x: number; y: number }): boolean {
+    const reach = this.tuning.npc.danger.keep * this.setup.bodyLengthPx;
+    return isMarked(point, this.dangers, reach);
+  }
+
+  /** The nearest patch with food within its range, away from where danger was. */
   private pickFood(world: NpcWorld): FoodSpot | null {
     const range = this.tuning.npc.graze.range * this.setup.bodyLengthPx;
     let best: FoodSpot | null = null;
     let bestDistance = range;
     for (const food of world.foods) {
-      if (food.amount <= 0) continue;
+      if (food.amount <= 0 || this.marked(food)) continue;
       const distance = Math.hypot(food.x - world.x, food.y - world.y);
       if (distance < bestDistance) {
         best = food;
@@ -793,6 +817,7 @@ export class NpcMind {
     let bestDistance = reach;
     for (const other of world.others) {
       if (other.busy || (other.player && other.stage === 'stranger')) continue;
+      if (this.marked(other)) continue;
       const distance = Math.hypot(other.x - world.x, other.y - world.y);
       if (distance < bestDistance) {
         best = other;
@@ -831,7 +856,10 @@ export class NpcMind {
         x = centre.x + ((x - centre.x) / fromCentre) * span * random();
         y = centre.y + ((y - centre.y) / fromCentre) * span * random();
       }
-      if (isClear(x, y, this.setup.radiusPx, this.setup.obstacles, this.setup.bounds)) {
+      if (
+        !this.marked({ x, y }) &&
+        isClear(x, y, this.setup.radiusPx, this.setup.obstacles, this.setup.bounds)
+      ) {
         return { x, y };
       }
     }

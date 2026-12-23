@@ -77,7 +77,7 @@ Each is a watercolour stroke 0.15 BL wide that runs from the shrimp toward its s
 |--------|-------|--------|----------|
 | Food | One smooth, wide band with soft edges | Green `#7BC47F` | Flows slowly toward the source |
 | Shrimp | A line of round dots, evenly spaced | Amber `#E8B04A`. Brighter and larger dots for companions | The dots pulse in turn |
-| Danger | A jagged line with sharp corners | Violet `#8E6BBF` | Still. It marks a place, not a direction |
+| Danger | A jagged line with sharp corners | Violet `#8E6BBF`, with a thin paler heart, `#D8C6EE` | Still. It marks a place, not a direction |
 | Unknown | A thin line that coils in loose spirals | White `#F4F1E6` | The coils turn slowly |
 
 ## Chapter 0. Drift

@@ -66,6 +66,8 @@ export interface NpcTuning {
   };
   /** A molt is sheltered in cover within `cover` BL, or else where the shrimp stands. */
   molt: { cover: number };
+  /** BL. A calm walk keeps this far from where danger was (T206). */
+  danger: { keep: number };
   /** A Stranger keeps `keep` BL from the player, and backs off to `backOff` BL when rushed within `rushed`. */
   stranger: { keep: number; backOff: number; rushed: number };
   /** A walk is a run of steps, then a pause that grows as activity falls. Seconds. */

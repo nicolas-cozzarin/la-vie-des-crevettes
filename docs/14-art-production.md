@@ -275,7 +275,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `fx.bubble` | 32 | Built (T144). A bubble of gas seen from above: clear in the middle, a thin pale rim with a darker line inside, a bright point on the upper left. In `src/art/painters/effects.ts` |
 | `fx.streak` | 64 by 8 | Built. Added. A short pale line, brightest toward its front, soft at both ends. Stretched with the water's speed and turned the way it runs, only where the water runs at 0.25 BL a second or more |
 | `fx.rim` | made in the game from the target's own image | |
-| `scent.food`, `scent.danger`, `scent.unknown` | 512 by 64 | Built. Each has its own shape as well as its own colour: a smooth wave, a zigzag, a line of loops |
+| `scent.food`, `scent.danger`, `scent.unknown` | 512 by 64 | Built. Each has its own shape as well as its own colour: a smooth wave, a zigzag with a paler heart (T205), a line of loops |
 | `scent.dot` | 48 | Built |
 
 ### Drift

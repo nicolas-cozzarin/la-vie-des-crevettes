@@ -127,7 +127,8 @@ export class ScentField {
     const ny = dx / length;
     const sway = SENSE.sway * bl;
     // A source right by the shrimp needs no ribbon: it fades as it gets short.
-    const shortFade = Math.min(1, Math.max(0, (length - 0.8 * bl) / (0.8 * bl)));
+    const { fades, gone } = SENSE.short;
+    const shortFade = Math.min(1, Math.max(0, (length / bl - gone) / (fades - gone)));
     const alpha = drawn.alpha * shortFade;
 
     const point = (t: number): { x: number; y: number; fade: number } => {

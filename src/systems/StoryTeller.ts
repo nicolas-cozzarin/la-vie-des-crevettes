@@ -17,6 +17,8 @@ export interface StoryFrame {
   hunger: number;
   mood: Mood;
   sensing: boolean;
+  /** Sense shows where danger was (doc 13, `narr.sensedDanger`). */
+  sensedDanger?: boolean;
   tucked: boolean;
   wary: boolean;
   tired: boolean;
@@ -354,6 +356,8 @@ export class StoryTeller {
     this.hear({ kind: 'hunger', value: frame.hunger });
     this.senseFor = frame.sensing ? this.senseFor + dt : 0;
     if (frame.sensing) this.hear({ kind: 'sense', seconds: this.senseFor });
+    // Remembered, so not while it is still there.
+    if (frame.sensedDanger && !frame.visit) this.narrator.say('narr.sensedDanger');
     if (this.sinceFull !== null) {
       const before = this.sinceFull;
       this.sinceFull += dt;

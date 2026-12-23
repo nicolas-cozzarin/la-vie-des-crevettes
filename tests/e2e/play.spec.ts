@@ -801,6 +801,81 @@ test.describe('the bird', () => {
   });
 });
 
+test.describe('danger remembered (doc 10, "Danger memory"; T205, T207)', () => {
+  test('once the bird has gone, Sense shows where it stood, and the narrator says so', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    // Past the first bird, by the clearing. The moods and the first meeting have been said.
+    await page.goto('./?debug');
+    await waitForScene(page, 'Title');
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), {
+      v: 1,
+      generation: 1,
+      area: 'mangrove',
+      stage: 'juvenile',
+      at: { x: 2400, y: 2000 },
+      stepsDone: ['s0.motes', 's0.brown', 's1.fill', 's1.sense', 's1.bird'],
+      bonds: {},
+      discoveries: ['place.drift', 'place.mangrove', 'creature.wadingBird'],
+      challenges: {},
+      achievements: [],
+      stats: {},
+      playSeconds: 600,
+      pinned: null,
+      moodsNamed: ['calm', 'hungry', 'content', 'curious', 'social', 'afraid'],
+      promptsShown: {},
+      cardsUnlocked: ['scent', 'fear', 'wary'],
+      narrated: ['narr.c1.arrive', 'narr.c1.meet', 'narr.c1.birdGone'],
+      placesSeen: ['drift', 'mangrove'],
+      molts: 0,
+      hunger: 0.3,
+      favourite: null,
+      journalSeen: [],
+    });
+    await page.reload();
+    await waitForScene(page, 'Title');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'mangrove');
+    const danger = () =>
+      page.evaluate(() => ({
+        marks: window.__lvdc?.threat()?.marks ?? [],
+        ribbons: (window.__lvdc?.scent() ?? []).filter((one) => one.kind === 'danger'),
+      }));
+    expect((await danger()).marks).toEqual([]);
+
+    // Kept still, the shrimp is not noticed: the bird stands, and goes.
+    await page.keyboard.press('F10');
+    await page.waitForFunction(() => window.__lvdc?.threat()?.stage === 'presence');
+    await page.waitForFunction(() => window.__lvdc?.threat()?.stage === 'idle', null, {
+      timeout: 60_000,
+    });
+    const { marks } = await danger();
+    expect(marks.length).toBeGreaterThan(0);
+    expect((await danger()).ribbons).toEqual([]);
+
+    await page.keyboard.down('KeyQ');
+    await page.waitForFunction(() =>
+      window.__lvdc?.scent()?.some((ribbon) => ribbon.kind === 'danger' && ribbon.alpha > 0.3),
+    );
+    const ids = (await danger()).ribbons.map((ribbon) => ribbon.id);
+    expect(marks.map((mark) => mark.id)).toEqual(expect.arrayContaining(ids));
+    await page.waitForFunction(
+      () => window.__lvdc?.player()?.narration === 'narr.sensedDanger',
+      null,
+      { timeout: 40_000 },
+    );
+    await page.keyboard.up('KeyQ');
+
+    // After a minute with no more danger, the place is forgotten.
+    await page.waitForFunction(() => window.__lvdc?.threat()?.marks.length === 0, null, {
+      timeout: 90_000,
+    });
+    expect(errors).toEqual([]);
+  });
+});
+
 test.describe('the heart and the gut (doc 18, `pulse` and `gutLine`; T128)', () => {
   test('the heart beats calmly, misses a beat at a fright, then races', async ({ page }) => {
     test.setTimeout(90_000);

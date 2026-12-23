@@ -31,7 +31,7 @@ import { doingNow } from '../core/journal/fieldNotes';
 import { overBed } from '../core/movement/openWater';
 import { pickMissing } from '../core/npc/losses';
 import { seededRandom, seedOf } from '../core/random';
-import { RibbonMemory, ribbons, type Ribbon } from '../core/scent/ribbons';
+import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/scent/ribbons';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
 import type { ThreatEvent } from '../core/threat/ThreatDirector';
 import { distanceToCover, isUnder, nearestCover } from '../core/world/cover';
@@ -268,6 +268,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private foodImages = new Map<FoodPatch, Picture>();
   private scent!: ScentField;
   private memory!: RibbonMemory;
+  /** Sense shows a danger ribbon now, long enough to be seen (T207). */
+  private sensedDanger = false;
   /** Seconds of play, for the ribbon memory. */
   private clock = 0;
   /** The patch of the meal under way, once the mouth is on it, and whether it is a first taste. */
@@ -1448,6 +1450,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     const bl = this.bodyLengthPx;
     let shown: { ribbon: Ribbon; alpha: number }[] = [];
+    this.sensedDanger = false;
     if (this.activity.name === 'sensing') {
       const range = this.discovery.range * bl;
       const unknown = this.things
@@ -1463,7 +1466,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         {
           foods: tainted ? [] : this.patches,
           shrimp: tainted ? [] : this.shoal.sources,
-          dangers: [],
+          dangers: tainted ? [] : this.dangers,
           unknown,
           pinned,
         },
@@ -1472,6 +1475,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       this.memory.shown(found, this.clock);
       shown = found.map((ribbon) => ({ ribbon, alpha: ribbon.strength }));
+      this.sensedDanger = found.some(
+        ({ kind, distance }) => kind === 'danger' && distance > SENSE.short.fades * bl,
+      );
     } else if (this.feelings.values.hunger >= MOOD.hungry.enter && !this.inPondWater) {
       const near = ribbons(
         x,
@@ -1500,6 +1506,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.scent.update(dt, x, y, shown);
   }
 
+  /**
+   * Where the shrimp was in danger: where a predator stood or struck a short
+   * while ago, and the anemones that stung it in this visit (T205).
+   */
+  private get dangers(): ScentSource[] {
+    const stings = [...this.stung.marks].map(([id, { x, y }]) => ({ id, x, y }));
+    return [...this.threats.marks, ...stings];
+  }
+
   /** What the story needs from this frame, and the narration's own step. */
   private tellStory(dt: number): void {
     const teller = this.teller;
@@ -1515,6 +1530,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         hunger: this.feelings.values.hunger,
         mood: this.feelings.mood,
         sensing: this.activity.name === 'sensing',
+        sensedDanger: this.sensedDanger,
         tucked: this.activity.tucked,
         wary: has('wary'),
         tired: this.motion.tired,

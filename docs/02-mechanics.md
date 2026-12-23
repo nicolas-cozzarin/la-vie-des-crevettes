@@ -63,7 +63,7 @@ Hold Q. The shrimp stops, the view dims slightly and scent ribbons appear on the
 |--------|-------|--------|---------|
 | Food | Smooth, wide | Green | Leads to the nearest patch of each food |
 | Shrimp | Dotted | Amber | Leads to other shrimp. Brighter for companions |
-| Danger | Jagged | Violet | Where a predator passed in the last 30 s |
+| Danger | Jagged | Violet | Where a predator stood or struck in the last minute, or an anemone that stung (doc 10, "Danger memory") |
 | Unknown | Thin spiral | White | Something not yet in the journal, or an open challenge |
 
 Shape and colour both carry the meaning, so the cue works without colour vision.

@@ -540,6 +540,10 @@
       "of": "d414cba8",
       "seconds": 3
     },
+    "narr.sensedDanger": {
+      "of": "2ba44d42",
+      "seconds": 2.46
+    },
     "narr.tired": {
       "of": "68023e59",
       "seconds": 2.25
@@ -1093,6 +1097,10 @@
     "narr.mood.social": {
       "of": "8f7f223e",
       "seconds": 2.95
+    },
+    "narr.sensedDanger": {
+      "of": "ae3cf0f7",
+      "seconds": 3.19
     },
     "narr.tired": {
       "of": "60557ea1",

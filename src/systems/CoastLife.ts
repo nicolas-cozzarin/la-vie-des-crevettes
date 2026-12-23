@@ -12,17 +12,23 @@ import { isClear } from '../core/npc/steer';
 import { seededRandom, seedOf } from '../core/random';
 import { inRect } from '../core/world/zones';
 import type { AreaDef, CoastDef, Zone } from '../data/areas/types';
-import { PLUNGE, SAND_CRAB, SURF, TURTLE_ASLEEP } from '../data/tuning';
-import type { ViewRect } from './AreaLoader';
+import { ARM, GARDENER, PLUNGE, SAND_CRAB, SURF, TURTLE_ASLEEP } from '../data/tuning';
+import type { LoadedArea, ViewRect } from './AreaLoader';
 import { Froth } from './Froth';
+import { DenView, GardenerView, leanSpines, LobsterView, seen } from './ReefLife';
 
 /** What the coast's own animals need to know on a frame. */
 export interface CoastAround {
-  player: Point & { radiusPx: number };
+  /** `tucked`: in a hole or under a ledge. */
+  player: Point & { radiusPx: number; tucked: boolean };
   /** The other shrimp. */
   others: readonly Point[];
   /** From dusk to dawn. */
   dark: boolean;
+  /** A hunter is about. */
+  hunted: boolean;
+  /** Gentle mode: no arm comes. */
+  gentle: boolean;
   view: ViewRect;
 }
 
@@ -32,6 +38,16 @@ export interface CoastDid {
   plunged: number | null;
   /** Where the player must be moved to: out from under an animal at rest. */
   moved: Point | null;
+  /** What pushes the player, in pixels a second: a bump, or its own jump from a touch. */
+  push: Point;
+  /** The gardener fish bumped it. */
+  bumped: boolean;
+  /** The octopus's arm touched it. */
+  touched: boolean;
+  /** A lobster close by began to rasp. */
+  rasped: boolean;
+  /** Animals that move, now close enough to be known, as discoveries. */
+  met: readonly string[];
 }
 
 interface LiveCrab {
@@ -50,7 +66,8 @@ const BANDS = 5;
 
 /**
  * What lives on the coast after the story and nowhere else (doc 17): the
- * surf, the sand crabs in it, the turtle's hollow and the pelican (T225). It
+ * surf, the sand crabs in it, the turtle's hollow and the pelican (T225), and
+ * those of the reef, drawn in `ReefLife.ts` (T226 to T228). It
  * draws them and steps their rules, which are in `src/core/coast/`. It tells
  * the play scene what they did to the player, and changes nothing itself.
  */
@@ -59,12 +76,16 @@ export class CoastLife {
   private readonly crabs: LiveCrab[];
   private readonly turtle: TurtleAsleep | null;
   private readonly pelican: PelicanView | null;
+  private readonly gardeners: GardenerView[];
+  private readonly dens: DenView[];
+  private readonly lobsters: LobsterView[];
+  private readonly spines: LoadedArea['covers'];
   private now: SurfNow = surfAt(0, SURF);
   private seconds = 0;
 
   constructor(
     scene: Phaser.Scene,
-    area: AreaDef,
+    { area, covers }: Pick<LoadedArea, 'area' | 'covers'>,
     coast: CoastDef,
     private readonly bl: number,
     dark: boolean,
@@ -89,6 +110,12 @@ export class CoastLife {
     });
     this.turtle = coast.turtleHollow ? new TurtleAsleep(scene, coast.turtleHollow, bl, dark) : null;
     this.pelican = coast.pelican ? new PelicanView(scene, area, coast.pelican, bl) : null;
+    this.gardeners = (coast.gardeners ?? []).map(
+      (lawn) => new GardenerView(scene, lawn, bl, random),
+    );
+    this.dens = (coast.dens ?? []).map((den) => new DenView(scene, den, bl));
+    this.lobsters = (coast.lobsters ?? []).map((one) => new LobsterView(scene, one, bl));
+    this.spines = covers.filter((cover) => cover.def.image === 'reef.longSpines');
   }
 
   update(dt: number, around: CoastAround): CoastDid {
@@ -99,7 +126,36 @@ export class CoastLife {
     return {
       moved: this.turtle?.update(dt, around) ?? null,
       plunged: this.pelican?.update(dt, around) ?? null,
+      ...this.stepReef(dt, around),
     };
+  }
+
+  /** The gardeners, the octopuses and the lobsters, and what they do to the player between them. */
+  private stepReef(dt: number, { player, hunted, gentle, view }: CoastAround) {
+    const push = { x: 0, y: 0 };
+    const met: string[] = [];
+    const near = (at: Point, by: number) =>
+      Math.hypot(at.x - player.x, at.y - player.y) <= by * this.bl;
+    let bumped = false;
+    let touched = false;
+    let rasped = false;
+    for (const gardener of this.gardeners) {
+      bumped = gardener.update(dt, player, view) || bumped;
+      push.x += gardener.rule.push.x;
+      push.y += gardener.rule.push.y;
+      if (near(gardener.rule, GARDENER.met)) met.push('creature.gardener');
+    }
+    for (const den of this.dens) {
+      touched = den.update(dt, player, gentle, view) || touched;
+      push.x += den.push.x;
+      push.y += den.push.y;
+      if (den.rule.part !== 'home' && near(den.rule.tip, ARM.met)) met.push('creature.arm');
+    }
+    for (const lobster of this.lobsters) {
+      rasped = lobster.update(dt, player, hunted, view) || rasped;
+    }
+    leanSpines(this.spines, player, this.bl);
+    return { push, bumped, touched, rasped, met };
   }
 
   /** What there is to see now. For the browser test. */
@@ -112,6 +168,9 @@ export class CoastLife {
       },
       turtle: this.turtle?.rule.here ?? null,
       pelican: this.pelican?.rule.part ?? null,
+      gardeners: this.gardeners.map(({ rule }) => rule.part),
+      arms: this.dens.map(({ rule }) => rule.part),
+      rasping: this.lobsters.some(({ rule }) => rule.rasping !== null),
     };
   }
 
@@ -150,16 +209,6 @@ export class CoastLife {
         .setAlpha(rule.feathers);
     }
   }
-}
-
-/** Whether a thing this wide shows in the view. */
-function seen(at: Point, reach: number, view: ViewRect): boolean {
-  return (
-    at.x > view.x - reach &&
-    at.x < view.x + view.w + reach &&
-    at.y > view.y - reach &&
-    at.y < view.y + view.h + reach
-  );
 }
 
 /** The waves that run up the beach: how they pull, and the lace of their front. */

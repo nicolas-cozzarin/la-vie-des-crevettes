@@ -5,7 +5,7 @@ import { inRect } from '../../src/core/world/zones';
 import { AREAS, COAST_AREAS } from '../../src/data/areas/index';
 import { mirrorArea } from '../../src/data/areas/mirror';
 import type { AreaDef } from '../../src/data/areas/types';
-import { TURTLE_ASLEEP } from '../../src/data/tuning';
+import { ARM, GARDENER, TURTLE_ASLEEP } from '../../src/data/tuning';
 
 /**
  * The places of the coast beyond the story that the tide covers and leaves
@@ -217,6 +217,45 @@ describe.each(deeper)('the coast below the tide: %s', (_name, area) => {
   it('has every food and every shelter within reach', () => {
     for (const thing of [...(area.food ?? []), ...(area.cover ?? [])]) {
       expect(water.at(thing.x, thing.y), thing.id).toBe(home);
+    }
+  });
+
+  it('has nobody and nothing lying inside a rock', () => {
+    const solid = [...area.obstacles, ...(area.blocks ?? [])];
+    for (const one of [
+      ...(area.creatures ?? []),
+      ...(area.shrimp ?? []),
+      ...(area.shedShells ?? []),
+      ...(area.landmarks ?? []).filter((thing) => thing.image === 'seaStar'),
+    ]) {
+      expect(isClear(one.x, one.y, 0.25 * bl, solid, null), one.id).toBe(true);
+    }
+  });
+
+  it('has a gardener fish on every lawn, turf all over it, and a shelter to wait in', () => {
+    for (const lawn of area.coast?.gardeners ?? []) {
+      const at = `the lawn at ${lawn.x}, ${lawn.y}`;
+      const from = (one: { x: number; y: number }) => Math.hypot(one.x - lawn.x, one.y - lawn.y);
+      expect(isClear(lawn.x, lawn.y, lawn.r, area.obstacles, null), at).toBe(true);
+      const grown = (area.food ?? []).filter((food) => from(food) < lawn.r);
+      expect(grown.length, at).toBeGreaterThanOrEqual(5);
+      expect(new Set(grown.map((food) => food.kind)), at).toEqual(new Set(['turf']));
+      // Off the lawn, or the fish would mind, and no further than a short dash.
+      const gaps = (area.cover ?? []).map(from).filter((gap) => gap > lawn.r + GARDENER.minds * bl);
+      expect(Math.min(...gaps) - lawn.r, at).toBeLessThan(3 * bl);
+    }
+  });
+
+  it("has nothing but the octopus's own holes in the reach of its arm, and a way round them", () => {
+    for (const den of area.coast?.dens ?? []) {
+      const near = (area.cover ?? []).filter(
+        (cover) => Math.hypot(cover.x - den.x, cover.y - den.y) < ARM.reach * bl,
+      );
+      expect(near.length).toBeGreaterThanOrEqual(3);
+      for (const { zone } of area.exits ?? []) {
+        const away = Math.hypot(zone.x + zone.w / 2 - den.x, zone.y + zone.h / 2 - den.y);
+        expect(away).toBeGreaterThan(2 * ARM.reach * bl);
+      }
     }
   });
 

@@ -37,7 +37,7 @@ const sources = (folder: string) =>
   files.filter((path) => path.startsWith(folder) && path.endsWith('.ts'));
 
 describe('rules that never bend', () => {
-  it('rule 1: the foods are the seven plant foods, and only those', () => {
+  it('rule 1: the foods are the eight plant foods, and only those', () => {
     // Adding a food needs the author's yes and a row in docs/09-decisions.md first.
     expect([...FOOD_KINDS]).toEqual([
       'microalgae',
@@ -48,6 +48,7 @@ describe('rules that never bend', () => {
       'seaweed',
       // The coast beyond the story (D45).
       'seaLettuce',
+      'turf',
     ]);
   });
 

@@ -390,6 +390,9 @@ export const tidePools: AreaDef = {
     },
   ],
 
+  // Zone G: someone is at home (T227). The mouth is a little below the middle of its picture.
+  coast: { dens: [{ x: DEN.x, y: DEN.y + 6 }] },
+
   landmarks: [
     ...urchins,
     ...CHITONS.map(([x, y, rotation], index): LandmarkDef => ({

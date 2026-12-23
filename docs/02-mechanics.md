@@ -83,6 +83,7 @@ Every food is algae or plant matter. This is enforced in code: the food type is 
 | Golden sand film | Lagoon sand, and one patch at the mangrove's creek mouth (T34) | Best at dusk |
 | Drifting seaweed | Channel, open sea, the gutter of the tide pools | Eaten on the move |
 | Sea lettuce | Tide pools (D45) | Slow, filling. Some of it only the high tide reaches |
+| Turf | Reef (D45) | Short and dense. The best of it is a gardener fish's lawn: wait until the fish goes off, or be bumped out (T226) |
 
 Eating: stand at a patch and hold E. About 4 s clears it. Hunger falls by 0.25 and comfort rises. The patch regrows in 90 s. Each food has its own time and value: the table is in doc 10.
 

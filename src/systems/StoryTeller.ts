@@ -63,7 +63,7 @@ export interface StoryFrame {
    * The coast after the story (doc 17): close to a way there from the
    * story's places, the tide going out, and in a pool it has cut off.
    */
-  coast?: { door: boolean; ebb: boolean; alone: boolean };
+  coast?: { door: boolean; ebb: boolean; alone: boolean; arm: boolean };
 }
 
 const PLAYER = 'player';
@@ -81,6 +81,7 @@ const CHAPTER_OF: Partial<Record<AreaId, number>> = {
 const COAST_FIRST: Partial<Record<AreaId, string>> = {
   tidePools: 'narr.coast.pools',
   cove: 'narr.coast.cove',
+  reef: 'narr.coast.reef',
 };
 
 /**
@@ -415,10 +416,11 @@ export class StoryTeller {
   }
 
   /** The coast after the story: the way to it, and what its tide does (doc 13; T229). */
-  private tellCoast({ door, ebb, alone }: NonNullable<StoryFrame['coast']>): void {
+  private tellCoast({ door, ebb, alone, arm }: NonNullable<StoryFrame['coast']>): void {
     if (door && this.chapter > 0) this.narrator.say('narr.coast.door');
     if (ebb) this.narrator.say('narr.coast.ebb');
     if (alone) this.narrator.say('narr.coast.alone');
+    if (arm) this.narrator.say('narr.coast.arm');
     if (this.area === 'tidePools' && this.time >= STORY.coastPassing) {
       this.narrator.say('narr.coast.passing');
     }

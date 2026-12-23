@@ -449,7 +449,7 @@ x:  0      1500    3000    4500    6000    7500    9000    10500   12000
 | D. The urchins | (5500, 2450) | Ten urchins in the holes they have worn, a shed shell | A slalom |
 | E. The great pool | (8100, 4250) | Sand, four stones as large as hills, a ledge | The largest water at low tide |
 | F. | (3600, 1550) | A small pool under the ledge of the blowhole | |
-| G. The den | (4480, 4390) | A hole under a slab, empty shells about it | Nobody is home yet. The octopus comes with the reef (doc 17, "Hunters") |
+| G. The den | (4480, 4390) | A hole under a slab, empty shells about it | Two eyes open as the shrimp comes near, and an arm feels its way out to whoever stays within 3 BL (T227; "The reef", below) |
 | H. The terrace | (10700, 5050) | Five hermit crabs | |
 | I. | (10900, 6900) | Joined to nothing at low tide. Sea lettuce, golden film | Whoever is there when the sea goes stays until it is back |
 | J. The meadow | (7500, 6700) | Six clumps of sea lettuce, a ledge | The best grazing at low tide |
@@ -501,7 +501,7 @@ x:  0        2000     4000     6000     8000     10000    12000    14000    1600
 | D. The meadow | (11750, 8500) | Seagrass, some with fuzz, small fish, a snail | |
 | E. The ring | (12050, 3850) | Seven rocks round a court: sea lettuce, golden film, small fish | |
 | F. The branch | (4700, 3500) | A branch from the mangrove, with film on it | Shelter under its lifted end |
-| G. The far arm | (2300, 7900) | Twelve rocks, seven cracks, two ledges, sea lettuce, film, hermit crabs | |
+| G. The far arm | (2300, 7900) | Twelve rocks, seven cracks, two ledges, sea lettuce, film, hermit crabs | The way to the reef is above it, on the left at y 4200 to 5800 |
 | The rip | (8750, 2200) | A stream straight out from the beach. Seaweed rides it | |
 
 Between them, by rule: stones 11 BL apart, each with a crack at its foot, tufts of seagrass, golden film.
@@ -512,6 +512,49 @@ Between them, by rule: stones 11 BL apart, each with a crack at its foot, tufts 
 | `cove.sandCrab` | Creature | 0.45 BL | A smooth grey barrel | Rides the wave in, digs in as it drains, and holds up two feathery antennae. Digs in whole when a shrimp comes within 1.3 BL |
 | `cove.turtleAsleep` | Creature | 6 BL of shell | The lagoon's turtle, flippers folded back | Breathes. Nothing wakes it. Solid. It comes and goes only while its hollow is out of view |
 | `pelican.shadow` | A fright | 6.5 BL across | A shadow of long bent wings | By day, every 38 to 75 s, it strikes the water 2.6 to 4.8 BL from the player. Within 5 BL the shrimp starts. It is no threat: it is after fish, and none is ever shown |
+
+### The reef
+
+**Mood:** crowded, bright, watched. **Size:** 18000 by 10000, about 145 by 81 BL. **Time:** the whole day and night. **Threat:** the long fish, and the octopus's arm. **Scale:** the lagoon's, 124 px. The bed between the rock is coral sand, so the shrimp can dig in.
+
+Heads of coral stand close together on rock crusted pink. Every hole has someone in it. A lane of bare sand winds through the whole of it, from one way out to the other, so that nobody is lost.
+
+```
+x:  0          3000       6000       9000       12000      15000      18000
+    +----------+----------+----------+----------+----------+----------+
+    |        |  E  the lobsters' holes  |        |          |          |
+    |        |          |    |  lawn    |        |  B  the gardens     |  y 2400
+    |  lawn  |          |    |          |        |  two lawns          |
+    |        |     lawn |    +----------+        |          |          |
+    |        |          |    |  D  the heart     |          |  A  the  |  y 4200
+    <- - - - - - - - - - - - - the lane - - - - - - - - - - - - - sill ->
+    |  G  the slope     | F  |  great heads      |  C  the flat        |  y 5800
+    |  of fans          | the|                   |  sand, and urchins  |
+    |                   | den|        |  lawn    |  with long spines   |
+    +----------+----------+----------+----------+----------+----------+
+```
+
+| Zone | Centre | What is there | What happens |
+|------|--------|---------------|--------------|
+| A. The sill | (16850, 5200) | The first heads of coral, one of each kind, small fish | The way in and out, from the cove |
+| B. The gardens | (13450, 2600) | Two lawns of turf, each with its gardener fish, and a crack beside each to wait in | Whoever comes onto a lawn is bumped off it. Every half minute or so the fish goes off after another, and the lawn is free for 9 to 13 s |
+| C. The flat | (13450, 7800) | Bare sand and some thirty long-spined urchins | The long fish passes here. Among the spines it cannot follow |
+| D. The heart | (9250, 5250) | Six great heads of coral, 4 to 5 BL across, small fish between them, a lobster by the lane | |
+| E. The holes | (5200, 1450) | Three spiny lobsters, each in its hole, antennae out | The antennae turn to whoever comes. Within 2.2 BL, or with a hunter about, it rasps |
+| F. The den | (4900, 6300) | An octopus's den and its ring of shells. Three cracks and a ledge, all in its reach | Whoever hides in one of them is found by touch. Open water is the way out |
+| G. The slope | (1850, 7400) | Sea fans, violet and gold, bent over by the swell | They part as seagrass does |
+
+Four more lawns lie outside the gardens: (9500, 1700), (5300, 3500), (2100, 3000) and (8700, 8300). Everywhere else, by rule: heads of coral 7.6 BL apart and small ones between, cracks, fans and urchins in their lee, turf, film and golden film on the bare places.
+
+| Id | Kind | Size | Look from above | Does |
+|----|------|------|-----------------|------|
+| `reef.coral.a`, `.b`, `.c` | Solid | 1.4 to 5.3 BL | A gold head of round lobes, a rose bush of short branches, a green head of small lobes | Still |
+| `reef.seaFan.a`, `.b` | Shelter | 3 BL | A flat net of fine branches | Sways, and parts round the shrimp |
+| `reef.longSpines` | Shelter | 3.5 BL | A dark ball in a burst of long needles | The spines lean toward whoever comes within 3 BL |
+| `food.turf` | Food | 1.5 to 2.4 BL | A short dense lawn | Grazed |
+| `reef.gardener` | Creature | 1.1 BL | Short, thick and dark, a blue line on its back | Swims about over its lawn. Bumps visitors off it (`GARDENER`) |
+| `reef.lobster` | Creature | Its hole 3.9 BL, its antennae 3.2 | A red-brown head full of small horns, looking out of the dark under a slab | Antennae sweep, turn and rasp (`LOBSTER`) |
+| `octopus.arm`, `octopus.eyes` | Hunter | It reaches 5 BL | Two eyes with a bar across each, and a long arm edged with suckers | After 2.5 s it feels its way to whoever hides within 5 BL of the den, or stays within 3 BL of it. When it touches her she jumps clear, and it draws back (`ARM`). It never takes hold |
 
 ## Every discovery
 
@@ -557,14 +600,20 @@ The long coast adds its own (D52). The page lists them in the free life only, or
 | Id | Name | Found by | Where | Note |
 |----|------|----------|-------|------|
 | `food.seaLettuce` | Sea lettuce | First taste | Tide pools | Name only |
+| `food.turf` | Turf | First taste | Reef | Name only |
 | `place.tidePools` | The tide pools | Arriving | Tide pools | Yes |
 | `creature.urchin` | Sea urchin | Near for 2 s | Tide pools | Yes |
 | `creature.chiton` | Chiton | Near for 2 s | Tide pools | Yes |
-| `thing.den` | A den | Reaching it | Tide pools | Yes |
+| `thing.den` | A den | Reaching it | Tide pools, reef | Yes |
 | `thing.blowhole` | The blowhole | Near when it bursts | Tide pools | Name only |
 | `place.cove` | The cove | Arriving | Cove | Name only |
 | `creature.sandCrab` | Sand crab | Near for 2 s | Cove | Yes |
 | `thing.turtleHollow` | Where the turtle sleeps | Reaching it | Cove | Yes |
+| `place.reef` | The reef | Arriving | Reef | Name only |
+| `creature.gardener` | The gardener fish | It comes within 3 BL | Reef | Yes |
+| `creature.longSpines` | Long-spined urchin | Reaching it | Reef | Yes |
+| `creature.lobster` | Spiny lobster | Reaching it | Reef | Yes |
+| `creature.arm` | The arm | It comes within 2 BL | Tide pools, reef | Name only |
 
 ## Things added on 2026-11-15
 

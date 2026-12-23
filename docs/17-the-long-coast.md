@@ -1,6 +1,6 @@
 # 17. The long coast
 
-Status: 2026-12-23. Being built (D52): the author asked for it that day, to be played after the story. **Built: the tide, the one clock, the tide pools and the cove** (T220 to T225; doc 11, "The coast after the story"). Next: the reef, the boulders and the blue edge, then the map in the carnet. The rest below is still a proposal, first written on 2026-11-15 for decisions D37 and D34: the author wants the world as large as possible, with as many creatures and things as possible, so that there is a great deal to explore and find after the story. The shape below is proposed. Every animal and plant is believed to live on this coast and is **to check** before it is drawn.
+Status: 2026-12-23. Being built (D52): the author asked for it that day, to be played after the story. **Built: the tide, the one clock, the tide pools, the cove and the reef with the octopus** (T220 to T228; doc 11, "The coast after the story"). Next: the boulders and the blue edge, then the map in the carnet. The rest below is still a proposal, first written on 2026-11-15 for decisions D37 and D34: the author wants the world as large as possible, with as many creatures and things as possible, so that there is a great deal to explore and find after the story. The shape below is proposed. Every animal and plant is believed to live on this coast and is **to check** before it is drawn.
 
 This document gives the frame in full and each new place in outline. Before a place is built it gets a section in [11-world-catalogue.md](11-world-catalogue.md) with its zones, coordinates and sizes, as the mangrove has.
 
@@ -250,7 +250,7 @@ Rain on the surface: rings everywhere, and a patter. Thunder: one flash, one rol
 | Food | Where | Look |
 |------|-------|------|
 | Sea lettuce | Tide pools (built), river bar | Thin bright green sheets, ruffled |
-| Turf | Reef, boulders | A short dense lawn on rock. The farmer fish's lawn is the best of it |
+| Turf | Reef (built), boulders | A short dense lawn on rock. The farmer fish's lawn is the best of it |
 | Log film | River mouth, the plume | A brown-green coat on drifting wood |
 
 With them, "Every taste" would ask for nine foods.

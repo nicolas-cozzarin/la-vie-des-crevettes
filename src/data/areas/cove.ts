@@ -44,6 +44,8 @@ const ROCKS: ObstacleDef[] = [
   // The ends of the edge strips, where the two ways lead out.
   rock(15880, 5400, 190, 'c', 0.2),
   rock(15880, 7000, 190, 'a', -0.2),
+  rock(120, 4200, 190, 'b', 0.3),
+  rock(120, 5800, 190, 'c', -0.1),
   // Zone A: the last of the pools' rock, half under sand.
   rock(14760, 5060, 150, 'a', 0.1),
   rock(14320, 5420, 115, 'b', -0.3),
@@ -284,7 +286,8 @@ export const cove: AreaDef = {
     { image: 'lagoon.reef', side: 'right', from: 0, to: 5400, depth: 240 },
     { image: 'lagoon.reef', side: 'right', from: 7000, to: 10000, depth: 240 },
     { image: 'lagoon.reef', side: 'bottom', from: 0, to: 16000, depth: 240 },
-    { image: 'lagoon.reef', side: 'left', from: 0, to: 10000, depth: 240 },
+    { image: 'lagoon.reef', side: 'left', from: 0, to: 4200, depth: 240 },
+    { image: 'lagoon.reef', side: 'left', from: 5800, to: 10000, depth: 240 },
   ],
 
   obstacles: SOLID,
@@ -337,7 +340,7 @@ export const cove: AreaDef = {
 
   creatures: [
     { id: 'hermit.a', kind: 'hermitCrab', x: 14420, y: 6400, heading: 2.8 },
-    { id: 'hermit.b', kind: 'hermitCrab', x: 9900, y: 2350, heading: 0.6 },
+    { id: 'hermit.b', kind: 'hermitCrab', x: 10150, y: 2450, heading: 0.6 },
     { id: 'hermit.f', kind: 'hermitCrab', x: 4060, y: 4300, heading: -1.1 },
     { id: 'hermit.g', kind: 'hermitCrab', x: 2700, y: 7820, heading: 1.9 },
     { id: 'hermit.g2', kind: 'hermitCrab', x: 1500, y: 8600, heading: 0.2 },
@@ -391,6 +394,7 @@ export const cove: AreaDef = {
 
   exits: [
     { to: 'tidePools', zone: { x: 15910, y: 5400, w: 90, h: 1600 }, back: true, coast: true },
+    { to: 'reef', zone: { x: 0, y: 4200, w: 90, h: 1600 }, coast: true },
   ],
 
   scatter: [

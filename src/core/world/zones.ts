@@ -10,6 +10,11 @@ export interface Rect {
   h: number;
 }
 
+interface Spot {
+  x: number;
+  y: number;
+}
+
 export interface ZoneSpot {
   id: string;
   zone: Rect;
@@ -24,6 +29,15 @@ export function gapToRect(x: number, y: number, rect: Rect): number {
   const dx = Math.max(rect.x - x, 0, x - rect.x - rect.w);
   const dy = Math.max(rect.y - y, 0, y - rect.y - rect.h);
   return Math.hypot(dx, dy);
+}
+
+/** How far a point is from a line between two others. */
+export function gapToSegment(x: number, y: number, a: Spot, b: Spot): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const length = dx * dx + dy * dy;
+  const t = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / length));
+  return Math.hypot(x - (a.x + dx * t), y - (a.y + dy * t));
 }
 
 /** The first zone that holds the point, in the order given, or null. */

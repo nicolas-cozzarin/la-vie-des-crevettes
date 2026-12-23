@@ -185,6 +185,8 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 | `narr.coast.alone` | This pool is alone now. The sea will be back. | Ce bassin est seul à présent. La mer reviendra. | Low tide, in a pool joined to nothing |
 | `narr.coast.passing` | Your kind lives over mud. Here, you are passing through. | Les tiennes vivent sur la vase. Ici, tu es de passage. | 75 s in the tide pools. SEALIFEBASE |
 | `narr.coast.cove` | Sand again. The waves pull at it. | Du sable, de nouveau. Les vagues le tirent. | Arriving in the cove |
+| `narr.coast.reef` | Every hole is someone's. | Chaque trou est à quelqu'un. | Arriving on the reef |
+| `narr.coast.arm` | It feels its way in. Hiding does not help here. | Il entre à tâtons. Se cacher ne sert à rien ici. | The first time an octopus's arm comes into her shelter |
 
 ### Any chapter
 
@@ -319,6 +321,7 @@ With "Name feelings on screen" on.
 | `name.place.pond` | The pond | Le bassin |
 | `name.place.gate` | The gate | La vanne |
 | `name.place.cove` | The cove | L'anse |
+| `name.place.reef` | The reef | Le récif |
 
 A place name shows alone for 3 s, in Fraunces 56 px, when the player first enters it.
 
@@ -333,6 +336,7 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.food.sandFilm` | Golden film | Voile doré |
 | `name.food.seaweed` | Drifting seaweed | Algue dérivante |
 | `name.food.seaLettuce` | Sea lettuce | Laitue de mer |
+| `name.food.turf` | Turf | Gazon d'algues |
 
 ### Creatures and things
 
@@ -368,6 +372,10 @@ A place name shows alone for 3 s, in Fraunces 56 px, when the player first enter
 | `name.thing.blowhole` | The blowhole | Le trou souffleur |
 | `name.creature.sandCrab` | Sand crab | Crabe de sable |
 | `name.thing.turtleHollow` | Where the turtle sleeps | Là où dort la tortue |
+| `name.creature.gardener` | The gardener fish | Le poisson jardinier |
+| `name.creature.longSpines` | Long-spined urchin | Oursin à longs piquants |
+| `name.creature.lobster` | Spiny lobster | Langouste |
+| `name.creature.arm` | The arm | Le bras |
 
 The bird and the fish are named as the shrimp knows them. The last nine belong to the new things in doc 11. The sea star was added to the lagoon later (doc 11); its name is proposed, for the author to confirm (T90).
 
@@ -402,6 +410,9 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 | `note.thing.den` | An octopus lives here. Its suckers taste what they touch. | Une pieuvre vit ici. Ses ventouses goûtent ce qu'elles touchent. |
 | `note.creature.sandCrab` | It digs in tail first where the waves run up, and sifts the water with feathery antennae. | Il s'enfonce à reculons là où montent les vagues, et filtre l'eau avec ses antennes en plumes. |
 | `note.thing.turtleHollow` | Young green turtles rest on the bottom, mostly at night. | Les jeunes tortues vertes se reposent au fond, surtout la nuit. |
+| `note.creature.gardener` | It tends a garden of algae on the rock, and chases other fish out of it. | Il entretient un jardin d'algues sur la roche, et en chasse les autres poissons. |
+| `note.creature.longSpines` | Small crustaceans and fish shelter among its spines. The longer the spines, the more of them. | De petits crustacés et des poissons s'abritent entre ses piquants. Plus ils sont longs, plus il y a de monde. |
+| `note.creature.lobster` | A relative of shrimp. It rasps with the base of its antennae, mostly when a predator comes. | Une parente des crevettes. Elle crisse avec la base de ses antennes, surtout quand un prédateur approche. |
 
 ### Companions
 
@@ -959,6 +970,9 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.VANGIESEN2020` | van Giesen and others (2020), Cell | van Giesen et autres (2020), Cell |
 | `source.FWCMOLECRAB` | Florida Fish and Wildlife, Mole crab | Florida Fish and Wildlife, Mole crab |
 | `source.HART2016` | Hart and others (2016), Endangered Species Research | Hart et autres (2016), Endangered Species Research |
+| `source.DISANTO2020` | Di Santo and others (2020), Marine Biology | Di Santo et autres (2020), Marine Biology |
+| `source.HAYES2022` | Hayes and others (2022), Revista de Biología Tropical | Hayes et autres (2022), Revista de Biología Tropical |
+| `source.PATEKLAB` | Patek Lab, Duke University, Spiny lobsters | Patek Lab, Duke University, Spiny lobsters |
 
 ## Menus and settings
 

@@ -282,6 +282,12 @@ export interface CoastDef {
   turtleHollow?: { x: number; y: number; heading: number };
   /** A pelican fishes over this water by day. */
   pelican?: Zone;
+  /** Lawns of turf, each with the fish that keeps it. `r`: from its middle to its edge (T226). */
+  gardeners?: readonly { x: number; y: number; r: number }[];
+  /** Where an octopus is at home: the mouth of its den (T227). */
+  dens?: readonly { x: number; y: number }[];
+  /** Spiny lobsters, each the middle of the picture of its hole, and the way that opens (T228). */
+  lobsters?: readonly { x: number; y: number; heading: number }[];
 }
 
 /** What lies over the picture: light from above, and how far the eye reaches. */

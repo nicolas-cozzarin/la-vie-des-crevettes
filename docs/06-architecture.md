@@ -136,7 +136,8 @@ export type LifeStage = 'larva' | 'juvenile' | 'subadult' | 'adult';
 
 /** Closed list. There is no animal food and no way to add one without changing this type. */
 export type FoodKind = 'microalgae' | 'algaeFilm' | 'mangroveLeaf' | 'seagrassFuzz' | 'sandFilm' | 'seaweed'
-  | 'seaLettuce'; // the coast after the story (D45)
+  | 'seaLettuce' // the coast after the story (D45)
+  | 'turf';
 
 export interface SaveV1 {
   v: 1;

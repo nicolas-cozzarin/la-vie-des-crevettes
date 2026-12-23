@@ -14,6 +14,7 @@ import { mangrovePainters } from './mangrove';
 import { pondPainters } from './pond';
 import { covePainters } from './cove';
 import { poolPainters } from './pools';
+import { reefPainters } from './reef';
 import { seaPainters } from './sea';
 import { shadowPainters } from './shadow';
 import { shrimpPainters } from './shrimp';
@@ -38,6 +39,7 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...seaPainters,
   ...poolPainters,
   ...covePainters,
+  ...reefPainters,
   ...wastePainters,
   ...effectPainters,
   ...iconPainters,
@@ -89,6 +91,12 @@ export const PAINTER_GROUPS: PainterGroup[] = [
     title: 'The cove (doc 17)',
     ground: '#CDBE99',
     names: Object.keys(covePainters),
+  },
+  {
+    id: 'reef',
+    title: 'The reef (doc 17)',
+    ground: '#DDD3BC',
+    names: Object.keys(reefPainters),
   },
   { id: 'waste', title: 'Litter (D43)', ground: '#A89C7C', names: Object.keys(wastePainters) },
   { id: 'effects', title: 'Effects', ground: '#3F4E52', names: Object.keys(effectPainters) },

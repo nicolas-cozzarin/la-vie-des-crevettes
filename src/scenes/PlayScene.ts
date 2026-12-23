@@ -41,7 +41,7 @@ import { DayCycle, next as nextPhase } from '../core/world/dayCycle';
 import type { DayPhase } from '../core/feelings/types';
 import { DiscoveryTracker, type Discoverable, type Pull } from '../core/world/discovery';
 import { CHALLENGE_TARGETS } from '../data/challenges';
-import { FOOD_KINDS, type FoodKind, type LifeStage } from '../core/world/kinds';
+import { COAST_FOODS, FOOD_KINDS, type FoodKind, type LifeStage } from '../core/world/kinds';
 import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
 import { gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
@@ -285,6 +285,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private tidal: TidalShore | null = null;
   /** What lives on the coast after the story and nowhere else, or null in any other place (doc 17). */
   private coast: CoastLife | null = null;
+  /** An octopus's arm has touched the player here (T227). */
+  private armFelt = false;
   private blowhole: BlowholeView | null = null;
   private foodImages = new Map<FoodPatch, Picture>();
   private scent!: ScentField;
@@ -580,8 +582,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       });
     }
     this.coast = area.coast
-      ? new CoastLife(this, area, area.coast, this.bodyLengthPx, this.nowDark)
+      ? new CoastLife(this, this.loaded, area.coast, this.bodyLengthPx, this.nowDark)
       : null;
+    this.armFelt = false;
     this.leaving = false;
     this.leavingTo = null;
 
@@ -631,7 +634,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.clock = 0;
     this.meal = null;
     this.wiggleLeft = 0;
-    const likes = FOOD_KINDS.filter((kind) => kind !== 'microalgae');
+    // One she can find on the way: the coast's foods are beyond the story.
+    const likes = FOOD_KINDS.filter((kind) => kind !== 'microalgae' && !COAST_FOODS.includes(kind));
     this.favourite =
       this.life.favourite ??
       likes[Math.floor(seededRandom(Date.now() >>> 0)() * likes.length)] ??
@@ -1655,6 +1659,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       ),
       ebb: tide === 'falling',
       alone: tide === 'low' && this.tidal?.shore.cutOff(x, y) === true,
+      arm: this.armFelt,
     };
   }
 
@@ -2295,21 +2300,32 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (!coast) return;
     const { x, y, radiusPx } = this.motion;
     const seen = this.cameras.main.worldView;
-    const { plunged, moved } = coast.update(frame, {
-      player: { x, y, radiusPx },
+    const did = coast.update(frame, {
+      player: { x, y, radiusPx, tucked: this.activity.tucked },
       others: this.shoal.greetable,
       dark: this.nowDark,
+      hunted: this.threats.director.stage !== 'idle',
+      gentle: app.settings.gentleMode,
       view: { x: seen.x, y: seen.y, w: seen.width, h: seen.height },
     });
+    const { plunged, moved, push } = did;
     if (plunged !== null) {
       this.audio.splash();
       if (plunged <= PLUNGE.startle) this.feelings.stimulus('startle');
     }
-    if (moved) {
-      const to = this.mover(x, y, moved.x - x, moved.y - y);
-      this.motion.x = to.x;
-      this.motion.y = to.y;
+    // A bump is a surprise. A touch in the dark of a hole is a fright.
+    if (did.bumped) this.feelings.stimulus('startle');
+    if (did.touched) {
+      this.feelings.stimulus('missNearby');
+      this.armFelt = true;
     }
+    for (const id of did.met) if (this.discovery.add(id)) this.found(id);
+    const dx = (moved ? moved.x - x : 0) + push.x * frame;
+    const dy = (moved ? moved.y - y : 0) + push.y * frame;
+    if (dx === 0 && dy === 0) return;
+    const to = this.mover(x, y, dx, dy);
+    this.motion.x = to.x;
+    this.motion.y = to.y;
   }
 
   /** The middle of the zone where the scattered shoal gathers again, or null where there is none. */

@@ -158,6 +158,47 @@ test.describe('the coast beyond the story', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the cove leads on to the reef, where a fish keeps its lawn', async ({ page }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('cove', 420, 5000));
+    await page.keyboard.down('ArrowLeft');
+    await inPlace(page, 'reef');
+    await page.keyboard.up('ArrowLeft');
+    await says(page, 'narr.coast.reef');
+    expect((await kept(page)).discoveries).toContain('place.reef');
+
+    // On the lawn, the gardener fish bumps the shrimp away from its middle.
+    await page.goto('./?explore=reef&at=14500,2100&debug');
+    await inPlace(page, 'reef');
+    await page.waitForFunction(
+      () => {
+        const at = window.__lvdc?.player();
+        return at !== null && at !== undefined && Math.hypot(at.x - 14500, at.y - 2100) > 60;
+      },
+      null,
+      { timeout: 40_000 },
+    );
+    expect(errors).toEqual([]);
+  });
+
+  test("hiding near the octopus's den does not help", async ({ page }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeIn('reef', 5300, 6550));
+    await page.keyboard.down('ShiftLeft');
+    // It comes, touches, and draws back.
+    await page.waitForFunction(() => window.__lvdc?.coast()?.arms.includes('draws'), null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.up('ShiftLeft');
+    await says(page, 'narr.coast.arm');
+    const found = await page.evaluate(() => window.__lvdc?.feelings()?.discovered ?? []);
+    expect(found).toContain('creature.arm');
+    expect((await player(page))?.area).toBe('reef');
+    expect(errors).toEqual([]);
+  });
+
   test('in the story the same wall of roots is shut', async ({ page }) => {
     const errors = watchErrors(page);
     await continueLife(page, lifeIn('mangrove', 3800, 3560, 1));

@@ -134,6 +134,8 @@ The author was asked, and said to go on. Say so if any is wrong.
 | 82 | T220: the one clock also runs in the story's five places once the story is over. The tide shows only on the rocky coast (doc 17, question 4) | It runs |
 | 83 | T220: a tide of 2 minutes, with 26 s of low water. A pool joined to nothing holds the shrimp until the sea is back | As built |
 | 85 | T223: the tide pools play the lagoon's music and the open sea's ambience until they have their own | They do |
+| 87 | T227: what the octopus's arm does when it touches her: she jumps out of the hole with a fright, and it draws back. It never takes hold. In gentle mode it stays in its den | As built |
+| 88 | T226: the gardener fish leaves its lawn for 9 to 13 s, every 22 to 36 s. A bump is a surprise, not a hurt | As built |
 
 ### Answered
 

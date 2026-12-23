@@ -1,3 +1,6 @@
+import type { ArmTuning } from '../core/coast/arm';
+import type { GardenerTuning } from '../core/coast/gardener';
+import type { LobsterTuning } from '../core/coast/lobster';
 import type { PlungeTuning } from '../core/coast/plunge';
 import type { SandCrabTuning } from '../core/coast/sandCrab';
 import type { SurfTuning } from '../core/coast/surf';
@@ -118,6 +121,62 @@ export const PLUNGE = {
     { size: 6.4, alpha: 0.45, after: 0.14, turn: 4.1 },
   ],
 } satisfies PlungeTuning & Record<string, unknown>;
+
+/** The gardener fish of the reef and its lawn (T226). A bump is worth a little less than one BL. */
+export const GARDENER: GardenerTuning & { width: number; met: number } = {
+  stays: [22, 36],
+  errand: [9, 13],
+  far: 4.5,
+  swims: 0.55,
+  dashes: 4.2,
+  minds: 0.3,
+  bumps: 0.75,
+  shove: 4.4,
+  shoved: 0.45,
+  draws: 1.1,
+  /** BL. Its picture, and how close it is known for what it is. */
+  width: 1.35,
+  met: 3,
+};
+
+/** The octopus's arm (T227): slower than a walk, and never past its reach. */
+export const ARM: ArmTuning &
+  Record<'winds' | 'eyes' | 'wary' | 'met' | 'shove' | 'shoved', number> = {
+  reach: 5,
+  near: 3,
+  waits: 2.5,
+  comes: 1.25,
+  draws: 3,
+  touch: 0.35,
+  gropes: 2.6,
+  rests: 7,
+  /** BL its winding goes to each side. */
+  winds: 0.5,
+  /** BL. How wide its eyes are drawn, how near the shrimp must be to see them, and to know the arm. */
+  eyes: 1.15,
+  wary: 4.5,
+  met: 2,
+  /** BL a second the shrimp jumps from its touch, at first, and the seconds that lasts. */
+  shove: 5,
+  shoved: 0.5,
+};
+
+/** The spiny lobster in its hole (T228). `width`, `antenna`: BL, of its pictures. */
+export const LOBSTER: LobsterTuning & { width: number; antenna: number } = {
+  notices: 4,
+  rasps: 2.2,
+  rasp: 1.1,
+  between: 6,
+  held: 0.55,
+  most: 1.1,
+  sweeps: 0.25,
+  turns: 3,
+  width: 3.9,
+  antenna: 3.2,
+};
+
+/** How far long spines lean toward a shrimp close by, in BL, and from how far off (T226). */
+export const SPINES = { lean: 0.09, from: 3 };
 
 /** The blowhole of the tide pools (T222). */
 export const BLOWHOLE = {

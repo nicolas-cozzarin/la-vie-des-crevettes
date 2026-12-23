@@ -430,6 +430,31 @@ In `src/art/painters/cove.ts`.
 | `fx.surf` | 1024 by 240, tile | Built (T225). The front of a wave as it runs up the sand: lace, thickest at its leading edge, which is the top |
 | `pelican.shadow` | 900 by 760 | Built (T225). A pelican from below: long bent wings, a long bill. Soft at its edges. Faces right |
 
+
+### The reef
+
+In `src/art/painters/reef.ts`.
+
+| Name | Size | What it is |
+|------|------|------------|
+| `reef.bed` | 1024, tile | Built (T226). Pale coral sand with broken branches of coral in it |
+| `reef.pavement` | 900 by 820 | Built (T226). A stretch of the reef's own rock, knobbly and crusted pink, turf in its dips. Its edge runs out under the sand |
+| `reef.rubble` | 80 | Built (T226). A bit of branching coral, bleached and worn |
+| `reef.coral.a` | 560 | Built (T226). A massive head of round lobes, gold |
+| `reef.coral.b` | 560 | Built (T226). A bush of short thick branches seen end on, rose, pale at the tips |
+| `reef.coral.c` | 560 | Built (T226). A massive head of smaller lobes, green |
+| `reef.crust.a` | 200 by 180 | Built (T226). An encrusting sponge, orange, with a few dark mouths |
+| `reef.crust.b` | 200 by 180 | Built (T226). The same, violet |
+| `reef.seaFan.a` | 640 by 560 | Built (T226). A violet sea fan bent over by the swell, its foot at the left. A cover |
+| `reef.seaFan.b` | 640 by 560 | Built (T226). The same, gold |
+| `reef.longSpines` | 600 | Built (T226). An urchin with needles longer than a shrimp is wide, five pale marks on its ball. A cover |
+| `reef.gardener` | 230 by 120 | Built (T226). The gardener fish: short, thick, dark, a blue line along its back. Faces right |
+| `reef.lobster` | 480 by 380 | Built (T228). A slab, the hole under it, and the front of a spiny lobster looking out. Faces right |
+| `reef.lobster.antenna` | 620 by 30 | Built (T228). One antenna, ringed, its base at the left |
+| `octopus.arm` | 1000 by 150 | Built (T227). An arm laid out straight, base at the left, suckers showing along both edges |
+| `octopus.eyes` | 260 by 150 | Built (T227). What shows of it in its den: a fold of skin and two eyes, a dark bar in each |
+| `food.turf` | 340 by 300 | Built (T226). A short dense lawn of algae, combed all ways |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.

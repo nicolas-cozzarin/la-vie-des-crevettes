@@ -10,6 +10,7 @@
  */
 
 import type { Point } from '../movement/collision';
+import { gapToSegment } from './zones';
 
 export interface PoolDef {
   id: string;
@@ -103,7 +104,7 @@ export class Shore implements Water {
       height = melt(height, Math.hypot(x - pool.x, y - pool.y) - pool.r);
     }
     for (const gully of gullies) {
-      height = melt(height, toSegment(x, y, gully.from, gully.to) - gully.r);
+      height = melt(height, gapToSegment(x, y, gully.from, gully.to) - gully.r);
     }
     const u = this.def.turned ? this.size.w - x : x;
     const wave =
@@ -309,13 +310,4 @@ function melt(a: number, b: number): number {
   if (a === Infinity) return b;
   const near = Math.max(MELT - Math.abs(a - b), 0) / MELT;
   return Math.min(a, b) - near * near * MELT * 0.25;
-}
-
-/** How far a point is from the line between two others. */
-function toSegment(x: number, y: number, a: Point, b: Point): number {
-  const dx = b.x - a.x;
-  const dy = b.y - a.y;
-  const length = dx * dx + dy * dy;
-  const t = length === 0 ? 0 : Math.max(0, Math.min(1, ((x - a.x) * dx + (y - a.y) * dy) / length));
-  return Math.hypot(x - (a.x + dx * t), y - (a.y + dy * t));
 }

@@ -118,6 +118,13 @@ export function mirrorArea(area: AreaDef): AreaDef {
         heading: Math.PI - area.coast.turtleHollow.heading,
       },
       pelican: area.coast.pelican && zone(area.coast.pelican),
+      gardeners: area.coast.gardeners?.map((lawn) => ({ ...lawn, x: x(lawn.x) })),
+      dens: area.coast.dens?.map((den) => ({ ...den, x: x(den.x) })),
+      lobsters: area.coast.lobsters?.map((one) => ({
+        ...one,
+        x: x(one.x),
+        heading: Math.PI - one.heading,
+      })),
     },
     anemones: area.anemones?.map((one) => ({ ...one, x: x(one.x) })),
     thinWater: area.thinWater?.map((thin) => ({ ...thin, zone: zone(thin.zone) })),

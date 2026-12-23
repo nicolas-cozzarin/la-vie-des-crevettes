@@ -86,6 +86,9 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   VANGIESEN2020: 'secondHand',
   FWCMOLECRAB: 'read',
   HART2016: 'read',
+  DISANTO2020: 'read',
+  HAYES2022: 'read',
+  PATEKLAB: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */

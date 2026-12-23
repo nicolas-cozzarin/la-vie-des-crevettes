@@ -38,13 +38,26 @@ export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
   ],
 };
 
+/** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */
+export const PAINTED_BODY: readonly string[] = [
+  'shrimp.carapace',
+  'shrimp.segment',
+  'shrimp.telson',
+  'shrimp.uropod',
+  'shrimp.scale',
+  'shrimp.eye',
+];
+
 /** The painted pictures of one place. None, if it is not painted yet. */
 export const paintedIn = (place: string): readonly string[] =>
   (PAINTED_IN as Readonly<Record<string, readonly string[] | undefined>>)[place] ?? [];
 
 /** Every painted picture, once each. */
 export const PAINTED_FILES: readonly string[] = [
-  ...new Set(Object.values(PAINTED_IN).flatMap((names) => [...(names ?? [])])),
+  ...new Set([
+    ...PAINTED_BODY,
+    ...Object.values(PAINTED_IN).flatMap((names) => [...(names ?? [])]),
+  ]),
 ];
 
 export const paintedFile = (name: string): string => `assets/images/${name}.webp`;

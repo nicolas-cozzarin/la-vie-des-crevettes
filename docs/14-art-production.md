@@ -121,7 +121,7 @@ One rig draws the player, every companion and every stage.
 | `shrimp.heart` | The heart: a soft white oval, tinted dark and shown at 35%, swelling on each beat (doc 18, `pulse`) | Centre |
 | `shrimp.gut` | One plate's length of the gut, white, to both ends. Six laid end to end, tinted grey to dark brown by how full the gut is (doc 18, `gutLine`) | Front end |
 | `shrimp.dot` | A small soft white dot, tinted dark: Écume's two at the base of her tail fan (T55) | Centre |
-| Lines | Antennae, antennules, legs, swimmerets | Drawn each frame by the rig |
+| Lines | Antennae, antennules, legs, swimmerets | Drawn each frame by the rig. A leg is two lines: a thick upper part and a thinner, paler end (T272) |
 
 Proportions are in `SHRIMP` and `PARTS` in `src/art/shrimpParts.ts`, in body lengths.
 
@@ -256,7 +256,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 
 | Name | Size | Status |
 |------|------|--------|
-| `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built |
+| `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built. Painted files (T271), `src/atelier/painted/shrimp.ts` |
 | `shrimp.heart` | 38 by 32 | Built |
 | `shrimp.gut` | 36 by 26 | Built |
 | `shrimp.dot` | 29 | Built |
@@ -518,7 +518,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 
 ## Painted files (D54)
 
-The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove is done. The other places are still drawn by code.
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove and the shrimp are done. The other places, and the other animals, are still drawn by code.
 
 | Step | Where | What |
 |------|-------|------|
@@ -533,9 +533,12 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `mangrove.ts` | The mud, the sand, the roots, the tangles, the litter, the algae film, the snail |
 | `mangroveEdges.ts` | The wall of roots, the bank, the clumps at the creek's mouth, the hollow |
 | `mangroveThings.ts` | The green leaves on the surface, the fallen ones, the golden film, the seedlings, the sunken branch |
+| `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
 `PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 26 for the mangrove, 1.4 MB. `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+
+The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 
 - See it in the game: `?explore=mangrove`, and `&drawn` for the same place drawn by code. In the atelier: `atelier.html?show=scenes&painted`.
 - To paint another place: paint all it shows, look at it in the game, show the author, and add its names to `PAINTED_IN`.

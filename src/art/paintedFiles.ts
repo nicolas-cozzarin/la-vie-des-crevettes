@@ -1,4 +1,5 @@
 import type Phaser from 'phaser';
+import { fetchImage, keepImage } from './paintImage';
 
 /** The pictures now in place that came from a file. */
 const fromFile = new Set<string>();
@@ -27,4 +28,25 @@ export function loadPainted(
     scene.load.once(`filecomplete-image-${name}`, () => fromFile.add(name));
     scene.load.image(name, fileOf(name));
   }
+}
+
+/**
+ * The shrimp's own body, once, as the game starts: every scene shows it. All
+ * of its parts or none, so that it is never half painted and half drawn. If
+ * one does not come in time, the parts drawn by code are used.
+ */
+export async function loadBody(
+  scene: Phaser.Scene,
+  names: readonly string[],
+  fileOf: (name: string) => string,
+  waitMs: number,
+): Promise<void> {
+  const parts = Promise.all(names.map((name) => fetchImage(fileOf(name)))).catch(() => null);
+  const late = new Promise<null>((resolve) => setTimeout(() => resolve(null), waitMs));
+  const images = await Promise.race([parts, late]);
+  images?.forEach((image, index) => {
+    const name = names[index] as string;
+    scene.textures.addImage(name, image);
+    keepImage(name, image);
+  });
 }

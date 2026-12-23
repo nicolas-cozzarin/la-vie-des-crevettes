@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { paintedIn } from '../../src/data/painted';
+import { PAINTED_BODY, paintedIn } from '../../src/data/painted';
 
 /** The pictures painted ahead of time and kept as files (D54). */
 async function open(page: Page, address: string, area: string): Promise<string[]> {
@@ -15,11 +15,12 @@ async function open(page: Page, address: string, area: string): Promise<string[]
 
 test('a painted place loads its own pictures', async ({ page }) => {
   const files = await open(page, './?explore=mangrove&at=1196,1766', 'mangrove');
-  expect(files.sort()).toEqual([...paintedIn('mangrove')].sort());
+  expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('mangrove')].sort());
 });
 
-test('a place that is not painted yet loads none', async ({ page }) => {
-  expect(await open(page, './?explore=lagoon', 'lagoon')).toEqual(paintedIn('lagoon'));
+test('a place that is not painted yet loads only the shrimp', async ({ page }) => {
+  const files = await open(page, './?explore=lagoon', 'lagoon');
+  expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('lagoon')].sort());
 });
 
 test('the place opens all the same when a painted picture does not come', async ({ page }) => {

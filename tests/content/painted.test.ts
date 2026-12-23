@@ -3,7 +3,13 @@ import { describe, expect, it } from 'vitest';
 import { PAINTERS } from '../../src/art/painters';
 import { PAINTED } from '../../src/atelier/painted';
 import { AREAS } from '../../src/data/areas';
-import { PAINTED_FILES, PAINTED_IN, paintedFile, paintedIn } from '../../src/data/painted';
+import {
+  PAINTED_BODY,
+  PAINTED_FILES,
+  PAINTED_IN,
+  paintedFile,
+  paintedIn,
+} from '../../src/data/painted';
 
 /**
  * The pictures painted ahead of time and kept as files (docs/14-art-production.md,
@@ -43,7 +49,10 @@ describe('the painted files', () => {
   });
 
   it('keeps the exact size where a joint is measured on the picture', () => {
-    expect(sizeOf('snail.shell')).toEqual({ w: 160, h: 90 });
+    for (const name of ['snail.shell', ...PAINTED_BODY]) {
+      const { width: w, height: h } = PAINTERS[name] ?? {};
+      expect(sizeOf(name), name).toEqual({ w, h });
+    }
   });
 
   it.each(Object.keys(PAINTED_IN).map((place) => [place]))('of %s are light enough', (place) => {

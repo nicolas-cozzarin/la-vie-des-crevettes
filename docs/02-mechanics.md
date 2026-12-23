@@ -317,11 +317,14 @@ A new entry shows as one short line at the edge of the screen and a low bell. Th
 
 After the first spawning the player continues as the next generation.
 
-- Every area is open from the start. Passages at area edges lead to the next one.
-- No story steps. Molts happen with time and feeding: one after every 12 meals (T37).
-- Predators, day and night, the shoal and the net all continue.
+- Every area is open from the start. The passages at area edges lead both ways (T163). Coming back into a place from beyond it, the shrimp arrives on that side. Those who travel with it come too, the tide in the channel has turned, and in the lagoon it is dawn. Hunger goes on from place to place.
+- No story steps. Molts happen with time and feeding: one after every 12 meals (T37), a meal being a graze that leaves the shrimp full. After the third it is full grown: later molts change the shell and not the size.
+- The body has the size of its molts: a grown shrimp is large in the mangrove, a young one small at sea.
+- Predators, day and night, the shoal and the net all continue. The net comes each time the shadow is crossed.
+- Nothing narrated in the life before is said again, but how a life begins and each molt. What was never met is said when it comes.
 - Bonds, journal, challenges and achievements carry over. Companions of the new generation keep the same names and markings.
-- Reaching the open sea and spawning starts another generation.
+- Reaching the open sea full grown and spawning starts another generation.
+- "New life" on the title tells the story again, from a first life, with the carnet kept and no bonds. "Another life" stays on the title.
 
 ## Saving
 

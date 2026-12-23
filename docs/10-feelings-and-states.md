@@ -598,7 +598,7 @@ Tests: a named companion is never removed. A shrimp in view is never removed. Th
 
 ## Molting
 
-Three times in a life, at story points. In the free life, when enough has been eaten: 12 meals since the last molt.
+Three times in a life, at story points. In the free life, when enough has been eaten: 12 meals since the last molt (T37, T163).
 
 | Phase | Length | What happens |
 |-------|--------|--------------|
@@ -622,6 +622,8 @@ Growth by molt count, proposed:
 | 3 | Adult | 158 | 1.10 |
 
 The shrimp stays about the same size on screen. The world gets smaller around it, as the art direction asks.
+
+Each place is drawn for a shrimp of a given number of molts (doc 11, "Scale"), so in the story the body is at the place's own size on arriving. In the free life it is larger or smaller than that by 12% for each molt more or less, and the view is out or in with it. After the third molt neither changes again (T163).
 
 ## Getting used to it
 

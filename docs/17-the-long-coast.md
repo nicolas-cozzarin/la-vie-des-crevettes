@@ -1,6 +1,6 @@
 # 17. The long coast
 
-Status: 2026-12-23. Being built (D52): the author asked for it that day, to be played after the story. **Built: the tide, the one clock, the tide pools, the cove, the reef with the octopus, the boulders with their caves and the blue edge** (T220 to T234; doc 11, "The coast after the story"). Next: the map in the carnet. The rest below is still a proposal, first written on 2026-11-15 for decisions D37 and D34: the author wants the world as large as possible, with as many creatures and things as possible, so that there is a great deal to explore and find after the story. The shape below is proposed. Every animal and plant is believed to live on this coast and is **to check** before it is drawn.
+Status: 2026-12-23. Being built (D52): the author asked for it that day, to be played after the story. **Built: the tide, the one clock, the tide pools, the cove, the reef with the octopus, the boulders with their caves, the blue edge and the map in the carnet** (T220 to T235; doc 11, "The coast after the story"). The rest below is still a proposal, first written on 2026-11-15 for decisions D37 and D34: the author wants the world as large as possible, with as many creatures and things as possible, so that there is a great deal to explore and find after the story. The shape below is proposed. Every animal and plant is believed to live on this coast and is **to check** before it is drawn.
 
 This document gives the frame in full and each new place in outline. Before a place is built it gets a section in [11-world-catalogue.md](11-world-catalogue.md) with its zones, coordinates and sizes, as the mangrove has.
 
@@ -284,6 +284,8 @@ The expansion lives in `src/core/world/` and is tested: the same seed gives the 
 A new page, "The coast". The left page is the map above as twenty-five small watercolours in a grid. A place not yet visited is bare paper with a pencil outline. A visited one is painted, with a count beneath it: "7 / 11". The right page shows the chosen place larger, with its finds as small drawings, pencil or inked.
 
 There is no marker for where the shrimp is and no route. It is a record, not a guide.
+
+Built (T235) with the ten places there are: the story's stretch above, the rocky coast below. A new stretch is one more row in `COAST_ROWS`.
 
 ## Goals for the long coast
 

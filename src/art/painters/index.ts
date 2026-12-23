@@ -11,6 +11,7 @@ import { notePainters } from './notes';
 import { lagoonPainters } from './lagoon';
 import { lagoonAnimalPainters } from './lagoonAnimals';
 import { mangrovePainters } from './mangrove';
+import { mapPainters } from './map';
 import { pondPainters } from './pond';
 import { boulderPainters } from './boulders';
 import { edgePainters } from './edge';
@@ -49,6 +50,7 @@ export const PAINTERS: Readonly<Record<string, Painter>> = {
   ...iconPainters,
   ...notePainters,
   ...bodyPainters,
+  ...mapPainters,
   ...touchPainters,
 };
 
@@ -124,6 +126,7 @@ export const PAINTER_GROUPS: PainterGroup[] = [
     names: Object.keys(notePainters),
   },
   { id: 'body', title: 'Your body (T131)', ground: '#F6F1E4', names: Object.keys(bodyPainters) },
+  { id: 'map', title: 'The coast (T235)', ground: '#F6F1E4', names: Object.keys(mapPainters) },
   {
     id: 'touch',
     title: 'For a finger (T162)',

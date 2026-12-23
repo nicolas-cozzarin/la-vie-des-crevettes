@@ -12,6 +12,7 @@ import type { AreaId } from '../world/kinds';
 
 export const JOURNAL_PAGES = [
   'discoveries',
+  'coast',
   'companions',
   'body',
   'do',
@@ -38,10 +39,12 @@ export function isCardPage(page: JournalPage): page is 'feel' | 'wild' | 'humans
 /**
  * The pages the journal has now. "A wild life" and "Among humans" do not
  * exist until their first card unlocks (doc 12, "Journal cards and what
- * unlocks them"; T126), nor "Two lives" until the farm is found (T194).
+ * unlocks them"; T126), nor "Two lives" until the farm is found (T194), nor
+ * "The coast" before the free life (T235).
  */
 export function journalPages(counts: Readonly<Record<JournalPage, number>>): JournalPage[] {
-  const later = (page: JournalPage) => opensWithFirstCard(page) || page === 'lives';
+  const later = (page: JournalPage) =>
+    opensWithFirstCard(page) || page === 'lives' || page === 'coast';
   return JOURNAL_PAGES.filter((page) => !later(page) || counts[page] > 0);
 }
 
@@ -74,6 +77,32 @@ export function cardEntries(
     found: [...found],
     questions: closed ? [] : ofPage.filter((id) => !found.includes(id)),
   };
+}
+
+/** A place on "The coast": bare paper until it has been reached, then painted, with what was found there. */
+export interface MapEntry<Place extends string> {
+  place: Place;
+  reached: boolean;
+  /** How many of its finds the carnet has, wherever each was first found. */
+  found: number;
+  total: number;
+}
+
+/** The map's places (doc 12, "Pages"; T235), from what a life has found. */
+export function mapEntries<Place extends string>(
+  places: readonly Place[],
+  findsIn: (place: Place) => readonly { id: string }[],
+  found: ReadonlySet<string>,
+): MapEntry<Place>[] {
+  return places.map((place) => {
+    const finds = findsIn(place);
+    return {
+      place,
+      reached: found.has(`place.${place}`),
+      found: finds.filter((one) => found.has(one.id)).length,
+      total: finds.length,
+    };
+  });
 }
 
 /** A line of "Two lives": what stands on the farm's side of it. */

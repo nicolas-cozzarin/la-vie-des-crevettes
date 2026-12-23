@@ -189,7 +189,7 @@ An open field notebook on the dimmed game. Off-white paper `#F6F1E4`, ink `#2A2A
 | Left page | x 240 to 940, y 120 to 960 |
 | Right page | x 980 to 1680, y 120 to 960 |
 | Spine | A soft shadow at x 960 |
-| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. "A wild life" (T126) and "Among humans" (T124) after the third, each once its first card unlocks, then "Two lives" once the farm is found (T194). More than six tabs share the room of six |
+| Tabs | 5, each 70 by 120, at x 1690, from y 150 down. "The coast" after the first, in the free life (T235). "A wild life" (T126) and "Among humans" (T124) after the third, each once its first card unlocks, then "Two lives" once the farm is found (T194). More than six tabs share the room of six |
 | Help line | y 1020, centred, 22 px, at 70% |
 | Page title | Fraunces 44 px |
 | Entry name | Fraunces 34 px |
@@ -214,6 +214,7 @@ The mouse can click tabs and entries. It is never required.
 | # | Page | Left page | Right page |
 |---|------|-----------|------------|
 | 1 | Discoveries | A grid of small drawings, 4 across, grouped: foods, places, creatures, things. A count: "9 / 28" | The chosen entry: its drawing, large, with a wash. Its name. A note if it has one (doc 13, "Notes"; T165). Where it was found. The source of the note, small |
+| | The coast | The places as they lie, in two rows of five small watercolours: the deep to the left, the land to the right, the story's stretch above, the rocky coast below. One not reached yet is bare paper in a pencil line. Under one that is, what the carnet has of its finds: "7 / 15". Up and Down go out to sea by the first row and back to land by the second. A count of the places reached: "8 / 10". Only in the free life, or once something of the coast is found (doc 17; T235) | The chosen place: its name, its watercolour, larger, and its finds as small drawings, inked once found, in pencil before. A find counts in every place that has it. For one not reached: "Not found yet". Nothing marks where the shrimp is |
 | 2 | Companions | Three small portraits from above, each with its marking | The chosen companion: see below |
 | | Your body | A drawing of the shrimp from above, head up, 520 by 720. Each of its fifteen parts is faint until it is first used, then inked. The chosen part has a wash behind it. A count: "4 / 15" (doc 18; T131) | The chosen part: its name; once used, one line on what it is, how it was used, its source, and the card that goes with it (its title once found, or else its question in pencil). Before: "Not used yet" |
 | | What shrimp do | The behaviours the game has, by group, each with a small figure; in pencil until the shrimp does it, or sees another do it within 4 BL, then inked. A count (doc 18; T130) | The chosen behaviour: its figure, large, its name, where it was first done or seen, and the card that goes with it |

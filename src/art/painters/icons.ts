@@ -337,6 +337,23 @@ const tabFeel = icon(64, 23, (pen) => {
   pen.arc(0.1, -0.15, 0.55, -1.5, 0.9, 0.7);
 });
 
+/** The coast: a shore line winding down between the washed sea on the left and two dots of land (T235). */
+const tabCoast = icon(64, 31, (pen) => {
+  const shore: Point[] = [
+    { x: 0.3, y: -0.7 },
+    { x: 0.02, y: -0.4 },
+    { x: 0.22, y: -0.05 },
+    { x: -0.14, y: 0.3 },
+    { x: 0.12, y: 0.7 },
+  ];
+  pen.wash([{ x: -0.68, y: -0.66 }, ...shore, { x: -0.68, y: 0.66 }], BLUE);
+  pen.line(shore);
+  pen.wave(-0.3, -0.56, -0.16);
+  pen.wave(0.22, -0.6, -0.26);
+  pen.arc(0.5, -0.2, 0.08);
+  pen.arc(0.44, 0.34, 0.12);
+});
+
 /**
  * A wild life: a scatter of eggs, most of them only a faint ring, and one
  * washed and inked, the one that grows up (T126).
@@ -847,6 +864,7 @@ export const iconPainters: Record<string, Painter> = {
   'icon.type.meet': typeMeet,
   'icon.type.find': typeFind,
   'icon.tab.discoveries': tabDiscoveries,
+  'icon.tab.coast': tabCoast,
   'icon.tab.companions': tabCompanions,
   'icon.tab.body': tabBody,
   'icon.tab.do': tabDo,

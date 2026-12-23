@@ -192,6 +192,11 @@ export const STORY_DISCOVERY_IDS: readonly string[] = DISCOVERIES.filter(
   (entry) => !entry.coast,
 ).map((entry) => entry.id);
 
+/** Whether the carnet knows of the coast beyond the story: in the free life, or once something of it is found. */
+export function coastKnown(free: boolean, found: ReadonlySet<string>): boolean {
+  return free || DISCOVERIES.some((entry) => entry.coast && found.has(entry.id));
+}
+
 /**
  * Those the Discoveries page lists. The coast's do not show as empty places
  * before the coast can be reached, so the story's page is as it was (T221).
@@ -200,6 +205,5 @@ export function listedDiscoveries(
   free: boolean,
   found: ReadonlySet<string>,
 ): readonly DiscoveryEntry[] {
-  const coast = free || DISCOVERIES.some((entry) => entry.coast && found.has(entry.id));
-  return coast ? DISCOVERIES : DISCOVERIES.filter((entry) => !entry.coast);
+  return coastKnown(free, found) ? DISCOVERIES : DISCOVERIES.filter((entry) => !entry.coast);
 }

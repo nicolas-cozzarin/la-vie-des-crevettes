@@ -480,6 +480,15 @@ In `src/art/painters/edge.ts`. The rest of it is the open sea's and the coast's.
 |------|------|------------|
 | `edge.cold` | 640 | Built (T233). A cloud of cold green water, soft all round. Shown very large, two of them turning against each other |
 
+### The map in the carnet (T235)
+
+Each is made of the place's own pictures drawn small on its own ground, seen from above, the land to the right. The edge is a wash's: uneven, paler, with the pigment gathered in a line. `src/art/painters/map.ts` lists what stands where.
+
+| Name | Size | Status |
+|------|------|--------|
+| `map.mangrove`, `.lagoon`, `.channel`, `.shadow`, `.openSea` | 360 × 540 | Built (T235). The story's stretch. The shadow shows the hull's shade only, never the net |
+| `map.tidePools`, `.cove`, `.reef`, `.boulders`, `.blueEdge` | 360 × 540 | Built (T235). The rocky coast |
+
 ### The pond life (D39)
 
 Release 1.1. Realistic and bare, without gloss and without horror (D41). The shrimp, the larva and the shoal are drawn by the rig.
@@ -518,6 +527,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `ui.paper` | 1024, tile | To paint |
 | `ui.keycap` | 96 | To paint |
 | `icon.tab.discoveries`, `.companions`, `.feel`, `.challenges`, `.achievements` | 64 | Built. A leaf, three small shrimp, an antenna tip with ripples, a spiral, a stamp ring |
+| `icon.tab.coast` | 64 | Built. Added (T235). A shore line winding down, the sea washed to its left, two rings of land to its right, for "The coast" |
 | `icon.tab.wild` | 64 | Built. Added (T126). A scatter of eight faint rings of eggs round one washed and inked, for "A wild life" |
 | `icon.tab.humans` | 64 | Built. Added (T124). A square of mesh with a green-grey wash, for "Among humans" |
 | `icon.tab.lives` | 64 | Built. Added (T194). Two shrimp side by side, one washed in open water, one inside a square with straight sides, for "Two lives" |

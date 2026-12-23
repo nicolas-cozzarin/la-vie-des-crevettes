@@ -275,6 +275,29 @@ test.describe('the coast beyond the story', () => {
     expect(errors).toEqual([]);
   });
 
+  test('the carnet has a map of the coast in the free life, painted where she has been', async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    const life = lifeIn('cove', 6000, 6000);
+    life.discoveries.push('place.tidePools', 'creature.snail');
+    await continueLife(page, life);
+    await page.keyboard.press('KeyJ');
+    await waitForScene(page, 'Journal');
+    await page.keyboard.press('ArrowRight');
+    const map = await page.evaluate(() => window.__lvdc?.journal());
+    expect(map?.page).toBe('coast');
+    expect(map?.entries).toHaveLength(10);
+    // The cove itself counts as soon as she is in it.
+    expect(map?.inked).toEqual(['mangrove', 'cove', 'tidePools']);
+    // The way the entries go ends in the tide pools, one step back from the first.
+    await page.keyboard.press('ArrowUp');
+    expect((await page.evaluate(() => window.__lvdc?.journal()))?.index).toBe(9);
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'Play');
+    expect(errors).toEqual([]);
+  });
+
   test('in the story the same wall of roots is shut', async ({ page }) => {
     const errors = watchErrors(page);
     await continueLife(page, lifeIn('mangrove', 3800, 3560, 1));

@@ -87,20 +87,23 @@ function giant(seed: number, squash: number): Painter {
         sheet.globalCompositeOperation = 'source-atop';
         const box = { x: cx - r, y: cy - r, w: 2 * r, h: 2 * r };
         patches(sheet, random, 80, box, [40, 150], [ROCK_PALE, ROCK_DARK, CRUST], [0.05, 0.14]);
-        // Turf in broad soft mats where the light falls, crust down the sides.
-        for (let index = 0; index < 60; index++) {
-          const angle = random() * TAU;
-          const away = Math.sqrt(random()) * r * 0.72;
-          const x = cx - 50 + Math.cos(angle) * away;
-          const y = cy - 58 + Math.sin(angle) * away;
-          const tone = random() < 0.35 ? TURF_PALE : random() < 0.6 ? TURF : TURF_DARK;
-          tracePath(sheet, blob(random, x, y, 22 + random() * 60, 0.35, 11));
-          sheet.save();
-          sheet.filter = 'blur(7px)';
-          sheet.fillStyle = rgba(tone, 0.2 + random() * 0.22);
-          sheet.fill();
-          sheet.restore();
-        }
+        // Turf in broad soft mats where the light falls, crust down the sides. The mats
+        // are softened all at once: a blur for each took over a second (T235).
+        sheet.save();
+        sheet.filter = 'blur(7px)';
+        onLayer(sheet, (mats) => {
+          for (let index = 0; index < 60; index++) {
+            const angle = random() * TAU;
+            const away = Math.sqrt(random()) * r * 0.72;
+            const x = cx - 50 + Math.cos(angle) * away;
+            const y = cy - 58 + Math.sin(angle) * away;
+            const tone = random() < 0.35 ? TURF_PALE : random() < 0.6 ? TURF : TURF_DARK;
+            tracePath(mats, blob(random, x, y, 22 + random() * 60, 0.35, 11));
+            mats.fillStyle = rgba(tone, 0.2 + random() * 0.22);
+            mats.fill();
+          }
+        });
+        sheet.restore();
         for (let index = 0; index < 240; index++) {
           const angle = random() * TAU;
           const away = r * (0.68 + random() * 0.32);

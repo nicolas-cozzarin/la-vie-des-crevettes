@@ -11,6 +11,7 @@ import {
   lastLived,
   lifeRows,
   journalPages,
+  mapEntries,
   challengeLines,
   chaptersReached,
   companionLines,
@@ -26,6 +27,7 @@ import {
   type JournalCursor,
   type JournalPage,
   type LifeRow,
+  type MapEntry,
 } from '../core/journal/journal';
 import { Progress } from '../core/progress/Progress';
 import { isFree, type Life } from '../core/progress/life';
@@ -33,7 +35,13 @@ import { AREA_IDS, type PlaceId } from '../core/world/kinds';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { BODY_PARTS } from '../data/body';
 import { CHALLENGES, CHAPTERS } from '../data/challenges';
-import { DISCOVERY_GROUPS, listedDiscoveries, type DiscoveryEntry } from '../data/discoveries';
+import { COAST_ROWS, findsIn, MAP_PLACES, type MapPlace } from '../data/coastMap';
+import {
+  coastKnown,
+  DISCOVERY_GROUPS,
+  listedDiscoveries,
+  type DiscoveryEntry,
+} from '../data/discoveries';
 import { FIELD_NOTES, NOTE_GROUPS } from '../data/fieldNotes';
 import { CARDS, type CardPage } from '../data/journal';
 import { LIFE_LINES } from '../data/lives';
@@ -92,6 +100,19 @@ const BODY_TOP = 160;
 const BODY_LEFT = (LEFT.left + LEFT.right) / 2 - BODY_FRAME.width / 2;
 /** "Two lives": eight rows across both pages, their sources at the foot (T194). */
 const TWO = { top: 206, heading: 172, figure: 54, text: 86, size: 22, name: 27, foot: 904 };
+/**
+ * "The coast": two rows of five small watercolours, each with its count under
+ * it, and the chosen one larger on the right page, over its finds (T235).
+ */
+const MAP = {
+  top: 268,
+  row: 306,
+  width: 118,
+  large: { top: 208, width: 236 },
+  finds: { top: 604, across: 8, row: 84, step: 80, box: 62, faint: 0.2 },
+  /** Seconds a watercolour takes to come up out of the paper. */
+  wet: 0.5,
+};
 /** How faint a figure of "What shrimp do" is before it is inked (T130). */
 const FIGURE_FAINT = 0.3;
 
@@ -109,9 +130,10 @@ interface Row {
 
 /**
  * "Le carnet" (doc 12, "The journal"): an open field notebook on the dimmed
- * game, its pages with tabs down the right edge. "A wild life" (T126) and
- * "Among humans" (D39) come once their first card unlocks, "Two lives" once
- * the farm is found (T194). Play pauses behind it.
+ * game, its pages with tabs down the right edge. "The coast" comes in the
+ * free life (T235), "A wild life" (T126) and "Among humans" (D39) once their
+ * first card unlocks, "Two lives" once the farm is found (T194). Play pauses
+ * behind it.
  * Menu keys only, so it follows the player's bindings.
  */
 export class JournalScene extends Phaser.Scene {
@@ -126,6 +148,7 @@ export class JournalScene extends Phaser.Scene {
   /** The first row shown on each page, for pages longer than the paper. */
   private scroll: Record<JournalPage, number> = {
     discoveries: 0,
+    coast: 0,
     companions: 0,
     body: 0,
     do: 0,
@@ -150,6 +173,9 @@ export class JournalScene extends Phaser.Scene {
   private opened = 0;
   /** Those of them on the paper now. */
   private inking: { text: Phaser.GameObjects.Text; full: string; id: string }[] = [];
+
+  /** The watercolours of "The coast" still to paint, one a frame, so that turning the page never stops the game. */
+  private wet: { place: MapPlace; x: number; y: number; width: number }[] = [];
 
   constructor() {
     super('Journal');
@@ -224,6 +250,7 @@ export class JournalScene extends Phaser.Scene {
   override update(_time: number, delta: number): void {
     this.narrator?.update(delta / 1000);
     this.writeOn();
+    this.paintOne();
     // The Journal key, or the player's own pause key, closes it too.
     if (app.actions.justPressed('journal') || app.actions.justPressed('pause')) this.close();
   }
@@ -342,6 +369,7 @@ export class JournalScene extends Phaser.Scene {
   private counts(): Record<JournalPage, number> {
     return {
       discoveries: this.discoveries().length,
+      coast: coastKnown(isFree(this.life), this.life.discoveries) ? MAP_PLACES.length : 0,
       companions: this.companions().length,
       body: BODY_PARTS.length,
       do: FIELD_NOTES.length,
@@ -358,6 +386,8 @@ export class JournalScene extends Phaser.Scene {
     switch (page) {
       case 'discoveries':
         return this.discoveries().map((one) => one.id);
+      case 'coast':
+        return [...MAP_PLACES];
       case 'companions':
         return this.companions();
       case 'body':
@@ -423,8 +453,14 @@ export class JournalScene extends Phaser.Scene {
     return lifeRows(LIFE_LINES, this.life.cards, this.seen);
   }
 
-  /** On "Your body", "What shrimp do" and "Two lives": whether an entry is inked (T130, T131, T194). */
+  /** The places of "The coast", and what was found in each (T235). */
+  private mapEntries(): MapEntry<MapPlace>[] {
+    return mapEntries(MAP_PLACES, findsIn, this.life.discoveries);
+  }
+
+  /** On "The coast", "Your body", "What shrimp do" and "Two lives": whether an entry is inked (T130, T131, T194, T235). */
   private inked(page: JournalPage, id: string): boolean {
+    if (page === 'coast') return this.mapEntries().some((one) => one.place === id && one.reached);
     if (page === 'lives') return this.lifeRows().some((row) => row.id === id && row.filled);
     const entry =
       page === 'body'
@@ -503,10 +539,14 @@ export class JournalScene extends Phaser.Scene {
     for (const object of this.drawn) object.destroy();
     this.drawn = [];
     this.inking = [];
+    this.wet = [];
     this.drawTabs();
     switch (this.cursor.page) {
       case 'discoveries':
         this.drawDiscoveries();
+        break;
+      case 'coast':
+        this.drawCoast();
         break;
       case 'companions':
         this.drawCompanions();
@@ -733,6 +773,97 @@ export class JournalScene extends Phaser.Scene {
     if (!chosen.note) return;
     const source = chosen.note.map((key) => t(`source.${key}`)).join('; ');
     this.write(t('journal.source', { source }), y + 16, 20, 0.7);
+  }
+
+  /**
+   * "The coast" (doc 12; T235): the places as they lie, sea to the left and
+   * land to the right. One not reached yet is bare paper in a pencil line.
+   * Nothing marks where the shrimp is: it is a record, not a guide.
+   */
+  private drawCoast(): void {
+    const entries = this.mapEntries();
+    const reached = entries.filter((one) => one.reached).length;
+    this.count(t('journal.count', { found: reached, total: entries.length }));
+    const cell = (LEFT.right - LEFT.left - 2 * INNER) / COAST_ROWS[0].length;
+    const tall = MAP.width * 1.5;
+    COAST_ROWS.forEach((row, line) => {
+      row.forEach((place, column) => {
+        const index = MAP_PLACES.indexOf(place);
+        const entry = entries[index];
+        if (!entry) return;
+        const x = LEFT.left + INNER + cell * (column + 0.5);
+        const y = MAP.top + line * MAP.row + tall / 2;
+        if (index === this.cursor.index) this.ring(x - cell / 2, y - tall / 2 - 8, cell, tall + 58);
+        this.watercolour(entry, x, y, MAP.width);
+        if (entry.reached) {
+          const { found, total } = entry;
+          this.keep(
+            this.add
+              .text(
+                x,
+                y + tall / 2 + 26,
+                t('journal.count', { found, total }),
+                textStyle(22, COLORS.ink),
+              )
+              .setOrigin(0.5)
+              .setAlpha(0.75),
+          );
+        }
+        this.chooseOnClick(this.keep(this.add.zone(x, y + 20, cell, tall + 50)), index);
+      });
+    });
+    const chosen = entries[this.cursor.index];
+    if (!chosen) return;
+    const large = MAP.large;
+    this.watercolour(chosen, RIGHT_X, large.top + large.width * 0.75, large.width);
+    if (!chosen.reached) {
+      this.write(t('journal.notYet'), MAP.finds.top, 26, 0.7);
+      return;
+    }
+    this.write(t(`name.place.${chosen.place}`), RIGHT.top + 26, 34, 1, FONTS.title);
+    // What it holds, as small drawings: inked once found, in pencil before.
+    const finds = findsIn(chosen.place);
+    const { top, across, row, step, box, faint } = MAP.finds;
+    finds.forEach((one, at) => {
+      const line = Math.floor(at / across);
+      const inLine = Math.min(across, finds.length - line * across);
+      const x = RIGHT_X + ((at % across) - (inLine - 1) / 2) * step;
+      const known = this.life.discoveries.has(one.id);
+      this.picture(one.image, x, top + (line + 0.5) * row, box, known, faint);
+    });
+  }
+
+  /** A place's watercolour, or its pencil line. One not painted yet waits its turn. */
+  private watercolour(entry: MapEntry<MapPlace>, x: number, y: number, width: number): void {
+    if (!entry.reached) {
+      const line = this.keep(this.add.graphics());
+      line.lineStyle(2, PENCIL, 0.28);
+      line.strokeRoundedRect(
+        x - width / 2 + 3,
+        y - width * 0.75 + 3,
+        width - 6,
+        width * 1.5 - 6,
+        8,
+      );
+      return;
+    }
+    const one = { place: entry.place, x, y, width };
+    if (this.textures.exists(`map.${entry.place}`)) this.layWatercolour(one);
+    // The chosen one is seen first, so it is painted first.
+    else if (width === MAP.large.width) this.wet.unshift(one);
+    else this.wet.push(one);
+  }
+
+  private layWatercolour({ place, x, y, width }: JournalScene['wet'][number]) {
+    const image = this.keep(this.add.image(x, y, ensureTexture(this, `map.${place}`)));
+    return image.setDisplaySize(width, width * 1.5);
+  }
+
+  private paintOne(): void {
+    const next = this.wet.shift();
+    if (!next) return;
+    const image = this.layWatercolour(next).setAlpha(0);
+    this.tweens.add({ targets: image, alpha: 1, duration: MAP.wet * 1000 });
   }
 
   /**

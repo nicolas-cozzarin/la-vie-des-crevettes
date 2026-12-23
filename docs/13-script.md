@@ -527,6 +527,7 @@ The word "shrimp" appears here. That is allowed: this is the journal speaking, n
 |-----|---------|----------|
 | `journal.title` | The carnet | Le carnet |
 | `journal.tab.discoveries` | Discoveries | Découvertes |
+| `journal.tab.coast` | The coast | La côte |
 | `journal.tab.companions` | Companions | Compagnes |
 | `journal.tab.body` | Your body | Ton corps |
 | `journal.tab.do` | What shrimp do | Ce que font les crevettes |

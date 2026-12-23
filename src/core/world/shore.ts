@@ -47,6 +47,8 @@ export interface ShoreDef {
   mouths: readonly MouthDef[];
   /** How ragged the rock's edge is. */
   ragged: number;
+  /** The place is turned round, left to right: its ragged edge is too (D40). */
+  turned?: boolean;
 }
 
 /** What moves in the water asks this of the shore. */
@@ -55,6 +57,8 @@ export interface Water {
   holds(x: number, y: number, radius: number): boolean;
   /** The nearest place with water for a body this wide: the point itself if it has. */
   keep(x: number, y: number, radius: number): Point;
+  /** Those of these things that have water over them. */
+  wet<T extends Point>(things: readonly T[]): readonly T[];
   /** Where to head now to get from one point to the other by water, or null when none leads there yet. */
   toward(from: Point, to: Point, radius: number): Point | null;
 }
@@ -76,6 +80,8 @@ export class Shore implements Water {
   /** How high the water stands, 0 to 1. */
   level = 1;
   private readonly nodes: Node[];
+  /** The rock's height under each thing asked about, kept while it stays where it is. */
+  private readonly under = new WeakMap<Point, { x: number; y: number; height: number }>();
 
   constructor(
     readonly def: ShoreDef,
@@ -99,9 +105,10 @@ export class Shore implements Water {
     for (const gully of gullies) {
       height = melt(height, toSegment(x, y, gully.from, gully.to) - gully.r);
     }
+    const u = this.def.turned ? this.size.w - x : x;
     const wave =
-      Math.sin(x / 151 + 1.3) * Math.sin(y / 173 + 0.7) +
-      0.45 * Math.sin((x + y) / 83) * Math.sin((x - y) / 97 + 2.1);
+      Math.sin(u / 151 + 1.3) * Math.sin(y / 173 + 0.7) +
+      0.45 * Math.sin((u + y) / 83) * Math.sin((u - y) / 97 + 2.1);
     return height + ragged * wave + this.bank(x, y);
   }
 
@@ -153,6 +160,18 @@ export class Shore implements Water {
       point.y -= (slope.y / steep) * go;
     }
     return this.holds(point.x, point.y, radius) ? point : this.nearestPool(point);
+  }
+
+  wet<T extends Point>(things: readonly T[]): readonly T[] {
+    const most = this.reach();
+    return things.filter((thing) => {
+      let known = this.under.get(thing);
+      if (!known || known.x !== thing.x || known.y !== thing.y) {
+        known = { x: thing.x, y: thing.y, height: this.height(thing.x, thing.y) };
+        this.under.set(thing, known);
+      }
+      return known.height <= most;
+    });
   }
 
   toward(from: Point, to: Point, radius: number): Point | null {

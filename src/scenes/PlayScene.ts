@@ -269,6 +269,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private patches: FoodPatch[] = [];
   /** The food with water over it: all of it, but where the tide has left some dry (T220). */
   private inWater: readonly FoodPatch[] = [];
+  /** The shelter with water over it: all of it, but where the tide is out (T220). */
+  private shelters: readonly CoverHandle[] = [];
   /** The rock the tide covers and leaves, where the place has it (T220). */
   private tidal: TidalShore | null = null;
   private blowhole: BlowholeView | null = null;
@@ -586,7 +588,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // On the farm pond's liner the film lies under green water (T155).
       if (farmPlace(this.areaId) && 'setTint' in image) image.setTint(FARM.pond.filmTint);
     }
-    this.inWater = this.wetFood();
+    this.findWet();
     this.scent = new ScentField(this, this.bodyLengthPx, DEPTH.scent);
     this.memory = new RibbonMemory(SENSE.followWindow);
     this.clock = 0;
@@ -1036,7 +1038,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const before = this.activity.name;
       const result = this.activity.update(
         this.activityInput(dt, own, dart, locked),
-        this.loaded.covers,
+        this.shelters,
         this.edible,
       );
       const { axis } = result;
@@ -1326,10 +1328,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     return this.inPondWater || this.breathless ? [] : this.inWater;
   }
 
-  /** The food the water covers now. Out of the water nothing can be smelled or reached (T220). */
-  private wetFood(): readonly FoodPatch[] {
+  /** The food and shelter the water covers now. Out of it nothing can be smelled or reached (T220). */
+  private findWet(): void {
     const water = this.tidal?.shore;
-    return water ? this.patches.filter((one) => water.holds(one.x, one.y, 0)) : this.patches;
+    this.inWater = water ? water.wet(this.patches) : this.patches;
+    this.shelters = water ? water.wet(this.loaded.covers) : this.loaded.covers;
   }
 
   /** Every other shrimp the player's Greet may reach: the shoal, and one at the pond's mesh. */
@@ -1606,7 +1609,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       !locked &&
       this.activity.name === 'free' &&
       this.teller?.wantsBurrow &&
-      this.activity.canBurrow(x, y, this.loaded.covers, this.area.sand === true)
+      this.activity.canBurrow(x, y, this.shelters, this.area.sand === true)
     ) {
       // The story's sand line brings its prompt, until the shrimp first digs in.
       key = 'prompt.burrow';
@@ -1745,7 +1748,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       motion: this.motion.mode,
       activity: this.activity.name,
       hidden: this.activity.tucked,
-      nearCover: this.activity.canHide(x, y, this.loaded.covers),
+      nearCover: this.activity.canHide(x, y, this.shelters),
       moving,
       tired: this.motion.tired,
       neighbours: this.farm ? this.farm.neighbours(x, y) : this.shoal.neighbours(x, y),
@@ -1926,7 +1929,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const open =
       this.area.sand === true &&
       !this.activity.tucked &&
-      !this.activity.canHide(x, y, this.loaded.covers);
+      !this.activity.canHide(x, y, this.shelters);
     this.glare.step({ day: this.day?.phase === 'day', open });
   }
 
@@ -2013,7 +2016,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     let coverGap = Infinity;
     let underCover = false;
-    for (const cover of this.loaded.covers) {
+    for (const cover of this.shelters) {
       coverGap = Math.min(coverGap, distanceToCover(x, y, cover));
       if (isUnder(x, y, cover)) underCover = true;
     }
@@ -2146,7 +2149,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const tidal = this.tidal;
     if (!tidal) return;
     tidal.update(frame, coastSeconds(this.life));
-    this.inWater = this.wetFood();
+    this.findWet();
     this.stepBlowhole(frame, tidal.tide.level);
     const { x, y, radiusPx } = this.motion;
     const held = tidal.shore.keep(x, y, radiusPx);
@@ -2377,7 +2380,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
 
   /** Cornered, in the dark: the shrimp wakes tucked in the nearest safe shelter. */
   private wake(): void {
-    const shelter = this.threats.shelter({ x: this.motion.x, y: this.motion.y });
+    const shelter = this.threats.shelter({ x: this.motion.x, y: this.motion.y }, this.shelters);
     this.motion.x = shelter.x;
     this.motion.y = shelter.y;
     this.motion.vx = 0;
@@ -2535,7 +2538,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       own.y === 0 &&
       onLiner &&
       this.activity.name === 'free' &&
-      !this.activity.canHide(x, y, this.loaded.covers);
+      !this.activity.canHide(x, y, this.shelters);
     if (!this.farm.scrape.step(frame, !locked && app.actions.isDown('hide'), may)) return;
     this.pondStory?.scraped();
   }

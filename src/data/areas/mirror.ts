@@ -26,6 +26,7 @@ export function mirrorArea(area: AreaDef): AreaDef {
 
   const shore = area.shore && {
     ...area.shore,
+    turned: !area.shore.turned,
     pools: area.shore.pools.map((pool) => ({ ...pool, x: x(pool.x) })),
     gullies: area.shore.gullies.map((gully) => ({
       ...gully,

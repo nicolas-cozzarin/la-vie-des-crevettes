@@ -114,7 +114,7 @@ describe.each(shores)('the shore of %s', (_name, area) => {
       ...(area.shrimp ?? []),
       ...(area.shedShells ?? []),
       ...(area.anemones ?? []),
-      ...(area.cover ?? []),
+      ...(area.cover ?? []).filter((cover) => !cover.id.includes('.high.')),
       ...solid,
       { id: 'spawn', ...area.spawn },
     ]) {
@@ -132,6 +132,34 @@ describe.each(shores)('the shore of %s', (_name, area) => {
         expect(height(food.x, food.y), food.id).toBeLessThan(0.75 * shore.def.reach);
       } else {
         expect(height(food.x, food.y), food.id).toBeLessThan(0);
+      }
+    }
+  });
+
+  it('has shelter within seven body lengths of anywhere the sea comes, at high tide and at low', () => {
+    for (const level of [1, 0]) {
+      shore.level = level;
+      const wet = shore.wet(area.cover ?? []);
+      let furthest = 0;
+      let where = '';
+      for (let y = 0; y <= area.size.h; y += 80) {
+        for (let x = 0; x <= area.size.w; x += 80) {
+          if (!shore.holds(x, y, HALF_WIDTH * bl)) continue;
+          const gap = Math.min(...wet.map((one) => Math.hypot(one.x - x, one.y - y) - one.r));
+          if (gap <= furthest) continue;
+          furthest = gap;
+          where = `${x}, ${y} at level ${level}`;
+        }
+      }
+      expect(furthest / bl, where).toBeLessThanOrEqual(7);
+    }
+  });
+
+  it('has nowhere to hide against an anemone', () => {
+    for (const cover of area.cover ?? []) {
+      for (const one of area.anemones ?? []) {
+        const gap = Math.hypot(one.x - cover.x, one.y - cover.y) - cover.r;
+        expect(gap, `${cover.id} and ${one.id}`).toBeGreaterThan(0);
       }
     }
   });

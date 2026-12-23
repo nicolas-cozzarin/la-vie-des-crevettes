@@ -185,6 +185,8 @@ export class Shoal {
   private player: PlayerView | null = null;
   /** The food with water over it on this step. */
   private foods: readonly FoodPatch[] = [];
+  /** The shelter with water over it on this step. */
+  private covers: readonly CoverHandle[] = [];
   /** Alarms that reached the player, for the scene to give to its feelings. */
   private forPlayer: Alarm[] = [];
   private time = 0;
@@ -423,8 +425,9 @@ export class Shoal {
   step(dt: number, time: number, player: PlayerView): void {
     this.time = time;
     this.player = player;
-    const { water, foods } = this.options;
-    this.foods = water ? foods.filter((one) => water.holds(one.x, one.y, 0)) : foods;
+    const { water, foods, covers } = this.options;
+    this.foods = water ? water.wet(foods) : foods;
+    this.covers = water ? water.wet(covers) : covers;
     const route = this.options.area.journey;
     this.goal =
       this.gathering ??
@@ -511,11 +514,11 @@ export class Shoal {
         const favourite = this.favourites.get(npc.id);
         // She leads nobody to where danger was.
         const marks = this.threat?.marks ?? [];
-        const safe = this.options.foods.filter(
+        const safe = this.foods.filter(
           (patch) => !isMarked(patch, marks, NPC.danger.keep * npc.bodyLengthPx),
         );
         const spot = favourite ? leadTo(npc, favourite, safe, bl, CLOSE.lead) : null;
-        const food = this.options.foods.find((patch) => patch === spot);
+        const food = this.foods.find((patch) => patch === spot);
         // Not when the player is there already.
         if (!food || Math.hypot(food.x - player.x, food.y - player.y) <= CLOSE.lead.wait * bl) {
           continue;
@@ -809,7 +812,7 @@ export class Shoal {
         wary: npc.feelings.has('wary'),
         activity: npc.activity.name,
         tucked: npc.activity.tucked,
-        covers: this.options.covers,
+        covers: this.covers,
         foods,
         others,
         cue: this.threat?.cue ?? false,
@@ -832,7 +835,7 @@ export class Shoal {
           breathless ??
           (npc.traveller ? this.travellersGoal : (this.gate?.goalFor(npc.id, npc) ?? this.goal)),
       },
-      this.options.covers,
+      this.covers,
       foods,
       others,
       this.movers.get(npc) ?? ((x, y) => ({ x, y })),

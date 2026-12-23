@@ -297,15 +297,16 @@ From doc 07, with ids for the code.
 | `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
 | `card.molt` | A new shell | First molt |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |
+| `card.highTide` | Only at high tide | On the way out to the creek mouth, after the first molt (doc 18, "Five facts of the coast"; D53) |
 | `card.ebb` | When the tide runs out | Reaching the bar, at the channel's far end (doc 18; T166) |
 | `card.journey` | The journey | Reaching the open sea |
 | `card.nextOnes` | The next ones | Spawning |
 | `card.feel` | Able to feel | Finishing chapter 2 |
 | `card.howMany` | How many | Spawning. Optional, the author to keep or cut (T17) |
 
-The page "A wild life" sits between "What shrimp feel" and "Among humans", and does not exist until its first card unlocks. Its card "Short of breath" (`card.thinWater`) unlocks on swimming out of thin water while it is still thin, and so does "Pond water" (`card.pondWater`) on "Among humans" (T126). "The far engine" (`card.noise`) unlocks when an engine is heard far off, once a life by day in the lagoon (T135).
+The page "A wild life" sits between "What shrimp feel" and "Among humans", and does not exist until its first card unlocks. Its card "Short of breath" (`card.thinWater`) unlocks on swimming out of thin water while it is still thin, and so does "Pond water" (`card.pondWater`) on "Among humans" (T126). "The far engine" (`card.noise`) unlocks when an engine is heard far off, once a life by day in the lagoon (T135). "In the gills" (`card.parasite`) unlocks on the last molt, in the open sea (D53).
 
-The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2". The page sits after "What shrimp feel", and does not exist until its first card unlocks. "How many" is on it (T124). The pond life adds its four places to Discoveries (doc 11).
+The page "Among humans" and its cards come with D39. They are listed, with what unlocks each, in doc 18 under "Level 2" and "Five facts of the coast". The first to come is "Caught on the coast" (`card.wildYoung`), on arriving in the mangrove. The page sits after "What shrimp feel", and does not exist until its first card unlocks. "How many" is on it (T124). The pond life adds its four places to Discoveries (doc 11).
 
 "Two lives" (D50, T194) is one page over both sides. Its lines and their sources are in `src/data/lives.ts`, its texts in doc 13. Up and Down choose a line across both sides. Opened on the farm, the carnet opens there, at the last line filled, and the lines filled since it was last opened write themselves. At the end of the farm's life it opens there by itself, after the white and the silence: the last line, "How it ends", writes itself as the narrator says `fact.howYoung`. It then closes on the title. Nothing new is kept in the save: the page is read from the cards.
 

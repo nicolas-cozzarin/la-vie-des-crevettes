@@ -24,6 +24,40 @@ function run(narration: NarrationQueue, seconds: number): void {
 }
 
 describe('narration', () => {
+  it('begins no line that yields while they are held, and shows the others (T253)', () => {
+    const narration = queue();
+    narration.holdYielding = true;
+    narration.say('fact');
+    run(narration, 10);
+    expect(narration.current).toBeNull();
+    narration.say('must');
+    expect(narration.current?.key).toBe('must');
+    narration.holdYielding = false;
+    run(narration, 5);
+    expect(narration.current?.key).toBe('must');
+    run(narration, 2);
+    expect(narration.current?.key).toBe('fact');
+  });
+
+  it('tells whether a line that yields is on screen, or waits and may begin (T254)', () => {
+    const narration = queue();
+    expect(narration.yielding).toBe(false);
+    narration.say('must');
+    expect(narration.yielding).toBe(false);
+    narration.say('fact');
+    expect(narration.yielding).toBe(true);
+    narration.holdYielding = true;
+    expect(narration.yielding).toBe(false);
+    narration.holdYielding = false;
+    run(narration, 7);
+    expect(narration.current?.key).toBe('fact');
+    // Begun already, it is said to its end.
+    narration.holdYielding = true;
+    expect(narration.yielding).toBe(true);
+    run(narration, 7);
+    expect(narration.yielding).toBe(false);
+  });
+
   it('shows a line for 4 s plus 0.06 s a letter, with its fades', () => {
     const narration = queue();
     expect(narration.lengthOf('plain')).toBeCloseTo(6);

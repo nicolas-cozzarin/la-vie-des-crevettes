@@ -79,6 +79,16 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   BRATVOLD2001: 'read',
   ZHANG2010: 'read',
   ROSAS1998: 'read',
+  // Five facts of the coast (D53, T252). The FAO paper and Durán's were read for what they are cited for.
+  LALITHADEVI1982: 'read',
+  DUMAS2006: 'read',
+  KUSKIE2026: 'read',
+  DELLAPENNA2006: 'read',
+  LOKKEBORG2005: 'read',
+  DURAN2023: 'read',
+  SONNENHOLZNER2002: 'read',
+  PAUL1993: 'read',
+  BARRAZA2014: 'read',
 };
 
 /** The pages of cards: "What shrimp feel", "A wild life" (T126) and "Among humans" (D39). */
@@ -195,6 +205,12 @@ const CARD_SPECS: readonly CardSpec[] = [
   },
   // The gut seen through the body, the first time it fills while grazing (T128).
   { id: 'gut', when: { count: { stat: 'gutFull' }, atLeast: 1 }, sources: ['GAMBERONI2026'] },
+  // On the way out through the mangrove, once molted (D53, T252). The abstracts are read.
+  {
+    id: 'highTide',
+    when: { count: { stat: 'creekWay' }, atLeast: 1 },
+    sources: ['DUMAS2006', 'KUSKIE2026'],
+  },
   // The bar, where the channel opens on the sea (doc 18, `card.ebb`; T166). The abstract is read.
   {
     id: 'ebb',
@@ -216,7 +232,21 @@ const CARD_SPECS: readonly CardSpec[] = [
     sources: ['TYLER2009', 'WANNAMAKER2000', 'STICKLE1989'],
     wild: true,
   },
+  // Full grown, after the last molt (D53, T252). Seen in prawns of India, so the text says "prawns".
+  {
+    id: 'parasite',
+    when: { count: { step: 's5.molt' }, atLeast: 1 },
+    sources: ['LALITHADEVI1982'],
+    wild: true,
+  },
   // Among humans, each on a moment the player has just lived (doc 18, "Level 2").
+  // Just settled on the coast, as the young shrimp that were caught there (D53, T252).
+  {
+    id: 'wildYoung',
+    when: { count: { stat: 'reached.mangrove' }, atLeast: 1 },
+    sources: ['SONNENHOLZNER2002', 'PAUL1993'],
+    humans: true,
+  },
   {
     id: 'whereMangrove',
     when: { count: { stat: 'reached.lagoon' }, atLeast: 1 },
@@ -241,10 +271,24 @@ const CARD_SPECS: readonly CardSpec[] = [
     // Its abstract's percentages do not match its counts: the card uses the counts (doc 07).
     humans: true,
   },
+  // Out of the water that comes through the pond's gate (D53, T252).
+  {
+    id: 'pondOut',
+    when: { count: { stat: 'pondWaterLeft' }, atLeast: 1 },
+    sources: ['BARRAZA2014'],
+    humans: true,
+  },
   {
     id: 'fromSea',
     when: { count: { step: 's4.net' }, atLeast: 1 },
     sources: ['RP2023'],
+    humans: true,
+  },
+  // Upon the marks the net has left on the bed (D53, T250 to T252).
+  {
+    id: 'netMarks',
+    when: { count: { stat: 'netMarks' }, atLeast: 1 },
+    sources: ['DELLAPENNA2006', 'LOKKEBORG2005', 'DURAN2023'],
     humans: true,
   },
   {

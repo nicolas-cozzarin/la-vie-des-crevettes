@@ -376,6 +376,8 @@ x:  0        1500        3000        4500        6000    7000
 | `shadow.hull` | Effect | 30 by 8 BL | One long dark shape, pointed at one end, edges soft | Crosses in 6 s |
 | `shadow.grid` | Effect | Band of 14 by 6 BL | A grid of dark blurred lines, cells of 0.5 BL, at half strength `#0E1420`. The band's edges are a little ragged | Sweeps along the bed at 2.2 BL per second |
 | `fx.silt` | Effect | Clouds of 3 to 6 BL | Pale grey-brown soft puffs | Hang for 20 s after the grid has passed, then thin |
+| `shadow.furrow` | Ground, a strip | 0.8 BL wide | A groove cut along the bed, its near wall in shade and its far wall lit, with a low bank of thrown sand and small clods on each side | Two, 14 BL apart, along the net's whole way (T250). They stay |
+| `shadow.swept` | Ground, a strip | 14 BL wide | The bed between the furrows: no ripples, long low scrapes the way the net went, a little see-through | As the furrows |
 | `shadow.outcrop` | Obstacle with cover | 4 BL | A cluster of rocks with one dark crevice | The only shelter |
 
 Nothing here has a journal text. The place has an entry with a drawing and a name and no words.
@@ -414,7 +416,7 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 | `thing.eggs` | Effect, discovery | A cloud of thousands of pale points | Rises from the player and spreads, like dust in light |
 | `thing.longSound` | Sound, discovery, *added* | No image. A long low call, far away | Once, in the deep. Never explained |
 
-Spawning: the eggs rise. The view follows one point of light as it drifts. It becomes `larva.early`. The drift begins again, with the generation count one higher.
+Spawning: the eggs rise. The view follows one point of light as it drifts, for 8 s or until the facts that come with the spawning have been said, about 32 s the first time (T254). It becomes `larva.early`. The drift begins again, with the generation count one higher.
 
 ## Every discovery
 

@@ -315,6 +315,22 @@ describe('cards', () => {
     });
   });
 
+  it('of the coast come in the order of a life: the mangrove, the creek mouth, the pond, the net, the last molt (D53, T252)', () => {
+    const p = progress();
+    const five = ['wildYoung', 'highTide', 'pondOut', 'netMarks', 'parasite'];
+    const found = () => five.filter((id) => p.record.cards.has(id));
+    p.hear({ kind: 'area', area: 'mangrove' });
+    expect(found()).toEqual(five.slice(0, 1));
+    p.hear({ kind: 'stat', stat: 'creekWay' });
+    expect(found()).toEqual(five.slice(0, 2));
+    p.hear({ kind: 'stat', stat: 'pondWaterLeft' });
+    expect(found()).toEqual(five.slice(0, 3));
+    p.hear({ kind: 'stat', stat: 'netMarks' });
+    expect(found()).toEqual(five.slice(0, 4));
+    p.hear({ kind: 'step', id: 's5.molt' });
+    expect(found()).toEqual(five);
+  });
+
   it('of T166 come with their moments: a taste underfoot, a dig by day, two answers', () => {
     const p = progress();
     for (let patch = 1; patch <= 4; patch++) p.hear({ kind: 'stat', stat: `underfoot.${patch}` });

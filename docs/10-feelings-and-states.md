@@ -498,9 +498,11 @@ How it plays:
 1. **Cue.** The throb. The specks in the water start to tremble. Companions stop.
 2. **Hull.** The long shadow crosses. Fear +0.3.
 3. **Grid.** It comes on. Everyone scatters. The grid is slower than a swimming shrimp along its path, so the player has time, but running ahead of it only delays things. The way out is to the side, or down into rock.
-4. **Release.** The throb fades. A cloud of stirred silt hangs for 20 s. Nothing else is left behind. The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
+4. **Release.** The throb fades. A cloud of stirred silt hangs for 20 s. The marks on the bed stay (below). The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
 
 No animal is inside the grid when it leaves. Nothing is explained (D4).
+
+**The marks it leaves** (T250). Behind the grid's back edge the bed is no longer the same: its ripples are dragged flat, with long scrapes the way the net went, between two furrows 14 BL apart. The strip begins at the edge of the place the net came in by, grows with the net and goes on to the far edge once the net is out of sight. It passes under the rocks, which stand as they were. It stays for the whole visit, and it is there on every later visit once the net has passed in the story. It changes nothing for the shrimp: she walks over it as over any bed.
 
 ### Cornered
 

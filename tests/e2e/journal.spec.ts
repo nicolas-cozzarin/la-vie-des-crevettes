@@ -77,8 +77,13 @@ test.describe('the carnet', () => {
     expect(await page.evaluate(() => window.__lvdc?.scenes())).not.toContain('Play');
     expect((await journal(page)).page).toBe('discoveries');
 
-    // Right five times, past "Your body" and "What shrimp do": the challenges, only those of the chapter reached.
+    // Right five times, past "Your body" and "What shrimp do": "Among humans", open since the mangrove (T252).
     for (let turn = 0; turn < 5; turn++) await page.keyboard.press('ArrowRight');
+    const humans = await journal(page);
+    expect(humans.page).toBe('humans');
+    expect(humans.entries[0]).toBe('wildYoung');
+    // Then the challenges, only those of the chapter reached.
+    await page.keyboard.press('ArrowRight');
     const page4 = await journal(page);
     expect(page4.page).toBe('challenges');
     expect(page4.entries).toContain('c1.crab');

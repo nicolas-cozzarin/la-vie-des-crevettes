@@ -535,15 +535,20 @@ Decided by the author on 2026-11-28 (D48): when a card comes, the narrator says 
 | `fact.balance` | Grains of sand in a pocket by the antennae tell a crayfish which way is down. | Des grains de sable près des antennules disent à l'écrevisse où est le bas. |
 | `fact.seeThrough` | A whiteleg shrimp is almost see-through. Its tint follows the ground. | La crevette à pattes blanches est presque transparente. Sa teinte suit le fond. |
 | `fact.gut` | A shrimp's gut shows through its body. Empty, it can be a sign of stress or infection. | L'intestin d'une crevette se voit à travers son corps. Vide, il peut signaler un stress ou une infection. |
+| `fact.highTide` | In French Guiana, young shrimp come into the mangrove only at high tide, and leave as it turns. | En Guyane, les jeunes crevettes n'entrent dans la mangrove qu'à marée haute, et repartent quand elle baisse. |
 | `fact.ebb` | Young pink shrimp rise near the surface when the tide runs out to sea. | Les jeunes crevettes roses montent près de la surface quand la marée descend vers la mer. |
 | `fact.journey` | Born at sea, grown in mangroves and lagoons, back to sea at six months. | Née en mer, grandie dans la mangrove et la lagune, de retour au large à six mois. |
 | `fact.nextOnes` | Up to 250,000 eggs at once. They hatch in about sixteen hours. | Jusqu'à 250 000 œufs d'un coup. Ils éclosent en seize heures environ. |
 | `fact.feel` | Since 2022, British law has recognised shrimp, crabs and lobsters as sentient, able to feel. | Depuis 2022, la loi britannique reconnaît crevettes, crabes et homards comme des êtres sensibles, capables de ressentir. |
 | `fact.thinWater` | Young brown shrimp can tell when water holds too little oxygen, and move away from it. | Les jeunes crevettes brunes sentent quand l'eau manque d'oxygène, et s'en éloignent. |
+| `fact.parasite` | Some wild prawns carry a parasite in their gills. The ovaries of infested females do not develop. | Certaines crevettes sauvages portent un parasite dans leurs branchies. Les ovaires des femelles atteintes ne se développent pas. |
+| `fact.wildYoung` | Before hatcheries, many farms filled their ponds with young shrimp netted along the coast. | Avant les écloseries, beaucoup d'élevages remplissaient leurs bassins de jeunes crevettes pêchées sur la côte. |
 | `fact.whereMangrove` | In eight countries, half the mangrove is gone, more than a quarter of it to farm ponds. | Dans huit pays, la moitié de la mangrove a disparu, plus d'un quart pour des bassins d'élevage. |
 | `fact.inPonds` | Right now, about 230 billion shrimp are living in farm ponds. | En ce moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
 | `fact.wildVirus` | Around shrimp farms on Mexico's Pacific coast, one in five wild animals tested carried a shrimp virus. | Autour des élevages de la côte pacifique du Mexique, un animal sauvage testé sur cinq portait un virus de crevette. |
+| `fact.pondOut` | Water let out of shrimp farms carries nitrogen and fine particles. More algae grow where it flows. | L'eau rejetée par les élevages porte de l'azote et de fines particules. Il y pousse plus d'algues. |
 | `fact.fromSea` | About 25 trillion wild shrimp were caught in 2020 alone. | Rien qu'en 2020, environ 25 000 milliards de crevettes sauvages ont été pêchées. |
+| `fact.netMarks` | A trawl leaves furrows in the seabed. In sand they can last days, in mud, years. | Un chalut creuse des sillons. Ils peuvent durer des jours dans le sable, des années dans la vase. |
 | `fact.withThem` | More than half of what shrimp trawls catch is thrown back into the sea, alive or dead. | Plus de la moitié de ce que prennent les chaluts à crevettes est rejetée à la mer, vivante ou morte. |
 | `fact.howMany` | Shrimp are the animals most often killed for food. On farms alone, about 440 billion each year. | Les crevettes sont les animaux les plus tués pour l'alimentation. Rien que dans les élevages, environ 440 milliards chaque année. |
 | `fact.oneEye` | In hatcheries, breeding females usually lose one eyestalk, so their eggs ripen sooner. | Dans les écloseries, on retire en général un œil aux femelles reproductrices, pour que leurs œufs mûrissent plus vite. |
@@ -613,6 +618,8 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.seeThrough.text` | A whiteleg shrimp is nearly transparent. Its tint shifts with the ground beneath it and the water around it. | La crevette à pattes blanches est presque transparente. Sa teinte change selon le fond et l'eau qui l'entoure. |
 | `card.gut.name` | Seen from outside | Vu du dehors |
 | `card.gut.text` | A shrimp's body lets the light through, so its gut can be seen from outside: dark brown when it has eaten, clear when it has not. An empty gut can come with the molt, or with stress or infection. On the farms checked, about 3 shrimp in 10 had a gut partly empty. | Le corps d'une crevette laisse passer la lumière : on voit son intestin du dehors, brun foncé quand elle a mangé, clair sinon. Un intestin vide peut venir avec la mue, ou avec le stress ou une infection. Dans les élevages examinés, environ 3 crevettes sur 10 avaient l'intestin en partie vide. |
+| `card.highTide.name` | Only at high tide | Seulement à marée haute |
+| `card.highTide.text` | In French Guiana, young shrimp, most of them southern brown shrimp, go in among the mangroves only at high tide, for three to four hours. In Australia, young king prawns wait out the low tide by day in shallow pools that stingrays have dug in the sand. | En Guyane, de jeunes crevettes, surtout des crevettes café, n'entrent dans la mangrove qu'à marée haute, pour trois à quatre heures. En Australie, de jeunes crevettes royales attendent le retour de la mer, le jour, dans des flaques que des raies ont creusées dans le sable. |
 | `card.ebb.name` | When the tide runs out | Quand la marée descend |
 | `card.ebb.text` | When the time came to leave for the sea, young pink shrimp were found near the surface almost only while the tide ran out. | Au moment de gagner la mer, de jeunes crevettes roses se tenaient près de la surface presque uniquement quand la marée descendait. |
 | `card.journey.name` | The journey | Le voyage |
@@ -632,6 +639,8 @@ The page "A wild life" holds the hard parts of a life in the wild, each card unl
 |-----|---------|----------|
 | `card.thinWater.name` | Short of breath | Le souffle court |
 | `card.thinWater.text` | In shallow coastal water, oxygen can run short from the middle of the night into the morning. Young brown and white shrimp can tell when the water holds too little, and move away from it. | Dans les eaux côtières peu profondes, l'oxygène peut manquer du milieu de la nuit jusqu'au matin. Les jeunes crevettes brunes et blanches sentent quand l'eau n'en contient plus assez, et s'en éloignent. |
+| `card.parasite.name` | In the gills | Dans les branchies |
+| `card.parasite.text` | A small crustacean can live as a parasite in a prawn's gill chamber. On the east coast of India, in all of the 1,064 prawns found with one, tiger prawns among them, the reproductive organs had degenerated, and the females' ovaries had not developed. | Un petit crustacé peut vivre en parasite dans la chambre branchiale d'une crevette. Sur la côte est de l'Inde, chez les 1 064 crevettes trouvées avec un tel parasite, dont des crevettes tigrées, les organes reproducteurs avaient dégénéré, et les ovaires des femelles ne s'étaient pas développés. |
 
 ### Among humans
 
@@ -639,14 +648,20 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 
 | Key | English | Français |
 |-----|---------|----------|
+| `card.wildYoung.name` | Caught on the coast | Pêchées sur la côte |
+| `card.wildYoung.text` | In Ecuador, 61% of the ponds surveyed were stocked with young wild shrimp in 1995, and 6% in 2000. In Bangladesh, about 2 billion young tiger prawns were netted for farms in one year, 1989 to 1990, and with them about 187 billion other small creatures. | En Équateur, 61 % des bassins étudiés étaient peuplés de jeunes crevettes sauvages en 1995, et 6 % en 2000. Au Bangladesh, environ 2 milliards de jeunes crevettes tigrées ont été pêchées pour les élevages en un an, de 1989 à 1990, et avec elles environ 187 milliards d'autres petits êtres. |
 | `card.whereMangrove.name` | Where the mangrove was | Là où était la mangrove |
 | `card.whereMangrove.text` | About half of the mangrove of eight countries has gone. Ponds for aquaculture account for 28% of that loss. | Dans huit pays, environ la moitié de la mangrove a disparu. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
 | `card.inPonds.name` | In ponds | Dans les bassins |
 | `card.inPonds.text` | About 230 billion shrimp are alive in farm ponds at any moment. | À tout moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
 | `card.wildVirus.name` | Around the farms | Autour des élevages |
 | `card.wildVirus.text` | Around shrimp farms on the Pacific coast of Mexico, a shrimp virus was found in 344 of 1,736 wild animals, among them crabs and shrimp. | Autour d'élevages de crevettes de la côte pacifique du Mexique, un virus de crevette a été trouvé chez 344 animaux sauvages sur 1 736, dont des crabes et des crevettes. |
+| `card.pondOut.name` | What a pond lets out | Ce qui sort d'un bassin |
+| `card.pondOut.text` | Off Sonora, in Mexico, water let out of shrimp farms raised nitrogen, suspended particles and algae up to 300 m from the outlet. The levels stayed under the legal limits, but by the end of the season the load was more than the coast could absorb. | Au large du Sonora, au Mexique, l'eau rejetée par des élevages de crevettes augmentait l'azote, les particules en suspension et les algues jusqu'à 300 m de la sortie. Les valeurs restaient sous les limites légales, mais en fin de saison, la charge dépassait ce que la côte pouvait absorber. |
 | `card.fromSea.name` | From the sea | De la mer |
 | `card.fromSea.text` | About 25 trillion wild shrimp were caught in 2020. Most belong to one very small species. | Environ 25 000 milliards de crevettes sauvages ont été pêchées en 2020. La plupart appartiennent à une seule espèce, très petite. |
+| `card.netMarks.name` | Marks on the bed | Des traces sur le fond |
+| `card.netMarks.text` | A shrimp trawl pulled across a muddy bay in Texas dug up to 1.5 cm into the bed, and the silt it lifted took about 14 minutes to settle. The furrows cut by a trawl's doors can go in a few days from shallow sand. In mud, one could still be seen after almost five years. | Un chalut à crevettes tiré dans une baie vaseuse du Texas a creusé le fond jusqu'à 1,5 cm, et la vase soulevée a mis environ 14 minutes à retomber. Les sillons des panneaux d'un chalut peuvent disparaître en quelques jours dans le sable peu profond. Dans la vase, l'un d'eux se voyait encore après presque cinq ans. |
 | `card.withThem.name` | What comes up with them | Ce qui remonte avec elles |
 | `card.withThem.text` | Shrimp trawls bring up more than shrimp. Between 2010 and 2014, about 55% of their catch by weight was thrown back into the sea, alive or dead. | Les chaluts à crevettes ne remontent pas que des crevettes. Entre 2010 et 2014, environ 55 % de leurs prises, en poids, ont été rejetées à la mer, vivantes ou mortes. |
 | `card.oneEye.name` | One eye | Un seul œil |
@@ -709,15 +724,20 @@ A card not found yet is listed on its page as its question, in pencil, under the
 | `card.balance.question` | How does a shrimp know which way is down? | Comment une crevette sait-elle où est le bas ? |
 | `card.seeThrough.question` | Why is a shrimp so hard to see? | Pourquoi une crevette est-elle si difficile à voir ? |
 | `card.gut.question` | Can a shrimp's meal be seen from outside? | Le repas d'une crevette se voit-il du dehors ? |
+| `card.highTide.question` | When do young shrimp go in among the mangroves? | Quand les jeunes crevettes entrent-elles dans la mangrove ? |
 | `card.ebb.question` | How does a young shrimp leave for the sea? | Comment une jeune crevette part-elle vers la mer ? |
 | `card.journey.question` | Where does a shrimp spend its life? | Où une crevette passe-t-elle sa vie ? |
 | `card.nextOnes.question` | How many eggs does a female release at once? | Combien d'œufs une femelle libère-t-elle à la fois ? |
 | `card.feel.question` | Can a shrimp feel pain? | Une crevette peut-elle ressentir la douleur ? |
 | `card.thinWater.question` | What does a shrimp do when the water is poor? | Que fait une crevette quand l'eau devient pauvre ? |
+| `card.parasite.question` | What can live in a shrimp's gills? | Qui peut vivre dans les branchies d'une crevette ? |
+| `card.wildYoung.question` | Where did farms find their young shrimp? | Où les élevages trouvaient-ils leurs jeunes crevettes ? |
 | `card.whereMangrove.question` | Where did the mangroves go? | Où sont passées les mangroves ? |
 | `card.inPonds.question` | How many shrimp live in farm ponds? | Combien de crevettes vivent dans les bassins d'élevage ? |
 | `card.wildVirus.question` | What do wild animals around shrimp farms carry? | Que portent les animaux sauvages autour des élevages de crevettes ? |
+| `card.pondOut.question` | What comes out through a pond's gate? | Que sort-il par la vanne d'un bassin ? |
 | `card.fromSea.question` | How many wild shrimp are caught? | Combien de crevettes sauvages sont pêchées ? |
+| `card.netMarks.question` | What does a trawl leave on the seabed? | Que laisse un chalut sur le fond de la mer ? |
 | `card.withThem.question` | What else comes up in a shrimp trawl? | Que remonte d'autre un chalut à crevettes ? |
 | `card.howMany.question` | Which animal is killed for food most often? | Quel animal est le plus souvent tué pour l'alimentation ? |
 | `card.oneEye.question` | What is done to breeding females in hatcheries? | Que fait-on aux femelles reproductrices dans les écloseries ? |
@@ -924,6 +944,15 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.BRATVOLD2001` | Bratvold and Browdy (2001), Global Aquaculture Advocate | Bratvold et Browdy (2001), Global Aquaculture Advocate |
 | `source.ZHANG2010` | Zhang and others (2010), Turkish Journal of Fisheries and Aquatic Sciences | Zhang et al. (2010), Turkish Journal of Fisheries and Aquatic Sciences |
 | `source.ROSAS1998` | Rosas and others (1998), Marine Ecology Progress Series | Rosas et al. (1998), Marine Ecology Progress Series |
+| `source.LALITHADEVI1982` | Lalitha Devi (1982), Journal of the Marine Biological Association of India | Lalitha Devi (1982), Journal of the Marine Biological Association of India |
+| `source.DUMAS2006` | Dumas (2006), Annales de Limnologie | Dumas (2006), Annales de Limnologie |
+| `source.KUSKIE2026` | Kuskie and others (2026), Marine and Freshwater Research | Kuskie et al. (2026), Marine and Freshwater Research |
+| `source.DELLAPENNA2006` | Dellapenna and others (2006), Estuarine, Coastal and Shelf Science | Dellapenna et al. (2006), Estuarine, Coastal and Shelf Science |
+| `source.LOKKEBORG2005` | Løkkeborg (2005), FAO Fisheries Technical Paper 472 | Løkkeborg (2005), FAO Fisheries Technical Paper 472 |
+| `source.DURAN2023` | Durán and others (2023), Frontiers in Marine Science | Durán et al. (2023), Frontiers in Marine Science |
+| `source.SONNENHOLZNER2002` | Sonnenholzner, Massaut and Boyd (2002), Global Aquaculture Advocate | Sonnenholzner, Massaut et Boyd (2002), Global Aquaculture Advocate |
+| `source.PAUL1993` | Paul and others (1993), Bay of Bengal Programme | Paul et al. (1993), Bay of Bengal Programme |
+| `source.BARRAZA2014` | Barraza-Guardado and others (2014), Ciencias Marinas | Barraza-Guardado et al. (2014), Ciencias Marinas |
 | `source.DIRINGER2010` | Diringer and others (2010), Global Aquaculture Advocate | Diringer et al. (2010), Global Aquaculture Advocate |
 
 ## Menus and settings

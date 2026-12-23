@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { CARDS } from '../../src/data/journal';
 
 /** Release 0.3: the open sea, chapter 5, and the next generation (doc 08; T123). */
 
@@ -93,6 +94,9 @@ function lifeAt(x: number, y: number, more: Record<string, unknown> = {}) {
   };
 }
 
+/** The cards that come with the spawning, in the order their facts are said. */
+const SPAWN_CARDS: readonly string[] = ['nextOnes', 'howMany', 'oneEye'];
+
 /** Keeps a life and continues it from the title. */
 async function continueLife(page: Page, life: object): Promise<void> {
   await page.goto('./');
@@ -137,7 +141,8 @@ test.describe('chapter 5, the open sea', () => {
   test('still in the gathering, she spawns; one egg opens, and the next life begins in the Drift', async ({
     page,
   }) => {
-    test.setTimeout(180_000);
+    // The spawning is 50 s of the game's time, which runs at about half speed on CI.
+    test.setTimeout(240_000);
     const errors = watchErrors(page);
     await continueLife(
       page,
@@ -145,11 +150,15 @@ test.describe('chapter 5, the open sea', () => {
         stepsDone: [...CHAPTER_4_DONE, 's5.molt', 's5.blue'],
         molts: 3,
         narrated: [...lifeAt(0, 0).narrated, 'narr.c5.last', 'narr.c5.edge', 'narr.c5.others'],
+        // The cards met on the way here are kept already, so that only the spawning's facts come.
+        cardsUnlocked: CARDS.map((card) => card.id).filter((id) => !SPAWN_CARDS.includes(id)),
       }),
     );
     await hasStep(page, 's5.spawn', 30_000);
     await narrationIs(page, 'narr.c5.spawn', 30_000);
     expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.spawned).toBe(1);
+    // The egg is followed until the facts of this moment have been said (T254).
+    for (const id of SPAWN_CARDS) await narrationIs(page, `fact.${id}`);
     await narrationIs(page, 'narr.c5.one', 60_000);
     await waitForScene(page, 'Drift');
     await page.waitForFunction(() => window.__lvdc?.drift() != null, null, { timeout: 30_000 });

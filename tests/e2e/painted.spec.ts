@@ -29,6 +29,12 @@ test('the tank, which is not an area, loads its own too', async ({ page }) => {
   expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('tank')].sort());
 });
 
+test('the Drift, which is not an area either, loads its own', async ({ page }) => {
+  const files = await watch(page, './?explore=drift');
+  await page.waitForFunction(() => window.__lvdc?.drift() != null);
+  expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('drift')].sort());
+});
+
 test('a place asked for as drawn by code loads none', async ({ page }) => {
   const files = await open(page, './?explore=pond&drawn', 'pond');
   expect(files).toEqual([]);

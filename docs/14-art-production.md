@@ -282,10 +282,10 @@ This table is the checklist for the art. Update it in the same commit as a paint
 
 | Name | Size | Status |
 |------|------|--------|
-| `larva.early`, `larva.mid`, `larva.late` | 200 by 120 | Built. Each faces right. The body is about half the image long, so a larva is drawn twice as wide as its length |
-| `food.microalgae.a`, `.b`, `.c` | 64 | Built: a bead, a chain of beads, a disc |
-| `drift.copepod` | 96 | Built. Added. Faces right, feelers out sideways |
-| `drift.bell` | 256 | Built. Added. The bell is 184 across, the threads reach the edge |
+| `larva.early`, `larva.mid`, `larva.late` | 200 by 120 | Built. Each faces right. The body is about half the image long, so a larva is drawn twice as wide as its length. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `food.microalgae.a`, `.b`, `.c` | 64 | Built: a bead, a chain of beads, a disc. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `drift.copepod` | 96 | Built. Added. Faces right, feelers out sideways. Painted file (T294), `src/atelier/painted/drift.ts` |
+| `drift.bell` | 256 | Built. Added. The bell is 184 across, the threads reach the edge. Painted file (T294), `src/atelier/painted/drift.ts` |
 | `drift.shaft` | 300 by 900 | Built. Laid on with the SCREEN blend |
 | `drift.rootShadow` | 640 by 200 | Built |
 
@@ -409,7 +409,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `farm.tank.rim` | 1024 | Built. Added (T152). The white beyond the tank's wall: clear inside, white from just past the wall's round (at 0.84 of the half-width, `TANK_RIM`) to the corners. Drawn under `farm.tank.wall`, centred on the tank, at the tank's width over 0.84 |
 | `farm.tank.wall` | 512 by 128, repeats sideways | Built (T152). A stretch of the wall from straight above, its top toward the outside: the white lip with a crisp grey edge, the face curving down out of the light to grey at its foot (at 0.69 of the height, `TANK_WALL_FOOT`), faint streaks where water ran, and an opaque soft shade on the floor along the foot. 180 stretches laid round the tank, each turned to face the middle, 150 px deep. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
 | `farm.tank.drain` | 256 | Built. Added (T153). The drain in the middle of the tank (doc 11) from straight above: a round screen of fine pale mesh over the dark of the pipe, in a raised grey ring lit on its top, a soft shade on the floor round it. Drawn 300 px across, about 4 BL. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
-| `farm.larva.tank.0`, `farm.larva.tank.1`, `farm.larva.tank.2`, `farm.larva.tank.3`, `farm.larva.bag.0`, `farm.larva.bag.1`, `farm.larva.bag.2`, `farm.larva.bag.3` | 200 by 120 | Built (T191). The Drift's `larva.late` with its limbs in the four moments of a beat. In the tank its edges are drawn firmer, so that a clear body shows on the white floor; in the bag it is as in the Drift |
+| `farm.larva.tank.0`, `farm.larva.tank.1`, `farm.larva.tank.2`, `farm.larva.tank.3`, `farm.larva.bag.0`, `farm.larva.bag.1`, `farm.larva.bag.2`, `farm.larva.bag.3` | 200 by 120 | Built (T191). The Drift's `larva.late` with its limbs in the four moments of a beat. In the tank its edges are drawn firmer, so that a clear body shows on the white floor; in the bag it is as in the Drift. Painted file (T294), `src/atelier/painted/drift.ts` |
 | `farm.bag` | 1024 by 576 | Built (T154). Inside the bag from above: a round of cold water `#5B6F6C` pressed in by clear plastic, the plastic curving up all round it, dark at its foot and catching light above, folded in creases out to the edges; dim light through it, brighter at the top left; faint creases under the water; bubbles along the top edge where the air is; the edges darker. Its round of water ends at 0.62 of the half-height (`BAG_WATER`). Laid under the postlarvae, centred on the bag. Painted file (T289), `src/atelier/painted/farmRooms.ts` |
 | `farm.pond.liner` | 1024, tile | Built (T152). Black plastic under green water, patches of a thin film over it, soft creases, a straight seam where two sheets overlap at 0.62 of the height (T50). Painted file (T288), `src/atelier/painted/farmPond.ts` |
 | `farm.pond.wheel` | 640 by 360 | Built (T155). A paddle wheel seen from below the surface, the way it drives the water to the right: its two floats dark along the edges, between them the band where the paddles dip, white with churned bubbles, three paddles dark across it, a trail of bubbles after; soft all over, seen through the green. Drawn 13 BL long at the surface, faint, a second copy a quarter BL on crossfaded with it so the paddles seem to pass. Painted file (T288), `src/atelier/painted/farmPond.ts` |
@@ -518,7 +518,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 
 ## Painted files (D54)
 
-The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea, the farm, the animals and the litter are done. The Drift is still drawn by code.
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon, the channel, the place where the net passes, the open sea, the farm, the animals, the litter and the Drift are done. Light, shadows, bubbles, icons and what is gone in a second are still drawn by code.
 
 | Step | Where | What |
 |------|-------|------|
@@ -543,11 +543,12 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `figures.ts` | What the animals and the litter share: light from nearly straight above, a rounded shape (`addShape`), a long body (`spindle`), and how much of a small mark shows through the brush (`crisp`) |
 | `mangroveAnimals.ts` | The fiddler crab, its burrow and its pellets, the hermit crab's legs, the young fish, the barnacle, the anemone, the bird's foot and beak |
 | `lagoonAnimals.ts` | The turtle, the hunting fish, the goby, the pistol shrimp, the sea star |
+| `drift.ts` | The larva in its three shapes, the postlarva of the farm, the glass hopper, the bell, the floating algae |
 | `litter.ts` | The litter: the bottle, the bag, the rope, the sandal, the foam, the sack, the pipe |
 | `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
-`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 40 for the mangrove, 1.5 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own and three pieces of litter. The farm has three for the tank, one for the bag and 11 for the pond, 0.7 MB in all: the tank and the bag are not areas, so `FarmRoomScene` loads theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 40 for the mangrove, 1.5 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own, three pieces of litter and the larva of the next life. The Drift has eight, under 0.1 MB. The farm has ten for the tank, five for the bag and 11 for the pond, 0.8 MB in all. The Drift, the tank and the bag have scenes of their own, so `DriftScene` and `FarmRoomScene` load theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
 
 The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 
@@ -561,6 +562,7 @@ The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded
 - An animal turns every way, so its light falls from nearly straight above, and it has no shade of its own: `shadow.soft` lies under it.
 - Marks smaller than the brush, such as a turtle's scales, a pistol shrimp's bands or a sea star's knobs, are lost under the strokes. Let what is under the strokes show through (`crisp`). On a hard shell, short strokes: long ones read as fur, and strokes in rings read as cut wood.
 - Thin plastic film reads as leather when its creases close into cells, and as a bag when they are long and gather toward the handles. A pipe or a bottle needs short strokes and few scuffs: long streaks along it read as wood.
+- A clear body is one that says how solid it is at each pixel: least in its middle, more at its edge, most where something inside it shows. Over a white floor it needs a dark line round it. Bristles that fan out from the end of a limb read as fingers: set them along both sides, like a feather.
 - Where an edge strip ends inside a place, a rock hides the end and the strip thins out behind it (`fades` in `WallDef`).
 - The seagrass is painted on the lines of the drawn clumps (`bladesOf` in `painters/lagoon.ts`), so that the fuzz, which is a food and a picture of its own, lies on its blades.
 - Little shade of its own on a thing the journal has an entry for. The pale rim of what the shrimp notices shows through a wide soft shade, and reads as fog.

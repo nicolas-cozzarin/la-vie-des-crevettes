@@ -8,6 +8,16 @@ import type { PlaceId } from '../core/world/kinds';
  * is one whose file does not come.
  */
 export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
+  drift: [
+    'larva.early',
+    'larva.mid',
+    'larva.late',
+    'drift.copepod',
+    'drift.bell',
+    'food.microalgae.a',
+    'food.microalgae.b',
+    'food.microalgae.c',
+  ],
   mangrove: [
     'mangrove.mud',
     'mangrove.sandmud',
@@ -127,9 +137,28 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'waste.rope',
     'waste.foam',
   ],
-  openSea: ['channel.bed', 'sea.ledge', 'waste.bottle', 'waste.bag', 'waste.foam'],
-  tank: ['farm.tank.floor', 'farm.tank.wall', 'farm.tank.drain'],
-  bag: ['farm.bag'],
+  openSea: [
+    'channel.bed',
+    'sea.ledge',
+    'waste.bottle',
+    'waste.bag',
+    'waste.foam',
+    // The next life opens from its egg here.
+    'larva.early',
+  ],
+  tank: [
+    'farm.tank.floor',
+    'farm.tank.wall',
+    'farm.tank.drain',
+    'farm.larva.tank.0',
+    'farm.larva.tank.1',
+    'farm.larva.tank.2',
+    'farm.larva.tank.3',
+    'food.microalgae.a',
+    'food.microalgae.b',
+    'food.microalgae.c',
+  ],
+  bag: ['farm.bag', 'farm.larva.bag.0', 'farm.larva.bag.1', 'farm.larva.bag.2', 'farm.larva.bag.3'],
   pond: [
     'farm.pond.liner',
     'farm.pond.bank',

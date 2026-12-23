@@ -4,10 +4,11 @@ import type { Point } from '../core/movement/collision';
 import { currentAt } from '../core/movement/currents';
 import { seededRandom } from '../core/random';
 import { shelterFor, type Shelter } from '../core/threat/cornered';
+import { DangerMemory, type DangerMark } from '../core/threat/memory';
 import { ThreatDirector, type ThreatEvent, type ThreatPlayer } from '../core/threat/ThreatDirector';
 import { ZoneTracker } from '../core/world/zones';
 import type { AreaDef } from '../data/areas/types';
-import { BIRD, CORNERED, FISH, HIDE, NET, THREAT, WORLD } from '../data/tuning';
+import { BIRD, CORNERED, DANGER_MEMORY, FISH, HIDE, NET, THREAT, WORLD } from '../data/tuning';
 import { Bird } from '../entities/Bird';
 import { Hunter } from '../entities/Hunter';
 import { NetShadow } from '../entities/NetShadow';
@@ -38,6 +39,7 @@ export interface ThreatsOptions {
 export class Threats {
   readonly director: ThreatDirector;
   readonly cornered: CorneredSequence;
+  private readonly memory: DangerMemory;
   private readonly bird: Bird | null;
   private readonly hunter: Hunter | null;
   private readonly netShadow: NetShadow | null;
@@ -64,6 +66,7 @@ export class Threats {
       FISH,
       NET,
     );
+    this.memory = new DangerMemory(DANGER_MEMORY, bodyLengthPx);
     const kinds = area.threats ?? [];
     this.bird = kinds.includes('bird') ? new Bird(scene, bodyLengthPx) : null;
     this.hunter = kinds.includes('fish') ? new Hunter(scene, bodyLengthPx) : null;
@@ -76,6 +79,7 @@ export class Threats {
   step(dt: number, player: ThreatPlayer): ThreatEvent[] {
     const events = this.director.step(dt, player);
     this.frameEvents.push(...events);
+    this.memory.step(dt, events, this.director.standing);
     return events;
   }
 
@@ -129,6 +133,11 @@ export class Threats {
   /** Where the danger is: the bird's feet, or its shadow. */
   get danger(): Point {
     return this.director.predator;
+  }
+
+  /** Where danger was a short while ago (doc 10, "Danger memory"). */
+  get marks(): readonly DangerMark[] {
+    return this.memory.marks;
   }
 
   /** A threat's cue is under way: other shrimp freeze. */
@@ -198,6 +207,7 @@ export class Threats {
       cornered: this.cornered.running,
       silt: net?.silt ?? 0,
       throb: net?.throb ?? 0,
+      marks: this.marks.map(({ id, x, y }) => ({ id, x, y })),
     };
   }
 

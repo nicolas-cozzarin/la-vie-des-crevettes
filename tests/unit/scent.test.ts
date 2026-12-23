@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FoodSpot } from '../../src/core/food/FoodPatch';
 import { EMPTY_WORLD, RibbonMemory, ribbons } from '../../src/core/scent/ribbons';
 
-const TUNING = { maxUnknown: 3, fade: 0.65 };
+const TUNING = { maxUnknown: 3, maxDanger: 3, fade: 0.65, dangerFade: 0.25 };
 const RANGE = 800;
 
 function food(id: string, kind: FoodSpot['kind'], x: number, amount = 1): FoodSpot {
@@ -121,6 +121,39 @@ describe('ribbons', () => {
     expect(found.filter((ribbon) => ribbon.kind === 'shrimp')).toHaveLength(2);
     expect(found.filter((ribbon) => ribbon.kind === 'danger')).toHaveLength(1);
     expect(found.find((ribbon) => ribbon.id === 'nacre')?.companion).toBe(true);
+  });
+});
+
+describe('danger remembered (doc 10, "Danger memory")', () => {
+  it('shows at most three places, nearest first', () => {
+    const dangers = [500, 100, 300, 200].map((x) => ({ id: `danger.${x}`, x, y: 0 }));
+    const found = ribbons(0, 0, { ...EMPTY_WORLD, dangers }, RANGE, TUNING);
+    expect(found.map((ribbon) => ribbon.id)).toEqual(['danger.100', 'danger.200', 'danger.300']);
+    expect(found.every((ribbon) => ribbon.kind === 'danger')).toBe(true);
+  });
+
+  it('thins less with distance than a scent', () => {
+    const at = (x: number) => [{ id: 'a', x, y: 0 }];
+    const world = { ...EMPTY_WORLD, dangers: at(800), unknown: at(-800) };
+    const [danger, unknown] = ribbons(0, 0, world, RANGE, TUNING);
+    expect(danger?.strength).toBeCloseTo(0.75);
+    expect(unknown?.strength).toBeCloseTo(0.35);
+  });
+
+  it('a thing that hurt has the violet ribbon in place of the white one', () => {
+    const world = {
+      ...EMPTY_WORLD,
+      dangers: [{ id: 'anemone.creek', x: 300, y: 0 }],
+      unknown: [
+        { id: 'creature.anemone#0', x: 300, y: 0 },
+        { id: 'creature.snail#1', x: 0, y: 200 },
+      ],
+    };
+    const found = ribbons(0, 0, world, RANGE, TUNING);
+    expect(found.map((ribbon) => [ribbon.kind, ribbon.id])).toEqual([
+      ['danger', 'anemone.creek'],
+      ['unknown', 'creature.snail#1'],
+    ]);
   });
 });
 

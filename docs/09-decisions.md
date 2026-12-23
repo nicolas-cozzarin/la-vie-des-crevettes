@@ -135,6 +135,8 @@ The author was asked, and said to go on. Say so if any is wrong.
 
 2026-11-16: the pond life's farm, shape and entry (T50 to T52), litter (T53), the Drift (T54), the sting (D46), the hunters (D44), the foods (D45), the "How many" card (T17), the new goals (D36), the pistol shrimp and goby (D14), T35, T36, T40, `pulse` and `gutLine` (T55), thirty cards and those of "Among humans" (D38), the shoal's line (T56), naming each companion once, spoken narration (D47), the French reader (the author).
 
+2026-12-23, danger remembered as a scent (doc 08): yes to building it, and yes to its line, "You remember the danger, and the place." / "Tu te souviens du danger, et de l'endroit." (T207).
+
 2026-12-23, the farm life: an aim in each place, said and shown; three nights; the narrator's lines; the double page and its opening at the end; the pond more crowded and better animated (D50).
 
 2026-12-22, sound: a generated voice for the narrator, deep, calm and a woman's, with a free tool (D47); music only by human composers under free licences (D26); recordings in the public domain wherever there are good ones; the voice on from the start, with the text always shown.

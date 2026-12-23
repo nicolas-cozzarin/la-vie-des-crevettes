@@ -24,6 +24,7 @@ const TAU = Math.PI * 2;
 const SCENT_FOOD = hex('#7BC47F');
 const SCENT_SHRIMP = hex('#E8B04A');
 const SCENT_DANGER = hex('#8E6BBF');
+const SCENT_DANGER_HEART = hex('#D8C6EE');
 const SCENT_UNKNOWN = hex('#F4F1E6');
 const GOLD = hex('#C9A24B');
 const GOLD_LIGHT: Rgb = [232, 204, 124];
@@ -166,14 +167,16 @@ const scentDanger: Painter = {
     }
     ctx.lineJoin = 'miter';
     ctx.lineCap = 'butt';
-    for (const [lineWidth, alpha, blur] of [
-      [9, 0.35, 8],
-      [4, 0.9, 0],
+    // A paler heart, as the food's: violet alone is lost on dark mud.
+    for (const [lineWidth, colour, alpha, blur] of [
+      [13, SCENT_DANGER, 0.4, 10],
+      [7, SCENT_DANGER, 0.95, 0],
+      [2.4, SCENT_DANGER_HEART, 0.85, 0],
     ] as const) {
       ctx.save();
       ctx.shadowColor = rgba(SCENT_DANGER, 0.8);
       ctx.shadowBlur = blur;
-      ctx.strokeStyle = rgba(SCENT_DANGER, alpha);
+      ctx.strokeStyle = rgba(colour, alpha);
       ctx.lineWidth = lineWidth;
       traceLine(ctx, line);
       ctx.stroke();

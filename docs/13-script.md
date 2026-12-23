@@ -173,6 +173,7 @@ The other life has a voice since D50. Every line here is a must line. An aim is 
 | `narr.current` | The water pushes. You lean into it. | L'eau pousse. Tu t'appuies contre elle. | First current |
 | `narr.rain` | The roof of the water fills with small sounds. | Le plafond de l'eau s'emplit de petits bruits. | First rain |
 | `narr.tooFast` | You moved too fast. She is afraid of you. | Tu es allée trop vite. Elle a peur de toi. | First time the player startles a stranger |
+| `narr.sensedDanger` | You remember the danger, and the place. | Tu te souviens du danger, et de l'endroit. | First violet ribbon seen with Sense, once the danger has gone. A must line (T207) |
 | `narr.hermit` | It was there. Now there is only a shell. | Il était là. Il ne reste qu'une coquille. | First time a hermit crab pulls in. New |
 | `narr.fewer` | Fewer than before. | Moins nombreuses qu'avant. | The first time the regrouped shoal is smaller (D42, T56) |
 | `narr.cornered` | Dark. Still. You are all here. | Du noir. Du calme. Tu es entière. | Waking after being cornered. Each time |

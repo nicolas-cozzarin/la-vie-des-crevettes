@@ -772,6 +772,14 @@ test.describe('the sting', () => {
     expect(
       (await page.evaluate(() => window.__lvdc?.feelings()?.values.fear)) ?? 0,
     ).toBeGreaterThanOrEqual(0.2 - 1e-6);
+    // Sense leads back to it with the violet ribbon: the place is remembered (T205).
+    await page.keyboard.down('KeyQ');
+    await page.waitForFunction(() =>
+      window.__lvdc
+        ?.scent()
+        ?.some((one) => one.kind === 'danger' && one.id === 'anemone.film' && one.alpha > 0.3),
+    );
+    await page.keyboard.up('KeyQ');
     expect(errors).toEqual([]);
   });
 });

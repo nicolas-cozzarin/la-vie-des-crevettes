@@ -189,6 +189,11 @@ export class Legs {
     return this.feet.some((one) => one.down);
   }
 
+  /** Both feet are on the bed: it stands. */
+  get standing(): boolean {
+    return this.feet.every((one) => one.down);
+  }
+
   /** The first foot comes down now, the second one step later. */
   arrive(): LegEvent[] {
     const [first, second] = this.feet;

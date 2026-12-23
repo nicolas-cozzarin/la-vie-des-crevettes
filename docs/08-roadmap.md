@@ -12,6 +12,7 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | More to learn | "Your body", "What shrimp do", questions in pencil, thin water, the sting, sleep, habit and the rest of doc 18, a livelier look, challenges that teach | Built and published |
 | 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built |
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
+| Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
 | 1.0 Free life | Every place open, the next generation | Built (T163). Left: the two checks below |
 | Later | Painted art, a gamepad, more languages, the long coast (doc 17), a page for teachers | |
 
@@ -26,7 +27,7 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 
 **Left of release 1.0.** Every "to check" in doc 07 confirmed or removed. Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 
-**Planned, and not in the list above.** Danger remembered as a scent in Sense (doc 02; the ribbons' `dangers` is always empty). `stillSense` and `giveWay` of doc 18, the second without a source.
+**Planned, and not in the list above.** `stillSense` and `giveWay` of doc 18, the second without a source.
 
 ## Playtests
 

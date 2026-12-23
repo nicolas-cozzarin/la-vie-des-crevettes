@@ -1406,7 +1406,7 @@ export const SOUND = {
    * the ambience under the music. The voice files are all as loud as each
    * other (`tools/voice/`). The limiter after `ceiling` keeps every peak below -6 dBFS.
    */
-  bus: { music: 0.5, ambience: 0.35, effects: 1, voice: 1, ceiling: 1 },
+  bus: { music: 0.5, ambience: 0.35, effects: 1, voice: 1, ceiling: 0.9 },
   /** Seconds a new area's music and ambience take to cross over. */
   crossfade: 2.5,
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */

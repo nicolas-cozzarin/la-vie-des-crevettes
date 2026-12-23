@@ -44,6 +44,7 @@ import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
 import { inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { isFree, lifeAfter, newLife, type Life } from '../core/progress/life';
+import type { StoryMoment } from '../core/progress/storyAims';
 import { isWayOpen } from '../core/progress/wayOut';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
 import { ACTIONS } from '../core/input/actions';
@@ -62,6 +63,8 @@ import {
 } from '../data/areas';
 import type { AreaDef } from '../data/areas/types';
 import { FOODS } from '../data/foods';
+import { AIM_PROMPTS } from '../data/aims';
+import { COMPANIONS } from '../data/shrimp';
 import { FARM_LINES, FARM_SAID, saidWithChange } from '../data/story';
 import {
   BOND,
@@ -127,6 +130,7 @@ import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
 import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
+import { StoryGuide } from '../systems/StoryGuide';
 import { StoryTeller } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
 import { ScentField } from '../systems/ScentField';
@@ -412,6 +416,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** The story and its narration. None in explore mode. */
   private narrator: Narrator | null = null;
   private teller: StoryTeller | null = null;
+  /** The story's aim, small on the screen. None in the free life, nor on the farm, which has its own (D57). */
+  private guide: StoryGuide | null = null;
 
   constructor() {
     super('Play');
@@ -740,6 +746,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // The story of this place, told one line at a time.
     this.narrator = null;
     this.teller = null;
+    this.guide = story ? new StoryGuide(() => this.hud) : null;
     if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
       this.narrator = narrator;
@@ -824,6 +831,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       rings: this.rain?.count ?? 0,
       stain: this.rain?.showers.stain ?? 0,
       steps: [...this.life.stepsDone],
+      aim: this.guide?.current ?? null,
+      aimsDone: [...(this.guide?.done ?? [])],
       spawning: this.spawning.phase,
       narration: this.narrator?.showing ?? null,
       leaving: this.leavingTo,
@@ -1460,6 +1469,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const pinned = this.pinnedTarget();
       // In the pond's water, Sense finds only the unknown (doc 18, "Level 3").
       const tainted = this.inPondWater;
+      const aim = tainted ? null : this.aimPlace();
       const found = ribbons(
         x,
         y,
@@ -1469,6 +1479,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           dangers: tainted ? [] : this.dangers,
           unknown,
           pinned,
+          aim,
         },
         range,
         SENSE,
@@ -1576,7 +1587,38 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       if (this.free && together >= STORY.regrouped) this.shoal.regroupAt(null);
     }
+    this.guide?.update(dt, this.moment(), this.threats.cornered.darkness);
     this.narrator?.update(dt);
+  }
+
+  /** What is happening, for the story's aim (doc 12, "The aim"; D57). */
+  private moment(): StoryMoment {
+    const { stage, kind } = this.threats.director;
+    // The net is only heard at first. The others show themselves from their cue.
+    const there = stage !== 'idle' && stage !== 'release' && !(kind === 'net' && stage === 'cue');
+    return {
+      chapter: this.teller?.chapter ?? 1,
+      done: this.life.stepsDone,
+      hunter: there ? kind : null,
+      molt: this.molting.molt.stage,
+      phase: this.day?.phase ?? null,
+      zones: this.zones.current,
+      over: this.leaving || this.spawning.running,
+    };
+  }
+
+  /** Where the story's aim leads, for the ribbon Sense shows that way (T302). */
+  private aimPlace(): ScentSource | null {
+    if (!this.guide) return null;
+    const { x, y } = this.motion;
+    const shrimp = this.shoal.sources;
+    return this.guide.leads(x, y, {
+      area: this.area,
+      foods: this.patches.filter((patch) => patch.amount > 0),
+      covers: this.loaded.covers,
+      shrimp,
+      companions: shrimp.filter(({ id }) => id in COMPANIONS),
+    });
   }
 
   /**
@@ -1591,6 +1633,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // Tucked or dug in by day, calm: the rest can be chosen.
     // The farm's first aims bring their keys, each time (D50).
     const aim = this.pondStory?.aim;
+    // So do the story's, for as long as each is asked (D57, T301).
+    const now = this.guide?.current;
+    const how = now ? AIM_PROMPTS[now] : undefined;
     const changed = locked ? null : this.changedPrompt();
     if (changed) {
       ({ key, action } = changed);
@@ -1605,6 +1650,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     ) {
       key = 'prompt.greet';
       action = 'greet';
+    } else if (
+      !locked &&
+      this.activity.name === 'free' &&
+      how === 'prompt.hide' &&
+      this.activity.canHide(x, y, this.loaded.covers)
+    ) {
+      // To hide from a hunter, or to change shell: nothing else says that it takes a key.
+      key = 'prompt.hide';
+      action = 'hide';
     } else if (!locked && this.mayRest()) {
       key = 'prompt.rest';
     } else if (
@@ -1642,7 +1696,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       }
     }
     if (key !== this.promptNow) {
-      const asked = changed !== null || key === `prompt.${aim}`;
+      const asked = changed !== null || key === `prompt.${aim}` || key === how;
       if (key !== null && !asked) {
         const shown = this.life.promptsShown;
         const times = shown[key] ?? 0;

@@ -19,6 +19,14 @@ export function inRect(x: number, y: number, rect: Rect): boolean {
   return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
 }
 
+/** The point of a rectangle closest to (x, y). */
+export function closestIn(rect: Rect, x: number, y: number): { x: number; y: number } {
+  return {
+    x: Math.min(rect.x + rect.w, Math.max(rect.x, x)),
+    y: Math.min(rect.y + rect.h, Math.max(rect.y, y)),
+  };
+}
+
 /** The first zone that holds the point, in the order given, or null. */
 export function zoneAt<T extends ZoneSpot>(x: number, y: number, zones: readonly T[]): T | null {
   return zones.find((spot) => inRect(x, y, spot.zone)) ?? null;

@@ -363,7 +363,7 @@ D39 decides that it exists. Built as release 1.1 (T152 to T158). The author play
 
 **What it is not.** No story steps, challenges or achievements. No names. Nothing to fail: the player cannot lose, and every key keeps working. No death, no wound and no body is ever shown (rule 2). No feed is shown being eaten (rule 1, T49).
 
-**An aim** (T190). The narrator says it, and it stays small at the top left until it is done, on the farm only. Done, it is struck through, and its fact is said. Not done, it goes after its longest time without the stroke, and the life goes on. The rules are in `src/core/farm/aims.ts`.
+**An aim** (T190). The narrator says it, and it stays small at the top left until it is done. The story of the wild life has its own since D57 (doc 12, "The aim"). Done, it is struck through, and its fact is said. Not done, it goes after its longest time without the stroke, and the life goes on. The rules are in `src/core/progress/aims.ts`.
 
 #### The farm (T50)
 

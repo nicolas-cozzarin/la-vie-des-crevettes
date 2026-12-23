@@ -1,7 +1,8 @@
 /**
- * What the farm asks of the player, one thing at a time (doc 18, level 4;
- * D50, T190). An aim holds until it is done, or until its longest time has
- * passed: nobody can fail or be stuck. Nothing here draws.
+ * What a place asks of the player, one thing at a time: the farm (doc 18,
+ * level 4; D50, T190) and the story of the wild life (D57, T300). An aim
+ * holds until it is done, or until its longest time has passed where it has
+ * one: nobody can fail or be stuck. Nothing here draws.
  */
 
 export interface AimTuning {
@@ -58,6 +59,13 @@ export class Aims {
     this.end(false);
     this.now = { id, longest, age: 0 };
     this.seen = 0;
+  }
+
+  /** The next aim cannot wait: the tag before it goes now, its stroke or not. */
+  hurry(): void {
+    if (!this.going) return;
+    const { age } = this.going;
+    this.going.age = Math.max(age, this.lasting(this.going) - this.tuning.go);
   }
 
   /** The aim is done. False when it is not the one under way. */

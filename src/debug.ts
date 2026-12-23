@@ -62,6 +62,9 @@ export interface PlayerSnapshot {
   slept: number;
   /** The story steps done in this life. */
   steps: string[];
+  /** The story's aim now, and those struck through in this place (D57). */
+  aim: string | null;
+  aimsDone: string[];
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */
   spawning: string;
   /** The line of narration on screen, by its key, or null. */
@@ -287,6 +290,8 @@ export interface DriftSnapshot {
   against: number;
   explore: boolean;
   steps: string[];
+  aim: string | null;
+  aimsDone: string[];
   narration: string | null;
   nearestMote: { x: number; y: number; distance: number } | null;
 }

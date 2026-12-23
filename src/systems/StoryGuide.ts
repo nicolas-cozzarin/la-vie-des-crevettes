@@ -1,0 +1,113 @@
+import { Aims, type AimShown } from '../core/progress/aims';
+import {
+  isAimDone,
+  isUrgent,
+  storyAim,
+  type StoryAimId,
+  type StoryMoment,
+} from '../core/progress/storyAims';
+import type { ScentSource } from '../core/scent/ribbons';
+import { nearestCover, type CoverSpot } from '../core/world/cover';
+import { closestIn } from '../core/world/zones';
+import { AIM_LEADS } from '../data/aims';
+import type { AreaDef } from '../data/areas/types';
+import { AIM } from '../data/tuning';
+import { t } from '../i18n';
+import type { HudScene } from '../scenes/HudScene';
+
+/** What an aim may lead to in a place, now. */
+export interface AimAround {
+  area: Pick<AreaDef, 'exits' | 'triggers' | 'zones'>;
+  /** The patches that still have food. */
+  foods: readonly ScentSource[];
+  covers: readonly CoverSpot[];
+  shrimp: readonly ScentSource[];
+  companions: readonly ScentSource[];
+}
+
+/**
+ * The story's aim as the player meets it (D57, T300): small at the top left,
+ * as the farm's, with one pencil stroke through it once done. Which aim it is
+ * comes from `core/progress/storyAims.ts`. Nothing is said: the story has its
+ * own lines. Used by the Drift and by every place of the story.
+ */
+export class StoryGuide {
+  private readonly aims = new Aims(AIM);
+
+  constructor(private readonly hud: () => HudScene | null) {}
+
+  get current(): StoryAimId | null {
+    return this.aims.current as StoryAimId | null;
+  }
+
+  get done(): readonly string[] {
+    return this.aims.done;
+  }
+
+  get shown(): AimShown | null {
+    return this.aims.shown;
+  }
+
+  /** Once a frame. `dark`: how far the picture has gone dark, 0 to 1, as when cornered. */
+  update(dt: number, now: StoryMoment, dark = 0): void {
+    const next = storyAim(now);
+    const { current } = this;
+    if (current !== next) {
+      if (current && isAimDone(current, now)) this.aims.finish(current);
+      else this.aims.drop();
+      if (next) this.aims.begin(next);
+      if (next && isUrgent(next)) this.aims.hurry();
+    }
+    this.aims.step(dt);
+    const shown = this.aims.shown;
+    this.hud()?.aim(
+      shown ? t(`line.aim.${shown.id}`) : null,
+      (shown?.alpha ?? 0) * (1 - dark),
+      shown?.struck ?? 0,
+    );
+  }
+
+  /** Where the aim under way leads from (x, y), or null (T302). */
+  leads(x: number, y: number, around: AimAround): ScentSource | null {
+    const { current } = this;
+    const lead = current && AIM_LEADS[current];
+    if (!lead) return null;
+    const { area } = around;
+    const at = (point: { x: number; y: number } | null | undefined): ScentSource | null =>
+      point ? { id: `aim.${current}`, x: point.x, y: point.y } : null;
+    if (typeof lead === 'object') {
+      const zone =
+        'trigger' in lead
+          ? area.triggers?.find((one) => one.id === lead.trigger)?.zone
+          : area.zones?.find((one) => one.id === lead.zone)?.zone;
+      return at(zone && { x: zone.x + zone.w / 2, y: zone.y + zone.h / 2 });
+    }
+    switch (lead) {
+      case 'food':
+        return at(nearest(x, y, around.foods));
+      case 'cover':
+        return at(nearestCover(x, y, around.covers, Infinity));
+      case 'shrimp':
+        return at(nearest(x, y, around.shrimp));
+      case 'companion':
+        return at(nearest(x, y, around.companions));
+      case 'wayOut': {
+        const way = area.exits?.find((one) => !one.back)?.zone;
+        return at(way && closestIn(way, x, y));
+      }
+    }
+  }
+}
+
+function nearest(x: number, y: number, sources: readonly ScentSource[]): ScentSource | null {
+  let best: ScentSource | null = null;
+  let bestDistance = Infinity;
+  for (const source of sources) {
+    const distance = Math.hypot(source.x - x, source.y - y);
+    if (distance < bestDistance) {
+      best = source;
+      bestDistance = distance;
+    }
+  }
+  return best;
+}

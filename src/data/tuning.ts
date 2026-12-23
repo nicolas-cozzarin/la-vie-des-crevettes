@@ -776,6 +776,8 @@ export const SENSE = {
   fade: 0.65,
   /** The same for a violet ribbon: a place remembered thins less than a scent (T205). */
   dangerFade: 0.25,
+  /** The way of the story's aim, when it is far: its ribbon ends this far along the range (T302). */
+  aimReach: 0.6,
   /** Seconds for the ribbons to come and to go. */
   fadeTime: 0.4,
   /** A hungry shrimp sees food ribbons this close without Sense, BL, and how faint. */
@@ -1313,6 +1315,17 @@ export const SMALL_LINE = {
   fade: 0.4,
 };
 
+/**
+ * The tag of an aim at the top left, on the farm (T190) and in the story of
+ * the wild life (T300): how it comes, is struck through and goes. Seconds.
+ */
+export const AIM = {
+  come: 0.6,
+  stroke: 0.5,
+  stay: 1.4,
+  go: 0.8,
+};
+
 /** Molting (doc 10, "Molting"). Seconds unless said. */
 export const MOLT = {
   shelter: 2,
@@ -1582,10 +1595,7 @@ export const LIVES = {
 export const FARM = {
   open: true,
   aims: {
-    come: 0.6,
-    stroke: 0.5,
-    stay: 1.4,
-    go: 0.8,
+    ...AIM,
     settle: 4,
     breath: 12,
     longest: {

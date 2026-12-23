@@ -18,6 +18,7 @@ import { overBed } from '../core/movement/openWater';
 import { along, pointBeyond, shoalGoal } from '../core/npc/journey';
 import { NpcMind, type SeenShrimp } from '../core/npc/NpcMind';
 import { seenDoing, type NoteId } from '../core/journal/fieldNotes';
+import { isMarked } from '../core/npc/keepOff';
 import type { LossCandidate } from '../core/npc/losses';
 import type { ShoalMember } from '../core/npc/shoal';
 import { GateMoment, type GateMomentStage } from '../core/pond/moment';
@@ -58,6 +59,8 @@ export interface ShoalThreat {
   readonly cue: boolean;
   /** Where the danger is, to flee from. */
   readonly danger: Point;
+  /** Where danger was a short while ago: their calm walks keep off (T206). */
+  readonly marks?: readonly Point[];
   /** A fish charging now, for a companion to sidestep (T105). */
   readonly charging?: Charge | null;
   view(x: number, y: number, isPlayer: boolean): ThreatView | null;
@@ -496,7 +499,12 @@ export class Shoal {
         }
         if (Math.hypot(npc.x - player.x, npc.y - player.y) > CLOSE.lead.near * bl) continue;
         const favourite = this.favourites.get(npc.id);
-        const spot = favourite ? leadTo(npc, favourite, this.options.foods, bl, CLOSE.lead) : null;
+        // She leads nobody to where danger was.
+        const marks = this.threat?.marks ?? [];
+        const safe = this.options.foods.filter(
+          (patch) => !isMarked(patch, marks, NPC.danger.keep * npc.bodyLengthPx),
+        );
+        const spot = favourite ? leadTo(npc, favourite, safe, bl, CLOSE.lead) : null;
         const food = this.options.foods.find((patch) => patch === spot);
         // Not when the player is there already.
         if (!food || Math.hypot(food.x - player.x, food.y - player.y) <= CLOSE.lead.wait * bl) {
@@ -806,6 +814,7 @@ export class Shoal {
             : null,
         lagoonDay: this.dayPhase === 'day' && this.options.area.sand === true,
         hushed: this.hushed,
+        dangers: threat?.marks,
         molting: npc.moltStage,
         leading: this.leading?.id === npc.id ? this.leading.food : null,
         restBeside,

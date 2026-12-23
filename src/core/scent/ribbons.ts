@@ -26,7 +26,7 @@ export interface ShrimpSource extends ScentSource {
 export interface ScentWorld {
   foods: readonly FoodSpot[];
   shrimp: readonly ShrimpSource[];
-  /** Where a predator passed in the last 30 s. */
+  /** Where danger was: a predator a short while ago, or an anemone that stung (T205). */
   dangers: readonly ScentSource[];
   /** Things not yet in the journal. */
   unknown: readonly ScentSource[];
@@ -50,6 +50,8 @@ export interface Ribbon {
 export interface ScentTuning {
   /** At most this many unknown ribbons, nearest first. */
   maxUnknown: number;
+  /** At most this many danger ribbons, nearest first. */
+  maxDanger: number;
   /** Share of strength lost at the edge of the range. */
   fade: number;
 }
@@ -59,8 +61,8 @@ export const EMPTY_WORLD: ScentWorld = { foods: [], shrimp: [], dangers: [], unk
 /**
  * The ribbons to show from (x, y), with a range in design pixels. One per
  * food kind, to its nearest patch that has food. One per shrimp. One per
- * danger mark. One per unknown thing, at most `maxUnknown`, and one to the
- * pinned challenge's target. All within range.
+ * danger mark, at most `maxDanger`. One per unknown thing, at most
+ * `maxUnknown`, and one to the pinned challenge's target. All within range.
  */
 export function ribbons(
   x: number,
@@ -107,29 +109,37 @@ export function ribbons(
     });
   }
 
-  for (const mark of world.dangers) {
-    const distance = away(mark);
-    if (distance > range) continue;
-    found.push({ kind: 'danger', ...pick(mark), distance, strength: strength(distance) });
+  const nearest = (sources: readonly ScentSource[], most: number) =>
+    sources
+      .map((source) => ({ source, distance: away(source) }))
+      .filter((entry) => entry.distance <= range)
+      .sort((a, b) => a.distance - b.distance)
+      .slice(0, most);
+  const dangers = nearest(world.dangers, tuning.maxDanger);
+  for (const { source, distance } of dangers) {
+    found.push({ kind: 'danger', ...pick(source), distance, strength: strength(distance) });
   }
 
-  const unknown = world.unknown
-    .map((source) => ({ source, distance: away(source) }))
-    .filter((entry) => entry.distance <= range)
-    .sort((a, b) => a.distance - b.distance)
-    .slice(0, tuning.maxUnknown);
+  // A thing known for its sting is a danger first, found or not.
+  const unknown = nearest(
+    world.unknown.filter((source) => !world.dangers.some((mark) => samePlace(mark, source))),
+    tuning.maxUnknown,
+  );
   for (const { source, distance } of unknown) {
     found.push({ kind: 'unknown', ...pick(source), distance, strength: strength(distance) });
   }
   const pinned = world.pinned;
   // Where a white ribbon already leads, one is enough.
-  const led = (source: ScentSource) =>
-    unknown.some((entry) => Math.hypot(entry.source.x - source.x, entry.source.y - source.y) < 1);
+  const led = (source: ScentSource) => unknown.some((entry) => samePlace(entry.source, source));
   if (pinned && away(pinned) <= range && !led(pinned)) {
     const distance = away(pinned);
     found.push({ kind: 'unknown', ...pick(pinned), distance, strength: strength(distance) });
   }
   return found;
+}
+
+function samePlace(a: ScentSource, b: ScentSource): boolean {
+  return Math.hypot(a.x - b.x, a.y - b.y) < 1;
 }
 
 function pick(source: ScentSource): ScentSource {

@@ -287,6 +287,8 @@ export interface ThreatSnapshot {
   predator: { x: number; y: number } | null;
   /** The cornered sequence is running. */
   cornered: boolean;
+  /** Where danger was a short while ago (T205). */
+  marks: { id: string; x: number; y: number }[];
   /** The hunting fish, from its cue to the end of its release. */
   fish: { x: number; y: number; heading: number; phase: string; charges: number } | null;
   /** The net, from the hull's coming to the end of its release (T120). */

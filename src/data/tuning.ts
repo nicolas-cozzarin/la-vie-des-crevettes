@@ -770,6 +770,8 @@ export const GRAZE = {
 export const SENSE = {
   /** At most this many white ribbons, nearest first. */
   maxUnknown: 3,
+  /** At most this many violet ribbons, nearest first (T205). */
+  maxDanger: 3,
   /** Share of a ribbon's strength lost at the edge of the range. */
   fade: 0.65,
   /** Seconds for the ribbons to come and to go. */
@@ -855,6 +857,8 @@ export const NPC = {
    * BL of her the whole time, the player stays with her.
    */
   molt: { after: 10, near: 8, stay: 3, known: 0.25, cover: 8 },
+  /** BL. A calm walk keeps this far from where danger was (doc 10, "Danger memory"; T206). */
+  danger: { keep: 3 },
 };
 
 /**
@@ -1011,6 +1015,12 @@ export const THREAT = {
   release: { min: 3, max: 4 },
   notice: { hidden: -1, still: -0.3, walk: 0.35, swim: 0.6, flip: 0.5, far: 0.5, first: 0.5 },
 };
+
+/**
+ * Where a predator stood or struck is remembered (doc 10, "Danger memory";
+ * T205): seconds from the last time, and the BL within which it is the same place.
+ */
+export const DANGER_MEMORY = { seconds: 60, same: 2 };
 
 /** The wading bird (doc 10, "The wading bird"). Distances in BL, times in seconds. */
 export const BIRD = {

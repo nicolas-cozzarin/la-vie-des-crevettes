@@ -31,7 +31,7 @@ import { doingNow } from '../core/journal/fieldNotes';
 import { overBed } from '../core/movement/openWater';
 import { pickMissing } from '../core/npc/losses';
 import { seededRandom, seedOf } from '../core/random';
-import { RibbonMemory, ribbons, type Ribbon } from '../core/scent/ribbons';
+import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/scent/ribbons';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
 import type { ThreatEvent } from '../core/threat/ThreatDirector';
 import { distanceToCover, isUnder } from '../core/world/cover';
@@ -1426,7 +1426,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         {
           foods: tainted ? [] : this.patches,
           shrimp: tainted ? [] : this.shoal.sources,
-          dangers: [],
+          dangers: tainted ? [] : this.dangers,
           unknown,
           pinned,
         },
@@ -1453,6 +1453,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       shown = ribbons(x, y, sea, 9 * bl, SENSE).map((ribbon) => ({ ribbon, alpha: 0.9 }));
     }
     this.scent.update(dt, x, y, shown);
+  }
+
+  /**
+   * Where the shrimp was in danger: where a predator stood or struck a short
+   * while ago, and the anemones that stung it in this visit (T205).
+   */
+  private get dangers(): ScentSource[] {
+    const stings = [...this.stung.marks].map(([id, { x, y }]) => ({ id, x, y }));
+    return [...this.threats.marks, ...stings];
   }
 
   /** What the story needs from this frame, and the narration's own step. */

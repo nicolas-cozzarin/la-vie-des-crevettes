@@ -395,6 +395,91 @@ describe('the mind of another shrimp', () => {
     expect(going.axis.x).toBeCloseTo(0, 5);
   });
 
+  /** Walks for a while from where the world puts it, and says how near it came to a point. */
+  function walk(
+    one: NpcMind,
+    seconds: number,
+    danger: { x: number; y: number },
+    more: Partial<NpcWorld>,
+  ): { nearest: number; x: number; y: number } {
+    let { x, y } = { ...world(), ...more };
+    let nearest = Infinity;
+    for (let time = 0; time < seconds; time += 1 / 30) {
+      const { axis } = one.step(1 / 30, world({ ...more, time, x, y, dangers: [danger] }));
+      // About a walking shrimp's speed: 1.2 BL a second.
+      x += axis.x * 1.2 * BL * (1 / 30);
+      y += axis.y * 1.2 * BL * (1 / 30);
+      nearest = Math.min(nearest, Math.hypot(x - danger.x, y - danger.y) / BL);
+    }
+    return { nearest, x, y };
+  }
+
+  const hungry = { ...world().feelings, hunger: 0.9 };
+  const patch = (x: number, y: number) => ({
+    id: 'film',
+    kind: 'algaeFilm' as const,
+    x,
+    y,
+    r: 40,
+    amount: 1,
+  });
+
+  it('walks round a place where danger was, to the food beyond it (T206)', () => {
+    const danger = { x: 1400, y: 10 };
+    const film = patch(1750, 0);
+    const end = walk(mind(), 40, danger, { feelings: hungry, foods: [film] });
+    expect(end.nearest).toBeGreaterThan(NPC.danger.keep - 0.05);
+    expect(Math.hypot(end.x - film.x, end.y - film.y)).toBeLessThan(1.3 * BL);
+  });
+
+  it('wants no food and greets nobody where danger was (T206)', () => {
+    const nacre = mind();
+    const danger = { x: 1500, y: 0 };
+    const friend: SeenShrimp = { ...player, id: 'brise', player: false, stage: 'familiar' };
+    const near = {
+      feelings: hungry,
+      foods: [patch(1500, 100)],
+      others: [{ ...friend, x: 1400, y: 0 }],
+    };
+    for (let time = 0; time < 10; time += 1 / 30) {
+      nacre.step(1 / 30, world({ ...near, time, dangers: [danger] }));
+      expect(['graze', 'greet']).not.toContain(nacre.behaviour);
+    }
+    nacre.step(1 / 30, world({ ...near, time: 11 }));
+    expect(nacre.behaviour).toBe('graze');
+  });
+
+  it('inside such a place, walks out of it and not further in (T206)', () => {
+    const danger = { x: 1100, y: 0 };
+    const end = walk(mind(), 30, danger, { feelings: hungry, foods: [patch(1700, 0)] });
+    expect(end.nearest).toBeGreaterThan(0.95);
+    expect(end.x).toBeGreaterThan(1500);
+  });
+
+  it('a flight, a call and the tide do not wait for it (T206)', () => {
+    const danger = { x: 1200, y: 0 };
+    const flee = mind().step(
+      1 / 30,
+      world({
+        feelings: { ...world().feelings, fear: 0.45 },
+        covers: [{ x: 1200, y: 0, r: 60 }],
+        dangers: [danger],
+      }),
+    );
+    expect(flee.axis.x).toBeGreaterThan(0.9);
+    const called = mind().step(
+      1 / 30,
+      world({
+        called: true,
+        others: [{ ...player, x: 1400, stage: 'companion' }],
+        dangers: [danger],
+      }),
+    );
+    expect(called.axis.x).toBeGreaterThan(0.9);
+    const tide = mind().step(1 / 30, world({ journey: { x: 2000, y: 0 }, dangers: [danger] }));
+    expect(tide.axis.x).toBeGreaterThan(0.9);
+  });
+
   it('travels with the tide toward where the shoal makes for, and stays there once arrived (T113)', () => {
     const nacre = mind();
     const travelling = world({ journey: { x: 200, y: 0 } });

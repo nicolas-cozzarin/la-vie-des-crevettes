@@ -89,8 +89,10 @@ export interface PlayerSnapshot {
     others: number;
     close: number;
     crowded: boolean;
+    /** Drawn part by part, from pictures, and swimming over the others (T193). */
     rigs: number;
-    shapes: number;
+    pictures: number;
+    above: number;
     scraping: boolean;
     cards: string[];
     /** The pond's day, from 1; the water thin now; the one that stays near, BL off; soft after the molt (T156). */
@@ -99,7 +101,12 @@ export interface PlayerSnapshot {
     follower: number | null;
     soft: boolean;
     /** The last night's stage, and the gate: wild ones shown, one at the screen, open, BL from its mouth (T157). */
-    last: 'cut' | 'night' | 'draining' | 'over' | null;
+    last: 'cut' | 'going' | 'night' | 'draining' | 'over' | null;
+    /** The aim under way and those done, the wheel to breathe at, and how dark the body has turned (T192). */
+    aim: string | null;
+    aimsDone: string[];
+    air: { x: number; y: number } | null;
+    dark: number;
     gate: { wild: number; atScreen: boolean; open: boolean; away: number } | null;
   } | null;
 }
@@ -152,6 +159,9 @@ export interface FarmSnapshot {
   /** The fact on screen, by its key, or null; the cards of the life so far. */
   narration: string | null;
   cards: string[];
+  /** What the player is asked to do now, and what is done (T190). */
+  aim: string | null;
+  aimsDone: string[];
   /** The bag (T154): carried, floating or opening; how much the pond's water has come in, 0 to 1. */
   phase?: string;
   taste?: number;

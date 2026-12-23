@@ -93,10 +93,14 @@ export class DayCycle {
     return { phase: this.phaseNow, into: this.into };
   }
 
-  /** Moves the cycle on. Returns the phases begun on this step, in order. */
-  step(dt: number): DayPhase[] {
+  /**
+   * Moves the cycle on. Returns the phases begun on this step, in order.
+   * `hold`: the phase under way may not end yet, and stops just short of it.
+   */
+  step(dt: number, hold = false): DayPhase[] {
     const begun: DayPhase[] = [];
     this.into += dt;
+    if (hold) this.into = Math.min(this.into, this.tuning.length[this.phaseNow] - 1e-3);
     while (this.into >= this.tuning.length[this.phaseNow]) {
       this.into -= this.tuning.length[this.phaseNow];
       this.phaseNow = next(this.phaseNow);

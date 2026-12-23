@@ -163,7 +163,7 @@ export class TankScene extends FarmRoomScene {
         return;
       case 'between':
         // The fact is said before the next aim is asked.
-        if (!this.ready(dt)) return;
+        if (!this.guide.ready(dt)) return;
         guide.ask('edge', 'edge');
         this.stage = 'edge';
         return;

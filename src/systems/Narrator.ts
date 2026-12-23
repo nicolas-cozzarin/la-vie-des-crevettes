@@ -8,7 +8,12 @@ import { NARRATION_LINES } from '../data/story';
 import { NARRATION, PLACE_NAME, SOUND } from '../data/tuning';
 import { VOICE } from '../data/voice';
 import { i18n, t } from '../i18n';
-import type { HudScene } from '../scenes/HudScene';
+
+/** Where the narrator's words show: the HUD over play, or the foot of the carnet at the farm's end. */
+export interface NarrationPlace {
+  narrate(text: string | null, alpha: number, mark?: string | null): void;
+  placeName(text: string | null, alpha: number): void;
+}
 
 /**
  * The narration line and the place names on the HUD (doc 12, "What shows
@@ -28,7 +33,7 @@ export class Narrator {
   private saying: { key: string; lang: string | null } | null = null;
 
   constructor(
-    private readonly hud: () => HudScene | null,
+    private readonly hud: () => NarrationPlace | null,
     narrated: Set<string>,
     private readonly placesSeen: Set<AreaId>,
     /** The lines and their weight: the farm has its own (D50). */

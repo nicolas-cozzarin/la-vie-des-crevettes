@@ -6,6 +6,8 @@ import {
   companionLines,
   companionMet,
   isCardPage,
+  lastLived,
+  lifeRows,
   journalPages,
   moveCursor,
   pinChallenge,
@@ -15,6 +17,7 @@ import {
 } from '../../src/core/journal/journal';
 import { newRecord, Progress } from '../../src/core/progress/Progress';
 import { AREA_IDS } from '../../src/core/world/kinds';
+import { LIFE_LINES } from '../../src/data/lives';
 import { PROGRESS_DEFS } from '../../src/data/progress';
 
 const COUNTS: Record<JournalPage, number> = {
@@ -25,6 +28,7 @@ const COUNTS: Record<JournalPage, number> = {
   feel: 0,
   wild: 0,
   humans: 0,
+  lives: 0,
   challenges: 2,
   achievements: 5,
 };
@@ -81,6 +85,35 @@ describe('the journal', () => {
     expect(moveCursor({ page: 'wild', index: 0 }, 'right', both).page).toBe('humans');
     expect(isCardPage('wild')).toBe(true);
     expect(isCardPage('challenges')).toBe(false);
+  });
+
+  it('has the page "Two lives" only once the farm is found, after Among humans (T194)', () => {
+    expect(journalPages(COUNTS)).not.toContain('lives');
+    const found = { ...COUNTS, humans: 1, lives: 8 };
+    expect(moveCursor({ page: 'humans', index: 0 }, 'right', found).page).toBe('lives');
+    expect(moveCursor({ page: 'lives', index: 0 }, 'right', found).page).toBe('challenges');
+    expect(moveCursor({ page: 'lives', index: 0 }, 'up', found).index).toBe(7);
+  });
+
+  it('fills the farm side of "Two lives" as its cards come (T194)', () => {
+    const none = lifeRows(LIFE_LINES, new Set(), new Set());
+    expect(none.map((row) => row.id)).toEqual([
+      ...['eat', 'hide', 'dig', 'room'],
+      ...['meet', 'shell', 'breathe', 'end'],
+    ]);
+    expect(none.some((row) => row.filled || row.fresh)).toBe(false);
+    // Scraping the plastic answers two lines at once.
+    const cards = new Set(['greenWater', 'noSand']);
+    const rows = lifeRows(LIFE_LINES, cards, new Set(['c:greenWater']));
+    expect(rows.filter((row) => row.filled).map((row) => row.id)).toEqual(['eat', 'hide', 'dig']);
+    expect(rows.filter((row) => row.fresh).map((row) => row.id)).toEqual(['hide', 'dig']);
+  });
+
+  it('opens "Two lives" at the line of the last card found, or the first (T194)', () => {
+    expect(lastLived(LIFE_LINES, new Set())).toBe(0);
+    expect(lastLived(LIFE_LINES, new Set(['toLight']))).toBe(0);
+    // A card of the farm with no line there is passed over.
+    expect(lastLived(LIFE_LINES, new Set(['noSand', 'howDense', 'paleDark']))).toBe(3);
   });
 
   it('has "Your body" and "What shrimp do" after the companions (T130, T131)', () => {

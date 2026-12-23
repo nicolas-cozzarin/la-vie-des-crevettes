@@ -15,6 +15,8 @@ export type AimId = keyof typeof FARM.aims.longest;
  */
 export class FarmGuide {
   private readonly aims = new Aims(FARM.aims);
+  /** Seconds the narrator has kept the next aim waiting. */
+  private waited = 0;
 
   constructor(
     private readonly narrator: Narrator,
@@ -34,6 +36,23 @@ export class FarmGuide {
 
   get shown(): AimShown | null {
     return this.aims.shown;
+  }
+
+  /** Whether the narrator is saying something, or has something to say. */
+  get talking(): boolean {
+    return this.narrator.busy;
+  }
+
+  /**
+   * Whether the next aim may be asked: the narrator has said what came
+   * before, or has kept it waiting long enough. Asked once a frame, while
+   * there is something to ask.
+   */
+  ready(dt: number): boolean {
+    this.waited = this.talking ? this.waited + dt : Infinity;
+    if (this.waited < FARM.aims.breath) return false;
+    this.waited = 0;
+    return true;
   }
 
   /** Says a line of the farm: `narr.f.<line>`, or a whole key come back from the wild life. */

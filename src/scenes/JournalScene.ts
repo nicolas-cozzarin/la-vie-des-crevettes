@@ -3,10 +3,13 @@ import { app } from '../app';
 import { BODY_FRAME, BODY_LAYERS } from '../art/painters/body';
 import { ensureTexture } from '../art/TextureFactory';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
+import { FARM_PARTS } from '../core/farm/farmLife';
 import type { MenuKey } from '../core/input/menuKeys';
 import {
   cardEntries,
   isCardPage,
+  lastLived,
+  lifeRows,
   journalPages,
   challengeLines,
   chaptersReached,
@@ -22,6 +25,7 @@ import {
   type CompanionLine,
   type JournalCursor,
   type JournalPage,
+  type LifeRow,
 } from '../core/journal/journal';
 import { Progress } from '../core/progress/Progress';
 import type { Life } from '../core/progress/life';
@@ -32,25 +36,34 @@ import { CHALLENGES, CHAPTERS } from '../data/challenges';
 import { DISCOVERIES, DISCOVERY_GROUPS, type DiscoveryEntry } from '../data/discoveries';
 import { FIELD_NOTES, NOTE_GROUPS } from '../data/fieldNotes';
 import { CARDS, type CardPage } from '../data/journal';
+import { LIFE_LINES } from '../data/lives';
 import { PROGRESS_DEFS } from '../data/progress';
 import { COMPANIONS, type CompanionId } from '../data/shrimp';
+import { LIVES } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
+import { Narrator } from '../systems/Narrator';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
 import type { GameKey } from './games';
 
-/** What a game scene lends the journal while it is open. */
-export interface JournalHost {
-  journalLife(): { life: Life; area: PlaceId; unreleased: boolean };
+/** What the journal is read from. */
+export interface JournalLoan {
+  life: Life;
+  area: PlaceId;
+  unreleased: boolean;
 }
 
-export interface JournalData {
-  /** The paused game. */
-  game: GameKey;
-  /** Opened from the pause menu, it goes back there. */
-  from: 'game' | 'pause';
+/** What a game scene lends the journal while it is open. */
+export interface JournalHost {
+  journalLife(): JournalLoan;
 }
+
+export type JournalData =
+  /** Over a paused game. Opened from the pause menu, it goes back there. */
+  | { from: 'game' | 'pause'; game: GameKey }
+  /** At the end of the farm's life: at "Two lives", with nothing behind it. It closes on the title (T194). */
+  | { from: 'end'; lent: JournalLoan };
 
 /** Design positions (doc 12, "Look"). */
 const BOOK = { left: 210, top: 90, right: 1710, bottom: 990 };
@@ -77,6 +90,8 @@ const NAME_Y = 660;
 /** "Your body": where the drawing's frame sits on the left page (T131). */
 const BODY_TOP = 160;
 const BODY_LEFT = (LEFT.left + LEFT.right) / 2 - BODY_FRAME.width / 2;
+/** "Two lives": eight rows across both pages, their sources at the foot (T194). */
+const TWO = { top: 206, heading: 172, figure: 54, text: 86, size: 22, name: 27, foot: 904 };
 /** How faint a figure of "What shrimp do" is before it is inked (T130). */
 const FIGURE_FAINT = 0.3;
 
@@ -94,13 +109,14 @@ interface Row {
 
 /**
  * "Le carnet" (doc 12, "The journal"): an open field notebook on the dimmed
- * game, five pages with tabs down the right edge, and "A wild life" (T126)
- * and "Among humans" (D39), each once its first card unlocks. Play pauses
- * behind it.
+ * game, its pages with tabs down the right edge. "A wild life" (T126) and
+ * "Among humans" (D39) come once their first card unlocks, "Two lives" once
+ * the farm is found (T194). Play pauses behind it.
  * Menu keys only, so it follows the player's bindings.
  */
 export class JournalScene extends Phaser.Scene {
-  private game_: JournalData['game'] = 'Play';
+  private game_: GameKey = 'Play';
+  private lent: JournalLoan | null = null;
   private from: JournalData['from'] = 'game';
   private life!: Life;
   private area: PlaceId = 'mangrove';
@@ -116,6 +132,7 @@ export class JournalScene extends Phaser.Scene {
     feel: 0,
     wild: 0,
     humans: 0,
+    lives: 0,
     challenges: 0,
     achievements: 0,
   };
@@ -124,27 +141,45 @@ export class JournalScene extends Phaser.Scene {
   private drawn: Phaser.GameObjects.GameObject[] = [];
   private title: Phaser.GameObjects.Text | null = null;
   private leaving = false;
+  private help!: Phaser.GameObjects.Text;
+  /** At the end of the farm's life the narrator says the last fact here. */
+  private narrator: Narrator | null = null;
+  /** On "Two lives", the lines that write themselves: when each begins, and how fast. */
+  private writing = new Map<string, { from: number; speed: number }>();
+  /** When the journal opened, on the scene's clock. */
+  private opened = 0;
+  /** Those of them on the paper now. */
+  private inking: { text: Phaser.GameObjects.Text; full: string; id: string }[] = [];
 
   constructor() {
     super('Journal');
   }
 
   init(data: JournalData): void {
-    this.game_ = data.game;
     this.from = data.from;
+    this.lent = data.from === 'end' ? data.lent : null;
+    if (data.from !== 'end') this.game_ = data.game;
     this.leaving = false;
   }
 
   create(): void {
-    const host = this.scene.get(this.game_) as unknown as JournalHost;
-    const lent = host.journalLife();
+    const lent = this.lent ?? (this.scene.get(this.game_) as unknown as JournalHost).journalLife();
     this.life = lent.life;
     this.area = lent.area;
     this.unreleased = lent.unreleased;
     this.progress = new Progress(PROGRESS_DEFS, this.life, this.unreleased);
     this.seen = new Set(this.life.journalSeen);
-    this.cursor = { page: 'discoveries', index: 0 };
+    this.cursor = this.opening();
     this.drawn = [];
+    this.inking = [];
+    this.writing = this.toWrite();
+    this.opened = this.time.now;
+    const ending = this.from === 'end';
+    if (ending) {
+      const camera = this.cameras.main;
+      camera.setBackgroundColor(0xffffff);
+      camera.fadeIn(LIVES.end.fade * 1000, 255, 255, 255);
+    }
 
     const veil = this.add
       .rectangle(GAME_WIDTH / 2, GAME_HEIGHT / 2, GAME_WIDTH, GAME_HEIGHT, TINTS.deepTeal, 0.6)
@@ -154,7 +189,7 @@ export class JournalScene extends Phaser.Scene {
     // The hints over play would show under the help line.
     this.scene.setVisible(false, 'Hud');
     this.drawBook();
-    this.add
+    this.help = this.add
       .text(
         GAME_WIDTH / 2,
         HELP_Y,
@@ -164,6 +199,7 @@ export class JournalScene extends Phaser.Scene {
       .setOrigin(0.5)
       .setAlpha(0.7)
       .setVisible(!app.touch.used);
+    this.narrator = ending ? this.sayLast() : null;
     this.render();
 
     onMenuKey(this, (key) => this.handle(key));
@@ -180,10 +216,14 @@ export class JournalScene extends Phaser.Scene {
     });
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, () => {
       debugState.journal = null;
+      this.narrator?.clear();
+      this.narrator = null;
     });
   }
 
-  override update(): void {
+  override update(_time: number, delta: number): void {
+    this.narrator?.update(delta / 1000);
+    this.writeOn();
     // The Journal key, or the player's own pause key, closes it too.
     if (app.actions.justPressed('journal') || app.actions.justPressed('pause')) this.close();
   }
@@ -215,6 +255,11 @@ export class JournalScene extends Phaser.Scene {
   private close(): void {
     if (this.leaving) return;
     this.leaving = true;
+    if (this.from === 'end') {
+      app.actions.clearQueued();
+      this.scene.start('Title');
+      return;
+    }
     this.life.journalSeen = new Set([...unlockedMarks(this.life), ...this.inkedMarks()]);
     this.scene.setVisible(true, 'Hud');
     // Keys pressed in the journal must not act inside the game.
@@ -225,6 +270,71 @@ export class JournalScene extends Phaser.Scene {
     }
     this.scene.resume(this.game_);
     this.scene.stop();
+  }
+
+  // The farm's life (D50, T194).
+
+  private get onFarm(): boolean {
+    return (FARM_PARTS as readonly string[]).includes(this.area);
+  }
+
+  /** On the farm, and at its end, it opens at "Two lives", on the last line filled. */
+  private opening(): JournalCursor {
+    if (!this.onFarm) return { page: 'discoveries', index: 0 };
+    const index =
+      this.from === 'end' ? LIFE_LINES.length - 1 : lastLived(LIFE_LINES, this.life.cards);
+    return { page: 'lives', index };
+  }
+
+  /** The lines filled since the journal was last opened write themselves, one after the other. At the end, the last one does. */
+  private toWrite(): Map<string, { from: number; speed: number }> {
+    const plan = new Map<string, { from: number; speed: number }>();
+    if (this.cursor.page !== 'lives') return plan;
+    if (this.from === 'end') {
+      const last = LIFE_LINES[LIFE_LINES.length - 1];
+      if (last) plan.set(last.id, { from: LIVES.end.wait, speed: LIVES.end.speed });
+      return plan;
+    }
+    let from = LIVES.wait;
+    for (const row of this.lifeRows()) {
+      if (!row.fresh) continue;
+      plan.set(row.id, { from, speed: LIVES.speed });
+      from += t(`lives.${row.id}.farm`).length / LIVES.speed;
+    }
+    return plan;
+  }
+
+  /** The lines that write themselves go on by a few letters. */
+  private writeOn(): void {
+    const now = (this.time.now - this.opened) / 1000;
+    for (const { text, full, id } of this.inking) {
+      const plan = this.writing.get(id);
+      const letters = plan ? Math.max(0, Math.floor((now - plan.from) * plan.speed)) : full.length;
+      const shown = full.slice(0, letters);
+      if (text.text !== shown) text.setText(shown);
+    }
+  }
+
+  /** The last fact, said as the last line writes itself. Its words stand where the help line does. */
+  private sayLast(): Narrator {
+    const line = this.add
+      .text(GAME_WIDTH / 2, HELP_Y, '', textStyle(28, COLORS.paper))
+      .setOrigin(0.5)
+      .setAlpha(0);
+    const narrator = new Narrator(
+      () => ({
+        narrate: (text, alpha) => {
+          if (text !== null && text !== line.text) line.setText(text);
+          line.setAlpha(text === null ? 0 : alpha);
+          this.help.setVisible(text === null && !narrator.busy && !app.touch.used);
+        },
+        placeName: () => {},
+      }),
+      new Set(),
+      new Set(),
+    );
+    narrator.fact('howYoung');
+    return narrator;
   }
 
   // What each page holds.
@@ -238,6 +348,7 @@ export class JournalScene extends Phaser.Scene {
       feel: this.cardCount('feel'),
       wild: this.cardCount('wild'),
       humans: this.cardCount('humans'),
+      lives: this.onFarm || this.life.discoveries.has('place.tank') ? LIFE_LINES.length : 0,
       challenges: this.challengeLines().length,
       achievements: ACHIEVEMENTS.length,
     };
@@ -260,6 +371,8 @@ export class JournalScene extends Phaser.Scene {
         const { found, questions } = this.cardEntries(page);
         return [...found, ...questions.map((id) => `?${id}`)];
       }
+      case 'lives':
+        return LIFE_LINES.map((line) => line.id);
       case 'challenges':
         return this.challengeLines().map((line) => line.id);
       case 'achievements':
@@ -305,8 +418,14 @@ export class JournalScene extends Phaser.Scene {
     );
   }
 
-  /** On "Your body" and "What shrimp do": whether an entry is inked (T130, T131). */
+  /** The lines of "Two lives", from the cards found (T194). */
+  private lifeRows(): LifeRow[] {
+    return lifeRows(LIFE_LINES, this.life.cards, this.seen);
+  }
+
+  /** On "Your body", "What shrimp do" and "Two lives": whether an entry is inked (T130, T131, T194). */
   private inked(page: JournalPage, id: string): boolean {
+    if (page === 'lives') return this.lifeRows().some((row) => row.id === id && row.filled);
     const entry =
       page === 'body'
         ? BODY_PARTS.find((part) => part.id === id)
@@ -328,6 +447,7 @@ export class JournalScene extends Phaser.Scene {
     if (page === 'body' || page === 'do') {
       return this.inked(page, id) && !this.seen.has(`${page === 'body' ? 'b' : 'n'}:${id}`);
     }
+    if (page === 'lives') return this.lifeRows().some((row) => row.id === id && row.fresh);
     const cards = isCardPage(page);
     const mark =
       page === 'discoveries'
@@ -382,6 +502,7 @@ export class JournalScene extends Phaser.Scene {
   private render(): void {
     for (const object of this.drawn) object.destroy();
     this.drawn = [];
+    this.inking = [];
     this.drawTabs();
     switch (this.cursor.page) {
       case 'discoveries':
@@ -400,6 +521,9 @@ export class JournalScene extends Phaser.Scene {
       case 'wild':
       case 'humans':
         this.drawCards(this.cursor.page);
+        break;
+      case 'lives':
+        this.drawLives();
         break;
       case 'challenges':
         this.drawChallenges();
@@ -867,6 +991,130 @@ export class JournalScene extends Phaser.Scene {
     y = this.write(t(`card.${id}.text`), y + 36, 26);
     const source = card.sources.map((key) => t(`source.${key}`)).join('; ');
     this.write(t('journal.source', { source }), y + 36, 20, 0.7);
+  }
+
+  /**
+   * "Two lives" (doc 12; D50, T194): what a shrimp does in the wild on the
+   * left page, the same on a farm on the right one. The wild side is always
+   * written. The farm's is a question in pencil until the player has tried it
+   * there. The sources of the chosen line stand at the foot, each side's own.
+   */
+  private drawLives(): void {
+    const rows = this.lifeRows();
+    const left = LEFT.left + INNER;
+    const right = RIGHT.left + INNER;
+    // The two headings stand on either side of the spine.
+    const heading = (x: number, side: 'wild' | 'farm') =>
+      this.keep(
+        this.add
+          .text(x, TWO.heading, t(`lives.${side}`), textStyle(30, COLORS.ink, FONTS.title))
+          .setOrigin(side === 'wild' ? 1 : 0, 0.5)
+          .setAlpha(0.8),
+      );
+    heading(LEFT.right - INNER, 'wild');
+    heading(right, 'farm');
+    this.keep(
+      this.add
+        .text(
+          RIGHT.right - INNER,
+          TWO.heading,
+          t('journal.count', {
+            found: rows.filter((row) => row.filled).length,
+            total: rows.length,
+          }),
+          textStyle(24, COLORS.ink),
+        )
+        .setOrigin(1, 0.5)
+        .setAlpha(0.7),
+    );
+    const paragraph = (x: number, text: string, width: number, alpha = 1) =>
+      this.keep(
+        this.add
+          .text(x, 0, text, {
+            ...textStyle(TWO.size, COLORS.ink),
+            wordWrap: { width, useAdvancedWrap: true },
+          })
+          .setAlpha(alpha),
+      );
+    // Written first, to know how tall each row is; what is left over is shared out.
+    const written = LIFE_LINES.map((line, index) => {
+      const chosen = index === this.cursor.index;
+      const filled = rows[index]?.filled === true;
+      const wild = paragraph(
+        left + TWO.text,
+        t(`lives.${line.id}.wild`),
+        LEFT.right - INNER - left - TWO.text,
+      );
+      const farm = paragraph(
+        right,
+        t(filled ? `lives.${line.id}.farm` : (line.question ?? `card.${line.card}.question`)),
+        RIGHT.right - INNER - right,
+        filled ? 1 : chosen ? QUESTION.chosen : QUESTION.alpha,
+      );
+      return { line, wild, farm, height: Math.max(TWO.name + wild.height, farm.height) };
+    });
+    const room = TWO.foot - TWO.top;
+    const spare = (room - written.reduce((sum, one) => sum + one.height, 0)) / written.length;
+    const rules = this.keep(this.add.graphics());
+    rules.lineStyle(1.5, PENCIL, 0.14);
+    let y = TWO.top;
+    written.forEach(({ line, wild, farm, height }, index) => {
+      const row = rows[index];
+      const tall = height + spare;
+      const middle = y + tall / 2;
+      if (index === this.cursor.index) {
+        const width = LEFT.right - LEFT.left - INNER;
+        this.ring(LEFT.left + INNER / 2, y + 1, width, tall - 2);
+        this.ring(RIGHT.left + INNER / 2, y + 1, width, tall - 2);
+      } else if (index > 0 && index - 1 !== this.cursor.index) {
+        rules.lineBetween(left, y, LEFT.right - INNER, y);
+        rules.lineBetween(right, y, RIGHT.right - INNER, y);
+      }
+      this.picture(`icon.do.${line.figure}`, left + 34, middle, TWO.figure, true);
+      const name = t(`lives.${line.id}.name`);
+      const top = y + (tall - TWO.name - wild.height) / 2;
+      this.keep(
+        this.add.text(left + TWO.text, top, name, textStyle(TWO.size, COLORS.ink, FONTS.title)),
+      );
+      wild.setY(top + TWO.name);
+      farm.setY(middle - farm.height / 2);
+      // Made before the wash of the chosen row, so brought over it.
+      for (const text of [wild, farm]) this.children.bringToTop(text);
+      if (row?.filled && this.writing.has(row.id)) this.ink(farm, row.id);
+      if (row?.fresh && this.from !== 'end') this.dot(RIGHT.right - INNER, y + 18);
+      const zone = this.add.zone(
+        (LEFT.left + RIGHT.right) / 2,
+        middle,
+        RIGHT.right - LEFT.left,
+        tall,
+      );
+      this.chooseOnClick(this.keep(zone), index);
+      y += tall;
+    });
+    const line = LIFE_LINES[this.cursor.index];
+    if (!line) return;
+    const foot = (x: number, keys: readonly string[]) => {
+      const source = keys.map((key) => t(`source.${key}`)).join('; ');
+      this.keep(
+        this.add
+          .text(x, TWO.foot, t('journal.source', { source }), {
+            ...textStyle(20, COLORS.ink),
+            wordWrap: { width: LEFT.right - LEFT.left - 2 * INNER, useAdvancedWrap: true },
+          })
+          .setAlpha(0.7),
+      );
+    };
+    foot(left, line.wild);
+    if (rows[this.cursor.index]?.filled) foot(right, line.farm);
+  }
+
+  /** A line that writes itself: cut into its lines first, so that no word jumps to the next one. */
+  private ink(text: Phaser.GameObjects.Text, id: string): void {
+    const full = text.getWrappedText().join('\n');
+    text.setWordWrapWidth(null);
+    text.setText('');
+    this.inking.push({ text, full, id });
+    this.writeOn();
   }
 
   private drawChallenges(): void {

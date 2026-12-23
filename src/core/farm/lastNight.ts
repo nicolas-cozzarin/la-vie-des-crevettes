@@ -1,16 +1,18 @@
 /**
- * The pond's last night (doc 18, level 4: night 4, and part 4, "The
- * draining"; T157). The view goes dark and comes back near the gate. The
- * tide outside brings a wild shoal past the gate's far end, and one of them
- * comes up the passage to the screen and stays there a while, facing in.
- * Then the gate opens: the water runs toward it, harder and harder, and
- * falls. Before the shrimp reaches the mouth, or when the draining has run
- * its length, it is over. Nothing here knows about the engine. Distances
- * are in BL.
+ * The pond's last night (doc 18, level 4, "The last night"; T157, T192). The
+ * view goes dark and comes back a little way from the gate, and the shrimp
+ * may go to it. Once it is there, or after a while, the tide outside brings
+ * a wild shoal past the gate's far end, and one of them comes up the passage
+ * to the screen and stays there, facing in. Then the gate opens: the water
+ * runs toward it, harder and harder, and falls. Before the shrimp reaches
+ * the mouth, or when the draining has run its length, it is over. Nothing
+ * here knows about the engine. Distances are in BL.
  */
 
 export interface WildShoalTuning {
   count: number;
+  /** Which of them comes to the screen, counted from the first to pass. */
+  chosen: number;
   /** BL a second along the channel, with the tide. */
   speed: number;
   /** BL from one to the next, from and to. */
@@ -53,7 +55,7 @@ export class WildShoal {
       this.ones.push({ x, y: tuning.out + (random() - 0.5) * 0.6, heading: 0 });
       x -= least + (most - least) * random();
     }
-    const chosen = this.ones[Math.floor(tuning.count / 2)];
+    const chosen = this.ones[Math.min(tuning.chosen, tuning.count) - 1];
     if (!chosen) throw new Error('a shoal of none');
     this.chosen = chosen;
   }
@@ -124,8 +126,12 @@ export interface DrainingTuning {
   least: number;
   /** BL from the mouth at which it ends, once `least` has passed. */
   near: number;
-  /** BL a second the water pulls toward the gate: at first, and at last, `over` seconds after it opens. */
-  pull: { from: number; to: number; over: number };
+  /**
+   * BL a second the water pulls toward the gate: at first, and at last,
+   * `over` seconds after it opens; and the share of its own speed the shrimp
+   * keeps by then, in less and less water.
+   */
+  pull: { from: number; to: number; over: number; hold: number };
   /** Fear held at least this high, reached over `over` seconds (doc 18, "Feelings in the pond life"). */
   fear: { to: number; over: number };
 }
@@ -133,16 +139,19 @@ export interface DrainingTuning {
 export interface LastNightTuning {
   /** Seconds of the cut: the view goes dark, and comes back near the gate. */
   cut: number;
-  /** Seconds after the cut before the gate opens, if the shoal has passed by then. */
+  /** BL from the gate's mouth at which the shrimp has come to it, and the seconds it may take. */
+  arrive: number;
+  wait: number;
+  /** Seconds after the shoal has come before the gate opens, if it has passed by then. */
   open: number;
   shoal: WildShoalTuning;
   drain: DrainingTuning;
 }
 
-export type LastNightStage = 'cut' | 'night' | 'draining' | 'over';
+export type LastNightStage = 'cut' | 'going' | 'night' | 'draining' | 'over';
 
 /** What happens on a step of the last night, for the scene to answer. */
-export type LastNightEvent = 'dark' | 'shoal' | 'open' | 'over';
+export type LastNightEvent = 'dark' | 'back' | 'shoal' | 'open' | 'over';
 
 export class LastNight {
   stage: LastNightStage = 'cut';
@@ -157,8 +166,8 @@ export class LastNight {
     private readonly random: () => number,
   ) {}
 
-  /** `nearMouth`: the shrimp is within `drain.near` BL of the gate's mouth. */
-  step(dt: number, nearMouth: boolean): LastNightEvent[] {
+  /** `away`: BL from the shrimp to the gate's mouth. */
+  step(dt: number, away: number): LastNightEvent[] {
     const t = this.tuning;
     const events: LastNightEvent[] = [];
     this.time += dt;
@@ -169,6 +178,12 @@ export class LastNight {
           events.push('dark');
         }
         if (this.time >= t.cut) {
+          this.enter('going');
+          events.push('back');
+        }
+        return events;
+      case 'going':
+        if (away <= t.arrive || this.time >= t.wait) {
           this.enter('night');
           this.shoal = new WildShoal(t.shoal, this.screen, this.random);
           events.push('shoal');
@@ -183,7 +198,7 @@ export class LastNight {
         return events;
       case 'draining': {
         const d = t.drain;
-        if (this.time >= d.length || (this.time >= d.least && nearMouth)) {
+        if (this.time >= d.length || (this.time >= d.least && away <= d.near)) {
           this.enter('over');
           events.push('over');
         }
@@ -197,17 +212,18 @@ export class LastNight {
   /** The debug key: on to what comes next, at once. */
   skip(): LastNightEvent[] {
     switch (this.stage) {
-      case 'cut': {
-        const events = this.step(this.tuning.cut, false);
-        return events;
-      }
+      case 'cut':
+        return this.step(this.tuning.cut, Infinity);
+      case 'going':
+        this.time = this.tuning.wait;
+        return this.step(0, Infinity);
       case 'night':
         this.shoal = null;
         this.time = this.tuning.open;
-        return this.step(0, false);
+        return this.step(0, Infinity);
       case 'draining':
         this.time = this.tuning.drain.length;
-        return this.step(0, false);
+        return this.step(0, Infinity);
       case 'over':
         return [];
     }
@@ -227,6 +243,13 @@ export class LastNight {
     const along = Math.min(1, this.time / p.over);
     // Slow to start, then harder: the water moves, then falls.
     return p.from + (p.to - p.from) * along * along;
+  }
+
+  /** The share of its own speed the shrimp has left, as the water falls. */
+  get hold(): number {
+    if (this.stage !== 'draining') return 1;
+    const p = this.tuning.drain.pull;
+    return 1 - (1 - p.hold) * Math.min(1, this.time / p.over);
   }
 
   /** The least fear now, or 0. */

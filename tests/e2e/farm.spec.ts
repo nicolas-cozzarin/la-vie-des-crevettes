@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 
-/** Release 1.1, the other life (doc 18, level 4): the way in and out (T152). */
+/** The other life (doc 18, level 4): the farm, with one aim in each place (D50). */
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -19,10 +19,39 @@ async function waitForScene(page: Page, key: string, timeout = 30_000): Promise<
 
 const part = (page: Page) => page.evaluate(() => window.__lvdc?.farm()?.part ?? null);
 
+const pond = (page: Page) => page.evaluate(() => window.__lvdc?.player()?.farm ?? null);
+
+/** The pond is asking this now. */
+async function waitForAim(page: Page, aim: string, timeout = 60_000): Promise<void> {
+  await page.waitForFunction((want) => window.__lvdc?.player()?.farm?.aim === want, aim, {
+    timeout,
+  });
+}
+
+async function waitForCard(page: Page, card: string, timeout = 60_000): Promise<void> {
+  await page.waitForFunction(
+    (want) => window.__lvdc?.player()?.farm?.cards.includes(want) === true,
+    card,
+    { timeout },
+  );
+}
+
+const when = (page: Page) =>
+  page.evaluate(
+    () => `${window.__lvdc?.player()?.farm?.day ?? 0}:${window.__lvdc?.day?.()?.phase ?? null}`,
+  );
+
+/** F7 in the pond: the next part of the day, at once. */
+async function toPhase(page: Page, want: string): Promise<void> {
+  await page.keyboard.press('F7');
+  await expect.poll(() => when(page), { timeout: 10_000 }).toBe(want);
+}
+
 test.describe('the other life', () => {
-  test('the tank, then the bag, then the pond, then white and the title', async ({ page }) => {
-    // The whole life, its four nights and the last one at the gate; CI plays at about half speed.
-    test.setTimeout(300_000);
+  test('the tank, then the bag, then the pond, each asking one thing (T152, T191)', async ({
+    page,
+  }) => {
+    test.setTimeout(240_000);
     const errors = watchErrors(page);
     await page.goto('./?explore=tank&debug');
     await waitForScene(page, 'Tank');
@@ -44,9 +73,19 @@ test.describe('the other life', () => {
     });
     await page.keyboard.up('ArrowUp');
 
-    // The journal opens over the tank and closes back to it.
+    // The tank asks its first thing, and waits: nothing drains.
+    await page.waitForFunction(() => window.__lvdc?.farm()?.aim === 'eat', null, {
+      timeout: 40_000,
+    });
+    expect(await page.evaluate(() => window.__lvdc?.farm()?.drawdown)).toBe(0);
+
+    // The journal opens over the tank at "Two lives", its farm side all questions, and closes back.
     await page.keyboard.press('KeyJ');
     await waitForScene(page, 'Journal');
+    await page.waitForFunction(() => window.__lvdc?.journal?.()?.page === 'lives');
+    const lives = await page.evaluate(() => window.__lvdc?.journal?.());
+    expect(lives?.entries).toHaveLength(8);
+    expect(lives?.inked).toEqual([]);
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !window.__lvdc?.scenes().includes('Journal'));
     expect(await part(page)).toBe('tank');
@@ -61,6 +100,7 @@ test.describe('the other life', () => {
     expect(carried?.phase).toBe('carried');
     expect(carried?.slow).toBe(0.5);
     expect(carried?.others).toBeGreaterThan(5);
+    expect(carried?.length).toBe(36);
 
     // The wall is near: it stops the postlarva.
     await page.keyboard.down('ArrowRight');
@@ -68,8 +108,6 @@ test.describe('the other life', () => {
       timeout: 30_000,
     });
     await page.keyboard.up('ArrowRight');
-    const bag = await page.evaluate(() => window.__lvdc?.farm());
-    expect(bag?.length).toBe(45);
 
     // The pause menu is laid over the bag, and goes.
     await page.keyboard.press('Escape');
@@ -77,89 +115,89 @@ test.describe('the other life', () => {
     await page.keyboard.press('Escape');
     await page.waitForFunction(() => !window.__lvdc?.scenes().includes('Pause'));
 
-    // Set floating on the pond, it warms, its water greens, and the card of the tank and the pond comes, said.
+    // Set floating on the pond, it warms: the aim is done, and the card of the tank and the pond comes, said.
     await page.waitForFunction(() => window.__lvdc?.farm()?.phase === 'floating', null, {
       timeout: 120_000,
     });
     await page.waitForFunction(() => window.__lvdc?.farm()?.narration === 'fact.tankToPond', null, {
-      timeout: 30_000,
+      timeout: 60_000,
     });
-    expect(await page.evaluate(() => window.__lvdc?.farm()?.cards)).toContain('tankToPond');
+    const warm = await page.evaluate(() => window.__lvdc?.farm());
+    expect(warm?.cards).toContain('tankToPond');
+    expect(warm?.aimsDone).toContain('warm');
 
     // F7 ends the bag: the pond, a place with no story.
     await page.keyboard.press('F7');
     await page.waitForFunction(() => window.__lvdc?.player()?.area === 'pond', null, {
       timeout: 30_000,
     });
-    const pond = await page.evaluate(() => window.__lvdc?.player());
-    expect(pond?.steps).toEqual([]);
-    expect(pond?.narration).toBeNull();
+    expect((await page.evaluate(() => window.__lvdc?.player()))?.steps).toEqual([]);
     // The bag's card goes on with the life into the pond.
-    expect(pond?.farm?.cards).toContain('tankToPond');
+    expect((await pond(page))?.cards).toContain('tankToPond');
+    expect(errors).toEqual([]);
+  });
 
-    // Four days and nights (T156). F7 moves the pond's day on a phase at a time.
-    const when = () =>
-      page.evaluate(() => {
-        const phase = window.__lvdc?.day?.()?.phase ?? null;
-        return `${window.__lvdc?.player()?.farm?.day ?? 0}:${phase}`;
-      });
-    const next = async () => {
-      const before = await when();
-      await page.keyboard.press('F7');
-      await page.waitForFunction(
-        (was) =>
-          `${window.__lvdc?.player()?.farm?.day ?? 0}:${window.__lvdc?.day?.()?.phase ?? null}` !==
-          was,
-        before,
-        { timeout: 10_000 },
-      );
-      return when();
-    };
-    expect(await when()).toBe('1:day');
-    // The first dusk: how many to a square metre, said.
-    expect(await next()).toBe('1:dusk');
-    expect((await page.evaluate(() => window.__lvdc?.player()?.farm?.cards)) ?? []).toContain(
-      'howDense',
-    );
-    await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'fact.howDense', null, {
-      timeout: 15_000,
+  test('the pond in three nights, each asking one thing, then the gate, white and the carnet (T192, T194)', async ({
+    page,
+  }) => {
+    // The day waits for the narrator, and CI plays at about half speed.
+    test.setTimeout(300_000);
+    const errors = watchErrors(page);
+    await page.goto('./?explore=pond&debug');
+    await page.waitForFunction(() => window.__lvdc?.player()?.area === 'pond', null, {
+      timeout: 30_000,
     });
-    for (const want of ['1:night', '1:dawn', '2:day', '2:dusk', '2:night']) {
-      expect(await next()).toBe(want);
-    }
-    // The second dawn, after the water thinned all over the pond: why.
-    expect(await next()).toBe('2:dawn');
-    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.thin === true, null, {
-      timeout: 10_000,
-    });
-    expect((await page.evaluate(() => window.__lvdc?.player()?.farm))?.cards).toContain(
-      'nightWater',
-    );
-    await page.waitForFunction(
-      () => window.__lvdc?.feelings()?.conditions.includes('breathless') === true,
-      null,
-      { timeout: 10_000 },
-    );
-    expect(await next()).toBe('3:day');
-    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.thin === false, null, {
-      timeout: 10_000,
-    });
-    // As the third night falls, the shell is too small.
-    expect(await next()).toBe('3:dusk');
-    expect(await page.evaluate(() => window.__lvdc?.player()?.molt)).not.toBe('none');
-    for (const want of ['3:night', '3:dawn', '4:day', '4:dusk']) {
-      expect(await next()).toBe(want);
-    }
+    expect(await when(page)).toBe('1:day');
 
-    // The last night (T157): dark, then later that night, near the gate.
-    expect(await next()).toBe('4:night');
-    const farm = () => page.evaluate(() => window.__lvdc?.player()?.farm ?? null);
-    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'night', null, {
+    // The first day: hide. Nothing to dig, and why. Then the first night: meet another.
+    await waitForAim(page, 'hide');
+    await page.keyboard.down('Shift');
+    await waitForCard(page, 'noSand');
+    await page.keyboard.up('Shift');
+    expect((await pond(page))?.aimsDone).toEqual(['hide']);
+    await toPhase(page, '1:dusk');
+    await toPhase(page, '1:night');
+    await waitForAim(page, 'greet');
+    await page.waitForFunction(() => window.__lvdc?.player()?.prompt === 'prompt.greet', null, {
       timeout: 20_000,
     });
-    expect((await farm())?.gate?.away).toBeLessThan(3);
-    expect((await farm())?.gate?.open).toBe(false);
-    // The tide brings a wild shoal past the far end, and one comes to the screen.
+    await page.keyboard.press('KeyF', { delay: 300 });
+    await waitForCard(page, 'shortAntennae');
+
+    // The second day: no room to rest, the shrimp only lying still.
+    await toPhase(page, '1:dawn');
+    await toPhase(page, '2:day');
+    await waitForAim(page, 'rest');
+    await waitForCard(page, 'howDense');
+
+    // The second night: thin water, and a wheel that churns some.
+    await toPhase(page, '2:dusk');
+    await toPhase(page, '2:night');
+    await waitForAim(page, 'breathe');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.thin === true, null, {
+      timeout: 30_000,
+    });
+    expect((await pond(page))?.air).not.toBeNull();
+    await toPhase(page, '2:dawn');
+    await toPhase(page, '3:day');
+
+    // The third day: the shell is too small, and comes off among the others.
+    await waitForAim(page, 'molt');
+    await waitForCard(page, 'softAmong');
+    await toPhase(page, '3:dusk');
+
+    // The last night (T157): dark, then later that night, a little way from the gate.
+    await toPhase(page, '3:night');
+    await page.waitForFunction(() => window.__lvdc?.player()?.farm?.last === 'going', null, {
+      timeout: 20_000,
+    });
+    expect((await pond(page))?.aim).toBe('gate');
+    const away = (await pond(page))?.gate?.away ?? 0;
+    expect(away).toBeGreaterThan(2);
+    expect(away).toBeLessThan(8);
+    expect((await pond(page))?.gate?.open).toBe(false);
+    // F7: at the gate or not, the tide brings a wild shoal past its far end, and one comes to the screen.
+    await page.keyboard.press('F7');
     await page.waitForFunction(() => window.__lvdc?.player()?.farm?.gate?.atScreen === true, null, {
       timeout: 60_000,
     });
@@ -172,25 +210,28 @@ test.describe('the other life', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.farm?.gate?.wild === 0, null, {
       timeout: 5_000,
     });
-    const draining = await farm();
+    const draining = await pond(page);
     expect(draining?.gate?.open).toBe(true);
     expect(draining?.cards).toContain('lastMinutes');
-    await page.waitForFunction(
-      () => window.__lvdc?.player()?.narration === 'fact.lastMinutes',
-      null,
-      { timeout: 15_000 },
-    );
     await page.waitForFunction(() => (window.__lvdc?.feelings()?.values.fear ?? 0) >= 0.5, null, {
       timeout: 30_000,
     });
 
-    // Then white, a silence, and the title.
+    // Then white, a silence, and the carnet at "Two lives": what was tried is filled, the rest asked.
     await page.keyboard.press('F7');
     await page.waitForFunction(() => !window.__lvdc?.scenes().includes('Hud'), null, {
       timeout: 30_000,
     });
-    expect(await page.evaluate(() => window.__lvdc?.scenes())).not.toContain('Title');
-    await waitForScene(page, 'Title', 30_000);
+    expect(await page.evaluate(() => window.__lvdc?.scenes())).not.toContain('Journal');
+    await waitForScene(page, 'Journal');
+    const carnet = await page.evaluate(() => window.__lvdc?.journal?.());
+    expect(carnet?.page).toBe('lives');
+    expect(carnet?.index).toBe(7);
+    expect(carnet?.inked).toEqual(['hide', 'dig', 'room', 'meet', 'shell', 'end']);
+
+    // It closes on the title. An explored life is never kept.
+    await page.keyboard.press('Escape');
+    await waitForScene(page, 'Title');
     expect(await page.evaluate(() => localStorage.getItem('lvdc.save.v1'))).toBeNull();
     expect(errors).toEqual([]);
   });
@@ -204,23 +245,24 @@ test.describe('the other life', () => {
     await page.waitForFunction(() => window.__lvdc?.player()?.area === 'pond', null, {
       timeout: 30_000,
     });
-    const farm = () => page.evaluate(() => window.__lvdc?.player()?.farm ?? null);
 
-    // Strangers about every 1.2 BL: dozens made round the view, the nearest drawn whole.
+    // Dozens made round the view, twice as close as they were (T193), the nearest drawn part by
+    // part, the rest from pictures of the same body, some of them swimming over the others.
     await page.waitForFunction(() => window.__lvdc?.player()?.farm?.crowded === true, null, {
       timeout: 20_000,
     });
-    const first = await farm();
-    expect(first?.others).toBeGreaterThan(30);
-    expect(first?.close).toBeGreaterThan(8);
-    expect(first?.rigs).toBeGreaterThan(3);
-    expect(first?.shapes).toBeGreaterThan(5);
+    const first = await pond(page);
+    expect(first?.others).toBeGreaterThan(80);
+    expect(first?.close).toBeGreaterThan(14);
+    expect(first?.rigs).toBeGreaterThan(6);
+    expect(first?.pictures).toBeGreaterThan(40);
+    expect(first?.above).toBeGreaterThan(2);
     expect(await page.evaluate(() => window.__lvdc?.feelings()?.conditions)).toContain('crowded');
     expect(first?.cards).toEqual([]);
 
     // Far off across the pond, it is no emptier.
     await page.goto('./?explore=pond&debug&at=9000,9000');
-    await page.waitForFunction(() => (window.__lvdc?.player()?.farm?.others ?? 0) > 30, null, {
+    await page.waitForFunction(() => (window.__lvdc?.player()?.farm?.others ?? 0) > 80, null, {
       timeout: 30_000,
     });
 
@@ -235,7 +277,7 @@ test.describe('the other life', () => {
       null,
       { timeout: 15_000 },
     );
-    expect((await farm())?.scraping).toBe(false);
+    expect((await pond(page))?.scraping).toBe(false);
     expect(await page.evaluate(() => window.__lvdc?.player()?.activity)).toBe('free');
     await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'fact.noSand', null, {
       timeout: 15_000,

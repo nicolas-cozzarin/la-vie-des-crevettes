@@ -70,6 +70,7 @@
   "play.hint.pause": "{key} for the menu",
   "prompt.graze": "Hold {key} to graze",
   "prompt.taste": "{key} to taste",
+  "prompt.hide": "Hold {key} to tuck in",
   "prompt.greet": "{key} to greet",
   "prompt.call": "Hold {key} to call",
 

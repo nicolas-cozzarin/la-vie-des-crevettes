@@ -70,6 +70,7 @@
   "play.hint.pause": "{key} pour le menu",
   "prompt.graze": "Maintiens {key} pour brouter",
   "prompt.taste": "{key} pour goûter",
+  "prompt.hide": "Maintiens {key} pour te cacher",
   "prompt.greet": "{key} pour saluer",
   "prompt.call": "Maintiens {key} pour appeler",
 

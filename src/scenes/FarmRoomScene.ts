@@ -83,8 +83,6 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   /** Says the aims, what comes of them and the facts (D48, D50). */
   private narrator!: Narrator;
   protected guide!: FarmGuide;
-  /** Seconds the narrator has kept the next aim waiting. */
-  private waited = 0;
   private presenter!: MoodPresenter;
   /** The room's bed, made by code, and no music (doc 18, level 4, "Sound"; T158). */
   private audio!: AudioDirector;
@@ -146,17 +144,6 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
   /** Seconds the part's clock may not pass yet: it waits for the player there. */
   protected waitAt(): number {
     return Infinity;
-  }
-
-  /**
-   * Whether the next aim may be asked: the narrator has said what came
-   * before, or has kept it waiting long enough.
-   */
-  protected ready(dt: number): boolean {
-    this.waited = this.narrator.busy ? this.waited + dt : Infinity;
-    if (this.waited < FARM.aims.breath) return false;
-    this.waited = 0;
-    return true;
   }
 
   /** What the other life finds is added to the save as it comes, unless exploring (T158). */
@@ -227,7 +214,6 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       this.life,
       () => this.keepFound(),
     );
-    this.waited = 0;
     this.audio = new AudioDirector(this, {
       area: this.part,
       bus: this.bus,

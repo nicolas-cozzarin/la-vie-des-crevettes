@@ -18,6 +18,7 @@ export const JOURNAL_PAGES = [
   'feel',
   'wild',
   'humans',
+  'lives',
   'challenges',
   'achievements',
 ] as const;
@@ -37,10 +38,11 @@ export function isCardPage(page: JournalPage): page is 'feel' | 'wild' | 'humans
 /**
  * The pages the journal has now. "A wild life" and "Among humans" do not
  * exist until their first card unlocks (doc 12, "Journal cards and what
- * unlocks them"; T126).
+ * unlocks them"; T126), nor "Two lives" until the farm is found (T194).
  */
 export function journalPages(counts: Readonly<Record<JournalPage, number>>): JournalPage[] {
-  return JOURNAL_PAGES.filter((page) => !opensWithFirstCard(page) || counts[page] > 0);
+  const later = (page: JournalPage) => opensWithFirstCard(page) || page === 'lives';
+  return JOURNAL_PAGES.filter((page) => !later(page) || counts[page] > 0);
 }
 
 /** "A wild life" and "Among humans" open with their first card. */
@@ -72,6 +74,37 @@ export function cardEntries(
     found: [...found],
     questions: closed ? [] : ofPage.filter((id) => !found.includes(id)),
   };
+}
+
+/** A line of "Two lives": what stands on the farm's side of it. */
+export interface LifeRow {
+  id: string;
+  /** Its card has come, so the farm's side is written. Until then a question stands there. */
+  filled: boolean;
+  /** Its card came since the journal was last opened. */
+  fresh: boolean;
+}
+
+/** The double page "Two lives" (doc 12; T194), from the cards found. The wild side is always written. */
+export function lifeRows(
+  lines: readonly { id: string; card: string }[],
+  cards: ReadonlySet<string>,
+  seen: ReadonlySet<string>,
+): LifeRow[] {
+  return lines.map(({ id, card }) => ({
+    id,
+    filled: cards.has(card),
+    fresh: cards.has(card) && !seen.has(`c:${card}`),
+  }));
+}
+
+/** The line to open "Two lives" at: that of the last card found, or the first. */
+export function lastLived(lines: readonly { card: string }[], cards: ReadonlySet<string>): number {
+  const last = [...cards].reverse().find((card) => lines.some((line) => line.card === card));
+  return Math.max(
+    0,
+    lines.findIndex((line) => line.card === last),
+  );
 }
 
 /**

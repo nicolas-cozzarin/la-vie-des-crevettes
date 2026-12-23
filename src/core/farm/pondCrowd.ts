@@ -353,6 +353,15 @@ export class PondCrowd {
     return count;
   }
 
+  /**
+   * All of those within `r` pixels, for Greet. Not the nearest few: with so
+   * many crossing, the one being greeted would drop out of them, and the
+   * greeting would end before the antennae have touched (T195).
+   */
+  within(x: number, y: number, r: number): Stranger[] {
+    return this.members.filter((one) => Math.hypot(one.x - x, one.y - y) <= r);
+  }
+
   /** The nearest few, nearest first, within `r` pixels. */
   nearest(x: number, y: number, r: number, count: number): Stranger[] {
     return this.members

@@ -1734,6 +1734,8 @@ export const FARM = {
     seen: 3.9,
     /** BL. Others within this are company, strangers all. */
     company: 4,
+    /** BL. A greeting goes on while the other is within this: a little more than `GREET.reach`, where it starts. */
+    greet: 2.2,
     /** The film on the liner, darkened by the green water over it. */
     filmTint: 0x7d8a60,
     /**

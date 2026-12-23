@@ -1137,6 +1137,8 @@ export const TOUCH = {
   stick: { size: 124, radius: 48, dead: 9, restX: 92, restBottom: 88 },
   /** In the carnet: one entry for each `entry` slid, one page for a slide of `page`. */
   swipe: { entry: 26, page: 56 },
+  /** Between a corner button and a line that moves in beside it, in the picture's pixels (T168). */
+  beside: 16,
 };
 
 /**

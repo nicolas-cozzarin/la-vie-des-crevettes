@@ -273,6 +273,8 @@ Almost nothing. Design positions:
 | Caption | "Captions for sounds" is on | Atkinson 26 px in square brackets, at 85% | As long as the sound, at least 2 s |
 | Mood word | "Name feelings on screen" is on | Atkinson 28 px | 3 s at each change of mood |
 
+On a touch screen, the mood word, the farm's aim and the small line move in beside the button of their corner where it would cover them (doc 03; T168).
+
 Nothing else: no map, no meters, no counters, no markers over anything's head.
 
 ## Journal cards and what unlocks them

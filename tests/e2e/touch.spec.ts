@@ -205,6 +205,54 @@ test.describe('with a finger', () => {
   });
 });
 
+test.describe('with a finger, on a screen shaped like the picture', () => {
+  test.use({
+    viewport: { width: 667, height: 375 },
+    deviceScaleFactor: 1,
+    hasTouch: true,
+    isMobile: true,
+    locale: 'fr-FR',
+  });
+
+  test('the lines in the top corners stand beside the buttons there, not under them (T168)', async ({
+    page,
+  }) => {
+    const errors = watchErrors(page);
+    await page.addInitScript(() => {
+      const kept = JSON.parse(localStorage.getItem('lvdc.settings.v1') ?? '{"v":1}');
+      localStorage.setItem('lvdc.settings.v1', JSON.stringify({ ...kept, nameFeelings: true }));
+    });
+    const edges = async (which: 'line' | 'word' | 'aim') => {
+      const tag = await page.waitForFunction((one) => window.__lvdc?.hud()?.[one] ?? null, which, {
+        timeout: 30_000,
+      });
+      const box = await tag.jsonValue();
+      if (!box) throw new Error(`No ${which}`);
+      const [left] = await place(page, box.left, box.top);
+      const [right] = await place(page, box.right, box.top);
+      return { left, right };
+    };
+    const button = async (name: string) => {
+      const box = await page.locator(`[data-touch="${name}"]`).boundingBox();
+      if (!box) throw new Error(`"${name}" is not on the screen`);
+      return { left: box.x, right: box.x + box.width };
+    };
+    // In the lagoon a card comes on arriving, with its small line.
+    await page.goto('./?explore=lagoon');
+    await waitForScene(page, 'Play');
+    expect((await edges('line')).right).toBeLessThan((await button('journal')).left);
+    // Beside a snail not met yet the shrimp grows curious, and the mood is named.
+    await page.goto('./?explore=mangrove&at=1150,1860');
+    await waitForScene(page, 'Play');
+    expect((await edges('word')).left).toBeGreaterThan((await button('pause')).right);
+    // On the farm, what the pond asks stands there too (D50).
+    await page.goto('./?explore=pond');
+    await waitForScene(page, 'Play');
+    expect((await edges('aim')).left).toBeGreaterThan((await button('pause')).right);
+    expect(errors).toEqual([]);
+  });
+});
+
 test('with a keyboard and a mouse, nothing lies over the picture', async ({ page }) => {
   await page.goto('./?explore=mangrove');
   await waitForScene(page, 'Play');

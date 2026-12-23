@@ -75,6 +75,7 @@ The whole game can be played with fingers (D49, T162). The controls come over th
 
 - The buttons carry the painted figures of "What shrimp do", and no words. A prompt shows the button's picture where it would name a key, and the button lights up.
 - They are measured in CSS pixels, not in the picture's own, so that they are as wide as a thumb on every screen. They may stand on the dark bands beside the picture.
+- On a screen shaped like the picture there is no band, and the corner buttons reach into it. The small line at the top right, and the mood's name and the farm's aim at the top left, then move in beside them (T168, T190).
 - The Drift, the tank and the bag have only the stick, pause and the carnet: nothing else is asked for there.
 - Menus: a tap on a line chooses it. In the settings, the left arrow of a value lowers it. In the carnet, a slide up or down goes through the entries and a slide sideways turns the page.
 - On a device with nothing but its screen, Hide starts as a toggle, since both thumbs are busy, and pushing the stick comes out of it. The list of keys is not offered.

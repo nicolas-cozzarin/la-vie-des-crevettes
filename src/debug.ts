@@ -187,6 +187,7 @@ export const debugState: {
   progress: (() => ProgressSnapshot) | null;
   audio: (() => AudioSnapshot) | null;
   day: (() => DaySnapshot | null) | null;
+  hud: (() => HudSnapshot) | null;
 } = {
   player: null,
   feelings: null,
@@ -200,7 +201,25 @@ export const debugState: {
   progress: null,
   audio: null,
   day: null,
+  hud: null,
 };
+
+/** A paper tag over the picture, by its edges, in the picture's pixels. */
+export interface TagSnapshot {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+
+/** What the browser test can ask about the lines in the top corners (T168). */
+export interface HudSnapshot {
+  /** The small line at the right, and the mood's name at the left, or null while they do not show. */
+  line: TagSnapshot | null;
+  word: TagSnapshot | null;
+  /** The farm's aim, at the left (D50). */
+  aim: TagSnapshot | null;
+}
 
 /** What the browser test can ask about the open journal. */
 export interface JournalSnapshot {

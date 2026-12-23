@@ -108,6 +108,35 @@ export function layered(
   return sum / total;
 }
 
+/**
+ * Cells like dried mud: how far a point is from the nearest crack, 0 on it, and
+ * which cell it lies in, 0 to 1.
+ */
+export function cells(x: number, y: number, seed: number, periodX = 0): [number, number] {
+  const cx = Math.floor(x);
+  const cy = Math.floor(y);
+  let first = 9;
+  let second = 9;
+  let which = 0;
+  for (let j = -1; j <= 1; j++) {
+    for (let i = -1; i <= 1; i++) {
+      const kx = wrapTo(cx + i, periodX);
+      const far = Math.hypot(
+        cx + i + 0.15 + hash(kx, cy + j, seed) * 0.7 - x,
+        cy + j + 0.15 + hash(kx, cy + j, seed + 1) * 0.7 - y,
+      );
+      if (far < first) {
+        second = first;
+        first = far;
+        which = hash(kx, cy + j, seed + 2);
+      } else if (far < second) {
+        second = far;
+      }
+    }
+  }
+  return [second - first, which];
+}
+
 export const clamp = (value: number, low = 0, high = 1): number =>
   value < low ? low : value > high ? high : value;
 

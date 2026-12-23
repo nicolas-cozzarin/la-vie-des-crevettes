@@ -518,7 +518,7 @@ How the numbers in an area file become pictures on the screen. The reference is 
 
 ## Painted files (D54)
 
-The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp and the lagoon are done. The other places, and the other animals, are still drawn by code.
+The first version's pictures are drawn by code when the game asks for them, so each has to be quick: a few gradients, blobs and lines. A picture painted ahead of time and kept as a file has no such limit. The game is being painted this way one place at a time. The mangrove, the shrimp, the lagoon and the channel are done. The other places, and the other animals, are still drawn by code.
 
 | Step | Where | What |
 |------|-------|------|
@@ -534,11 +534,13 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `mangroveEdges.ts` | The wall of roots, the bank, the clumps at the creek's mouth, the hollow |
 | `mangroveThings.ts` | The green leaves on the surface, the fallen ones, the golden film, the seedlings, the sunken branch |
 | `lagoon.ts` | The lagoon's sand, the seagrass and the fuzz on it, the beach, the small things on the bed |
-| `rocks.ts` | Boulders, the flat rock with a gap under it, the lagoon's rocky edge, pebbles |
+| `rocks.ts` | Boulders, the flat rock with a gap under it, the lagoon's rocky edge, pebbles. `addStone` lays one stone, of any kind of rock (`RockSkin`) |
+| `channel.ts` | The channel's bed, its walls, boulders and crevices of slate, the sea fan, drifting seaweed, and the moon's light (`MOON`) |
+| `pondBank.ts` | The farm pond's bank and gate as the channel sees them |
 | `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
-`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 26 for the mangrove, 1.4 MB, and 23 for the lagoon, 0.9 MB, seven of them the mangrove's too. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 26 for the mangrove, 1.4 MB, 23 for the lagoon, 0.9 MB, seven of them the mangrove's too, and 11 for the channel, 0.7 MB, two of them the lagoon's too. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
 
 The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 
@@ -546,6 +548,8 @@ The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded
 - To paint another place: paint all it shows, look at it in the game, show the author, and add its names to `PAINTED_IN`.
 - Paint a large picture larger than it is kept (`shrunk`), and keep it close to the size the game shows it at: 1.13 pixels for each pixel of the place.
 - Short dabs on rock, along each face of it. Long strokes that go round a rock read as fur.
+- A wall of rock is laid stone by stone, long flat slabs in rows that step down. Ledges worked out as lines, with joints between them, read as brick.
+- Where an edge strip ends inside a place, a rock hides the end and the strip thins out behind it (`fades` in `WallDef`).
 - The seagrass is painted on the lines of the drawn clumps (`bladesOf` in `painters/lagoon.ts`), so that the fuzz, which is a food and a picture of its own, lies on its blades.
 - Little shade of its own on a thing the journal has an entry for. The pale rim of what the shrimp notices shows through a wide soft shade, and reads as fog.
 - A painted picture keeps the name, the direction, the shape and the solid part of the one it stands for (`fit.ts`). Its size may differ, except `snail.shell`, on which the hermit crab's joint is measured.

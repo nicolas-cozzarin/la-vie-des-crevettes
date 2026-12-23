@@ -61,6 +61,19 @@ export const PAINTED_IN: Partial<Record<AreaId, readonly string[]>> = {
     'mangrove.wall',
     'thing.sandVolcano',
   ],
+  channel: [
+    'channel.bed',
+    'channel.wall',
+    'channel.boulder.a',
+    'channel.boulder.b',
+    'channel.crevice',
+    'channel.seaFan',
+    'food.algaeFilm',
+    'food.seaweed',
+    'lagoon.bed',
+    'pond.wall',
+    'pond.outlet',
+  ],
 };
 
 /** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */

@@ -79,6 +79,8 @@ export interface WallDef {
   to: number;
   /** How far the solid part reaches into the area. */
   depth: number;
+  /** Over how many pixels each end thins out, where a rock hides it. Cut straight when not given. */
+  fades?: number;
 }
 
 /** `sheet` is a sheet of fabric hung in the farm's pond (D51). */

@@ -1,8 +1,10 @@
 import type { Painter } from '../../art/paint';
+import { CHANNEL } from './channel';
 import { LAGOON } from './lagoon';
 import { MANGROVE_LANDING } from './mangrove';
 import { MANGROVE_EDGES } from './mangroveEdges';
 import { MANGROVE_THINGS } from './mangroveThings';
+import { POND_BANK } from './pondBank';
 import { ROCKS } from './rocks';
 import { SHRIMP_PARTS } from './shrimp';
 
@@ -14,4 +16,6 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...SHRIMP_PARTS,
   ...ROCKS,
   ...LAGOON,
+  ...CHANNEL,
+  ...POND_BANK,
 };

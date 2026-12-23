@@ -581,20 +581,29 @@ function addWall(scene: Phaser.Scene, area: AreaDef, wall: WallDef): void {
   const flipped = wall.side === 'bottom' || wall.side === 'left';
   const start = flipped ? length - wall.to : wall.from;
   const end = flipped ? length - wall.from : wall.to;
-  const at = {
-    top: { x: start, y: 0, rotation: 0 },
-    bottom: { x: w - start, y: h, rotation: Math.PI },
-    left: { x: 0, y: h - start, rotation: -Math.PI / 2 },
-    right: { x: w, y: start, rotation: Math.PI / 2 },
-  }[wall.side];
-  scene.add
-    .tileSprite(at.x, at.y, end - start, thick, key)
-    .setOrigin(0)
-    .setRotation(at.rotation)
-    .setTileScale(scale)
-    // The pattern starts at the edge's own start, not at the strip's.
-    .setTilePosition(start / scale, 0)
-    .setDepth(DEPTH.groundObjects);
+  const piece = (from: number, to: number, first = 1, last = 1): void => {
+    const at = {
+      top: { x: from, y: 0, rotation: 0 },
+      bottom: { x: w - from, y: h, rotation: Math.PI },
+      left: { x: 0, y: h - from, rotation: -Math.PI / 2 },
+      right: { x: w, y: from, rotation: Math.PI / 2 },
+    }[wall.side];
+    scene.add
+      .tileSprite(at.x, at.y, to - from, thick, key)
+      .setOrigin(0)
+      .setRotation(at.rotation)
+      .setTileScale(scale)
+      // The pattern starts at the edge's own start, not at the strip's.
+      .setTilePosition(from / scale, 0)
+      .setAlpha(first, last, first, last)
+      .setDepth(DEPTH.groundObjects);
+  };
+  const fade = wall.fades ?? 0;
+  piece(start + fade, end - fade);
+  if (fade > 0) {
+    piece(start, start + fade, 0, 1);
+    piece(end - fade, end, 1, 0);
+  }
 }
 
 /** A stone slab: a rectangle obstacle, as the sand flat has. */

@@ -44,9 +44,28 @@ const TURF_BROWN: Rgb = [92, 78, 46];
 /** The share of the picture's half-width a rock fills, as `ROCK_FILL` in `painters/world.ts`. */
 const FILL = 0.84 * 0.97;
 
+/** What grows and settles on a rock, and what it is made of. */
+export interface RockSkin {
+  pale: Rgb;
+  dark: Rgb;
+  dust: Rgb;
+  turf: Rgb;
+  turfBrown: Rgb;
+  /** Thin steps across the rock, where it splits in sheets: which way they run, how wide, how high. */
+  sheets?: { turn: number; wide: number; high: number };
+}
+
+const WORN: RockSkin = {
+  pale: PALE,
+  dark: DARK,
+  dust: DUST,
+  turf: TURF,
+  turfBrown: TURF_BROWN,
+};
+
 const ROCK_LIGHT: Lighting = { ...LIGHT, steep: 0.95, reach: 90, relief: 0.95, hollow: 0.8 };
 
-const ROCK_PASSES: readonly Pass[] = [
+export const ROCK_PASSES: readonly Pass[] = [
   // Short dabs: long strokes round a rock read as fur.
   { size: 17, length: 1.7, gap: 0.5, alpha: 0.42, stray: 0.07 },
   { size: 8, length: 1.6, gap: 0.6, alpha: 0.4, stray: 0.07 },
@@ -54,7 +73,7 @@ const ROCK_PASSES: readonly Pass[] = [
   { size: 1.7, length: 1.2, gap: 1.1, alpha: 0.5, stray: 0.07, where: 20 },
 ];
 
-interface Stone {
+export interface Stone {
   x: number;
   y: number;
   r: number;
@@ -67,10 +86,12 @@ interface Stone {
   lift: number;
   tone: Rgb;
   seed: number;
+  /** Worn, pale and sandy when not given. */
+  skin?: RockSkin;
 }
 
 /** What rock is like at one spot: its colour, and how far the grain stands out. */
-function rockSkin(
+export function rockSkin(
   x: number,
   y: number,
   scale: number,
@@ -79,6 +100,7 @@ function rockSkin(
   /** 0 on the flat top, 1 at the foot. */
   low: number,
   out: { r: number; g: number; b: number },
+  skin: RockSkin = WORN,
 ): number {
   const broad = layered(x / (62 * scale), y / (62 * scale), seed + 1, 3);
   const rough = layered(x / (17 * scale), y / (17 * scale), seed + 2, 3);
@@ -93,19 +115,30 @@ function rockSkin(
   out.r = tone[0] / 255;
   out.g = tone[1] / 255;
   out.b = tone[2] / 255;
-  blend(out, PALE, ease(-0.05, 0.6, broad * 0.8 + rough * 0.25) * 0.42);
-  blend(out, DARK, ease(0.05, 0.6, -broad * 0.7 - rough * 0.4) * 0.4);
+  blend(out, skin.pale, ease(-0.05, 0.6, broad * 0.8 + rough * 0.25) * 0.42);
+  blend(out, skin.dark, ease(0.05, 0.6, -broad * 0.7 - rough * 0.4) * 0.4);
   // Dust lies on what faces up. Turf grows lower down, in patches.
-  blend(out, DUST, (1 - ease(0.25, 0.75, low)) * ease(-0.2, 0.4, broad) * 0.42);
+  blend(out, skin.dust, (1 - ease(0.25, 0.75, low)) * ease(-0.2, 0.4, broad) * 0.42);
   const patchy = layered(x / (40 * scale), y / (40 * scale), seed + 6, 3);
   const grown = ease(-0.05, 0.4, patchy + low * 0.5 - 0.22);
-  blend(out, patchy > 0.25 ? TURF_BROWN : TURF, grown * 0.52);
-  blend(out, DARK, pits * 0.26 + crack * 0.7);
-  return rough * 2.1 * scale + broad * 6 * scale - pits * 1.1 * scale - crack * 4.5 * scale;
+  blend(out, patchy > 0.25 ? skin.turfBrown : skin.turf, grown * 0.52);
+  blend(out, skin.dark, pits * 0.26 + crack * 0.7);
+  let rise = rough * 2.1 * scale + broad * 6 * scale - pits * 1.1 * scale - crack * 4.5 * scale;
+  if (skin.sheets) {
+    const { turn, wide, high } = skin.sheets;
+    const across = (x * Math.sin(turn) - y * Math.cos(turn)) / wide + broad * 1.5 + rough * 0.2;
+    const part = across - Math.floor(across);
+    // Each sheet rises slowly, then breaks off. Some breaks are deep, others hardly show.
+    const deep = clamp(0.55 + noise(Math.floor(across) * 3.7, x / 160 + y / 160, seed + 9) * 1.2);
+    rise += (part - 0.5) * high * deep;
+    blend(out, skin.dark, ease(0.86, 0.99, part) * 0.5 * deep);
+    blend(out, skin.pale, ease(0.6, 0.86, part) * (1 - ease(0.86, 0.93, part)) * 0.2 * deep);
+  }
+  return rise;
 }
 
 /** Lay a worn boulder in a relief: a flat top, a few faces, a rounded foot. */
-function addStone(relief: Relief, stone: Stone, shift = 0): void {
+export function addStone(relief: Relief, stone: Stone, shift = 0): void {
   const { w, h } = relief;
   const { r, seed, turn, squash } = stone;
   const cx = stone.x + shift;
@@ -155,9 +188,9 @@ function addStone(relief: Relief, stone: Stone, shift = 0): void {
       }
       const i = y * w + x;
       const own = x - shift;
-      const rise = rockSkin(own, y, scale, seed, stone.tone, 1 - dome, out);
+      const rise = rockSkin(own, y, scale, seed, stone.tone, 1 - dome, out, stone.skin);
       // The foot is in shade, and damp.
-      blend(out, DARK, (1 - ease(0, 0.24, dome)) * 0.62);
+      blend(out, (stone.skin ?? WORN).dark, (1 - ease(0, 0.24, dome)) * 0.62);
       const z = stone.lift + Math.max(0.5, stone.high * dome + rise * ease(0, 0.3, dome));
       if (z <= (relief.z[i] as number)) continue;
       relief.z[i] = z;

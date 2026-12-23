@@ -224,6 +224,20 @@ export function layDown(
   ctx.drawImage(canvas, 0, 0);
 }
 
+export interface AlgaeTones {
+  dark: Rgb;
+  mid: Rgb;
+  light: Rgb;
+  brown: Rgb;
+}
+
+const ALGAE_TONES: AlgaeTones = {
+  dark: ALGAE_DARK,
+  mid: ALGAE,
+  light: ALGAE_LIGHT,
+  brown: ALGAE_BROWN,
+};
+
 /** A film of algae: short soft threads laid in tufts, thick here and missing there. */
 export function algae(
   ctx: CanvasRenderingContext2D,
@@ -235,6 +249,7 @@ export function algae(
   seed: number,
   scale: number,
   strength: number,
+  tones: AlgaeTones = ALGAE_TONES,
 ): void {
   const { w, h } = typeof size === 'number' ? { w: size, h: size } : size;
   const step = 3.1 * scale;
@@ -252,7 +267,7 @@ export function algae(
   // The film itself: thin overlapping washes, green here and brown there.
   for (const [x, y, film] of spots) {
     const age = noise(x / (30 * scale), y / (30 * scale), seed + 6);
-    const tone = age > 0.12 ? ALGAE_BROWN : random() < 0.45 ? ALGAE_DARK : ALGAE;
+    const tone = age > 0.12 ? tones.brown : random() < 0.45 ? tones.dark : tones.mid;
     ctx.fillStyle = rgba(tone, 0.11 * film * strength);
     ctx.beginPath();
     ctx.ellipse(x, y, (4 + random() * 8) * scale, (3 + random() * 5) * scale, random() * 3, 0, TAU);
@@ -266,7 +281,7 @@ export function algae(
       const lie = noise(x / (60 * scale), y / (60 * scale), seed + 4) * 2.2 + tuft * 0.8;
       if (layer === 2 && tuft < 0.08) continue;
       const long = (2.5 + random() * 5) * scale * (0.6 + film * 0.6);
-      const base = layer === 0 ? ALGAE_DARK : layer === 1 ? ALGAE : ALGAE_LIGHT;
+      const base = layer === 0 ? tones.dark : layer === 1 ? tones.mid : tones.light;
       const shade = 0.85 + random() * 0.3;
       ctx.strokeStyle = rgba(
         [Math.round(base[0] * shade), Math.round(base[1] * shade), Math.round(base[2] * shade)],

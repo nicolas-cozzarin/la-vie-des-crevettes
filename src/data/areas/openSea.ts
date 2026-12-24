@@ -21,7 +21,7 @@ const PX_PER_CM = BL / 17;
 const SURFACE = { x: 2400, y: 300, w: 10600, h: 5400 };
 
 /** The current's speed over most of the blue, about 1.25 body lengths a second (T320). */
-const CURRENT = { edges: 70, middle: 130, inward: 50, back: 70 };
+const CURRENT = { edges: 70, middle: 130, inward: 50, back: 70, hold: 240 };
 
 export const openSea: AreaDef = {
   id: 'openSea',
@@ -90,8 +90,14 @@ export const openSea: AreaDef = {
     // Where the place ends, it turns back.
     { zone: { x: 0, y: 0, w: 800, h: 6000 }, vx: CURRENT.back, vy: 0 },
   ],
-  // It runs once she is full grown: before that, nothing takes her from the only shelter.
+  // It runs once she is full grown.
   currentsAfter: 's5.molt',
+  // Before that the water pushes back to the shelf, faster than she swims, in
+  // sight of the only shelter: the last molt cannot be left behind (T324).
+  currentsBefore: [
+    { zone: { x: 0, y: 0, w: 12650, h: 6000 }, vx: CURRENT.hold, vy: 0 },
+    { zone: { x: 0, y: 0, w: 12450, h: 6000 }, vx: CURRENT.hold, vy: 0 },
+  ],
   // The shoal goes ahead of her, from the rock to the middle of the gathering (T320).
   journey: [
     { x: 13300, y: 2850 },

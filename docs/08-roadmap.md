@@ -24,7 +24,7 @@ Status: 2026-12-24. What is built, what is next, and how to know that a piece is
 | A real chase | The long fish follows the shrimp while it sees her, in the lagoon, the channel and wherever it hunts (D60, doc 10, T315 to T319) | Built. Left: the author's eye on how it feels |
 | The shell, the net, the sounds | After the author's first full play: the change of shell from close, with its labels (D62, T325 to T327); the net's wall of dust, shaking bed and torn plants (D63, T330 to T333); quieter effects and steps of many small taps (T181, T182); the mangrove's mud balls, barnacles and breathing roots (T295 to T299) | Built. Left: the author's eye and ear on them |
 | A livelier open sea | About two minutes from arriving to the eggs: a current that carries her, the others seen from far, one chase on the way, a shorter ending (D61, doc 11, T320 to T323) | Built. Left: the author's eye on it (doc 09, open 134, 135) |
-| Argentine Spanish | The whole game in a third language, as spoken in Argentina (D64, doc 20, T335 to T339) | Built, as text. Left: the voice, and the author's eye on the words (doc 09, open 143) |
+| Argentine Spanish | The whole game in a third language, as spoken in Argentina (D64, doc 20, T335 to T339) | Built, text and voice (T184). Left: the author's eye on the words (doc 09, open 143) |
 | Later | The other three stretches of doc 17 | |
 
 ## Next

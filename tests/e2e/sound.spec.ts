@@ -168,4 +168,27 @@ test.describe('the sound', () => {
     await page.waitForFunction(() => !window.__lvdc?.audio()?.voice?.includes('narr.c0.start'));
     expect(errors).toEqual([]);
   });
+
+  for (const lang of ['en', 'es']) {
+    test(`she speaks in the language of the game: ${lang} (T184)`, async ({ page }) => {
+      const errors = watchErrors(page);
+      await page.addInitScript((chosen) => {
+        localStorage.setItem('lvdc.settings.v1', JSON.stringify({ v: 1, lang: chosen }));
+      }, lang);
+      await page.goto('./');
+      await page.waitForFunction(() => window.__lvdc?.scenes().includes('Title'));
+      await page.keyboard.press('Enter');
+      const read = (path: string) => JSON.parse(readFileSync(path, 'utf8'));
+      const text = read(`src/locales/${lang}.json`)['narr.c0.start'];
+      await page.waitForFunction(() => window.__lvdc?.drift()?.narration === 'narr.c0.start');
+      // Changed and not yet recorded again, it is only shown.
+      if (voiceFor(read('src/data/voice.json'), lang, 'narr.c0.start', text)) {
+        await page.waitForFunction(
+          (file) => window.__lvdc?.audio()?.voice?.includes(file),
+          `${lang}/narr.c0.start`,
+        );
+      }
+      expect(errors).toEqual([]);
+    });
+  }
 });

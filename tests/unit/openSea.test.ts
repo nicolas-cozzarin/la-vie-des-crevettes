@@ -9,9 +9,10 @@ import {
   type ThreatEvent,
   type ThreatPlayer,
 } from '../../src/core/threat/ThreatDirector';
+import { GAME_WIDTH } from '../../src/config';
 import { openSea } from '../../src/data/areas/openSea';
 import { STORY_STEPS } from '../../src/data/story';
-import { BIRD, CURRENT, FISH, MOTION, SEA, THREAT } from '../../src/data/tuning';
+import { BIRD, CAMERA, CURRENT, FISH, MOTION, SEA, THREAT } from '../../src/data/tuning';
 
 /** The way across the open sea (doc 11, "Chapter 5"; T320 to T322). */
 
@@ -47,6 +48,23 @@ describe('the current of the open sea (T320)', () => {
       expect(seconds, `from ${y}`).toBeLessThan(120);
       expect(end, `from ${y}`).toBeGreaterThan((GATHERING?.y ?? 0) - 4 * BL);
       expect(end, `from ${y}`).toBeLessThan((GATHERING?.y ?? 0) + (GATHERING?.h ?? 0) + 4 * BL);
+    }
+  });
+
+  it('before the last molt, holds back a shrimp that swims out, with the ledge still in view (T324)', () => {
+    const ledge = (openSea.cover ?? [])[0];
+    expect(ledge).toBeDefined();
+    const at = { x: openSea.spawn.x, y: openSea.spawn.y };
+    for (let time = 0; time < 120; time += DT) {
+      at.x += (currentAt(openSea.currentsBefore ?? [], at.x, at.y).vx - MOTION.swimSpeed * BL) * DT;
+    }
+    // Half the view's width over open water, less a body length.
+    const seen = GAME_WIDTH / 2 / (CAMERA.zoom * SEA.view.share) - BL;
+    expect((ledge?.x ?? 0) - at.x).toBeLessThan(seen + (ledge?.r ?? 0));
+    // It never pushes over the bed, where she walks and molts.
+    const bed = openSea.bed;
+    for (const { zone } of openSea.currentsBefore ?? []) {
+      expect(zone.x + zone.w).toBeLessThan(bed?.zone.x ?? 0);
     }
   });
 

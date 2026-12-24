@@ -64,4 +64,4 @@ A browser set to any Spanish opens the game in this one, and it can be chosen in
 
 ## The voice
 
-The Spanish narrator is to have an Argentine accent (D64). Until her lines are recorded, they show as text alone. `npm run voice -- list es` prints what there is to say, with the numbers in words.
+The Spanish narrator has an Argentine accent (D64): an older, husky woman from Buenos Aires, chosen by the author (T184). A line whose words change shows as text alone until it is recorded again. `npm run voice -- list es` prints what there is to say, with the numbers in words.

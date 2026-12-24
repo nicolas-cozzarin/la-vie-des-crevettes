@@ -29,4 +29,4 @@ A folder may hold one line or all of them. A new recording takes the place of th
 
 ## Numbers and names
 
-`spoken.json` holds how each number is said in each language, and how the companions' French names are said in English. `npm run voice` names any line with a number that is not there.
+`spoken.json` holds how each number is said in each language, how the companions' French names are said in English and Spanish, and that "ll" and "y" are "sh" in Buenos Aires. `npm run voice` names any line with a number that is not there.

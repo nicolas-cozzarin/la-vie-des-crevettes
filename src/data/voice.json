@@ -213,203 +213,207 @@
       "seconds": 5.88
     },
     "narr.c0.brown": {
-      "of": "03a2c7f9",
-      "seconds": 2.25
+      "of": "25d5076e",
+      "seconds": 3.06
     },
     "narr.c0.change": {
-      "of": "e8f132d9",
-      "seconds": 2.27
+      "of": "e78c1523",
+      "seconds": 1.93
     },
     "narr.c0.land": {
-      "of": "77e8e4e0",
-      "seconds": 3.5
+      "of": "e0bf690a",
+      "seconds": 2.17
     },
     "narr.c0.others": {
-      "of": "83cddf9f",
-      "seconds": 2.04
+      "of": "3d7bfe2e",
+      "seconds": 1.78
     },
     "narr.c0.start": {
-      "of": "1daf72ec",
-      "seconds": 3.24
+      "of": "639658a6",
+      "seconds": 2.59
     },
     "narr.c0.taste": {
       "of": "1df44599",
       "seconds": 0.91
     },
     "narr.c0.yolk": {
-      "of": "2a338bb7",
-      "seconds": 1.33
+      "of": "78c62f6d",
+      "seconds": 1.8
     },
     "narr.c1.arrive": {
-      "of": "5a7d6e5f",
+      "of": "6ad5c993",
       "seconds": 2.87
     },
+    "narr.c1.bird": {
+      "of": "07c82a08",
+      "seconds": 2.61
+    },
     "narr.c1.birdGone": {
-      "of": "27c51119",
+      "of": "a63b802f",
       "seconds": 2.8
     },
     "narr.c1.closed": {
-      "of": "89e5039a",
-      "seconds": 3.4
+      "of": "e2a62c69",
+      "seconds": 3.32
     },
     "narr.c1.cover": {
-      "of": "b8befacb",
-      "seconds": 2.27
+      "of": "e73de20a",
+      "seconds": 1.28
     },
     "narr.c1.full": {
-      "of": "5d74681a",
-      "seconds": 2.4
+      "of": "4a215faf",
+      "seconds": 1.62
     },
     "narr.c1.greet": {
       "of": "bb673bc8",
       "seconds": 2.95
     },
     "narr.c1.hard": {
-      "of": "2bc5bd02",
-      "seconds": 2.43
+      "of": "cd26fa6b",
+      "seconds": 2.74
     },
     "narr.c1.meet": {
-      "of": "5445fa6e",
-      "seconds": 1.78
-    },
-    "narr.c1.molt": {
-      "of": "7cb1469e",
-      "seconds": 1.67
-    },
-    "narr.c1.nacre": {
-      "of": "be2df156",
-      "seconds": 1.46
-    },
-    "narr.c1.notHere": {
-      "of": "0384c81b",
-      "seconds": 2.32
-    },
-    "narr.c1.salt": {
-      "of": "fe30d6be",
-      "seconds": 2.69
-    },
-    "narr.c1.senseHint": {
-      "of": "7d9c2634",
-      "seconds": 2.27
-    },
-    "narr.c1.sensed": {
-      "of": "3917972f",
-      "seconds": 1.93
-    },
-    "narr.c1.soft": {
-      "of": "4306f951",
-      "seconds": 2.61
-    },
-    "narr.c1.tight": {
-      "of": "67e719fe",
-      "seconds": 2.17
-    },
-    "narr.c1.wary": {
-      "of": "e59f8d39",
-      "seconds": 3.47
-    },
-    "narr.c2.alarm": {
-      "of": "dbda5dd4",
-      "seconds": 2.9
-    },
-    "narr.c2.arrive": {
-      "of": "85c1d1bc",
-      "seconds": 2.56
-    },
-    "narr.c2.brise": {
-      "of": "f54e3827",
-      "seconds": 3
-    },
-    "narr.c2.burrowed": {
-      "of": "eaa1e076",
-      "seconds": 2.14
-    },
-    "narr.c2.call": {
-      "of": "c276f015",
-      "seconds": 1.52
-    },
-    "narr.c2.door": {
-      "of": "d8e16655",
-      "seconds": 1.75
-    },
-    "narr.c2.dusk": {
-      "of": "23bff023",
+      "of": "bb32aa55",
       "seconds": 3.21
     },
+    "narr.c1.molt": {
+      "of": "ff0c0b18",
+      "seconds": 1.85
+    },
+    "narr.c1.nacre": {
+      "of": "d78fecc2",
+      "seconds": 2.9
+    },
+    "narr.c1.notHere": {
+      "of": "791f328e",
+      "seconds": 3.68
+    },
+    "narr.c1.salt": {
+      "of": "6ee6f3b9",
+      "seconds": 3.29
+    },
+    "narr.c1.senseHint": {
+      "of": "8154d60e",
+      "seconds": 3.74
+    },
+    "narr.c1.sensed": {
+      "of": "6ff78432",
+      "seconds": 2.48
+    },
+    "narr.c1.soft": {
+      "of": "449f1a61",
+      "seconds": 3.24
+    },
+    "narr.c1.tight": {
+      "of": "72d7d3b1",
+      "seconds": 3.13
+    },
+    "narr.c1.wary": {
+      "of": "d22c7887",
+      "seconds": 3.16
+    },
+    "narr.c2.alarm": {
+      "of": "b1ca2ce7",
+      "seconds": 3.24
+    },
+    "narr.c2.arrive": {
+      "of": "52ea88dd",
+      "seconds": 3.24
+    },
+    "narr.c2.brise": {
+      "of": "55ba67a9",
+      "seconds": 3.76
+    },
+    "narr.c2.burrowed": {
+      "of": "70b099ed",
+      "seconds": 3.16
+    },
+    "narr.c2.call": {
+      "of": "c9a2a781",
+      "seconds": 3.08
+    },
+    "narr.c2.door": {
+      "of": "d0293cec",
+      "seconds": 2.27
+    },
+    "narr.c2.dusk": {
+      "of": "da691039",
+      "seconds": 3.11
+    },
     "narr.c2.ecume": {
-      "of": "4141785e",
-      "seconds": 3.84
+      "of": "1e110184",
+      "seconds": 3.94
     },
     "narr.c2.faces": {
-      "of": "cec596b9",
-      "seconds": 1.57
+      "of": "941195db",
+      "seconds": 3.08
     },
     "narr.c2.fishGone": {
-      "of": "7a65e793",
-      "seconds": 3.47
+      "of": "0fe9122d",
+      "seconds": 2.74
     },
     "narr.c2.glow": {
       "of": "bd4d76e8",
       "seconds": 2.01
     },
     "narr.c2.graze": {
-      "of": "7164701c",
-      "seconds": 3.11
+      "of": "0aeeb846",
+      "seconds": 1.57
     },
     "narr.c2.herMolt.brise": {
-      "of": "d363e6c4",
-      "seconds": 3.24
+      "of": "a78cfb3d",
+      "seconds": 3.11
     },
     "narr.c2.herMolt.ecume": {
-      "of": "95959b4d",
-      "seconds": 3.08
+      "of": "aaae164c",
+      "seconds": 3.71
     },
     "narr.c2.herMolt.nacre": {
-      "of": "13cf3568",
-      "seconds": 3
+      "of": "d1ee5091",
+      "seconds": 3.32
     },
     "narr.c2.lean": {
-      "of": "0d126d92",
-      "seconds": 2.72
+      "of": "075b6601",
+      "seconds": 3.34
     },
     "narr.c2.notAlone": {
-      "of": "b3c80899",
-      "seconds": 2.4
+      "of": "da7daac7",
+      "seconds": 2.82
     },
     "narr.c2.sand": {
-      "of": "5535634d",
-      "seconds": 2.19
+      "of": "d56651c0",
+      "seconds": 3.08
     },
     "narr.c2.turtle": {
-      "of": "bf2a6b60",
+      "of": "cb70b7d3",
       "seconds": 3.92
     },
     "narr.c3.bar": {
-      "of": "6decc20d",
+      "of": "0fd7a9c5",
       "seconds": 3.27
     },
     "narr.c3.food": {
-      "of": "39a3e1e9",
-      "seconds": 1.96
+      "of": "955a4b07",
+      "seconds": 3.06
     },
     "narr.c3.many": {
-      "of": "c840ebed",
-      "seconds": 2.59
+      "of": "3bcf03bc",
+      "seconds": 3.24
     },
     "narr.c3.narrows": {
-      "of": "a515dcb3",
-      "seconds": 2.95
+      "of": "e83243fe",
+      "seconds": 3.29
     },
     "narr.c3.pool": {
-      "of": "2d1c5709",
-      "seconds": 2.8
+      "of": "dbd67be9",
+      "seconds": 2.64
     },
     "narr.c3.start": {
-      "of": "f68fb8a2",
-      "seconds": 2.87
+      "of": "f34b2ce8",
+      "seconds": 3.42
     },
     "narr.c3.stay": {
-      "of": "5a45b554",
+      "of": "c341e02c",
       "seconds": 1.33
     },
     "narr.c3.taste": {
@@ -417,68 +421,80 @@
       "seconds": 1.62
     },
     "narr.c4.after": {
-      "of": "efc00f32",
-      "seconds": 3.16
+      "of": "9b47edf3",
+      "seconds": 3.32
     },
     "narr.c4.all": {
-      "of": "1b0bffa0",
-      "seconds": 2.48
+      "of": "de232d61",
+      "seconds": 2.95
     },
     "narr.c4.alone": {
-      "of": "d2cdb0b8",
-      "seconds": 1.65
+      "of": "e11bf758",
+      "seconds": 3.08
     },
     "narr.c4.hull": {
-      "of": "674eca8f",
-      "seconds": 1.83
+      "of": "91199220",
+      "seconds": 3.6
+    },
+    "narr.c4.some": {
+      "of": "9988ec4e",
+      "seconds": 2.77
     },
     "narr.c4.sound": {
-      "of": "de2cae4d",
-      "seconds": 1.57
+      "of": "90cba135",
+      "seconds": 2.69
+    },
+    "narr.c5.carried": {
+      "of": "6d7d34a8",
+      "seconds": 3.06
     },
     "narr.c5.deep": {
-      "of": "161f363f",
-      "seconds": 2.74
+      "of": "be842f1b",
+      "seconds": 2.14
     },
     "narr.c5.edge": {
-      "of": "6acac2bb",
-      "seconds": 1.52
+      "of": "353a2a58",
+      "seconds": 3.71
+    },
+    "narr.c5.fish": {
+      "of": "50a0dbea",
+      "seconds": 3.11
     },
     "narr.c5.grown": {
-      "of": "46155fa9",
-      "seconds": 2.17
+      "of": "df6df355",
+      "seconds": 1.36
     },
     "narr.c5.last": {
-      "of": "da700c87",
-      "seconds": 1.75
+      "of": "84677f10",
+      "seconds": 2.72
     },
     "narr.c5.notYet": {
       "of": "b97a7cf2",
       "seconds": 2.59
     },
     "narr.c5.one": {
-      "of": "07df8143",
-      "seconds": 1.36
+      "of": "a8a01d15",
+      "seconds": 1.67
     },
     "narr.c5.others": {
-      "of": "e4fb2dbf",
-      "seconds": 3.19
+      "of": "3d440fdd",
+      "seconds": 4
     },
     "narr.c5.spawn": {
-      "of": "ad5c44ed",
-      "seconds": 2.27
+      "of": "c1c684ef",
+      "seconds": 3
     },
     "narr.coast.alone": {
-      "of": "0f575a84",
-      "seconds": 3.45
+      "of": "978a7a4a",
+      "seconds": 3.71
     },
     "narr.coast.arm": {
-      "of": "02866ffd",
+      "of": "1f64d800",
       "seconds": 3.42
     },
     "narr.coast.boulders": {
-      "of": "3e67a3c6",
-      "seconds": 2.51
+      "of": "218224e0",
+      "seconds": 3
     },
     "narr.coast.cove": {
       "of": "e71d5497",
@@ -501,32 +517,32 @@
       "seconds": 3.79
     },
     "narr.coast.pools": {
-      "of": "efc604d5",
-      "seconds": 3.55
+      "of": "c9b3635a",
+      "seconds": 4.18
     },
     "narr.coast.reef": {
-      "of": "dc752ea6",
-      "seconds": 1.78
+      "of": "9b9a0908",
+      "seconds": 2.35
     },
     "narr.cornered": {
-      "of": "d93b726d",
-      "seconds": 2.4
+      "of": "5b422862",
+      "seconds": 3.19
     },
     "narr.f.breathe": {
       "of": "c307af99",
       "seconds": 1.44
     },
     "narr.f.cold": {
-      "of": "0d13db6f",
-      "seconds": 2.87
+      "of": "035357af",
+      "seconds": 2.9
     },
     "narr.f.dark": {
       "of": "3f4a8858",
       "seconds": 3.16
     },
     "narr.f.drain": {
-      "of": "78485b9a",
-      "seconds": 2.38
+      "of": "053ae851",
+      "seconds": 3.19
     },
     "narr.f.eat": {
       "of": "57c7a937",
@@ -541,8 +557,8 @@
       "seconds": 2.27
     },
     "narr.f.liner": {
-      "of": "c03bdcf0",
-      "seconds": 3
+      "of": "54786ba2",
+      "seconds": 3.21
     },
     "narr.f.noRoom": {
       "of": "67b72ce0",
@@ -577,8 +593,8 @@
       "seconds": 3.42
     },
     "narr.f.thin": {
-      "of": "58eed8b8",
-      "seconds": 3.32
+      "of": "b8b78f43",
+      "seconds": 3.47
     },
     "narr.f.tight": {
       "of": "67e719fe",
@@ -597,44 +613,44 @@
       "seconds": 3.27
     },
     "narr.favourite": {
-      "of": "5edf626c",
-      "seconds": 2.85
+      "of": "7b4fa6bb",
+      "seconds": 1.54
     },
     "narr.fewer": {
-      "of": "4e23979a",
-      "seconds": 1.23
+      "of": "8fdd13e0",
+      "seconds": 1.96
     },
     "narr.frozen": {
-      "of": "e1fa5ba6",
-      "seconds": 2.72
+      "of": "b0fd6720",
+      "seconds": 2.87
     },
     "narr.groom": {
-      "of": "9ae0e8d0",
-      "seconds": 2.59
+      "of": "3f7502b8",
+      "seconds": 2.27
     },
     "narr.mood.afraid": {
-      "of": "04f68316",
+      "of": "34f116d6",
       "seconds": 2.98
     },
     "narr.mood.calm": {
-      "of": "190002b8",
-      "seconds": 3.55
+      "of": "e0dc22a3",
+      "seconds": 2.43
     },
     "narr.mood.content": {
-      "of": "c78241df",
+      "of": "2bf4d9aa",
       "seconds": 3.06
     },
     "narr.mood.curious": {
-      "of": "fd331234",
-      "seconds": 3.24
+      "of": "5c2c4f64",
+      "seconds": 2.85
     },
     "narr.mood.hungry": {
-      "of": "943e980e",
-      "seconds": 4.18
+      "of": "ad28d2fa",
+      "seconds": 3.34
     },
     "narr.mood.social": {
-      "of": "d414cba8",
-      "seconds": 3
+      "of": "e309e0b8",
+      "seconds": 3.16
     },
     "narr.p.air": {
       "of": "49cb9833",
@@ -645,8 +661,8 @@
       "seconds": 3.29
     },
     "narr.p.dug": {
-      "of": "3e12d811",
-      "seconds": 2.35
+      "of": "11f7cb8e",
+      "seconds": 3.58
     },
     "narr.p.fewer": {
       "of": "e3943c81",
@@ -681,20 +697,20 @@
       "seconds": 2.4
     },
     "narr.sensedDanger": {
-      "of": "2ba44d42",
-      "seconds": 2.46
+      "of": "fa7bf531",
+      "seconds": 3.34
     },
     "narr.tired": {
-      "of": "68023e59",
-      "seconds": 2.25
+      "of": "a80d1960",
+      "seconds": 2.82
     },
     "narr.tooFast": {
       "of": "e710c6c8",
       "seconds": 3.27
     },
     "narr.veryHungry": {
-      "of": "449b7b63",
-      "seconds": 3.19
+      "of": "a2cf1075",
+      "seconds": 3.27
     }
   },
   "fr": {
@@ -911,272 +927,288 @@
       "seconds": 7.05
     },
     "narr.c0.brown": {
-      "of": "53f62472",
-      "seconds": 2.82
+      "of": "306452bb",
+      "seconds": 3.29
     },
     "narr.c0.change": {
-      "of": "493aa2b1",
-      "seconds": 1.49
+      "of": "97ae1ff1",
+      "seconds": 1.65
     },
     "narr.c0.land": {
-      "of": "c1fc8fcf",
-      "seconds": 3.94
+      "of": "cb39292f",
+      "seconds": 2.98
     },
     "narr.c0.others": {
-      "of": "f5f3dee8",
+      "of": "f54c6aed",
       "seconds": 1.59
     },
     "narr.c0.start": {
-      "of": "71a26219",
-      "seconds": 3.76
+      "of": "5ba110e8",
+      "seconds": 3.55
     },
     "narr.c0.taste": {
       "of": "76dbb3c8",
       "seconds": 0.57
     },
     "narr.c0.yolk": {
-      "of": "0f017c18",
-      "seconds": 1.88
+      "of": "0e7f0328",
+      "seconds": 2.04
     },
     "narr.c1.arrive": {
-      "of": "b3b41f02",
+      "of": "5d0ac113",
+      "seconds": 4.65
+    },
+    "narr.c1.bird": {
+      "of": "8abe159d",
       "seconds": 3.6
     },
     "narr.c1.birdGone": {
-      "of": "600ccde9",
-      "seconds": 3.37
+      "of": "56d54dd4",
+      "seconds": 3.53
     },
     "narr.c1.closed": {
-      "of": "4c152c53",
-      "seconds": 3.63
+      "of": "176edd2d",
+      "seconds": 4.31
     },
     "narr.c1.cover": {
-      "of": "4616e0bd",
-      "seconds": 3.45
+      "of": "94a4ac37",
+      "seconds": 1.36
     },
     "narr.c1.full": {
-      "of": "13ec1860",
-      "seconds": 3
+      "of": "4f4ea010",
+      "seconds": 1.12
     },
     "narr.c1.greet": {
       "of": "d68e934a",
       "seconds": 4.7
     },
     "narr.c1.hard": {
-      "of": "f63b5feb",
-      "seconds": 3.37
+      "of": "5bbe8bda",
+      "seconds": 4.15
     },
     "narr.c1.meet": {
-      "of": "cc4d6c79",
-      "seconds": 2.38
+      "of": "4a151537",
+      "seconds": 4.62
     },
     "narr.c1.molt": {
-      "of": "5c5650e9",
-      "seconds": 2.01
+      "of": "831ed6dc",
+      "seconds": 2.25
     },
     "narr.c1.nacre": {
-      "of": "96843781",
-      "seconds": 1.33
+      "of": "d50df06f",
+      "seconds": 3.24
     },
     "narr.c1.notHere": {
-      "of": "c5ec4b55",
-      "seconds": 2.9
+      "of": "de4e08e8",
+      "seconds": 4.78
     },
     "narr.c1.salt": {
-      "of": "72b98bd0",
-      "seconds": 2.74
+      "of": "cfbf516b",
+      "seconds": 4.91
     },
     "narr.c1.senseHint": {
-      "of": "2ca54d83",
-      "seconds": 2.01
+      "of": "4fba4208",
+      "seconds": 3.47
     },
     "narr.c1.sensed": {
-      "of": "9dfe49cb",
-      "seconds": 2.98
-    },
-    "narr.c1.soft": {
-      "of": "6a734f4d",
+      "of": "991bc084",
       "seconds": 3.13
     },
+    "narr.c1.soft": {
+      "of": "9ff06bc8",
+      "seconds": 4.47
+    },
     "narr.c1.tight": {
-      "of": "2833b2dc",
-      "seconds": 2.43
+      "of": "31933f08",
+      "seconds": 4.34
     },
     "narr.c1.wary": {
-      "of": "e3ce2613",
-      "seconds": 4.08
+      "of": "3bef3ab8",
+      "seconds": 3.71
     },
     "narr.c2.alarm": {
-      "of": "13f30339",
+      "of": "3cd3ac77",
       "seconds": 3.97
     },
     "narr.c2.arrive": {
-      "of": "c8c4fd56",
-      "seconds": 3.58
+      "of": "e07c40bd",
+      "seconds": 4.15
     },
     "narr.c2.brise": {
-      "of": "b4774725",
-      "seconds": 3.76
+      "of": "49c3df0b",
+      "seconds": 4.08
     },
     "narr.c2.burrowed": {
-      "of": "189702dc",
-      "seconds": 1.85
+      "of": "e1932def",
+      "seconds": 3.13
     },
     "narr.c2.call": {
-      "of": "ee029cfa",
-      "seconds": 1.57
+      "of": "809dba37",
+      "seconds": 4.34
     },
     "narr.c2.door": {
-      "of": "8bb5b986",
-      "seconds": 2.27
+      "of": "1fd15f2b",
+      "seconds": 2.4
     },
     "narr.c2.dusk": {
-      "of": "e20ee0e1",
-      "seconds": 4.49
+      "of": "7cba4b6f",
+      "seconds": 3.53
     },
     "narr.c2.ecume": {
-      "of": "78318651",
-      "seconds": 4.18
+      "of": "f2df3394",
+      "seconds": 5.64
     },
     "narr.c2.faces": {
-      "of": "0d567a8f",
-      "seconds": 1.44
+      "of": "976b8ef6",
+      "seconds": 4.44
     },
     "narr.c2.fishGone": {
-      "of": "9d5c9e78",
-      "seconds": 4.99
+      "of": "7180d145",
+      "seconds": 3.63
     },
     "narr.c2.glow": {
       "of": "6385c7ff",
       "seconds": 2.04
     },
     "narr.c2.graze": {
-      "of": "ff140258",
-      "seconds": 3.87
+      "of": "df24f6ac",
+      "seconds": 1.41
     },
     "narr.c2.herMolt.brise": {
-      "of": "b7292878",
-      "seconds": 3.37
+      "of": "1cfbadae",
+      "seconds": 4.34
     },
     "narr.c2.herMolt.ecume": {
-      "of": "4afc8ba1",
+      "of": "02586861",
       "seconds": 4
     },
     "narr.c2.herMolt.nacre": {
-      "of": "0b5972c4",
-      "seconds": 3.6
+      "of": "a7e99de2",
+      "seconds": 4.62
     },
     "narr.c2.lean": {
-      "of": "6d14fb00",
-      "seconds": 2.06
+      "of": "3a10c15f",
+      "seconds": 4.86
     },
     "narr.c2.notAlone": {
-      "of": "268472ae",
-      "seconds": 2.4
+      "of": "af73c055",
+      "seconds": 3.53
     },
     "narr.c2.sand": {
-      "of": "646c0487",
-      "seconds": 2.3
+      "of": "f16aef10",
+      "seconds": 3.42
     },
     "narr.c2.turtle": {
-      "of": "c53c81e3",
-      "seconds": 4.47
+      "of": "a3121507",
+      "seconds": 4.65
     },
     "narr.c3.bar": {
-      "of": "aa23b065",
-      "seconds": 5.72
+      "of": "9c2dfeba",
+      "seconds": 4.91
     },
     "narr.c3.food": {
-      "of": "0d221af9",
-      "seconds": 1.62
+      "of": "1adaa263",
+      "seconds": 3.71
     },
     "narr.c3.many": {
-      "of": "a5e128ad",
-      "seconds": 2.72
+      "of": "6ab66924",
+      "seconds": 4.65
     },
     "narr.c3.narrows": {
-      "of": "eb1f389e",
-      "seconds": 3.47
+      "of": "bb479071",
+      "seconds": 3.92
     },
     "narr.c3.pool": {
-      "of": "d69dd497",
-      "seconds": 3.06
+      "of": "7ecf4c40",
+      "seconds": 3.4
     },
     "narr.c3.start": {
-      "of": "5dfa1d06",
-      "seconds": 3.63
+      "of": "87dd1ae9",
+      "seconds": 3.79
     },
     "narr.c3.stay": {
-      "of": "652b24dd",
-      "seconds": 1.31
+      "of": "cfc118ff",
+      "seconds": 1.62
     },
     "narr.c3.taste": {
       "of": "9dfc1219",
       "seconds": 1.57
     },
     "narr.c4.after": {
-      "of": "27037dab",
-      "seconds": 3.47
+      "of": "4ea0c236",
+      "seconds": 4.31
     },
     "narr.c4.all": {
-      "of": "91661c55",
-      "seconds": 2.53
+      "of": "2d323eb7",
+      "seconds": 3.81
     },
     "narr.c4.alone": {
-      "of": "ec8291a4",
-      "seconds": 1.54
+      "of": "c5386c33",
+      "seconds": 3.6
     },
     "narr.c4.hull": {
-      "of": "dc9b7d1b",
-      "seconds": 1.99
+      "of": "4cae3cec",
+      "seconds": 5.41
+    },
+    "narr.c4.some": {
+      "of": "cb4913ea",
+      "seconds": 3.55
     },
     "narr.c4.sound": {
-      "of": "35fe3674",
-      "seconds": 1.44
+      "of": "8e5dfb07",
+      "seconds": 3.45
+    },
+    "narr.c5.carried": {
+      "of": "888c5c0f",
+      "seconds": 3.79
     },
     "narr.c5.deep": {
-      "of": "7c807f0c",
-      "seconds": 3.32
+      "of": "21fafa1c",
+      "seconds": 3.87
     },
     "narr.c5.edge": {
-      "of": "b453567a",
-      "seconds": 2.69
+      "of": "1d4c58ca",
+      "seconds": 4.88
+    },
+    "narr.c5.fish": {
+      "of": "7de5adc0",
+      "seconds": 3.27
     },
     "narr.c5.grown": {
-      "of": "abe2df98",
-      "seconds": 2.61
+      "of": "1d705e62",
+      "seconds": 2.8
     },
     "narr.c5.last": {
-      "of": "9cbd4960",
-      "seconds": 1.96
+      "of": "a77b4de8",
+      "seconds": 3.55
     },
     "narr.c5.notYet": {
       "of": "0c4b1b04",
       "seconds": 2.72
     },
     "narr.c5.one": {
-      "of": "83d944cf",
-      "seconds": 1.25
+      "of": "a66ed68f",
+      "seconds": 1.41
     },
     "narr.c5.others": {
-      "of": "b294e02d",
-      "seconds": 3.87
+      "of": "69c09a10",
+      "seconds": 4.28
     },
     "narr.c5.spawn": {
-      "of": "c390563b",
-      "seconds": 2.85
+      "of": "779f4496",
+      "seconds": 3.63
     },
     "narr.coast.alone": {
-      "of": "1cf10926",
-      "seconds": 4.15
+      "of": "e8f88522",
+      "seconds": 4.31
     },
     "narr.coast.arm": {
-      "of": "549f2553",
-      "seconds": 4.94
+      "of": "85d8127a",
+      "seconds": 3.42
     },
     "narr.coast.boulders": {
-      "of": "9b997623",
-      "seconds": 3.16
+      "of": "62774a54",
+      "seconds": 3.81
     },
     "narr.coast.cove": {
       "of": "cec4bdd3",
@@ -1199,32 +1231,32 @@
       "seconds": 6.03
     },
     "narr.coast.pools": {
-      "of": "10a4024d",
-      "seconds": 5.25
+      "of": "5eca0ea7",
+      "seconds": 5.72
     },
     "narr.coast.reef": {
-      "of": "3ea499d0",
-      "seconds": 2.38
+      "of": "7c08f44f",
+      "seconds": 3.5
     },
     "narr.cornered": {
-      "of": "ce679320",
-      "seconds": 4.1
+      "of": "fd2fc1d6",
+      "seconds": 5.43
     },
     "narr.f.breathe": {
       "of": "6c913a86",
       "seconds": 2.09
     },
     "narr.f.cold": {
-      "of": "53f61d31",
-      "seconds": 3.6
+      "of": "d2886651",
+      "seconds": 3.76
     },
     "narr.f.dark": {
       "of": "2f0b3b72",
       "seconds": 4.65
     },
     "narr.f.drain": {
-      "of": "80c01e39",
-      "seconds": 2.85
+      "of": "f2a3adfa",
+      "seconds": 3.32
     },
     "narr.f.eat": {
       "of": "8de632af",
@@ -1239,8 +1271,8 @@
       "seconds": 3.16
     },
     "narr.f.liner": {
-      "of": "37988cc1",
-      "seconds": 3.34
+      "of": "e485c4d4",
+      "seconds": 4.31
     },
     "narr.f.noRoom": {
       "of": "7d26f4c3",
@@ -1251,8 +1283,8 @@
       "seconds": 5.07
     },
     "narr.f.pond": {
-      "of": "3db020a7",
-      "seconds": 3.32
+      "of": "7f7e9ca9",
+      "seconds": 3.97
     },
     "narr.f.pull": {
       "of": "859fda74",
@@ -1275,8 +1307,8 @@
       "seconds": 3.89
     },
     "narr.f.thin": {
-      "of": "a5845a01",
-      "seconds": 3.21
+      "of": "418f3e54",
+      "seconds": 3.32
     },
     "narr.f.tight": {
       "of": "2833b2dc",
@@ -1295,43 +1327,43 @@
       "seconds": 3.84
     },
     "narr.favourite": {
-      "of": "7183f251",
-      "seconds": 3.03
+      "of": "673fca28",
+      "seconds": 1.78
     },
     "narr.fewer": {
-      "of": "d2efec91",
-      "seconds": 1.57
+      "of": "01aa904f",
+      "seconds": 1.91
     },
     "narr.frozen": {
-      "of": "d4d0a10a",
-      "seconds": 3.29
+      "of": "07c8e446",
+      "seconds": 3
     },
     "narr.groom": {
-      "of": "3e33e2ff",
-      "seconds": 3.55
+      "of": "2edbd4cf",
+      "seconds": 2.14
     },
     "narr.mood.afraid": {
-      "of": "99f659ab",
-      "seconds": 3.16
-    },
-    "narr.mood.calm": {
-      "of": "233f2260",
-      "seconds": 3.47
-    },
-    "narr.mood.content": {
-      "of": "b77be8e5",
+      "of": "414043e8",
       "seconds": 3.19
     },
+    "narr.mood.calm": {
+      "of": "6685833a",
+      "seconds": 3.55
+    },
+    "narr.mood.content": {
+      "of": "b7a53233",
+      "seconds": 3.21
+    },
     "narr.mood.curious": {
-      "of": "eb73766f",
-      "seconds": 4.18
+      "of": "91d6221e",
+      "seconds": 4.13
     },
     "narr.mood.hungry": {
-      "of": "b3621ad4",
-      "seconds": 4.18
+      "of": "f98e8ae6",
+      "seconds": 3.55
     },
     "narr.mood.social": {
-      "of": "8f7f223e",
+      "of": "6c5ba31c",
       "seconds": 2.95
     },
     "narr.p.air": {
@@ -1343,8 +1375,8 @@
       "seconds": 4.47
     },
     "narr.p.dug": {
-      "of": "0409a981",
-      "seconds": 2.38
+      "of": "08342ca0",
+      "seconds": 3.55
     },
     "narr.p.fewer": {
       "of": "f8da1d06",
@@ -1379,20 +1411,734 @@
       "seconds": 1.75
     },
     "narr.sensedDanger": {
-      "of": "ae3cf0f7",
-      "seconds": 3.19
+      "of": "dcf01dfd",
+      "seconds": 3.03
     },
     "narr.tired": {
-      "of": "60557ea1",
-      "seconds": 2.27
+      "of": "32d74c12",
+      "seconds": 3.06
     },
     "narr.tooFast": {
       "of": "c10830e9",
       "seconds": 3.32
     },
     "narr.veryHungry": {
-      "of": "05b8cd7f",
-      "seconds": 2.82
+      "of": "237e7435",
+      "seconds": 3.6
+    }
+  },
+  "es": {
+    "fact.balance": {
+      "of": "8c8cd643",
+      "seconds": 8.36
+    },
+    "fact.earthFloor": {
+      "of": "2074e113",
+      "seconds": 8.67
+    },
+    "fact.ebb": {
+      "of": "a1f19bc0",
+      "seconds": 7.39
+    },
+    "fact.fear": {
+      "of": "3226b38d",
+      "seconds": 6.92
+    },
+    "fact.feel": {
+      "of": "7cf58d3c",
+      "seconds": 11.73
+    },
+    "fact.fewerOthers": {
+      "of": "946fb3de",
+      "seconds": 6.77
+    },
+    "fact.footTaste": {
+      "of": "2af49c50",
+      "seconds": 7.55
+    },
+    "fact.fromSea": {
+      "of": "d93e3ff1",
+      "seconds": 6.45
+    },
+    "fact.greenWater": {
+      "of": "cf7270bd",
+      "seconds": 6.11
+    },
+    "fact.grooming": {
+      "of": "49598406",
+      "seconds": 8.05
+    },
+    "fact.gut": {
+      "of": "91617bd0",
+      "seconds": 8.2
+    },
+    "fact.habit": {
+      "of": "39886eda",
+      "seconds": 9.64
+    },
+    "fact.hangingSheets": {
+      "of": "b7beb840",
+      "seconds": 7.08
+    },
+    "fact.heart": {
+      "of": "5d1fc3d9",
+      "seconds": 7.89
+    },
+    "fact.highTide": {
+      "of": "67916716",
+      "seconds": 9.01
+    },
+    "fact.howDense": {
+      "of": "e2036a04",
+      "seconds": 8.05
+    },
+    "fact.howMany": {
+      "of": "bcaf35df",
+      "seconds": 10.11
+    },
+    "fact.howYoung": {
+      "of": "1febb768",
+      "seconds": 9.01
+    },
+    "fact.inPonds": {
+      "of": "332d2b4c",
+      "seconds": 8.05
+    },
+    "fact.journey": {
+      "of": "1ee78c2a",
+      "seconds": 6.77
+    },
+    "fact.lastMinutes": {
+      "of": "e35a8f3c",
+      "seconds": 7.39
+    },
+    "fact.molt": {
+      "of": "a983f34e",
+      "seconds": 6.43
+    },
+    "fact.moreAir": {
+      "of": "69a4416e",
+      "seconds": 7.73
+    },
+    "fact.netMarks": {
+      "of": "07731e8a",
+      "seconds": 8.36
+    },
+    "fact.nextOnes": {
+      "of": "ea68009f",
+      "seconds": 6.61
+    },
+    "fact.nightEyes": {
+      "of": "c1b18ee6",
+      "seconds": 7.89
+    },
+    "fact.nightWater": {
+      "of": "bf4b4080",
+      "seconds": 6.61
+    },
+    "fact.noSand": {
+      "of": "b4a85047",
+      "seconds": 8.52
+    },
+    "fact.noise": {
+      "of": "1c71461b",
+      "seconds": 7.89
+    },
+    "fact.notAllSame": {
+      "of": "c63843fd",
+      "seconds": 9.01
+    },
+    "fact.oneEye": {
+      "of": "9929818c",
+      "seconds": 9.17
+    },
+    "fact.paleDark": {
+      "of": "a5e69886",
+      "seconds": 7.08
+    },
+    "fact.parasite": {
+      "of": "e468a3fe",
+      "seconds": 10.29
+    },
+    "fact.pondOut": {
+      "of": "b883b609",
+      "seconds": 9.48
+    },
+    "fact.pondWater": {
+      "of": "c2436ccb",
+      "seconds": 9.8
+    },
+    "fact.rideTide": {
+      "of": "aed4c7ab",
+      "seconds": 7.39
+    },
+    "fact.rightSand": {
+      "of": "22b8922a",
+      "seconds": 6.77
+    },
+    "fact.scent": {
+      "of": "449b37d4",
+      "seconds": 8.36
+    },
+    "fact.seeThrough": {
+      "of": "8f28db83",
+      "seconds": 5.96
+    },
+    "fact.shapes": {
+      "of": "3122c483",
+      "seconds": 6.27
+    },
+    "fact.shortAntennae": {
+      "of": "58d7c587",
+      "seconds": 8.2
+    },
+    "fact.sleep": {
+      "of": "a5a806a8",
+      "seconds": 9.64
+    },
+    "fact.softAmong": {
+      "of": "9c27b351",
+      "seconds": 8.36
+    },
+    "fact.tailflip": {
+      "of": "a8803cd3",
+      "seconds": 6.27
+    },
+    "fact.tankToPond": {
+      "of": "f99f658b",
+      "seconds": 9.64
+    },
+    "fact.thinWater": {
+      "of": "2ed0d208",
+      "seconds": 8.05
+    },
+    "fact.toLight": {
+      "of": "7ae47f71",
+      "seconds": 6.27
+    },
+    "fact.wary": {
+      "of": "0849f727",
+      "seconds": 9.64
+    },
+    "fact.weigh": {
+      "of": "19d40526",
+      "seconds": 8.67
+    },
+    "fact.whereMangrove": {
+      "of": "b6597865",
+      "seconds": 9.17
+    },
+    "fact.wildVirus": {
+      "of": "7b8fcfbd",
+      "seconds": 10.29
+    },
+    "fact.wildYoung": {
+      "of": "d89826dd",
+      "seconds": 9.17
+    },
+    "fact.withThem": {
+      "of": "c5a1b95e",
+      "seconds": 7.55
+    },
+    "narr.c0.brown": {
+      "of": "686a78f7",
+      "seconds": 4.52
+    },
+    "narr.c0.change": {
+      "of": "db29300c",
+      "seconds": 2.61
+    },
+    "narr.c0.land": {
+      "of": "65c3aedd",
+      "seconds": 3.4
+    },
+    "narr.c0.others": {
+      "of": "95012c22",
+      "seconds": 2.77
+    },
+    "narr.c0.start": {
+      "of": "75b88c05",
+      "seconds": 3.55
+    },
+    "narr.c0.taste": {
+      "of": "31343190",
+      "seconds": 1.49
+    },
+    "narr.c0.yolk": {
+      "of": "5bb03e4d",
+      "seconds": 2.93
+    },
+    "narr.c1.arrive": {
+      "of": "2c18f0b9",
+      "seconds": 4.05
+    },
+    "narr.c1.bird": {
+      "of": "d4686366",
+      "seconds": 5.07
+    },
+    "narr.c1.birdGone": {
+      "of": "b56d136e",
+      "seconds": 4.05
+    },
+    "narr.c1.closed": {
+      "of": "04daf6cd",
+      "seconds": 4.05
+    },
+    "narr.c1.cover": {
+      "of": "c10f3d30",
+      "seconds": 2.93
+    },
+    "narr.c1.full": {
+      "of": "5508213f",
+      "seconds": 2.27
+    },
+    "narr.c1.greet": {
+      "of": "727dbd78",
+      "seconds": 4.99
+    },
+    "narr.c1.hard": {
+      "of": "a72c6e55",
+      "seconds": 4.21
+    },
+    "narr.c1.meet": {
+      "of": "8d5bd340",
+      "seconds": 3.89
+    },
+    "narr.c1.molt": {
+      "of": "2f7f6565",
+      "seconds": 2.93
+    },
+    "narr.c1.nacre": {
+      "of": "7ae0fddb",
+      "seconds": 3.08
+    },
+    "narr.c1.notHere": {
+      "of": "23ebff39",
+      "seconds": 4.99
+    },
+    "narr.c1.salt": {
+      "of": "5a31e931",
+      "seconds": 3.71
+    },
+    "narr.c1.senseHint": {
+      "of": "04cb0c79",
+      "seconds": 4.05
+    },
+    "narr.c1.sensed": {
+      "of": "bc96ae6e",
+      "seconds": 3.71
+    },
+    "narr.c1.soft": {
+      "of": "17e1d603",
+      "seconds": 4.6
+    },
+    "narr.c1.tight": {
+      "of": "0ec8a5b9",
+      "seconds": 4.99
+    },
+    "narr.c1.wary": {
+      "of": "762e12b9",
+      "seconds": 3.4
+    },
+    "narr.c2.alarm": {
+      "of": "a8ff5774",
+      "seconds": 4.21
+    },
+    "narr.c2.arrive": {
+      "of": "16a1258a",
+      "seconds": 4.36
+    },
+    "narr.c2.brise": {
+      "of": "0507d98d",
+      "seconds": 4.05
+    },
+    "narr.c2.burrowed": {
+      "of": "a7e28bc2",
+      "seconds": 4.21
+    },
+    "narr.c2.call": {
+      "of": "fdce798c",
+      "seconds": 4.21
+    },
+    "narr.c2.door": {
+      "of": "c103ed23",
+      "seconds": 4.52
+    },
+    "narr.c2.dusk": {
+      "of": "7ccb1723",
+      "seconds": 4.05
+    },
+    "narr.c2.ecume": {
+      "of": "77d1b73e",
+      "seconds": 5.17
+    },
+    "narr.c2.faces": {
+      "of": "326f3763",
+      "seconds": 4.34
+    },
+    "narr.c2.fishGone": {
+      "of": "7605c219",
+      "seconds": 3.71
+    },
+    "narr.c2.glow": {
+      "of": "edb52a93",
+      "seconds": 3.24
+    },
+    "narr.c2.graze": {
+      "of": "049d3d06",
+      "seconds": 2.12
+    },
+    "narr.c2.herMolt.brise": {
+      "of": "800b91be",
+      "seconds": 4.52
+    },
+    "narr.c2.herMolt.ecume": {
+      "of": "f0dac9eb",
+      "seconds": 5.17
+    },
+    "narr.c2.herMolt.nacre": {
+      "of": "b2c9dfe2",
+      "seconds": 4.52
+    },
+    "narr.c2.lean": {
+      "of": "ac1fa1c4",
+      "seconds": 4.21
+    },
+    "narr.c2.notAlone": {
+      "of": "4b92f108",
+      "seconds": 5.33
+    },
+    "narr.c2.sand": {
+      "of": "cafbc1ef",
+      "seconds": 3.71
+    },
+    "narr.c2.turtle": {
+      "of": "ab5dcb04",
+      "seconds": 4.36
+    },
+    "narr.c3.bar": {
+      "of": "16c7cb8e",
+      "seconds": 3.89
+    },
+    "narr.c3.food": {
+      "of": "9fee86a2",
+      "seconds": 4.52
+    },
+    "narr.c3.many": {
+      "of": "eec0570a",
+      "seconds": 4.21
+    },
+    "narr.c3.narrows": {
+      "of": "2955de52",
+      "seconds": 4.05
+    },
+    "narr.c3.pool": {
+      "of": "1b6dbacb",
+      "seconds": 4.05
+    },
+    "narr.c3.start": {
+      "of": "55cf09f9",
+      "seconds": 4.36
+    },
+    "narr.c3.stay": {
+      "of": "6c99536a",
+      "seconds": 2.27
+    },
+    "narr.c3.taste": {
+      "of": "be5be3f9",
+      "seconds": 2.61
+    },
+    "narr.c4.after": {
+      "of": "3d4d116f",
+      "seconds": 4.05
+    },
+    "narr.c4.all": {
+      "of": "d247da4a",
+      "seconds": 4.21
+    },
+    "narr.c4.alone": {
+      "of": "c81b3ea2",
+      "seconds": 3.55
+    },
+    "narr.c4.hull": {
+      "of": "d5b5a55e",
+      "seconds": 5.25
+    },
+    "narr.c4.some": {
+      "of": "8d92d1a4",
+      "seconds": 4.05
+    },
+    "narr.c4.sound": {
+      "of": "995d55db",
+      "seconds": 3.4
+    },
+    "narr.c5.carried": {
+      "of": "fd90e644",
+      "seconds": 4.36
+    },
+    "narr.c5.deep": {
+      "of": "e668c615",
+      "seconds": 3.4
+    },
+    "narr.c5.edge": {
+      "of": "de978681",
+      "seconds": 4.99
+    },
+    "narr.c5.fish": {
+      "of": "c9129041",
+      "seconds": 4.18
+    },
+    "narr.c5.grown": {
+      "of": "a0cf7ed3",
+      "seconds": 1.96
+    },
+    "narr.c5.last": {
+      "of": "6bab0c40",
+      "seconds": 4.68
+    },
+    "narr.c5.notYet": {
+      "of": "d0affa18",
+      "seconds": 4.21
+    },
+    "narr.c5.one": {
+      "of": "4d1c4d36",
+      "seconds": 2.61
+    },
+    "narr.c5.others": {
+      "of": "01b5a31d",
+      "seconds": 5.33
+    },
+    "narr.c5.spawn": {
+      "of": "79a4fc8b",
+      "seconds": 4.52
+    },
+    "narr.coast.alone": {
+      "of": "7d4207dd",
+      "seconds": 4.99
+    },
+    "narr.coast.arm": {
+      "of": "a56143e9",
+      "seconds": 4
+    },
+    "narr.coast.boulders": {
+      "of": "58d29b55",
+      "seconds": 4.21
+    },
+    "narr.coast.cove": {
+      "of": "eb51423b",
+      "seconds": 4.21
+    },
+    "narr.coast.door": {
+      "of": "29e0d34f",
+      "seconds": 3.71
+    },
+    "narr.coast.ebb": {
+      "of": "f3b01322",
+      "seconds": 3.4
+    },
+    "narr.coast.edge": {
+      "of": "713062f5",
+      "seconds": 3.71
+    },
+    "narr.coast.passing": {
+      "of": "28d571aa",
+      "seconds": 5.64
+    },
+    "narr.coast.pools": {
+      "of": "c94a1739",
+      "seconds": 5.17
+    },
+    "narr.coast.reef": {
+      "of": "6b1e85d5",
+      "seconds": 3.08
+    },
+    "narr.cornered": {
+      "of": "1831efc9",
+      "seconds": 4.88
+    },
+    "narr.f.breathe": {
+      "of": "5dc587a3",
+      "seconds": 2.12
+    },
+    "narr.f.cold": {
+      "of": "75b376be",
+      "seconds": 4.05
+    },
+    "narr.f.dark": {
+      "of": "a1b85d8b",
+      "seconds": 4.21
+    },
+    "narr.f.drain": {
+      "of": "3031ca3d",
+      "seconds": 3.71
+    },
+    "narr.f.eat": {
+      "of": "6d46840a",
+      "seconds": 4.05
+    },
+    "narr.f.edge": {
+      "of": "9b3d0639",
+      "seconds": 2.61
+    },
+    "narr.f.gate": {
+      "of": "d331b2ba",
+      "seconds": 3.24
+    },
+    "narr.f.liner": {
+      "of": "9bf46b1a",
+      "seconds": 3.71
+    },
+    "narr.f.noRoom": {
+      "of": "05b4edf1",
+      "seconds": 4.05
+    },
+    "narr.f.others": {
+      "of": "3e862468",
+      "seconds": 4.99
+    },
+    "narr.f.pond": {
+      "of": "0f28d35d",
+      "seconds": 3.4
+    },
+    "narr.f.pull": {
+      "of": "8a84cd64",
+      "seconds": 4.05
+    },
+    "narr.f.rest": {
+      "of": "e9d5fa0d",
+      "seconds": 2.93
+    },
+    "narr.f.short": {
+      "of": "781534a2",
+      "seconds": 4.52
+    },
+    "narr.f.soft": {
+      "of": "6064e880",
+      "seconds": 3.71
+    },
+    "narr.f.start": {
+      "of": "c7314848",
+      "seconds": 6.27
+    },
+    "narr.f.thin": {
+      "of": "830b798e",
+      "seconds": 4.36
+    },
+    "narr.f.tight": {
+      "of": "9a5d0316",
+      "seconds": 3.24
+    },
+    "narr.f.wall": {
+      "of": "028632bc",
+      "seconds": 3.4
+    },
+    "narr.f.warm": {
+      "of": "aff455c5",
+      "seconds": 4.21
+    },
+    "narr.f.wild": {
+      "of": "da26f663",
+      "seconds": 3.55
+    },
+    "narr.favourite": {
+      "of": "4e4b1336",
+      "seconds": 3.4
+    },
+    "narr.fewer": {
+      "of": "e0aef7c4",
+      "seconds": 2.77
+    },
+    "narr.frozen": {
+      "of": "1470ccae",
+      "seconds": 4.05
+    },
+    "narr.groom": {
+      "of": "17e57dc3",
+      "seconds": 3.4
+    },
+    "narr.mood.afraid": {
+      "of": "b4e41928",
+      "seconds": 4.05
+    },
+    "narr.mood.calm": {
+      "of": "1e0c97a6",
+      "seconds": 3.08
+    },
+    "narr.mood.content": {
+      "of": "432d1fb0",
+      "seconds": 3.89
+    },
+    "narr.mood.curious": {
+      "of": "2f45472a",
+      "seconds": 3.24
+    },
+    "narr.mood.hungry": {
+      "of": "cc60ec00",
+      "seconds": 4.68
+    },
+    "narr.mood.social": {
+      "of": "f7a586e1",
+      "seconds": 3.24
+    },
+    "narr.p.air": {
+      "of": "50c1e8d1",
+      "seconds": 3.4
+    },
+    "narr.p.ate": {
+      "of": "61eed73a",
+      "seconds": 4.21
+    },
+    "narr.p.dug": {
+      "of": "eaf8c11e",
+      "seconds": 3.4
+    },
+    "narr.p.fewer": {
+      "of": "25ba4723",
+      "seconds": 3.55
+    },
+    "narr.p.gate": {
+      "of": "cc8e4c8c",
+      "seconds": 2.77
+    },
+    "narr.p.last": {
+      "of": "d96d654f",
+      "seconds": 2.27
+    },
+    "narr.p.sand": {
+      "of": "69630639",
+      "seconds": 2.77
+    },
+    "narr.p.sheets": {
+      "of": "778494d2",
+      "seconds": 4.05
+    },
+    "narr.p.start": {
+      "of": "d67cca10",
+      "seconds": 3.89
+    },
+    "narr.p.still": {
+      "of": "b49f9103",
+      "seconds": 3.55
+    },
+    "narr.p.under": {
+      "of": "0b83fca6",
+      "seconds": 1.96
+    },
+    "narr.sensedDanger": {
+      "of": "721a9b59",
+      "seconds": 4.05
+    },
+    "narr.tired": {
+      "of": "55b4f267",
+      "seconds": 3.71
+    },
+    "narr.tooFast": {
+      "of": "8b9f80ce",
+      "seconds": 3.55
+    },
+    "narr.veryHungry": {
+      "of": "509c7f04",
+      "seconds": 4.21
     }
   }
 }

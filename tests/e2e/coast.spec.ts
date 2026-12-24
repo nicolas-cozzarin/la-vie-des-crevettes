@@ -307,9 +307,19 @@ test.describe('the coast beyond the story', () => {
     const life = lifeIn('cove', 6000, 6000);
     life.discoveries.push('place.tidePools', 'creature.snail');
     await continueLife(page, life);
+    const files: string[] = [];
+    page.on('response', (response) => {
+      const name = /assets\/images\/(.+)\.webp/.exec(response.url())?.[1];
+      if (name && response.ok()) files.push(name);
+    });
     await page.keyboard.press('KeyJ');
     await waitForScene(page, 'Journal');
+    // The mangrove's painted picture comes, though she is in the cove (T345).
+    await expect.poll(() => files).toContain('mangrove.tangle.a');
     await page.keyboard.press('ArrowRight');
+    // Each place reached has its small painting, once, and no other is asked for.
+    const maps = () => files.filter((name) => name.startsWith('map.')).sort();
+    await expect.poll(maps).toEqual(['map.cove', 'map.mangrove', 'map.tidePools']);
     const map = await page.evaluate(() => window.__lvdc?.journal());
     expect(map?.page).toBe('coast');
     expect(map?.entries).toHaveLength(10);

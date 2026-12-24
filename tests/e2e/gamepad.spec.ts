@@ -25,7 +25,11 @@ interface FakePad {
   axes: number[];
 }
 
-type PadWindow = Window & { fakePad: FakePad | null };
+type PadWindow = Window & {
+  fakePad: FakePad | null;
+  /** Called each time the game looks at the pads. */
+  looked: (() => void) | null;
+};
 
 function watchErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -53,7 +57,10 @@ async function holdPad(page: Page, id = XBOX): Promise<void> {
       axes: [0, 0, 0, 0],
     };
     // Plain data stands in for the browser's own pads: the game only reads it.
-    navigator.getGamepads = () => [holder.fakePad as unknown as Gamepad | null, null, null, null];
+    navigator.getGamepads = () => {
+      holder.looked?.();
+      return [holder.fakePad as unknown as Gamepad | null, null, null, null];
+    };
   }, id);
 }
 
@@ -83,25 +90,27 @@ const down = (page: Page, button: number) => set(page, button, 1);
 const up = (page: Page, button: number) => set(page, button, 0);
 
 /**
- * A short press: down until the game has looked at the pad, then up. Both in
- * the page, since a trip to it and back takes a frame each way: where a frame
- * is slow, the press would last long enough to count as held.
+ * A short press: the button is up again before the game's next look at the
+ * pad. Counted in looks and not in frames or seconds: a single frame can take
+ * longer than the time after which a held button goes on by itself.
  */
 async function press(page: Page, button: number): Promise<void> {
   await page.evaluate(
     (at) =>
       new Promise<void>((done) => {
+        const holder = window as unknown as PadWindow;
         const push = (pressed: boolean): void => {
-          const pad = (window as unknown as PadWindow).fakePad;
+          const pad = holder.fakePad;
           if (pad) pad.buttons[at] = { pressed, touched: pressed, value: pressed ? 1 : 0 };
         };
         push(true);
-        requestAnimationFrame(() =>
-          requestAnimationFrame(() => {
+        holder.looked = () => {
+          holder.looked = null;
+          queueMicrotask(() => {
             push(false);
             done();
-          }),
-        );
+          });
+        };
       }),
     button,
   );

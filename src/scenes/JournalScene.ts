@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { app } from '../app';
+import { bringPainted } from '../art/paintedFiles';
 import { BODY_FRAME, BODY_LAYERS } from '../art/painters/body';
 import { ensureTexture } from '../art/TextureFactory';
 import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
@@ -45,11 +46,13 @@ import {
 import { FIELD_NOTES, NOTE_GROUPS } from '../data/fieldNotes';
 import { CARDS, type CardPage } from '../data/journal';
 import { LIFE_LINES } from '../data/lives';
+import { PAINTED_FILES, paintedFile } from '../data/painted';
 import { PROGRESS_DEFS } from '../data/progress';
 import { COMPANIONS, type CompanionId } from '../data/shrimp';
 import { LIVES } from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
+import { drawnRequested } from '../platform/address';
 import { Narrator } from '../systems/Narrator';
 import { onMenuKey } from '../ui/menuKeys';
 import { textStyle } from '../ui/text';
@@ -178,6 +181,12 @@ export class JournalScene extends Phaser.Scene {
 
   /** The watercolours of "The coast" still to paint, one a frame, so that turning the page never stops the game. */
   private wet: { place: MapPlace; x: number; y: number; width: number }[] = [];
+
+  /** Counts the pages drawn, so that a picture that comes late is not laid on another page. */
+  private turned = 0;
+
+  /** Painted pictures whose file did not come: they are drawn by code. */
+  private readonly missing = new Set<string>();
 
   constructor() {
     super('Journal');
@@ -551,6 +560,7 @@ export class JournalScene extends Phaser.Scene {
     this.drawn = [];
     this.inking = [];
     this.wet = [];
+    this.turned++;
     this.drawTabs();
     switch (this.cursor.page) {
       case 'discoveries':
@@ -675,7 +685,33 @@ export class JournalScene extends Phaser.Scene {
     this.keep(this.add.circle(x, y, 7, NEW_DOT, 1));
   }
 
-  /** A picture fitted into a box, faint when not found yet. */
+  /**
+   * Lays a picture once its painted file is there: now if it is, or if it has
+   * none, and otherwise when it comes, unless the page has been turned (T345).
+   */
+  private whenThere(name: string, lay: (late: boolean) => void): void {
+    const painted = PAINTED_FILES.includes(name) && !this.missing.has(name) && !drawnRequested();
+    if (!painted || this.textures.exists(name)) {
+      lay(false);
+      return;
+    }
+    const page = this.turned;
+    void bringPainted(this, name, paintedFile(name)).then((came) => {
+      if (!came) this.missing.add(name);
+      if (page === this.turned && this.scene.isActive()) lay(true);
+    });
+  }
+
+  /** What comes late comes up out of the paper. */
+  private comeUp(image: Phaser.GameObjects.Image): void {
+    this.tweens.add({
+      targets: image,
+      alpha: { from: 0, to: image.alpha },
+      duration: MAP.wet * 1000,
+    });
+  }
+
+  /** A picture fitted into a box, faint when not found yet. One not found stays as drawn by code. */
   private picture(
     name: string | null,
     x: number,
@@ -684,10 +720,16 @@ export class JournalScene extends Phaser.Scene {
     found: boolean,
     faint = 0.12,
   ): void {
-    const image = this.keep(this.add.image(x, y, ensureTexture(this, name ?? 'icon.type.find')));
-    const scale = Math.min(box / image.width, box / image.height);
-    image.setScale(scale);
-    if (!found) image.setTint(PENCIL).setAlpha(faint);
+    const wanted = name ?? 'icon.type.find';
+    const lay = (late: boolean): void => {
+      const image = this.keep(this.add.image(x, y, ensureTexture(this, wanted)));
+      const scale = Math.min(box / image.width, box / image.height);
+      image.setScale(scale);
+      if (!found) image.setTint(PENCIL).setAlpha(faint);
+      if (late) this.comeUp(image);
+    };
+    if (found) this.whenThere(wanted, lay);
+    else lay(false);
   }
 
   private chooseOnClick(object: Phaser.GameObjects.GameObject, index: number, then?: () => void) {
@@ -844,7 +886,7 @@ export class JournalScene extends Phaser.Scene {
     });
   }
 
-  /** A place's watercolour, or its pencil line. One not painted yet waits its turn. */
+  /** A place's watercolour, or its pencil line. One that has to be drawn by code waits its turn. */
   private watercolour(entry: MapEntry<MapPlace>, x: number, y: number, width: number): void {
     if (!entry.reached) {
       const line = this.keep(this.add.graphics());
@@ -859,10 +901,16 @@ export class JournalScene extends Phaser.Scene {
       return;
     }
     const one = { place: entry.place, x, y, width };
-    if (this.textures.exists(`map.${entry.place}`)) this.layWatercolour(one);
-    // The chosen one is seen first, so it is painted first.
-    else if (width === MAP.large.width) this.wet.unshift(one);
-    else this.wet.push(one);
+    const name = `map.${entry.place}`;
+    this.whenThere(name, (late) => {
+      if (this.textures.exists(name)) {
+        const image = this.layWatercolour(one);
+        if (late) this.comeUp(image);
+      }
+      // The chosen one is seen first, so it is painted first.
+      else if (width === MAP.large.width) this.wet.unshift(one);
+      else this.wet.push(one);
+    });
   }
 
   private layWatercolour({ place, x, y, width }: JournalScene['wet'][number]) {
@@ -873,8 +921,7 @@ export class JournalScene extends Phaser.Scene {
   private paintOne(): void {
     const next = this.wet.shift();
     if (!next) return;
-    const image = this.layWatercolour(next).setAlpha(0);
-    this.tweens.add({ targets: image, alpha: 1, duration: MAP.wet * 1000 });
+    this.comeUp(this.layWatercolour(next));
   }
 
   /**

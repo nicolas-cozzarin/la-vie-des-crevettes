@@ -60,3 +60,5 @@ A log, to search and not to read through: the questions once open in [09-decisio
 2026-12-23, the open sea: too long and too boring. Yes to about two minutes, a current that carries her, one danger on the way and the others seen from far (D61). The longer ending of open 93 is shortened again with it (T323).
 
 2026-12-24, four small corrections of wording (T260): no to "less" in place of "far less" in `card.grooming` and `fact.grooming`, which stay as they were, with "remember it's a game!". The other three go in, as the author had been told that a number not answered counts as a yes: common prawns in `card.balance`, "since the 1970s" in `card.whereMangrove`, "can jump" in `note.drift.copepod` (T261). These were items 100 to 103.
+
+2026-12-24, the Argentine narrator's voice, of three to listen to: the second, older and husky (T184).

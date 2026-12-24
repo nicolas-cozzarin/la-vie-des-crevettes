@@ -306,7 +306,7 @@ Almost nothing. Design positions:
 
 | Line | When | Look | Timing |
 |------|------|------|--------|
-| Narration | Story moments, first moods | Fraunces 36 px, paper colour, soft dark shadow, no plate | In 0.6 s. Holds 4 s plus 0.06 s per letter, or until its spoken line ends plus 1 s if that is longer (D47). Out 0.8 s. At least 20 s between lines, except a first-mood line, which may come at once |
+| Narration | Story moments, first moods | Fraunces 36 px, paper colour, soft dark shadow, no plate | In 0.6 s. Holds 4 s plus 0.06 s per letter, or until its spoken line ends plus 1 s if that is longer (D47). Out 0.8 s. At least 20 s before a line that is not a must line. A warning shortens the line before it (doc 13; T311) |
 | Prompt | An action is possible, first three times | Atkinson 30 px on a paper pill, as built | Stays while possible. In and out 0.5 s |
 | Lesson | A button is of use for the first time (doc 03, "Lessons"; T306) | A paper card in the prompt's place: the keys, drawn, and a few words. Green with a tick once done | Until it is done. In and out 0.3 s |
 | Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s, or 7 s for the first card ever (T167). One at a time, queued. A low bell, two for an achievement |

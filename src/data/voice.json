@@ -504,6 +504,10 @@
       "of": "58eed8b8",
       "seconds": 3.32
     },
+    "narr.f.tight": {
+      "of": "67e719fe",
+      "seconds": 2.17
+    },
     "narr.f.wall": {
       "of": "38d9047b",
       "seconds": 3.32
@@ -1121,6 +1125,10 @@
     "narr.f.thin": {
       "of": "a5845a01",
       "seconds": 3.21
+    },
+    "narr.f.tight": {
+      "of": "2833b2dc",
+      "seconds": 2.43
     },
     "narr.f.wall": {
       "of": "c45d106b",

@@ -1,7 +1,7 @@
 import type { EventBus } from '../core/events';
 import type { Mood } from '../core/feelings/mood';
 import type { DayPhase } from '../core/feelings/types';
-import type { GameEvents } from '../core/gameEvents';
+import type { GameEvents, ThreatKind } from '../core/gameEvents';
 import type { GateMomentStage } from '../core/pond/moment';
 import { Story, type StoryEvent } from '../core/progress/Story';
 import { hasEaten, isFree, type Life } from '../core/progress/life';
@@ -17,6 +17,8 @@ export interface StoryFrame {
   hunger: number;
   mood: Mood;
   sensing: boolean;
+  /** Sense shows at least one trail (doc 13, `narr.c1.sensed`). */
+  trails?: boolean;
   /** Sense shows where danger was (doc 13, `narr.sensedDanger`). */
   sensedDanger?: boolean;
   tucked: boolean;
@@ -28,6 +30,10 @@ export interface StoryFrame {
   veryHungry: boolean;
   /** A threat's visit is under way. */
   visit: boolean;
+  /** The hunter that is here now, until it goes. */
+  hunter?: ThreatKind | null;
+  /** Something she eats grows or drifts in this place. */
+  foodHere?: boolean;
   /** BL to the nearest other shrimp. */
   nearestShrimp: number;
   /** In the way out of the place. */
@@ -50,8 +56,6 @@ export interface StoryFrame {
   zones?: ReadonlySet<string>;
   /** The net's cue: its engine is heard and nothing yet seen (doc 13, `narr.c4.sound`). */
   netCue?: boolean;
-  /** The hull's shadow is over the player (doc 13, `narr.c4.hull`). */
-  underHull?: boolean;
   /** Seconds with no key held (doc 12, `s5.spawn`). */
   stillFor?: number;
   /**
@@ -105,11 +109,17 @@ const ZONE_LINES: Readonly<Record<number, Readonly<Record<string, string>>>> = {
  * open sea, chapters 3 to 5, in release 0.3. The lines of any chapter are
  * said in each. In the free life there are no steps: molts come by feeding,
  * and what is still said is what this shrimp's line has not met yet (T163).
+ *
+ * Each line is true when it is said (D59, T310): one that has to wait for its
+ * turn carries a test of its moment, and is left out if the moment has passed.
  */
 export class StoryTeller {
   readonly story: Story;
   private readonly stops: (() => void)[] = [];
   private time = 0;
+  /** This frame, for the lines that wait: does their moment still last? */
+  private now: StoryFrame | null = null;
+  private mood: Mood = 'calm';
   private calmFor = 0;
   private senseFor = 0;
   private waryFor = 0;
@@ -171,8 +181,11 @@ export class StoryTeller {
 
     on('mood:changed', ({ who, to }) => {
       if (who !== PLAYER) return;
+      this.mood = to;
       if (to === 'content' && !hasEaten(life)) return;
-      if (to !== 'calm') this.narrator.say(`narr.mood.${to}`);
+      // Hunger sends her looking for food, so only where there is some.
+      if (to === 'hungry' && this.now?.foodHere === false) return;
+      if (to !== 'calm') this.narrator.say(`narr.mood.${to}`, undefined, () => this.mood === to);
     });
     on('card:unlocked', ({ id }) => this.narrator.fact(id));
     on('food:eaten', ({ who, kind, first, full, cleared }) => {
@@ -184,17 +197,17 @@ export class StoryTeller {
         whole: full || cleared === true,
         shoal: this.shoalNear,
       });
-      if (first && kind === this.favourite) this.narrator.say('narr.favourite');
+      if (first && kind === this.favourite) this.sayOf('narr.favourite');
     });
     on('greeting', ({ a, b }) => {
       if (a !== PLAYER && b !== PLAYER) return;
       this.hear({ kind: 'greeting' });
     });
     on('bond:changed', ({ with: id, stage, value }) => {
-      if (id === 'nacre' && stage === 'familiar') this.narrator.say('narr.c1.nacre');
+      if (id === 'nacre' && stage === 'familiar') this.sayOf('narr.c1.nacre');
       if (this.chapter === 2 && stage === 'familiar') {
-        if (id === 'brise') this.narrator.say('narr.c2.brise');
-        if (id === 'ecume') this.narrator.say('narr.c2.ecume');
+        if (id === 'brise') this.sayOf('narr.c2.brise');
+        if (id === 'ecume') this.sayOf('narr.c2.ecume');
       }
       this.hear({ kind: 'bond', value });
     });
@@ -235,7 +248,7 @@ export class StoryTeller {
     this.phase = phase;
     if (phase === 'dusk') {
       this.hear({ kind: 'dusk', hidden });
-      this.narrator.say('narr.c2.dusk');
+      this.narrator.say('narr.c2.dusk', undefined, () => this.phase === 'dusk');
     }
   }
 
@@ -251,7 +264,7 @@ export class StoryTeller {
 
   /** The plankton lit up in the shrimp's own wake. */
   glowed(): void {
-    this.narrator.say('narr.c2.glow');
+    this.sayOf('narr.c2.glow');
   }
 
   /** Chapter 2: at dawn the fish comes, until it has come and gone once (doc 12, `s2.fish`). */
@@ -273,7 +286,12 @@ export class StoryTeller {
 
   /** The fish turned to face the shrimp and held still: the warning. */
   fishFaced(): void {
-    this.narrator.say('narr.c2.faces');
+    this.narrator.say('narr.c2.faces', undefined, () => this.now?.hunter === 'fish');
+  }
+
+  /** The shoal is found again, and it is being told: the way on, open now, waits for it (T310). */
+  get tellsFound(): boolean {
+    return this.narrator.tells('narr.c4.all') || this.narrator.tells('narr.c4.some');
   }
 
   /** Sense has been hinted and not yet used: its prompt shows. */
@@ -311,35 +329,42 @@ export class StoryTeller {
 
   update(frame: StoryFrame): void {
     const { dt } = frame;
+    this.now = frame;
+    this.mood = frame.mood;
     const before = this.time;
     this.time += dt;
+    // While a hunter is here, only what is happening is told.
+    this.narrator.holdFacts(!!frame.hunter, 'danger');
+    this.tellHunter(frame);
     if (this.chapter === 2) {
       if (before < BURROW.hint && this.time >= BURROW.hint && !this.everBurrowed) {
         this.narrator.say('narr.c2.sand');
       }
       if (frame.burrowed && !this.everBurrowed) {
         this.everBurrowed = true;
-        this.narrator.say('narr.c2.burrowed');
+        this.sayWhile('narr.c2.burrowed', (now) => now.burrowed);
       }
     }
     // Soft, with a companion close; or close to a companion who is soft (T104).
     if (this.chapter >= 2 && frame.softNotAlone) this.narrator.say('narr.c2.notAlone');
-    if (frame.herSoft) this.narrator.say('narr.c2.herMolt', { name: frame.herSoft });
+    if (frame.herSoft) {
+      const name = frame.herSoft;
+      this.narrator.say('narr.c2.herMolt', { name }, () => this.now?.herSoft === name);
+    }
     this.shoalNear = frame.shoalNear ?? 0;
     this.hear({ kind: 'shoal', area: this.area, near: this.shoalNear });
-    // The net: a sound first, then the light going out above.
-    if (frame.netCue) this.narrator.say('narr.c4.sound');
-    if (frame.underHull) this.narrator.say('narr.c4.hull');
     if (this.sinceNet !== null) {
       this.sinceNet += dt;
-      const searching = !this.story.has('s4.shoal') && this.shoalNear === 0;
-      if (this.sinceNet >= STORY.aloneAfter && searching) this.narrator.say('narr.c4.alone');
+      const searching = () => !this.story.has('s4.shoal') && this.shoalNear === 0;
+      if (this.sinceNet >= STORY.aloneAfter && searching()) {
+        this.narrator.say('narr.c4.alone', undefined, searching);
+      }
     }
     // The first time the shoal is together again after a loss, it is fewer.
     if (this.fewerDue && this.shoalNear >= STORY.regrouped && this.narrator.say('narr.fewer')) {
       this.fewerDue = false;
     }
-    if (this.doorDue && frame.atTheDoor && this.narrator.say('narr.c2.door')) this.doorDue = false;
+    if (this.doorDue && frame.atTheDoor) this.sayWhile('narr.c2.door', (now) => now.atTheDoor);
     // Still among the others, full grown: the spawning (doc 12, `s5.spawn`).
     if (frame.stillFor && frame.stillFor > 0) {
       const zones = [...(frame.zones ?? [])];
@@ -349,10 +374,10 @@ export class StoryTeller {
     // The pond's gate: its water, the others behind the mesh, and leaving them there (T124).
     const pond = frame.pond;
     if (pond) {
-      if (pond.water) this.narrator.say('narr.c3.taste');
+      if (pond.water) this.sayWhile('narr.c3.taste', (now) => now.pond?.water);
       if (pond.atMesh) {
         this.sawOthers = true;
-        this.narrator.say('narr.c3.many');
+        this.sayWhile('narr.c3.many', (now) => now.pond?.atMesh);
       } else if (this.sawOthers && pond.moment === 'after') {
         this.narrator.say('narr.c3.stay');
       }
@@ -361,7 +386,7 @@ export class StoryTeller {
     const zoneLines = ZONE_LINES[this.chapter];
     for (const zone of frame.zones ?? []) {
       const line = zoneLines?.[zone];
-      if (line) this.narrator.say(line);
+      if (line) this.sayWhile(line, (now) => now.zones?.has(zone));
     }
     if (this.sinceFish !== null) this.sinceFish += dt;
     if (this.sinceMolt !== null) {
@@ -374,8 +399,14 @@ export class StoryTeller {
     this.hear({ kind: 'hunger', value: frame.hunger });
     this.senseFor = frame.sensing ? this.senseFor + dt : 0;
     if (frame.sensing) this.hear({ kind: 'sense', seconds: this.senseFor });
+    // The trails are on the screen: the line that says what they are.
+    if (frame.trails && this.senseFor >= STORY.trails) {
+      this.sayWhile('narr.c1.sensed', (now) => now.trails);
+    }
     // Remembered, so not while it is still there.
-    if (frame.sensedDanger && !frame.visit) this.narrator.say('narr.sensedDanger');
+    if (frame.sensedDanger && !frame.visit) {
+      this.sayWhile('narr.sensedDanger', (now) => now.sensedDanger);
+    }
     if (this.sinceFull !== null) {
       const before = this.sinceFull;
       this.sinceFull += dt;
@@ -388,29 +419,40 @@ export class StoryTeller {
       const before = this.sinceHard;
       this.sinceHard += dt;
       if (before < STORY.saltAfterHard && this.sinceHard >= STORY.saltAfterHard) {
-        this.narrator.say('narr.c1.salt');
+        // Only the mangrove opens on that taste, and only in the story does she wait for it.
+        if (this.chapter === 1 && !this.free) this.narrator.say('narr.c1.salt');
       }
     }
 
     // The first calm that lasts 10 s.
     this.calmFor = frame.mood === 'calm' ? this.calmFor + dt : 0;
-    if (this.calmFor >= STORY.calmFor) this.narrator.say('narr.mood.calm');
+    if (this.calmFor >= STORY.calmFor) {
+      this.sayWhile('narr.mood.calm', (now) => now.mood === 'calm');
+    }
     this.waryFor = frame.wary ? this.waryFor + dt : 0;
-    if (this.waryFor >= STORY.waryLine) this.narrator.say('narr.c1.wary');
-    if (frame.tucked) this.narrator.say('narr.c1.cover');
+    if (this.waryFor >= STORY.waryLine && !frame.hunter) this.narrator.say('narr.c1.wary');
+    if (frame.tucked) this.sayWhile('narr.c1.cover', (now) => now.tucked);
     if (frame.tired) this.narrator.say('narr.tired');
     if (frame.grooming) this.narrator.say('narr.groom');
-    if (frame.frozen && frame.visit) this.narrator.say('narr.frozen');
-    if (frame.veryHungry) this.narrator.say('narr.veryHungry');
-    if (frame.nearestShrimp <= STORY.meet) this.narrator.say('narr.c1.meet');
+    if (frame.frozen && frame.hunter) {
+      this.sayWhile('narr.frozen', (now) => now.frozen && now.hunter);
+    }
+    if (frame.veryHungry && frame.foodHere !== false && !frame.hunter) {
+      this.narrator.say('narr.veryHungry');
+    }
+    if (frame.nearestShrimp <= STORY.meet && !frame.hunter) {
+      this.sayWhile('narr.c1.meet', (now) => now.nearestShrimp <= 2 * STORY.meet && !now.hunter);
+    }
     // Waiting to molt out in the open, the body asks for cover.
     this.premoltFor = frame.premolt ? this.premoltFor + dt : 0;
-    if (this.premoltFor >= STORY.notHere && !frame.tucked) this.narrator.say('narr.c1.notHere');
+    if (this.premoltFor >= STORY.notHere && !frame.tucked) {
+      this.sayWhile('narr.c1.notHere', (now) => now.premolt && !now.tucked);
+    }
     // At a way out that is still closed. Beyond the channel, the life is still being made.
-    if (frame.atWayOut && !this.free) {
+    if (frame.atWayOut && !this.free && !this.tellsFound) {
       const end = CHAPTERS.find((one) => one.chapter === this.chapter)?.end;
       const open = end !== undefined && this.story.has(end);
-      this.narrator.say(open ? 'end.continued' : 'narr.c1.closed');
+      this.sayWhile(open ? 'end.continued' : 'narr.c1.closed', (now) => now.atWayOut);
     }
     if (this.wokeNow) {
       this.narrator.say('narr.cornered');
@@ -418,12 +460,35 @@ export class StoryTeller {
     }
   }
 
+  /** The hunter that is here: what it is, and what to do (doc 13; T311). */
+  private tellHunter(frame: StoryFrame): void {
+    if (frame.hunter === 'bird' && !frame.tucked) {
+      this.sayWhile('narr.c1.bird', (now) => now.hunter === 'bird' && !now.tucked);
+    }
+    // The net: a sound first, then the boat, as its shadow comes in, and what it pulls.
+    if (frame.hunter === 'net') {
+      if (frame.netCue) this.sayWhile('narr.c4.sound', (now) => now.netCue);
+      else this.sayWhile('narr.c4.hull', (now) => now.hunter === 'net');
+    }
+  }
+
+  /** Says a line that is true while `lasts`, a test of the frame its turn comes on. */
+  private sayWhile(key: string, lasts: (now: StoryFrame) => unknown): void {
+    this.narrator.say(key, undefined, () => this.now !== null && !!lasts(this.now));
+  }
+
+  /** Says a line about something that has just happened: soon, or not this time. */
+  private sayOf(key: string): void {
+    const from = this.time;
+    this.narrator.say(key, undefined, () => this.time - from <= STORY.late);
+  }
+
   /** The coast after the story: the way to it, and what its tide does (doc 13; T229). */
   private tellCoast({ door, ebb, alone, arm }: NonNullable<StoryFrame['coast']>): void {
-    if (door && this.chapter > 0) this.narrator.say('narr.coast.door');
-    if (ebb) this.narrator.say('narr.coast.ebb');
-    if (alone) this.narrator.say('narr.coast.alone');
-    if (arm) this.narrator.say('narr.coast.arm');
+    if (door && this.chapter > 0) this.sayWhile('narr.coast.door', (now) => now.coast?.door);
+    if (ebb) this.sayWhile('narr.coast.ebb', (now) => now.coast?.ebb);
+    if (alone) this.sayWhile('narr.coast.alone', (now) => now.coast?.alone);
+    if (arm) this.sayOf('narr.coast.arm');
     if (this.area === 'tidePools' && this.time >= STORY.coastPassing) {
       this.narrator.say('narr.coast.passing');
     }
@@ -436,17 +501,17 @@ export class StoryTeller {
 
   /** Nacre noticed a threat first, and the player felt her alarm (doc 13, `narr.c2.alarm`). */
   nacreAlarm(): void {
-    if (this.chapter === 2) this.narrator.say('narr.c2.alarm');
+    if (this.chapter === 2) this.sayWhile('narr.c2.alarm', (now) => now.hunter);
   }
 
   /** The turtle's shadow over the player, the first time (doc 13, `narr.c2.turtle`). */
   turtleShadow(): void {
-    if (this.chapter === 2) this.narrator.say('narr.c2.turtle');
+    if (this.chapter === 2) this.sayOf('narr.c2.turtle');
   }
 
   /** The player's tail flip startled a shrimp that does not know it yet. */
   startledStranger(): void {
-    this.narrator.say('narr.tooFast');
+    this.sayOf('narr.tooFast');
   }
 
   /** A phase of the player's molt began. The last one has its own lines (doc 13). */
@@ -475,7 +540,7 @@ export class StoryTeller {
 
   /** The free life: still among the others at sea, and not full grown yet (T163, T167). */
   notYetGrown(): void {
-    this.narrator.say('narr.c5.notYet');
+    this.sayOf('narr.c5.notYet');
   }
 
   /** A part of the spawning began: the eggs rising, and the one that opens (doc 13). */
@@ -498,33 +563,32 @@ export class StoryTeller {
 
   private stepDone(id: string): void {
     if (id === 's1.fill') {
-      this.narrator.say('narr.c1.full');
+      this.sayOf('narr.c1.full');
       this.sinceFull = 0;
-    } else if (id === 's1.sense') {
-      this.narrator.say('narr.c1.sensed');
     } else if (id === 's1.bird') {
-      this.narrator.say('narr.c1.birdGone');
+      this.sayOf('narr.c1.birdGone');
     } else if (id === 's1.greet') {
-      this.narrator.say('narr.c1.greet');
+      this.sayOf('narr.c1.greet');
       this.sinceGreet = 0;
     } else if (id === 's2.dusk') {
-      this.narrator.say('narr.c2.graze');
+      this.sayOf('narr.c2.graze');
     } else if (id === 's2.bond') {
-      this.narrator.say('narr.c2.call');
+      this.sayOf('narr.c2.call');
     } else if (id === 's2.fish') {
-      this.narrator.say('narr.c2.fishGone');
+      this.sayOf('narr.c2.fishGone');
       this.sinceFish = 0;
     } else if (id === 's2.molt') {
       this.sinceMolt = 0;
     } else if (id === 's4.net') {
-      this.narrator.say('narr.c4.after');
+      this.sayOf('narr.c4.after');
       this.sinceNet = 0;
     } else if (id === 's4.shoal') {
-      // "Every one" only if it is: after a loss, "Fewer than before" comes in its place (T121).
-      if (!this.lostHere) this.narrator.say('narr.c4.all');
+      // "All here" only if they are (T121). The loss is told here, not a second time.
+      this.narrator.say(this.lostHere ? 'narr.c4.some' : 'narr.c4.all');
+      this.fewerDue = false;
       this.sinceNet = null;
     } else if (id === 's5.blue') {
-      this.narrator.say('narr.c5.edge');
+      this.sayOf('narr.c5.edge');
     }
   }
 }

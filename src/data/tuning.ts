@@ -1355,6 +1355,8 @@ export const NARRATION = {
   hold: 4,
   perLetter: 0.06,
   fadeOut: 0.8,
+  /** A card's fact waits this long, so that the line of what brought it goes first (T310). */
+  settle: 2,
 };
 
 /** A place's name when it is first entered (doc 13, "Places"). Seconds. */
@@ -1535,6 +1537,10 @@ export const STORY = {
   calmFor: 10,
   /** Into the first wary time, its line. */
   waryLine: 8,
+  /** A line about something that has just happened is said within this, or not at all (T310). */
+  late: 12,
+  /** With Sense held this long the trails are plain to see, and their line comes (T310). */
+  trails: 1,
   /** The first shrimp this close is met. BL. */
   meet: 4,
   /** Into the wait for the molt, out in the open, the body asks for cover. */

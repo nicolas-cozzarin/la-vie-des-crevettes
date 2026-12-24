@@ -206,27 +206,12 @@ Second person, present tense, from inside the body. French uses "tu". The player
 
 Rules:
 - Twelve words at most. One line at a time. At least 20 seconds between lines. Lines have two weights (T33): a "must" line waits its turn, any other is dropped if a line showed in the last 20 seconds. Doc 13 lists them.
-- Senses and body first. No facts, no numbers, no opinions.
+- Everyday words, no images and no riddles: what is happening, or what to do now (D59). No numbers, no opinions.
+- True on the screen when it is said. A line whose moment has passed is left out (T310).
 - Facts are the narrator's other voice (D48): when a card comes, its fact is said in short, a must line of 18 words at most, third person, present tense, with numbers where the card has them. Doc 13, "Facts, said short".
 - Never the word "shrimp" as a category. The narration does not know it is a shrimp.
 
-Samples. The whole script is in doc 13, and its wording wins over these lines:
-
-| Moment | English | Français |
-|--------|---------|----------|
-| Start of Drift | The tide carries you. You are very small. | La marée te porte. Tu es toute petite. |
-| First hunger | Something in you pulls toward the green. You are hungry. | Quelque chose en toi tire vers le vert. Tu as faim. |
-| First taste | It is good. | C'est bon. |
-| First fear | Your body pulls tight. You are afraid. | Ton corps se serre. Tu as peur. |
-| After the bird | The shadow is gone. Your legs loosen. | L'ombre est partie. Tes pattes se relâchent. |
-| First curiosity | Something you do not know yet. | Quelque chose que tu ne connais pas encore. |
-| First meeting | Another one, like you. | Une autre, comme toi. |
-| Before a molt | Your shell has become too small. | Ta carapace est devenue trop petite. |
-| Nacre alarmed | Nacre has stopped. Something is wrong. | Nacre s'est arrêtée. Quelque chose ne va pas. |
-| The channel | The water wants to leave. So do you. | L'eau veut partir. Toi aussi. |
-| The shadow | A sound with no shape. | Un bruit sans forme. |
-| Open sea | There is no edge here. | Ici, il n'y a plus de bord. |
-| Spawning | They rise from you like dust in light. | Ils montent de toi comme une poussière dans la lumière. |
+The whole script is in doc 13.
 
 ## Words
 

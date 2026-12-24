@@ -676,11 +676,11 @@ The first bird, chapter 1. The player walks into the clearing.
 | 0.0 | Trigger `first-bird`. Stage: cue | Calm | A low swell begins |
 | 0.5 | The shadow enters from the north-east | | A wide soft shadow sliding over the mud |
 | 1.5 | The shadow crosses the player | Fear 0 to 0.30. Startle flinch | Other shrimp freeze. Edges begin to darken |
-| 2.5 | Stage: presence. First leg lands 5 BL away | Predator in sight: fear 0.80. Mood: afraid | A leg, a ring of ripples. Music drops to the drone. Narration: "Your body pulls tight. You are afraid." |
+| 2.5 | Stage: presence. First leg lands 5 BL away | Predator in sight: fear 0.80. Mood: afraid | A leg, a ring of ripples. Music drops to the drone. Narration: "A shadow is hunting you. Hide, quickly.", unless she is hidden already |
 | 3.7 | Second leg lands | | A second ring |
 | 2.5 to 10.5 | The head shadow searches. Gains are halved | If the player tucks under a tangle: `hidden`, notice falls, fear eases to 0.5 and holds there | The tangle turns see-through. Sound muffles. The edges ease a little |
 | 10.5 | Presence ends unnoticed. Stage: release | Fear falls at 0.2 per second | The legs lift. The shadow slides off. A settling tone |
-| 11.0 | | Fear below 0.4. Mood leaves afraid. `wary` for 20 s | Edges ease. Narration: "The shadow is gone. Your legs loosen." Card "Fear" unlocks |
+| 11.0 | | Fear below 0.4. Mood leaves afraid. `wary` for 20 s | Edges ease. Narration: "The shadow is gone. You can move again." Card "Fear" unlocks |
 | 14.5 on | Stage: idle. No threat for 60 s | Wary. Antennae high | The uneasy track thins away |
 
 If the player runs about in the open instead, notice reaches 1 at about 6 s, the ring appears with its long first warning of 1.3 s, and nearly everyone walks out of it.

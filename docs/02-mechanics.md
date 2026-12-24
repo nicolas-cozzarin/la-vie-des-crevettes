@@ -138,7 +138,7 @@ No bars. Each mood changes four things at once, so it cannot be missed.
 | Afraid | Antennae pinned back, body flat, tail fan shut | Short jerky bursts | Music drops to a low drone, sound muffled | Edges darken, view narrows |
 
 Also:
-- The first time each mood occurs, one line of narration names it. "Your body pulls tight. You are afraid."
+- The first time each mood occurs, one line of narration names it. "You are afraid. Your whole body is tense."
 - A change of mood takes at least 0.5 s, so the player always sees it happen.
 - Body colour follows the ground the shrimp is on, as in life. Mood colour belongs to the screen, not the body.
 

@@ -73,6 +73,8 @@ export const openSea: AreaDef = {
   ],
   // Others have come, and keep loosely together in the blue (doc 11, zone D; T123).
   gathering: 'D',
+  // Nothing shows in the blue where the place ends (T303).
+  openEdges: ['left', 'top', 'bottom'],
 
   zones: [
     { id: 'A', zone: { x: 4700, y: 0, w: 1300, h: 6000 } },

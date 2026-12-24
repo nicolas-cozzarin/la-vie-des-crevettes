@@ -21,6 +21,7 @@ The pieces are by one composer, Scott Buckley, so that the game sounds like one 
 | Lagoon | Petrichor: synth pads and soft piano |
 | Channel, and on into the shadow | Permafrost: strings and synth that ebb |
 | Open sea | Aurora: slow synths and strings |
+| The coast after the story | Ephemera: a solo cello over synths, "constructed from beach field recordings" |
 | Afraid, anywhere | Computations in a Snowstorm, without its cello |
 | Social | Wind chimes, recorded in the wind |
 | Curious | A glass harp |
@@ -54,8 +55,13 @@ One bed per area, looping, always on under the music.
 | Mangrove | Close water, muffled birds and insects from above the surface, drips |
 | Lagoon | Light surf far off, and the crackle of snapping shrimp, which is the real sound of warm shallow seas |
 | Channel | Moving water, a low rush |
-| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it |
+| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it. As the net passes, its weight dragged along the bed (`amb.netDrag`, T331; its file still to come) |
 | Open sea | Wide, very low, almost silent |
+| Tide pools (the coast after the story) | The swell heard under water beside rocks, coming in, bubbling and going, and the small ticks of what lives in a rock pool |
+| Cove | Small waves on sand, heard through the water, soft and even. Each wave of the surf has its own sound over it |
+| Reef | The lagoon's: snapping shrimp crackle on reefs too |
+| Boulders | The tide pools'. In the caves the water and the music are muffled, more the further in (`SOUND.mix.cave`) |
+| Blue edge | The open sea's, with the long call now and then |
 | The tank (the other life) | A pump's steady hum, the hiss of air, bubbles breaking. Made by code (T158) |
 | The bag | Water heard through plastic, sloshing as the bag sways. Made by code (T158) |
 | The pond | The paddle wheels' churn heard through the water, beating as their paddles hit it, and a pump's hum under it. Made by code (T158) |
@@ -73,8 +79,8 @@ All small and soft.
 
 | Event | Sound |
 |-------|-------|
-| Walking | Faint, dry ticks on the bed |
-| Swimming | A soft flutter |
+| Walking | Many tiny soft taps, one for each foot, slower as she slows (T181) |
+| Swimming | The same in the water: a soft beat for each pair of swimmerets |
 | Tail flip | A short whoosh with one click |
 | Grazing | Tiny crunches |
 | First taste, favourite food | One warm note |
@@ -82,7 +88,7 @@ All small and soft.
 | Greeting | Two light taps |
 | Hiding under cover | A rustle |
 | Burrowing | Sand hiss, while digging in or out |
-| Molting | A soft crack, then a long breath-like release |
+| Molting | A soft crack as the shell of the head comes off, then a long breath-like release as the tail comes free (T325) |
 | Discovery, challenge done | A single low bell |
 | Achievement | Two low bells |
 | Threat cue | A low swell. Not a sting |
@@ -92,12 +98,23 @@ All small and soft.
 | Cornered | Sound drops out, then returns slowly |
 | Relief | A falling, settling tone |
 | The long call in the deep | One low call, far away, never explained (doc 11, `thing.longSound`) |
+| The blowhole | A burst of water out of rock, heard through the water, louder the nearer it is (T180) |
+| The cove's surf | A small wave that runs up the sand and drains back, in time with the one on screen (T180) |
+| Spiny lobster | A short, dry rasp, louder the nearer it is. No recording of one is in the public domain, so a small wooden scraper stands in for it |
 | Heartbeat | Two soft low thumps on each beat, heard only while the heart beats fast: wary, afraid, or racing after a fright. Made by code, not a file (doc 18, `pulse`; T128) |
 | Menus | Paper, soft taps |
 
+### Steps
+
+Her legs are heard one by one, not as a loop. The three back pairs each tap once a stride, when the rig sets the foot down, so what is heard is what is seen: about 22 taps a second at a full walk, a few when she creeps. Slow steps are softer too. The five pairs of swimmerets beat one after the other, the last first. The rule is `src/core/audio/patter.ts`, its numbers `SOUND.steps` and `SOUND.strokes`. Each tap is one of six, a little higher or lower each time.
+
+### Near and far
+
+Most sounds are the shrimp's own or are cues, and are heard as they are. The blowhole, the surf and the lobster come from one spot: they are full beside it and fall away to nothing at `SOUND.reach`, in body lengths (`src/core/audio/near.ts`).
+
 ## Levels
 
-- Music sits about 6 dB under the effects. Ambience sits under the music.
+- The effects are quiet: `SOUND.bus.effects` is 0.4, less than half of what it was, since the author found them too loud (2026-12-23, T181). The splash, the charge and the bird's step are softer still. Ambience sits under the music.
 - No sound reaches full scale. Peaks stay below -6 dBFS: a limiter at the end holds them there, whatever the sliders say.
 - As played with the sliders where they start: a calm place at about -30 LUFS, a fright at about -20, the voice at about -22 (T176).
 - The threat cue is felt more than heard. There are no jump scares.
@@ -157,7 +174,7 @@ npm run voice -- add fr <folder>   take in a folder of recordings, one file per 
 npm run voice -- prune             drop the recordings of lines that are gone
 ```
 
-`tools/voice/README.md` says how to record. Lines whose words are not settled wait in `tools/voice/waiting.json`. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. 112 recordings in each language, about 4 MB per language. A chapter's lines load when it begins, and only in the language played.
+`tools/voice/README.md` says how to record. Lines whose words are not settled wait in `tools/voice/waiting.json`. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. About 5 MB per language. A chapter's lines load when it begins, and only in the language played.
 
 ## Credits process
 
@@ -167,11 +184,11 @@ A sound file is not added to the game until it has a row in `CREDITS.md` with: f
 
 - Two encodings of each file so every browser can play it: OGG and M4A.
 - Effects and the two music layers: mono. Ambience: stereo, about 112 kbps. Music: stereo, about 90 kbps.
-- Budget: 12 MB of audio in total in one encoding, 3 MB for the first release. It is nearly spent: 11.7 MB on 2026-12-23, of which 7.9 MB is music. A place loads about 2 MB.
+- Budget: 16 MB of audio in total in one encoding, 3 MB for the first release. It was 12 MB for the story and grew with the coast after it (T180). Spent: 14.1 MB on 2026-12-23, of which 8.6 MB is music. A place loads about 2 MB, so the total does not slow the game's start.
 - Each area's music and ambience load when the area loads, not at start-up, and are let go of when it is left. The small sounds load as soon as sound may play, so that the first of each is heard.
 - A small sound heard often has two or three files, and strays a little in speed and level each time.
 - A name with nothing to play yet is on the `SILENT` list in `src/data/sounds.ts`, with what it waits for. A test fails on a name that is silent and not listed.
-- The voice is MP3 alone, which every browser plays. It is counted apart from the budget: about 4 MB per language, of which a player loads one.
+- The voice is MP3 alone, which every browser plays. It is counted apart from the budget: about 5 MB per language, of which a player loads one.
 
 ## Sounds for the first release
 

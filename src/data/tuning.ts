@@ -45,6 +45,20 @@ export const MOTION: MotionTuning = {
   liftTime: 0.22,
 };
 
+/** The walking legs: BL walked in one stride, and radians of it between a leg and the next one forward. */
+export const LEGS = { stride: 0.4, apart: 2.4 };
+
+/**
+ * The feet heard on the bed (doc 05, "Steps"; T181): those of the three back
+ * pairs, each when the rig sets it down, which is when it is furthest forward.
+ */
+const FEET = [0, 1, 2].flatMap((pair) =>
+  [0, 0.5].map((side) => {
+    const at = 0.25 - (pair * LEGS.apart) / (2 * Math.PI) - side;
+    return { at: at - Math.floor(at), level: 1 - 0.15 * pair };
+  }),
+);
+
 /** Water that runs (doc 02, "Current"; T110). Each area's currents are in its data file, in pixels per second. */
 export const CURRENT = {
   /** Share of the current that carries a shrimp walking or resting on the bed: its legs hold on. */
@@ -602,6 +616,7 @@ export const SILT = {
   dig: { count: 5, spread: 0.45, from: 0.45, to: 1.5, life: 3.5, alpha: 0.9 },
   out: 2,
   kick: { along: -0.5, from: 0.35, to: 1, life: 2.2, alpha: 0.85 },
+  wash: { every: 0.7, from: 0.7, to: 2, life: 2.4, alpha: 0.9 },
   drift: 0.6,
   most: 24,
 };
@@ -994,6 +1009,8 @@ export const SENSE = {
   fade: 0.65,
   /** The same for a violet ribbon: a place remembered thins less than a scent (T205). */
   dangerFade: 0.25,
+  /** The way of the story's aim, when it is far: its ribbon ends this far along the range (T302). */
+  aimReach: 0.6,
   /** Seconds for the ribbons to come and to go. */
   fadeTime: 0.4,
   /** A hungry shrimp sees food ribbons this close without Sense, BL, and how faint. */
@@ -1167,6 +1184,18 @@ export const CREATURES = {
     outTime: 1,
     gentle: 1,
   },
+  /** Doc 11, "Barnacles" (T296). BL and seconds. */
+  barnacles: {
+    near: 1.6,
+    rushed: 3,
+    calm: 2,
+    spread: 2,
+    shut: 0.2,
+    open: 0.8,
+    beat: { min: 1.6, max: 2.6 },
+  },
+  /** The mud balls round a crab's burrow (T295): how wide they lie, and how far off they are seen, BL. */
+  pellets: { width: 1.15, seen: 2.6 },
   fish: {
     spread: 1.9,
     wide: 1.3,
@@ -1226,6 +1255,8 @@ export const CREATURES = {
 /** The threat director (doc 10, "Threats"). Seconds unless said. */
 export const THREAT = {
   gap: 60,
+  /** One that a trigger or the story calls need not wait as long: a way out may wait for it (T319). */
+  calledGap: 18,
   roll: 10,
   meanWait: 150,
   /** BL. */
@@ -1273,30 +1304,54 @@ export const BIRD = {
 /** The hunting fish (doc 10, "The hunting fish"). Distances in BL, times in seconds. */
 export const FISH = {
   length: 4.5,
-  patrol: { speed: 2, radius: 5 },
+  patrol: { speed: 2, radius: 5, behind: 3.2 },
   /** It comes in from the edge of the view, a little faster than it patrols. */
   arrive: { from: 6, speed: 3 },
   turn: 0.9,
-  room: 3,
-  roomMargin: 1,
-  face: 0.6,
-  pause: 0.5,
+  /** The middle of its circle keeps this near the shrimp, so that its visit is seen (T315). */
+  near: 3,
+  /** Sharper eyes than the bird's: a shrimp that moves in view is soon seen (T315). */
+  notice: { hidden: -1, still: -0.3, walk: 0.9, swim: 1.6, flip: 0.8, far: 0.8, first: 1 },
+  /** A little faster than a shrimp swims, 2.5, and slower than its tail flips (T316). */
+  follow: { speed: 3.2, turn: 2.4, before: 2.4, slowing: 1.2 },
+  see: { moving: 7, still: 5, again: 5 },
+  flipLag: 0.5,
+  search: { at: 0.8, radius: 1.8, speed: 2.2 },
+  strike: { from: 5.2, aim: 0.3 },
+  room: 3.6,
+  roomMargin: 0.8,
+  pause: 0.6,
+  firstPause: 1,
+  firstWide: 1.2,
   charge: { speed: 9, reach: 10 },
   hit: 0.7,
   recover: 1.6,
   recoverSpeed: 2.5,
-  charges: 3,
-  giveUp: { hidden: 2, far: 8, seconds: 12 },
-  range: 7,
+  charges: 4,
+  giveUp: { unseen: 3, seconds: 24 },
+  range: 8,
   sight: 8,
   shadowReach: 3,
   missReach: 3,
-  sidestep: { near: 1.5, after: 0.6 },
+  /** A whole flip goes 3.6 BL, and may be made at any moment of the warning (T317). */
+  sidestep: { near: 4, after: 0.9 },
   leave: { speed: 4, bend: 0.35 },
   /** Tail beats a second on patrol, and in the pause before a charge. */
   tail: { slow: 1.1, fast: 4.5 },
   /** Radians the tail swings either way at most (doc 14). */
   swing: 0.18,
+  /** From this speed on, it stirs the silt beneath it (T318). */
+  wash: 4,
+};
+
+/** The view while the hunting fish is about (T318). Zooms as shares of the usual one, times in seconds, distances in BL. */
+export const CHASE_VIEW = {
+  visit: 0.9,
+  chase: 0.76,
+  out: 0.8,
+  back: 2,
+  lean: 0.25,
+  leanMost: 1.4,
 };
 
 /** The net (doc 10, "The net"; T120). Distances in BL, times in seconds. */
@@ -1314,8 +1369,77 @@ export const NET = {
   engineGrow: 0.05,
   /** How much the screen darkens under the grid, as Sense dims it. */
   dim: 0.22,
-  /** Stirred silt (doc 11, `fx.silt`): a cloud every so many BL the grid goes, in BL across, hanging 20 s. */
-  silt: { every: 1.6, size: [3, 6] as [number, number], hang: 20, thin: 4, alpha: 0.85 },
+  /**
+   * The wall of dust (doc 10, "The net"; T330), as `DustTuning` says: thick
+   * soon after the front has passed, hanging 20 s, then thinning. A shrimp is lost
+   * from sight about 1.5 BL into it.
+   */
+  dust: {
+    lead: 0.5,
+    rise: 1.5,
+    hang: 20,
+    thin: 7,
+    spill: 1.4,
+    spread: 5,
+    soft: 1.6,
+    hides: [0.08, 0.55] as [number, number],
+    billow: { gap: 1.3, size: [1.8, 3.4] as [number, number], late: 0.45 },
+    /** How dense a billow is. */
+    alpha: 0.95,
+    /** The shrimp sees what is near: BL within which the dust is at its thinnest, and beyond which it is whole. */
+    clear: { from: 0.7, to: 2.4, left: 0.28 },
+    /**
+     * The front of it, boiling up off the bed, in rows one behind the other: BL
+     * between two in a row, BL from new to old, BL it is left behind by, seconds.
+     */
+    boil: {
+      rows: 2,
+      gap: 0.6,
+      size: [0.7, 2.5] as [number, number],
+      behind: 1.7,
+      lasts: [0.9, 1.6] as [number, number],
+      alpha: 1,
+      /** At each side edge it is this many times larger. */
+      corner: 1.6,
+    },
+    /** The wall's own shade on the bed before it: BL deep, and how dark. */
+    shade: { deep: 3.4, alpha: 0.6 },
+  },
+  /** How the bed shakes (T331), and the grains that jump on it: how many in view, pixels, and how high, in BL. */
+  shake: {
+    cue: 0.45,
+    hull: 0.6,
+    hullReach: 8,
+    gridReach: 9,
+    ease: 0.5,
+    view: { px: 6, often: 7.5 },
+    grains: { count: 70, size: [4, 9] as [number, number], hop: 0.13, lasts: 0.32 },
+  },
+  /** The shrimp that run ahead of it (T332), as `RunnerTuning` says. */
+  runners: {
+    count: 12,
+    from: [0.4, 2] as [number, number],
+    beyond: 6.2,
+    wide: 2.9,
+    apart: 0.8,
+    fresh: 2.8,
+    tired: 0.75,
+    stamina: [0.7, 2.3] as [number, number],
+    flip: { near: 1.1, far: 1.2, lasts: 0.24, most: 2, rest: 0.45 },
+    aside: 0.35,
+    slant: 0.75,
+  },
+  /** The plants it tears off (T333), as `GrassTuning` says. A torn blade is this many BL long. */
+  grass: {
+    leans: 2.4,
+    turn: 0.5,
+    blades: [3, 6] as [number, number],
+    speed: [0.5, 1.3] as [number, number],
+    settle: [6, 13] as [number, number],
+    blade: 0.62,
+  },
+  /** The net's shadow pulls in surges: BL to and fro, and seconds from one to the next. Not with reduced motion. */
+  surge: { far: 0.16, every: 1.3 },
   /**
    * What it leaves on the bed (T250): swept sand at this strength between two
    * furrows this many BL wide, thinning out over so many BL under the grid. A
@@ -1370,6 +1494,29 @@ export const PLACE_NAME = {
  * one every `forget` seconds. Under `unminded`, the shrimp does not react.
  */
 export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
+
+/**
+ * The buttons taught as they are first needed (doc 03, "Lessons"; T306).
+ * Seconds, but `grains`: how many are eaten before that lesson is done.
+ */
+export const LESSON = {
+  rest: 1.5,
+  tick: 1.2,
+  linger: 1,
+  optional: {
+    steer: { stay: 12, times: 1 },
+    grains: { stay: 16, times: 1 },
+    dart: { stay: 10, times: 2 },
+    journal: { stay: 10, times: 2 },
+    pause: { stay: 8, times: 2 },
+  },
+  /** How long each has to be done before it counts as learned. */
+  steering: 1,
+  moving: 1.5,
+  eating: 0.8,
+  sensing: 0.8,
+  grains: 3,
+};
 
 /** The controls for a finger, in CSS pixels (doc 03; T162). The buttons are in `src/data/touch.ts`. */
 export const TOUCH = {
@@ -1505,9 +1652,9 @@ export const STORY = {
   /** After the shrimp is full, the Sense hint and its prompt. */
   senseHint: 5,
   /** After the first greeting, once the bird has gone, the molt signal. */
-  moltAfterGreet: 60,
+  moltAfterGreet: 12,
   /** After the molt hardens, the taste of salt. */
-  saltAfterHard: 10,
+  saltAfterHard: 4,
   /** The first calm must last this long to be named. */
   calmFor: 10,
   /** Into the first wary time, its line. */
@@ -1519,11 +1666,11 @@ export const STORY = {
   /** The first shrimp this close is met. BL. */
   meet: 4,
   /** Into the wait for the molt, out in the open, the body asks for cover. */
-  notHere: 20,
+  notHere: 12,
   /** Chapter 2: after the dawn fish has gone, the molt signal (T100). */
-  moltAfterFish: 20,
+  moltAfterFish: 10,
   /** Chapter 2: after the molt, the water leans toward the sea. */
-  leanAfterMolt: 10,
+  leanAfterMolt: 4,
   /** Shoal members this close count as grazing with the shrimp. BL. */
   shoalNear: 4,
   /** Shoal members within `shoalNear` BL for the shoal to count as together again. */
@@ -1540,8 +1687,14 @@ export const STORY = {
   coastDoor: 6,
   /** Seconds in the tide pools before the shrimp is told it is passing through (`narr.coast.passing`). */
   coastPassing: 75,
-  /** Chapter 5: seconds after arriving at the shelf's edge, the last molt's signal (T123). */
+  /**
+   * Chapter 5: seconds after arriving at the shelf's edge, the last molt's
+   * signal (T123). It comes sooner if the shrimp leaves the shelf, while its
+   * only shelter is still close (T303).
+   */
   moltAfterArrive: 20,
+  /** This close to a side where a place ends with nothing to see, it is said (T303). Pixels. */
+  openEdge: 90,
 };
 
 /** Saving at rest (doc 02, "Saving"). Seconds. */
@@ -1560,15 +1713,71 @@ export const SMALL_LINE = {
   fade: 0.4,
 };
 
+/**
+ * The tag of an aim at the top left, on the farm (T190) and in the story of
+ * the wild life (T300): how it comes, is struck through and goes. Seconds.
+ */
+export const AIM = {
+  come: 0.6,
+  stroke: 0.5,
+  stay: 1.4,
+  go: 0.8,
+};
+
+/** The arrow that shows the way of an aim to a player who is lost (T304). */
+export const AIM_ARROW = {
+  /** Seconds without getting nearer. */
+  after: 20,
+  /** The same with a hunter about, when shelter cannot wait. */
+  hurry: 2,
+  /** What counts as nearer. BL. */
+  step: 2,
+  /** Closer than this, it rests. BL. */
+  near: 3,
+  /** How often the way is worked out again. Seconds. */
+  every: 0.25,
+  /** Its length, and how far from the shrimp's middle it stands. Pixels. */
+  size: 104,
+  away: 185,
+  /** It moves this far back and forth, in this many seconds. */
+  sway: 9,
+  swayTime: 1.8,
+  alpha: 0.92,
+  /** Seconds to come and to go. */
+  fade: 0.6,
+};
+
 /** Molting (doc 10, "Molting"). Seconds unless said. */
 export const MOLT = {
-  shelter: 2,
-  molt: 6,
-  soft: 30,
-  hardened: 3,
+  shelter: 1.2,
+  /** A life's first molt, which the narrator explains, and every later one (T327). */
+  molt: 8,
+  soft: 14,
+  later: { molt: 6, soft: 10 },
+  hardened: 2,
   scratch: 0.6,
   scratchGap: [3, 5] as [number, number],
   softSpeed: 0.5,
+  /** How the body gets out of the old shell, as `emerging` takes it (T325). */
+  emerge: {
+    lift: [0.14, 0.36] as [number, number],
+    draw: [0.34, 0.76] as [number, number],
+    free: [0.78, 0.98] as [number, number],
+    pulls: 2,
+    pull: 0.55,
+    turn: 1.15,
+    leap: 0.55,
+    rise: 0.7,
+  },
+  /** Where the shell of the head comes to lie: BL ahead and to the far side, and its turn in radians. */
+  lid: { ahead: 0.1, aside: 0.2, turn: 0.75 },
+  /**
+   * The closer view (T325), as `CloseView` takes it: how much nearer, how much
+   * with reduced motion, and how much of a cover over her is left to be seen.
+   */
+  near: { zoom: 2.6, reduced: 1.4, in: 1.6, out: 1.6, hold: 2.5, cover: 0.22 },
+  /** The labels on the picture (T326), as `MoltNotes` takes them. */
+  notes: { fade: 0.4, gap: 2.5 },
   /** The body grows by this share at each molt. */
   growth: 0.12,
   /** Hunger added as the new shell hardens. */
@@ -1579,13 +1788,13 @@ export const MOLT = {
   grown: 3,
   /** In the free life, a molt comes after this many full meals (T37). */
   meals: 12,
-  /** How far the body backs out of the old shell, in BL. */
-  backOut: 0.9,
   /** Seconds the empty shell takes to drift off, and how far it goes, in BL. */
   shellDrift: 60,
   shellAway: 3,
   /** How see-through the empty shell is. */
   shellAlpha: 0.35,
+  /** The player's own, still beside her in the closer view. */
+  shellNear: 0.6,
   /** How see-through the soft body is. */
   softAlpha: 0.85,
   /**
@@ -1601,10 +1810,10 @@ export const MOLT = {
 /** The Drift, chapter 0 (doc 11, "Chapter 0. Drift"; doc 10, "The larva"). Pixels and seconds. */
 export const DRIFT = {
   motion: {
-    /** About 75 px per second: the crossing takes about two minutes. */
-    flow: 75,
-    steer: 110,
-    lean: 45,
+    /** The crossing takes about 38 s, and the whole level about 45 (T305). */
+    flow: 100,
+    steer: 150,
+    lean: 50,
     response: 0.35,
     /** Jerks for the first shape, small pulses for the second, a steady swim for the last. */
     beat: {
@@ -1616,19 +1825,21 @@ export const DRIFT = {
     tilt: 0.5,
   },
   /** Seconds the larva lives on its yolk: it cannot eat and hunger waits (FAO). */
-  yolk: 10,
+  yolk: 6,
   /** The larva's length in each shape (doc 11). */
   length: { early: 44, mid: 56, late: 70 },
   /** Seconds one shape takes to become the next. */
   change: 1.2,
   /** How far along the Drift the larva takes its last shape: early in the shafts. */
-  lateAt: 5300,
+  lateAt: 3000,
   motes: {
     cloud: [6, 12] as [number, number],
     spread: 110,
     size: [14, 36] as [number, number],
     drift: 0.35,
     wobble: 18,
+    /** Pixels: the lesson on the green grains comes with one this near. */
+    taught: 480,
   },
   /** BL: motes brighten within this of the larva. */
   brighten: 1.5,
@@ -1643,12 +1854,20 @@ export const DRIFT = {
     steer: 40,
     /** BL two larvae keep apart. */
     apart: 1.2,
+    /** How far along the Drift they begin to thin out. */
+    thinFrom: 1300,
     reachHaze: 1 / 3,
     /** Their length, as a share of the player's: 40 to 70 px at the middle shape. */
     size: [0.8, 1.2] as [number, number],
     /** BL: touching another larva. */
     touch: 0.8,
   },
+  /**
+   * How the player's own larva is told from the others: a soft light round it,
+   * `size` times its length across, at rest and while steering is taught, and
+   * how much of the others shows.
+   */
+  you: { size: 3.6, steady: 0.28, taught: 0.7, others: 0.6 },
   copepod: { every: [2, 4] as [number, number], hop: 84, hopTime: 0.25, drift: 0.35 },
   bell: { breathe: 5, drift: 0.25, open: 0.12 },
   /** Specks: how many, and the share of the flow each of the three layers drifts at. */
@@ -1657,8 +1876,11 @@ export const DRIFT = {
   ahead: 0.16,
   /** The brown haze at its thickest. */
   haze: 0.55,
-  /** Landfall: seconds to settle, how much nearer the view sinks, seconds of the fade. */
-  landfall: { settle: 3, sink: 1.15, fade: 1.5 },
+  /**
+   * Landfall: seconds to settle, how much nearer the view sinks, seconds of the
+   * fade, and the longest it waits for the narrator before the fade (T305).
+   */
+  landfall: { settle: 3, sink: 1.15, fade: 1.2, longest: 6 },
 };
 
 /**
@@ -1680,6 +1902,7 @@ export const SOUND = {
     shimmer: 0.4,
     open: 20000,
     hidden: 900,
+    cave: 1100,
     soft: { level: 0.5, bright: 1500 },
     frozenAmbience: 1.4,
     /** Asleep (doc 18, `sleep`; T136): the music and the ambience at this share. */
@@ -1690,7 +1913,7 @@ export const SOUND = {
    * the ambience under the music. The voice files are all as loud as each
    * other (`tools/voice/`). The limiter after `ceiling` keeps every peak below -6 dBFS.
    */
-  bus: { music: 0.5, ambience: 0.35, effects: 1, voice: 1, ceiling: 0.9 },
+  bus: { music: 0.5, ambience: 0.35, effects: 0.4, voice: 1, ceiling: 0.9 },
   /** Seconds a new area's music and ambience take to cross over. */
   crossfade: 2.5,
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */
@@ -1701,15 +1924,35 @@ export const SOUND = {
    * seconds it takes to grow and to fade.
    */
   engine: { far: 0.3, cue: 0.5, near: 1, ease: 4 },
+  /** Her feet on the bed, one by one, as fast as the rig's legs go (doc 05, "Steps"; T181). */
+  steps: { strides: MOTION.walkSpeed / LEGS.stride, feet: FEET, gentle: 0.55 },
+  /** Her five pairs of swimmerets, the last first, a beat running forward along them. */
+  strokes: {
+    strides: 4,
+    feet: [
+      { at: 0, level: 1 },
+      { at: 0.15, level: 0.85 },
+      { at: 0.3, level: 0.7 },
+      { at: 0.45, level: 0.6 },
+      { at: 0.6, level: 0.5 },
+    ],
+    gentle: 0.5,
+  },
   /** The small sounds heard often stray a little each time, in speed and level, so that none sounds stamped (T171). */
   vary: {
+    tap: { pitch: 0.16, level: 0.35 },
+    beat: { pitch: 0.12, level: 0.25 },
     tailFlip: { pitch: 0.06, level: 0.12 },
     greeting: { pitch: 0.05, level: 0.15 },
     rustle: { pitch: 0.08, level: 0.2 },
     splash: { pitch: 0.06, level: 0.1 },
     rush: { pitch: 0.06, level: 0.1 },
     menuTap: { pitch: 0.04, level: 0.1 },
+    blowhole: { pitch: 0.05, level: 0.1 },
+    wave: { pitch: 0.05, level: 0.15 },
   },
+  /** BL. How far off the sounds that come from one spot are still heard (doc 05, "Near and far"; T180). */
+  reach: { blowhole: 24, wave: 28, rasp: 14 },
   /**
    * The narrator's voice (doc 05, "Voice"; T170), in seconds. It begins
    * `lead` after its line starts to show. The line stays at least `rest` after
@@ -1829,10 +2072,7 @@ export const LIVES = {
 export const FARM = {
   open: true,
   aims: {
-    come: 0.6,
-    stroke: 0.5,
-    stay: 1.4,
-    go: 0.8,
+    ...AIM,
     settle: 4,
     breath: 12,
     longest: {
@@ -1935,7 +2175,7 @@ export const FARM = {
     /** "Find room to rest": one walks into the shrimp every so many seconds while it lies still, and so many are enough. */
     rest: { every: 2.6, bumps: 3 },
     /** Soft after the molt: one walks into it every so many seconds. */
-    softEvery: 5,
+    softEvery: 4,
     /**
      * "Find water you can breathe" (T192): the water within `reach` BL of a
      * turning wheel is not thin. When none is within `near` BL, one turns at

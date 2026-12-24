@@ -30,6 +30,7 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'mangrove.root.d',
     'mangrove.root.e',
     'mangrove.root.f',
+    'mangrove.root.barnacled',
     'mangrove.tangle.a',
     'mangrove.tangle.b',
     'mangrove.hollow',
@@ -45,6 +46,9 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'thing.seedPod.lying',
     'thing.seedPod.standing',
     'thing.sunkenBranch',
+    'thing.breathingRoot',
+    'thing.crabPellets',
+    'barnacle',
     'crab.body',
     'crab.claw',
     'crab.burrow',
@@ -57,9 +61,6 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'bird.beak',
     'waste.bottle',
     'waste.foam',
-    // Seen in the journal alone, for now.
-    'barnacle',
-    'thing.crabPellets',
   ],
   lagoon: [
     'lagoon.bed',
@@ -132,6 +133,12 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'channel.crevice',
     'food.algaeFilm',
     'lagoon.bed',
+    // The torn blades, and the tufts they come from, whole and torn (T333).
+    'lagoon.litter.a',
+    'shadow.tuft.a',
+    'shadow.tuft.b',
+    'shadow.tuft.a.torn',
+    'shadow.tuft.b.torn',
     'waste.bottle',
     'waste.bag',
     'waste.rope',
@@ -178,6 +185,7 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
 /** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */
 export const PAINTED_BODY: readonly string[] = [
   'shrimp.carapace',
+  'shrimp.carapace.empty',
   'shrimp.segment',
   'shrimp.telson',
   'shrimp.uropod',

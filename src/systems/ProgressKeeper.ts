@@ -1,4 +1,3 @@
-import { app } from '../app';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
 import { Progress, type ProgressEvent, type ProgressNews } from '../core/progress/Progress';
@@ -176,13 +175,9 @@ export class ProgressKeeper {
     this.lines.push(line);
   }
 
-  /** The first card ever found says where it went, and which key opens it (T167). */
+  /** The first card ever found says where it went (T167). Its key is taught apart (T306). */
   private cardText(id: string, first: boolean): string {
-    const name = t(`card.${id}.name`);
-    if (!first) return t('line.card', { name });
-    // For a finger, the carnet's button is on the screen.
-    if (app.touch.used) return t('line.firstCard.touch', { name });
-    return t('line.firstCard', { name, key: app.actionKey('journal') });
+    return t(first ? 'line.firstCard' : 'line.card', { name: t(`card.${id}.name`) });
   }
 
   private report(news: readonly ProgressNews[]): void {

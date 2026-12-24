@@ -38,6 +38,14 @@ function ease(t: number): number {
   return c * c * (3 - 2 * c);
 }
 
+/** Where the burrow of a crab at `crab` is: beside it, the balls of mud it leaves all round (T295). */
+export function burrowOf(
+  crab: { readonly x: number; readonly y: number },
+  bodyLengthPx: number,
+): { x: number; y: number } {
+  return { x: crab.x - 0.75 * bodyLengthPx, y: crab.y - 0.15 * bodyLengthPx };
+}
+
 export class Crab {
   private phase: 'bout' | 'rest' = 'rest';
   private time = 0;

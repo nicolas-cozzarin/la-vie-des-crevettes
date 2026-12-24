@@ -55,7 +55,13 @@ def words(text: str, lang: str) -> list[str]:
     split = re.findall(r"[a-zà-ÿœ0-9]+", text.replace("-", " "))
     if lang != "fr":
         return split
-    return [re.sub("(ent|es|e|s|x|t|d)$", "", re.sub("(ent|s)$", "", word)) or word for word in split]
+    # "Un" and "une" are told apart by ear, so neither loses its ending.
+    return [
+        word
+        if word in ("un", "une")
+        else re.sub("(ent|es|e|s|x|t|d)$", "", re.sub("(ent|s)$", "", word)) or word
+        for word in split
+    ]
 
 
 def share_wrong(wanted: list[str], heard: list[str]) -> float:

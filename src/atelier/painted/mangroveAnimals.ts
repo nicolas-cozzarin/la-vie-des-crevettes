@@ -575,55 +575,60 @@ const smallFish: Painter = figure({
 // ------------------------------------------------------------------- the barnacle
 
 /** One barnacle: a low cone of pale ridged plates, and the shut lid at the top. */
-const barnacle: Painter = figure({
-  width: 48,
-  height: 48,
-  seed: 561,
-  steep: 1.6,
-  brush: 0.6,
-  stroke: 0.6,
-  crisp: 0.75,
-  build(relief) {
-    const centre = 24;
-    addShape(
-      relief,
-      (ctx) => {
-        ctx.beginPath();
-        for (let step = 0; step <= 60; step++) {
-          const turn = (step / 60) * TAU;
-          const far =
-            14.6 +
-            Math.sin(turn * 9) * 0.7 +
-            noise(Math.cos(turn) * 2, Math.sin(turn) * 2, 563) * 1.6;
-          ctx.lineTo(centre + Math.cos(turn) * far, centre + Math.sin(turn) * far);
-        }
-        ctx.fill();
-      },
-      { base: 1, high: 7, round: 10 },
-      (x, y, _deep, out) => {
-        const dx = x - centre;
-        const dy = y - centre;
-        const far = Math.hypot(dx, dy);
-        const turn = Math.atan2(dy, dx);
-        const rib = Math.sin(turn * 18 + noise(x / 7, y / 7, 565) * 1.5);
-        const plate = 1 - ease(0.05, 0.22, Math.abs(Math.sin(turn * 3 + 0.4)));
-        setTo(out, [192, 186, 170]);
-        blend(out, [232, 228, 214], ease(0.2, 1, rib) * 0.6);
-        blend(out, [112, 104, 88], plate * 0.7 + ease(0.3, 1, -rib) * 0.25);
-        // The lid: four plates that meet in a line.
-        const lid = Math.hypot(dx / 7, dy / 4.6);
-        if (lid < 1) {
-          setTo(out, [128, 118, 98]);
-          const line = Math.min(Math.abs(dy), Math.abs(dx) * 0.8 + 0.8);
-          blend(out, [54, 46, 36], (1 - ease(0.3, 1.3, line)) * 0.9 + ease(0.75, 1, lid) * 0.75);
-          return -6 + (1 - lid) * 3;
-        }
-        return rib * 0.4 - plate * 1.1 - (far < 8 ? 1 : 0);
-      },
-      (x, y) => Math.atan2(y - centre, x - centre),
-    );
-  },
-});
+const barnacleOf = (seed: number): Painter =>
+  figure({
+    width: 48,
+    height: 48,
+    seed,
+    steep: 1.6,
+    brush: 0.6,
+    stroke: 0.6,
+    crisp: 0.75,
+    build(relief) {
+      const centre = 24;
+      addShape(
+        relief,
+        (ctx) => {
+          ctx.beginPath();
+          for (let step = 0; step <= 60; step++) {
+            const turn = (step / 60) * TAU;
+            const far =
+              14.6 +
+              Math.sin(turn * 9) * 0.7 +
+              noise(Math.cos(turn) * 2, Math.sin(turn) * 2, seed + 2) * 1.6;
+            ctx.lineTo(centre + Math.cos(turn) * far, centre + Math.sin(turn) * far);
+          }
+          ctx.fill();
+        },
+        { base: 1, high: 7, round: 10 },
+        (x, y, _deep, out) => {
+          const dx = x - centre;
+          const dy = y - centre;
+          const far = Math.hypot(dx, dy);
+          const turn = Math.atan2(dy, dx);
+          const rib = Math.sin(turn * 18 + noise(x / 7, y / 7, seed + 4) * 1.5);
+          const plate = 1 - ease(0.05, 0.22, Math.abs(Math.sin(turn * 3 + 0.4)));
+          setTo(out, [192, 186, 170]);
+          blend(out, [232, 228, 214], ease(0.2, 1, rib) * 0.6);
+          blend(out, [112, 104, 88], plate * 0.7 + ease(0.3, 1, -rib) * 0.25);
+          // The lid: four plates that meet in a line.
+          const lid = Math.hypot(dx / 7, dy / 4.6);
+          if (lid < 1) {
+            setTo(out, [128, 118, 98]);
+            const line = Math.min(Math.abs(dy), Math.abs(dx) * 0.8 + 0.8);
+            blend(out, [54, 46, 36], (1 - ease(0.3, 1.3, line)) * 0.9 + ease(0.75, 1, lid) * 0.75);
+            return -6 + (1 - lid) * 3;
+          }
+          return rib * 0.4 - plate * 1.1 - (far < 8 ? 1 : 0);
+        },
+        (x, y) => Math.atan2(y - centre, x - centre),
+      );
+    },
+  });
+
+const barnacle = barnacleOf(561);
+/** Three of them, no two alike, for a crowd (`mangrove.root.barnacled`). */
+export const BARNACLES: readonly Painter[] = [barnacle, barnacleOf(567), barnacleOf(577)];
 
 // -------------------------------------------------------------------- the anemone
 

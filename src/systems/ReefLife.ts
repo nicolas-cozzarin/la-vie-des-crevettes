@@ -174,23 +174,24 @@ export class LobsterView {
     this.images = [antenna('left'), antenna('right')];
   }
 
-  /** Returns whether it begins to rasp on this step. */
-  update(dt: number, player: Point, hunted: boolean, view: ViewRect): boolean {
+  /** Returns how far the player is, in BL, when it begins to rasp on this step, and null when it does not. */
+  update(dt: number, player: Point, hunted: boolean, view: ViewRect): number | null {
     const { at, bl, rule } = this;
     this.time += dt;
     const shows = seen(at, 6 * bl, view);
     for (const image of this.images) image.setVisible(shows);
-    if (!shows) return false;
+    if (!shows) return null;
     const [dx, dy] = [player.x - at.x, player.y - at.y];
     const turn = Math.atan2(dy, dx) - at.heading;
     const toward = Math.atan2(Math.sin(turn), Math.cos(turn));
-    const began = rule.step(dt, Math.hypot(dx, dy) / bl, toward, hunted);
+    const away = Math.hypot(dx, dy) / bl;
+    const began = rule.step(dt, away, toward, hunted);
     // The bases saw against its head: a quick small shake.
     const shake = rule.rasping === null ? 0 : 0.045 * Math.sin(this.time * 70);
     rule.antennae.forEach((angle, side) => {
       this.images[side]?.setRotation(at.heading + angle + (side === 0 ? shake : -shake));
     });
-    return began;
+    return began ? away : null;
   }
 }
 

@@ -67,6 +67,11 @@ export function isFree(life: Pick<Life, 'generation'>): boolean {
   return life.generation > 1;
 }
 
+/** Whether this shrimp has tasted anything yet: the word for content waits for it (doc 13). */
+export function hasEaten(life: Pick<Life, 'stats'>): boolean {
+  return Object.keys(life.stats).some((key) => key.startsWith('eaten.'));
+}
+
 /**
  * A new life that keeps the carnet of an old one: what was found, the
  * challenges, achievements and cards, the counts, the prompts shown and the
@@ -100,7 +105,8 @@ export function lifeAfter(old: Life, generation = old.generation): Life {
     cards: new Set(old.cards),
     stats,
     generation,
-    promptsShown: { ...old.promptsShown },
+    // Beginning the story again teaches the buttons again: it may be someone else's turn (T306).
+    promptsShown: next ? { ...old.promptsShown } : {},
     playSeconds: old.playSeconds,
     journalSeen: new Set(old.journalSeen),
   };

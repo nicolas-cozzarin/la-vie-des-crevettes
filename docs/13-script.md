@@ -69,7 +69,7 @@ The must lines, besides the warnings below and those of the farm: `narr.c0.start
 | `narr.c1.soft` | Your new shell is still soft. Stay hidden. | Ta nouvelle carapace est encore molle. Reste cachée. | Soft begins |
 | `narr.c1.hard` | Your shell is hard again. You have grown. | Ta carapace est dure de nouveau. Tu as grandi. | Hardened |
 | `narr.c1.salt` | Now you can leave. Follow the taste of salt. | Tu peux partir, maintenant. Suis le goût du sel. | 10 s after hardened, in the mangrove's story |
-| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt. Each time, at most every 40 s |
+| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt, and at the edges of the open sea, which nothing shows (T303). Each time, at most every 40 s |
 
 ### Chapter 2. Lagoon
 
@@ -226,29 +226,76 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 
 `narr.cornered` is the one line that must always show. It tells the player that nothing was lost.
 
+## Labels on the picture
+
+Shown beside what they name while the narrator explains it (doc 12, "What shows over play"; T326). Not spoken.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `label.molt.old` | The old shell | L'ancienne carapace | The first molt, from `narr.c1.molt` until `fact.molt` is over |
+| `label.molt.new` | The new one, still soft | La nouvelle, encore molle | The first molt, from the second sentence of `fact.molt` |
+
 ## Prompts
 
-Shown the first three times an action is possible.
+Shown the first three times an action is possible, and each time while an aim asks for it (T301). `{how}` is `how.hold` or `how.press`, as the settings say for Hide and Sense (T307).
 
 | Key | English | Français |
 |-----|---------|----------|
 | `hint.sound` | For the sound, click once or press a key. | Pour le son, clique une fois ou appuie sur une touche. |
-| `play.hint.move` | {up} {left} {down} {right} to move | {up} {left} {down} {right} pour te déplacer |
-| `play.hint.dart` | {key} for a tail flip | {key} pour un coup de queue |
-| `play.hint.pause` | {key} for the menu | {key} pour le menu |
-| `prompt.steer` | {up} {down} to steer | {up} {down} pour te diriger |
-| `prompt.graze` | Hold {key} to graze | Maintiens {key} pour brouter |
+| `prompt.graze` | Hold {key} to eat | Maintiens {key} pour manger |
 | `prompt.taste` | {key} to taste | {key} pour goûter |
-| `prompt.sense` | Hold {key} to sense the water | Maintiens {key} pour sentir l'eau |
-| `prompt.hide` | Hold {key} to tuck in | Maintiens {key} pour te cacher |
-| `prompt.burrow` | Hold {key} to burrow | Maintiens {key} pour t'enfouir |
-| `prompt.greet` | {key} to greet | {key} pour saluer |
-| `prompt.call` | Hold {key} to call | Maintiens {key} pour appeler |
+| `prompt.sense` | {how} {key} to smell the water | {how} {key} pour sentir l'eau |
+| `prompt.hide` | {how} {key} to hide | {how} {key} pour te cacher |
+| `prompt.burrow` | {how} {key} to dig into the sand | {how} {key} pour t'enfouir dans le sable |
+| `prompt.greet` | {key} to greet this shrimp | {key} pour saluer cette crevette |
+| `prompt.call` | Hold {key} to call the shrimp you know | Maintiens {key} pour appeler celles que tu connais |
 | `prompt.examine` | {key} to feel it | {key} pour toucher |
 | `prompt.rest` | {key} to rest until dusk | {key} pour te reposer jusqu'au soir |
 | `prompt.journal` | {key} for the carnet | {key} pour le carnet |
 
-The first three exist already. Check the existing French against these before changing it.
+## Lessons
+
+One button at a time, the first time it is of use, with its key drawn beside the words (D58, T306; doc 03, "Lessons"). `lesson.or` stands between two keys that do the same.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `how.hold` | Hold | Maintiens |
+| `how.press` | Press | Appuie |
+| `lesson.or` | or | ou |
+| `lesson.steer` | Swim up and down | Nage vers le haut ou vers le bas |
+| `lesson.grains` | Touch the green grains to eat them | Touche les grains verts pour les manger |
+| `lesson.move` | Walk and swim | Marche et nage |
+| `lesson.eat` | {how} to eat | {how} pour manger |
+| `lesson.sense` | {how} to smell the water | {how} pour sentir l'eau |
+| `lesson.hide` | {how} to hide | {how} pour te cacher |
+| `lesson.burrow` | {how} to dig into the sand | {how} pour t'enfouir dans le sable |
+| `lesson.greet` | {how} to greet this shrimp | {how} pour saluer cette crevette |
+| `lesson.dart` | {how} to dart away from danger | {how} pour filer loin du danger |
+| `lesson.journal` | {how} to open your carnet: all you have found | {how} pour ouvrir ton carnet : tout ce que tu as trouvé |
+| `lesson.pause` | {how} for the menu and all the commands | {how} pour le menu et toutes les commandes |
+
+## The commands, in the pause menu
+
+Each with its keys, or its buttons, drawn beside it (T308). The heading is `pause.controls`.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `command.move` | Move | Te déplacer |
+| `command.move.note` | Walk on the bottom. Keep going to swim. | Marche sur le fond. Continue pour nager. |
+| `command.eat` | Eat | Manger |
+| `command.eat.note` | {how}, with food in front of you. | {how}, devant de la nourriture. |
+| `command.sense` | Smell the water | Sentir l'eau |
+| `command.sense.note` | {how}. Trails lead to food, other shrimp, danger, and the way to go. | {how}. Des traînées mènent à la nourriture, aux autres crevettes, au danger, et là où aller. |
+| `command.hide` | Hide | Te cacher |
+| `command.hide.note` | {how}, beside roots, plants or rocks, or on sand. Also to change your shell. | {how}, près de racines, de plantes ou de rochers, ou sur le sable. Aussi pour changer de carapace. |
+| `command.dart` | Dart away | Filer |
+| `command.dart.note` | {how}. A flick of the tail throws you backward. | {how}. Un coup de queue te projette en arrière. |
+| `command.greet` | Greet | Saluer |
+| `command.greet.note` | {how}, close to another shrimp. Hold to call the ones you know. | {how}, tout près d'une autre crevette. Maintiens pour appeler celles que tu connais. |
+| `command.journal` | Carnet | Carnet |
+| `command.journal.note` | {how}. All you have found and learned. | {how}. Tout ce que tu as trouvé et appris. |
+| `command.pause` | Menu | Menu |
+| `command.pause.note` | {how}. This page. | {how}. Cette page. |
 
 ## Small lines
 
@@ -256,8 +303,7 @@ The first three exist already. Check the existing French against these before ch
 |-----|---------|----------|------|
 | `line.discovery` | New in the carnet: {name} | Nouveau dans le carnet : {name} | A discovery |
 | `line.card` | A new page: {name} | Une nouvelle page : {name} | A fact card unlocks |
-| `line.firstCard` | A new page in the carnet: {name}. {key} to open. | Une nouvelle page dans le carnet : {name}. {key} pour l'ouvrir. | The first card ever found (T167) |
-| `line.firstCard.touch` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The same, played with fingers: the button is on the screen |
+| `line.firstCard` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The first card ever found (T167) |
 | `line.progress` | {name} {value}/{target} | {name} {value}/{target} | A challenge moves |
 | `line.done` | Done: {name} | Fait : {name} | A challenge is completed |
 | `line.achievement` | {name} | {name} | An achievement, with its stamp |
@@ -265,7 +311,7 @@ The first three exist already. Check the existing French against these before ch
 
 ## The aims of the farm
 
-Shown small at the top left while an aim holds, on the farm only, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
+Shown small at the top left while an aim holds, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
 
 | Key | English | Français |
 |-----|---------|----------|
@@ -280,6 +326,35 @@ Shown small at the top left while an aim holds, on the farm only, and never spok
 | `line.aim.molt` | Find room to change shell | Trouver la place de muer |
 | `line.aim.gate` | Go to the gate | Aller à la vanne |
 | `line.aim.hold` | Hold against the water | Résister au courant |
+
+## The aims of the wild life
+
+Shown small at the top left during the story, one at a time, and never spoken (D57, T300). None in the free life. Doc 12, "The aim", says when each comes. `line.aim.greet`, above, is used here too.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `line.aim.brown` | Follow the tide to the brown water | Suivre la marée jusqu'à l'eau brune | Drift: from the start |
+| `line.aim.roots` | Reach the roots | Atteindre les racines | Drift: in the brown water, until landfall |
+| `line.aim.fill` | Eat your fill | Manger à sa faim | Mangrove: arriving |
+| `line.aim.sense` | Sense the water | Sentir l'eau | Mangrove: full |
+| `line.aim.deeper` | Go further in, to the clearing | S'avancer jusqu'à la clairière | Mangrove: Sense used, until the bird comes |
+| `line.aim.shadow` | Hide from the shadow | Se cacher de l'ombre | While the bird is there |
+| `line.aim.look` | Look around while you grow | Explorer le temps de grandir | While there is only to wait, before a molt |
+| `line.aim.shell` | Hide under cover to change shell | Se cacher sous un abri pour muer | From the molt's signal |
+| `line.aim.soft` | Stay hidden until you are firm | Rester à l'abri le temps de durcir | Soft after the molt |
+| `line.aim.salt` | Follow the taste of salt | Suivre le goût du sel | Mangrove: after the molt |
+| `line.aim.sand` | Dig into the sand until dusk | S'enfouir dans le sable jusqu'au soir | Lagoon: by day |
+| `line.aim.dusk` | Eat with the others | Manger avec les autres | Lagoon: at dusk |
+| `line.aim.bond` | Spend time with another shrimp | Passer du temps avec une autre crevette | Lagoon: at night, until one is a companion |
+| `line.aim.dawn` | Look around until dawn | Explorer jusqu'à l'aube | Lagoon: at night, once one is |
+| `line.aim.fish` | Hide from the fish | Se cacher du poisson | While the hunting fish is there |
+| `line.aim.sea` | Go toward the sea | Aller vers le large | When the way on is all that is left |
+| `line.aim.tide` | Follow the tide with the others | Suivre la marée avec les autres | Channel: arriving, until the fish has gone twice |
+| `line.aim.net` | Swim aside, or hide in the rock | S'écarter, ou se cacher dans la roche | The shadow: from the hull until the net has passed |
+| `line.aim.others` | Find the others again | Retrouver les autres | The shadow: after the net |
+| `line.aim.blue` | Swim down into the blue | Descendre dans le bleu | Open sea: full grown |
+| `line.aim.join` | Join the others | Rejoindre les autres | Open sea: in the blue |
+| `line.aim.still` | Stay still among them | Rester immobile parmi elles | Open sea: among them, until the spawning |
 
 ## Captions
 

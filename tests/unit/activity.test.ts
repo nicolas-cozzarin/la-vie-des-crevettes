@@ -172,6 +172,18 @@ describe('Activity, grazing and sensing', () => {
     expect(activity.name).toBe('free');
   });
 
+  it('goes on to the next patch in reach when one is eaten bare and the key is still held', () => {
+    const activity = new Activity(TUNING, BL, GRAZE, GREET);
+    const first = { ...film };
+    const next = { ...film, x: film.x + 4 };
+    activity.update(graze(100), [], [first]);
+    expect(activity.food).toBe(first);
+    first.amount = 0;
+    activity.update(graze(100), [], [first, next]);
+    expect(activity.name).toBe('grazing');
+    expect(activity.food).toBe(next);
+  });
+
   it('a full shrimp does not graze, but may taste a new food for 1 s', () => {
     const full = new Activity(TUNING, BL, GRAZE, GREET);
     full.update(graze(100, { hunger: 0.1 }), [], [film]);

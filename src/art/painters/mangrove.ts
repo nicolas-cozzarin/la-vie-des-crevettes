@@ -1715,12 +1715,37 @@ const murk: Painter = {
   },
 };
 
+/** The way the limb of `mangrove.root.barnacled` comes down, in radians. */
+export const BARNACLED_LIMB = -1.1;
+
+/**
+ * The barnacles on `mangrove.root.barnacled` that open in the game (T296):
+ * how far along the limb and across it each is, and its radius. Given here
+ * in the picture, from its middle, as shares of the root's solid radius.
+ */
+export const LIVE_BARNACLES: readonly { x: number; y: number; r: number }[] = (
+  [
+    [0.12, 0.1, 0.12],
+    [0.3, -0.2, 0.15],
+    [0.42, 0.18, 0.17],
+    [0.6, -0.14, 0.14],
+    [0.74, 0.26, 0.13],
+    [0.84, -0.02, 0.16],
+    [0.95, -0.3, 0.13],
+    [1.1, 0.16, 0.14],
+  ] as const
+).map(([along, across, r]) => ({
+  x: Math.cos(BARNACLED_LIMB) * along - Math.sin(BARNACLED_LIMB) * across,
+  y: Math.sin(BARNACLED_LIMB) * along + Math.cos(BARNACLED_LIMB) * across,
+  r,
+}));
+
 /**
  * A root foot like `mangrove.root.a`, coming down the other way, with
  * clusters of barnacles on the limb just above the mud.
  */
 function barnacledRoot(): Painter {
-  const base = root(171, [{ x: 0, y: 0, r: 1, wobble: 0.08 }], [-1.1]);
+  const base = root(171, [{ x: 0, y: 0, r: 1, wobble: 0.08 }], [BARNACLED_LIMB]);
   return {
     width: base.width,
     height: base.height,
@@ -1729,7 +1754,7 @@ function barnacledRoot(): Painter {
       const random = seededRandom(172);
       const centre = size / 2;
       const solid = centre * ROOT_FILL;
-      const angle = -1.1;
+      const angle = BARNACLED_LIMB;
       const spots: { x: number; y: number; r: number; fade: number }[] = [];
       for (let cluster = 0; cluster < 6; cluster++) {
         const along = solid * (0.15 + cluster * 0.24 + random() * 0.1);
@@ -1752,6 +1777,9 @@ function barnacledRoot(): Painter {
         ctx.globalAlpha = spot.fade * 0.82;
         paintBarnacle(ctx, random, spot.x, spot.y, spot.r);
         ctx.restore();
+      }
+      for (const one of LIVE_BARNACLES) {
+        paintBarnacle(ctx, random, centre + one.x * solid, centre + one.y * solid, one.r * solid);
       }
     },
   };

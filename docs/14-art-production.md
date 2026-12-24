@@ -297,7 +297,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `mangrove.mud` | 1024, tile | Built |
 | `mangrove.sandmud` | 1024, tile | Built |
 | `mangrove.root.a` to `.f` | 320 | Built. Six limbs, each coming down a different way |
-| `mangrove.root.barnacled` | 320 | Built. Added. A seventh root, its limb coming down from the upper right, with barnacles above the mud |
+| `mangrove.root.barnacled` | 320 | Built. Added. A seventh root, its limb coming down from the upper right, with barnacles above the mud. The eight that open in the game are at `LIVE_BARNACLES` (`painters/mangrove.ts`), the same in the drawn picture and the painted one. Painted file (T299), `src/atelier/painted/mangrove.ts` |
 | `mangrove.clump` | 640 | Built |
 | `mangrove.wall` | 1024 by 420, repeats sideways | Built |
 | `mangrove.bank` | 1024 by 420, repeats sideways | Built |
@@ -310,7 +310,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `thing.seedPod.standing` | 96 | Built |
 | `thing.seedPod.lying` | 420 by 96 | Built. The cap is on the left, the thick end and the tip on the right |
 | `thing.sunkenBranch` | 1800 by 520 | Built. The left end is sunk, the right end is lifted |
-| `thing.breathingRoot` | 64 | Built. Added. One peg. A field is many of them, each a small round obstacle |
+| `thing.breathingRoot` | 64 | Built. Added. Drawn, one peg from above; painted, a tuft of five that lean a little, so that their sides show. A field is many of them, each a small round obstacle. Painted file (T299), `src/atelier/painted/mangrove.ts` |
 | `light.dapple` | 1024, tile | Built |
 | `mangrove.murk` | 512 by 288 | Built. Drawn at twice the size of the view |
 | `crab.body` | 220 by 190 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
@@ -625,7 +625,7 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | Where in `src/atelier/painted/` | What |
 |---|---|
 | `kit.ts` | What the places share: the colours of mud, bark and algae, bent and sunk roots, beds that repeat, strips that repeat sideways, small things on their own |
-| `mangrove.ts` | The mud, the sand, the roots, the tangles, the litter, the algae film, the snail |
+| `mangrove.ts` | The mud, the sand, the roots, the one with barnacles, the breathing roots, the tangles, the litter, the algae film, the snail |
 | `mangroveEdges.ts` | The wall of roots, the bank, the clumps at the creek's mouth, the hollow |
 | `mangroveThings.ts` | The green leaves on the surface, the fallen ones, the golden film, the seedlings, the sunken branch |
 | `lagoon.ts` | The lagoon's sand, the seagrass and the fuzz on it, the beach, the small things on the bed |
@@ -643,7 +643,7 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
-`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 40 for the mangrove, 1.5 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own, three pieces of litter and the larva of the next life. The Drift has eight, under 0.1 MB. The farm has ten for the tank, five for the bag and 11 for the pond, 0.8 MB in all. The Drift, the tank and the bag have scenes of their own, so `DriftScene` and `FarmRoomScene` load theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 42 for the mangrove, 1.6 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own, three pieces of litter and the larva of the next life. The Drift has eight, under 0.1 MB. The farm has ten for the tank, five for the bag and 11 for the pond, 0.8 MB in all. The Drift, the tank and the bag have scenes of their own, so `DriftScene` and `FarmRoomScene` load theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
 
 The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 

@@ -3,7 +3,12 @@ import { PAINTERS } from '../../src/art/painters';
 import { AREA_IDS } from '../../src/core/world/kinds';
 import { COAST_AREAS } from '../../src/data/areas/index';
 import { COAST_ROWS, findsIn, MAP_PLACES } from '../../src/data/coastMap';
-import { DISCOVERIES } from '../../src/data/discoveries';
+import {
+  DISCOVERIES,
+  DISCOVERY_IDS,
+  OTHER_LIFE_PLACES,
+  STORY_DISCOVERY_IDS,
+} from '../../src/data/discoveries';
 import en from '../../src/locales/en.json';
 import fr from '../../src/locales/fr.json';
 
@@ -28,11 +33,36 @@ describe("the carnet's map", () => {
     expect(finds.map((one) => one.id)).not.toContain(`place.${place}`);
   });
 
-  it('shows every find of the coast somewhere', () => {
+  /**
+   * A find that is listed and never placed keeps the carnet from ever being
+   * full: three of the mangrove's were missing so until T298. `findsIn` reads
+   * the places' own data, so a new find is placed there, or named here with
+   * where it comes from.
+   */
+  it('shows every find of the carnet somewhere (T298)', () => {
     const shown = new Set(MAP_PLACES.flatMap((place) => findsIn(place).map((one) => one.id)));
-    const missing = DISCOVERIES.filter(
-      (one) => one.coast && !one.id.startsWith('place.') && !shown.has(one.id),
+    const elsewhere = new Set([
+      // Each place is found by coming to it: the map's own, the Drift and the other life's.
+      ...DISCOVERIES.map((one) => one.id).filter((id) =>
+        [...MAP_PLACES, 'drift'].some((place) => id === `place.${place}`),
+      ),
+      ...OTHER_LIFE_PLACES,
+      // Met on the way in, in the Drift.
+      'food.microalgae',
+      'drift.copepod',
+      'drift.bell',
+    ]);
+    const missing = DISCOVERY_IDS.filter((id) => !shown.has(id) && !elsewhere.has(id));
+    expect(missing).toEqual([]);
+  });
+
+  it("shows every find of the story in the story's places, before the coast opens (T298)", () => {
+    const story = new Set(COAST_ROWS[0].flatMap((place) => findsIn(place).map((one) => one.id)));
+    const onlyLater = STORY_DISCOVERY_IDS.filter(
+      (id) =>
+        !story.has(id) &&
+        COAST_ROWS[1].some((place) => findsIn(place).some((one) => one.id === id)),
     );
-    expect(missing.map((one) => one.id)).toEqual([]);
+    expect(onlyLater).toEqual([]);
   });
 });

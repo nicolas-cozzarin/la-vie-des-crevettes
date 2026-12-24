@@ -70,6 +70,17 @@ describe('the discovery tracker', () => {
     expect(tracker.step(1 / 30, 1100, 0, [pod])).toEqual([pod.id]);
   });
 
+  it('finds what can only be looked at from further off at its own distance (T295)', () => {
+    const balls: Discoverable = { ...pod, id: 'thing.crabPellets', within: 2.2 };
+    const seen = (x: number) => {
+      const tracker = new DiscoveryTracker(TUNING, BL);
+      for (let index = 0; index < 60; index++) tracker.step(1 / 30, x, 0, [balls]);
+      return tracker.known.has(balls.id);
+    };
+    expect(seen(1000 + 210)).toBe(true);
+    expect(seen(1000 + 230)).toBe(false);
+  });
+
   it('finds a place under cover at once', () => {
     const tracker = new DiscoveryTracker(TUNING, BL);
     expect(tracker.step(1 / 30, 0, 1150, [hollow])).toEqual([hollow.id]);

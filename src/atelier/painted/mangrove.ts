@@ -1,4 +1,5 @@
 import { rgba, type Painter, type Point } from '../../art/paint';
+import { BARNACLED_LIMB, LIVE_BARNACLES } from '../../art/painters/mangrove';
 import { seededRandom } from '../../core/random';
 import {
   MUD,
@@ -33,7 +34,9 @@ import {
   greyWood,
   maskOf,
   shrunk,
+  sheetOf,
 } from './kit';
+import { BARNACLES } from './mangroveAnimals';
 import {
   addTube,
   clamp,
@@ -321,6 +324,122 @@ export function root(seed: number, limbs: readonly number[], spread: number): Pa
     },
   };
 }
+
+/**
+ * A root with barnacles crowded on its limb, just above the mud, small ones
+ * between the large. Those that open in the game have their place kept.
+ */
+function barnacled(foot: Painter): Painter {
+  return {
+    ...foot,
+    paint(ctx, size, height) {
+      foot.paint(ctx, size, height);
+      const random = seededRandom(172);
+      const centre = size / 2;
+      const solid = centre * ROOT_FILL;
+      const cones = BARNACLES.map((painter) => {
+        const [canvas, sheet] = sheetOf(painter.width, painter.height);
+        painter.paint(sheet, painter.width, painter.height);
+        return canvas;
+      });
+      const [cos, sin] = [Math.cos(BARNACLED_LIMB), Math.sin(BARNACLED_LIMB)];
+      const crowd: { x: number; y: number; r: number }[] = [...LIVE_BARNACLES];
+      // As many as find room, the large first. They keep to the limb, in patches.
+      for (let index = 0; index < 900; index++) {
+        const r = 0.095 - 0.062 * (index / 900) + random() * 0.02;
+        const along = random() * 1.55 - 0.3;
+        // The crowd's edge wanders: here it goes round the limb, there it stops short.
+        const side = random() < 0.5 ? -1 : 1;
+        const wide = 0.41 + 0.24 * layered(along * 2.6, side * 9, 179, 2);
+        const across = side * random() * (wide - r);
+        if (along < -0.02 + 0.45 * layered(across * 3, 5, 181, 2)) continue;
+        const x = cos * along - sin * across;
+        const y = sin * along + cos * across;
+        if (layered(along * 3.1, across * 3.1, 177, 2) < -0.2 + 0.3 * ease(0.95, 1.4, along)) {
+          continue;
+        }
+        if (crowd.some((one) => Math.hypot(one.x - x, one.y - y) < (one.r + r) * 0.93)) continue;
+        crowd.push({ x, y, r });
+      }
+      crowd.sort((a, b) => a.r - b.r);
+      crowd.forEach(({ x, y, r }, index) => {
+        const reach = r * solid;
+        // Gone with the limb, as it rises out of the water.
+        const left = 1 - ease(1.05, 1.5, Math.hypot(x, y));
+        ctx.save();
+        ctx.translate(centre + x * solid, centre + y * solid);
+        ctx.fillStyle = rgba([26, 19, 14], 0.42 * left);
+        ctx.beginPath();
+        ctx.ellipse(reach * 0.16, reach * 0.22, reach * 1.12, reach * 1.08, 0, 0, TAU);
+        ctx.fill();
+        ctx.rotate(random() * TAU);
+        ctx.globalAlpha = left;
+        // The cone fills 29 of its picture's 48 pixels.
+        const wide = (reach * 2 * 48) / 29.2;
+        const cone = cones[index % cones.length] as HTMLCanvasElement;
+        ctx.filter = 'brightness(0.8) sepia(0.28)';
+        ctx.drawImage(cone, -wide / 2, -wide / 2, wide, wide);
+        ctx.restore();
+      });
+    },
+  };
+}
+
+/**
+ * Breathing roots: a few slim pegs that come up through the mud from one long
+ * root lying under it. They stand up, and lean a little, so that from above
+ * one sees their sides taper to a point.
+ */
+const breathingRoot: Painter = {
+  width: 256,
+  height: 256,
+  paint(ctx, size) {
+    const random = seededRandom(613);
+    const relief = makeRelief(size, size);
+    // Where each comes out of the mud, how far it leans, and its girth.
+    const pegs = [
+      { x: 98, y: 118, dx: -10, dy: -52, r: 9 },
+      { x: 150, y: 112, dx: 20, dy: -66, r: 10 },
+      { x: 122, y: 150, dx: 4, dy: -84, r: 12 },
+      { x: 164, y: 162, dx: 22, dy: -50, r: 9 },
+      { x: 104, y: 180, dx: -14, dy: -44, r: 8 },
+    ];
+    pegs.forEach(({ x, y, dx, dy, r }, i) => {
+      const tall = Math.hypot(dx, dy) * 1.1;
+      const line = gnarl(
+        lineOf(
+          [
+            { x: x - dx * 0.08, y: y - dy * 0.08, z: -10, r: r * 1.5 },
+            { x, y, z: 4, r: r * 1.15 },
+            { x: x + dx * 0.45, y: y + dy * 0.45, z: tall * 0.5, r: r * 0.86 },
+            { x: x + dx * 0.85, y: y + dy * 0.85, z: tall * 0.9, r: r * 0.5 },
+            { x: x + dx, y: y + dy, z: tall, r: r * 0.2 },
+          ],
+          30,
+        ),
+        617 + i * 6,
+        4,
+        5,
+      );
+      addTube(relief, line, bark(619 + i * 6, 0.12));
+    });
+    const lit = lightUp(relief, { ...LIGHT, reach: 60, steep: 1.35 });
+    const near = (x: number, y: number): number => Math.hypot(x - 128, y - 134) / 128;
+    shadeOnBed(ctx, relief, lit, 0.6, 613, (x, y) => 1 - ease(0.6, 0.95, near(x, y)));
+    algae(
+      ctx,
+      random,
+      size,
+      (x, y) =>
+        clamp((0.6 - near(x, y)) * 1.4 + layered(x / 40, y / 40, 647, 3) * 1.3 - 0.35) *
+        (1 - ease(0.5, 0.8, near(x, y))),
+      613,
+      1.3,
+      0.6,
+    );
+    layDown(ctx, random, relief, lit, ROOT_PASSES, 613, () => 1);
+  },
+};
 
 function mudBed(relief: Relief, random: () => number): void {
   const { w, h } = relief;
@@ -658,8 +777,10 @@ export const MANGROVE_LANDING: Readonly<Record<string, Painter>> = {
   'mangrove.root.d': shrunk(root(167, [1.4], 7), 512),
   'mangrove.root.e': shrunk(root(179, [-1.75], 8), 512),
   'mangrove.root.f': shrunk(root(193, [0.25], 7), 512),
+  'mangrove.root.barnacled': shrunk(barnacled(root(171, [BARNACLED_LIMB], 7)), 512),
   'mangrove.tangle.a': shrunk(tangle(191, 7, 11), 760),
   'mangrove.tangle.b': shrunk(tangle(197, 7, 10), 760),
+  'thing.breathingRoot': shrunk(breathingRoot, 128),
   'mangrove.litter.a': small(160, 160, 331, leafScrap),
   'mangrove.litter.b': small(160, 160, 337, twig),
   'mangrove.litter.c': small(160, 160, 347, barkFlake),

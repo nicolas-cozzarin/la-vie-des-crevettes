@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { imageFit } from '../../src/art/fit';
 import { PAINTERS } from '../../src/art/painters';
+import { burrowOf } from '../../src/core/creatures/crab';
 import { currentAt, inCurrent } from '../../src/core/movement/currents';
 import { inPlume } from '../../src/core/pond/plume';
 import { isClear } from '../../src/core/npc/steer';
@@ -20,6 +21,7 @@ import { opened } from '../../src/data/areas/openings';
 import type { AreaDef, WallDef, Zone } from '../../src/data/areas/types';
 import { changedPond } from '../../src/data/changedPond';
 import { POND_CHANGES } from '../../src/core/farm/changes';
+import { CREATURES, MOTION } from '../../src/data/tuning';
 
 /**
  * Every file in src/data/areas is tested, including files added later, so
@@ -504,6 +506,8 @@ describe('the mirror', () => {
 });
 
 describe('the mangrove', () => {
+  /** How near a wall or a root the shrimp's middle comes. */
+  const SHRIMP = MOTION.radius * MOTION.bodyLengthPx;
   const bank = (mangrove.walls ?? []).find((wall) => wall.image === 'mangrove.bank');
 
   it('keeps the fiddler crabs on the bank, out of the water', () => {
@@ -512,6 +516,65 @@ describe('the mangrove', () => {
       if (creature.kind !== 'fiddlerCrab') continue;
       expect(creature.y, creature.id).toBeLessThan((bank as WallDef).depth - 60);
     }
+  });
+
+  it('has a crab whose mud balls can be seen from the water (T295)', () => {
+    // As near the bank as a shrimp gets.
+    const water = (bank as WallDef).depth + SHRIMP;
+    const crabs = (mangrove.creatures ?? []).filter((one) => one.kind === 'fiddlerCrab');
+    const seen = crabs.filter(
+      (crab) => water - burrowOf(crab, 110).y < CREATURES.pellets.seen * 110 - 40,
+    );
+    expect(seen.length).toBe(crabs.length);
+  });
+
+  it('has its barnacles on root feet that show them (T296)', () => {
+    const feet = mangrove.obstacles.filter((one) => one.image === 'mangrove.root.barnacled');
+    const crowds = (mangrove.creatures ?? []).filter((one) => one.kind === 'barnacles');
+    expect(crowds.length).toBeGreaterThan(0);
+    expect(crowds.map(({ x, y }) => [x, y]).sort()).toEqual(feet.map(({ x, y }) => [x, y]).sort());
+  });
+
+  it('has a field of breathing roots to weave through, with no pocket to be shut in (T297)', () => {
+    const pegs = mangrove.obstacles.filter((one) => one.image === 'thing.breathingRoot');
+    expect(pegs.length).toBeGreaterThan(20);
+    // Between two tufts the shrimp does not fit at all, or passes with ease.
+    pegs.forEach((one, index) => {
+      for (const other of pegs.slice(index + 1)) {
+        if (one.shape !== 'circle' || other.shape !== 'circle') continue;
+        const gap = Math.hypot(one.x - other.x, one.y - other.y) - one.r - other.r;
+        if (gap > 2 * SHRIMP) expect(gap, `${one.x}, ${one.y}`).toBeGreaterThan(0.75 * 110);
+      }
+    });
+    const [xs, ys] = [pegs.map((one) => one.x), pegs.map((one) => one.y)];
+    const box = {
+      left: Math.min(...xs) - 100,
+      right: Math.max(...xs) + 100,
+      top: Math.min(...ys) - 100,
+      bottom: Math.max(...ys) + 100,
+    };
+    // Spread out from the rim, as a shrimp moves, and see that all the open mud is reached.
+    const step = 10;
+    const [wide, high] = [(box.right - box.left) / step, (box.bottom - box.top) / step];
+    const open = new Set<string>();
+    for (let c = 0; c <= wide; c++) {
+      for (let r = 0; r <= high; r++) {
+        if (!blocked(mangrove, box.left + c * step, box.top + r * step, SHRIMP))
+          open.add(`${c},${r}`);
+      }
+    }
+    const next = [...open].filter((key) => {
+      const [c, r] = key.split(',').map(Number) as [number, number];
+      return c === 0 || r === 0 || c + 1 > wide || r + 1 > high;
+    });
+    for (const key of next) open.delete(key);
+    for (let key = next.pop(); key !== undefined; key = next.pop()) {
+      const [c, r] = key.split(',').map(Number) as [number, number];
+      for (const beside of [`${c + 1},${r}`, `${c - 1},${r}`, `${c},${r + 1}`, `${c},${r - 1}`]) {
+        if (open.delete(beside)) next.push(beside);
+      }
+    }
+    expect([...open]).toEqual([]);
   });
 
   it('leaves the creek mouth open', () => {

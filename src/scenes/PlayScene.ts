@@ -5,6 +5,7 @@ import { COLORS, DEPTH, GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { Activity, type OtherShrimp } from '../core/activity/Activity';
 import { Bonds } from '../core/bonds/Bonds';
 import { EventBus } from '../core/events';
+import { burrowOf } from '../core/creatures/crab';
 import { FoodPatch } from '../core/food/FoodPatch';
 import { Underfoot } from '../core/food/underfoot';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
@@ -134,7 +135,7 @@ import { paintedFile, paintedIn } from '../data/painted';
 import { loadPainted } from '../art/paintedFiles';
 import { onPageLeave } from '../platform/pageLeave';
 import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
-import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
+import { Creatures, LIVE_KINDS, pelletsOf, THREAT_KINDS } from '../systems/Creatures';
 import { AudioDirector } from '../systems/AudioDirector';
 import { DayNight } from '../systems/DayNight';
 import { MoodPresenter } from '../systems/MoodPresenter';
@@ -212,7 +213,7 @@ const SEES_GATE = 4.5;
 
 /**
  * The things of an area the shrimp can come to know: its creatures, its
- * foods, and the landmarks and covers that have a journal entry. A food is
+ * foods, and the landmarks, obstacles and covers that have a journal entry. A food is
  * found by tasting it.
  */
 function discoverables(area: AreaDef): Discoverable[] {
@@ -228,14 +229,22 @@ function discoverables(area: AreaDef): Discoverable[] {
       // An animal that moves is found where it is now, not where it started.
       ref: LIVE_KINDS.has(creature.kind) ? creature.id : undefined,
     });
+    // On the bank, out of reach: they are found by looking at them from the water (T295).
+    if (creature.kind === 'fiddlerCrab') {
+      things.push({
+        id: 'thing.crabPellets',
+        kind: 'thing',
+        ...burrowOf(creature, area.bodyLengthPx ?? 110),
+        ref: pelletsOf(creature.id),
+        within: CREATURES.pellets.seen,
+      });
+    }
   }
   for (const food of area.food ?? []) {
     things.push({ id: `food.${food.kind}`, kind: 'food', x: food.x, y: food.y });
   }
-  for (const landmark of area.landmarks ?? []) {
-    if (landmark.discovery) {
-      things.push({ id: landmark.discovery, kind: 'thing', x: landmark.x, y: landmark.y });
-    }
+  for (const { discovery, x, y } of [...area.obstacles, ...(area.landmarks ?? [])]) {
+    if (discovery) things.push({ id: discovery, kind: 'thing', x, y });
   }
   for (const shell of area.shedShells ?? []) {
     things.push({ id: 'thing.shedShell', kind: 'thing', x: shell.x, y: shell.y });

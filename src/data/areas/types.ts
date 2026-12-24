@@ -221,10 +221,10 @@ export interface TriggerDef {
   once: boolean;
   /**
    * The way a fish comes: from upstream, behind whoever goes with the water,
-   * or from ahead and a little aside, across their way (T321). Left out,
+   * or from the side and a little ahead, across their way (T321). Left out,
    * from upstream.
    */
-  from?: 'upstream' | 'ahead';
+  from?: 'upstream' | 'aside';
 }
 
 export interface ExitDef {

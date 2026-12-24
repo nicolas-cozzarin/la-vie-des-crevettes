@@ -136,13 +136,15 @@ export class Threats {
         this.director.request('bird', true, from);
       }
       // The fish that follows the shoal down the channel comes from upstream (T115). In the
-      // blue it comes from ahead, or she would be gone before it reached her (T321).
+      // blue it comes from the side, or she would be gone before it reached her (T321).
       if (id.startsWith('fish.')) {
         const water = currentAt(this.options.area.currents ?? [], x, y);
         const still = water.vx === 0 && water.vy === 0;
+        // Aside, it comes from where there is the more water.
+        const side = y < this.options.area.size.h / 2 === water.vx > 0 ? 1 : -1;
         const from =
-          def.from === 'ahead'
-            ? Math.atan2(water.vy, water.vx) + SEA.fishAside
+          def.from === 'aside'
+            ? Math.atan2(water.vy, water.vx) + side * SEA.fishAside
             : Math.atan2(-water.vy, -water.vx);
         this.director.request('fish', false, still ? null : from);
       }

@@ -391,7 +391,10 @@ export class StoryTeller {
     const zoneLines = ZONE_LINES[this.chapter];
     for (const zone of frame.zones ?? []) {
       const line = zoneLines?.[zone];
-      if (line) this.sayWhile(line, (now) => now.zones?.has(zone));
+      // Not once the eggs have left her: what it asks is done.
+      if (line) {
+        this.sayWhile(line, (now) => now.zones?.has(zone) && !this.story.has('s5.spawn'));
+      }
     }
     if (this.sinceFish !== null) this.sinceFish += dt;
     if (this.sinceMolt !== null) {

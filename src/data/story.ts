@@ -128,7 +128,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c5.others': { must: true },
   // The free life only. Said each time, or keeping still there would seem to do nothing (T167).
   'narr.c5.notYet': { must: true, each: true, every: 40 },
-  'narr.c5.spawn': { must: true },
+  // What it says is happening now, so it does not wait for the line before to be read twice.
+  'narr.c5.spawn': { must: true, now: true },
   // A must line, or it would never show: the spawn's line began less than 20 s before (T123).
   'narr.c5.one': { must: true },
   // The farm: each line is a must line, as each says an aim or what came of it (D50, T190).

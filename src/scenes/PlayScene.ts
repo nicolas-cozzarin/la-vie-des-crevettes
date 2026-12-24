@@ -3270,7 +3270,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
 
   /** Whether enough of the others gathered here are close about her (T321). */
   private get amongMany(): boolean {
-    if (this.area.gathering === undefined) return false;
+    const { gathering } = this.area;
+    if (gathering === undefined || !this.zones.current.has(gathering)) return false;
     return amongOthers(this.motion, this.shoal.members, this.bodyLengthPx, SEA.among);
   }
 

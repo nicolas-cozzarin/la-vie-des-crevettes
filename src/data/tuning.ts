@@ -312,8 +312,8 @@ export const SEA = {
   among: { near: 3, count: 4 },
   /** Caught where there is no shelter, she wakes this much further along the way. BL. */
   carriedOn: 8,
-  /** Radians off the way the water runs, for a fish that comes from ahead. */
-  fishAside: 0.6,
+  /** Radians off the way the water runs, for a fish that comes across it: from the side, a little ahead. */
+  fishAside: 1.3,
 };
 
 /** The spawning (doc 11, `thing.eggs`; doc 12, `s5.spawn`; T123). Seconds, BL and world pixels. */

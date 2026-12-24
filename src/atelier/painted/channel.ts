@@ -146,7 +146,7 @@ function rippled(relief: Relief, random: () => number): void {
 }
 
 /** One small stone lying in a bed that repeats. */
-function stoneIn(
+export function stoneIn(
   relief: Relief,
   cx: number,
   cy: number,
@@ -398,78 +398,100 @@ function boulder(seed: number, tone: Rgb, squash: number, turn: number, sheets: 
  * A crevice: a dark slot between two long slabs, just wider than a shrimp.
  * Shown over the shrimp, so the dark is painted and not left clear.
  */
-const crevice: Painter = shrunk(
-  {
-    width: 680,
-    height: 300,
-    paint(ctx) {
-      const w = 680;
-      const h = 300;
-      const random = seededRandom(1319);
-      const middle = h / 2;
-      const relief = makeRelief(w, h);
-      const slab = (x: number, y: number, r: number, squash: number, turn: number, seed: number) =>
-        addStone(relief, {
-          x,
-          y,
-          r,
-          squash,
-          turn,
-          high: 54,
-          lift: 0,
-          tone: seed % 2 === 0 ? SLATE_BLUE : SLATE_GREY,
-          seed,
-          skin: { ...SLATE, sheets: { turn, wide: 26, high: 6 } },
-        });
-      slab(w / 2 - 172, middle - 84, 122, 0.42, 0.1, 1320);
-      slab(w / 2 + 176, middle - 82, 118, 0.44, -0.12, 1323);
-      slab(w / 2 + 8, middle - 88, 134, 0.36, -0.04, 1326);
-      slab(w / 2 + 158, middle + 86, 130, 0.4, 0.08, 1329);
-      slab(w / 2 - 180, middle + 84, 116, 0.45, -0.1, 1332);
-      slab(w / 2 - 16, middle + 90, 128, 0.36, 0.05, 1335);
-      for (let index = 0; index < 8; index++) {
-        const end = random() < 0.5 ? -1 : 1;
-        const r = 8 + random() * 15;
-        addStone(relief, {
-          x: w / 2 + end * (232 + random() * 62),
-          y: middle + (random() - 0.5) * 130,
-          r,
-          squash: 0.7,
-          turn: random() * 3,
-          high: r * 0.7,
-          lift: 0,
-          tone: SLATE_GREY,
-          seed: 1340 + index,
-          skin: SLATE,
-        });
-      }
-      // The slot itself: no light gets in.
-      const image = ctx.createImageData(w, h);
-      for (let y = 0; y < h; y++) {
-        for (let x = 0; x < w; x++) {
-          const i = (y * w + x) * 4;
-          const u = (x - w / 2) / 306;
-          const v = (y - middle) / (72 + noise(x / 40, 2, 1351) * 14);
-          const far = Math.hypot(u, v);
-          image.data[i] = 8;
-          image.data[i + 1] = 11;
-          image.data[i + 2] = 18;
-          image.data[i + 3] = 245 * (1 - ease(0.62, 1.02, far));
+export function creviceOf(how: {
+  seed: number;
+  tones: readonly [Rgb, Rgb];
+  skin: RockSkin;
+  light: Lighting;
+  /** How high the steps are where the rock splits in sheets. None for a rock that does not. */
+  sheets?: number;
+  /** What grows on the slabs. */
+  dress?: (relief: Relief) => void;
+}): Painter {
+  const { seed, tones, skin } = how;
+  return shrunk(
+    {
+      width: 680,
+      height: 300,
+      paint(ctx) {
+        const w = 680;
+        const h = 300;
+        const random = seededRandom(seed);
+        const middle = h / 2;
+        const relief = makeRelief(w, h);
+        const slab = (x: number, y: number, r: number, squash: number, turn: number, own: number) =>
+          addStone(relief, {
+            x,
+            y,
+            r,
+            squash,
+            turn,
+            high: 54,
+            lift: 0,
+            tone: own % 2 === 0 ? tones[0] : tones[1],
+            seed: seed + own,
+            skin: how.sheets ? { ...skin, sheets: { turn, wide: 26, high: how.sheets } } : skin,
+          });
+        slab(w / 2 - 172, middle - 84, 122, 0.42, 0.1, 1);
+        slab(w / 2 + 176, middle - 82, 118, 0.44, -0.12, 4);
+        slab(w / 2 + 8, middle - 88, 134, 0.36, -0.04, 7);
+        slab(w / 2 + 158, middle + 86, 130, 0.4, 0.08, 10);
+        slab(w / 2 - 180, middle + 84, 116, 0.45, -0.1, 13);
+        slab(w / 2 - 16, middle + 90, 128, 0.36, 0.05, 16);
+        for (let index = 0; index < 8; index++) {
+          const end = random() < 0.5 ? -1 : 1;
+          const r = 8 + random() * 15;
+          addStone(relief, {
+            x: w / 2 + end * (232 + random() * 62),
+            y: middle + (random() - 0.5) * 130,
+            r,
+            squash: 0.7,
+            turn: random() * 3,
+            high: r * 0.7,
+            lift: 0,
+            tone: tones[0],
+            seed: seed + 21 + index,
+            skin,
+          });
         }
-      }
-      const lit = lightUp(relief, MOON);
-      shadeOnBed(ctx, relief, lit, 0.7, 1319, (x, y) => {
-        const rim = Math.min(x, w - x, y, h - y);
-        return ease(2, 34, rim);
-      });
-      const [slot, slotCtx] = sheetOf(w, h);
-      slotCtx.putImageData(image, 0, 0);
-      ctx.drawImage(slot, 0, 0);
-      layDown(ctx, random, relief, lit, ROCK_PASSES, 1319, undefined, false);
+        how.dress?.(relief);
+        // The slot itself: no light gets in.
+        const image = ctx.createImageData(w, h);
+        for (let y = 0; y < h; y++) {
+          for (let x = 0; x < w; x++) {
+            const i = (y * w + x) * 4;
+            const u = (x - w / 2) / 306;
+            const v = (y - middle) / (72 + noise(x / 40, 2, seed + 32) * 14);
+            const far = Math.hypot(u, v);
+            image.data[i] = 8;
+            image.data[i + 1] = 11;
+            image.data[i + 2] = 18;
+            image.data[i + 3] = 245 * (1 - ease(0.62, 1.02, far));
+          }
+        }
+        const lit = lightUp(relief, how.light);
+        shadeOnBed(ctx, relief, lit, 0.7, seed, (x, y) => {
+          const rim = Math.min(x, w - x, y, h - y);
+          return ease(2, 34, rim);
+        });
+        const [slot, slotCtx] = sheetOf(w, h);
+        slotCtx.putImageData(image, 0, 0);
+        ctx.drawImage(slot, 0, 0);
+        layDown(ctx, random, relief, lit, ROCK_PASSES, seed, undefined, false);
+      },
     },
-  },
-  476,
-);
+    476,
+  );
+}
+
+const crevice: Painter = creviceOf({
+  seed: 1319,
+  // The slabs' numbers are odd and even in turn.
+  tones: [SLATE_GREY, SLATE_BLUE],
+  skin: SLATE,
+  light: MOON,
+  sheets: 6,
+});
 
 const TWIG_PASSES: readonly Pass[] = [
   { size: 5, length: 5, gap: 0.55, alpha: 0.5, stray: 0.14 },

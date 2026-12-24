@@ -602,6 +602,7 @@ export const SILT = {
   dig: { count: 5, spread: 0.45, from: 0.45, to: 1.5, life: 3.5, alpha: 0.9 },
   out: 2,
   kick: { along: -0.5, from: 0.35, to: 1, life: 2.2, alpha: 0.85 },
+  wash: { every: 0.7, from: 0.7, to: 2, life: 2.4, alpha: 0.9 },
   drift: 0.6,
   most: 24,
 };
@@ -1273,40 +1274,54 @@ export const BIRD = {
 /** The hunting fish (doc 10, "The hunting fish"). Distances in BL, times in seconds. */
 export const FISH = {
   length: 4.5,
-  patrol: { speed: 2, radius: 5 },
+  patrol: { speed: 2, radius: 5, behind: 3.2 },
   /** It comes in from the edge of the view, a little faster than it patrols. */
   arrive: { from: 6, speed: 3 },
   turn: 0.9,
   /** The middle of its circle keeps this near the shrimp, so that its visit is seen (T315). */
   near: 3,
   /** Sharper eyes than the bird's: a shrimp that moves in view is soon seen (T315). */
-  notice: { hidden: -1, still: -0.3, walk: 0.7, swim: 1.2, flip: 0.8, far: 0.6, first: 1 },
+  notice: { hidden: -1, still: -0.3, walk: 0.9, swim: 1.6, flip: 0.8, far: 0.8, first: 1 },
   /** A little faster than a shrimp swims, 2.5, and slower than its tail flips (T316). */
-  follow: { speed: 3.2, turn: 2.4 },
-  see: { moving: 7, still: 3.5, again: 5 },
+  follow: { speed: 3.2, turn: 2.4, before: 2.4, slowing: 1.2 },
+  see: { moving: 7, still: 5, again: 5 },
   flipLag: 0.5,
   search: { at: 0.8, radius: 1.8, speed: 2.2 },
-  strike: { from: 4.6, aim: 0.3 },
-  room: 3,
-  roomMargin: 1,
-  pause: 0.5,
-  firstPause: 0.9,
+  strike: { from: 5.2, aim: 0.3 },
+  room: 3.6,
+  roomMargin: 0.8,
+  pause: 0.6,
+  firstPause: 1,
+  firstWide: 1.2,
   charge: { speed: 9, reach: 10 },
   hit: 0.7,
   recover: 1.6,
   recoverSpeed: 2.5,
   charges: 4,
   giveUp: { unseen: 3, seconds: 24 },
-  range: 7,
+  range: 8,
   sight: 8,
   shadowReach: 3,
   missReach: 3,
-  sidestep: { near: 1.5, after: 0.6 },
+  /** A whole flip goes 3.6 BL, and may be made at any moment of the warning (T317). */
+  sidestep: { near: 4, after: 0.9 },
   leave: { speed: 4, bend: 0.35 },
   /** Tail beats a second on patrol, and in the pause before a charge. */
   tail: { slow: 1.1, fast: 4.5 },
   /** Radians the tail swings either way at most (doc 14). */
   swing: 0.18,
+  /** From this speed on, it stirs the silt beneath it (T318). */
+  wash: 4,
+};
+
+/** The view while the hunting fish is about (T318). Zooms as shares of the usual one, times in seconds, distances in BL. */
+export const CHASE_VIEW = {
+  visit: 0.9,
+  chase: 0.76,
+  out: 0.8,
+  back: 2,
+  lean: 0.25,
+  leanMost: 1.4,
 };
 
 /** The net (doc 10, "The net"; T120). Distances in BL, times in seconds. */

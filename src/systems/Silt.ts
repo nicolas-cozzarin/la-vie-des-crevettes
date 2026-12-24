@@ -35,7 +35,9 @@ export class Silt {
     );
   }
 
-  update(dt: number, shrimp: SiltShrimp): void {
+  /** `rushing`: where something large rushes over the bed, as the hunting fish on a charge, or null. */
+  update(dt: number, shrimp: SiltShrimp, rushing: { x: number; y: number } | null = null): void {
+    this.field.wash(rushing);
     this.field.step(dt, shrimp, (x, y) => currentAt(this.currents, x, y));
     this.images.forEach((image, index) => {
       const puff = this.field.puffs[index];

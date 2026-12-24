@@ -506,7 +506,7 @@ How it plays:
 
 No animal is inside the grid when it leaves. Nothing is explained (D4).
 
-**The shrimp that run ahead of it** (T332). Twelve unnamed shrimp come out of the dark before the grid, from out of view. They swim along its way at 2.8 BL per second, tire after 0.7 to 2.3 s, turn and flip away up to twice, and the dust comes over them. About one in three makes for the side edge and gets out. In gentle mode all of them do. A shrimp fades from sight about 1.5 BL into the dust and is taken away only once nothing of it can be seen. No contact, no body and nothing left behind. They are not of the shoal and `stats.missing` does not count them.
+**The shrimp that run ahead of it** (T332). Twelve unnamed shrimp come out of the dark before the grid, from out of view, none in the 0.8 BL either side of the player. They swim along its way at 2.8 BL per second, tire after 0.7 to 2.3 s, turn and flip away up to twice, and the dust comes over them. About one in three makes for the side edge and gets out. In gentle mode all of them do. A shrimp fades from sight about 1.5 BL into the dust and is taken away only once nothing of it can be seen. No contact, no body and nothing left behind. They are not of the shoal and `stats.missing` does not count them.
 
 **The dust hides** (T330). Any shrimp in it is lost from sight, companions too: those come out of it. The player sees what is close to her, up to 2.4 BL.
 

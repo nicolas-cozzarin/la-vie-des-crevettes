@@ -16,8 +16,9 @@ export interface RunnerTuning {
   /** Seconds after the hull in which they come, and BL from the player: out of view. */
   from: readonly [number, number];
   beyond: number;
-  /** BL either side of the player in which they run. */
+  /** BL either side of the player in which they run, and beside her in which none does: not over her. */
   wide: number;
+  apart: number;
   /** BL per second, fresh and tired, and the seconds they stay fresh. */
   fresh: number;
   tired: number;
@@ -75,7 +76,9 @@ export class Runners {
     for (let index = 0; index < tuning.count; index++) {
       // Spread over the width of the view, so that none runs through another.
       const place = (index + 0.2 + random() * 0.6) / tuning.count;
-      const y = player.y + (place * 2 - 1) * tuning.wide * bl;
+      const off = place * 2 - 1;
+      const beside = tuning.apart + Math.abs(off) * (tuning.wide - tuning.apart);
+      const y = player.y + Math.sign(off) * beside * bl;
       const aside = gentle || random() < tuning.aside;
       this.waiting.push({
         x: player.x - net.way * (tuning.beyond + random() * 1.2) * bl,

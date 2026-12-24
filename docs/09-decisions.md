@@ -76,6 +76,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D57 | Aims in the wild life | During the story, one small aim at the top left, as on the farm, with its key. After 20 s without progress an arrow shows the way, with nothing to press. None in the free life. Changes D50 | Decided 2026-12-23 | 02, 03, 12, 13 |
 | D58 | A short start, buttons taught | The Drift takes about 45 s. Each button is taught the first time it is of use, by a small card that goes once it is done, and the pause menu lists them all | Decided 2026-12-23 by the author, after playing | 03, 11, 13 |
 | D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
+| D60 | A real chase | The hunting fish follows the shrimp for as long as it sees her. She loses it by hiding, digging in or flipping away; caught, she wakes in a shelter. Gentle mode stays without chases | Decided 2026-12-23 | 02, 10 |
 
 ## Smaller choices
 

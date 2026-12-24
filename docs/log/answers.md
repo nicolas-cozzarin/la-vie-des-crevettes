@@ -41,3 +41,6 @@ A log, to search and not to read through: the questions once open in [09-decisio
 2026-12-23, painted art, as first written down (D54, shortened in doc 09 on 2026-12-24): The game's pictures are painted ahead of time, stroke by stroke, by a program of the project's own, and kept as files. No image generator and nobody else's pictures (D26a). Tried first on the landing roots of the mangrove, which the author saw before and after. One place at a time: each is shown to the author, and players see it once the author merges it. A picture whose file does not come is drawn by code.
 
 2026-12-23, a page for teachers, as first written down (D56, shortened in doc 09 on 2026-12-24): Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source.
+
+
+2026-12-23, after playing: yes to a fish that follows for as long as it sees the shrimp, and to waking in a shelter when it catches her (D60).

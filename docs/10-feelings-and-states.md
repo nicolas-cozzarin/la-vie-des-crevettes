@@ -393,10 +393,10 @@ idle -> cue -> presence -> release -> idle
 
 | Stage | Length | What is true |
 |-------|--------|--------------|
-| `idle` | At least 60 s after the last release | Nothing |
+| `idle` | At least 60 s after the last release, or 18 s for a threat that a trigger or the story calls (T319) | Nothing |
 | `cue` | 2 to 3 s. The net: 4 s | Signs only. Nothing can hurt. Other shrimp freeze |
 | `presence` | 5 to 10 s | The predator is there and searching. It notices movement |
-| `chase` | At most 12 s | It comes for the player |
+| `chase` | The bird: at most 12 s. The fish: for as long as it sees the player, at most 24 s | It comes for the player |
 | `cornered` | About 4 s | See "Cornered" |
 | `release` | 3 to 4 s | It leaves. Relief |
 
@@ -421,7 +421,9 @@ During `presence` the predator holds a hidden number, **notice**, from 0 to 1. A
 | Tail flipping within range | +0.5 at once |
 | Beyond range, or beyond sight in murk | 0 |
 
-Range is 6 BL for the bird and 7 BL for the fish. Beyond half the range, gains are halved.
+These are the bird's numbers. Range is 6 BL for it. Beyond half the range, gains are halved.
+
+The fish has sharper eyes (T315): a range of 8 BL, +0.9 per second for walking, +1.6 for swimming, +0.8 at once for a tail flip, and gains beyond half the range are 0.8 of that. A shrimp that moves while the fish is in view is chased about nine times in ten. One that hides or keeps still is not.
 
 So there are three honest ways through a visit: hide, keep still, or get far away. All three are things shrimp do.
 
@@ -460,26 +462,28 @@ Lagoon and channel. A long dark spindle in mid-water, 4.5 BL, with its shadow on
 
 | Part | Numbers |
 |------|---------|
-| Patrol | Circles at 2 BL per second, 5 BL out from the middle of the shoal |
-| Face | Turns to point at the player. 0.6 s. Tail beats speed up |
-| Pause | 0.5 s, dead straight. This is the warning |
-| Charge | A straight line through where the player was when the pause ended. 9 BL per second, up to 10 BL |
+| Patrol | Circles at 2 BL per second, 5 BL out from the middle of the shoal, or from a point 3 BL from the player on the way there when the shoal is farther, so that it is seen (T315). Left behind, it catches up at 3.2 BL per second |
+| Follow | Swims after the player at 3.2 BL per second, a little faster than a shrimp swims, turning as it turns, and keeps about 4 BL behind. At least 2.4 s before each charge (T316) |
+| Sees | A shrimp that moves within 7 BL, or that keeps still within 5 BL. Not one that is hidden, burrowed or anywhere under a cover's spread, nor for 0.5 s after a tail flip begins |
+| Loses it | It swims on, slower, to where it saw the player last, and circles there. A shrimp that moves within 5 BL is seen again |
+| Pause | 0.6 s, dead straight, from 5.2 BL or nearer. This is the warning. The first one in a place lasts 1 s |
+| Charge | A straight line through where the player was when the pause began. 9 BL per second, up to 10 BL. The first one in a place goes 1.2 BL wide: it shows what a charge is (T317) |
 | Hit | The player's centre is within 0.7 BL of the line as the head passes, and not hidden |
 | Recover | Overshoots, turns in a wide slow arc. 1.6 s |
-| Charges | At most 3 per chase |
-| Gives up | The player is hidden or burrowed for 2 s, or 8 BL away after a recovery, or after the third charge, or after 12 s |
+| Charges | At most 4 per chase |
+| Gives up | It has not seen the player for 3 s, or after the fourth charge, or after 24 s |
 | Cannot enter | Cover, root tangles, seagrass clumps, crevices |
 
 How it plays:
 
 1. **Cue.** A low swell. The small schooling fish scatter. The shoal freezes. A long shadow enters at the edge of the view.
 2. **Presence.** It circles. Shrimp that are burrowed, hidden or still are not seen.
-3. **Chase.** Face, pause, charge. Swimming straight away along its line does not work: it is nearly four times faster. Moving sideways does. A sideways tail flip clears the line with room to spare. A companion that is with the player sidesteps a beat earlier, which shows the move.
+3. **Chase.** It has seen the player, and follows (`narr.c2.faces`). Close behind, it stops for a moment, dead straight, then charges, turns back, and follows again. The view draws back and looks a little toward it, so that whoever flees can see it (T318). Swimming straight away along its line does not work: it is nearly four times faster. Moving sideways as it holds still does. A sideways tail flip clears the line with room to spare, and three flips in a row leave it behind, in open water too. Digging in or going under cover loses it: it passes over, looks about, and goes. If a charge lands, "Cornered" below: the player wakes in a shelter. A companion that is with the player sidesteps a beat earlier, which shows the move.
 4. **Release.** It circles once, wider, and leaves the view.
 
 In the channel the same fish follows the travelling shoal. Cover is scarcer there and the current helps anything that swims with it.
 
-"Sidestep a charge" (challenge) means a charge passed within 1.5 BL of the player during or just after a tail flip, and missed.
+"Sidestep a charge" (challenge) means a charge passed within 4 BL of the player and missed, with a tail flip begun in the 0.9 s before: at any moment of the warning, or during the charge (T317).
 
 ### The net
 
@@ -536,10 +540,12 @@ They use the cue stage only and can happen at any time outside a threat. At most
 
 The target is that a person who has never played gets away about four times in five. The numbers that set this, in the order to tune them:
 
-1. The warning times: 1.0 s ring, 0.5 s pause.
+1. The warning times: 1.0 s ring, 0.6 s pause.
 2. The hit sizes: 0.7 BL.
 3. The notice gains.
 4. Distance to the nearest cover when a threat may start: never more than 5 BL in the mangrove.
+
+The fish, over thousands of chases played by a program with a person's slowness, the first in a place (T316): digging in at once is never caught. Tail flips away, one time in ten. Running to the nearest seagrass, one in five. Only swimming straight away, one in three. Swimming on as if nothing had come, more than half.
 
 ## Other shrimp
 
@@ -720,7 +726,7 @@ Conditions:
 
 Threat director:
 - Stages run in order and each lasts within its limits.
-- No threat starts within 60 s of the last release.
+- No ambient threat starts within 60 s of the last release, and no called one within 18 s.
 - No threat starts while the player is soft.
 - Never two threats at once.
 - Notice rises when walking, falls when still, cannot rise when hidden.
@@ -729,6 +735,7 @@ Threat director:
 - A bird strike hits only if the player is within 0.7 BL of the ring centre and not under cover.
 - The first strike aims at the player, later ones 0.25 s ahead.
 - A fish charge hits only within 0.7 BL of its line.
+- The fish follows a shrimp it sees, loses one in cover, dug in or flipping away, looks about, and gives up after 3 s.
 - Under the grid for 2.5 s gives cornered. A crevice prevents it. Leaving the grid resets the count.
 - Cornered sets fear to 0.9, holds it 3 s, and places the shrimp in the nearest shelter that is 6 BL or more from the predator.
 - The same seed gives the same sequence of threats.

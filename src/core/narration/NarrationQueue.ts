@@ -5,7 +5,8 @@
  * ago; it gets another chance the next time its moment comes. A line shows
  * once in a life unless it is marked to show each time, and then no more
  * often than its `every`. A must line that yields, such as a card's fact
- * (D48), lets any other must line that comes while it waits go first.
+ * (D48), lets any other must line that comes while it waits go first, and
+ * waits a moment before it begins, for the line of what brought it.
  *
  * What is said is true when it is said (D59, T310). A line may come with a
  * test of its moment: when its turn comes and the moment has passed, it is
@@ -35,6 +36,8 @@ export interface NarrationTuning {
   /** Extra seconds held for each letter. */
   perLetter: number;
   fadeOut: number;
+  /** Seconds a line that yields waits before it may begin, for the lines of the same moment. */
+  settle: number;
 }
 
 /** What shows now: a line's key and how visible it is. */
@@ -56,6 +59,8 @@ interface Showing {
 interface Waiting {
   key: string;
   fits: () => boolean;
+  /** When it came. */
+  since: number;
 }
 
 const ALWAYS = (): boolean => true;
@@ -104,10 +109,10 @@ export class NarrationQueue {
       if (this.time - last < line.every) return false;
     }
     if (line.must) {
-      this.waiting.splice(this.placeFor(line), 0, { key, fits });
+      this.waiting.splice(this.placeFor(line), 0, { key, fits, since: this.time });
       if (line.now) this.makeWay();
-      // A line that yields begins at the next step at the soonest, so that a
-      // line of the same moment, said just after it, still goes first.
+      // A line that yields never begins here, so that a line of the same
+      // moment, said just after it, still goes first.
       if (!line.yields) this.next();
       return true;
     }
@@ -145,6 +150,11 @@ export class NarrationQueue {
     return !this.holdYielding && this.waiting.some(({ key }) => yields(key));
   }
 
+  /** Whether this line is showing, or waits its turn. */
+  tells(key: string): boolean {
+    return this.showing?.key === key || this.waiting.some((one) => one.key === key);
+  }
+
   /** Whether a line is showing or waiting. */
   get busy(): boolean {
     return this.showing !== null || this.waiting.length > 0;
@@ -179,7 +189,11 @@ export class NarrationQueue {
       showing.cut = true;
       showing.length = Math.min(showing.length, showing.age + fadeOut);
       this.shown.delete(showing.key);
-      this.waiting.splice(this.placeFor({ yields: true }), 0, { key: showing.key, fits: ALWAYS });
+      this.waiting.splice(this.placeFor({ yields: true }), 0, {
+        key: showing.key,
+        fits: ALWAYS,
+        since: this.time,
+      });
       return;
     }
     // Its voice ends its words. Without one, the time to read them once.
@@ -191,7 +205,10 @@ export class NarrationQueue {
     while (!this.showing) {
       // The lines that yield are always behind the others.
       const first = this.waiting[0];
-      if (!first || (this.holdYielding && this.lines[first.key]?.yields === true)) return;
+      if (!first) return;
+      if (this.lines[first.key]?.yields) {
+        if (this.holdYielding || this.time - first.since < this.tuning.settle) return;
+      }
       this.waiting.shift();
       if (first.fits()) this.begin(first.key);
     }

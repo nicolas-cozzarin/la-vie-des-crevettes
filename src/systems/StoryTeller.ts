@@ -295,6 +295,11 @@ export class StoryTeller {
     this.narrator.say('narr.c2.faces', undefined, () => this.now?.hunter === 'fish');
   }
 
+  /** The shoal is found again, and it is being told: the way on, open now, waits for it (T310). */
+  get tellsFound(): boolean {
+    return this.narrator.tells('narr.c4.all') || this.narrator.tells('narr.c4.some');
+  }
+
   /** Sense has been hinted and not yet used: its prompt shows. */
   get wantsSense(): boolean {
     return (
@@ -457,7 +462,7 @@ export class StoryTeller {
       this.sayWhile('narr.c1.notHere', (now) => now.premolt && !now.tucked);
     }
     // At a way out that is still closed. Beyond the channel, the life is still being made.
-    if (frame.atWayOut && !this.free) {
+    if (frame.atWayOut && !this.free && !this.tellsFound) {
       const end = CHAPTERS.find((one) => one.chapter === this.chapter)?.end;
       const open = end !== undefined && this.story.has(end);
       this.sayWhile(open ? 'end.continued' : 'narr.c1.closed', (now) => now.atWayOut);

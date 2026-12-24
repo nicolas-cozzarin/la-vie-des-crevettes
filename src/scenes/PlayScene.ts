@@ -2309,7 +2309,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       soft: this.feelings.has('soft') || this.molting.molt.guarded || this.shoal.moltGuarded,
       // On sand, shelter is everywhere: the shrimp can dig in where it is.
       coverGap: this.onSand ? 0 : coverGap / this.bodyLengthPx,
-      shoal: this.shoal.middleNear(x, y, FISH.sight * this.bodyLengthPx),
+      // Over open water the fish comes for her, however far behind the others are (T321).
+      shoal:
+        this.motion.bed < AFLOAT_BELOW
+          ? null
+          : this.shoal.middleNear(x, y, FISH.sight * this.bodyLengthPx),
       sinceFlip: this.clock - this.lastFlip,
       inCrevice: this.activity.tucked && this.activity.cover?.def.kind === 'crevice',
     };
@@ -2718,7 +2722,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
    * every one is open, and they lead both ways (T163).
    */
   private leaveBy(): void {
-    if (this.explore || this.leaving) return;
+    if (this.explore || this.leaving || this.teller?.tellsFound) return;
     const { x, y } = this.motion;
     const exit = (this.area.exits ?? []).find(
       (one) =>

@@ -12,6 +12,8 @@ import type { FoodKind, PlaceId } from './world/kinds';
 export type ShrimpId = string;
 export type ThreatKind = 'bird' | 'fish' | 'net';
 export type MoltPhase = 'signal' | 'shelter' | 'molt' | 'soft';
+/** Within the molt itself: the old shell opens, and the tail comes free of it (T325). */
+export type MoltMoment = 'opens' | 'free';
 
 export type GameEvents = {
   'mood:changed': { who: ShrimpId; from: Mood; to: Mood };
@@ -45,6 +47,7 @@ export type GameEvents = {
   'threat:escaped': { kind: ThreatKind; clean: boolean; still: boolean };
   cornered: { kind: ThreatKind };
   'molt:phase': { who: ShrimpId; phase: MoltPhase };
+  'molt:moment': { who: ShrimpId; moment: MoltMoment };
   'molt:done': { who: ShrimpId; molts: number };
   discovery: { id: string };
   'step:done': { id: string };

@@ -175,8 +175,8 @@ export class Larvae {
     const reaching = Math.round(tuning.count * tuning.reachHaze);
     for (let index = 0; index < tuning.count; index++) {
       const settler = index < tuning.settlers;
-      // The settlers, and a few more, reach the haze. The rest go missing before it.
-      let lostAt = stretch.start + (stretch.haze - stretch.start) * (0.15 + 0.85 * random());
+      // The settlers, and a few more, reach the haze. The rest fall behind early enough to be out of sight by then.
+      let lostAt = stretch.start + (stretch.haze - stretch.start) * (0.1 + 0.65 * random());
       if (index < reaching) lostAt = direction * Infinity;
       // One settler in two goes missing in the haze, so two or three settle.
       if (settler && index === tuning.settlers - 1 && random() < 0.5) {

@@ -16,6 +16,7 @@ import { TOUCH_BUTTONS, TOUCH_CORNERS, touchImage } from './data/touch';
 import { MADE_SOUNDS, soundFiles } from './data/sounds';
 import { PAD_LAYOUT, padMenuName, padNames } from './data/gamepad';
 import { PAD, SOUND, TOUCH } from './data/tuning';
+import type { Cap } from './ui/KeyCaps';
 
 /** What the player plays with: the last of them used. */
 export type Device = 'keys' | 'finger' | 'pad';
@@ -167,6 +168,37 @@ class App {
     if (this.touch.used) return touchImage(action) ? PICTURE_GAP : (ARROW[action] ?? '');
     const [first, second] = this.current.bindings[action];
     return this.keyName(first ?? second);
+  }
+
+  /**
+   * Everything that does an action on the device in hand, to be drawn (T307):
+   * its keys, the gamepad's buttons, or the picture on the button for a finger.
+   * Moving has its own, in `ui/commandKeys.ts`.
+   */
+  capsOf(action: Action): Cap[] {
+    if (this.device === 'keys') {
+      return this.current.bindings[action]
+        .filter((code) => code !== null)
+        .map((code) => ({ kind: 'key', text: this.keyName(code) }));
+    }
+    if (this.device === 'pad') {
+      return this.padButtons(action).map((text) => ({ kind: 'button', text }));
+    }
+    const image = touchImage(action);
+    return image === null ? [] : [{ kind: 'picture', image }];
+  }
+
+  /** Whether an action is held or pressed, in a word: Sense and Hide are as the settings say. */
+  how(action: Action): string {
+    const mode =
+      action === 'sense'
+        ? this.current.senseMode
+        : action === 'hide'
+          ? this.current.hideMode
+          : action === 'interact'
+            ? 'hold'
+            : 'toggle';
+    return t(mode === 'hold' ? 'how.hold' : 'how.press');
   }
 
   /** The gamepad's buttons for an action, as printed on it, the one to name first. */

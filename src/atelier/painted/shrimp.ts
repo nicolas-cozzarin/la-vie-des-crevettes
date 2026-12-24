@@ -1,5 +1,6 @@
 import { rgba, sampleProfile, type Painter, type Rgb } from '../../art/paint';
 import {
+  EMPTY_HEAD,
   EYE,
   PARTS,
   PART_MARGIN_PX,
@@ -193,81 +194,94 @@ function groove(
 /** The brush goes round the body, a little backward at the sides, as the plates do. */
 const round: Lie = (_u, v) => Math.PI / 2 + v * 0.55;
 
-const carapace = painted(
-  PARTS.carapace,
-  31,
-  (u, v, out, x, y) => {
-    const mottled = layered(x / 26, y / 26, 33, 3);
-    // The liver and the stomach, brown-green under the shell.
-    const organ = Math.hypot((u - 0.135) / 0.085, v / 0.66);
-    blend(out, ORGAN, (1 - ease(0.3, 1.15, organ + mottled * 0.18)) * 0.74);
-    // The gills, a paler patch on each side of the rear half.
-    const gill = Math.hypot((u - 0.13) / 0.1, (Math.abs(v) - 0.72) / 0.2);
-    blend(out, PEARL, (1 - ease(0.5, 1.1, gill)) * 0.3);
-    blend(out, DEEP, ease(0.1, 0.55, mottled) * 0.3);
-    // The head, darker toward the eyes, and the rostrum.
-    blend(out, DEEP, ease(0.24, 0.33, u) * 0.38);
-    blend(out, DEEP, ease(0.33, 0.35, u) * 0.3);
-  },
-  round,
-  [0.92, 0.76],
-  (ctx, random, half) => {
-    const mid = partSize(PARTS.carapace).height / 2;
-    const at = (u: number, v: number): [number, number] => [M + u * PX, mid + v * half(u)];
-    for (const side of [-1, 1]) {
-      // The groove behind the head, and the one along the gills.
-      groove(
+/** The shell of the head: over the living body, or `empty`, off it, and clear all through. */
+const head = (empty: boolean): Painter =>
+  painted(
+    PARTS.carapace,
+    31,
+    (u, v, out, x, y) => {
+      const mottled = layered(x / 26, y / 26, 33, 3);
+      if (empty) {
+        blend(out, PEARL, 0.34);
+        blend(out, DEEP, ease(0.1, 0.55, mottled) * 0.16);
+        blend(out, DEEP, ease(0.27, 0.35, u) * 0.26);
+        return;
+      }
+      // The liver and the stomach, brown-green under the shell.
+      const organ = Math.hypot((u - 0.135) / 0.085, v / 0.66);
+      blend(out, ORGAN, (1 - ease(0.3, 1.15, organ + mottled * 0.18)) * 0.74);
+      // The gills, a paler patch on each side of the rear half.
+      const gill = Math.hypot((u - 0.13) / 0.1, (Math.abs(v) - 0.72) / 0.2);
+      blend(out, PEARL, (1 - ease(0.5, 1.1, gill)) * 0.3);
+      blend(out, DEEP, ease(0.1, 0.55, mottled) * 0.3);
+      // The head, darker toward the eyes, and the rostrum.
+      blend(out, DEEP, ease(0.24, 0.33, u) * 0.38);
+      blend(out, DEEP, ease(0.33, 0.35, u) * 0.3);
+    },
+    round,
+    empty ? [0.62, 0.86] : [0.92, 0.76],
+    (ctx, random, half) => {
+      const mid = partSize(PARTS.carapace).height / 2;
+      const at = (u: number, v: number): [number, number] => [M + u * PX, mid + v * half(u)];
+      for (const side of [-1, 1]) {
+        // The groove behind the head, and the one along the gills.
+        groove(
+          ctx,
+          [
+            at(0.224, side * 0.2),
+            at(0.205, side * 0.42),
+            at(0.2, side * 0.62),
+            at(0.216, side * 0.86),
+          ],
+          1.8,
+          0.3,
+          [2.2, 0],
+        );
+        groove(
+          ctx,
+          [
+            at(0.2, side * 0.62),
+            at(0.15, side * 0.52),
+            at(0.08, side * 0.5),
+            at(0.03, side * 0.56),
+          ],
+          1.5,
+          0.17,
+          [0, side * 2],
+        );
+      }
+      // The ridge of the back, running into the rostrum with its teeth.
+      groove(ctx, [at(0.15, -0.03), at(0.24, -0.04), at(0.42, -0.2)], 1.6, 0.3, [0, 1.8]);
+      for (let tooth = 0; tooth < 7; tooth++) {
+        const [x, y] = at(0.225 + tooth * 0.024, 0);
+        ctx.strokeStyle = rgba(PIGMENT, 0.5);
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(x - 3, y);
+        ctx.lineTo(x + 3, y);
+        ctx.stroke();
+      }
+      // The rear edge, where the abdomen goes under.
+      const edge = Array.from({ length: 13 }, (_, index) => {
+        const v = (index / 12) * 1.8 - 0.9;
+        return at(0.014 + (1 - v * v) * 0.004, v);
+      });
+      groove(ctx, edge, 2, 0.28, [-2.4, 0]);
+      freckles(
         ctx,
-        [
-          at(0.224, side * 0.2),
-          at(0.205, side * 0.42),
-          at(0.2, side * 0.62),
-          at(0.216, side * 0.86),
-        ],
-        1.8,
-        0.3,
-        [2.2, 0],
+        random,
+        170,
+        () => {
+          const u = random() * 0.33;
+          const v = (random() < 0.5 ? -1 : 1) * (0.25 + Math.sqrt(random()) * 0.72);
+          const [x, y] = at(u, v);
+          return { x, y };
+        },
+        [0.7, 2.1],
+        0.34,
       );
-      groove(
-        ctx,
-        [at(0.2, side * 0.62), at(0.15, side * 0.52), at(0.08, side * 0.5), at(0.03, side * 0.56)],
-        1.5,
-        0.17,
-        [0, side * 2],
-      );
-    }
-    // The ridge of the back, running into the rostrum with its teeth.
-    groove(ctx, [at(0.15, -0.03), at(0.24, -0.04), at(0.42, -0.2)], 1.6, 0.3, [0, 1.8]);
-    for (let tooth = 0; tooth < 7; tooth++) {
-      const [x, y] = at(0.225 + tooth * 0.024, 0);
-      ctx.strokeStyle = rgba(PIGMENT, 0.5);
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(x - 3, y);
-      ctx.lineTo(x + 3, y);
-      ctx.stroke();
-    }
-    // The rear edge, where the abdomen goes under.
-    const edge = Array.from({ length: 13 }, (_, index) => {
-      const v = (index / 12) * 1.8 - 0.9;
-      return at(0.014 + (1 - v * v) * 0.004, v);
-    });
-    groove(ctx, edge, 2, 0.28, [-2.4, 0]);
-    freckles(
-      ctx,
-      random,
-      170,
-      () => {
-        const u = random() * 0.33;
-        const v = (random() < 0.5 ? -1 : 1) * (0.25 + Math.sqrt(random()) * 0.72);
-        const [x, y] = at(u, v);
-        return { x, y };
-      },
-      [0.7, 2.1],
-      0.34,
-    );
-  },
-);
+    },
+  );
 
 const segment = painted(
   PARTS.segment,
@@ -468,7 +482,8 @@ const eye: Painter = {
 };
 
 export const SHRIMP_PARTS: Readonly<Record<string, Painter>> = {
-  [PARTS.carapace.name]: carapace,
+  [PARTS.carapace.name]: head(false),
+  [EMPTY_HEAD]: head(true),
   [PARTS.segment.name]: segment,
   [PARTS.telson.name]: telson,
   [PARTS.uropod.name]: fringed(uropod, PARTS.uropod),

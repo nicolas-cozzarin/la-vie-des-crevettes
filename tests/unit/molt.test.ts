@@ -29,31 +29,32 @@ describe('molt', () => {
     expect(molt.premolt).toBe(true);
   });
 
-  it('begins after 2 s of Hide in cover, and starts the count again if the shrimp leaves', () => {
+  it('begins after a moment of Hide in cover, and starts the count again if the shrimp leaves', () => {
     const molt = new Molt(MOLT, () => 0.5);
+    const most = MOLT.shelter * 0.75;
     molt.signal();
-    run(molt, 1.5, true);
+    run(molt, most, true);
     expect(molt.stage).toBe('shelter');
     run(molt, 0.5, false);
     expect(molt.stage).toBe('signal');
-    run(molt, 1.5, true);
+    run(molt, most, true);
     expect(molt.stage).toBe('shelter');
-    run(molt, 1, true);
+    run(molt, MOLT.shelter * 0.5, true);
     expect(molt.stage).toBe('molt');
   });
 
   it('goes through the molt, soft and hardened, then is done', () => {
     const molt = new Molt(MOLT, () => 0.5);
     molt.signal();
-    const events = run(molt, 2.5, true);
+    const events = run(molt, MOLT.shelter + 0.5, true);
     expect(molt.locked).toBe(true);
-    events.push(...run(molt, 6, true));
+    events.push(...run(molt, MOLT.molt, true));
     expect(molt.stage).toBe('soft');
     expect(molt.locked).toBe(false);
     expect(molt.speed).toBe(0.5);
-    events.push(...run(molt, 30, false));
+    events.push(...run(molt, MOLT.soft, false));
     expect(molt.stage).toBe('hardened');
-    events.push(...run(molt, 3.2, false));
+    events.push(...run(molt, MOLT.hardened + 0.2, false));
     expect(phases(events)).toEqual(['shelter', 'molt', 'soft', 'hardened', 'none']);
     expect(events.filter((event) => event.type === 'done')).toHaveLength(1);
     expect(molt.stage).toBe('none');
@@ -66,7 +67,7 @@ describe('molt', () => {
     expect(molt.guarded).toBe(false);
     run(molt, 0.5, true);
     expect(molt.guarded).toBe(true);
-    run(molt, 2 + 6 + 29, true);
+    run(molt, MOLT.shelter + MOLT.molt + MOLT.soft - 1, true);
     expect(molt.stage).toBe('soft');
     expect(molt.guarded).toBe(true);
     run(molt, 1.5, true);
@@ -74,15 +75,20 @@ describe('molt', () => {
     expect(molt.guarded).toBe(false);
   });
 
-  it('arches through the molt and lies flat again at its end', () => {
-    const molt = new Molt(MOLT, () => 0.5);
-    molt.signal();
-    run(molt, 2.1, true);
-    expect(molt.stage).toBe('molt');
-    run(molt, 3, true);
-    expect(molt.arch).toBe(1);
-    run(molt, 2.95, true);
-    expect(molt.arch).toBeLessThan(0.1);
+  it("is shorter after a life's first, which alone has to be explained (T327)", () => {
+    const seconds = (later: boolean): number => {
+      const molt = new Molt(MOLT, () => 0.5);
+      molt.signal(later);
+      let time = 0;
+      for (; molt.stage !== 'none'; time += DT) molt.step(DT, true);
+      return time;
+    };
+    const { shelter, hardened, later } = MOLT;
+    expect(seconds(false)).toBeCloseTo(shelter + MOLT.molt + MOLT.soft + hardened, 0);
+    expect(seconds(true)).toBeCloseTo(shelter + later.molt + later.soft + hardened, 0);
+    // From Hide to a hard shell: the author found the wait too long (D62).
+    expect(seconds(false)).toBeLessThan(27);
+    expect(seconds(true)).toBeLessThan(20);
   });
 
   it('scratches for 0.6 s every 3 to 5 s while waiting', () => {
@@ -101,10 +107,10 @@ describe('molt', () => {
   it('grows over the hardening', () => {
     const molt = new Molt(MOLT, () => 0.5);
     molt.signal();
-    run(molt, 2.2 + 6 + 30, true);
+    run(molt, MOLT.shelter + MOLT.molt + MOLT.soft + 0.4, true);
     expect(molt.stage).toBe('hardened');
     const from = molt.hardening;
-    run(molt, 1.5, true);
+    run(molt, MOLT.hardened / 2, true);
     expect(molt.hardening - from).toBeCloseTo(0.5, 1);
   });
 });

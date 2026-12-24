@@ -12,6 +12,8 @@ export const MUSIC_NAMES = [
   /** The channel, and on into the shadow. */
   'music.channel',
   'music.sea',
+  /** The coast after the story: the tide pools and the cove (doc 17). */
+  'music.coast',
   'music.uneasy',
   /** Joins while social: a slow chime pattern. */
   'layer.chime',
@@ -27,9 +29,13 @@ export const AMBIENCE_NAMES = [
   'amb.lagoon',
   'amb.channel',
   'amb.sea',
+  'amb.pools',
+  'amb.cove',
   /** Laid over a place's own bed: rain on the surface, and an engine far off or overhead. */
   'amb.rain',
   'amb.engine',
+  /** The net's weight dragged along the bed, laid over the engine (D63). */
+  'amb.netDrag',
   /** The other life's beds, made by code (T158). `amb.drain` lies over the pond's as it drains. */
   'amb.tank',
   'amb.bag',
@@ -39,11 +45,14 @@ export const AMBIENCE_NAMES = [
 export type AmbienceName = (typeof AMBIENCE_NAMES)[number];
 
 /** The shrimp's own sounds that last as long as what it does. */
-export const LOOP_NAMES = ['walk', 'swim', 'graze', 'sense', 'burrow'] as const;
+export const LOOP_NAMES = ['graze', 'sense', 'burrow'] as const;
 export type LoopName = (typeof LOOP_NAMES)[number];
 
 /** Sounds played once. */
 export const EFFECT_NAMES = [
+  /** One foot down on the bed, and one beat of the swimmerets: a patter of many (T181). */
+  'tap',
+  'beat',
   'tailFlip',
   'warmNote',
   'greeting',
@@ -60,6 +69,11 @@ export const EFFECT_NAMES = [
   'step',
   /** The long call in the deep (doc 11, `thing.longSound`). */
   'longSound',
+  /** The tide pools' blowhole as it bursts, and a small wave on the cove's beach (doc 17; T180). */
+  'blowhole',
+  'wave',
+  /** The reef's spiny lobster (T180). */
+  'rasp',
   /** The heart, heard while it beats fast. Made by code, not a file (doc 18, `pulse`; T128). */
   'heartbeat',
   'menuTap',

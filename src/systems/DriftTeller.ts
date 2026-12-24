@@ -2,9 +2,8 @@ import type { EventBus } from '../core/events';
 import type { Mood } from '../core/feelings/mood';
 import type { GameEvents } from '../core/gameEvents';
 import { Story, type StoryEvent } from '../core/progress/Story';
-import type { Life } from '../core/progress/life';
+import { hasEaten, type Life } from '../core/progress/life';
 import { STORY_STEPS } from '../data/story';
-import { STORY } from '../data/tuning';
 import type { Narrator } from './Narrator';
 
 /** What the Drift tells its story on each frame. */
@@ -21,6 +20,11 @@ export interface DriftFrame {
 }
 
 const PLAYER = 'player';
+/**
+ * The moods whose first line may come here. The Drift is short (T305): the
+ * others wait for the mangrove, so that what the larva is and does is heard.
+ */
+const TOLD: readonly Mood[] = ['hungry', 'content'];
 /** Seconds into the Drift for the yolk's line (doc 13). */
 const YOLK_LINE = 5;
 /** Seconds after the change of shape that its line may still come. */
@@ -36,7 +40,6 @@ export class DriftTeller {
   readonly story: Story;
   private readonly stops: (() => void)[] = [];
   private mood: Mood = 'calm';
-  private calmFor = 0;
   private sinceChange: number | null = null;
 
   constructor(
@@ -50,9 +53,10 @@ export class DriftTeller {
     on('mood:changed', ({ who, to }) => {
       if (who !== PLAYER) return;
       this.mood = to;
-      if (to === 'content' && !life.narrated.has('narr.c0.taste')) return;
+      if (!TOLD.includes(to)) return;
+      if (to === 'content' && !hasEaten(life)) return;
       // Left out if she feels something else by the time its turn comes (T310).
-      if (to !== 'calm') this.narrator.say(`narr.mood.${to}`, undefined, () => this.mood === to);
+      this.narrator.say(`narr.mood.${to}`, undefined, () => this.mood === to);
     });
     on('card:unlocked', ({ id }) => this.narrator.fact(id));
     on('food:eaten', ({ who, kind }) => {
@@ -72,10 +76,6 @@ export class DriftTeller {
   update(frame: DriftFrame): void {
     const { dt } = frame;
     this.mood = frame.mood;
-    this.calmFor = frame.mood === 'calm' ? this.calmFor + dt : 0;
-    if (this.calmFor >= STORY.calmFor) {
-      this.narrator.say('narr.mood.calm', undefined, () => this.mood === 'calm');
-    }
     if (frame.yolk && frame.time >= YOLK_LINE) this.narrator.say('narr.c0.yolk');
     if (frame.zone === 'D') this.narrator.say('narr.c0.brown');
     if (frame.veryHungry) this.narrator.say('narr.veryHungry');

@@ -1,4 +1,5 @@
 import type { AreaDef } from './types';
+import { BREATHING_ROOTS } from '../breathingRoots';
 import { waste } from '../waste';
 
 /**
@@ -56,12 +57,12 @@ export const mangrove: AreaDef = {
     { shape: 'circle', x: 120, y: 1240, r: 230, image: 'mangrove.clump' },
     { shape: 'circle', x: 130, y: 2770, r: 230, image: 'mangrove.clump', rotation: 0.4 },
     // Zone B, landing roots: a loose group, easy to walk between.
-    { shape: 'circle', x: 1010, y: 1260, r: 70, image: 'mangrove.root.a' },
+    { shape: 'circle', x: 1010, y: 1260, r: 70, image: 'mangrove.root.barnacled' },
     { shape: 'circle', x: 1150, y: 1560, r: 95, image: 'mangrove.root.b', rotation: 0.4 },
     { shape: 'circle', x: 1650, y: 1500, r: 80, image: 'mangrove.root.c' },
     { shape: 'circle', x: 1900, y: 1090, r: 60, image: 'mangrove.root.d' },
-    { shape: 'circle', x: 1280, y: 2080, r: 85, image: 'mangrove.root.a', rotation: 0.42 },
-    { shape: 'circle', x: 900, y: 2480, r: 75, image: 'mangrove.root.a', rotation: -0.4 },
+    { shape: 'circle', x: 1280, y: 2080, r: 85, image: 'mangrove.root.barnacled', rotation: 0.42 },
+    { shape: 'circle', x: 900, y: 2480, r: 75, image: 'mangrove.root.barnacled', rotation: -0.4 },
     { shape: 'circle', x: 1750, y: 2250, r: 65, image: 'mangrove.root.c', rotation: 0.2 },
     // Zone I, the gutter.
     { shape: 'circle', x: 520, y: 2880, r: 70, image: 'mangrove.root.f', rotation: -0.05 },
@@ -91,6 +92,8 @@ export const mangrove: AreaDef = {
     { shape: 'circle', x: 4900, y: 2700, r: 70, image: 'mangrove.root.c', rotation: -0.3 },
     { shape: 'circle', x: 5600, y: 2620, r: 80, image: 'mangrove.root.b', rotation: -0.4 },
     { shape: 'circle', x: 4480, y: 3250, r: 75, image: 'mangrove.root.e', rotation: -0.23 },
+    // Between zones D and G: a field of breathing roots (T297).
+    ...BREATHING_ROOTS,
   ],
 
   // The part of the sunken branch that lies on the mud. The lifted end is cover.
@@ -335,6 +338,10 @@ export const mangrove: AreaDef = {
     // In the mud of zone C, among the snails (T91).
     { id: 'hermit.1', kind: 'hermitCrab', x: 2260, y: 3190, heading: 0.3 },
     { id: 'hermit.2', kind: 'hermitCrab', x: 2900, y: 3240, heading: 2.7 },
+    // On the roots nearest the sea, each where its root stands (T296).
+    { id: 'barnacles.1', kind: 'barnacles', x: 1280, y: 2080 },
+    { id: 'barnacles.2', kind: 'barnacles', x: 1010, y: 1260 },
+    { id: 'barnacles.3', kind: 'barnacles', x: 900, y: 2480 },
     // Young fish holding among the roots, facing the current.
     { id: 'fish.landing', kind: 'smallFish', x: 1560, y: 1300, heading: Math.PI, count: 14 },
     { id: 'fish.deep', kind: 'smallFish', x: 5250, y: 1620, heading: Math.PI, count: 18 },

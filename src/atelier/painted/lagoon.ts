@@ -153,14 +153,14 @@ const lagoonBed: Painter = bed(
   },
 );
 
-const BLADE_PASSES: readonly Pass[] = [
+export const BLADE_PASSES: readonly Pass[] = [
   { size: 6, length: 5, gap: 0.55, alpha: 0.5, stray: 0.12 },
   { size: 3, length: 9, gap: 0.7, alpha: 0.5, stray: 0.13 },
   { size: 1.5, length: 10, gap: 1.1, alpha: 0.6, stray: 0.12, where: 14 },
 ];
 
 /** A blade is flat: hardly thicker than its rib, with fine lines along it. */
-function bladeSkin(seed: number, long: number, old: boolean, light: number): Skin {
+export function bladeSkin(seed: number, long: number, old: boolean, light: number): Skin {
   return (along, round, radius, _height, out) => {
     const t = along / long;
     const lines = noise(round * 3.2, along / 90, seed);
@@ -186,7 +186,7 @@ function bladeSkin(seed: number, long: number, old: boolean, light: number): Ski
 }
 
 /** The line of a drawn blade, with a height: up from the sand, over the ones behind, and down at its tip. */
-function bladeTube(line: readonly Point[], width: number, depth: number): TubePoint[] {
+export function bladeTube(line: readonly Point[], width: number, depth: number): TubePoint[] {
   return line.map((point, index) => {
     const t = index / (line.length - 1);
     const wide =

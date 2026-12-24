@@ -22,7 +22,8 @@ const under = (hz) => `highpass=f=45,lowpass=f=${hz}`;
 
 /**
  * The recordings the sounds are made from, all from Freesound and all in the
- * public domain (CC0 1.0), checked on each one's own page on 2026-12-22. `user`
+ * public domain (CC0 1.0), checked on each one's own page on 2026-12-22, and
+ * the coast's on 2026-12-23. `user`
  * is the number in the address of the recording's preview.
  */
 export const SOURCES = {
@@ -36,7 +37,14 @@ export const SOURCES = {
     'computations',
     '2019/01/sb_computations_altmix',
   ),
+  ephemera: buckley('Ephemera', 'ephemera', '2020/03/sb_ephemera'),
   222893: { title: 'Wind Chimes 02.wav', by: 'Adelantemos', user: 2386532 },
+  279048: { title: 'Sea waves in a cave', by: 'Eelke', user: 670687 },
+  352356: {
+    title: 'Gentle small waves lapping on shore.wav',
+    by: 'Alex_hears_things',
+    user: 2309965,
+  },
   382286: { title: 'Glass Harp.wav', by: 'BeeProductive', user: 4298084 },
   121193: { title: 'crack nut.wav', by: 'gusgus26', user: 2147722 },
   552006: { title: 'Twig being snapped (multiple takes)', by: 'ZoshP', user: 11786132 },
@@ -59,8 +67,10 @@ export const SOURCES = {
   331047: { title: 'Kalimba (C-note)', by: 'foochie_foochie', user: 2603667 },
   393819: { title: 'Underwater Ambience', by: 'Kinoton', user: 2247456 },
   447731: { title: 'HAND-LEAF-CRUNCH.WAV', by: 'Emerare', user: 6166553 },
+  459813: { title: 'Waves on a sand bar', by: 'plantmonkey', user: 182472 },
   486271: { title: 'R30-25-Strange Rain into Water.wav', by: 'craigsmith', user: 2524442 },
   490339: { title: 'OCEAN_FAR.aif', by: 'muse88', user: 371140 },
+  517614: { title: 'LITTLE GUIRO "ANIMAL" - 4', by: 'SamuelGremaud', user: 8031303 },
   521950: { title: 'Water Impact', by: 'Kastenfrosch', user: 311243 },
   530167: {
     title: 'Underwater Beneath Waterfall or Rain (Loopable).wav',
@@ -78,10 +88,21 @@ export const SOURCES = {
     user: 13875907,
   },
   635282: { title: 'soft knocks on door', by: 'DrFahrts', user: 10249017 },
+  661853: { title: 'Sea Snails in a rockpool.wav', by: 'sertuser', user: 14502819 },
   691805: { title: 'G4 soft - kalimba', by: 'hollandm', user: 5309408 },
   695925: { title: 'whale', by: 'cera.stes', user: 15102983 },
+  705058: {
+    title: 'Sea waves underwater, back and forth, close to the rocks with water bubbles',
+    by: 'felix.blume',
+    user: 1661766,
+  },
   760849: { title: 'Underwater Motion', by: 'NapierFreesound', user: 15363503 },
   761559: { title: 'crab walking', by: 'stuniverso', user: 16036556 },
+  824088: {
+    title: 'Sea blowhole, splashing. Bufador de mar, salpica.',
+    by: 'SonoRec',
+    user: 2467044,
+  },
   828623: { title: 'bug legs tapping', by: 'c64cosmin', user: 7834773 },
   842183: { title: 'Page Turn Free', by: 'AardsReal', user: 13307919 },
   868855: {
@@ -98,6 +119,7 @@ export const RECIPES = {
   'music-lagoon': track('petrichor', 15, 126.2),
   'music-channel': track('permafrost', 65.4, 137.8),
   'music-sea': track('aurora', 13.3, 111.5),
+  'music-coast': track('ephemera', 23.5, 113.5),
   'music-uneasy': track('computations', 179.2, 115.4),
   // Both are in D: A, B, D, E and F sharp, without the glass's G.
   'layer-chime': {
@@ -177,6 +199,29 @@ export const RECIPES = {
       { id: 490339, from: 2, af: under(220), db: 0 },
     ],
   },
+  'pools-bed': {
+    stereo: true,
+    loop: 60,
+    cross: 4,
+    level: -21,
+    layers: [
+      // Under water beside rocks: the swell comes in, bubbles, and goes.
+      { id: 705058, from: 0.2, own: 18, af: 'highpass=f=60,lowpass=f=1500', db: 0 },
+      { id: 279048, from: 47, af: 'highpass=f=90,lowpass=f=1000', db: -2 },
+      // The small ticks of what lives in a rock pool.
+      { id: 661853, from: 13, own: 34, af: 'highpass=f=500,lowpass=f=6000', db: -12 },
+    ],
+  },
+  'cove-bed': {
+    stereo: true,
+    loop: 60,
+    cross: 4,
+    level: -23,
+    layers: [
+      { id: 352356, from: 4, af: 'highpass=f=80,lowpass=f=1100', db: 4 },
+      { id: 393819, from: 60, af: 'highpass=f=60,highpass=f=60,lowpass=f=420', db: 9 },
+    ],
+  },
   rain: {
     stereo: true,
     loop: 40,
@@ -195,22 +240,6 @@ export const RECIPES = {
   },
 
   // What the shrimp does, for as long as it does it.
-  walk: {
-    loop: 5.4,
-    cross: 0.05,
-    level: -30,
-    layers: [
-      { id: 761559, from: 0.1, own: 2.7, af: 'highpass=f=900,lowpass=f=7000', db: 0 },
-      { id: 828623, from: 5, af: 'highpass=f=500,lowpass=f=5000', db: 0 },
-    ],
-  },
-  swim: {
-    loop: 2.5,
-    cross: 0.12,
-    level: -27,
-    // A run of quick strokes, like the beat of the small legs under the tail.
-    layers: [{ id: 760849, from: 35.78, af: 'highpass=f=120,lowpass=f=1500', db: 0 }],
-  },
   graze: {
     loop: 3.2,
     cross: 0.1,
@@ -240,6 +269,51 @@ export const RECIPES = {
   },
 
   // Played once.
+  // One small foot on the bed: a crab's claw tip, and the body of a finger tap under it.
+  ...many(
+    'tap',
+    [
+      [0.65, 4.996, 4],
+      [1.909, 4.953, 6],
+      [0.529, 3.82, 5],
+      [1.31, 3.35, 14],
+      [1.788, 3.672, 4],
+      [2.487, 2.242, 22],
+    ].map(([crab, finger, db]) =>
+      once(-16, [
+        {
+          id: 761559,
+          from: crab - 0.006,
+          for: 0.05,
+          af: 'highpass=f=600,lowpass=f=2800,lowpass=f=4200',
+          shape: [0.004, 0.036],
+        },
+        {
+          id: 828623,
+          from: finger - 0.006,
+          for: 0.07,
+          af: 'highpass=f=250,lowpass=f=1500',
+          db,
+          shape: [0.004, 0.05],
+        },
+      ]),
+    ),
+  ),
+  // One beat of a pair of swimmerets: a single stroke of a run of quick ones.
+  ...many(
+    'beat',
+    [35.82, 36.26, 36.68, 37.06].map((from) =>
+      once(-16, [
+        {
+          id: 760849,
+          from,
+          for: 0.15,
+          af: 'highpass=f=120,lowpass=f=1100',
+          shape: [0.02, 0.09],
+        },
+      ]),
+    ),
+  ),
   'tail-1': once(-7, [
     {
       id: 760849,
@@ -315,10 +389,42 @@ export const RECIPES = {
       shape: [1.8, 2],
     },
   ]),
-  splash: once(-6, [
+  splash: once(-9, [
     { id: 521950, from: 0, for: 2, af: 'highpass=f=50,lowpass=f=750', shape: [0.005, 1.4] },
   ]),
-  rush: once(-7, [
+  // A burst out of a hole in the rock, heard from under water.
+  'blowhole-1': once(-7, [
+    { id: 824088, from: 1.6, for: 2.2, af: 'highpass=f=45,lowpass=f=1300', shape: [0.05, 0.9] },
+  ]),
+  'blowhole-2': once(-7, [
+    { id: 824088, from: 8.25, for: 2.3, af: 'highpass=f=45,lowpass=f=1300', shape: [0.05, 0.9] },
+  ]),
+  'blowhole-3': once(-7, [
+    { id: 824088, from: 15.6, for: 2.2, af: 'highpass=f=45,lowpass=f=1300', shape: [0.05, 0.9] },
+  ]),
+  // One small wave that runs up the sand and drains back.
+  'wave-1': once(-13, [
+    { id: 459813, from: 36.8, for: 6.4, af: 'highpass=f=90,lowpass=f=1700', shape: [1, 1.7] },
+  ]),
+  'wave-2': once(-13, [
+    { id: 459813, from: 47, for: 6.4, af: 'highpass=f=90,lowpass=f=1700', shape: [1, 1.7] },
+  ]),
+  'wave-3': once(-13, [
+    { id: 459813, from: 54.6, for: 6.2, af: 'highpass=f=90,lowpass=f=1700', shape: [1, 1.7] },
+  ]),
+  // The spiny lobster's, two strokes: a small wooden scraper stands in for it.
+  rasp: once(
+    -12,
+    [1.14, 1.86].map((from, n) => ({
+      id: 517614,
+      from,
+      for: 0.52,
+      af: 'asetrate=44100*0.6,aresample=48000,highpass=f=120,lowpass=f=2600',
+      at: n * 0.53,
+      shape: [0.02, 0.1],
+    })),
+  ),
+  rush: once(-10, [
     {
       id: 760849,
       from: 43.5,
@@ -354,7 +460,7 @@ export const RECIPES = {
       shape: [0.01, 0.2],
     },
   ]),
-  step: once(-8, [
+  step: once(-10, [
     {
       id: 521950,
       from: 0.05,
@@ -396,6 +502,11 @@ function track(id, from, loop) {
   const cross = 6;
   const layers = [{ id, from: from - cross, af: 'anull', db: 0 }];
   return { stereo: true, music: true, loop, cross, level: -20, layers };
+}
+
+/** Several takes of one sound: `tap-1`, `tap-2` and on. */
+function many(name, recipes) {
+  return Object.fromEntries(recipes.map((recipe, n) => [`${name}-${n + 1}`, recipe]));
 }
 
 function once(level, layers) {

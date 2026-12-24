@@ -88,7 +88,7 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 
 | Id | The player does and feels | What it teaches | Standing |
 |----|---------------------------|-----------------|----------|
-| `toLight` | For the first 10 s the larva cannot eat and barely steers. Its body leans by itself toward the paler water | A newly hatched shrimp lives on its yolk and swims toward light | Ready. FAO |
+| `toLight` | For the first 6 s the larva cannot eat and barely steers. Its body leans by itself toward the paler water | A newly hatched shrimp lives on its yolk and swims toward light | Ready. FAO |
 | `shapes` | The larva changes shape twice. Each change takes one second, with a soft chime | It passes through twelve stages in three forms before it looks like a shrimp | Ready. FAO. Already in the game as T42 |
 | `tailFirst` | In its third shape the larva travels tail first, in small backward hops. Steering is unchanged | The last larval form swims backward | To check. From hatchery manuals, by memory |
 | `rideTide` | In the haze the water runs toward the coast for 12 s, then back for 8 s. Moving while it runs in lifts the larva into the flow. Holding Hide while it runs out drops the larva to the bed, where it holds | Young shrimp reach the coast by rising on the incoming tide and settling on the outgoing one | Ready. CRIALES2011, FAO |
@@ -242,7 +242,7 @@ For the page "What shrimp feel". Same rules as doc 07. Each is a draft until its
 
 | Id | Unlocks on | Source | English | Français |
 |----|-----------|--------|---------|----------|
-| `card.toLight` | The end of the first 10 s of Drift | FAO | A whiteleg shrimp hatches as a nauplius. It lives on its yolk and swims toward light. | La crevette à pattes blanches naît sous forme de nauplius. Elle vit sur ses réserves et nage vers la lumière. |
+| `card.toLight` | The end of the first 6 s of Drift | FAO | A whiteleg shrimp hatches as a nauplius. It lives on its yolk and swims toward light. | La crevette à pattes blanches naît sous forme de nauplius. Elle vit sur ses réserves et nage vers la lumière. |
 | `card.shapes` | The second change of shape | FAO | Before it looks like a shrimp, a larva passes through twelve stages: six as a nauplius, three as a protozoea, three as a mysis. | Avant de ressembler à une crevette, la larve passe par douze stades : six de nauplius, trois de protozoé, trois de mysis. |
 | `card.rideTide` | Landfall | CRIALES2011 | Young pink shrimp in Florida rose into the water at night when the tide ran toward the coast, and rested near the bottom when it ran back. The tide did the travelling. | En Floride, de jeunes crevettes roses montaient dans l'eau, la nuit, quand la marée portait vers la côte, et se posaient près du fond quand elle repartait. C'est la marée qui faisait le voyage. |
 | `card.footTaste` | The fifth patch found on foot | EAP2020. Built (T166) | A shrimp does not taste with its mouth alone. Whiteleg shrimp found food with their short antennae, and the sensors on their legs and mouthparts governed how much they ate. | Une crevette ne goûte pas qu'avec la bouche. Des crevettes à pattes blanches trouvaient leur nourriture avec leurs antennules, et les capteurs de leurs pattes et de leurs pièces buccales réglaient la quantité qu'elles mangeaient. |

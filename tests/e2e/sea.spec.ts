@@ -118,7 +118,7 @@ const hasStep = (page: Page, id: string, timeout = 60_000) =>
 
 test.describe('chapter 5, the open sea', () => {
   test('the last shell: the molt under the ledge, then down into the blue', async ({ page }) => {
-    // The molt alone is over 40 s of the game's time, which runs at about half speed on CI.
+    // The molt alone is 19 s of the game's time, which runs at about half speed on CI.
     test.setTimeout(300_000);
     const errors = watchErrors(page);
     // Beside the ledge's open side. The molt signal comes a while after arriving.

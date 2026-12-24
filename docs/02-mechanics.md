@@ -150,8 +150,8 @@ Happens at fixed story points, three times in a life.
 
 1. **Signal.** The narration says the shell feels tight. The shrimp fidgets.
 2. **Shelter.** The player finds cover and holds Hide.
-3. **Molt.** The shrimp slips backward out of its old shell.
-4. **Soft.** For 30 s it moves at half speed and fear rises twice as fast. Bonded companions come close and stay.
+3. **Molt.** The view comes close. The shell of the head comes off, and the shrimp pulls itself out of the rest (D62).
+4. **Soft.** For 14 s the first time, 10 s later, it moves at half speed and fear rises twice as fast. Bonded companions come close and stay.
 5. **Hardened.** The shrimp is larger. BL increases, so speed and sense range grow with it.
 
 The old shell drifts away. Nothing eats it.
@@ -193,7 +193,7 @@ Stages:
 |----------|----------|-------------------------------|-----------------|
 | Wading bird | 1, free life | A wide shadow, then two legs standing in the water. A ring of ripples marks where the beak will strike, 1 s before it does | Leave the ring, or be under cover |
 | Hunting fish | 2, 3, free life | A dark shape circling. Once it sees the player move it follows, a little faster than a shrimp swims, holds still for a moment, then charges in a straight line, and follows again | Hide, dig in, or leave it behind with three tail flips. Sidestep when it holds still |
-| Net | 4 | A hull shadow and engine throb, then a wide grid of shadow sweeping along the bed | Dart out past its edge, or press into a rock crevice until it passes |
+| Net | 4 | A hull shadow and engine throb, the bed shaking, then a wide grid of shadow sweeping along the bed behind a wall of dust | Dart out past its edge, or press into a rock crevice until it passes |
 
 During Presence a hidden number, notice, rises with the player's movement. Hiding, keeping still or getting far away each end the visit without a chase (T28). While a predator is present, fear cannot fall below 0.5 (T30). Every distance and timing is in doc 10.
 
@@ -201,7 +201,7 @@ Rules:
 - The player should escape about four times out of five without having played before.
 - **Cornered.** If a strike or charge lands: blur, an automatic dart, and the player wakes in the nearest shelter with fear at 0.9; in the open sea, further along the current. Nothing is lost.
 - At least 60 s between threats, or 18 s before one that the story calls (T319). Never two at once. Never during the soft phase of a molt.
-- No predator and no net ever catches any animal on screen. Named companions always get away. Unnamed shrimp of the shoal can go missing off-screen (D42, doc 10).
+- No predator and no net ever catches any animal on screen. Named companions always get away. Unnamed shrimp of the shoal can go missing off-screen, or be lost from sight in the net's dust (D42, D63, doc 10).
 - Gentle mode: stages 1 and 2 only.
 
 Startles with no danger: a sudden current, a seed pod dropping into the water, a rain squall on the surface.
@@ -324,7 +324,7 @@ Three more are proposed in doc 12 (D36): Clean antennae, Stone still and Gentle.
 | A companion page | Bond reaches Familiar. More text at each stage |
 | A "What shrimp feel" card | The event listed for that card in [07-science-and-message.md](07-science-and-message.md) |
 
-A new entry shows as one short line at the edge of the screen and a low bell. The first card ever found also says which key opens the carnet (T167). The journal never opens by itself.
+A new entry shows as one short line at the edge of the screen and a low bell. Which key opens the carnet is taught by a lesson, in a quiet moment (doc 03, "Lessons"; T306). The journal never opens by itself.
 
 ## Free life
 

@@ -1,10 +1,12 @@
 import Phaser from 'phaser';
 import { imageFit } from '../art/fit';
 import { CRAB_CLAW_JOINT, HERMIT_LEGS_JOINT, HERMIT_SHELL_MOUTH } from '../art/painters/creatures';
+import { LIVE_BARNACLES } from '../art/painters/mangrove';
 import { ensureTexture } from '../art/TextureFactory';
 import { DEPTH } from '../config';
+import { Barnacles } from '../core/creatures/barnacles';
 import { BurrowPair } from '../core/creatures/burrowPair';
-import { Crab } from '../core/creatures/crab';
+import { burrowOf, Crab } from '../core/creatures/crab';
 import { Hermit } from '../core/creatures/hermit';
 import { School } from '../core/creatures/school';
 import { Snail } from '../core/creatures/snail';
@@ -21,6 +23,7 @@ export const LIVE_KINDS: ReadonlySet<CreatureDef['kind']> = new Set([
   'fiddlerCrab',
   'snail',
   'hermitCrab',
+  'barnacles',
   'smallFish',
   'turtle',
   'pistolAndGoby',
@@ -35,9 +38,20 @@ const HERMIT_LENGTH = 0.9;
 /** Where the crab's body is pinned in its picture, as the still picture draws it. */
 const CRAB_PIN_X = 104;
 
+/** The name the balls of mud beside a crab go by, for `imagesOf`. */
+export const pelletsOf = (crab: string): string => `${crab}.pellets`;
+
+/** Across a barnacle's cone, as a share of its picture's width. */
+const CONE = 29.2 / 48;
+/** As dull as the ones in the root's picture, or they stand out as pale rings. */
+const CONE_TINT = 0xd8cfbc;
+/** A barnacle's hand: how many feathered fingers, how far it reaches in cones' radii, and its colours. */
+const HAND = { fingers: 7, reach: 2.1, fan: 0.2, color: 0xd6c9ab, mouth: 0x2a211a };
+
 interface LiveCrab {
   def: CreatureDef;
   rule: Crab;
+  pellets: Phaser.GameObjects.Image;
   shadow: Phaser.GameObjects.Image;
   body: Phaser.GameObjects.Container;
   parts: Phaser.GameObjects.Image[];
@@ -64,6 +78,15 @@ interface LiveHermit {
   legs: Phaser.GameObjects.Image;
   /** Where the legs sit when out, in the body's own pixels. */
   legsAt: number;
+}
+
+interface LiveBarnacles {
+  def: CreatureDef;
+  rule: Barnacles;
+  cones: Phaser.GameObjects.Image[];
+  hands: Phaser.GameObjects.Graphics;
+  /** Each cone's middle and radius, and the way its hand reaches. */
+  spots: { x: number; y: number; r: number; way: number }[];
 }
 
 interface LiveTurtle {
@@ -94,13 +117,15 @@ export interface Passer {
 
 /**
  * The animals of an area that move: fiddler crabs waving on the bank,
- * snails crawling, schools of young fish holding in the current. Their rules
+ * snails crawling, barnacles combing the water, schools of young fish
+ * holding in the current. Their rules
  * are in `src/core/creatures/`. See doc 11, "Mangrove creatures".
  */
 export class Creatures {
   private readonly crabs: LiveCrab[] = [];
   private readonly snails: LiveSnail[] = [];
   private readonly hermits: LiveHermit[] = [];
+  private readonly barnacles: LiveBarnacles[] = [];
   private readonly schools: LiveSchool[] = [];
   private readonly turtles: LiveTurtle[] = [];
   private readonly pairs: LivePair[] = [];
@@ -118,6 +143,8 @@ export class Creatures {
       else if (def.kind === 'snail') this.snails.push(this.makeSnail(scene, def, bl, random));
       else if (def.kind === 'hermitCrab')
         this.hermits.push(this.makeHermit(scene, def, bl, random));
+      else if (def.kind === 'barnacles')
+        this.barnacles.push(this.makeBarnacles(scene, area, def, bl, random));
       else if (def.kind === 'smallFish') this.schools.push(this.makeSchool(scene, def, bl, random));
       else if (def.kind === 'turtle') this.turtles.push(this.makeTurtle(scene, area, def, bl));
       else if (def.kind === 'pistolAndGoby') {
@@ -153,7 +180,7 @@ export class Creatures {
       // Sideways is across its heading.
       const sx = -Math.sin(heading) * pose.side * bl;
       const sy = Math.cos(heading) * pose.side * bl;
-      const burrow = this.burrowOf(crab.def);
+      const burrow = burrowOf(crab.def, bl);
       const down = pose.down;
       crab.x = crab.def.x + sx + (burrow.x - crab.def.x - sx) * down;
       crab.y = crab.def.y + sy + (burrow.y - crab.def.y - sy) * down;
@@ -178,6 +205,13 @@ export class Creatures {
         if (hermit.rule.step(piece, { x: passer.x, y: passer.y, fast })) gentle++;
       }
       this.placeHermit(hermit);
+    }
+    for (const root of this.barnacles) {
+      const walking = passer.mode === 'walk';
+      for (let index = 0; index < pieces; index++) {
+        root.rule.step(piece, { x: passer.x, y: passer.y, fast, walking });
+      }
+      drawHands(root);
     }
     for (const school of this.schools) {
       for (let index = 0; index < pieces; index++) school.rule.step(piece);
@@ -235,9 +269,10 @@ export class Creatures {
     return at !== null && this.seen(id) && Math.hypot(at.x - x, at.y - y) <= reach;
   }
 
-  /** A threat's cue (step 7): the crabs go down their burrows and the schools burst. */
+  /** A threat's cue (step 7): the crabs go down their burrows, the barnacles shut and the schools burst. */
   cue(x: number, y: number): void {
     for (const crab of this.crabs) crab.rule.hide();
+    for (const root of this.barnacles) root.rule.startle();
     for (const pair of this.pairs) pair.rule.hide();
     for (const school of this.schools) school.rule.startle(x, y);
   }
@@ -250,6 +285,8 @@ export class Creatures {
     if (snail) return { x: snail.rule.x, y: snail.rule.y };
     const hermit = this.hermits.find((one) => one.def.id === id);
     if (hermit) return { x: hermit.rule.x, y: hermit.rule.y };
+    const root = this.barnacles.find((one) => one.def.id === id);
+    if (root) return { x: root.def.x, y: root.def.y };
     const school = this.schools.find((one) => one.def.id === id);
     if (school) return { x: school.rule.x, y: school.rule.y };
     const turtle = this.turtles.find((one) => one.def.id === id);
@@ -263,6 +300,10 @@ export class Creatures {
   imagesOf(id: string): Phaser.GameObjects.Image[] {
     const crab = this.crabs.find((one) => one.def.id === id);
     if (crab) return crab.parts;
+    const beside = this.crabs.find((one) => pelletsOf(one.def.id) === id);
+    if (beside) return [beside.pellets];
+    const root = this.barnacles.find((one) => one.def.id === id);
+    if (root) return root.cones;
     const snail = this.snails.find((one) => one.def.id === id);
     if (snail) return [snail.shell];
     const hermit = this.hermits.find((one) => one.def.id === id);
@@ -317,6 +358,12 @@ export class Creatures {
         y: hermit.rule.y,
         state: hermit.rule.withdrawn ? 'withdrawn' : 'out',
       })),
+      ...this.barnacles.map((root) => ({
+        id: root.def.id,
+        x: root.def.x,
+        y: root.def.y,
+        state: root.rule.shut ? 'shut' : 'open',
+      })),
       ...this.schools.map((school) => ({
         id: school.def.id,
         x: school.rule.x,
@@ -339,11 +386,6 @@ export class Creatures {
     ];
   }
 
-  private burrowOf(def: CreatureDef): { x: number; y: number } {
-    const bl = this.bodyLengthPx;
-    return { x: def.x - 0.75 * bl, y: def.y - 0.15 * bl };
-  }
-
   /** The crab as the still picture draws it, but in parts: the big claw turns at its joint. */
   private makeCrab(
     scene: Phaser.Scene,
@@ -351,8 +393,18 @@ export class Creatures {
     bl: number,
     random: () => number,
   ): LiveCrab {
-    const burrow = this.burrowOf(def);
+    const burrow = burrowOf(def, bl);
     image(scene, 'crab.burrow', burrow.x, burrow.y, 0.62 * bl, DEPTH.groundObjects);
+    const wide = CREATURES.pellets.width * bl;
+    // Turned one way beside each, so that no two lie the same.
+    const pellets = image(
+      scene,
+      'thing.crabPellets',
+      burrow.x,
+      burrow.y,
+      wide,
+      DEPTH.groundObjects,
+    ).setRotation(seededRandom(seedOf(def.id))() * Math.PI * 2);
     const shadow = scene.add
       .image(def.x + 4, def.y + 6, ensureTexture(scene, 'shadow.soft'))
       .setDisplaySize(1.0 * bl, 0.9 * bl)
@@ -377,6 +429,7 @@ export class Creatures {
     return {
       def,
       rule: new Crab(CREATURES.crab, random),
+      pellets,
       shadow,
       body: container,
       parts: [body, claw],
@@ -503,6 +556,41 @@ export class Creatures {
     hermit.legs.setX(hermit.legsAt - (1 - rule.out) * 70).setAlpha(rule.out);
   }
 
+  /**
+   * The barnacles that open, on the root foot that stands where they are
+   * (`mangrove.root.barnacled`). The root's own picture has the same ones,
+   * shut, among many more: these lie over them, and their hands come out.
+   */
+  private makeBarnacles(
+    scene: Phaser.Scene,
+    area: AreaDef,
+    def: CreatureDef,
+    bl: number,
+    random: () => number,
+  ): LiveBarnacles {
+    const foot = area.obstacles.find((one) => one.x === def.x && one.y === def.y);
+    if (foot?.shape !== 'circle') throw new Error(`${def.id} has no root to stand on`);
+    const turn = foot.rotation ?? 0;
+    const [cos, sin] = [Math.cos(turn), Math.sin(turn)];
+    const lean = random() * Math.PI * 2;
+    const spots = LIVE_BARNACLES.map((one) => ({
+      x: def.x + (one.x * cos - one.y * sin) * foot.r,
+      y: def.y + (one.x * sin + one.y * cos) * foot.r,
+      r: one.r * foot.r,
+      // All comb the same water, so they reach much the same way.
+      way: lean + (random() - 0.5) * 0.9,
+    }));
+    const cones = spots.map((spot) =>
+      image(scene, 'barnacle', spot.x, spot.y, (2 * spot.r) / CONE, DEPTH.groundObjects)
+        // The light is from nearly straight above: each may lie its own way.
+        .setRotation(spot.way)
+        .setTint(CONE_TINT),
+    );
+    const rule = new Barnacles(CREATURES.barnacles, def.x, def.y, spots.length, bl, random);
+    const hands = scene.add.graphics().setDepth(DEPTH.groundObjects);
+    return { def, rule, cones, hands, spots };
+  }
+
   /** The turtle on its round of the meadow, from clump to clump of the area's cover. */
   private makeTurtle(scene: Phaser.Scene, area: AreaDef, def: CreatureDef, bl: number): LiveTurtle {
     const covers = area.cover ?? [];
@@ -547,6 +635,45 @@ export class Creatures {
     );
     return { def, rule, fish, shadows };
   }
+}
+
+/** The feathered hands of the barnacles that are open: curved fingers in a fan, with fine hairs. */
+function drawHands({ rule, hands, spots }: LiveBarnacles): void {
+  hands.clear();
+  // Shut, or off the screen, there is nothing to draw.
+  if (rule.shut || !hands.scene.cameras.main.worldView.contains(rule.x, rule.y)) return;
+  spots.forEach((spot, index) => {
+    const one = rule.all[index];
+    if (!one || one.open <= 0) return;
+    hands.fillStyle(HAND.mouth, 0.85).fillCircle(spot.x, spot.y, spot.r * 0.3 * one.open);
+    if (one.hand < 0.05) return;
+    const middle = (HAND.fingers - 1) / 2;
+    for (let finger = 0; finger < HAND.fingers; finger++) {
+      const off = finger - middle;
+      // The fan spreads as the hand goes out, its outer fingers shorter.
+      const way = spot.way + off * HAND.fan * (0.4 + 0.6 * one.hand);
+      const long = spot.r * HAND.reach * one.hand * (1 - 0.09 * Math.abs(off));
+      const curl = 0.32 * Math.sign(off || 1) * (1.4 - one.hand);
+      const at = (t: number): { x: number; y: number } => {
+        const turn = way - curl * t * t;
+        return { x: spot.x + Math.cos(turn) * long * t, y: spot.y + Math.sin(turn) * long * t };
+      };
+      hands.lineStyle(1.5, HAND.color, 0.85).beginPath().moveTo(spot.x, spot.y);
+      for (const t of [0.35, 0.6, 0.8, 1]) hands.lineTo(at(t).x, at(t).y);
+      hands.strokePath();
+      hands.lineStyle(0.8, HAND.color, 0.5).beginPath();
+      for (const t of [0.5, 0.7, 0.9]) {
+        const { x, y } = at(t);
+        for (const side of [-1, 1]) {
+          const hair = way + side * 0.9;
+          hands
+            .moveTo(x, y)
+            .lineTo(x + Math.cos(hair) * long * 0.16, y + Math.sin(hair) * long * 0.16);
+        }
+      }
+      hands.strokePath();
+    }
+  });
 }
 
 /** A picture centred on a point, `width` wide, turned round with the coast if it faces a way. */

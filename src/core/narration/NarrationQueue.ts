@@ -143,6 +143,20 @@ export class NarrationQueue {
     return { key: showing.key, alpha, ...(showing.cut ? { cut: true } : {}) };
   }
 
+  /** What the line on screen speaks of is over: it goes as soon as its words have been said, or read once. */
+  hurry(): void {
+    const { showing } = this;
+    if (!showing) return;
+    const { fadeIn, perLetter, fadeOut } = this.tuning;
+    const words = this.spoken(showing.key) || fadeIn + perLetter * this.letters(showing.key);
+    showing.length = Math.min(showing.length, Math.max(showing.age, words) + fadeOut);
+  }
+
+  /** Seconds since the line on screen began, or 0. */
+  get age(): number {
+    return this.showing?.age ?? 0;
+  }
+
   /** Whether a line that yields is showing, or waits and may begin. */
   get yielding(): boolean {
     const yields = (key: string) => this.lines[key]?.yields === true;
@@ -158,6 +172,12 @@ export class NarrationQueue {
   /** Whether a line is showing or waiting. */
   get busy(): boolean {
     return this.showing !== null || this.waiting.length > 0;
+  }
+
+  /** The lines `holdYielding` keeps waiting, in their order. */
+  get heldBack(): readonly string[] {
+    if (!this.holdYielding) return [];
+    return this.waiting.map(({ key }) => key).filter((key) => this.lines[key]?.yields === true);
   }
 
   /**

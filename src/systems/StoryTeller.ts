@@ -4,7 +4,7 @@ import type { DayPhase } from '../core/feelings/types';
 import type { GameEvents, ThreatKind } from '../core/gameEvents';
 import type { GateMomentStage } from '../core/pond/moment';
 import { Story, type StoryEvent } from '../core/progress/Story';
-import { isFree, type Life } from '../core/progress/life';
+import { hasEaten, isFree, type Life } from '../core/progress/life';
 import type { AreaId, FoodKind } from '../core/world/kinds';
 import { CHAPTERS } from '../data/challenges';
 import { STORY_STEPS } from '../data/story';
@@ -128,6 +128,8 @@ export class StoryTeller {
   /** Seconds since the first greeting, or null before. */
   private sinceGreet: number | null = null;
   private sinceHard: number | null = null;
+  /** The shell is off, and its line waits until its fact has been said (T326). */
+  private softDue = false;
   private premoltFor = 0;
   private moltSignalled = false;
   /** The line for waking after being cornered, until it is said. */
@@ -183,7 +185,7 @@ export class StoryTeller {
     on('mood:changed', ({ who, to }) => {
       if (who !== PLAYER) return;
       this.mood = to;
-      if (to === 'content' && !life.narrated.has('narr.c0.taste')) return;
+      if (to === 'content' && !hasEaten(life)) return;
       // Hunger sends her looking for food, so only where there is some.
       if (to === 'hungry' && this.now?.foodHere === false) return;
       if (to !== 'calm') this.narrator.say(`narr.mood.${to}`, undefined, () => this.mood === to);
@@ -308,7 +310,7 @@ export class StoryTeller {
   }
 
   /**
-   * The molt signal is due: 60 s after the first greeting, once the bird has
+   * The molt signal is due: a moment after the first greeting, once the bird has
    * gone; in the lagoon after the dawn fish; in the open sea a while after
    * arriving, or on leaving the shelf (T123, T303). In the free life, after enough full
    * meals since the last (T37). True once, on the frame it comes due.
@@ -428,6 +430,10 @@ export class StoryTeller {
       }
     }
     if (this.sinceGreet !== null && this.story.has('s1.bird')) this.sinceGreet += dt;
+    if (this.softDue && !this.narrator.tellsFacts) {
+      this.softDue = false;
+      this.narrator.say('narr.c1.soft');
+    }
     if (this.sinceHard !== null) {
       const before = this.sinceHard;
       this.sinceHard += dt;
@@ -538,15 +544,19 @@ export class StoryTeller {
     if (phase === 'signal') {
       this.narrator.say(last && !this.free ? 'narr.c5.last' : 'narr.c1.tight');
     }
+    // Each line goes with what is seen: the one before it does not hold it up (T326).
+    if (phase !== 'signal') this.narrator.hurry();
     if (phase === 'molt') this.narrator.say('narr.c1.molt');
-    if (phase === 'soft') this.narrator.say('narr.c1.soft');
+    // The card's fact first, while the empty shell is seen from close.
+    if (phase === 'soft') this.softDue = true;
     if (phase === 'hardened') {
+      this.softDue = false;
       if (last) {
         this.narrator.say('narr.c5.grown');
         return;
       }
       this.narrator.say('narr.c1.hard');
-      // The taste of salt comes 10 s later.
+      // The taste of salt comes a moment later.
       this.sinceHard = 0;
     }
   }

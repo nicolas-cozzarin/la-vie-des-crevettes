@@ -226,29 +226,76 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 
 `narr.cornered` is the one line that must always show. It tells the player that nothing was lost.
 
+## Labels on the picture
+
+Shown beside what they name while the narrator explains it (doc 12, "What shows over play"; T326). Not spoken.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `label.molt.old` | The old shell | L'ancienne carapace | The first molt, from `narr.c1.molt` until `fact.molt` is over |
+| `label.molt.new` | The new one, still soft | La nouvelle, encore molle | The first molt, from the second sentence of `fact.molt` |
+
 ## Prompts
 
-Shown the first three times an action is possible, and each time while an aim asks for it (T301).
+Shown the first three times an action is possible, and each time while an aim asks for it (T301). `{how}` is `how.hold` or `how.press`, as the settings say for Hide and Sense (T307).
 
 | Key | English | Français |
 |-----|---------|----------|
 | `hint.sound` | For the sound, click once or press a key. | Pour le son, clique une fois ou appuie sur une touche. |
-| `play.hint.move` | {up} {left} {down} {right} to move | {up} {left} {down} {right} pour te déplacer |
-| `play.hint.dart` | {key} for a tail flip | {key} pour un coup de queue |
-| `play.hint.pause` | {key} for the menu | {key} pour le menu |
-| `prompt.steer` | {up} {down} to steer | {up} {down} pour te diriger |
-| `prompt.graze` | Hold {key} to graze | Maintiens {key} pour brouter |
+| `prompt.graze` | Hold {key} to eat | Maintiens {key} pour manger |
 | `prompt.taste` | {key} to taste | {key} pour goûter |
-| `prompt.sense` | Hold {key} to sense the water | Maintiens {key} pour sentir l'eau |
-| `prompt.hide` | Hold {key} to tuck in | Maintiens {key} pour te cacher |
-| `prompt.burrow` | Hold {key} to burrow | Maintiens {key} pour t'enfouir |
-| `prompt.greet` | {key} to greet | {key} pour saluer |
-| `prompt.call` | Hold {key} to call | Maintiens {key} pour appeler |
+| `prompt.sense` | {how} {key} to smell the water | {how} {key} pour sentir l'eau |
+| `prompt.hide` | {how} {key} to hide | {how} {key} pour te cacher |
+| `prompt.burrow` | {how} {key} to dig into the sand | {how} {key} pour t'enfouir dans le sable |
+| `prompt.greet` | {key} to greet this shrimp | {key} pour saluer cette crevette |
+| `prompt.call` | Hold {key} to call the shrimp you know | Maintiens {key} pour appeler celles que tu connais |
 | `prompt.examine` | {key} to feel it | {key} pour toucher |
 | `prompt.rest` | {key} to rest until dusk | {key} pour te reposer jusqu'au soir |
 | `prompt.journal` | {key} for the carnet | {key} pour le carnet |
 
-The first three exist already. Check the existing French against these before changing it.
+## Lessons
+
+One button at a time, the first time it is of use, with its key drawn beside the words (D58, T306; doc 03, "Lessons"). `lesson.or` stands between two keys that do the same.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `how.hold` | Hold | Maintiens |
+| `how.press` | Press | Appuie |
+| `lesson.or` | or | ou |
+| `lesson.steer` | Swim up and down | Nage vers le haut ou vers le bas |
+| `lesson.grains` | Touch the green grains to eat them | Touche les grains verts pour les manger |
+| `lesson.move` | Walk and swim | Marche et nage |
+| `lesson.eat` | {how} to eat | {how} pour manger |
+| `lesson.sense` | {how} to smell the water | {how} pour sentir l'eau |
+| `lesson.hide` | {how} to hide | {how} pour te cacher |
+| `lesson.burrow` | {how} to dig into the sand | {how} pour t'enfouir dans le sable |
+| `lesson.greet` | {how} to greet this shrimp | {how} pour saluer cette crevette |
+| `lesson.dart` | {how} to dart away from danger | {how} pour filer loin du danger |
+| `lesson.journal` | {how} to open your carnet: all you have found | {how} pour ouvrir ton carnet : tout ce que tu as trouvé |
+| `lesson.pause` | {how} for the menu and all the commands | {how} pour le menu et toutes les commandes |
+
+## The commands, in the pause menu
+
+Each with its keys, or its buttons, drawn beside it (T308). The heading is `pause.controls`.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `command.move` | Move | Te déplacer |
+| `command.move.note` | Walk on the bottom. Keep going to swim. | Marche sur le fond. Continue pour nager. |
+| `command.eat` | Eat | Manger |
+| `command.eat.note` | {how}, with food in front of you. | {how}, devant de la nourriture. |
+| `command.sense` | Smell the water | Sentir l'eau |
+| `command.sense.note` | {how}. Trails lead to food, other shrimp, danger, and the way to go. | {how}. Des traînées mènent à la nourriture, aux autres crevettes, au danger, et là où aller. |
+| `command.hide` | Hide | Te cacher |
+| `command.hide.note` | {how}, beside roots, plants or rocks, or on sand. Also to change your shell. | {how}, près de racines, de plantes ou de rochers, ou sur le sable. Aussi pour changer de carapace. |
+| `command.dart` | Dart away | Filer |
+| `command.dart.note` | {how}. A flick of the tail throws you backward. | {how}. Un coup de queue te projette en arrière. |
+| `command.greet` | Greet | Saluer |
+| `command.greet.note` | {how}, close to another shrimp. Hold to call the ones you know. | {how}, tout près d'une autre crevette. Maintiens pour appeler celles que tu connais. |
+| `command.journal` | Carnet | Carnet |
+| `command.journal.note` | {how}. All you have found and learned. | {how}. Tout ce que tu as trouvé et appris. |
+| `command.pause` | Menu | Menu |
+| `command.pause.note` | {how}. This page. | {how}. Cette page. |
 
 ## Small lines
 
@@ -256,8 +303,7 @@ The first three exist already. Check the existing French against these before ch
 |-----|---------|----------|------|
 | `line.discovery` | New in the carnet: {name} | Nouveau dans le carnet : {name} | A discovery |
 | `line.card` | A new page: {name} | Une nouvelle page : {name} | A fact card unlocks |
-| `line.firstCard` | A new page in the carnet: {name}. {key} to open. | Une nouvelle page dans le carnet : {name}. {key} pour l'ouvrir. | The first card ever found (T167) |
-| `line.firstCard.touch` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The same, played with fingers: the button is on the screen |
+| `line.firstCard` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The first card ever found (T167) |
 | `line.progress` | {name} {value}/{target} | {name} {value}/{target} | A challenge moves |
 | `line.done` | Done: {name} | Fait : {name} | A challenge is completed |
 | `line.achievement` | {name} | {name} | An achievement, with its stamp |

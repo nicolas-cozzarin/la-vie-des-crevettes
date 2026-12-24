@@ -153,6 +153,7 @@ export function mirrorArea(area: AreaDef): AreaDef {
     thinWater: area.thinWater?.map((thin) => ({ ...thin, zone: zone(thin.zone) })),
     leaves: area.leaves && { heading: Math.PI - area.leaves.heading },
     zones: area.zones?.map((named) => ({ ...named, zone: zone(named.zone) })),
+    tufts: area.tufts?.map((tuft) => ({ ...tuft, x: x(tuft.x), turn: Math.PI - tuft.turn })),
     shedShells: area.shedShells?.map((shell) => ({
       ...shell,
       x: x(shell.x),

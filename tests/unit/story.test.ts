@@ -55,6 +55,19 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('fact');
   });
 
+  it('names the lines it holds back, so that the next place can say them (T305)', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    expect(narration.heldBack).toEqual([]);
+    narration.holdYielding = true;
+    expect(narration.heldBack).toEqual(['fact']);
+    run(narration, 10);
+    // Held for good: nothing shows, and it is still named.
+    expect(narration.current).toBeNull();
+    expect(narration.heldBack).toEqual(['fact']);
+  });
+
   it('gives the line of the same moment 2 s to go ahead of a fact (T310)', () => {
     const narration = queue();
     narration.say('fact');
@@ -130,6 +143,57 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('must');
     run(narration, 6);
     expect(narration.current?.key).toBe('fact');
+  });
+
+  it('hurries the line on screen: it goes once its words are read, or at once if they are (T326)', () => {
+    // Ten letters: 0.6 s to come, 0.6 s to read, 0.8 s to go.
+    const early = queue();
+    early.say('must');
+    run(early, 0.3);
+    early.hurry();
+    run(early, 1.5);
+    expect(early.current?.key).toBe('must');
+    run(early, 0.3);
+    expect(early.current).toBeNull();
+
+    const late = queue();
+    late.say('must');
+    run(late, 3);
+    late.hurry();
+    run(late, 0.4);
+    expect(late.current?.alpha).toBeLessThan(0.6);
+    run(late, 0.5);
+    expect(late.current).toBeNull();
+  });
+
+  it('lets a voice end before a hurried line goes', () => {
+    const spoken = new NarrationQueue(
+      LINES,
+      NARRATION,
+      () => 10,
+      new Set(),
+      () => 3,
+    );
+    spoken.say('must');
+    run(spoken, 1);
+    spoken.hurry();
+    run(spoken, 1.9);
+    expect(spoken.current?.alpha).toBe(1);
+    run(spoken, 1);
+    expect(spoken.current).toBeNull();
+  });
+
+  it('knows which line it still has to tell, and for how long it has told one', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    run(narration, 1);
+    expect(narration.age).toBeCloseTo(1);
+    expect(narration.tells('must')).toBe(true);
+    expect(narration.tells('fact')).toBe(true);
+    run(narration, 14);
+    expect(narration.tells('fact')).toBe(false);
+    expect(narration.age).toBe(0);
   });
 
   it('drops any other line within 20 s of the last, and lets it try again later', () => {

@@ -91,7 +91,7 @@ Same species, told apart at a glance from above:
 | Green turtle | A large oval shell and four slow flippers. Shadow as big as a root clump |
 | Pistol shrimp and goby | A small burrow mouth in the sand, the goby's head at the entrance, the shrimp shovelling behind it |
 | Fiddler crab | Square body, one oversized claw raised and lowered |
-| Net | Not an object. A hull shadow, then a moving grid of shadow, slightly blurred |
+| Net | Not an object. A hull shadow, then a moving grid of shadow, slightly blurred, behind a wall of rolling dust |
 
 ## Areas and palettes
 
@@ -155,7 +155,7 @@ Check the licence on each file's own page on the day of download, and add a row 
 
 - Nothing flashes. Any change in brightness takes at least half a second.
 - No red warning overlays. Fear darkens and narrows the view. It does not alarm the player.
-- Camera sway stays under 4 px and is off with reduced motion.
+- Camera sway stays under 4 px and is off with reduced motion. As the net passes the view shakes, 6 px at the most, and not with reduced motion (T331).
 - Every cue that uses colour also uses shape or sound.
 
 ## Sizes and formats

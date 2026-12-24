@@ -4,12 +4,21 @@ import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import { t } from '../i18n';
 import { MenuList } from '../ui/MenuList';
 import { onMenuKey } from '../ui/menuKeys';
+import { CommandList } from '../ui/CommandList';
 import { textStyle } from '../ui/text';
 import { GAMES, type GameHost, type GameKey } from './games';
 
-/** The pause menu, laid over the paused game. Escape always brings it up. */
+/** The menu's paper on the left, and the paper of the commands beside it. */
+const MENU = { x: 90, y: 250, w: 480, h: 580 };
+const LIST = { x: 606, y: 30, w: 1224, h: 1020 };
+
+/**
+ * The pause menu, laid over the paused game, with every command beside it
+ * (D58, T308). Escape always brings it up.
+ */
 export class PauseScene extends Phaser.Scene {
   private leaving = false;
+  private list!: CommandList;
 
   constructor() {
     super('Pause');
@@ -28,16 +37,19 @@ export class PauseScene extends Phaser.Scene {
 
     const panel = this.add.graphics();
     panel.fillStyle(TINTS.paper, 0.97);
-    panel.fillRoundedRect(centerX - 330, centerY - 290, 660, 580, 28);
+    panel.fillRoundedRect(MENU.x, MENU.y, MENU.w, MENU.h, 28);
+    panel.fillRoundedRect(LIST.x, LIST.y, LIST.w, LIST.h, 28);
+    this.list = new CommandList(this, LIST);
 
+    const menuX = MENU.x + MENU.w / 2;
     this.add
-      .text(centerX, centerY - 200, t('pause.title'), textStyle(72, COLORS.ink, FONTS.title))
+      .text(menuX, MENU.y + 90, t('pause.title'), textStyle(72, COLORS.ink, FONTS.title))
       .setOrigin(0.5);
 
     const menu = new MenuList(
       this,
-      centerX,
-      centerY - 75,
+      menuX,
+      MENU.y + 215,
       [
         { label: t('pause.resume'), run: () => this.resume() },
         { label: t('pause.journal'), run: () => this.leave('Journal') },
@@ -53,6 +65,7 @@ export class PauseScene extends Phaser.Scene {
   }
 
   override update(): void {
+    this.list.update();
     // The player's own pause key closes the menu too.
     if (app.actions.justPressed('pause')) this.resume();
   }

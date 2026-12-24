@@ -29,7 +29,7 @@ const SHADE = hex('#0E1420');
 /** Stirred silt: pale grey-brown, a little cooler than the lagoon's sand. */
 const SILT = mix(hex('#B4A88E'), hex('#9AA3AE'), 0.3);
 const SILT_DARK = mix(SILT, SHADE, 0.42);
-const SILT_LIT = mix(SILT, hex('#E6E0D0'), 0.62);
+const SILT_LIT = mix(SILT, hex('#F2ECDC'), 0.85);
 
 /** Half the hull's width, along its length from the stern (0) to the bow (1). */
 function hullHalf(t: number): number {
@@ -164,60 +164,102 @@ const grid: Painter = {
 };
 
 /**
- * A billow of the dust the net raises: lobe upon lobe of stirred silt, each
- * lit on its upper left and shaded away from it, thinning at the rim. It is
- * drawn close to upright, so its light holds. Three of them, so that the wall
- * does not repeat.
+ * How high a heap of round lumps stands, 0 to 1: one lump to each square of
+ * the plane, somewhere in it, and the highest of those near by.
+ */
+function lumps(seed: number): (x: number, y: number) => number {
+  const chance = (column: number, row: number, salt: number): number => {
+    let hash =
+      Math.imul(column, 374761393) ^ Math.imul(row, 668265263) ^ Math.imul(seed + salt, 69069);
+    hash = Math.imul(hash ^ (hash >>> 13), 1274126177);
+    return ((hash ^ (hash >>> 16)) >>> 0) / 4294967296;
+  };
+  return (x, y) => {
+    const column = Math.floor(x);
+    const row = Math.floor(y);
+    // Added up rather than the highest taken, so that where two meet is a soft fold and no line.
+    let sum = 0;
+    for (let i = column - 1; i <= column + 1; i++) {
+      for (let j = row - 1; j <= row + 1; j++) {
+        const dx = x - i - 0.15 - chance(i, j, 1) * 0.7;
+        const dy = y - j - 0.15 - chance(i, j, 2) * 0.7;
+        sum += Math.exp(-5.5 * (dx * dx + dy * dy) + 1.2 * chance(i, j, 3));
+      }
+    }
+    return Math.min(1, sum / 2.6);
+  };
+}
+
+/** Half the picture's size: the dust is soft, and is worked out on this and drawn larger. */
+const BILLOW = 160;
+
+/**
+ * A billow of the dust the net raises: lumps of stirred silt, one rolling out
+ * of another, lit on their upper left and shaded away from it,
+ * thinning at the rim. It is drawn close to upright, so its light holds.
+ * Three of them, so that the wall does not repeat.
  */
 function billow(seed: number): Painter {
   return {
-    width: 320,
-    height: 320,
+    width: BILLOW * 2,
+    height: BILLOW * 2,
     paint(ctx, size) {
-      const random = seededRandom(seed);
-      const mid = size / 2;
-      // What hangs round it: fine silt with no shape.
-      glow(ctx, mid, mid, size * 0.5, SILT_DARK, 0.34, 0.15);
-      const lobes = Array.from({ length: 34 }, (_, index) => {
-        const angle = random() * TAU;
-        const out = Math.sqrt(random()) * size * 0.27;
-        return {
-          x: mid + Math.cos(angle) * out,
-          y: mid + Math.sin(angle) * out,
-          r: size * (index < 9 ? 0.15 + random() * 0.07 : 0.055 + random() * 0.075),
-          tone: random(),
-        };
-      });
-      // The far side first, the lit side over it; large ones under small ones.
-      lobes.sort((one, two) => two.r - one.r + (two.x + two.y - one.x - one.y) * 0.12);
-      for (const { x, y, r, tone } of lobes) {
-        const base = mix(SILT, SILT_DARK, tone * 0.5);
-        // The shade it throws on the ones behind it.
-        glow(ctx, x + r * 0.28, y + r * 0.34, r * 1.12, SHADE, 0.13, 0.4);
-        const body = ctx.createRadialGradient(x - r * 0.38, y - r * 0.46, r * 0.06, x, y, r);
-        body.addColorStop(0, rgba(mix(base, SILT_LIT, 0.8), 0.74));
-        body.addColorStop(0.42, rgba(mix(base, SILT_LIT, 0.22), 0.6));
-        body.addColorStop(0.78, rgba(mix(base, SILT_DARK, 0.6), 0.42));
-        body.addColorStop(1, rgba(SILT_DARK, 0));
-        ctx.fillStyle = body;
-        ctx.beginPath();
-        ctx.arc(x, y, r, 0, TAU);
-        ctx.fill();
+      const large = lumps(seed);
+      const small = lumps(seed + 20);
+      const fine = lumps(seed + 40);
+      const height = new Float32Array(BILLOW * BILLOW);
+      for (let y = 0; y < BILLOW; y++) {
+        for (let x = 0; x < BILLOW; x++) {
+          const u = (x / BILLOW - 0.5) * 2;
+          const v = (y / BILLOW - 0.5) * 2;
+          // Lumps on lumps, the smaller ones pushed aside by the larger.
+          const big = large(u * 1.7 + 5, v * 1.7 + 5);
+          const mid = small((u + big * 0.12) * 3.9 + 9, (v - big * 0.1) * 3.9 + 9);
+          const little = fine((u - mid * 0.05) * 8.5 + 20, (v + mid * 0.05) * 8.5 + 20);
+          height[y * BILLOW + x] =
+            big * 0.62 + mid * 0.27 + little * 0.11 + (1 - Math.hypot(u, v)) * 0.55;
+        }
       }
-      // Coarser grains, thrown up with it.
-      const all = { x: size * 0.2, y: size * 0.2, w: size * 0.6, h: size * 0.6 };
-      speckle(ctx, random, 90, all, [0.5, 1.5], SILT_LIT, [0.2, 0.5]);
-      speckle(ctx, random, 70, all, [0.5, 1.4], SHADE, [0.12, 0.3]);
-      // Nothing of it ends in a line.
+      const picture = ctx.createImageData(BILLOW, BILLOW);
+      const of = (x: number, y: number): number =>
+        height[
+          Math.max(0, Math.min(BILLOW - 1, y)) * BILLOW + Math.max(0, Math.min(BILLOW - 1, x))
+        ] ?? 0;
+      const fade = (from: number, to: number, value: number): number => {
+        const t = Math.max(0, Math.min(1, (value - from) / (to - from)));
+        return t * t * (3 - 2 * t);
+      };
+      for (let y = 0; y < BILLOW; y++) {
+        for (let x = 0; x < BILLOW; x++) {
+          const here = of(x, y);
+          const lit = (of(x + 2, y) - of(x - 2, y)) * 0.6 + (of(x, y + 2) - of(x, y - 2)) * 0.8;
+          // Up toward the light is lit, down away from it is shaded, and the creases are darkest.
+          const light = Math.max(0, Math.min(1, 0.42 + lit * 1.9 + (here - 0.7) * 0.5));
+          const tone =
+            light < 0.5
+              ? mix(SILT_DARK, SILT, light * 2)
+              : mix(SILT, SILT_LIT, (light - 0.5) * 1.7);
+          const out = Math.hypot(x / BILLOW - 0.5, y / BILLOW - 0.5) * 2;
+          const at = (y * BILLOW + x) * 4;
+          picture.data[at] = tone[0];
+          picture.data[at + 1] = tone[1];
+          picture.data[at + 2] = tone[2];
+          picture.data[at + 3] =
+            255 * 0.92 * (1 - fade(0.34, 1, out + (0.62 - here) * 0.4)) * fade(0.05, 0.6, here);
+        }
+      }
+      ctx.putImageData(picture, 0, 0);
+      // Drawn up to its size, over what it was worked out on.
       ctx.save();
-      ctx.globalCompositeOperation = 'destination-in';
-      const rim = ctx.createRadialGradient(mid, mid, size * 0.24, mid, mid, size * 0.5);
-      rim.addColorStop(0, 'rgba(0,0,0,1)');
-      rim.addColorStop(0.55, 'rgba(0,0,0,0.72)');
-      rim.addColorStop(1, 'rgba(0,0,0,0)');
-      ctx.fillStyle = rim;
-      ctx.fillRect(0, 0, size, size);
+      ctx.globalCompositeOperation = 'copy';
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(ctx.canvas, 0, 0, BILLOW, BILLOW, 0, 0, size, size);
       ctx.restore();
+      // Coarser grains, thrown up with it.
+      const random = seededRandom(seed);
+      const all = { x: size * 0.24, y: size * 0.24, w: size * 0.52, h: size * 0.52 };
+      speckle(ctx, random, 60, all, [0.5, 1.4], SILT_LIT, [0.2, 0.5]);
+      speckle(ctx, random, 60, all, [0.5, 1.4], SHADE, [0.12, 0.3]);
     },
   };
 }

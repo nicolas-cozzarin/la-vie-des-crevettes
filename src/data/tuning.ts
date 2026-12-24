@@ -1315,35 +1315,40 @@ export const NET = {
   /** How much the screen darkens under the grid, as Sense dims it. */
   dim: 0.22,
   /**
-   * The wall of dust (doc 10, "The net"; T330), as `DustTuning` says: thickest
-   * as the back edge passes, hanging 20 s, then thinning. A shrimp is lost
+   * The wall of dust (doc 10, "The net"; T330), as `DustTuning` says: thick
+   * soon after the front has passed, hanging 20 s, then thinning. A shrimp is lost
    * from sight about 1.5 BL into it.
    */
   dust: {
     lead: 0.5,
-    rise: 2.4,
+    rise: 1.5,
     hang: 20,
     thin: 7,
     spill: 1.4,
     spread: 5,
     soft: 1.6,
-    hides: [0.06, 0.3] as [number, number],
-    billow: { gap: 1.35, size: [1.7, 3.3] as [number, number], late: 0.7 },
-    /** How dense a billow is, and a flat veil of fine silt under them all. */
-    alpha: 0.86,
-    veil: 0.5,
+    hides: [0.08, 0.55] as [number, number],
+    billow: { gap: 1.3, size: [1.8, 3.4] as [number, number], late: 0.45 },
+    /** How dense a billow is. */
+    alpha: 0.95,
     /** The shrimp sees what is near: BL within which the dust is at its thinnest, and beyond which it is whole. */
-    clear: { from: 0.7, to: 2.6, left: 0.3 },
-    /** The front of it, boiling up off the bed: BL between two, BL from new to old, BL it is left behind by, seconds. */
+    clear: { from: 0.7, to: 2.4, left: 0.28 },
+    /**
+     * The front of it, boiling up off the bed, in rows one behind the other: BL
+     * between two in a row, BL from new to old, BL it is left behind by, seconds.
+     */
     boil: {
-      gap: 0.62,
-      size: [0.7, 2.3] as [number, number],
-      behind: 1.9,
+      rows: 2,
+      gap: 0.6,
+      size: [0.7, 2.5] as [number, number],
+      behind: 1.7,
       lasts: [0.9, 1.6] as [number, number],
-      alpha: 0.95,
+      alpha: 1,
       /** At each side edge it is this many times larger. */
       corner: 1.6,
     },
+    /** The wall's own shade on the bed before it: BL deep, and how dark. */
+    shade: { deep: 3.4, alpha: 0.6 },
   },
   /** How the bed shakes (T331), and the grains that jump on it: how many in view, pixels, and how high, in BL. */
   shake: {
@@ -1362,8 +1367,8 @@ export const NET = {
     beyond: 6.2,
     wide: 2.9,
     fresh: 2.8,
-    tired: 0.9,
-    stamina: [0.3, 1.4] as [number, number],
+    tired: 1.2,
+    stamina: [0.7, 2.3] as [number, number],
     flip: { near: 1.1, far: 1.2, lasts: 0.24, most: 2, rest: 0.45 },
     aside: 0.35,
     slant: 0.75,

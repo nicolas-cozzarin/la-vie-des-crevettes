@@ -34,11 +34,21 @@ export class NetWall {
   private readonly images: Phaser.GameObjects.Image[] = [];
   private used = 0;
   private time = 0;
+  /** The shade the wall throws on the bed before it. */
+  private readonly shade: Phaser.GameObjects.Image;
 
   constructor(
     private readonly scene: Phaser.Scene,
     private readonly bl: number,
-  ) {}
+  ) {
+    const { deep } = NET.dust.shade;
+    this.shade = scene.add
+      .image(0, 0, ensureTexture(scene, 'shadow.soft'))
+      .setDisplaySize(deep * bl, NET.grid.across * 1.35 * bl)
+      .setAlpha(NET.dust.shade.alpha)
+      .setDepth(DEPTH.midWater + 0.1)
+      .setVisible(false);
+  }
 
   update(
     dt: number,
@@ -50,6 +60,9 @@ export class NetWall {
   ): void {
     this.time += dt;
     this.used = 0;
+    const standing = net?.band != null && net.front !== null;
+    this.shade.setVisible(standing);
+    if (net && standing) this.shade.setPosition(net.front ?? 0, net.lane);
     if (dust.about) {
       for (const billow of dust.inView(view, this.time, still)) {
         const { x, y, size, turn, alpha, age, pick } = billow;
@@ -73,19 +86,22 @@ export class NetWall {
   ): void {
     const { band, front } = net;
     if (!band || front === null) return;
-    const { gap, size, behind, lasts, alpha, corner } = NET.dust.boil;
+    const { rows, gap, size, behind, lasts, alpha, corner } = NET.dust.boil;
     const margin = size[1] * corner * this.bl;
     if (front < view.x - margin || front > view.right + margin) return;
     const count = Math.round(band.h / (gap * this.bl));
-    for (let index = 0; index <= count; index++) {
-      const y = band.y + (band.h * index) / count;
+    for (let at = 0; at < (count + 1) * rows; at++) {
+      const place = at % (count + 1);
+      // The rows overlap, each a little later in its rising than the one before.
+      const index = at * 7 + 1;
+      const y = band.y + (band.h * place) / count;
       if (y < view.y - margin || y > view.bottom + margin) continue;
       const long = lasts[0] + (lasts[1] - lasts[0]) * chance(index, 1);
       const turns = this.time / long + chance(index, 2);
       const through = still ? 0.45 : turns - Math.floor(turns);
       // Each time it comes up a little elsewhere, and turned another way.
       const again = still ? 0 : Math.floor(turns) % 97;
-      const end = index === 0 || index === count ? corner : 1;
+      const end = place === 0 || place === count ? corner : 1;
       const swollen = 1 - (1 - through) * (1 - through);
       const from = NET.dust.lead - through * behind;
       this.put(
@@ -143,6 +159,7 @@ export class NetWall {
   }
 
   destroy(): void {
+    this.shade.destroy();
     for (const image of this.images) image.destroy();
   }
 }

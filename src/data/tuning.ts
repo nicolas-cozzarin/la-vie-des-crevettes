@@ -324,8 +324,8 @@ export const SPAWN = {
   rise: 7,
   /** The view leaves her and follows one egg, for this long or until the fact of this moment has been said (T254, T323). */
   follow: 8,
-  /** That fact begins no later than this into the following. */
-  lastFact: 6,
+  /** That fact begins no later than this into the following, or is left for the next life's Drift. */
+  lastFact: 9,
   /** That one opens into a larva. */
   hatch: 6,
   /** The view fades into the Drift. */

@@ -942,6 +942,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       aimsDone: [...(this.guide?.done ?? [])],
       wayShown: this.arrow?.visible === true ? (this.guide?.arrow ?? null) : null,
       spawning: this.spawning.phase,
+      seconds: this.life.playSeconds,
+      sea: this.farOthers
+        ? {
+            flow: this.flow,
+            zoom: this.seaZoom,
+            afar: this.farOthers.shown,
+            among: this.amongMany,
+          }
+        : null,
       narration: this.narrator?.showing ?? null,
       leaving: this.leavingTo,
       prompt: this.promptNow,
@@ -3296,6 +3305,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         // One fact is heard here. The next life begins with the others (T323).
         this.untold = this.narrator?.leaveFacts('nextOnes') ?? [];
       }
+      // It had no time to begin, behind the lines before it: it is left with the others.
+      if (phase === 'hatch') this.untold.unshift(...(this.narrator?.leaveFacts() ?? []));
       if (phase === 'fade') this.cameras.main.fadeOut(SPAWN.fade * 1000, 0, 0, 0);
       if (phase === 'done') this.nextGeneration();
     }

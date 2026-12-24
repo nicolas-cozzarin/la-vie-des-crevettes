@@ -23,6 +23,11 @@ test('a painted place loads its own pictures', async ({ page }) => {
   expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('mangrove')].sort());
 });
 
+test('a place of the coast loads its own, and those it shares', async ({ page }) => {
+  const files = await open(page, './?explore=boulders&at=11000,5430', 'boulders');
+  expect(files.sort()).toEqual([...PAINTED_BODY, ...paintedIn('boulders')].sort());
+});
+
 test('the tank, which is not an area, loads its own too', async ({ page }) => {
   const files = await watch(page, './?explore=tank');
   await page.waitForFunction(() => window.__lvdc?.farm()?.part === 'tank');

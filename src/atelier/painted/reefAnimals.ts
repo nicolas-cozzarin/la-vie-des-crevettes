@@ -255,9 +255,9 @@ const gardener: Painter = shrunk(
 
 // --------------------------------------------------------------- the lobster
 
-const LOBSTER: Rgb = [138, 66, 46];
-const LOBSTER_PALE: Rgb = [220, 154, 108];
-const LOBSTER_DARK: Rgb = [58, 26, 28];
+const LOBSTER: Rgb = [92, 60, 48];
+const LOBSTER_PALE: Rgb = [188, 164, 130];
+const LOBSTER_DARK: Rgb = [38, 27, 27];
 
 /** Its shell: hard, speckled pale, darker in its hollows. */
 const shellTone = (x: number, y: number, seed: number, out: Colour): number => {
@@ -518,7 +518,7 @@ const antenna: Painter = shrunk(
       addTube(relief, line, (along, round, radius, _height, out) => {
         const ring = Math.sin((along / 26) * TAU);
         const band = Math.sin((along / 118) * TAU + noise(along / 90, 0.5, 2543) * 2);
-        setTo(out, [128, 60, 44]);
+        setTo(out, [104, 62, 48]);
         blend(out, LOBSTER_PALE, ease(0.1, 0.7, band) * 0.6);
         blend(out, LOBSTER_DARK, ease(0.35, 1, ring) * 0.6 + ease(0.55, 1, Math.abs(round)) * 0.3);
         return radius * ring * -0.07;

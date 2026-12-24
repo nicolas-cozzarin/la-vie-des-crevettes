@@ -43,12 +43,12 @@ describe('the credits', () => {
     expect(MUSIC_SHOWN.terms).toContain('CC-BY 4.0');
   });
 
-  it('says there, in both languages, that the voice is generated, and with what', () => {
+  it('says there, in every language, that the voice is generated, and with what', () => {
     const [voice, ...others] = rows.filter(isVoice);
     expect(others).toEqual([]);
     const model = /Generated with (\w+)/.exec(voice?.[3] ?? '')?.[1];
     expect(model).toBeDefined();
-    for (const lang of ['en', 'fr']) {
+    for (const lang of ['en', 'fr', 'es']) {
       const texts = JSON.parse(readFileSync(join(root, `src/locales/${lang}.json`), 'utf8'));
       expect(texts['about.voice']).toContain(model);
     }

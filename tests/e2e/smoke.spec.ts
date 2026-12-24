@@ -33,6 +33,17 @@ test.describe('in a French browser', () => {
   });
 });
 
+test.describe('in a Spanish browser', () => {
+  test.use({ locale: 'es-AR' });
+
+  test('the game is in Spanish, as written in Argentina', async ({ page }) => {
+    await openGame(page);
+    expect(await page.evaluate(() => window.__lvdc?.lang())).toBe('es');
+    await expect(page).toHaveTitle('La vida de los camarones');
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es-AR');
+  });
+});
+
 test.describe('in an English browser', () => {
   test.use({ locale: 'en-GB' });
 

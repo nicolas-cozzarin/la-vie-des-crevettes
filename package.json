@@ -20,7 +20,8 @@
     "format": "prettier --write .",
     "paint": "node tools/paint/paint.mjs",
     "sound": "node tools/sound/make.mjs",
-    "voice": "node tools/voice/voice.mjs"
+    "voice": "node tools/voice/voice.mjs",
+    "spanish": "node tools/spanish/spanish.mjs"
   },
   "dependencies": {
     "phaser": "4.2.1"

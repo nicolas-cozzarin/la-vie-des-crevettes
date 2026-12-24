@@ -2,8 +2,13 @@
  * Text lookup. Every string the player sees comes from a locale file
  * through `t(key)`.
  */
-export const LANGS = ['fr', 'en'] as const;
+export const LANGS = ['fr', 'en', 'es'] as const;
 export type Lang = (typeof LANGS)[number];
+/**
+ * What the page says its language is, for the browser and for screen readers.
+ * The game's Spanish is Argentina's (D64), whatever Spanish the browser asks for.
+ */
+export const LANG_TAGS: Readonly<Record<Lang, string>> = { fr: 'fr', en: 'en', es: 'es-AR' };
 export type Dictionary = Readonly<Record<string, string>>;
 export type Params = Readonly<Record<string, string | number>>;
 
@@ -24,7 +29,7 @@ export class Translator {
   private current: Lang;
 
   constructor(
-    private readonly dictionaries: Readonly<Record<Lang, Dictionary>>,
+    private readonly dictionaries: Readonly<Partial<Record<Lang, Dictionary>>>,
     lang: Lang,
   ) {
     this.current = lang;
@@ -39,7 +44,7 @@ export class Translator {
   }
 
   has(key: string): boolean {
-    return key in this.dictionaries[this.current];
+    return key in (this.dictionaries[this.current] ?? {});
   }
 
   /**
@@ -48,7 +53,7 @@ export class Translator {
    * to spot on screen and in tests.
    */
   t(key: string, params?: Params): string {
-    const template = this.dictionaries[this.current][key];
+    const template = this.dictionaries[this.current]?.[key];
     if (template === undefined) return key;
     if (!params) return template;
     return template.replace(/\{(\w+)\}/g, (whole, name: string) =>

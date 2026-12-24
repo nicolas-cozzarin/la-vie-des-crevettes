@@ -13,7 +13,9 @@ describe('the settings screen', () => {
 
   it('turns the language round', () => {
     expect(changeSetting(base, 'lang', 1)).toEqual({ lang: 'en' });
-    expect(changeSetting({ ...base, lang: 'en' }, 'lang', 1)).toEqual({ lang: 'fr' });
+    expect(changeSetting({ ...base, lang: 'en' }, 'lang', 1)).toEqual({ lang: 'es' });
+    expect(changeSetting({ ...base, lang: 'es' }, 'lang', 1)).toEqual({ lang: 'fr' });
+    expect(changeSetting(base, 'lang', -1)).toEqual({ lang: 'es' });
   });
 
   it('moves a volume by ten, from 0 to 100, and stops at the ends', () => {

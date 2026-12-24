@@ -9,10 +9,12 @@ describe('pickLanguage', () => {
 
   it('ignores case and region', () => {
     expect(pickLanguage(['FR-be'])).toBe('fr');
+    // The game has one Spanish, Argentina's, for every Spanish (D64).
+    expect(pickLanguage(['es-MX', 'en'])).toBe('es');
   });
 
   it('falls back when nothing matches', () => {
-    expect(pickLanguage(['de', 'es'])).toBe('en');
+    expect(pickLanguage(['de', 'it'])).toBe('en');
     expect(pickLanguage([], 'fr')).toBe('fr');
   });
 

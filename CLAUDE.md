@@ -31,6 +31,7 @@ It is not affiliated with any organisation. Do not add an organisation's name, l
 | A much larger world after the story, in part built | `docs/17-the-long-coast.md` |
 | Facts the player learns by playing, mostly built | `docs/18-learning-by-playing.md` |
 | Where each thing lives, and the checks that guard it | `docs/19-changing-things-safely.md` |
+| How the Spanish is written, and kept in step | `docs/20-argentine-spanish.md` |
 
 Start with docs 08, 09 and 15: they are short. Then find the row in doc 19 for what you will change: it names the one place to change and what else must follow. Read the section of a long document that the row names, not the whole document. Docs 10 to 13 are the detail and docs 01 to 07 the overview.
 
@@ -58,7 +59,7 @@ If code and docs disagree, stop and ask which is right. If a decision in `docs/0
 
 - `src/core/` never imports Phaser. Game rules go there, with unit tests.
 - Numbers go in `src/data/tuning.ts`. Content goes in `src/data/`. `src/core/` takes them as arguments and never imports `src/data/`.
-- No player-facing string in code. Use `t('key')` and add the key to both `fr.json` and `en.json`.
+- No player-facing string in code. Use `t('key')` and add the key to `fr.json`, `en.json` and `es.json` (Spanish: doc 20).
 - No key codes in game code. Use `ActionInput`, reached as `app.actions`. Only `src/platform/` touches the browser's keyboard and storage.
 - Request images by name. If there is no file for a name, `TextureFactory` draws one.
 - No asset path starts with `/`. The game is served from a sub-path.
@@ -79,6 +80,7 @@ npm run test:e2e   browser test
 npm run lint       lint and format check
 npm run check      lint, tests and build together
 npm run voice      which narrated lines to record again
+npm run spanish    which Spanish lines to write again
 npm run sound      make the sound files from their recordings
 npm run paint      paint the pictures kept as files
 ```
@@ -87,7 +89,7 @@ npm run paint      paint the pictures kept as files
 
 - What `docs/08-roadmap.md` asks of the part holds.
 - `npm run check` passes: lint, tests and build. Never skip or loosen a test to pass it (doc 19).
-- New rules have unit tests. New text exists in both languages. New assets are credited.
+- New rules have unit tests. New text exists in the three languages. New assets are credited.
 - Played in the browser, not only compiled.
 - Work is on a branch. Merging to `main` publishes the game.
 - Commit and push at the end of every part of a step. Work that is not pushed is lost when the session ends.

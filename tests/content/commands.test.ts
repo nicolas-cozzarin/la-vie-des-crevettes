@@ -4,6 +4,7 @@ import { LESSONS } from '../../src/core/progress/lessons';
 import { COMMANDS } from '../../src/data/commands';
 import { LESSON } from '../../src/data/tuning';
 import en from '../../src/locales/en.json';
+import es from '../../src/locales/es.json';
 import fr from '../../src/locales/fr.json';
 
 const MOVES = ['moveUp', 'moveDown', 'moveLeft', 'moveRight'];
@@ -16,7 +17,7 @@ describe('the commands in the pause menu (T308)', () => {
   });
 
   it('each have a name and say what they do, in every language', () => {
-    for (const texts of [en, fr] as Record<string, string>[]) {
+    for (const texts of [en, fr, es] as Record<string, string>[]) {
       for (const { id } of COMMANDS) {
         expect(texts[`command.${id}`], id).toBeTruthy();
         expect(texts[`command.${id}.note`], id).toBeTruthy();
@@ -27,7 +28,7 @@ describe('the commands in the pause menu (T308)', () => {
 
 describe('the lessons (T306)', () => {
   it('each have their words, in every language', () => {
-    for (const texts of [en, fr] as Record<string, string>[]) {
+    for (const texts of [en, fr, es] as Record<string, string>[]) {
       for (const id of LESSONS) expect(texts[`lesson.${id}`], id).toBeTruthy();
     }
   });

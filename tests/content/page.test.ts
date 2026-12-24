@@ -3,6 +3,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import en from '../../src/locales/en.json';
+import es from '../../src/locales/es.json';
 import fr from '../../src/locales/fr.json';
 
 /** The page the game stands on: what a tab and a shared link show of it (T161). */
@@ -28,5 +29,6 @@ describe('the page', () => {
     expect(page).toContain(`property="og:title" content="${fr['title.name']}"`);
     expect(page).toContain(`${fr['title.tagline']}.`);
     expect(page).toContain(`${en['title.tagline']}.`);
+    expect(page).toContain(`${es['title.tagline']}.`);
   });
 });

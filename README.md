@@ -50,6 +50,7 @@ With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the 
 | 17 | [The long coast](docs/17-the-long-coast.md) | A much larger world to explore after the story, in part built |
 | 18 | [Learning by playing](docs/18-learning-by-playing.md) | Mostly built: how the player learns shrimp biology and behaviour through play, each fact with its source |
 | 19 | [Changing things safely](docs/19-changing-things-safely.md) | Where each thing lives, what else follows a change, and the checks that say what broke |
+| 20 | [Argentine Spanish](docs/20-argentine-spanish.md) | How the Spanish is written, its words, and how it follows the other two languages |
 | | [docs/log/](docs/log/) | To search, not to read through: every small choice, how each step was built, what each session did |
 | | [CLAUDE.md](CLAUDE.md) | Standing instructions for Claude Code |
 | | [CREDITS.md](CREDITS.md) | Template for crediting every asset |
@@ -65,7 +66,7 @@ With `&debug`: F2 brings rain, F4 strangers passing, F6 a drifting leaf, F7 the 
 - One life runs through six short chapters, about twenty minutes.
 - After that, the next generation's life is open-ended.
 - Optional challenges, achievements and a journal give you things to find.
-- French and English. Keyboard, gamepad or touch. Free, open source, no cookies.
+- French, English and Argentine Spanish. Keyboard, gamepad or touch. Free, open source, no cookies.
 
 ## Running it
 

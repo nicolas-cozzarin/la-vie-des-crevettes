@@ -42,7 +42,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D26a | AI-generated images | Avoid | Proposed | 04 |
 | D27 | Asset licences | Free licences only: CC0 and CC BY | Decided | 04, 05 |
 | D27a | Code licence | MIT, in the name the author gave: Nicolas. See `LICENSE` | Decided 2026-11-15 | 06 |
-| D28 | Languages | French and English | Decided | 06, 07 |
+| D28 | Languages | French and English, then Spanish (D64) | Decided | 06, 07 |
 | D29 | Who builds | The author, with Claude Code, from these documents | Decided | 08 |
 | D30 | Engine | Phaser with TypeScript and Vite | Decided | 06 |
 | D31 | Repository | Public, on the author's personal GitHub account: `nicolas-cozzarin/la-vie-des-crevettes` | Decided | 06 |
@@ -80,6 +80,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D61 | A livelier open sea | About two minutes long: once she is full grown a current carries her to the others, who are seen from far, and one fish chases her on the way. Changes "no threat in the open sea" | Decided 2026-12-23 by the author, after playing | 10, 11 |
 | D62 | The change of shell from close | The view comes near while she leaves her old shell, and two labels name both shells as the narrator explains them. The waits are shorter | Decided 2026-12-23 by the author, after playing | 10, 12 |
 | D63 | What the net does | A wall of dust, a shaking bed, torn plants, and unnamed shrimp that run ahead of it and are lost from sight in the dust. Nobody is touched and no body is shown | Decided 2026-12-23 by the author | 10, `CLAUDE.md` |
+| D64 | Spanish | A third language, as spoken in Argentina: "vos" and its words. Its narrator is Argentine too; the French and English ones keep their voice | Decided 2026-12-23 by the author | 20 |
 
 ## Smaller choices
 
@@ -140,6 +141,7 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 | 128 | D59: the narrator's lines in plain words, both languages (doc 13) | As written |
 | 134 | T323: the first ending is 25 s long, not 50. One of its three facts is said there, the two others as the next life begins. Replaces 93 | So |
 | 135 | T321: caught in the open sea, with no shelter there, she wakes further along the current | So |
+| 143 | D64: the Spanish words, such as "camarón" and "cuaderno" (doc 20) | As written |
 
 ### Answered
 

@@ -140,7 +140,7 @@ The whole game can be played with a gamepad, menus and carnet included (D55, T27
 
 | Group | Setting | Values | Default |
 |-------|---------|--------|---------|
-| Language | Language | Français, English | From the browser |
+| Language | Language | Français, English, Español | From the browser |
 | Controls | Bindings | As above | As above |
 | Controls | Sense | Hold, Toggle | Hold |
 | Controls | Hide | Hold, Toggle | Hold |

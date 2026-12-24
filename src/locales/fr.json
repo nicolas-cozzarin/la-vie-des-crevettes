@@ -1013,7 +1013,7 @@
   "teach.cost.name": "Prix",
   "teach.cost.text": "Gratuit. Ni compte, ni publicité, rien à installer.",
   "teach.languages.name": "Langues",
-  "teach.languages.text": "Français et anglais. Le jeu suit la langue du navigateur, et elle se change dans « {settings} ».",
+  "teach.languages.text": "Français, anglais et espagnol. Le jeu suit la langue du navigateur, et elle se change dans « {settings} ».",
   "teach.before": "Avant la séance",
   "teach.before.keys": "Les touches : flèches pour se déplacer, Espace pour le coup de queue, E pour manger, A pour sentir (Q sur un clavier QWERTY ou QWERTZ), Maj gauche pour se cacher, F pour saluer, J pour ouvrir le carnet, Échap pour la pause. Sur un écran tactile, des boutons les remplacent.",
   "teach.before.sound": "Une narratrice parle, et ses mots sont toujours écrits à l'écran : le son peut rester coupé.",

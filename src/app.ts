@@ -3,6 +3,7 @@ import { ActionState } from './core/input/ActionState';
 import { guessLayout, keyLabel } from './core/input/keyLabels';
 import { loadSettings, saveSettings, type SettingsV1 } from './core/save/settings';
 import type { KeyValueStore } from './core/save/store';
+import { LANG_TAGS } from './core/i18n';
 import { i18n, t } from './i18n';
 import { openBrowserStore } from './platform/browserStore';
 import { readLayoutMap } from './platform/keyboardLayout';
@@ -139,7 +140,7 @@ class App {
     if (patch.volume) this.sound.setVolumes(patch.volume);
     if (patch.lang) {
       i18n.setLang(patch.lang);
-      document.documentElement.lang = patch.lang;
+      document.documentElement.lang = LANG_TAGS[patch.lang];
     }
     return saveSettings(this.store, this.current);
   }

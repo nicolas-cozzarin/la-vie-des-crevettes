@@ -75,7 +75,7 @@ la-vie-des-crevettes/
 │  │  ├─ journal.ts
 │  │  ├─ challenges.ts
 │  │  └─ achievements.ts
-│  ├─ locales/                fr.json, en.json
+│  ├─ locales/                fr.json, en.json, es.json
 │  ├─ scenes/                 Boot, Preload, Title, Play, Hud, Pause, Settings, Journal, About
 │  ├─ entities/               ShrimpRig, PlayerShrimp, NpcShrimp, Bird, HuntingFish, Net, FoodPatch, Cover
 │  ├─ systems/                AreaLoader, MoodPresenter, AudioDirector, ScentField, DayNight, Shoal, Narrator, Counter
@@ -227,9 +227,9 @@ The game uses the true time between frames. A long frame is played as several sh
 
 ## Text and languages
 
-- `src/locales/fr.json` and `en.json`, flat keys such as `journal.card.tailflip.body`.
+- `src/locales/fr.json`, `en.json` and `es.json`, flat keys such as `journal.card.tailflip.body`.
 - A content test fails if a key exists in one language and not the other.
-- French addresses the player as "tu".
+- French addresses the player as "tu", Spanish as "vos" (doc 20).
 - Language comes from the browser on first run and can be changed in settings.
 
 ## Counting players (D32)
@@ -265,7 +265,7 @@ Current desktop Chrome, Firefox, Safari and Edge. A device without a keyboard ge
 | Kind | Tool | Covers |
 |------|------|--------|
 | Unit | Vitest | Everything in `src/core/`: mood rules, bond gains, threat stages and spacing, challenge counting, rebinding and conflicts, save upgrades |
-| Content | Vitest | Same keys in both languages. Every journal card has a source. Every file in `public/assets/` has a row in `CREDITS.md`. Every challenge and achievement has text. Food kinds match the closed list |
+| Content | Vitest | Same keys in the three languages. Every journal card has a source. Every file in `public/assets/` has a row in `CREDITS.md`. Every challenge and achievement has text. Food kinds match the closed list |
 | Browser | Playwright | The page loads with no console errors, Play starts the game, holding a movement key moves the shrimp, the settings screen rebinds a key and keeps it after reload |
 
 ## Commands

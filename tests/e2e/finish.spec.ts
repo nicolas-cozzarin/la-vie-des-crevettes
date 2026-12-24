@@ -85,17 +85,24 @@ test.describe('the settings', () => {
 
   test('change the language, and every word with it', async ({ page }) => {
     await openTitle(page);
-    const before = await page.evaluate(() => window.__lvdc?.lang());
+    const before = (await page.evaluate(() => window.__lvdc?.lang())) ?? 'en';
+    // French, English, Spanish, and round again.
+    const next = { fr: 'en', en: 'es', es: 'fr' }[before];
+    const titles = {
+      fr: 'La vie des crevettes',
+      en: 'The Life of Shrimp',
+      es: 'La vida de los camarones',
+    };
     await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await waitForScene(page, 'Settings');
     await page.keyboard.press('ArrowRight');
-    await page.waitForFunction((was) => window.__lvdc?.lang() !== was, before);
+    await page.waitForFunction((now) => window.__lvdc?.lang() === now, next);
     // The settings are laid out again in the new language on the next frame, and hear no key until then.
     await nextFrame(page);
     await page.keyboard.press('Escape');
     await waitForScene(page, 'Title');
-    await expect(page).toHaveTitle(before === 'fr' ? 'The Life of Shrimp' : 'La vie des crevettes');
+    await expect(page).toHaveTitle(titles[next as keyof typeof titles]);
   });
 
   test('open over the paused game, turn gentle mode on, and go back to the pause menu', async ({

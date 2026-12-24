@@ -87,20 +87,27 @@ export interface OwnDoing {
 }
 
 /**
- * How loud each of the shrimp's own lasting sounds is, 0 to 1: faint ticks
- * while walking, a soft flutter while swimming, tiny crunches while grazing,
- * a glassy wash while sensing, the hiss of the sand while digging in or out.
+ * How loud each of the shrimp's own lasting sounds is, 0 to 1: tiny crunches
+ * while grazing, a glassy wash while sensing, the hiss of the sand while
+ * digging in or out.
  */
-export function ownLoops(doing: OwnDoing, walkSpeed: number): Record<LoopName, number> {
-  const pace = walkSpeed > 0 ? Math.min(1, doing.speed / walkSpeed) : 0;
-  const grazing = doing.activity === 'grazing';
-  const sensing = doing.activity === 'sensing';
+export function ownLoops(doing: OwnDoing): Record<LoopName, number> {
   const depth = doing.depth ?? 0;
   return {
-    walk: doing.mode === 'walk' && !grazing ? pace : 0,
-    swim: doing.mode === 'swim' || doing.mode === 'glide' ? Math.min(1, pace) : 0,
-    graze: grazing ? 1 : 0,
-    sense: sensing ? 1 : 0,
+    graze: doing.activity === 'grazing' ? 1 : 0,
+    sense: doing.activity === 'sensing' ? 1 : 0,
     burrow: depth > 0 && depth < 1 ? 1 : 0,
+  };
+}
+
+/** How fast she walks and swims, each as a share of its full pace: how fast her legs are heard (T181). */
+export function ownPace(
+  doing: OwnDoing,
+  full: { walk: number; swim: number },
+): { walk: number; swim: number } {
+  const share = (of: number) => (of > 0 ? Math.min(1, doing.speed / of) : 0);
+  return {
+    walk: doing.mode === 'walk' && doing.activity !== 'grazing' ? share(full.walk) : 0,
+    swim: doing.mode === 'swim' ? share(full.swim) : 0,
   };
 }

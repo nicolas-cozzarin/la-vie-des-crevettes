@@ -337,6 +337,7 @@ describe('discoveries', () => {
       found.add(`place.${area.id}`);
       for (const creature of area.creatures ?? []) found.add(`creature.${creature.kind}`);
       for (const thing of [
+        ...area.obstacles,
         ...(area.landmarks ?? []),
         ...(area.cover ?? []),
         ...(area.zones ?? []),

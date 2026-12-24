@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isFree, lifeAfter, newLife } from '../../src/core/progress/life';
+import { hasEaten, isFree, lifeAfter, newLife } from '../../src/core/progress/life';
 import { isWayOpen } from '../../src/core/progress/wayOut';
 
 /** A life well on its way, with a carnet and counts of its own. */
@@ -43,6 +43,20 @@ describe('the life after (T123)', () => {
     expect(next.stats['best.seaweedSwim']).toBe(2);
     expect(next.playSeconds).toBe(900);
     expect(next.promptsShown).toEqual({ sense: 2 });
+  });
+
+  it('teaches the buttons again when the story begins again, not in the next life (T306)', () => {
+    const old = lived();
+    old.promptsShown['lesson.hide'] = 1;
+    expect(lifeAfter(old, 2).promptsShown['lesson.hide']).toBe(1);
+    expect(lifeAfter(old).promptsShown).toEqual({});
+  });
+
+  it('knows whether it has tasted anything yet', () => {
+    const life = newLife();
+    expect(hasEaten(life)).toBe(false);
+    life.stats['eaten.microalgae'] = 1;
+    expect(hasEaten(life)).toBe(true);
   });
 
   it('begins with its own body, and no step done', () => {

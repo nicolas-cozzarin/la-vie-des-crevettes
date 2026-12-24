@@ -110,6 +110,9 @@ export const PARTS = {
   },
 } as const satisfies Record<string, PartDef>;
 
+/** The shell of the head once it has come off: the same shape, with nothing under it (T325). */
+export const EMPTY_HEAD = 'shrimp.carapace.empty';
+
 /** A stalked eye. Attached at the base of the stalk, which points right. */
 export const EYE = {
   name: 'shrimp.eye',

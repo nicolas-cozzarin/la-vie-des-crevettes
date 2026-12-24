@@ -30,6 +30,8 @@ export type ObstacleDef = Obstacle & {
    * another picture of the same thing.
    */
   rotation?: number;
+  /** The journal entry found by coming near it. */
+  discovery?: string;
 };
 
 /** Small things on the bed that are only looked at. */
@@ -155,7 +157,14 @@ export interface LandmarkDef {
 }
 
 export type CreatureKind =
-  'fiddlerCrab' | 'snail' | 'hermitCrab' | 'smallFish' | 'turtle' | 'pistolAndGoby' | 'huntingFish';
+  | 'fiddlerCrab'
+  | 'snail'
+  | 'hermitCrab'
+  | 'barnacles'
+  | 'smallFish'
+  | 'turtle'
+  | 'pistolAndGoby'
+  | 'huntingFish';
 
 export interface CreatureDef {
   id: string;
@@ -336,6 +345,16 @@ export interface LightDef {
   drain?: number;
 }
 
+/** A small plant on the bed, by its foot. `turn` is the way its blades stream. */
+export interface TuftDef {
+  x: number;
+  y: number;
+  /** Pixels across its picture. */
+  width: number;
+  turn: number;
+  image: 'shadow.tuft.a' | 'shadow.tuft.b';
+}
+
 export interface AreaDef {
   id: AreaId | 'sandFlat' | 'pond';
   size: { w: number; h: number };
@@ -398,6 +417,12 @@ export interface AreaDef {
    */
   regroup?: string;
   /**
+   * Sides where the place ends in open water with nothing to see there. In
+   * the story the narrator says that it is too far, as at a way out that is
+   * still closed (T303).
+   */
+  openEdges?: readonly WallDef['side'][];
+  /**
    * The named zone where other adults, strangers, are gathered when the
    * place opens, and stay, loosely together (doc 11, `shrimp.adult`; T123).
    */
@@ -412,6 +437,8 @@ export interface AreaDef {
   /** The other life's pond, from inside (T155). */
   farmPond?: FarmPondDef;
   zones?: NamedZone[];
+  /** Small plants that shelter nothing, which the net tears off (doc 11, `shadow.tuft`; T333). */
+  tufts?: readonly TuftDef[];
   /** Shed shells on the bed. Each is found as `thing.shedShell`. */
   shedShells?: ShedShellDef[];
   triggers?: TriggerDef[];

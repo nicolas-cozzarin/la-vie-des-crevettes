@@ -4,6 +4,7 @@ import { CaptionLine, type Caption } from '../core/audio/captions';
 import {
   engineLevel,
   ownLoops,
+  ownPace,
   RELIEF,
   stageCue,
   strikeCue,
@@ -11,6 +12,8 @@ import {
   type OwnDoing,
 } from '../core/audio/cues';
 import { SoundMix, type MixInput, type MixLevels } from '../core/audio/mix';
+import { heardFrom } from '../core/audio/near';
+import { Patter } from '../core/audio/patter';
 import { LOOP_NAMES, type EffectName } from '../core/audio/sounds';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
@@ -34,8 +37,8 @@ export interface AudioDirectorOptions {
   area: PlaceId;
   bus: EventBus<GameEvents>;
   hud: () => CaptionView | null;
-  /** Pixels per second at a walk, to set how fast the walking ticks come. */
-  walkSpeed: number;
+  /** Pixels per second at a full walk and a full swim, to set how fast her legs are heard. */
+  pace?: { walk: number; swim: number };
   /** The food the shrimp likes best, for its warm note. */
   favourite?: () => FoodKind | null;
   /** False: no music at all, not even the uneasy track or the layers (the other life; doc 18, level 4). */
@@ -58,6 +61,8 @@ export interface AudioSnapshot {
   heard: string[];
   /** Heartbeats asked for so far (doc 18, `pulse`; T128). */
   heartbeats: number;
+  /** Feet heard to come down so far, and beats of the swimmerets (T181). */
+  steps: { taps: number; beats: number };
 }
 
 /**
@@ -74,8 +79,12 @@ export class AudioDirector {
   private bellLeft = -1;
   private paused = false;
   private heartbeats = 0;
+  private readonly feet = new Patter(SOUND.steps);
+  private readonly swimmerets = new Patter(SOUND.strokes);
+  private readonly steps = { taps: 0, beats: 0 };
   /** The engine's level now, and the one it is going to. */
   private engine = { now: 0, to: 0 };
+  private drag = 0;
 
   constructor(
     scene: Phaser.Scene,
@@ -100,10 +109,8 @@ export class AudioDirector {
     on('cover:entered', ({ who }) => {
       if (who === PLAYER) this.play('rustle');
     });
-    on('molt:phase', ({ who, phase }) => {
-      if (who !== PLAYER) return;
-      if (phase === 'molt') this.play('moltCrack');
-      else if (phase === 'soft') this.play('moltRelease');
+    on('molt:moment', ({ who, moment }) => {
+      if (who === PLAYER) this.play(moment === 'opens' ? 'moltCrack' : 'moltRelease');
     });
     on('condition:changed', ({ who, condition, on: now }) => {
       if (who === PLAYER && condition === 'startled' && now) this.play('startle');
@@ -137,7 +144,8 @@ export class AudioDirector {
     app.sound.setMix(
       this.options.music === false ? { ...levels, uneasy: 0, chime: 0, shimmer: 0 } : levels,
     );
-    const loops = ownLoops(state, this.options.walkSpeed);
+    this.patter(dt, state);
+    const loops = ownLoops(state);
     for (const name of LOOP_NAMES) app.sound.setLoop(name, loops[name]);
     this.stepEngine(dt);
     if (this.bellLeft >= 0) {
@@ -176,6 +184,12 @@ export class AudioDirector {
     this.caption({ key: 'caption.strike', params: {} }, this.play('splash'));
   }
 
+  /** A sound that comes from one spot, this many BL away: louder the nearer it is (T180). */
+  near(name: keyof typeof SOUND.reach, away: number): void {
+    const share = heardFrom(away, SOUND.reach[name]);
+    if (share > 0) this.play(name, share);
+  }
+
   /**
    * An engine far off, by day, comes or has gone (doc 18, `farEngine`; T135).
    */
@@ -210,6 +224,13 @@ export class AudioDirector {
     app.sound.setBed('amb.drain', level);
   }
 
+  /** The net dragged along the bed, 0 far off to 1 overhead (D63). */
+  netDrag(level: number): void {
+    if (level === this.drag) return;
+    this.drag = level;
+    app.sound.setBed('amb.netDrag', level);
+  }
+
   /** The white at the end of the other life: nothing is heard (doc 18, level 4). */
   silence(): void {
     this.hush();
@@ -229,6 +250,7 @@ export class AudioDirector {
       caption: app.settings.captions ? (this.captions.showing?.key ?? null) : null,
       heard: [...this.heard],
       heartbeats: this.heartbeats,
+      steps: { ...this.steps },
     };
   }
 
@@ -252,7 +274,23 @@ export class AudioDirector {
     this.engine = { now: 0, to: 0 };
     this.rush(0);
     this.rain(0);
+    this.netDrag(0);
     app.sound.setBed('amb.engine', 0);
+  }
+
+  /** Her legs, one by one. Not kept with the last sounds: they would push every other one out. */
+  private patter(dt: number, doing: OwnDoing): void {
+    const { pace: full } = this.options;
+    if (!full) return;
+    const pace = ownPace(doing, full);
+    for (const { after, level } of this.feet.step(dt, pace.walk)) {
+      this.steps.taps += 1;
+      app.sound.play('tap', level, after);
+    }
+    for (const { after, level } of this.swimmerets.step(dt, pace.swim)) {
+      this.steps.beats += 1;
+      app.sound.play('beat', level, after);
+    }
   }
 
   private stepEngine(dt: number): void {
@@ -269,10 +307,10 @@ export class AudioDirector {
     if (cue.caption) this.caption({ key: cue.caption, params: {} }, seconds);
   }
 
-  private play(name: EffectName): number | null {
+  private play(name: EffectName, share = 1): number | null {
     this.heard.push(name);
     if (this.heard.length > HEARD_KEPT) this.heard.shift();
-    return app.sound.play(name);
+    return app.sound.play(name, share);
   }
 
   private caption(caption: Caption, seconds: number | null): void {

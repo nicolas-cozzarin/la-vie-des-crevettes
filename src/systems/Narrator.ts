@@ -29,6 +29,7 @@ export class Narrator {
   private place: { text: string; age: number } | null = null;
   /** What fills a line's gaps, such as a companion's name. */
   private readonly params = new Map<string, Record<string, string>>();
+  private readonly held = new Set<string>();
   /** The line on screen, and whether it is being said, in which language. */
   private saying: { key: string; lang: string | null } | null = null;
 
@@ -65,11 +66,15 @@ export class Narrator {
     void app.sound.voice.prepare(files);
   }
 
-  /** A line's moment has come. Returns whether it will show. `params` fill its gaps. */
-  say(key: string, params?: Record<string, string>): boolean {
+  /**
+   * A line's moment has come. Returns whether it will show. `params` fill its
+   * gaps. A line that has to wait is left out if it no longer `fits` when its
+   * turn comes (T310).
+   */
+  say(key: string, params?: Record<string, string>, fits?: () => boolean): boolean {
     // The line on screen keeps the words it began with.
     if (params && this.showing !== key) this.params.set(key, params);
-    const shows = this.queue.say(key);
+    const shows = this.queue.say(key, fits);
     // A line that waits its turn has the time to load.
     if (shows && this.take(key)) app.sound.voice.load(this.file(key));
     return shows;
@@ -80,9 +85,11 @@ export class Narrator {
     return this.say(`fact.${card}`);
   }
 
-  /** While held, no card's fact begins: the life is about to end. */
-  holdFacts(held: boolean): void {
-    this.queue.holdYielding = held;
+  /** While held for any reason, no card's fact begins: the life is about to end, or a hunter is there. */
+  holdFacts(held: boolean, why: 'end' | 'danger' = 'end'): void {
+    if (held) this.held.add(why);
+    else this.held.delete(why);
+    this.queue.holdYielding = this.held.size > 0;
   }
 
   /** Whether a card's fact is being said, or waits and may begin. */
@@ -90,9 +97,34 @@ export class Narrator {
     return this.queue.yielding;
   }
 
+  /** The cards whose facts are held and not yet said: the next place says them (T305). */
+  get heldFacts(): readonly string[] {
+    return this.queue.heldBack.map((key) => key.slice('fact.'.length));
+  }
+
+  /** The line on screen goes as soon as it has been said, or read once: the next has more to do with now. */
+  hurry(): void {
+    this.queue.hurry();
+  }
+
+  /** How far through its words the line on screen is, 0 to 1: as the voice says them, or as they are read. */
+  get said(): number {
+    const key = this.showing;
+    if (key === null) return 0;
+    const take = this.take(key);
+    const from = take ? SOUND.voice.lead : NARRATION.fadeIn;
+    const length = take ? take.seconds : NARRATION.perLetter * this.text(key).length;
+    return Math.max(0, Math.min(1, (this.queue.age - from) / length));
+  }
+
   /** The key of the line on screen, or null. */
   get showing(): string | null {
     return this.queue.current?.key ?? null;
+  }
+
+  /** Whether this line is on screen, or waits its turn. */
+  tells(key: string): boolean {
+    return this.queue.tells(key);
   }
 
   /** Whether a line is showing or waiting. */
@@ -127,6 +159,10 @@ export class Narrator {
     this.queue.step(dt);
     const current = this.queue.current;
     this.speak(current?.key ?? null);
+    if (current?.cut && this.saying?.lang) {
+      app.sound.voice.stop();
+      this.saying.lang = null;
+    }
     hud?.narrate(
       current ? this.text(current.key) : null,
       current?.alpha ?? 0,

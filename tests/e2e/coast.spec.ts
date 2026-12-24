@@ -1,4 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
+import { reef } from '../../src/data/areas/reef';
+import { tidePools } from '../../src/data/areas/tidePools';
 import { TIDE } from '../../src/data/tuning';
 
 /** The coast beyond the story (doc 17; D52): its ways, its tide, and what it adds to the carnet. */
@@ -122,6 +124,9 @@ test.describe('the coast beyond the story', () => {
     await page.keyboard.up('ArrowLeft');
     await says(page, 'narr.coast.cove');
     expect((await kept(page)).discoveries).toContain('place.cove');
+    // The coast's one piece goes on over the cove's own water (T180).
+    await page.waitForFunction(() => window.__lvdc?.audio()?.ambience === 'amb.cove');
+    expect(await page.evaluate(() => window.__lvdc?.audio()?.music)).toBe('music.coast');
     // The surf goes round, and the sand crabs with it.
     await page.waitForFunction(() => (window.__lvdc?.coast()?.crabs.out ?? 0) > 0, null, {
       timeout: 40_000,
@@ -141,6 +146,10 @@ test.describe('the coast beyond the story', () => {
     await inPlace(page, 'cove');
     const start = (await player(page))?.y ?? 0;
     await page.waitForFunction((y) => Math.abs((window.__lvdc?.player()?.y ?? y) - y) > 40, start, {
+      timeout: 40_000,
+    });
+    // Each wave is heard as it comes in (T180).
+    await page.waitForFunction(() => window.__lvdc?.audio()?.heard.includes('wave'), null, {
       timeout: 40_000,
     });
     // At dusk the turtle is in its hollow, and nobody can stand under it.
@@ -179,6 +188,18 @@ test.describe('the coast beyond the story', () => {
       null,
       { timeout: 40_000 },
     );
+    expect(errors).toEqual([]);
+  });
+
+  test('a spiny lobster is heard to rasp at whoever comes close (T180)', async ({ page }) => {
+    const errors = watchErrors(page);
+    const { x, y, heading } = reef.coast?.lobsters?.[0] ?? { x: 0, y: 0, heading: 0 };
+    const at = [x + 200 * Math.cos(heading), y + 200 * Math.sin(heading)].map(Math.round);
+    await page.goto(`./?explore=reef&at=${at.join()}&debug`);
+    await inPlace(page, 'reef');
+    await page.waitForFunction(() => window.__lvdc?.audio()?.heard.includes('rasp'), null, {
+      timeout: 40_000,
+    });
     expect(errors).toEqual([]);
   });
 
@@ -223,6 +244,10 @@ test.describe('the coast beyond the story', () => {
     const inside = await page.evaluate(() => window.__lvdc?.day());
     expect(inside?.phase).toBe('day');
     expect(inside?.night).toBeGreaterThan(0.3);
+    // Under the rock the water and the music are muffled (T180).
+    await page.waitForFunction((hz) => (window.__lvdc?.audio()?.mix.muffle ?? hz) < hz, 1300, {
+      timeout: 20_000,
+    });
     expect(errors).toEqual([]);
   });
 
@@ -328,6 +353,26 @@ test.describe('the coast beyond the story', () => {
       timeout: 40_000,
     });
     await page.keyboard.up('ArrowUp');
+    expect(errors).toEqual([]);
+  });
+
+  test('at high tide the blowhole is heard close by, and not from far off (T180)', async ({
+    page,
+  }) => {
+    test.setTimeout(120_000);
+    const errors = watchErrors(page);
+    const { x, y } = tidePools.blowhole ?? { x: 0, y: 0 };
+    const heard = () => page.evaluate(() => window.__lvdc?.audio()?.heard.includes('blowhole'));
+    await page.goto(`./?explore=tidePools&at=${x},${y + 700}&tide=high&debug`);
+    await inPlace(page, 'tidePools');
+    await page.waitForFunction(() => window.__lvdc?.audio()?.heard.includes('blowhole'), null, {
+      timeout: 40_000,
+    });
+    // As far as the place allows: the same bursts, unheard.
+    await page.goto('./?explore=tidePools&at=10900,6700&tide=high&debug');
+    await inPlace(page, 'tidePools');
+    await page.waitForTimeout(12_000);
+    expect(await heard()).toBe(false);
     expect(errors).toEqual([]);
   });
 

@@ -24,6 +24,26 @@ export function inRect(x: number, y: number, rect: Rect): boolean {
   return x >= rect.x && x < rect.x + rect.w && y >= rect.y && y < rect.y + rect.h;
 }
 
+/** The point of a rectangle closest to (x, y). */
+export function closestIn(rect: Rect, x: number, y: number): { x: number; y: number } {
+  return {
+    x: Math.min(rect.x + rect.w, Math.max(rect.x, x)),
+    y: Math.min(rect.y + rect.h, Math.max(rect.y, y)),
+  };
+}
+
+/** Whether a point is within `reach` of one of these sides of a place. */
+export function atSide(
+  x: number,
+  y: number,
+  size: { w: number; h: number },
+  sides: readonly ('left' | 'right' | 'top' | 'bottom')[],
+  reach: number,
+): boolean {
+  const away = { left: x, right: size.w - x, top: y, bottom: size.h - y };
+  return sides.some((side) => away[side] <= reach);
+}
+
 /** How far a point is from a rectangle: nought inside it. */
 export function gapToRect(x: number, y: number, rect: Rect): number {
   const dx = Math.max(rect.x - x, 0, x - rect.x - rect.w);

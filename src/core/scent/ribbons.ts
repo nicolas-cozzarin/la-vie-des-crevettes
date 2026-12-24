@@ -32,6 +32,8 @@ export interface ScentWorld {
   unknown: readonly ScentSource[];
   /** The pinned challenge's target: a white ribbon too, over and above the others. */
   pinned?: ScentSource | null;
+  /** Where the story's aim leads: a white ribbon that way from any distance (D57, T302). */
+  aim?: ScentSource | null;
 }
 
 export interface Ribbon {
@@ -56,6 +58,8 @@ export interface ScentTuning {
   fade: number;
   /** The same for danger: a place remembered thins less with distance than a scent. */
   dangerFade: number;
+  /** How far along the range the ribbon of a far aim reaches, as a share. */
+  aimReach: number;
 }
 
 export const EMPTY_WORLD: ScentWorld = { foods: [], shrimp: [], dangers: [], unknown: [] };
@@ -65,6 +69,7 @@ export const EMPTY_WORLD: ScentWorld = { foods: [], shrimp: [], dangers: [], unk
  * food kind, to its nearest patch that has food. One per shrimp. One per
  * danger mark, at most `maxDanger`. One per unknown thing, at most
  * `maxUnknown`, and one to the pinned challenge's target. All within range.
+ * One more leads the way of the story's aim: to it, or toward it from far.
  */
 export function ribbons(
   x: number,
@@ -137,6 +142,20 @@ export function ribbons(
   if (pinned && away(pinned) <= range && !led(pinned)) {
     const distance = away(pinned);
     found.push({ kind: 'unknown', ...pick(pinned), distance, strength: strength(distance) });
+  }
+  const { aim } = world;
+  if (aim && !found.some((ribbon) => ribbon.kind !== 'danger' && samePlace(ribbon, aim))) {
+    const whole = away(aim);
+    const distance = Math.min(whole, range * tuning.aimReach);
+    const share = whole > 0 ? distance / whole : 0;
+    found.push({
+      kind: 'unknown',
+      id: aim.id,
+      x: x + (aim.x - x) * share,
+      y: y + (aim.y - y) * share,
+      distance,
+      strength: strength(distance, tuning.dangerFade),
+    });
   }
   return found;
 }

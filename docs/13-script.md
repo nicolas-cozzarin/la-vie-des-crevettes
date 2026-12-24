@@ -1,6 +1,6 @@
 # 13. Script
 
-Status: draft 0.1, 2026-11-14. Every line of text the player can read, with its key, in English and French. All **proposed**. The thirteen narration lines that were samples in [07-science-and-message.md](07-science-and-message.md) are kept word for word and marked "doc 07".
+Status: draft 0.1, 2026-11-14. Every line of text the player can read, with its key, in English and French. All **proposed**. The narrator's lines were put in plain words on 2026-12-23 (D59).
 
 Journal fact cards are not here. Their texts and sources stay in doc 07, and they are not to be written or changed without the author.
 
@@ -11,7 +11,8 @@ To build: copy a key and its two texts into `src/locales/en.json` and `fr.json`.
 From doc 07 and `CLAUDE.md`. They apply to every line below.
 
 - Short. Plain. Present tense. No exclamation marks.
-- Narration: second person, from inside the body. Twelve words at most. One line at a time. Senses and body first. No facts, no numbers, no opinions. Facts are the narrator's other voice, below (D48).
+- Narration: second person. Twelve words at most, in everyday words: someone who has never seen the game understands it at first hearing. No images, no riddles (D59). It says what is happening, or what to do now. It names no key, since keys can be changed: the prompt shows them. No numbers, no opinions. Facts are the narrator's other voice, below (D48).
+- A line is true on the screen when it is said. It names nothing that may not be there, such as food where nothing grows.
 - The narration never says "shrimp". It does not know it is one.
 - French says "tu". The player's shrimp is female, and so are the three companions: "elle", "toute petite", "seule".
 - Nothing tells the player what to think or do outside the game. No appeals. "Suffering" may be said where it is true (D48); "cruel", "victim" and "innocent" are not.
@@ -28,109 +29,116 @@ There are more lines here than a life has room for, on purpose. Lines are of two
 
 - **Must** lines carry the story or name a mood for the first time. They wait their turn and always show.
 - Every other line is dropped if another line showed in the last 20 s. A dropped line gets another chance the next time its event happens.
+- **Warnings** are must lines that go ahead of all others: `narr.c1.bird`, `narr.c2.faces`, `narr.c4.hull`, `narr.c5.fish`, `narr.coast.arm` and `narr.cornered`. So are `narr.c4.all` and `narr.c4.some`, and the way to the open sea waits until they have been said. A card's fact on the screen is cut short for one, and told again from its start afterwards. Any other line goes as soon as its voice has ended, or once there has been time to read it (T311).
 
-The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.dusk`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay` (T124), `narr.c4.sound`, `narr.c4.hull` (the author, 2026-11-28), `narr.c4.after`, `narr.c4.all`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.notYet` (T167), `narr.c5.spawn`, `narr.c5.one` (T123), the six `narr.mood.*` lines and `narr.cornered`.
+A line that has to wait is left out if its moment has passed when its turn comes, and may be said another time (T310). A card's fact waits 2 s, so that the line of what brought it goes first. While a hunter is there, no card's fact begins.
+
+The must lines, besides the warnings below and those of the farm: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.sensed`, `narr.c1.cover`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.greet`, `narr.c1.nacre`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.molt`, `narr.c1.soft`, `narr.c1.hard`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.burrowed`, `narr.c2.dusk`, `narr.c2.glow`, `narr.c2.brise`, `narr.c2.ecume`, `narr.c2.turtle`, `narr.c2.door`, `narr.c2.call`, `narr.c2.fishGone`, `narr.c2.alarm`, `narr.c2.herMolt`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay`, `narr.c4.sound`, `narr.c4.after`, `narr.c4.alone`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.carried`, `narr.c5.grown`, `narr.c5.others`, `narr.c5.notYet`, `narr.c5.spawn`, `narr.c5.one`, `narr.frozen`, `narr.favourite`, `narr.tooFast`, `narr.sensedDanger`, and the six `narr.mood.*` lines.
 
 ### Chapter 0. Drift
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c0.start` | The tide carries you. You are very small. | La marée te porte. Tu es toute petite. | Start. doc 07 |
-| `narr.c0.yolk` | You need nothing yet. | Tu n'as encore besoin de rien. | 5 s in |
-| `narr.c0.taste` | It is good. | C'est bon. | First mote. doc 07 |
-| `narr.c0.change` | Your body is not the same as before. | Ton corps n'est plus le même. | The larva changes shape |
-| `narr.c0.others` | You are not the only one drifting. | Tu n'es pas seule à dériver. | First touch of another larva |
-| `narr.c0.brown` | The water turns warm and brown. | L'eau devient tiède et brune. | Entering the haze |
-| `narr.c0.land` | Something solid, at last. You hold on. | Enfin quelque chose de solide. Tu t'accroches. | Landfall |
+| `narr.c0.start` | You have just hatched. The tide carries you. | Tu viens d'éclore. La marée te porte. | Start |
+| `narr.c0.yolk` | You do not need to eat yet. | Tu n'as pas encore besoin de manger. | 5 s in |
+| `narr.c0.taste` | It is good. | C'est bon. | First mote |
+| `narr.c0.change` | Your body has changed shape. | Ton corps a changé de forme. | The larva changes shape |
+| `narr.c0.others` | Others are drifting with you. | D'autres dérivent avec toi. | First touch of another larva |
+| `narr.c0.brown` | The water turns brown. The coast is near. | L'eau devient brune. La côte est proche. | Entering the haze |
+| `narr.c0.land` | You reach the roots, and hold on. | Tu atteins les racines et tu t'accroches. | Landfall |
 
 ### Chapter 1. Mangrove
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c1.arrive` | Mud under your legs. You can walk. | De la vase sous tes pattes. Tu peux marcher. | Start |
-| `narr.c1.full` | Enough. Your body is quiet. | Assez. Ton corps est tranquille. | `s1.fill` done |
-| `narr.c1.senseHint` | The water carries more than you can see. | L'eau porte plus que ce que tu vois. | 5 s after `s1.fill`, with the Sense prompt |
-| `narr.c1.sensed` | Now you taste where things are. | Maintenant tu goûtes où sont les choses. | `s1.sense` done |
-| `narr.c1.plop` | Only something falling. Your body did not wait to know. | Juste quelque chose qui tombe. Ton corps n'a pas attendu de savoir. | After the first seed pod startle |
-| `narr.c1.cover` | Under here, the water is still. | Là-dessous, l'eau est calme. | First time hidden |
-| `narr.c1.birdGone` | The shadow is gone. Your legs loosen. | L'ombre est partie. Tes pattes se relâchent. | `s1.bird` done. doc 07 |
-| `narr.c1.wary` | It is gone. You keep close to the roots anyway. | Elle est partie. Tu restes quand même près des racines. | 8 s into the first wary time |
-| `narr.c1.meet` | Another one, like you. | Une autre, comme toi. | First shrimp within 4 BL. doc 07 |
+| `narr.c1.arrive` | You have grown. You can walk on the mud now. | Tu as grandi. Tu peux marcher sur la vase, maintenant. | Start |
+| `narr.c1.full` | You are not hungry any more. | Tu n'as plus faim. | `s1.fill` done |
+| `narr.c1.senseHint` | You can smell food, and others, in the water. | Dans l'eau, tu peux sentir la nourriture et les autres. | 5 s after `s1.fill`, with the Sense prompt |
+| `narr.c1.sensed` | Each trail leads to something you smell. | Chaque trace mène à quelque chose que tu sens. | 1 s into holding Sense, a trail on the screen |
+| `narr.c1.plop` | It was only something falling. | Quelque chose est tombé dans l'eau, c'est tout. | After the first seed pod startle |
+| `narr.c1.bird` | A shadow is hunting you. Hide, quickly. | Une ombre te chasse. Cache-toi vite. | A bird is near, the first time, and she is not hidden. A warning |
+| `narr.c1.cover` | You are hidden here. | Ici, tu es cachée. | First time hidden |
+| `narr.c1.birdGone` | The shadow is gone. You can move again. | L'ombre est partie. Tu peux repartir. | `s1.bird` done |
+| `narr.c1.wary` | The danger is gone, but you are still afraid. | Le danger est parti, mais tu as encore peur. | 8 s into the first wary time |
+| `narr.c1.meet` | Another one, like you. You can greet her. | Une autre, comme toi. Tu peux la saluer. | First shrimp within 4 BL, no hunter near |
 | `narr.c1.greet` | Her antennae touch yours. You know her now. | Ses antennes touchent les tiennes. Tu la connais, maintenant. | `s1.greet` done |
-| `narr.c1.nacre` | You will call her Nacre. | Tu l'appelleras Nacre. | Nacre reaches Familiar |
-| `narr.c1.tight` | Your shell has become too small. | Ta carapace est devenue trop petite. | Molt signal. doc 07 |
-| `narr.c1.notHere` | Not here. Somewhere covered. | Pas ici. Quelque part à l'abri. | 20 s into premolt, in the open. Each time, at most every 40 s |
-| `narr.c1.molt` | You slip out of yourself. | Tu te glisses hors de toi-même. | During the molt |
-| `narr.c1.soft` | Everything touches you. You are soft. | Tout te touche. Tu es toute molle. | Soft begins |
-| `narr.c1.hard` | You are firm again. And larger. | Tu es ferme à nouveau. Et plus grande. | Hardened |
-| `narr.c1.salt` | That way, the water tastes of salt. | Par là, l'eau a un goût de sel. | 10 s after hardened |
-| `narr.c1.closed` | Too open, out there. Not yet. | Trop ouvert, là-bas. Pas encore. | At the way out before the molt. Each time, at most every 40 s |
+| `narr.c1.nacre` | You have a friend. You call her Nacre. | Tu as une amie. Tu l'appelles Nacre. | Nacre reaches Familiar |
+| `narr.c1.tight` | Your shell is too small. Hide to change it. | Ta carapace est trop petite. Cache-toi pour en changer. | Molt signal |
+| `narr.c1.notHere` | You are in the open. Find cover to change your shell. | Tu es à découvert. Trouve un abri pour changer de carapace. | 20 s into premolt, in the open. Each time, at most every 40 s |
+| `narr.c1.molt` | You slide out of your old shell. | Tu sors de ton ancienne carapace. | During the molt |
+| `narr.c1.soft` | Your new shell is still soft. Stay hidden. | Ta nouvelle carapace est encore molle. Reste cachée. | Soft begins |
+| `narr.c1.hard` | Your shell is hard again. You have grown. | Ta carapace est dure de nouveau. Tu as grandi. | Hardened |
+| `narr.c1.salt` | Now you can leave. Follow the taste of salt. | Tu peux partir, maintenant. Suis le goût du sel. | 10 s after hardened, in the mangrove's story |
+| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt, and at the edges of the open sea, which nothing shows (T303). Each time, at most every 40 s |
 
 ### Chapter 2. Lagoon
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c2.arrive` | So much light. Nowhere to be unseen. | Tant de lumière. Nulle part où disparaître. | Start |
-| `narr.c2.sand` | The sand is soft enough to enter. | Le sable est assez meuble pour s'y glisser. | 8 s in, with the burrow prompt |
-| `narr.c2.burrowed` | Only your eyes are left outside. | Seuls tes yeux dépassent. | First time burrowed |
-| `narr.c2.dusk` | The light turns to gold. The others are rising. | La lumière devient dorée. Les autres sortent du sable. | First dusk |
-| `narr.c2.graze` | You eat side by side. No one hurries. | Vous mangez côte à côte. Personne ne se presse. | `s2.dusk` done |
+| `narr.c2.arrive` | It is very bright here. You are easy to see. | Il y a beaucoup de lumière ici. On te voit facilement. | Start |
+| `narr.c2.sand` | You can dig into the sand, and hide there. | Tu peux creuser dans le sable et t'y cacher. | 8 s in, with the burrow prompt |
+| `narr.c2.burrowed` | You are hidden. Only your eyes stick out. | Tu es cachée. Seuls tes yeux dépassent. | First time burrowed |
+| `narr.c2.dusk` | Night is coming. The others come out to eat. | La nuit vient. Les autres sortent pour manger. | First dusk |
+| `narr.c2.graze` | You eat with the others. | Tu manges avec les autres. | `s2.dusk` done |
 | `narr.c2.glow` | The water lights up where you move. | L'eau s'allume là où tu passes. | First glowing plankton |
-| `narr.c2.brise` | This one always goes first. Brise. | Celle-ci passe toujours devant. Brise. | Brise reaches Familiar |
-| `narr.c2.ecume` | A small one, already gone again. Écume. | Une petite, déjà repartie. Écume. | Écume reaches Familiar |
-| `narr.c2.turtle` | Something vast passes over. It wants nothing from you. | Quelque chose d'immense passe au-dessus. Il ne te veut rien. | The turtle's first shadow |
-| `narr.c2.door` | Two of them share one door. | Ils sont deux à partager une porte. | Finding the pistol shrimp and goby |
-| `narr.c2.call` | She comes when you call. | Elle vient quand tu l'appelles. | `s2.bond` done |
-| `narr.c2.alarm` | Nacre has stopped. Something is wrong. | Nacre s'est arrêtée. Quelque chose ne va pas. | Nacre's first early alarm. doc 07 |
-| `narr.c2.faces` | It turns to face you. | Il se tourne vers toi. | The fish's first pause |
-| `narr.c2.fishGone` | Gone. The sand settles. So do you. | Parti. Le sable retombe. Toi aussi. | `s2.fish` done |
-| `narr.c2.herMolt` | {name} is soft now. You stay close. | {name} est toute molle. Tu restes près d'elle. | A companion molts with the player within 3 BL |
-| `narr.c2.notAlone` | You are soft, and not alone. | Tu es molle, et pas seule. | The player's molt with a companion close |
-| `narr.c2.lean` | The water has begun to lean toward the sea. | L'eau commence à pencher vers le large. | 10 s after `s2.molt` |
+| `narr.c2.brise` | This one always goes first. You call her Brise. | Celle-ci passe toujours devant. Tu l'appelles Brise. | Brise reaches Familiar |
+| `narr.c2.ecume` | This small one never stays still. You call her Écume. | Cette petite ne tient pas en place. Tu l'appelles Écume. | Écume reaches Familiar |
+| `narr.c2.turtle` | Something very big passes above. It will not hurt you. | Quelque chose de très grand passe au-dessus. Il ne te fera rien. | The turtle's first shadow |
+| `narr.c2.door` | Two different animals live in this hole. | Deux animaux différents vivent dans ce trou. | Finding the pistol shrimp and goby |
+| `narr.c2.call` | You are friends. When you call, she comes. | Vous êtes amies. Quand tu l'appelles, elle vient. | `s2.bond` done |
+| `narr.c2.alarm` | Nacre has stopped. She has felt danger. | Nacre s'est arrêtée. Elle a senti un danger. | Nacre's first early alarm |
+| `narr.c2.faces` | The fish has seen you. Hide, or flip your tail. | Le poisson t'a vue. Cache-toi, ou donne un coup de queue. | The fish's first pause. A warning |
+| `narr.c2.fishGone` | The fish is gone. You can move again. | Le poisson est parti. Tu peux repartir. | `s2.fish` done |
+| `narr.c2.herMolt` | {name} has just changed her shell. Stay near her. | {name} vient de changer de carapace. Reste près d'elle. | A companion molts with the player within 3 BL |
+| `narr.c2.notAlone` | A friend stays near you while your shell is soft. | Une amie reste près de toi tant que ta carapace est molle. | The player's molt with a companion close |
+| `narr.c2.lean` | Now you can leave. The current leads to the sea. | Tu peux partir, maintenant. Le courant mène à la mer. | 10 s after `s2.molt` |
 
 ### Chapter 3. Channel
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c3.start` | The water wants to leave. So do you. | L'eau veut partir. Toi aussi. | Start. doc 07 |
-| `narr.c3.food` | Food comes to you on the current. | Le courant t'apporte à manger. | First seaweed |
-| `narr.c3.narrows` | The walls come close. The water runs. | Les parois se resserrent. L'eau file. | Entering the narrows |
-| `narr.c3.pool` | Here the water rests. So can you. | Ici l'eau se repose. Toi aussi. | `s3.tide` done |
-| `narr.c3.bar` | Moonlight on the sand. Beyond it, something wide. | La lune sur le sable. Au-delà, quelque chose de vaste. | Reaching the bar |
+| `narr.c3.start` | The tide is going out. It carries you to the sea. | La marée descend. Elle te porte vers la mer. | Start |
+| `narr.c3.food` | Seaweed drifts past. You can eat it. | Des algues passent dans le courant. Tu peux en manger. | First seaweed |
+| `narr.c3.narrows` | The channel gets narrow. The water goes faster. | Le chenal se resserre. L'eau va plus vite. | Entering the narrows |
+| `narr.c3.pool` | The water is calm here. You can rest. | L'eau est calme ici. Tu peux te reposer. | `s3.tide` done |
+| `narr.c3.bar` | The channel ends here. Beyond it is the sea. | Le chenal finit ici. Après, c'est la mer. | Reaching the bar |
 | `narr.c3.taste` | The water tastes wrong here. | L'eau a mauvais goût ici. | In the pond's water. doc 18, "Level 3" |
-| `narr.c3.many` | Others, like you. So many. | D'autres, comme toi. Tant d'autres. | At the pond's mesh, one of them there |
-| `narr.c3.stay` | They do not follow. | Elles ne suivent pas. | Leaving the mesh once the tide pulls |
+| `narr.c3.many` | Behind this mesh, there are many others like you. | Derrière ce grillage, il y en a beaucoup d'autres, comme toi. | At the pond's mesh, one of them there |
+| `narr.c3.stay` | They cannot get out. | Elles ne peuvent pas sortir. | Leaving the mesh once the tide pulls |
 
-The pond's three lines come from doc 18, "Level 3". The author was asked about them and their French, and they stand as proposed (T124).
+The pond's three lines come from doc 18, "Level 3" (T124), in plainer words since D59.
 
 ### Chapter 4. The shadow
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c4.sound` | A sound with no shape. | Un bruit sans forme. | Cue. doc 07 |
-| `narr.c4.hull` | The light goes out from above. | La lumière s'éteint par le haut. | The hull shadow covers the player |
-| `narr.c4.after` | It has passed. The water is full of dust. | C'est passé. L'eau est pleine de poussière. | `s4.net` done |
-| `narr.c4.alone` | You cannot taste the others. | Tu ne sens plus les autres. | 6 s later |
-| `narr.c4.all` | They are here. Every one. | Elles sont là. Toutes. | `s4.shoal` done |
+| `narr.c4.sound` | You hear a noise. It is coming closer. | Tu entends un bruit. Il se rapproche. | Cue |
+| `narr.c4.hull` | A boat pulls a net. Swim aside, or hide in the rock. | Un bateau tire un filet. Écarte-toi, ou cache-toi dans la roche. | The hull's shadow comes in, after the cue. A warning |
+| `narr.c4.after` | The net has passed. The water is full of dust. | Le filet est passé. L'eau est pleine de poussière. | `s4.net` done |
+| `narr.c4.alone` | You cannot see the others any more. Find them. | Tu ne vois plus les autres. Retrouve-les. | 6 s later |
+| `narr.c4.all` | You have found the others. They are all here. | Tu as retrouvé les autres. Elles sont toutes là. | `s4.shoal` done, nobody missing |
+| `narr.c4.some` | You have found the others. Some are missing. | Tu as retrouvé les autres. Il en manque. | `s4.shoal` done, with someone missing |
 
 ### Chapter 5. Open sea
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c5.edge` | There is no edge here. | Ici, il n'y a plus de bord. | Entering the blue. doc 07 |
-| `narr.c5.last` | One last shell to leave. | Une dernière carapace à quitter. | Molt signal |
-| `narr.c5.grown` | You are as large as you will ever be. | Tu es aussi grande que tu le seras jamais. | Hardened |
-| `narr.c5.deep` | Down here the water is heavy and still. | Ici, l'eau est lourde et calme. | The deepest point |
-| `narr.c5.others` | Others have come. You know why without knowing. | D'autres sont venues. Tu sais pourquoi sans le savoir. | Entering the gathering |
+| `narr.c5.edge` | The current carries you out to sea. The others are ahead. | Le courant te porte au large. Les autres sont devant toi. | Entering the blue, where the current takes hold |
+| `narr.c5.fish` | A fish is after you. Swim to the others. | Un poisson te poursuit. Nage vers les autres. | The hunting fish begins to chase her in the open sea. A warning |
+| `narr.c5.carried` | You got away. The current has carried you on. | Tu t'es échappée. Le courant t'a portée plus loin. | She wakes further along the current, caught in the blue. Each time |
+| `narr.c5.last` | One last time, hide to change your shell. | Une dernière fois, cache-toi pour changer de carapace. | Molt signal |
+| `narr.c5.grown` | You are an adult now. | Tu es adulte, maintenant. | Hardened |
+| `narr.c5.deep` | It is dark and quiet down here. | Tout en bas, il fait sombre et calme. | The deepest point |
+| `narr.c5.others` | The others are here to lay their eggs. Stay still with them. | Les autres viennent pondre ici. Reste immobile avec elles. | Entering the gathering |
 | `narr.c5.notYet` | Not yet. You are still growing. | Pas encore. Tu grandis encore. | The free life only: keeping still in the gathering before she is full grown. Each time, at most every 40 s (T167) |
-| `narr.c5.spawn` | They rise from you like dust in light. | Ils montent de toi comme une poussière dans la lumière. | Spawning. doc 07 |
-| `narr.c5.one` | One of them opens. | L'un d'eux s'ouvre. | The egg hatches |
+| `narr.c5.spawn` | You lay your eggs. They spread in the water. | Tu ponds tes œufs. Ils se répandent dans l'eau. | Spawning |
+| `narr.c5.one` | One of the eggs hatches. | L'un des œufs éclôt. | The egg hatches |
 
-The next generation begins with `narr.c0.start` again, and lands with `narr.c0.land`. In its free life `narr.c1.tight` is said at each molt and `narr.c5.grown` at the third. The other lines are said only if no life before has heard them (T163).
+The next generation begins with `narr.c0.start` again, and lands with `narr.c0.land`. In its free life `narr.c1.tight` is said at each molt and `narr.c5.grown` at the third. The other lines are said only if no life before has heard them (T163). `narr.c1.salt` is not said there, as no way is closed.
 
 ### The farm
 
-The other life has a voice since D50. Every line here is a must line. An aim is said and stays small on the screen until it is done, then comes its fact. `narr.c0.taste` is said again at the first mote and `narr.c1.tight` when the shell is too small, both as must lines here (T190).
+The other life has a voice since D50. Every line here is a must line. An aim is said and stays small on the screen until it is done, then comes its fact. `narr.c0.taste` is said again at the first mote, as a must line here (T190).
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
@@ -138,18 +146,19 @@ The other life has a voice since D50. Every line here is a must line. An aim is 
 | `narr.f.eat` | You are hungry. Something good drifts in the water. | Tu as faim. Quelque chose de bon flotte dans l'eau. | The aim to eat |
 | `narr.f.edge` | How far does this water go? | Jusqu'où va cette eau ? | The aim to find the edge |
 | `narr.f.wall` | Hard and smooth. It goes all the way round. | Dur et lisse. Ça fait tout le tour. | The wall is touched |
-| `narr.f.drain` | The water is leaving, and you with it. | L'eau s'en va, et toi avec. | The drain opens |
-| `narr.f.cold` | Cold. Your legs hardly answer. | Du froid. Tes pattes répondent à peine. | The bag |
+| `narr.f.drain` | The tank is emptying. The water takes you with it. | La cuve se vide. L'eau t'emporte. | The drain opens |
+| `narr.f.cold` | The water is cold. You can hardly move. | L'eau est froide. Tu peux à peine bouger. | The bag |
 | `narr.f.warm` | The water warms. You can move again. | L'eau se réchauffe. Tu peux bouger à nouveau. | The bag floats on the pond |
-| `narr.f.pond` | So much water. Is there somewhere to hide? | Toute cette eau. Y a-t-il où se cacher ? | The pond, day 1 |
-| `narr.f.liner` | It does not open. It is not sand. | Ça ne s'ouvre pas. Ce n'est pas du sable. | The legs have scraped the plastic |
+| `narr.f.pond` | So much water. Is there somewhere to hide? | Toute cette eau. Y a-t-il un endroit où se cacher ? | The pond, day 1 |
+| `narr.f.liner` | You cannot dig here. This is not sand. | Tu ne peux pas creuser ici. Ce n'est pas du sable. | The legs have scraped the plastic |
 | `narr.f.others` | Others, very close. One is right beside you. | D'autres, tout près. L'une est juste à côté de toi. | Night 1 |
 | `narr.f.short` | Their antennae are short. Some are broken. | Leurs antennes sont courtes. Certaines sont cassées. | Another has been greeted |
 | `narr.f.dark` | You were pale. Here, you have turned dark. | Tu étais pâle. Ici, tu es devenue foncée. | Dawn of day 2 |
 | `narr.f.rest` | You want to rest. Is there room? | Tu voudrais te reposer. Y a-t-il de la place ? | Day 2 |
 | `narr.f.noRoom` | Another one, and another. You cannot lie still. | Une autre, puis une autre. Tu ne peux pas rester immobile. | Bumped three times while lying still |
-| `narr.f.thin` | The water is thin. Somewhere, it is moving. | L'eau est pauvre. Quelque part, elle bouge. | Night 2, as the water thins |
+| `narr.f.thin` | It is hard to breathe. Find where the water moves. | Tu respires mal. Cherche où l'eau bouge. | Night 2, as the water thins |
 | `narr.f.breathe` | Here, you can breathe. | Ici, tu respires. | Beside a paddle wheel |
+| `narr.f.tight` | Your shell has become too small. | Ta carapace est devenue trop petite. | The shell is too small |
 | `narr.f.soft` | You are soft. They keep bumping into you. | Tu es molle. Elles te heurtent sans arrêt. | The old shell is off |
 | `narr.f.gate` | That way, the water tastes of the sea. | Par là, l'eau a le goût de la mer. | The last night |
 | `narr.f.wild` | Another, like you. She is outside. | Une autre, comme toi. Elle est dehors. | The wild shoal at the screen |
@@ -165,7 +174,7 @@ The farm's pond lived again, one thing changed after each night (D51). Lines com
 | `narr.p.fewer` | So much room. The others are far off. | Toute cette place. Les autres sont loin. | Fewer shrimp. Says the aim |
 | `narr.p.still` | You lie still. Nobody bumps into you. | Tu ne bouges plus. Personne ne te heurte. | Six seconds lying still |
 | `narr.p.sand` | Something soft, under your legs. | Quelque chose de doux, sous tes pattes. | A floor of sand. Says the aim |
-| `narr.p.dug` | It opens. This is sand. | Ça s'ouvre. C'est du sable. | Dug in |
+| `narr.p.dug` | Here, you can dig. This is sand. | Ici, tu peux creuser. C'est du sable. | Dug in |
 | `narr.p.sheets` | Something hangs in the water. There is shade beneath. | Quelque chose pend dans l'eau. Dessous, il y a de l'ombre. | Sheets to hide under. Says the aim |
 | `narr.p.under` | Here, nobody sees you. | Ici, personne ne te voit. | Tucked in under a sheet |
 | `narr.p.air` | The water moves, everywhere. | L'eau bouge, partout. | More air, at dusk |
@@ -180,64 +189,113 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 | Key | English | Français | When |
 |-----|---------|----------|------|
 | `narr.coast.door` | Past these roots, there is another coast. | Derrière ces racines, il y a une autre côte. | In the free life, near the creek at the bottom of the mangrove |
-| `narr.coast.pools` | Rock. The sea covers it, and leaves it. | De la roche. La mer la couvre, et la laisse. | Arriving in the tide pools |
+| `narr.coast.pools` | This is rock. The sea covers it, then leaves it dry. | De la roche. La mer la couvre, puis la laisse à sec. | Arriving in the tide pools |
 | `narr.coast.ebb` | The water is leaving. Go down with it. | L'eau s'en va. Descends avec elle. | The first time the tide goes out |
-| `narr.coast.alone` | This pool is alone now. The sea will be back. | Ce bassin est seul à présent. La mer reviendra. | Low tide, in a pool joined to nothing |
+| `narr.coast.alone` | This pool is cut off. Wait for the sea to come back. | Ce bassin est coupé de la mer. Attends qu'elle revienne. | Low tide, in a pool joined to nothing |
 | `narr.coast.passing` | Your kind lives over mud. Here, you are passing through. | Les tiennes vivent sur la vase. Ici, tu es de passage. | 75 s in the tide pools. SEALIFEBASE |
 | `narr.coast.cove` | Sand again. The waves pull at it. | Du sable, de nouveau. Les vagues le tirent. | Arriving in the cove |
-| `narr.coast.reef` | Every hole is someone's. | Chaque trou est à quelqu'un. | Arriving on the reef |
-| `narr.coast.arm` | It feels its way in. Hiding does not help here. | Il entre à tâtons. Se cacher ne sert à rien ici. | The first time an octopus's arm comes into her shelter |
-| `narr.coast.boulders` | Under the rocks, it is night all day. | Sous les rochers, il fait nuit tout le jour. | Arriving among the boulders |
+| `narr.coast.reef` | There is an animal in every hole here. | Ici, il y a un animal dans chaque trou. | Arriving on the reef |
+| `narr.coast.arm` | An arm is reaching in to find you. Leave this hole. | Un bras entre pour te trouver. Quitte ce trou. | The first time an octopus's arm comes into her shelter |
+| `narr.coast.boulders` | Under these rocks, it is dark even by day. | Sous ces rochers, il fait sombre même le jour. | Arriving among the boulders |
 | `narr.coast.edge` | Cold water, coming up from far below. | De l'eau froide, montée de très bas. | Arriving at the blue edge |
 
 ### Any chapter
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.mood.calm` | Nothing asks anything of you. You are calm. | Rien ne te demande rien. Tu es calme. | First calm that lasts 10 s |
-| `narr.mood.hungry` | Something in you pulls toward the green. You are hungry. | Quelque chose en toi tire vers le vert. Tu as faim. | First hungry. doc 07 |
-| `narr.mood.content` | Your whole body settles. You are content. | Tout ton corps s'apaise. Tu es bien. | First content, after `narr.c0.taste` has shown |
-| `narr.mood.curious` | Something you do not know yet. You are curious. | Quelque chose que tu ne connais pas encore. Tu es curieuse. | First curious. Extends the doc 07 line |
-| `narr.mood.social` | You are not alone. It feels like warmth. | Tu n'es pas seule. C'est comme une chaleur. | First social |
-| `narr.mood.afraid` | Your body pulls tight. You are afraid. | Ton corps se serre. Tu as peur. | First afraid. doc 07 |
-| `narr.veryHungry` | Your body asks again. Follow the green. | Ton corps réclame. Suis le vert. | Hunger at 0.9. At most every 90 s |
-| `narr.tired` | Your tail has nothing left for now. | Ta queue n'a plus de force pour l'instant. | First time tired |
-| `narr.groom` | You draw an antenna through your legs. Clean. | Tu passes une antenne entre tes pattes. Propre. | First grooming |
-| `narr.frozen` | You do not move. Not one leg. | Tu ne bouges plus. Pas une patte. | First time frozen during a visit |
-| `narr.favourite` | This one. This is the one you like best. | Celle-ci. C'est celle que tu préfères. | First taste of the player's favourite food |
-| `narr.current` | The water pushes. You lean into it. | L'eau pousse. Tu t'appuies contre elle. | First current |
-| `narr.rain` | The roof of the water fills with small sounds. | Le plafond de l'eau s'emplit de petits bruits. | First rain |
+| `narr.mood.calm` | There is no danger. You are calm. | Il n'y a pas de danger. Tu es calme. | First calm that lasts 10 s |
+| `narr.mood.hungry` | You are hungry. Look for something to eat. | Tu as faim. Cherche quelque chose à manger. | First hungry, where something can be eaten |
+| `narr.mood.content` | Your body relaxes. You feel good. | Ton corps se détend. Tu te sens bien. | First content, after `narr.c0.taste` has shown |
+| `narr.mood.curious` | This is something new. You are curious. | Voilà quelque chose de nouveau. Tu es curieuse. | First curious |
+| `narr.mood.social` | You are not alone. It makes you feel good. | Tu n'es pas seule. Ça te fait du bien. | First social |
+| `narr.mood.afraid` | You are afraid. Your whole body is tense. | Tu as peur. Tout ton corps se crispe. | First afraid |
+| `narr.veryHungry` | You are very hungry. Find something to eat. | Tu as très faim. Trouve quelque chose à manger. | Hunger at 0.9, where something can be eaten and no hunter is near. At most every 90 s |
+| `narr.tired` | Your tail is tired. Wait a little. | Ta queue est fatiguée. Attends un peu. | First time tired |
+| `narr.groom` | You clean your antennae with your legs. | Tu nettoies tes antennes avec tes pattes. | First grooming |
+| `narr.frozen` | You stay still. You are harder to see. | Tu ne bouges plus. On te voit moins bien. | First time still and afraid while a hunter is near |
+| `narr.favourite` | This is your favourite food. | C'est ce que tu préfères manger. | First taste of the player's favourite food |
+| `narr.current` | The current pushes you. | Le courant te pousse. | First current |
+| `narr.rain` | It is raining on the water above you. | Il pleut sur l'eau, au-dessus de toi. | First rain |
 | `narr.tooFast` | You moved too fast. She is afraid of you. | Tu es allée trop vite. Elle a peur de toi. | First time the player startles a stranger |
-| `narr.sensedDanger` | You remember the danger, and the place. | Tu te souviens du danger, et de l'endroit. | First violet ribbon seen with Sense, once the danger has gone. A must line (T207) |
-| `narr.hermit` | It was there. Now there is only a shell. | Il était là. Il ne reste qu'une coquille. | First time a hermit crab pulls in. New |
-| `narr.fewer` | Fewer than before. | Moins nombreuses qu'avant. | The first time the regrouped shoal is smaller (D42, T56) |
-| `narr.cornered` | Dark. Still. You are all here. | Du noir. Du calme. Tu es entière. | Waking after being cornered. Each time |
+| `narr.sensedDanger` | The purple trail leads to a place where you were in danger. | La trace violette mène là où tu as été en danger. | First violet ribbon seen with Sense, once the danger has gone. A must line (T207) |
+| `narr.hermit` | It has gone inside its shell. | Il est rentré dans sa coquille. | First time a hermit crab pulls in. New |
+| `narr.fewer` | There are fewer of you than before. | Vous êtes moins nombreuses qu'avant. | The first time the regrouped shoal is smaller (D42, T56) |
+| `narr.cornered` | You got away. You are hidden, and not hurt. | Tu t'es échappée. Tu es cachée, et tu n'as rien. | Waking after being cornered. Each time |
+
+`narr.c1.plop`, `narr.current`, `narr.rain` and `narr.hermit` are not built: the game does not say them yet.
 
 `narr.cornered` is the one line that must always show. It tells the player that nothing was lost.
 
+## Labels on the picture
+
+Shown beside what they name while the narrator explains it (doc 12, "What shows over play"; T326). Not spoken.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `label.molt.old` | The old shell | L'ancienne carapace | The first molt, from `narr.c1.molt` until `fact.molt` is over |
+| `label.molt.new` | The new one, still soft | La nouvelle, encore molle | The first molt, from the second sentence of `fact.molt` |
+
 ## Prompts
 
-Shown the first three times an action is possible.
+Shown the first three times an action is possible, and each time while an aim asks for it (T301). `{how}` is `how.hold` or `how.press`, as the settings say for Hide and Sense (T307).
 
 | Key | English | Français |
 |-----|---------|----------|
 | `hint.sound` | For the sound, click once or press a key. | Pour le son, clique une fois ou appuie sur une touche. |
-| `play.hint.move` | {up} {left} {down} {right} to move | {up} {left} {down} {right} pour te déplacer |
-| `play.hint.dart` | {key} for a tail flip | {key} pour un coup de queue |
-| `play.hint.pause` | {key} for the menu | {key} pour le menu |
-| `prompt.steer` | {up} {down} to steer | {up} {down} pour te diriger |
-| `prompt.graze` | Hold {key} to graze | Maintiens {key} pour brouter |
+| `prompt.graze` | Hold {key} to eat | Maintiens {key} pour manger |
 | `prompt.taste` | {key} to taste | {key} pour goûter |
-| `prompt.sense` | Hold {key} to sense the water | Maintiens {key} pour sentir l'eau |
-| `prompt.hide` | Hold {key} to tuck in | Maintiens {key} pour te cacher |
-| `prompt.burrow` | Hold {key} to burrow | Maintiens {key} pour t'enfouir |
-| `prompt.greet` | {key} to greet | {key} pour saluer |
-| `prompt.call` | Hold {key} to call | Maintiens {key} pour appeler |
+| `prompt.sense` | {how} {key} to smell the water | {how} {key} pour sentir l'eau |
+| `prompt.hide` | {how} {key} to hide | {how} {key} pour te cacher |
+| `prompt.burrow` | {how} {key} to dig into the sand | {how} {key} pour t'enfouir dans le sable |
+| `prompt.greet` | {key} to greet this shrimp | {key} pour saluer cette crevette |
+| `prompt.call` | Hold {key} to call the shrimp you know | Maintiens {key} pour appeler celles que tu connais |
 | `prompt.examine` | {key} to feel it | {key} pour toucher |
 | `prompt.rest` | {key} to rest until dusk | {key} pour te reposer jusqu'au soir |
 | `prompt.journal` | {key} for the carnet | {key} pour le carnet |
 
-The first three exist already. Check the existing French against these before changing it.
+## Lessons
+
+One button at a time, the first time it is of use, with its key drawn beside the words (D58, T306; doc 03, "Lessons"). `lesson.or` stands between two keys that do the same.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `how.hold` | Hold | Maintiens |
+| `how.press` | Press | Appuie |
+| `lesson.or` | or | ou |
+| `lesson.steer` | Swim up and down | Nage vers le haut ou vers le bas |
+| `lesson.grains` | Touch the green grains to eat them | Touche les grains verts pour les manger |
+| `lesson.move` | Walk and swim | Marche et nage |
+| `lesson.eat` | {how} to eat | {how} pour manger |
+| `lesson.sense` | {how} to smell the water | {how} pour sentir l'eau |
+| `lesson.hide` | {how} to hide | {how} pour te cacher |
+| `lesson.burrow` | {how} to dig into the sand | {how} pour t'enfouir dans le sable |
+| `lesson.greet` | {how} to greet this shrimp | {how} pour saluer cette crevette |
+| `lesson.dart` | {how} to dart away from danger | {how} pour filer loin du danger |
+| `lesson.journal` | {how} to open your carnet: all you have found | {how} pour ouvrir ton carnet : tout ce que tu as trouvé |
+| `lesson.pause` | {how} for the menu and all the commands | {how} pour le menu et toutes les commandes |
+
+## The commands, in the pause menu
+
+Each with its keys, or its buttons, drawn beside it (T308). The heading is `pause.controls`.
+
+| Key | English | Français |
+|-----|---------|----------|
+| `command.move` | Move | Te déplacer |
+| `command.move.note` | Walk on the bottom. Keep going to swim. | Marche sur le fond. Continue pour nager. |
+| `command.eat` | Eat | Manger |
+| `command.eat.note` | {how}, with food in front of you. | {how}, devant de la nourriture. |
+| `command.sense` | Smell the water | Sentir l'eau |
+| `command.sense.note` | {how}. Trails lead to food, other shrimp, danger, and the way to go. | {how}. Des traînées mènent à la nourriture, aux autres crevettes, au danger, et là où aller. |
+| `command.hide` | Hide | Te cacher |
+| `command.hide.note` | {how}, beside roots, plants or rocks, or on sand. Also to change your shell. | {how}, près de racines, de plantes ou de rochers, ou sur le sable. Aussi pour changer de carapace. |
+| `command.dart` | Dart away | Filer |
+| `command.dart.note` | {how}. A flick of the tail throws you backward. | {how}. Un coup de queue te projette en arrière. |
+| `command.greet` | Greet | Saluer |
+| `command.greet.note` | {how}, close to another shrimp. Hold to call the ones you know. | {how}, tout près d'une autre crevette. Maintiens pour appeler celles que tu connais. |
+| `command.journal` | Carnet | Carnet |
+| `command.journal.note` | {how}. All you have found and learned. | {how}. Tout ce que tu as trouvé et appris. |
+| `command.pause` | Menu | Menu |
+| `command.pause.note` | {how}. This page. | {how}. Cette page. |
 
 ## Small lines
 
@@ -245,8 +303,7 @@ The first three exist already. Check the existing French against these before ch
 |-----|---------|----------|------|
 | `line.discovery` | New in the carnet: {name} | Nouveau dans le carnet : {name} | A discovery |
 | `line.card` | A new page: {name} | Une nouvelle page : {name} | A fact card unlocks |
-| `line.firstCard` | A new page in the carnet: {name}. {key} to open. | Une nouvelle page dans le carnet : {name}. {key} pour l'ouvrir. | The first card ever found (T167) |
-| `line.firstCard.touch` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The same, played with fingers: the button is on the screen |
+| `line.firstCard` | A new page in the carnet: {name}. | Une nouvelle page dans le carnet : {name}. | The first card ever found (T167) |
 | `line.progress` | {name} {value}/{target} | {name} {value}/{target} | A challenge moves |
 | `line.done` | Done: {name} | Fait : {name} | A challenge is completed |
 | `line.achievement` | {name} | {name} | An achievement, with its stamp |
@@ -254,7 +311,7 @@ The first three exist already. Check the existing French against these before ch
 
 ## The aims of the farm
 
-Shown small at the top left while an aim holds, on the farm only, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
+Shown small at the top left while an aim holds, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
 
 | Key | English | Français |
 |-----|---------|----------|
@@ -269,6 +326,35 @@ Shown small at the top left while an aim holds, on the farm only, and never spok
 | `line.aim.molt` | Find room to change shell | Trouver la place de muer |
 | `line.aim.gate` | Go to the gate | Aller à la vanne |
 | `line.aim.hold` | Hold against the water | Résister au courant |
+
+## The aims of the wild life
+
+Shown small at the top left during the story, one at a time, and never spoken (D57, T300). None in the free life. Doc 12, "The aim", says when each comes. `line.aim.greet`, above, is used here too.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `line.aim.brown` | Follow the tide to the brown water | Suivre la marée jusqu'à l'eau brune | Drift: from the start |
+| `line.aim.roots` | Reach the roots | Atteindre les racines | Drift: in the brown water, until landfall |
+| `line.aim.fill` | Eat your fill | Manger à sa faim | Mangrove: arriving |
+| `line.aim.sense` | Sense the water | Sentir l'eau | Mangrove: full |
+| `line.aim.deeper` | Go further in, to the clearing | S'avancer jusqu'à la clairière | Mangrove: Sense used, until the bird comes |
+| `line.aim.shadow` | Hide from the shadow | Se cacher de l'ombre | While the bird is there |
+| `line.aim.look` | Look around while you grow | Explorer le temps de grandir | While there is only to wait, before a molt |
+| `line.aim.shell` | Hide under cover to change shell | Se cacher sous un abri pour muer | From the molt's signal |
+| `line.aim.soft` | Stay hidden until you are firm | Rester à l'abri le temps de durcir | Soft after the molt |
+| `line.aim.salt` | Follow the taste of salt | Suivre le goût du sel | Mangrove: after the molt |
+| `line.aim.sand` | Dig into the sand until dusk | S'enfouir dans le sable jusqu'au soir | Lagoon: by day |
+| `line.aim.dusk` | Eat with the others | Manger avec les autres | Lagoon: at dusk |
+| `line.aim.bond` | Spend time with another shrimp | Passer du temps avec une autre crevette | Lagoon: at night, until one is a companion |
+| `line.aim.dawn` | Look around until dawn | Explorer jusqu'à l'aube | Lagoon: at night, once one is |
+| `line.aim.fish` | Hide from the fish | Se cacher du poisson | While the hunting fish is there |
+| `line.aim.sea` | Go toward the sea | Aller vers le large | When the way on is all that is left |
+| `line.aim.tide` | Follow the tide with the others | Suivre la marée avec les autres | Channel: arriving, until the fish has gone twice |
+| `line.aim.net` | Swim aside, or hide in the rock | S'écarter, ou se cacher dans la roche | The shadow: from the hull until the net has passed |
+| `line.aim.others` | Find the others again | Retrouver les autres | The shadow: after the net |
+| `line.aim.blue` | Swim down into the blue | Descendre dans le bleu | Open sea: full grown |
+| `line.aim.join` | Join the others | Rejoindre les autres | Open sea: in the blue |
+| `line.aim.still` | Stay still among them | Rester immobile parmi elles | Open sea: among them, until the spawning |
 
 ## Captions
 

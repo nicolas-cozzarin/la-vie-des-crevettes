@@ -53,7 +53,35 @@ Sense and Hide are held by default. Each can be switched to toggle (press once t
 
 Prompts in the game always show the player's current binding. They never hard-code a key. Example: "Hold [E] to graze", where E is replaced by whatever is bound.
 
-A prompt for an action appears the first three times the action is possible, then stops.
+A prompt for an action appears the first three times the action is possible, then stops. While an aim of the story asks for the action, its prompt comes each time (doc 12, "The aim"; T301).
+
+## Lessons
+
+The buttons are taught one at a time, each the first time it is of use (D58, T306). A lesson is a small card at the foot of the picture: the keys, drawn as keys, and a few words. The keys go down as the player presses them. Once it has been done the card turns green with a tick, and goes.
+
+| Lesson | Comes when | Is learned by |
+|--------|------------|---------------|
+| `steer` | The Drift begins. The player's own larva is lit more brightly meanwhile | Steering for 1 s |
+| `grains` | The larva can eat, and green grains are near | Eating three |
+| `move` | The mangrove begins | Moving for 1.5 s |
+| `eat` | Food is in reach | Eating for 0.8 s |
+| `sense` | The story asks for it | Sensing for 0.8 s |
+| `hide` | Beside cover, once she has eaten. At once when a hunter is there | Tucking in |
+| `burrow` | The story asks for it, on sand | Digging in |
+| `greet` | Another shrimp is close enough | Greeting one |
+| `dart` | A quiet moment. At once when a hunter chases her in the open | One tail flip |
+| `journal`, `pause` | A quiet moment. `pause` first in the light of the Drift | Opening it |
+
+- Doing it unasked counts, so nobody is taught what they already do.
+- A lesson stays until it is learned, or until it cannot be done here any more. Those that nothing in the story needs (`steer`, `grains`, `dart`, `journal`, `pause`) go by themselves after 8 to 16 s, and come once more at most, in another place.
+- One at a time, with 1.5 s between two. A hunter's lesson takes the place of any other. While a prompt asks for another button, no lesson covers it. While a lesson shows, the prompt waits.
+- They come in the free life and in explore mode too, and not on the farm, where each aim brings its own key.
+- What has been learned is kept with the life, and the next generation keeps it. "New life" teaches again: it may be someone else's turn.
+- For a finger the card shows the picture on the button, and the button lights up. For a gamepad it shows its button.
+
+**All the commands.** The pause menu lists every command beside its lines: its keys, its name and what it is for (T308). It follows the player's own keys, the device in hand, and Hold or Toggle.
+
+A key held to eat goes on to the next patch in reach when one is eaten bare (T309).
 
 ## Keyboard behaviour in the page
 
@@ -75,7 +103,7 @@ The whole game can be played with fingers (D49, T162). The controls come over th
 
 - The buttons carry the painted figures of "What shrimp do", and no words. A prompt shows the button's picture where it would name a key, and the button lights up.
 - They are measured in CSS pixels, not in the picture's own, so that they are as wide as a thumb on every screen. They may stand on the dark bands beside the picture.
-- On a screen shaped like the picture there is no band, and the corner buttons reach into it. The small line at the top right, and the mood's name and the farm's aim at the top left, then move in beside them (T168, T190).
+- On a screen shaped like the picture there is no band, and the corner buttons reach into it. The small line at the top right, and the mood's name and the aim at the top left, then move in beside them (T168, T190).
 - The Drift, the tank and the bag have only the stick, pause and the carnet: nothing else is asked for there.
 - Menus: a tap on a line chooses it. In the settings, the left arrow of a value lowers it. In the carnet, a slide up or down goes through the entries and a slide sideways turns the page.
 - On a device with nothing but its screen, Hide starts as a toggle, since both thumbs are busy, and pushing the stick comes out of it. The list of keys is not offered.
@@ -126,7 +154,7 @@ The whole game can be played with a gamepad, menus and carnet included (D55, T27
 
 Notes:
 - **Captions for sounds** show a short line for sounds that carry meaning: "[a shadow passes]", "[an engine, far off]".
-- **Reduced motion** removes camera sway, the narrowing view when afraid and the blur when cornered. Darkened edges stay.
+- **Reduced motion** removes camera sway, the shaking and the tumbling as the net passes, the narrowing view when afraid and the blur when cornered. Darkened edges stay.
 - **Name feelings on screen** shows the mood as one word in a corner whenever it changes. For players who want the feelings spelled out.
 
 ## Input code contract

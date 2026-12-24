@@ -166,7 +166,7 @@ test.describe('with a finger', () => {
     await tap(page, await middle(page, 'pause'));
     await waitForScene(page, 'Pause');
     // The third entry: the settings.
-    await tap(page, await place(page, 960, 625));
+    await tap(page, await place(page, 330, 625));
     await waitForScene(page, 'Settings');
     // The general volume, down by one on its left arrow and up again on its right.
     const volume = () => page.evaluate(() => window.__lvdc?.settings()?.volume.master);

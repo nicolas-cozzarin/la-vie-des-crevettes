@@ -129,7 +129,10 @@ export class Activity<T extends CoverSpot = CoverSpot, F extends FoodSpot = Food
   private grazeTime = 0;
   /** This graze is a full shrimp's taste, which ends after `taste` seconds. */
   private tasting = false;
-  /** A graze ended with Interact still held: another starts only after a new press. */
+  /**
+   * A graze ended with Interact still held: another starts only after a new
+   * press. Not when the patch was eaten bare: a held key goes on to the next.
+   */
   private interactSpent = false;
   /** The shrimp being greeted, and for how long. */
   with: string | null = null;
@@ -296,8 +299,9 @@ export class Activity<T extends CoverSpot = CoverSpot, F extends FoodSpot = Food
         (full && !this.tasting) ||
         tasteOver
       ) {
+        const bare = this.food.amount <= 0;
         this.stop();
-        this.interactSpent = input.interact === true;
+        this.interactSpent = input.interact === true && !bare;
       }
     }
     if (this.name === 'sensing' && (input.tailFlip || !input.sense || scared)) this.stop();

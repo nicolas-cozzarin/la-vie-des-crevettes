@@ -119,7 +119,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c4.alone': { must: true },
   'narr.c4.all': { must: true, now: true },
   'narr.c4.some': { must: true, now: true },
-  'narr.c5.edge': { must: true },
+  // The way across is short: this tells which way to go before the fish comes (T321).
+  'narr.c5.edge': { must: true, now: true },
   'narr.c5.last': { must: true },
   'narr.c5.fish': { must: true, now: true },
   'narr.c5.carried': { must: true, each: true },

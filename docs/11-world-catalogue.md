@@ -389,7 +389,7 @@ Nothing here has a journal text. The place has an entry with a drawing and a nam
 
 ## Chapter 5. Open sea
 
-**Mood:** deep, quiet, then a fright, then quiet again. **Size:** 14000 by 6000. **Threats:** the hunting fish, once, on the way across (D61). About two minutes from arriving to the eggs.
+**Mood:** deep, quiet, then a fright, then quiet again. **Size:** 14000 by 6000. **Threats:** the hunting fish, once, on the way across (D61). From arriving to the next life, 1 min 20 s for whoever goes straight there, and about two minutes for whoever looks around.
 
 The bed is visible only along the right edge and fades into blue. Beyond it the shrimp swims in open water: it does not walk, and its shadow fades out.
 

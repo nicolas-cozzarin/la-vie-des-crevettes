@@ -102,17 +102,32 @@ describe('the threat director', () => {
     }
   });
 
-  it('starts no threat within 60 s of the last release, even a scripted one', () => {
+  it('a threat the story calls waits 18 s after the last release, and no longer (T319)', () => {
     const threat = director(2);
     threat.request('bird', false, null, true);
     threat.step(DT, still());
     until(threat, 'idle', () => still());
     threat.request('bird');
-    for (let time = 0; time < 59; time += 0.5) {
+    for (let time = 0; time < THREAT.calledGap - 1; time += 0.5) {
       threat.step(0.5, still());
       expect(threat.stage).toBe('idle');
     }
     until(threat, 'cue', () => still(), 2);
+  });
+
+  it('starts no ambient threat within 60 s of the last release', () => {
+    const always = new ThreatDirector(THREAT, BIRD, WORLD, () => 0, {
+      gentle: false,
+      kinds: ['bird'],
+    });
+    always.request('bird', false, null, true);
+    always.step(DT, still());
+    until(always, 'idle', () => still());
+    for (let time = 0; time < 59; time += 0.5) {
+      always.step(0.5, still());
+      expect(always.stage).toBe('idle');
+    }
+    until(always, 'cue', () => still(), 12);
   });
 
   it('starts no ambient threat in the first 60 s, nor while the shrimp is soft', () => {

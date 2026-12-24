@@ -389,7 +389,7 @@ test.describe('the hunting fish', () => {
     expect(errors).toEqual([]);
   });
 
-  test('swimming near it brings the chase: it faces, holds still, and charges', async ({
+  test('swimming near it brings the chase: it follows, holds still, and charges', async ({
     page,
   }) => {
     test.setTimeout(150_000);
@@ -439,6 +439,45 @@ test.describe('the hunting fish', () => {
       );
     }
     expect(await stages()).toContain('chase');
+    expect(errors).toEqual([]);
+  });
+
+  test('it follows a shrimp that swims, loses one that digs in, looks about, and leaves', async ({
+    page,
+  }) => {
+    test.setTimeout(150_000);
+    const errors = watchErrors(page);
+    await openLagoon(page, '&at=5200,2600&debug');
+    await page.keyboard.down('KeyA');
+    // A fish that leaves unnoticed is called again.
+    await expect
+      .poll(
+        async () => {
+          const now = await threat(page);
+          if (now?.stage === 'idle') await page.keyboard.press('F10');
+          return now?.stage;
+        },
+        { timeout: 60_000, intervals: [200] },
+      )
+      .toBe('chase');
+    const from = (await threat(page))?.fish;
+    // It comes after her, a good way from where it saw her first.
+    await page.waitForFunction(
+      (start) => {
+        const fish = window.__lvdc?.threat()?.fish;
+        return fish && start && Math.hypot(fish.x - start.x, fish.y - start.y) > 120;
+      },
+      from,
+      { timeout: 20_000 },
+    );
+    await page.keyboard.up('KeyA');
+    await page.keyboard.down('ShiftLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
+    await page.waitForFunction(() => window.__lvdc?.threat()?.stage === 'release', null, {
+      timeout: 40_000,
+    });
+    await page.keyboard.up('ShiftLeft');
+    expect((await threat(page))?.cornered).toBe(false);
     expect(errors).toEqual([]);
   });
 });

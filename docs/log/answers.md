@@ -23,3 +23,5 @@ A log, to search and not to read through: the questions once open in [09-decisio
 2026-12-22, sound: a generated voice for the narrator, deep, calm and a woman's, with a free tool (D47); music only by human composers under free licences (D26); recordings in the public domain wherever there are good ones; the voice on from the start, with the text always shown.
 
 2026-12-22: the review's ten choices. Yes to the fixes (T160), shorter documents, sound made by code, the title's shrimp and link picture, touch controls, the free life and the pieces dropped from the plan (doc 08, "Next").
+
+2026-12-23, after playing: yes to a fish that follows for as long as it sees the shrimp, and to waking in a shelter when it catches her (D60).

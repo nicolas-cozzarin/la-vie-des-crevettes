@@ -430,7 +430,9 @@ export class StoryTeller {
       }
     }
     if (this.sinceGreet !== null && this.story.has('s1.bird')) this.sinceGreet += dt;
-    if (this.softDue && !this.narrator.tellsFacts) {
+    // The fact's silence after its voice is given to the line that waits for it (T186).
+    if (this.softDue && this.narrator.tellsFacts) this.narrator.hurry(true);
+    else if (this.softDue) {
       this.softDue = false;
       this.narrator.say('narr.c1.soft');
     }

@@ -55,7 +55,7 @@ One bed per area, looping, always on under the music.
 | Mangrove | Close water, muffled birds and insects from above the surface, drips |
 | Lagoon | Light surf far off, and the crackle of snapping shrimp, which is the real sound of warm shallow seas |
 | Channel | Moving water, a low rush |
-| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it. As the net passes, its weight dragged along the bed (`amb.netDrag`, T331; its file still to come) |
+| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it. As the net passes, its weight dragged along the bed (`amb.netDrag`, T331): stone on stone slowed until it is low, sand hissing over it, now and then a dull knock |
 | Open sea | Wide, very low, almost silent |
 | Tide pools (the coast after the story) | The swell heard under water beside rocks, coming in, bubbling and going, and the small ticks of what lives in a rock pool |
 | Cove | Small waves on sand, heard through the water, soft and even. Each wave of the surf has its own sound over it |

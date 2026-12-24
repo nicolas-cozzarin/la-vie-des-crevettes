@@ -145,10 +145,13 @@ export class NarrationQueue {
     return { key: showing.key, alpha, ...(showing.cut ? { cut: true } : {}) };
   }
 
-  /** What the line on screen speaks of is over: it goes as soon as its words have been said, or read once. */
-  hurry(): void {
+  /**
+   * What the line on screen speaks of is over: it goes as soon as its words
+   * have been said, or read once. With `aloud`, only a line that has a voice.
+   */
+  hurry(aloud = false): void {
     const { showing } = this;
-    if (!showing) return;
+    if (!showing || (aloud && !this.spoken(showing.key))) return;
     const { fadeIn, perLetter, fadeOut } = this.tuning;
     const words = this.spoken(showing.key) || fadeIn + perLetter * this.letters(showing.key);
     showing.length = Math.min(showing.length, Math.max(showing.age, words) + fadeOut);

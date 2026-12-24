@@ -40,6 +40,14 @@ export const SOURCES = {
   ephemera: buckley('Ephemera', 'ephemera', '2020/03/sb_ephemera'),
   222893: { title: 'Wind Chimes 02.wav', by: 'Adelantemos', user: 2386532 },
   279048: { title: 'Sea waves in a cave', by: 'Eelke', user: 670687 },
+  146408: { title: 'Sand on Paper, Dragged - Long', by: 'crashoverride6', user: 1274078 },
+  581338: {
+    title: 'dekk_fractanimal_dragging_brick_concrete.wav',
+    by: 'johnnydekk',
+    user: 5790048,
+  },
+  799521: { title: 'Rock sliding', by: 'Throndronis', user: 14610131 },
+  807186: { title: 'Boulder Roll', by: 'sound368', user: 4846901 },
   352356: {
     title: 'Gentle small waves lapping on shore.wav',
     by: 'Alex_hears_things',
@@ -237,6 +245,49 @@ export const RECIPES = {
     cross: 3,
     level: -18,
     layers: [{ id: 558764, from: 2, af: 'highpass=f=35,lowpass=f=320', db: 0 }],
+  },
+  // Something very heavy pulled over the bed: stone on stone, slowed down until it is low.
+  'net-drag': {
+    loop: 20,
+    cross: 3,
+    level: -18,
+    layers: [
+      {
+        id: 799521,
+        from: 14,
+        af: 'asetrate=48000*0.42,aresample=48000,highpass=f=40,lowpass=f=420,lowpass=f=700,acompressor=threshold=0.01:ratio=5:attack=30:release=500:makeup=4',
+        db: 0,
+      },
+      {
+        id: 581338,
+        from: 40,
+        af: 'asetrate=48000*0.35,aresample=48000,highpass=f=35,lowpass=f=160,acompressor=threshold=0.004:ratio=8:attack=20:release=500:makeup=8',
+        db: -4,
+      },
+      {
+        id: 799521,
+        from: 24,
+        af: 'asetrate=48000*0.3,aresample=48000,highpass=f=40,lowpass=f=300,acompressor=threshold=0.01:ratio=5:attack=30:release=500:makeup=4',
+        db: 0,
+      },
+      // The sand that hisses over it.
+      {
+        id: 146408,
+        from: 0,
+        af: 'asetrate=48000*0.7,aresample=48000,highpass=f=500,lowpass=f=2600,acompressor=threshold=0.03:ratio=4:attack=50:release=600',
+        db: -8,
+      },
+      // The weight, met by a stone, twice.
+      ...[
+        [7.4, 0.42, -7],
+        [16.1, 0.36, -9],
+      ].map(([at, slow, db]) => ({
+        id: 807186,
+        from: 0,
+        af: `asetrate=48000*${slow},aresample=48000,lowpass=f=220,afade=t=in:d=0.02,afade=t=out:st=0.5:d=0.9,adelay=${at * 1000}:all=1,apad=whole_dur=30`,
+        db,
+      })),
+    ],
   },
 
   // What the shrimp does, for as long as it does it.

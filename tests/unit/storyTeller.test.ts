@@ -9,6 +9,7 @@ import { NARRATION_LINES } from '../../src/data/story';
 import { MOLT, NARRATION, SOUND, STORY } from '../../src/data/tuning';
 import { VOICE } from '../../src/data/voice';
 import en from '../../src/locales/en.json';
+import es from '../../src/locales/es.json';
 import fr from '../../src/locales/fr.json';
 import type { Narrator } from '../../src/systems/Narrator';
 import { StoryTeller, type StoryFrame } from '../../src/systems/StoryTeller';
@@ -51,7 +52,7 @@ function telling(
     holdFacts: (held: boolean) => {
       queue.holdYielding = held;
     },
-    hurry: () => queue.hurry(),
+    hurry: (aloud?: boolean) => queue.hurry(aloud),
     get tellsFacts() {
       return queue.yielding;
     },
@@ -158,7 +159,7 @@ describe('the narrator says what is happening (D59)', () => {
   });
 
   it('says that the new shell is soft while it is soft, in every voice and without one (T328)', () => {
-    for (const [lang, texts] of Object.entries({ fr, en })) {
+    for (const [lang, texts] of Object.entries({ fr, en, es })) {
       for (const aloud of [true, false]) {
         const text = (key: string): string => (texts as Record<string, string>)[key] ?? '';
         const spoken = (key: string): number => {

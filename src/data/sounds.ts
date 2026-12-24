@@ -31,6 +31,7 @@ export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>>
   'amb.cove': 'cove-bed',
   'amb.rain': 'rain',
   'amb.engine': 'engine',
+  'amb.netDrag': 'net-drag',
   tap: ['tap-1', 'tap-2', 'tap-3', 'tap-4', 'tap-5', 'tap-6'],
   beat: ['beat-1', 'beat-2', 'beat-3', 'beat-4'],
   graze: 'graze',
@@ -73,9 +74,7 @@ export const MADE_SOUNDS: Partial<Record<SoundName, (sampleRate: number) => Floa
  * The names that play nothing yet, and what each waits for. A new name goes
  * here, or gets a sound: a test sees to it that none is silent by oversight.
  */
-export const SILENT: Partial<Record<SoundName, string>> = {
-  'amb.netDrag': 'its recording (T331)',
-};
+export const SILENT: Partial<Record<SoundName, string>> = {};
 
 /**
  * How many semitones the two layers are moved to sound in the key of a track

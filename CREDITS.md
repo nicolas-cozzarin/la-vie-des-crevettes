@@ -93,7 +93,7 @@ Generated, not recorded (D47), and the About page says so. The voice was made fr
 
 | File | Title | Author | Source | Licence | Changes |
 |------|-------|--------|--------|---------|---------|
-| audio/voice/en/, audio/voice/fr/ | The narrator's lines | Generated with VoxCPM2, by OpenBMB | github.com/OpenBMB/VoxCPM | Apache 2.0, the model's | Trimmed, all at one loudness |
+| audio/voice/en/, audio/voice/es/, audio/voice/fr/ | The narrator's lines | Generated with VoxCPM2, by OpenBMB | github.com/OpenBMB/VoxCPM | Apache 2.0, the model's | Trimmed, all at one loudness |
 
 ### Images and textures
 

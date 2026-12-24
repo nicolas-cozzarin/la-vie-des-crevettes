@@ -41,6 +41,9 @@ REFERENCE = {
     "Ils montent de toi comme une poussière dans la lumière.",
     "en": "The tide carries you. You are very small. The shadow is gone. Your legs loosen. "
     "They rise from you like dust in light.",
+    # Written as it is said in Buenos Aires, as `spoken.json` writes every Spanish line.
+    "es": "La marea te sheva. Sos muy chiquita. Ashá arriba sha no shueve, y la sombra se fue. "
+    "Tus patas se aflojan. Vos podés quedarte acá, escondida entre las raíces.",
 }
 SPOKEN = json.loads((HERE / "spoken.json").read_text("utf8"))
 
@@ -53,6 +56,9 @@ def words(text: str, lang: str) -> list[str]:
         number = rf"(?<!\d){found}(?!\d)"
         text = re.sub(number if written[0].isdigit() else found, said.lower(), text)
     split = re.findall(r"[a-zà-ÿœ0-9]+", text.replace("-", " "))
+    if lang == "es":
+        # The listener puts accents where Spain has them, "quédate" for "quedate", whichever it hears.
+        return [word.translate(str.maketrans("áéíóú", "aeiou")) for word in split]
     if lang != "fr":
         return split
     # "Un" and "une" are told apart by ear, so neither loses its ending.

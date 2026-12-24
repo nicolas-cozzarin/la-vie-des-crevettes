@@ -157,12 +157,12 @@ Search words that help: ambient, underwater, lofi, calm, drone, pad, kalimba, fe
 
 Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is spoken as well as shown, in English and in French, by a deep, calm woman's voice, as human as possible, made with a free voice tool. "As simple as possible without being glitchy."
 
-- One voice for all narration, the same in English and in French. The Spanish narrator is from Argentina (D64), and is not recorded yet. Low, close, unhurried, as if from inside. Never acted.
+- One voice for all narration, the same in English and in French. The Spanish narrator is another woman, older, from Buenos Aires (D64, T184). Low, close, unhurried, as if from inside. Never acted.
 - The text shows while she speaks. It holds until the voice ends, plus 1 s (doc 12).
 - The "Voice" volume is in the settings beside music and effects. At zero, the text shows alone, for its usual time.
 - The music and the ambience stand back while she speaks. Fear and hiding muffle the shrimp's world, not her.
 - Never two voices at once. A new line waits for the one being spoken. She stops with the pause menu and goes on from the same word.
-- The voice is generated with VoxCPM2 from a description, not from anyone's voice (T177). `tools/voice/speak.py` says new lines as the same woman, by the reference kept in `tools/voice/reference/`. The About page says that the voice is generated.
+- The voice is generated with VoxCPM2 from a description, not from anyone's voice (T177). `tools/voice/speak.py` says new lines as the same woman, by the reference kept in `tools/voice/reference/`. Spanish lines are given to it with "ll" and "y" written "sh", as Buenos Aires says them (`tools/voice/spoken.json`). The About page says that the voice is generated.
 - A recording made by a person can take the place of any line, in the same way.
 
 **When a line changes.** Each recording keeps a mark of the exact words it says (`src/data/voice.json`). Change the words in the locale files and the recording is no longer played: the line shows as text alone until it is recorded again. Nothing else has to be done, and nothing breaks. A new line needs nothing either.
@@ -174,7 +174,7 @@ npm run voice -- add fr <folder>   take in a folder of recordings, one file per 
 npm run voice -- prune             drop the recordings of lines that are gone
 ```
 
-`tools/voice/README.md` says how to record. Lines whose words are not settled wait in `tools/voice/waiting.json`. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. About 5 MB per language. A chapter's lines load when it begins, and only in the language played.
+`tools/voice/README.md` says how to record. Lines whose words are not settled wait in `tools/voice/waiting.json`. The files are `public/assets/audio/voice/<language>/<line>.mp3`, mono, all as loud as each other. A line with a companion's name in it has one file for each name. About 5 to 7 MB per language. A chapter's lines load when it begins, and only in the language played.
 
 ## Credits process
 
@@ -188,7 +188,7 @@ A sound file is not added to the game until it has a row in `CREDITS.md` with: f
 - Each area's music and ambience load when the area loads, not at start-up, and are let go of when it is left. The small sounds load as soon as sound may play, so that the first of each is heard.
 - A small sound heard often has two or three files, and strays a little in speed and level each time.
 - A name with nothing to play yet is on the `SILENT` list in `src/data/sounds.ts`, with what it waits for. A test fails on a name that is silent and not listed.
-- The voice is MP3 alone, which every browser plays. It is counted apart from the budget: about 5 MB per language, of which a player loads one.
+- The voice is MP3 alone, which every browser plays. It is counted apart from the budget: about 5 to 7 MB per language, of which a player loads one.
 
 ## Sounds for the first release
 

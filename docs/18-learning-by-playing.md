@@ -361,8 +361,8 @@ What happens, with the tide carrying the shoal past:
 
 1. The water changes taste. The shoal slows. Narration, a "must" line: "The water tastes wrong here."
 2. Nacre stops short. Brise goes to the mesh. If the player goes too, a shrimp on the other side comes up, and two antennae touch through the mesh. It counts as a greeting.
-3. Narration: "Others, like you. So many."
-4. The tide pulls. The shoal moves on. The one behind the mesh stays at it. Narration: "They do not follow."
+3. Narration: "Behind this mesh, there are many others like you."
+4. The tide pulls. The shoal moves on. The one behind the mesh stays at it. Narration: "They cannot get out."
 
 Nobody is hurt and nothing is explained. The place gets a journal entry with a drawing and a name, "The wall", and no words, as "The shadow" has. The card `card.inPonds` unlocks here.
 

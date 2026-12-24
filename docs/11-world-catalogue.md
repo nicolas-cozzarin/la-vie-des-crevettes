@@ -403,7 +403,7 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 | Zone | What is there | What happens |
 |------|---------------|--------------|
 | A. Shelf edge | The last sand, fading. One rock ledge | The third molt, under the ledge. Full grown |
-| B. The blue | Nothing but blue and slow specks | "There is no edge here." |
+| B. The blue | Nothing but blue and slow specks | "The current carries you out to sea. The others are ahead." |
 | C. The deep | The darkest water. Specks sinking | Challenge: find the deepest point, at (1200, 3000) |
 | D. The gathering | Other adults, loosely together | Spawning |
 

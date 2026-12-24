@@ -35,6 +35,7 @@ const CHANGE_LINE = 30;
 export class DriftTeller {
   readonly story: Story;
   private readonly stops: (() => void)[] = [];
+  private mood: Mood = 'calm';
   private calmFor = 0;
   private sinceChange: number | null = null;
 
@@ -48,8 +49,10 @@ export class DriftTeller {
       this.stops.push(bus.on(type, handler));
     on('mood:changed', ({ who, to }) => {
       if (who !== PLAYER) return;
+      this.mood = to;
       if (to === 'content' && !life.narrated.has('narr.c0.taste')) return;
-      if (to !== 'calm') this.narrator.say(`narr.mood.${to}`);
+      // Left out if she feels something else by the time its turn comes (T310).
+      if (to !== 'calm') this.narrator.say(`narr.mood.${to}`, undefined, () => this.mood === to);
     });
     on('card:unlocked', ({ id }) => this.narrator.fact(id));
     on('food:eaten', ({ who, kind }) => {
@@ -68,8 +71,11 @@ export class DriftTeller {
 
   update(frame: DriftFrame): void {
     const { dt } = frame;
+    this.mood = frame.mood;
     this.calmFor = frame.mood === 'calm' ? this.calmFor + dt : 0;
-    if (this.calmFor >= STORY.calmFor) this.narrator.say('narr.mood.calm');
+    if (this.calmFor >= STORY.calmFor) {
+      this.narrator.say('narr.mood.calm', undefined, () => this.mood === 'calm');
+    }
     if (frame.yolk && frame.time >= YOLK_LINE) this.narrator.say('narr.c0.yolk');
     if (frame.zone === 'D') this.narrator.say('narr.c0.brown');
     if (frame.veryHungry) this.narrator.say('narr.veryHungry');

@@ -307,6 +307,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private memory!: RibbonMemory;
   /** Sense shows a danger ribbon now, long enough to be seen (T207). */
   private sensedDanger = false;
+  /** Sense shows at least one trail (doc 13, `narr.c1.sensed`). */
+  private trails = false;
   /** Seconds of play, for the ribbon memory. */
   private clock = 0;
   /** The patch of the meal under way, once the mouth is on it, and whether it is a first taste. */
@@ -1582,6 +1584,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const bl = this.bodyLengthPx;
     let shown: { ribbon: Ribbon; alpha: number }[] = [];
     this.sensedDanger = false;
+    this.trails = false;
     if (this.activity.name === 'sensing') {
       const range = this.discovery.range * bl;
       const unknown = this.things
@@ -1608,6 +1611,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       this.memory.shown(found, this.clock);
       shown = found.map((ribbon) => ({ ribbon, alpha: ribbon.strength }));
+      this.trails = found.length > 0;
       this.sensedDanger = found.some(
         ({ kind, distance }) => kind === 'danger' && distance > SENSE.short.fades * bl,
       );
@@ -1663,6 +1667,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         hunger: this.feelings.values.hunger,
         mood: this.feelings.mood,
         sensing: this.activity.name === 'sensing',
+        trails: this.trails,
         sensedDanger: this.sensedDanger,
         tucked: this.activity.tucked,
         wary: has('wary'),
@@ -1671,6 +1676,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         grooming: this.grooming.on,
         veryHungry: has('veryHungry'),
         visit: this.threats.director.stage !== 'idle',
+        hunter: ['idle', 'release'].includes(this.threats.director.stage)
+          ? null
+          : this.threats.director.kind,
+        foodHere: this.patches.length > 0 || (this.area.drifting ?? []).length > 0,
         nearestShrimp: nearest,
         atWayOut:
           !this.leaving &&
@@ -1693,7 +1702,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         seaweedNear: this.drifting.near(x, y, STORY.seaweedNear * this.bodyLengthPx),
         zones: this.zones.current,
         netCue: this.threats.director.kind === 'net' && this.threats.director.stage === 'cue',
-        underHull: (this.threats.director.net?.gapToHull(x, y) ?? Infinity) === 0,
         stillFor: this.stillFor,
         pond: this.pond
           ? {

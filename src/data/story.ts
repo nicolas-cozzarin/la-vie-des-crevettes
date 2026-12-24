@@ -70,35 +70,37 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c1.arrive': { must: true },
   'narr.c1.full': {},
   'narr.c1.senseHint': { must: true },
-  'narr.c1.sensed': {},
-  'narr.c1.cover': {},
+  'narr.c1.sensed': { must: true },
+  // A warning goes ahead of every other line (T311).
+  'narr.c1.bird': { must: true, now: true },
+  'narr.c1.cover': { must: true },
   'narr.c1.birdGone': { must: true },
   'narr.c1.wary': {},
   'narr.c1.meet': { must: true },
-  'narr.c1.greet': {},
-  'narr.c1.nacre': {},
+  'narr.c1.greet': { must: true },
+  'narr.c1.nacre': { must: true },
   'narr.c1.tight': { must: true },
   'narr.c1.notHere': { must: true, each: true, every: 40 },
-  'narr.c1.molt': {},
-  'narr.c1.soft': {},
-  'narr.c1.hard': {},
+  'narr.c1.molt': { must: true },
+  'narr.c1.soft': { must: true },
+  'narr.c1.hard': { must: true },
   'narr.c1.salt': { must: true },
   'narr.c1.closed': { must: true, each: true, every: 40 },
   'narr.c2.arrive': { must: true },
   'narr.c2.sand': { must: true },
-  'narr.c2.burrowed': {},
+  'narr.c2.burrowed': { must: true },
   'narr.c2.dusk': { must: true },
   'narr.c2.graze': {},
-  'narr.c2.glow': {},
-  'narr.c2.brise': {},
-  'narr.c2.ecume': {},
-  'narr.c2.turtle': {},
-  'narr.c2.door': {},
-  'narr.c2.call': {},
-  'narr.c2.faces': {},
-  'narr.c2.fishGone': {},
-  'narr.c2.alarm': {},
-  'narr.c2.herMolt': {},
+  'narr.c2.glow': { must: true },
+  'narr.c2.brise': { must: true },
+  'narr.c2.ecume': { must: true },
+  'narr.c2.turtle': { must: true },
+  'narr.c2.door': { must: true },
+  'narr.c2.call': { must: true },
+  'narr.c2.faces': { must: true, now: true },
+  'narr.c2.fishGone': { must: true },
+  'narr.c2.alarm': { must: true },
+  'narr.c2.herMolt': { must: true },
   'narr.c2.notAlone': {},
   'narr.c2.lean': { must: true },
   'narr.c3.start': { must: true },
@@ -112,18 +114,18 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.c3.stay': { must: true },
   'narr.c4.sound': { must: true },
   // Shown every time: the sound's line comes less than 20 s before it (the author, 2026-11-28).
-  'narr.c4.hull': { must: true },
+  'narr.c4.hull': { must: true, now: true },
   'narr.c4.after': { must: true },
-  'narr.c4.alone': {},
+  'narr.c4.alone': { must: true },
   'narr.c4.all': { must: true },
+  'narr.c4.some': { must: true },
   'narr.c5.edge': { must: true },
-  'narr.c5.current': { must: true },
-  'narr.c5.fish': { must: true },
-  'narr.c5.carried': { must: true, each: true },
   'narr.c5.last': { must: true },
-  'narr.c5.grown': {},
+  'narr.c5.fish': { must: true, now: true },
+  'narr.c5.carried': { must: true, each: true },
+  'narr.c5.grown': { must: true },
   'narr.c5.deep': {},
-  'narr.c5.others': {},
+  'narr.c5.others': { must: true },
   // The free life only. Said each time, or keeping still there would seem to do nothing (T167).
   'narr.c5.notYet': { must: true, each: true, every: 40 },
   'narr.c5.spawn': { must: true },
@@ -146,6 +148,7 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.f.noRoom': { must: true },
   'narr.f.thin': { must: true },
   'narr.f.breathe': { must: true },
+  'narr.f.tight': { must: true },
   'narr.f.soft': { must: true },
   'narr.f.gate': { must: true },
   'narr.f.wild': { must: true },
@@ -172,9 +175,9 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.veryHungry': { each: true, every: 90 },
   'narr.tired': {},
   'narr.groom': {},
-  'narr.frozen': {},
-  'narr.favourite': {},
-  'narr.tooFast': {},
+  'narr.frozen': { must: true },
+  'narr.favourite': { must: true },
+  'narr.tooFast': { must: true },
   // Nothing else says what the violet ribbon is, and the place is soon forgotten (T207).
   'narr.sensedDanger': { must: true },
   // The coast after the story (doc 17, T229). The first line of each place, and what a player must know.
@@ -187,8 +190,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   'narr.coast.reef': { must: true },
   'narr.coast.boulders': { must: true },
   'narr.coast.edge': { must: true },
-  'narr.coast.arm': { must: true },
-  'narr.cornered': { must: true, each: true },
+  'narr.coast.arm': { must: true, now: true },
+  'narr.cornered': { must: true, now: true, each: true },
   'end.continued': { must: true, each: true, every: 40 },
   // Each card's fact, said short when the card comes (D48). Must lines, since a
   // card comes on a moment that has its own line; they yield, so that the
@@ -197,13 +200,12 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
 };
 
 /**
- * The lines as the farm says them (D50, T190). Two come back from the wild
- * life; there they may be dropped, here each follows an aim, so all are said.
+ * The lines as the farm says them (D50, T190). One comes back from the wild
+ * life; there it may be dropped, here it follows an aim, so it is said.
  */
 export const FARM_LINES: Readonly<Record<string, NarrationLine>> = {
   ...NARRATION_LINES,
   'narr.c0.taste': { must: true },
-  'narr.c1.tight': { must: true },
 };
 
 /** What the narrator says in each part of the farm, to load ahead (T190). */
@@ -214,7 +216,7 @@ export const FARM_SAID: Readonly<Record<'tank' | 'bag' | 'pond', readonly string
   bag: ['cold', 'warm'].map((line) => `narr.f.${line}`).concat('fact.tankToPond'),
   pond: [
     ...['pond', 'liner', 'others', 'short', 'dark', 'rest', 'noRoom', 'thin', 'breathe'],
-    ...['soft', 'gate', 'wild', 'pull'],
+    ...['tight', 'soft', 'gate', 'wild', 'pull'],
   ]
     .map((line) => `narr.f.${line}`)
     .concat(

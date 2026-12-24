@@ -38,7 +38,7 @@ The author's yes of 2026-12-22, in this order. Each part is committed and pushed
 | Five facts of the coast | D53, built (T250 to T252): five more facts on their moments, and the marks the net leaves on the bed. The author accepted the texts on 2026-12-23. Left: the five lines are recorded | Each fact is heard where it happens, and its card names its source |
 | Sound, music and the voice | In five parts, beside the rest, each its own pull request: the base (built, T170, T171); the wild life's sounds (built, T172); the music (built, T175); the levels (T176); the narrator (built, T177 to T179; the author to choose the voice by ear). Doc 05 and D47 | Every name in `SILENT` (`src/data/sounds.ts`) has its sound, `npm run voice` lists nothing to record, and the author has listened to one whole life |
 
-**Left of release 1.0.** Every "to check" in doc 07 is confirmed (T260); four small changes of wording wait for the author (doc 09, open 100 to 103). Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
+**Left of release 1.0.** Every "to check" in doc 07 is confirmed (T260, T261). Loading times and frame rate against the budgets in doc 06, on a real computer and a real phone.
 
 **Planned, and not in the list above.** `stillSense` and `giveWay` of doc 18, the second without a source.
 

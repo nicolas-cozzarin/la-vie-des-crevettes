@@ -41,6 +41,17 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('fact');
   });
 
+  it('gives the line of the same moment 2 s to go ahead of a fact (T310)', () => {
+    const narration = queue();
+    narration.say('fact');
+    run(narration, 1.5);
+    expect(narration.current).toBeNull();
+    narration.say('must');
+    expect(narration.current?.key).toBe('must');
+    run(narration, 6.2);
+    expect(narration.current?.key).toBe('fact');
+  });
+
   it('tells whether a line that yields is on screen, or waits and may begin (T254)', () => {
     const narration = queue();
     expect(narration.yielding).toBe(false);

@@ -1353,6 +1353,8 @@ export const NARRATION = {
   hold: 4,
   perLetter: 0.06,
   fadeOut: 0.8,
+  /** A card's fact waits this long, so that the line of what brought it goes first (T310). */
+  settle: 2,
 };
 
 /** A place's name when it is first entered (doc 13, "Places"). Seconds. */

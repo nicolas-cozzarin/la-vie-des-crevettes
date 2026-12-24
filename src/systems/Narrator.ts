@@ -102,6 +102,11 @@ export class Narrator {
     return this.queue.current?.key ?? null;
   }
 
+  /** Whether this line is on screen, or waits its turn. */
+  tells(key: string): boolean {
+    return this.queue.tells(key);
+  }
+
   /** Whether a line is showing or waiting. */
   get busy(): boolean {
     return this.queue.busy || this.place !== null;

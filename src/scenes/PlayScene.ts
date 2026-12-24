@@ -2590,7 +2590,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
    * every one is open, and they lead both ways (T163).
    */
   private leaveBy(): void {
-    if (this.explore || this.leaving) return;
+    if (this.explore || this.leaving || this.teller?.tellsFound) return;
     const { x, y } = this.motion;
     const exit = (this.area.exits ?? []).find(
       (one) =>

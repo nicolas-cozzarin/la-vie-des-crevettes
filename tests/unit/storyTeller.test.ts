@@ -38,6 +38,7 @@ function telling(area: AreaId, said: readonly string[] = []) {
     say: (key: string, _params?: Record<string, string>, fits?: () => boolean) =>
       queue.say(key, fits),
     fact: (card: string) => queue.say(`fact.${card}`),
+    tells: (key: string) => queue.tells(key),
     holdFacts: (held: boolean) => {
       queue.holdYielding = held;
     },
@@ -59,7 +60,7 @@ describe('the narrator says what is happening (D59)', () => {
   it('sends her to look for food only while she is hungry, and where there is some', () => {
     const story = telling('mangrove', ['narr.mood.calm']);
     story.bus.emit('card:unlocked', { id: 'toLight' });
-    story.run(1);
+    story.run(NARRATION.settle + 1);
     story.bus.emit('mood:changed', { who: 'player', from: 'calm', to: 'hungry' });
     story.run(2, { mood: 'hungry' });
     // She ate before the line's turn came.
@@ -124,9 +125,11 @@ describe('the narrator says what is happening (D59)', () => {
       story.bus.emit('threat:stage', { kind: 'net', stage: 'release' });
       story.run(1, { shoalNear: 3 });
       expect(story.order).toEqual([line]);
+      expect(story.teller.tellsFound).toBe(true);
       // The loss is told once.
       story.run(30, { shoalNear: 3 });
       expect(story.order).toEqual([line]);
+      expect(story.teller.tellsFound).toBe(false);
     }
   });
 

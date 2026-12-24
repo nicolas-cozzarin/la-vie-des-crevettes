@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { EventBus } from '../../src/core/events';
 import type { GameEvents } from '../../src/core/gameEvents';
+import { voiceFor } from '../../src/core/audio/voice';
 import { NarrationQueue } from '../../src/core/narration/NarrationQueue';
 import { newLife } from '../../src/core/progress/life';
 import type { AreaId } from '../../src/core/world/kinds';
 import { NARRATION_LINES } from '../../src/data/story';
-import { NARRATION, STORY } from '../../src/data/tuning';
+import { MOLT, NARRATION, SOUND, STORY } from '../../src/data/tuning';
+import { VOICE } from '../../src/data/voice';
+import en from '../../src/locales/en.json';
+import fr from '../../src/locales/fr.json';
 import type { Narrator } from '../../src/systems/Narrator';
 import { StoryTeller, type StoryFrame } from '../../src/systems/StoryTeller';
 
@@ -29,11 +33,16 @@ const QUIET: StoryFrame = {
 };
 
 /** The story of a place told to the real queue, and every line in the order it was said. */
-function telling(area: AreaId, said: readonly string[] = []) {
+function telling(
+  area: AreaId,
+  said: readonly string[] = [],
+  letters: (key: string) => number = () => 40,
+  spoken?: (key: string) => number,
+) {
   const life = newLife();
   for (const key of said) life.narrated.add(key);
   const bus = new EventBus<GameEvents>();
-  const queue = new NarrationQueue(NARRATION_LINES, NARRATION, () => 40, life.narrated);
+  const queue = new NarrationQueue(NARRATION_LINES, NARRATION, letters, life.narrated, spoken);
   const narrator = {
     say: (key: string, _params?: Record<string, string>, fits?: () => boolean) =>
       queue.say(key, fits),
@@ -41,6 +50,10 @@ function telling(area: AreaId, said: readonly string[] = []) {
     tells: (key: string) => queue.tells(key),
     holdFacts: (held: boolean) => {
       queue.holdYielding = held;
+    },
+    hurry: () => queue.hurry(),
+    get tellsFacts() {
+      return queue.yielding;
     },
   } as unknown as Narrator;
   const teller = new StoryTeller(bus, narrator, life, area, 'algaeFilm');
@@ -142,5 +155,33 @@ describe('the narrator says what is happening (D59)', () => {
     story.run(long + 10);
     expect(story.order).toEqual(['narr.c5.others', 'narr.c5.one']);
     expect(story.life.narrated.has('narr.c1.nacre')).toBe(false);
+  });
+
+  it('says that the new shell is soft while it is soft, in every voice and without one (T328)', () => {
+    for (const [lang, texts] of Object.entries({ fr, en })) {
+      for (const aloud of [true, false]) {
+        const text = (key: string): string => (texts as Record<string, string>)[key] ?? '';
+        const spoken = (key: string): number => {
+          const take = aloud ? voiceFor(VOICE, lang, key, text(key)) : null;
+          return take ? SOUND.voice.lead + take.seconds + SOUND.voice.rest : 0;
+        };
+        const story = telling('mangrove', ['narr.mood.calm'], (key) => text(key).length, spoken);
+        story.teller.moltPhase('molt');
+        story.run(MOLT.molt);
+        // The old shell is off, and its card comes.
+        story.bus.emit('card:unlocked', { id: 'molt' });
+        story.teller.moltPhase('soft');
+        story.run(MOLT.soft);
+        expect(story.order).toEqual(['narr.c1.molt', 'fact.molt', 'narr.c1.soft']);
+        // Its words are over as the shell hardens, so that it is not said of a hard one.
+        const words =
+          spoken('narr.c1.soft') ||
+          NARRATION.fadeIn + NARRATION.perLetter * text('narr.c1.soft').length;
+        expect(story.queue.age, `${lang}, ${aloud ? 'aloud' : 'read'}`).toBeGreaterThan(words);
+        story.teller.moltPhase('hardened');
+        story.run(NARRATION.fadeOut + 0.2);
+        expect(story.order.at(-1)).toBe('narr.c1.hard');
+      }
+    }
   });
 });

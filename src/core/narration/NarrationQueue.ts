@@ -20,6 +20,8 @@ export interface NarrationLine {
   must?: boolean;
   /** A must line that lets other must lines go ahead of it while it waits. */
   yields?: boolean;
+  /** A line that yields, of something the line before it has just told: it does not wait `settle`. */
+  told?: boolean;
   /** A must line that warns of what is happening: it goes first, and no line keeps it waiting for long. */
   now?: boolean;
   /** Shows each time its moment comes, not once in a life. */
@@ -226,8 +228,10 @@ export class NarrationQueue {
       // The lines that yield are always behind the others.
       const first = this.waiting[0];
       if (!first) return;
-      if (this.lines[first.key]?.yields) {
-        if (this.holdYielding || this.time - first.since < this.tuning.settle) return;
+      const line = this.lines[first.key];
+      if (line?.yields) {
+        if (this.holdYielding) return;
+        if (!line.told && this.time - first.since < this.tuning.settle) return;
       }
       this.waiting.shift();
       if (first.fits()) this.begin(first.key);

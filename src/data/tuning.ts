@@ -1770,7 +1770,7 @@ export const MOLT = {
   shelter: 1.2,
   /** A life's first molt, which the narrator explains, and every later one (T327). */
   molt: 8,
-  soft: 14,
+  soft: 15,
   later: { molt: 6, soft: 10 },
   hardened: 2,
   scratch: 0.6,

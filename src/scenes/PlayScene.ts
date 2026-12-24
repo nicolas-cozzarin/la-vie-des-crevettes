@@ -787,7 +787,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       camera.fadeIn(STORY.leaveFade * 1000, r, g, b);
     }
 
-    this.scene.launch('Hud');
+    // Said each time: a scene launched with nothing keeps what it was launched with before.
+    this.scene.launch('Hud', { dark: false });
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: this.areaId,

@@ -341,7 +341,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.view = { x: this.lookAt().x, y: start.y };
     this.aim();
 
-    this.scene.launch('Hud');
+    // Said each time: a scene launched with nothing keeps what it was launched with before.
+    this.scene.launch('Hud', { dark: false });
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: 'drift',

@@ -1,20 +1,29 @@
 import type Phaser from 'phaser';
 import type { StimulusKind, ThreatView } from '../core/feelings/types';
+import { approach } from '../core/movement/angles';
 import type { Point } from '../core/movement/collision';
 import { currentAt } from '../core/movement/currents';
 import { seededRandom } from '../core/random';
-import { shelterFor, type Shelter } from '../core/threat/cornered';
+import { AFLOAT_BELOW, overBed } from '../core/movement/openWater';
+import { carriedOn, shelterFor, type Shelter } from '../core/threat/cornered';
 import { DangerMemory, type DangerMark } from '../core/threat/memory';
+import { NetDust } from '../core/threat/dust';
 import { Net } from '../core/threat/net';
 import { NetTrail } from '../core/threat/netTrail';
+import { Runners } from '../core/threat/runners';
+import { dragAt, shakeAt, shakeOffset } from '../core/threat/shake';
 import { ThreatDirector, type ThreatEvent, type ThreatPlayer } from '../core/threat/ThreatDirector';
+import { TornGrass } from '../core/threat/tornGrass';
 import { ZoneTracker } from '../core/world/zones';
 import type { AreaDef } from '../data/areas/types';
-import { BIRD, CORNERED, DANGER_MEMORY, FISH, HIDE, NET, THREAT, WORLD } from '../data/tuning';
+import { BIRD, CORNERED, DANGER_MEMORY, FISH, HIDE, NET, SEA, THREAT, WORLD } from '../data/tuning';
 import { Bird } from '../entities/Bird';
 import { Hunter } from '../entities/Hunter';
 import { NetFurrows } from '../entities/NetFurrows';
+import { NetGrass } from '../entities/NetGrass';
+import { NetRunners } from '../entities/NetRunners';
 import { NetShadow } from '../entities/NetShadow';
+import { NetWall } from '../entities/NetWall';
 import type { CoverHandle, LoadedArea } from './AreaLoader';
 import { CorneredSequence } from './CorneredSequence';
 import type { Charge } from '../core/npc/close';
@@ -51,6 +60,21 @@ export class Threats {
   /** What each net leaves on the bed, and its picture (T250). */
   private readonly trail: NetTrail;
   private readonly furrows: NetFurrows | null;
+  /** The wall of dust it raises, the plants it tears and the shrimp that run ahead of it (D63). */
+  private readonly dust: NetDust;
+  private readonly torn: TornGrass;
+  private runners: Runners | null = null;
+  private readonly wall: NetWall | null;
+  private readonly grass: NetGrass | null;
+  private readonly runnerViews: NetRunners | null;
+  /** How hard the bed shakes where the player is, 0 to 1 (T331). */
+  private shaking = 0;
+  /** How loud the net drags along the bed, 0 to 1. */
+  private dragging = 0;
+  private shakeTime = 0;
+  /** The net these came for. */
+  private lastNet: Net | null = null;
+  private readonly random: () => number;
   private readonly triggers: ZoneTracker;
   private readonly fired = new Set<string>();
   private frameEvents: ThreatEvent[] = [];
@@ -85,11 +109,22 @@ export class Threats {
       bodyLengthPx,
       area.size,
     );
-    if (options.netPassed && kinds.includes('net')) {
+    const net = kinds.includes('net');
+    const { across, speed } = NET.grid;
+    this.random = seededRandom(options.seed + 1);
+    this.dust = new NetDust({ ...NET.dust, across, speed }, bodyLengthPx, area.size);
+    const tufts = area.tufts ?? [];
+    this.torn = new TornGrass(NET.grass, bodyLengthPx, tufts, seededRandom(1831));
+    this.wall = net ? new NetWall(scene, bodyLengthPx) : null;
+    this.grass = net ? new NetGrass(scene, bodyLengthPx, tufts, this.torn) : null;
+    this.runnerViews = net ? new NetRunners(scene, bodyLengthPx) : null;
+    if (options.netPassed && net) {
       const { x, y } = area.spawn;
       // It came from the sea.
       const way = Math.cos(this.seaward(x, y) ?? 0) > 0 ? -1 : 1;
-      this.trail.passedBefore(Net.laneFor(NET, bodyLengthPx, y, area.size.h), way);
+      const lane = Net.laneFor(NET, bodyLengthPx, y, area.size.h);
+      this.trail.passedBefore(lane, way);
+      this.torn.passedBefore((_, at) => Math.abs(at - lane) <= (across / 2) * bodyLengthPx, way);
     }
     this.cornered = new CorneredSequence(scene, options.camera, CORNERED, options.reducedMotion);
     this.triggers = new ZoneTracker(area.triggers ?? []);
@@ -98,9 +133,82 @@ export class Threats {
   /** One step of the rules. The events are kept for the drawing at the end of the frame. */
   step(dt: number, player: ThreatPlayer): ThreatEvent[] {
     const events = this.director.step(dt, player);
+    this.carryFish(dt);
     this.frameEvents.push(...events);
     this.memory.step(dt, events, this.director.standing);
+    if (this.wall) this.stepNet(dt, player);
     return events;
+  }
+
+  /** What the net does to the place, on each step (D63): the shaking, the dust, the plants, the shrimp before it. */
+  private stepNet(dt: number, player: Point): void {
+    const { director } = this;
+    const { net } = director;
+    const bl = this.options.bodyLengthPx;
+    const isCue = director.kind === 'net' && director.stage === 'cue';
+    const cue = isCue ? director.stageTime / director.stageLength : null;
+    const shake = shakeAt(NET.shake, bl, { net, cue }, player.x, player.y);
+    this.shaking += (shake - this.shaking) * approach(dt, NET.shake.ease);
+    const drag = dragAt(NET.shake, bl, net, player.x, player.y);
+    this.dragging += (drag - this.dragging) * approach(dt, NET.shake.ease);
+    if (!net && this.dragging < 0.001) this.dragging = 0;
+    this.shakeTime += dt;
+    this.dust.step(dt, net);
+    this.torn.step(dt, net);
+    if (net && net !== this.lastNet) {
+      this.runners = new Runners(
+        NET.runners,
+        bl,
+        net,
+        NET.grid.across,
+        player,
+        this.random,
+        director.gentle,
+      );
+    }
+    this.lastNet = net;
+    if (!this.runners) return;
+    const view = this.options.camera.worldView;
+    // A body's length beyond the view still counts as in it.
+    this.runners.step(
+      dt,
+      (x, y) => this.dust.seen(x, y),
+      (x, y) => x > view.x - bl && x < view.right + bl && y > view.y - bl && y < view.bottom + bl,
+    );
+    if (this.runners.done) this.runners = null;
+  }
+
+  /** How much of a shrimp at (x, y) shows through the net's dust: 1 all, 0 none (T330). */
+  seen(x: number, y: number): number {
+    return this.dust.seen(x, y);
+  }
+
+  /** How hard the bed shakes under the player, 0 to 1. */
+  get shake(): number {
+    return this.shaking;
+  }
+
+  /** How loud the net drags along the bed, 0 to 1. */
+  get drag(): number {
+    return this.dragging;
+  }
+
+  /** Where the shaking pushes the view to, in design pixels. Nowhere with reduced motion. */
+  get viewShake(): Point {
+    if (this.shaking < 0.01 || this.options.reducedMotion()) return { x: 0, y: 0 };
+    return shakeOffset(NET.shake, this.shakeTime, this.shaking);
+  }
+
+  /**
+   * Over open water the current carries the fish as it carries the shrimp:
+   * neither sees a bed to hold its place by (T321).
+   */
+  private carryFish(dt: number): void {
+    const { area } = this.options;
+    const fish = this.director.fish;
+    if (!fish || overBed(area.bed, fish.x, fish.y) >= AFLOAT_BELOW) return;
+    const water = currentAt(area.currents ?? [], fish.x, fish.y);
+    fish.carry(water.vx * dt, water.vy * dt);
   }
 
   /**
@@ -121,11 +229,18 @@ export class Threats {
         const from = WORLD.mirror ? Math.PI - BIRD.firstFrom : BIRD.firstFrom;
         this.director.request('bird', true, from);
       }
-      // The fish that follows the shoal down the channel comes from upstream (T115).
+      // The fish that follows the shoal down the channel comes from upstream (T115). In the
+      // blue it comes from the side, or she would be gone before it reached her (T321).
       if (id.startsWith('fish.')) {
         const water = currentAt(this.options.area.currents ?? [], x, y);
         const still = water.vx === 0 && water.vy === 0;
-        this.director.request('fish', false, still ? null : Math.atan2(-water.vy, -water.vx));
+        // Aside, it comes from where there is the more water.
+        const side = y < this.options.area.size.h / 2 === water.vx > 0 ? 1 : -1;
+        const from =
+          def.from === 'aside'
+            ? Math.atan2(water.vy, water.vx) + side * SEA.fishAside
+            : Math.atan2(-water.vy, -water.vx);
+        this.director.request('fish', false, still ? null : from);
       }
       // The net comes from the sea, the way the shoal's journey leads (doc 11, "Chapter 4").
       if (id === 'net') this.director.request('net', false, this.seaward(x, y));
@@ -177,6 +292,18 @@ export class Threats {
     return fish?.phase === 'charge' ? { head: fish.head, heading: fish.heading } : null;
   }
 
+  /** The fish while its visit can be seen, or null: the view draws back for it (T318). */
+  get fishAbout(): Point | null {
+    const { fish, stage } = this.director;
+    return fish && (stage === 'presence' || stage === 'chase') ? { x: fish.x, y: fish.y } : null;
+  }
+
+  /** Where the fish rushes over the bed, fast enough to stir it, or null (T318). */
+  get rushing(): Point | null {
+    const fish = this.director.fish;
+    return fish && fish.speed >= FISH.wash ? { x: fish.x, y: fish.y } : null;
+  }
+
   /** Where a shrimp at (x, y) flees from: across the net's lane, or from the predator. */
   fleeFrom(x: number, y: number): Point {
     return this.director.fleeFrom(x, y);
@@ -205,8 +332,15 @@ export class Threats {
     return this.director.felt(id, x, y);
   }
 
-  /** Where the player wakes after being cornered: under one of these. */
+  /** Where the player wakes after being cornered: under one of these, or further on in open water. */
   shelter(from: Point, covers: readonly CoverHandle[]): Shelter<CoverHandle> {
+    const { bed, journey } = this.options.area;
+    if (journey && overBed(bed, from.x, from.y) < AFLOAT_BELOW) {
+      return {
+        cover: null,
+        ...carriedOn(journey, from, SEA.carriedOn * this.options.bodyLengthPx),
+      };
+    }
     return shelterFor(
       from,
       this.director.predator,
@@ -217,11 +351,16 @@ export class Threats {
     );
   }
 
-  /** Draws the bird or the fish from this frame's events. */
-  draw(dt: number): void {
+  /** Draws the bird, the fish or the net from this frame's events. `her` is where the player is. */
+  draw(dt: number, her: Point): void {
     this.bird?.update(dt, this.director, this.director.fish ? [] : this.frameEvents);
     this.hunter?.update(dt, this.director);
-    this.netShadow?.update(dt, this.director, this.options.camera.worldView);
+    const view = this.options.camera.worldView;
+    const still = this.options.reducedMotion();
+    this.netShadow?.update(dt, this.director, view, this.shaking, still);
+    this.wall?.update(dt, this.dust, this.director.net, view, her, still);
+    this.grass?.update(dt, this.director.net, this.dust, view, still);
+    this.runnerViews?.update(this.runners);
     if (this.furrows) {
       this.trail.step(dt, this.director.net);
       this.furrows.update(this.trail);
@@ -234,7 +373,10 @@ export class Threats {
     return {
       ...this.director.snapshot,
       cornered: this.cornered.running,
-      silt: net?.silt ?? 0,
+      dust: this.wall?.count ?? 0,
+      shake: this.shaking,
+      runners: (this.runners?.list ?? []).map(({ x, y, seen }) => ({ x, y, seen })),
+      torn: this.torn.torn.filter(Boolean).length,
       throb: net?.throb ?? 0,
       marks: this.marks.map(({ id, x, y }) => ({ id, x, y })),
       netPasses: this.trail.passes.map((pass) => ({ ...pass })),
@@ -245,6 +387,9 @@ export class Threats {
     this.bird?.destroy();
     this.hunter?.destroy();
     this.netShadow?.destroy();
+    this.wall?.destroy();
+    this.grass?.destroy();
+    this.runnerViews?.destroy();
     this.furrows?.destroy();
     this.cornered.destroy();
   }

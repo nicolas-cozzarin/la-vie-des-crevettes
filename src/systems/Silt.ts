@@ -35,7 +35,9 @@ export class Silt {
     );
   }
 
-  update(dt: number, shrimp: SiltShrimp): void {
+  /** `rushing`: where something large rushes over the bed, as the hunting fish on a charge, or null. */
+  update(dt: number, shrimp: SiltShrimp, rushing: { x: number; y: number } | null = null): void {
+    this.field.wash(rushing);
     this.field.step(dt, shrimp, (x, y) => currentAt(this.currents, x, y));
     this.images.forEach((image, index) => {
       const puff = this.field.puffs[index];
@@ -51,6 +53,11 @@ export class Silt {
         .setDisplaySize(look.size * this.bl, look.size * this.bl)
         .setAlpha(look.alpha * this.silt.strength);
     });
+  }
+
+  /** A puff as from a flip, here. */
+  kick(x: number, y: number): void {
+    this.field.kick(x, y);
   }
 
   /** How many puffs are in the water now. For the browser test. */

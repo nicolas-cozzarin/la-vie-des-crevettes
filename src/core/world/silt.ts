@@ -28,6 +28,8 @@ export interface SiltTuning {
   out: number;
   /** From the tail as a flip lifts it off the bed, this far ahead of the body's middle (behind it, so less than 0). */
   kick: PuffTuning & { along: number };
+  /** Under something large rushing over the bed: one puff every so many body lengths of its way (T318). */
+  wash: PuffTuning & { every: number };
   /** How much of the water's speed the silt takes. */
   drift: number;
   /** Never more puffs than this at once; the oldest goes. */
@@ -60,6 +62,8 @@ export class SiltField {
   readonly puffs: SiltPuff[] = [];
   private walked = 0;
   private side = 1;
+  /** Where the last puff of a wash rose. */
+  private washed: { x: number; y: number } | null = null;
   private last: { x: number; y: number; mode: string; depth: number } | null = null;
 
   constructor(
@@ -117,6 +121,20 @@ export class SiltField {
         );
       }
     }
+  }
+
+  /** Something large rushes over the bed at `at`, or null once it has gone by. */
+  wash(at: { x: number; y: number } | null): void {
+    const { wash } = this.tuning;
+    const last = this.washed;
+    if (at && last && Math.hypot(at.x - last.x, at.y - last.y) < wash.every * this.bl) return;
+    this.washed = at && { x: at.x, y: at.y };
+    if (at) this.add(at, wash);
+  }
+
+  /** A puff as from a flip, where the tail of a molting shrimp comes free (T325). */
+  kick(x: number, y: number): void {
+    this.add({ x, y }, this.tuning.kick);
   }
 
   /** How a puff looks now: its size in body lengths and how thick, 0 to 1. */

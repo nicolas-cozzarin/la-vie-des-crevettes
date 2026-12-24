@@ -7,8 +7,10 @@ import type { AreaDef } from './types';
  * shrimp only swims there, and its shadow fades out (T122). The map and what
  * happens here are in docs/11-world-catalogue.md.
  *
- * The player comes in from the shadow on the right. One body length here is
- * 158 pixels: the shrimp is an adult, 17 cm long.
+ * The player comes in from the shadow on the right, molts under the last rock,
+ * and rides the current to the others in about half a minute, with a fish on
+ * the way (D61, T320 to T322). One body length here is 158 pixels: the shrimp
+ * is an adult, 17 cm long.
  */
 
 const BL = 158;
@@ -16,23 +18,27 @@ const BL = 158;
 const PX_PER_CM = BL / 17;
 
 /** Where the litter drifts overhead, slowly, wrapping round. */
-const SURFACE = { x: 2400, y: 300, w: 3200, h: 5400 };
+const SURFACE = { x: 2400, y: 300, w: 10600, h: 5400 };
+
+/** The current's speed over most of the blue, about 1.25 body lengths a second (T320). */
+const CURRENT = { edges: 70, middle: 130, inward: 50, back: 70 };
 
 export const openSea: AreaDef = {
   id: 'openSea',
-  size: { w: 6000, h: 6000 },
+  size: { w: 14000, h: 6000 },
   bodyLengthPx: BL,
   ground: 'sea.blue',
   // The deep: darkest toward the deepest point, fading into the blue (doc 04).
   washes: [{ image: 'sea.deep', x: 1200, y: 3000, width: 8400 }],
   // The bed lies under the shelf only, its last sand fading into the blue; beyond it is open water.
   bed: {
-    zone: { x: 5050, y: 0, w: 950, h: 6000 },
+    zone: { x: 13050, y: 0, w: 950, h: 6000 },
     fade: 650,
     image: 'channel.bed',
     water: '#0A2E6E',
   },
-  spawn: { x: 5700, y: 2300, heading: Math.PI },
+  // The last rock is in view from here.
+  spawn: { x: 13720, y: 2780, heading: Math.PI },
   // Deep, quiet water; the eye reaches a little way. Marine snow sinks through it.
   light: { murk: 'channel.murk' },
   snow: true,
@@ -40,7 +46,7 @@ export const openSea: AreaDef = {
   obstacles: [],
   // The last rock of the shelf, its underside the shelter for the third molt, the only one here.
   cover: [
-    { id: 'ledge', kind: 'overhang', x: 5420, y: 3150, r: 150, image: 'sea.ledge', width: 640 },
+    { id: 'ledge', kind: 'overhang', x: 13420, y: 3150, r: 150, image: 'sea.ledge', width: 640 },
   ],
 
   // Three pieces floating overhead, drifting slowly (doc 11, "Litter"; T53).
@@ -51,12 +57,12 @@ export const openSea: AreaDef = {
       drift: { x: -4, y: 2, within: SURFACE },
     },
     {
-      ...waste('waste.2', 'foam', 3300, 3700, PX_PER_CM, -0.2),
+      ...waste('waste.2', 'foam', 7300, 3600, PX_PER_CM, -0.2),
       layer: 'surface',
       drift: { x: -3, y: -2, within: SURFACE },
     },
     {
-      ...waste('waste.3', 'bottle', 4300, 4600, PX_PER_CM, 0.5),
+      ...waste('waste.3', 'bottle', 10900, 2300, PX_PER_CM, 0.5),
       layer: 'surface',
       drift: { x: -5, y: 1, within: SURFACE },
     },
@@ -64,19 +70,51 @@ export const openSea: AreaDef = {
 
   shrimp: [
     // The shoal comes out of the shadow with the player, onto the last of the shelf.
-    { id: 'nacre', who: 'nacre', x: 5850, y: 2150, heading: Math.PI },
-    { id: 'brise', who: 'brise', x: 5880, y: 2420, heading: Math.PI },
-    { id: 'ecume', who: 'ecume', x: 5780, y: 2600, heading: 3.0 },
-    { id: 'young.1', who: 'young', x: 5900, y: 1980, heading: 3.3 },
-    { id: 'young.2', who: 'young', x: 5650, y: 2050, heading: 2.9 },
-    { id: 'young.3', who: 'young', x: 5600, y: 2650, heading: 3.1 },
+    { id: 'nacre', who: 'nacre', x: 13830, y: 2600, heading: Math.PI },
+    { id: 'brise', who: 'brise', x: 13800, y: 2960, heading: Math.PI },
+    { id: 'ecume', who: 'ecume', x: 13690, y: 3010, heading: 3.0 },
+    { id: 'young.1', who: 'young', x: 13850, y: 2380, heading: 3.3 },
+    { id: 'young.2', who: 'young', x: 13620, y: 2480, heading: 2.9 },
+    { id: 'young.3', who: 'young', x: 13540, y: 2820, heading: 3.1 },
   ],
   // Others have come, and keep loosely together in the blue (doc 11, zone D; T123).
   gathering: 'D',
 
+  // Past the shelf the water runs to the others, and draws in toward them from
+  // above and below. Among them it is nearly still (T320).
+  currents: [
+    { zone: { x: 3700, y: 0, w: 9200, h: 6000 }, vx: -CURRENT.edges, vy: 0 },
+    { zone: { x: 4300, y: 0, w: 8100, h: 6000 }, vx: -CURRENT.middle, vy: 0 },
+    { zone: { x: 3700, y: 0, w: 9200, h: 2100 }, vx: 0, vy: CURRENT.inward },
+    { zone: { x: 3700, y: 4000, w: 9200, h: 2000 }, vx: 0, vy: -CURRENT.inward },
+    // Where the place ends, it turns back.
+    { zone: { x: 0, y: 0, w: 800, h: 6000 }, vx: CURRENT.back, vy: 0 },
+  ],
+  // It runs once she is full grown: before that, nothing takes her from the only shelter.
+  currentsAfter: 's5.molt',
+  // The shoal goes ahead of her, from the rock to the middle of the gathering (T320).
+  journey: [
+    { x: 13300, y: 2850 },
+    { x: 12600, y: 2950 },
+    { x: 3200, y: 3050 },
+  ],
+
+  // A hunting fish crosses her way in the blue (T321).
+  threats: ['fish'],
+  triggers: [
+    {
+      id: 'fish.blue',
+      zone: { x: 4600, y: 0, w: 6000, h: 6000 },
+      once: true,
+      from: 'aside',
+    },
+  ],
+  // Nothing shows in the blue where the place ends (T303).
+  openEdges: ['left', 'top', 'bottom'],
+
   zones: [
-    { id: 'A', zone: { x: 4700, y: 0, w: 1300, h: 6000 } },
-    { id: 'B', zone: { x: 2200, y: 0, w: 2500, h: 6000 } },
+    { id: 'A', zone: { x: 12700, y: 0, w: 1300, h: 6000 } },
+    { id: 'B', zone: { x: 2200, y: 0, w: 10500, h: 6000 } },
     // In the deep, once, a long call from very far away. Heard by staying (doc 11, `thing.longSound`).
     { id: 'C', zone: { x: 0, y: 0, w: 2200, h: 6000 }, discovery: 'thing.longSound', after: 8 },
     { id: 'D', zone: { x: 2400, y: 2350, w: 1600, h: 1400 } },
@@ -89,7 +127,7 @@ export const openSea: AreaDef = {
   ],
 
   // Back over the shelf, in the free life.
-  exits: [{ to: 'shadow', zone: { x: 5910, y: 0, w: 90, h: 6000 }, back: true }],
+  exits: [{ to: 'shadow', zone: { x: 13910, y: 0, w: 90, h: 6000 }, back: true }],
 
   scatter: [],
 };

@@ -32,6 +32,8 @@ export interface MixTuning {
   /** Low-pass on music and ambience, in Hz: open, and hidden under cover. */
   open: number;
   hidden: number;
+  /** The same, deep in a cave (the boulders; T180). */
+  cave: number;
   /** The shrimp's own sounds while soft after a molt. */
   soft: { level: number; bright: number };
   /** The ambience comes forward while frozen. */
@@ -53,6 +55,8 @@ export interface MixInput {
   dark: number;
   /** Asleep (T136): the music and the ambience are softer. Left out, awake. */
   asleep?: boolean;
+  /** How far under a great rock, 0 in the open to 1 (T180). Left out, in the open. */
+  underRock?: number;
 }
 
 /** Levels for the engine. Gains are 1 as recorded; filters are in Hz. */
@@ -129,6 +133,8 @@ export class SoundMix {
         ? t.bright.content
         : t.bright.normal;
     const softer = input.asleep === true ? t.asleep : 1;
+    // By octaves, as the ear hears it.
+    const rock = t.open * (t.cave / t.open) ** (input.underRock ?? 0);
     let uneasy = 0;
     if (afraid) uneasy = t.uneasy.afraid;
     else if (input.wary && this.waryFrom > 0) {
@@ -141,7 +147,7 @@ export class SoundMix {
       chime: input.mood === 'social' ? t.chime : 0,
       shimmer: input.mood === 'curious' ? t.shimmer : 0,
       ambience: (input.frozen ? t.frozenAmbience : 1) * softer,
-      muffle: input.hidden ? t.hidden : t.open,
+      muffle: input.hidden ? Math.min(t.hidden, rock) : rock,
       own: input.frozen ? 0 : input.soft ? t.soft.level : 1,
       ownBright: input.soft ? t.soft.bright : t.open,
       heard: 1 - input.dark,

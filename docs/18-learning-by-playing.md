@@ -88,7 +88,7 @@ Twenty-nine items, counting the sting. **Ready**: the source was read and no rul
 
 | Id | The player does and feels | What it teaches | Standing |
 |----|---------------------------|-----------------|----------|
-| `toLight` | For the first 10 s the larva cannot eat and barely steers. Its body leans by itself toward the paler water | A newly hatched shrimp lives on its yolk and swims toward light | Ready. FAO |
+| `toLight` | For the first 6 s the larva cannot eat and barely steers. Its body leans by itself toward the paler water | A newly hatched shrimp lives on its yolk and swims toward light | Ready. FAO |
 | `shapes` | The larva changes shape twice. Each change takes one second, with a soft chime | It passes through twelve stages in three forms before it looks like a shrimp | Ready. FAO. Already in the game as T42 |
 | `tailFirst` | In its third shape the larva travels tail first, in small backward hops. Steering is unchanged | The last larval form swims backward | To check. From hatchery manuals, by memory |
 | `rideTide` | In the haze the water runs toward the coast for 12 s, then back for 8 s. Moving while it runs in lifts the larva into the flow. Holding Hide while it runs out drops the larva to the bed, where it holds | Young shrimp reach the coast by rising on the incoming tide and settling on the outgoing one | Ready. CRIALES2011, FAO |
@@ -242,7 +242,7 @@ For the page "What shrimp feel". Same rules as doc 07. Each is a draft until its
 
 | Id | Unlocks on | Source | English | Français |
 |----|-----------|--------|---------|----------|
-| `card.toLight` | The end of the first 10 s of Drift | FAO | A whiteleg shrimp hatches as a nauplius. It lives on its yolk and swims toward light. | La crevette à pattes blanches naît sous forme de nauplius. Elle vit sur ses réserves et nage vers la lumière. |
+| `card.toLight` | The end of the first 6 s of Drift | FAO | A whiteleg shrimp hatches as a nauplius. It lives on its yolk and swims toward light. | La crevette à pattes blanches naît sous forme de nauplius. Elle vit sur ses réserves et nage vers la lumière. |
 | `card.shapes` | The second change of shape | FAO | Before it looks like a shrimp, a larva passes through twelve stages: six as a nauplius, three as a protozoea, three as a mysis. | Avant de ressembler à une crevette, la larve passe par douze stades : six de nauplius, trois de protozoé, trois de mysis. |
 | `card.rideTide` | Landfall | CRIALES2011 | Young pink shrimp in Florida rose into the water at night when the tide ran toward the coast, and rested near the bottom when it ran back. The tide did the travelling. | En Floride, de jeunes crevettes roses montaient dans l'eau, la nuit, quand la marée portait vers la côte, et se posaient près du fond quand elle repartait. C'est la marée qui faisait le voyage. |
 | `card.footTaste` | The fifth patch found on foot | EAP2020. Built (T166) | A shrimp does not taste with its mouth alone. Whiteleg shrimp found food with their short antennae, and the sensors on their legs and mouthparts governed how much they ate. | Une crevette ne goûte pas qu'avec la bouche. Des crevettes à pattes blanches trouvaient leur nourriture avec leurs antennules, et les capteurs de leurs pattes et de leurs pièces buccales réglaient la quantité qu'elles mangeaient. |
@@ -361,8 +361,8 @@ What happens, with the tide carrying the shoal past:
 
 1. The water changes taste. The shoal slows. Narration, a "must" line: "The water tastes wrong here."
 2. Nacre stops short. Brise goes to the mesh. If the player goes too, a shrimp on the other side comes up, and two antennae touch through the mesh. It counts as a greeting.
-3. Narration: "Others, like you. So many."
-4. The tide pulls. The shoal moves on. The one behind the mesh stays at it. Narration: "They do not follow."
+3. Narration: "Behind this mesh, there are many others like you."
+4. The tide pulls. The shoal moves on. The one behind the mesh stays at it. Narration: "They cannot get out."
 
 Nobody is hurt and nothing is explained. The place gets a journal entry with a drawing and a name, "The wall", and no words, as "The shadow" has. The card `card.inPonds` unlocks here.
 
@@ -378,7 +378,7 @@ D39 decides that it exists. Built as release 1.1 (T152 to T158). The author play
 
 **What it is not.** No story steps, challenges or achievements. No names. Nothing to fail: the player cannot lose, and every key keeps working. No death, no wound and no body is ever shown (rule 2). No feed is shown being eaten (rule 1, T49).
 
-**An aim** (T190). The narrator says it, and it stays small at the top left until it is done, on the farm only. Done, it is struck through, and its fact is said. Not done, it goes after its longest time without the stroke, and the life goes on. The rules are in `src/core/farm/aims.ts`.
+**An aim** (T190). The narrator says it, and it stays small at the top left until it is done. The story of the wild life has its own since D57 (doc 12, "The aim"). Done, it is struck through, and its fact is said. Not done, it goes after its longest time without the stroke, and the life goes on. The rules are in `src/core/progress/aims.ts`.
 
 #### The farm (T50)
 

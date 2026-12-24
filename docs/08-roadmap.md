@@ -1,6 +1,6 @@
 # 08. Roadmap
 
-Status: 2026-12-23. What is built, what is next, and how to know that a piece is done. How the finished steps were planned and built is in [log/steps-built.md](log/steps-built.md).
+Status: 2026-12-24. What is built, what is next, and how to know that a piece is done. How the finished steps were planned and built is in [log/steps-built.md](log/steps-built.md).
 
 ## Releases
 
@@ -13,12 +13,19 @@ Status: 2026-12-23. What is built, what is next, and how to know that a piece is
 | 1.1 Another life | The farm: the tank, the bag, the pond, the last night (D39, doc 18) | Built and published. Made clearer (D50, T190 to T194), built. "Another pond" (D51), built |
 | The pieces dropped from the plan | A note under nineteen discoveries (T165), the cards `footTaste`, `rightSand`, `notAllSame` and `ebb` (T166), the carnet's key said once, a word for one not yet grown (T167) | Built |
 | Danger remembered | With Sense, a violet ribbon to where a predator stood or struck, and to an anemone that stung. The other shrimp keep away from the place (doc 10, "Danger memory"; T205 to T207) | Built |
+| Aims in the wild life | One small aim at a time during the story, its key each time, Sense leading the way, and an arrow for a player who is lost (D57, T300 to T304) | Built |
+| A short start, buttons taught | The Drift in about 45 s, a lesson for each button when it is first of use, and all the commands in the pause menu (D58, T305 to T309) | Built. Left: the author's eye on the words (doc 09, open 125) |
 | 1.0 Free life | Every place open, the next generation | Built (T163). Left: the check of speed below |
-| The coast after the story | D52, doc 17. In parts that can each be played: the tide and the tide pools (T220 to T224), the cove and the reef, the boulders and the blue edge, the coast's map in the carnet | The tide pools, the cove (T225), the reef (T226 to T228), the boulders (T230 to T232), the blue edge (T233, T234) and the map (T235) built, with their lines and notes, which the author accepted (T229). Left of them: the lines to be recorded, and their own music and sounds (T223) |
+| The coast after the story | D52, doc 17. In parts that can each be played: the tide and the tide pools (T220 to T224), the cove and the reef, the boulders and the blue edge, the coast's map in the carnet | The tide pools, the cove (T225), the reef (T226 to T228), the boulders (T230 to T232), the blue edge (T233, T234) and the map (T235) built, with their lines and notes, which the author accepted (T229), spoken in both languages, and their own music and sounds (T180) |
 | A gamepad | The whole game played with one, menus and carnet included (D55, doc 03, T275 to T278) | Built. Left: tried with a real one, and the author's eye on its few texts (doc 09, open 110 to 112) |
 | A page for teachers | `enseignants.html` and `teachers.html`, beside the game (D56, T280 to T283) | Built and published, on the defaults of open 115 to 119 |
 | Painted art | One place at a time (D54). The mangrove is painted whole (T265 to T270), and so are the shrimp (T271, T272), the lagoon (T273, T274), the channel (T285, T286), the open sea (T287), the farm (T288, T289), the animals (T290, T291), the litter (T293), the Drift (T294) and the five places of the coast after the story (T340 to T344) | Built |
-| Later | More languages, the other three stretches of doc 17 | |
+| Plain narration | Every hard line of the narrator in everyday words, each said only when it is true on the screen (D59, T310 to T312) | Built. Left: the changed lines to be recorded again, and the author's eye on them (doc 09, open 128) |
+| A real chase | The long fish follows the shrimp while it sees her, in the lagoon, the channel and wherever it hunts (D60, doc 10, T315 to T319) | Built. Left: the author's eye on how it feels |
+| The shell, the net, the sounds | After the author's first full play: the change of shell from close, with its labels (D62, T325 to T327); the net's wall of dust, shaking bed and torn plants (D63, T330 to T333); quieter effects and steps of many small taps (T181, T182); the mangrove's mud balls, barnacles and breathing roots (T295 to T299) | Built. Left: the author's eye and ear on them |
+| A livelier open sea | About two minutes from arriving to the eggs: a current that carries her, the others seen from far, one chase on the way, a shorter ending (D61, doc 11, T320 to T323) | Built. Left: the author's eye on it (doc 09, open 134, 135) |
+| Argentine Spanish | The whole game in a third language, as spoken in Argentina (D64, doc 20, T335 to T339) | Built, as text. Left: the voice, and the author's eye on the words (doc 09, open 143) |
+| Later | The other three stretches of doc 17 | |
 
 ## Next
 

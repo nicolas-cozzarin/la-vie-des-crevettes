@@ -36,6 +36,9 @@ export interface ScentSnapshot {
   kind: RibbonKind;
   id: string;
   alpha: number;
+  /** Where it points. */
+  x: number;
+  y: number;
 }
 
 /**
@@ -87,6 +90,8 @@ export class ScentField {
       kind: drawn.kind,
       id: drawn.ribbon.id,
       alpha: drawn.alpha,
+      x: drawn.ribbon.x,
+      y: drawn.ribbon.y,
     }));
   }
 

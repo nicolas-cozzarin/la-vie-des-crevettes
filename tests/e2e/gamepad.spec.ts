@@ -82,10 +82,29 @@ async function look(page: Page): Promise<void> {
 const down = (page: Page, button: number) => set(page, button, 1);
 const up = (page: Page, button: number) => set(page, button, 0);
 
+/**
+ * A short press: down until the game has looked at the pad, then up. Both in
+ * the page, since a trip to it and back takes a frame each way: where a frame
+ * is slow, the press would last long enough to count as held.
+ */
 async function press(page: Page, button: number): Promise<void> {
-  await down(page, button);
-  await look(page);
-  await up(page, button);
+  await page.evaluate(
+    (at) =>
+      new Promise<void>((done) => {
+        const push = (pressed: boolean): void => {
+          const pad = (window as unknown as PadWindow).fakePad;
+          if (pad) pad.buttons[at] = { pressed, touched: pressed, value: pressed ? 1 : 0 };
+        };
+        push(true);
+        requestAnimationFrame(() =>
+          requestAnimationFrame(() => {
+            push(false);
+            done();
+          }),
+        );
+      }),
+    button,
+  );
   await look(page);
 }
 

@@ -5,6 +5,7 @@ import { COLORS, DEPTH, GAME_HEIGHT, GAME_WIDTH } from '../config';
 import { Activity, type OtherShrimp } from '../core/activity/Activity';
 import { Bonds } from '../core/bonds/Bonds';
 import { EventBus } from '../core/events';
+import { burrowOf } from '../core/creatures/crab';
 import { FoodPatch } from '../core/food/FoodPatch';
 import { Underfoot } from '../core/food/underfoot';
 import { FeelingsModel, type FeelingsChange } from '../core/feelings/FeelingsModel';
@@ -27,13 +28,15 @@ import { Glare } from '../core/world/glare';
 import { approach, rotateToward } from '../core/movement/angles';
 import { moveCircle, type Bounds, type Obstacle } from '../core/movement/collision';
 import { isClear } from '../core/npc/steer';
-import { carried, currentAt, inCurrent } from '../core/movement/currents';
+import { carried, currentAt, inCurrent, runAt, type Current } from '../core/movement/currents';
+import { amongOthers } from '../core/npc/gathering';
 import { doingNow } from '../core/journal/fieldNotes';
 import { AFLOAT_BELOW, overBed } from '../core/movement/openWater';
 import { pickMissing } from '../core/npc/losses';
 import { seededRandom, seedOf } from '../core/random';
 import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/scent/ribbons';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
+import { ChaseView } from '../core/threat/chaseView';
 import type { ThreatEvent } from '../core/threat/ThreatDirector';
 import { distanceToCover, isUnder, nearestCover } from '../core/world/cover';
 import { underRock } from '../core/coast/cave';
@@ -46,8 +49,10 @@ import { CHALLENGE_TARGETS } from '../data/challenges';
 import { COAST_FOODS, FOOD_KINDS, type FoodKind, type LifeStage } from '../core/world/kinds';
 import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
-import { gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
+import { atSide, gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { isFree, lifeAfter, newLife, type Life } from '../core/progress/life';
+import type { LessonId } from '../core/progress/lessons';
+import type { StoryMoment } from '../core/progress/storyAims';
 import { isWayOpen } from '../core/progress/wayOut';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
 import { ACTIONS } from '../core/input/actions';
@@ -67,6 +72,8 @@ import {
 } from '../data/areas';
 import type { AreaDef } from '../data/areas/types';
 import { FOODS } from '../data/foods';
+import { AIM_PROMPTS } from '../data/aims';
+import { COMPANIONS } from '../data/shrimp';
 import { FARM_LINES, FARM_SAID, saidWithChange } from '../data/story';
 import {
   BLOWHOLE,
@@ -75,6 +82,7 @@ import {
   BOND,
   BURROW,
   CAMERA,
+  CHASE_VIEW,
   CREATURES,
   CLOUDS,
   CURIOSITY,
@@ -93,6 +101,7 @@ import {
   HABIT,
   HIDE,
   HUNGER,
+  LESSON,
   LOSSES,
   MOLT,
   MOOD,
@@ -127,17 +136,21 @@ import { paintedFile, paintedIn } from '../data/painted';
 import { loadPainted } from '../art/paintedFiles';
 import { onPageLeave } from '../platform/pageLeave';
 import { loadArea, type CoverHandle, type LoadedArea, type Picture } from '../systems/AreaLoader';
-import { Creatures, LIVE_KINDS, THREAT_KINDS } from '../systems/Creatures';
+import { Creatures, LIVE_KINDS, pelletsOf, THREAT_KINDS } from '../systems/Creatures';
 import { AudioDirector } from '../systems/AudioDirector';
 import { DayNight } from '../systems/DayNight';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Rim } from '../systems/Rim';
 import { keepLife, keepOtherLife } from '../systems/keep';
-import { Molting } from '../systems/Molting';
+import { CLOSE, Molting } from '../systems/Molting';
+import { MoltView } from '../systems/MoltView';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
+import { KeyTeacher } from '../systems/KeyTeacher';
 import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
+import { StoryGuide } from '../systems/StoryGuide';
+import { WayArrow } from '../systems/WayArrow';
 import { StoryTeller, type StoryFrame } from '../systems/StoryTeller';
 import { Threats } from '../systems/Threats';
 import { TidalShore } from '../systems/TidalShore';
@@ -149,6 +162,7 @@ import { ShedShells } from '../systems/ShedShells';
 import { DriftingFoods } from '../systems/DriftingFoods';
 import { Streaks } from '../systems/Streaks';
 import { EggCloud } from '../entities/EggCloud';
+import { FarOthers } from '../entities/FarOthers';
 import { SeaSnow } from '../entities/SeaSnow';
 import { Shoal } from '../systems/Shoal';
 import { Travellers } from '../systems/Travellers';
@@ -186,12 +200,15 @@ export interface PlayData {
   from?: PlayableArea;
   /** The colour it fades in from: black, unless the place before ended in light, as the bag does. */
   arrivingFrom?: { r: number; g: number; b: number };
+  /** Cards found in the place before whose facts were not said there: said here, after the first line (T305). */
+  facts?: readonly string[];
   /** "Another pond" (D51): what has changed in the farm's pond so far. Left out, the farm's own life. */
   changes?: readonly PondChange[];
 }
 
 /** The player's shrimp on the event bus. */
 const PLAYER = 'player';
+const NOTHING: ReadonlySet<LessonId> = new Set();
 /** How firmly the antennae turn to where the pond draws the shrimp, 0 to 1. */
 const CALLED = 0.75;
 /** BL from the gate within which the wild one at its screen can be seen. */
@@ -199,7 +216,7 @@ const SEES_GATE = 4.5;
 
 /**
  * The things of an area the shrimp can come to know: its creatures, its
- * foods, and the landmarks and covers that have a journal entry. A food is
+ * foods, and the landmarks, obstacles and covers that have a journal entry. A food is
  * found by tasting it.
  */
 function discoverables(area: AreaDef): Discoverable[] {
@@ -215,14 +232,22 @@ function discoverables(area: AreaDef): Discoverable[] {
       // An animal that moves is found where it is now, not where it started.
       ref: LIVE_KINDS.has(creature.kind) ? creature.id : undefined,
     });
+    // On the bank, out of reach: they are found by looking at them from the water (T295).
+    if (creature.kind === 'fiddlerCrab') {
+      things.push({
+        id: 'thing.crabPellets',
+        kind: 'thing',
+        ...burrowOf(creature, area.bodyLengthPx ?? 110),
+        ref: pelletsOf(creature.id),
+        within: CREATURES.pellets.seen,
+      });
+    }
   }
   for (const food of area.food ?? []) {
     things.push({ id: `food.${food.kind}`, kind: 'food', x: food.x, y: food.y });
   }
-  for (const landmark of area.landmarks ?? []) {
-    if (landmark.discovery) {
-      things.push({ id: landmark.discovery, kind: 'thing', x: landmark.x, y: landmark.y });
-    }
+  for (const { discovery, x, y } of [...area.obstacles, ...(area.landmarks ?? [])]) {
+    if (discovery) things.push({ id: discovery, kind: 'thing', x, y });
   }
   for (const shell of area.shedShells ?? []) {
     things.push({ id: 'thing.shedShell', kind: 'thing', x: shell.x, y: shell.y });
@@ -255,6 +280,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** The free life: every way out open, and no story steps (doc 02; T163). */
   private free = false;
   private arrivingFrom = { r: 0, g: 0, b: 0 };
+  private factsBefore: readonly string[] = [];
   private start: { x: number; y: number } | null = null;
   private area!: AreaDef;
   private loaded!: LoadedArea;
@@ -269,6 +295,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private mover!: Mover;
   private view = { x: 0, y: 0 };
   private lead = { x: 0, y: 0 };
+  /** The view drawn back while the hunting fish is about (T318). */
+  private chaseView!: ChaseView;
 
   private bus!: EventBus<GameEvents>;
   private feelings!: FeelingsModel;
@@ -300,6 +328,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private memory!: RibbonMemory;
   /** Sense shows a danger ribbon now, long enough to be seen (T207). */
   private sensedDanger = false;
+  /** Sense shows at least one trail (doc 13, `narr.c1.sensed`). */
+  private trails = false;
   /** Seconds of play, for the ribbon memory. */
   private clock = 0;
   /** The patch of the meal under way, once the mouth is on it, and whether it is a first taste. */
@@ -374,7 +404,18 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private eggs: EggCloud | null = null;
   /** How much the view has closed in on the egg it follows. */
   private spawnZoom = 1;
-  /** Seconds with no key held. */
+  /** How far the view has drawn back over open water (T322). */
+  private seaZoom = 1;
+  /** One among the others gathered in the blue: a hunter no longer tells her apart (T321). */
+  private amongMany = false;
+  /** The others seen from far off, where some are gathered (T322). */
+  private farOthers: FarOthers | null = null;
+  /** The place's currents at their full run, and the share of it that runs now (T320). */
+  private fullCurrents: readonly Current[] = [];
+  private flow = 1;
+  /** The facts that the spawning left unsaid, for the next life's Drift (T323). */
+  private untold: string[] = [];
+  /** Seconds with no key held among the others, and no hunter about. */
   private stillFor = 0;
   /** Still among the others and not full grown, and told so (doc 13, `narr.c5.notYet`; T167). */
   private toldNotYet = false;
@@ -385,6 +426,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private threats!: Threats;
   /** The player's molt (step 8), and how far the view has eased out with it. */
   private molting!: Molting;
+  /** The molt from close, and its labels (T325, T326). */
+  private moltView!: MoltView;
   /** Clumsy after the molt, until the balance is found again (doc 18, `unsteady`; T132). */
   private unsteady!: Unsteady;
   /** Leaves drifting overhead, and getting used to their shadows (doc 18, `habit`; T133). */
@@ -442,6 +485,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** The story and its narration. None in explore mode. */
   private narrator: Narrator | null = null;
   private teller: StoryTeller | null = null;
+  /** The story's aim, small on the screen. None in the free life, nor on the farm, which has its own (D57). */
+  private guide: StoryGuide | null = null;
+  /** The buttons, taught as they are first of use (D58). None on the farm, where they are known. */
+  private teacher: KeyTeacher | null = null;
+  private arrow: WayArrow | null = null;
 
   constructor() {
     super('Play');
@@ -460,6 +508,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.from = data.from;
     this.free = !this.explore && storyArea(this.areaId) !== null && isFree(this.life);
     this.arrivingFrom = data.arrivingFrom ?? { r: 0, g: 0, b: 0 };
+    this.factsBefore = data.facts ?? [];
   }
 
   preload(): void {
@@ -474,12 +523,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     });
     const usual = areaFor(this.areaId).spawn;
     const cameBack = placed.spawn.x !== usual.x || placed.spawn.y !== usual.y;
-    // Currents that run with the tide or the surf change as it does: this place has its own.
+    // Currents that run with the tide, the surf or the story change as it does: this place has its own.
     const area: AreaDef =
-      placed.shore || placed.coast
+      placed.shore || placed.coast || placed.currentsAfter
         ? { ...placed, currents: (placed.currents ?? []).map((current) => ({ ...current })) }
         : placed;
     this.area = area;
+    this.fullCurrents = placed.currents ?? [];
+    this.flow = this.flowGoal;
     this.setClock(cameBack);
     this.tidal = area.shore
       ? new TidalShore(this, area, area.shore, coastSeconds(this.life))
@@ -513,6 +564,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       ? new LeafShadows(this, { ...area, leaves: area.leaves }, this.bodyLengthPx)
       : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
+    // Only now, as the streaks look for water that can run fast.
+    if (area.currentsAfter) runAt(area.currents ?? [], this.fullCurrents, this.flow);
     this.snow = area.snow ? new SeaSnow(this, area.snow === 'rises') : null;
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
     this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
@@ -529,12 +582,22 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.spawning = new Spawning(SPAWN);
     this.eggs = null;
     this.spawnZoom = 1;
+    this.untold = [];
     this.stillFor = 0;
     this.toldNotYet = false;
     this.onTheMove = 0;
     this.rim = new Rim();
     const obstacles = this.loaded.obstacles;
 
+    // Kept out over the deep with the last shell still to change: back by the only shelter (T320).
+    if (
+      this.start &&
+      this.flow === 0 &&
+      overBed(area.bed, this.start.x, this.start.y) < AFLOAT_BELOW
+    ) {
+      this.start = null;
+      this.keptAt = null;
+    }
     const asked = this.start ? { ...area.spawn, ...this.start } : area.spawn;
     // Kept where the sea has since gone out: in the water nearest to there.
     const spawn = water
@@ -685,6 +748,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       ? new Travellers(this, this.shoal, area, this.bodyLengthPx, obstacles, bounds)
       : null;
     this.gather(area, obstacles);
+    this.farOthers = area.gathering ? new FarOthers(this, SEA.gathering.count) : null;
+    this.seaZoom = this.seaZoomGoal;
+    this.amongMany = false;
     this.pond = area.pond ? new Pond(this, area.pond, this.bodyLengthPx, area.id) : null;
     this.farm =
       area.farmPond && farmPlace(this.areaId)
@@ -737,10 +803,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
               return life.stepsDone.has('s1.sense') && !life.stepsDone.has('s1.bird');
             }
             if (id === 'net') return !life.stepsDone.has('s4.net');
+            if (id === 'fish.blue') {
+              return life.stepsDone.has('s5.molt') && !life.stepsDone.has('s5.spawn');
+            }
             return !id.startsWith('fish.') || !life.stepsDone.has('s3.fish2');
           }
         : undefined,
-      ambient: story ? ambientInStory(area.id, life.stepsDone) : undefined,
+      ambient:
+        area.id === 'openSea' ? 0 : story ? ambientInStory(area.id, life.stepsDone) : undefined,
       netPassed: life.stepsDone.has('s4.net'),
     });
     this.shoal.watch(this.threats);
@@ -753,6 +823,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     );
     // The body has the size of its molts, and the view with it.
     if (place) this.molting.restore(life.molts, DRAWN_FOR[this.areaId]);
+    this.moltView = new MoltView(this.molting, this.bodyLengthPx, () => app.settings.reducedMotion);
     camera.setBackgroundColor(COLORS.deepTeal);
     this.presenter = new MoodPresenter(camera, {
       hud: () => this.hud,
@@ -763,20 +834,24 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     });
     this.view = { x: spawn.x, y: spawn.y };
     this.lead = { x: 0, y: 0 };
+    this.chaseView = new ChaseView(CHASE_VIEW, this.bodyLengthPx);
     this.aim();
     if (this.arriving) {
       const { r, g, b } = this.arrivingFrom;
       camera.fadeIn(STORY.leaveFade * 1000, r, g, b);
     }
 
-    // In the other life's pond the keys are known: no first hints.
-    this.scene.launch('Hud', { larva: false, hints: !farmPlace(this.areaId) });
+    // Said each time: a scene launched with nothing keeps what it was launched with before.
+    this.scene.launch('Hud', { dark: false });
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: this.areaId,
       bus: this.bus,
       hud: () => this.hud,
-      walkSpeed: MOTION.walkSpeed * this.bodyLengthPx,
+      pace: {
+        walk: MOTION.walkSpeed * this.bodyLengthPx,
+        swim: MOTION.swimSpeed * this.bodyLengthPx,
+      },
       favourite: () => this.favourite,
       music: !farmPlace(this.areaId),
     });
@@ -807,6 +882,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // The story of this place, told one line at a time.
     this.narrator = null;
     this.teller = null;
+    this.guide = story ? new StoryGuide(() => this.hud) : null;
+    const teacher = new KeyTeacher(() => this.hud, life);
+    this.teacher = farmPlace(this.areaId) || teacher.finished ? null : teacher;
+    this.bus.on('greeting', ({ a, b }) => {
+      if (a === PLAYER || b === PLAYER) this.teacher?.did('greet');
+    });
+    this.arrow = story ? new WayArrow(this) : null;
     if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
       this.narrator = narrator;
@@ -819,6 +901,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         // The net scatters the shoal; found again, it goes on with the player (T121).
         if (id === 's4.net') this.shoal.regroupAt(this.regroupPoint());
         if (id === 's4.shoal') this.shoal.regroupAt(null);
+        // The water runs, and those who waited by the rock go on with her (T320).
+        if (id === area.currentsAfter) this.shoal.regroupAt(null);
         // Still among the others, full grown: it happens (T31, T123).
         if (id === 's5.spawn') this.beginSpawning();
       });
@@ -831,10 +915,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       if (life.stepsDone.has('s4.net') && !life.stepsDone.has('s4.shoal')) {
         this.shoal.regroupAt(this.regroupPoint());
       }
+      // Until the water runs, the shoal waits by the rock, and shows where it is (T320).
+      if (this.flow === 0) this.shoal.regroupAt(area.journey?.[0] ?? null);
       narrator.enter(place);
       this.teller.arrive();
-      // Cards that arriving unlocked: their facts follow the place's first line (D48).
-      for (const id of this.keeper.cardsOnArrival) narrator.fact(id);
+      // Cards that arriving unlocked, or the last moments of the place before: their facts follow the place's first line (D48).
+      for (const id of [...this.factsBefore, ...this.keeper.cardsOnArrival]) narrator.fact(id);
       if (this.day) this.teller.dayPhase(this.day.phase, false);
     }
     // The other life: an aim at a time, what comes of it, and the facts (D48, D50).
@@ -849,9 +935,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       this.pondStory = this.changes
         ? new ChangedPondStory(guide, this.nights, this.farm, this.changes)
-        : new PondStory(guide, this.nights, this.farm, () =>
-            this.answerMolt(this.molting.signal()),
-          );
+        : new PondStory(guide, this.nights, this.farm, () => this.beginMolt());
     }
     this.answerDay([]);
 
@@ -871,6 +955,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       zones: [...this.zones.current],
       molt: this.molting.molt.stage,
       molts: this.life.molts,
+      near: this.moltView.amount,
       unsteady: this.unsteady.active,
       leaves: this.leaves?.count ?? 0,
       farEngine: this.farEngine?.on === true,
@@ -891,7 +976,19 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       rings: this.rain?.count ?? 0,
       stain: this.rain?.showers.stain ?? 0,
       steps: [...this.life.stepsDone],
+      aim: this.guide?.current ?? null,
+      aimsDone: [...(this.guide?.done ?? [])],
+      wayShown: this.arrow?.visible === true ? (this.guide?.arrow ?? null) : null,
       spawning: this.spawning.phase,
+      seconds: this.life.playSeconds,
+      sea: this.farOthers
+        ? {
+            flow: this.flow,
+            zoom: this.seaZoom,
+            afar: this.farOthers.shown,
+            among: this.amongMany,
+          }
+        : null,
       narration: this.narrator?.showing ?? null,
       leaving: this.leavingTo,
       prompt: this.promptNow,
@@ -976,7 +1073,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           else if (key === 'leaf') this.leaves?.send(this.motion);
           else if (key === 'travellers') this.travellers?.now();
           else if (key === 'rain') this.rain?.showers.now();
-          else this.answerMolt(this.molting.signal());
+          else this.beginMolt();
         })
       : null;
 
@@ -1009,6 +1106,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.threats.destroy();
       this.molting.destroy();
       this.scent.destroy();
+      this.arrow?.destroy();
+      this.arrow = null;
       this.shoal.destroy();
       this.pond?.destroy();
       this.pond = null;
@@ -1027,10 +1126,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (this.white) return;
 
     if (actions.justPressed('pause')) {
+      this.teacher?.did('pause');
       this.openPause();
       return;
     }
     if (actions.justPressed('journal')) {
+      this.teacher?.did('journal');
       this.openJournal();
       return;
     }
@@ -1058,7 +1159,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       axisNow.x !== 0 ||
       axisNow.y !== 0 ||
       ACTIONS.some((one) => one !== 'hide' && actions.isDown(one));
-    this.stillFor = locked || anyKey ? 0 : this.stillFor + frame;
+    const { gathering } = this.area;
+    const among = gathering !== undefined && this.zones.current.has(gathering);
+    this.stillFor = locked || anyKey || !among || this.threats.about ? 0 : this.stillFor + frame;
     // Stung: slower until the rubbing is done, and slow to go back to where it hurt (doc 18).
     const sting = locked
       ? 1
@@ -1071,8 +1174,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     let dart = tailFlip;
     if (sequence.flip) dart = this.flipAway();
     if (sequence.place) {
-      this.wake();
-      this.teller?.woke();
+      const inCover = this.wake();
+      this.teller?.woke(inCover);
     }
     if (sequence.done) {
       this.feelings.stimulus('cornered');
@@ -1207,8 +1310,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.stepSleep(frame, locked, stirring);
     this.stepGlare();
     this.threats.enter(this.motion.x, this.motion.y);
-    this.threats.draw(frame);
-    this.loaded.update(frame, this.motion.x, this.motion.y);
+    this.threats.draw(frame, this.motion);
+    this.moltView.update(frame, own.x !== 0 || own.y !== 0 || darted, this.narrator);
+    this.loaded.update(frame, this.motion.x, this.motion.y, this.moltView.clear);
     this.pond?.update(frame, this.motion);
     // Passing the pond's gate finds its place in the journal (doc 11, `place.wall`).
     const passed = this.area.pond?.discovery;
@@ -1227,23 +1331,28 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.streaks.update(frame, this.cameras.main.worldView);
     this.snow?.update(frame, this.cameras.main.worldView);
     this.specks?.update(frame, this.cameras.main.worldView);
-    this.silt?.update(frame, {
-      x: this.motion.x,
-      y: this.motion.y,
-      heading: this.motion.heading,
-      mode: this.motion.mode,
-      burrowDepth: this.activity.burrowDepth,
-    });
+    this.silt?.update(
+      frame,
+      {
+        x: this.motion.x,
+        y: this.motion.y,
+        heading: this.motion.heading,
+        mode: this.motion.mode,
+        burrowDepth: this.activity.burrowDepth,
+      },
+      this.threats.rushing,
+    );
     this.bubbles?.update(frame, this.motion);
     this.stepClouds(frame);
     this.stepRain(frame);
     this.stepSpawning(frame);
+    this.stepSea(frame);
     this.rim.set(this.rimmed());
     this.rim.update(frame);
     for (const [patch, image] of this.foodImages) image.setAlpha(0.15 + 0.85 * patch.amount);
     this.stepUnderfoot(frame);
     this.wiggleLeft = Math.max(0, this.wiggleLeft - frame);
-    this.molting.draw(frame);
+    this.molting.draw(frame, this.moltView.amount);
     this.rig.setGrowth(this.molting.growth);
     this.rig.setAlpha(this.feelings.has('soft') ? MOLT.softAlpha : 1);
     const beats = this.pulse.step(frame, {
@@ -1266,6 +1375,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const pull = this.lastNight.pull / FARM.pond.last.drain.pull.to;
       this.audio.rush(pull > 0 ? Math.pow(pull, SOUND.farm.drainCurve) : 0);
     }
+    this.audio.netDrag(this.threats.drag);
     this.scrapeLiner(frame, locked, own);
     this.stepPondStory(frame);
     this.showScent(frame);
@@ -1292,13 +1402,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       soft: this.feelings.has('soft'),
       dark: this.threats.cornered.darkness,
       asleep: this.sleep.asleep,
+      underRock: this.coast?.underRock ?? 0,
       mode: this.motion.mode,
       speed: Math.hypot(this.motion.vx, this.motion.vy),
       activity: this.activity.name,
       depth: this.activity.burrowDepth,
     });
     this.follow(frame);
-    this.hud?.track(frame, own.x !== 0 || own.y !== 0, darted && !locked);
+    this.hud?.label(this.moltView.labels(this.motion, this.cameras.main));
+    this.teach(frame, own, locked, darted && !locked);
     this.keep(frame, own, locked);
   }
 
@@ -1431,8 +1543,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       x: this.motion.x,
       y: this.motion.y,
       heading: this.motion.heading,
-      // Through the molt itself the body stays tucked in, whatever the keys do.
-      hide: held('hide') || this.molting.molt.locked,
+      // Through the molt itself no key does anything: under cover it stays as it was put
+      // there, and dug in it comes out, since a prawn molts on the sand (WASSENBERG1984; T325).
+      hide: held('hide'),
       interact: held('interact'),
       sense: held('sense'),
       tailFlip: dart,
@@ -1443,7 +1556,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // One press greets, so a tap that begins and ends between two frames counts too.
       greet: held('greet') || (!locked && actions.justPressed('greet')),
       others: this.greetable,
-      sand: this.onSand,
+      // Soft, it stays on the sand and does not dig (WASSENBERG1984).
+      sand: this.onSand && this.molting.molt.stage !== 'soft',
       // Any key wakes a resting shrimp, except the one that just chose to rest.
       wake:
         !locked &&
@@ -1529,6 +1643,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const bl = this.bodyLengthPx;
     let shown: { ribbon: Ribbon; alpha: number }[] = [];
     this.sensedDanger = false;
+    this.trails = false;
     if (this.activity.name === 'sensing') {
       const range = this.discovery.range * bl;
       const unknown = this.things
@@ -1538,6 +1653,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const pinned = this.pinnedTarget();
       // In the pond's water, Sense finds only the unknown (doc 18, "Level 3").
       const tainted = this.inPondWater;
+      const aim = tainted ? null : this.aimPlace();
       const found = ribbons(
         x,
         y,
@@ -1547,12 +1663,14 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           dangers: tainted ? [] : this.dangers,
           unknown,
           pinned,
+          aim,
         },
         range,
         SENSE,
       );
       this.memory.shown(found, this.clock);
       shown = found.map((ribbon) => ({ ribbon, alpha: ribbon.strength }));
+      this.trails = found.length > 0;
       this.sensedDanger = found.some(
         ({ kind, distance }) => kind === 'danger' && distance > SENSE.short.fades * bl,
       );
@@ -1608,6 +1726,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         hunger: this.feelings.values.hunger,
         mood: this.feelings.mood,
         sensing: this.activity.name === 'sensing',
+        trails: this.trails,
         sensedDanger: this.sensedDanger,
         tucked: this.activity.tucked,
         wary: has('wary'),
@@ -1616,12 +1735,17 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         grooming: this.grooming.on,
         veryHungry: has('veryHungry'),
         visit: this.threats.director.stage !== 'idle',
+        hunter: ['idle', 'release'].includes(this.threats.director.stage)
+          ? null
+          : this.threats.director.kind,
+        foodHere: this.patches.length > 0 || (this.area.drifting ?? []).length > 0,
         nearestShrimp: nearest,
         atWayOut:
           !this.leaving &&
-          (this.area.exits ?? []).some(
+          ((this.area.exits ?? []).some(
             (exit) => !exit.back && !exit.coast && inRect(x, y, exit.zone),
-          ),
+          ) ||
+            atSide(x, y, this.area.size, this.area.openEdges ?? [], STORY.openEdge)),
         premolt: this.molting.molt.premolt,
         shoalNear: this.shoal.near(x, y, STORY.shoalNear * this.bodyLengthPx),
         burrowed: this.activity.name === 'burrowing' && this.activity.tucked,
@@ -1637,7 +1761,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         seaweedNear: this.drifting.near(x, y, STORY.seaweedNear * this.bodyLengthPx),
         zones: this.zones.current,
         netCue: this.threats.director.kind === 'net' && this.threats.director.stage === 'cue',
-        underHull: (this.threats.director.net?.gapToHull(x, y) ?? Infinity) === 0,
         stillFor: this.stillFor,
         pond: this.pond
           ? {
@@ -1648,7 +1771,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           : undefined,
         coast: this.free || this.tidal ? this.coastSeen(x, y) : undefined,
       });
-      if (teller.takeMoltDue()) this.answerMolt(this.molting.signal());
+      if (teller.takeMoltDue()) this.beginMolt();
       // Together again after the net, the shoal goes on with the player.
       const together = this.shoal.near(
         this.motion.x,
@@ -1657,7 +1780,48 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       if (this.free && together >= STORY.regrouped) this.shoal.regroupAt(null);
     }
+    const { guide } = this;
+    if (guide) {
+      const dark = this.threats.cornered.darkness;
+      const busy = this.activity.name !== 'free' || this.inPondWater;
+      guide.update(dt, this.moment(), dark);
+      guide.watch(dt, { x: this.motion.x, y: this.motion.y, bl: this.bodyLengthPx, busy }, () =>
+        this.aimPlace(),
+      );
+      this.arrow?.update(dt, this.motion, guide.arrow, dark, app.settings.reducedMotion);
+    }
     this.narrator?.update(dt);
+  }
+
+  /** What is happening, for the story's aim (doc 12, "The aim"; D57). */
+  private moment(): StoryMoment {
+    const { stage, kind } = this.threats.director;
+    // The net is only heard at first. The others show themselves from their cue.
+    const there = stage !== 'idle' && stage !== 'release' && !(kind === 'net' && stage === 'cue');
+    return {
+      chapter: this.teller?.chapter ?? 1,
+      done: this.life.stepsDone,
+      hunter: there ? kind : null,
+      molt: this.molting.molt.stage,
+      phase: this.day?.phase ?? null,
+      zones: this.zones.current,
+      over: this.leaving || this.spawning.running,
+    };
+  }
+
+  /** Where the story's aim leads, for the ribbon Sense shows that way (T302). */
+  private aimPlace(): ScentSource | null {
+    if (!this.guide) return null;
+    const { x, y } = this.motion;
+    const shrimp = this.shoal.sources;
+    return this.guide.leads(x, y, {
+      area: this.area,
+      foods: this.patches.filter((patch) => patch.amount > 0),
+      covers: this.loaded.covers,
+      shrimp,
+      companions: shrimp.filter(({ id }) => id in COMPANIONS),
+      beside: STORY.shoalNear * this.bodyLengthPx,
+    });
   }
 
   /** What the coast after the story has the narrator tell (T229). */
@@ -1686,6 +1850,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     // Tucked or dug in by day, calm: the rest can be chosen.
     // The farm's first aims bring their keys, each time (D50).
     const aim = this.pondStory?.aim;
+    // So do the story's, for as long as each is asked (D57, T301).
+    const now = this.guide?.current;
+    const how = now ? AIM_PROMPTS[now] : undefined;
     const changed = locked ? null : this.changedPrompt();
     if (changed) {
       ({ key, action } = changed);
@@ -1700,6 +1867,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     ) {
       key = 'prompt.greet';
       action = 'greet';
+    } else if (
+      !locked &&
+      this.activity.name === 'free' &&
+      how === 'prompt.hide' &&
+      this.activity.canHide(x, y, this.loaded.covers)
+    ) {
+      // To hide from a hunter, or to change shell: nothing else says that it takes a key.
+      key = 'prompt.hide';
+      action = 'hide';
     } else if (!locked && this.mayRest()) {
       key = 'prompt.rest';
     } else if (
@@ -1737,7 +1913,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       }
     }
     if (key !== this.promptNow) {
-      const asked = changed !== null || key === `prompt.${aim}`;
+      const asked = changed !== null || key === `prompt.${aim}` || key === how;
       if (key !== null && !asked) {
         const shown = this.life.promptsShown;
         const times = shown[key] ?? 0;
@@ -1747,10 +1923,65 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.promptNow = key;
       const says = key;
       this.hud?.prompt(
-        says === null ? null : () => t(says, { key: app.actionKey(action) }),
+        says === null ? null : () => t(says, { key: app.actionKey(action), how: app.how(action) }),
         action,
       );
     }
+  }
+
+  /**
+   * The buttons, one at a time, each the first time it is of use (doc 03,
+   * "Lessons"; T306): what the player has done now, and what could be done.
+   */
+  private teach(dt: number, own: { x: number; y: number }, locked: boolean, darted: boolean): void {
+    const { teacher, activity } = this;
+    if (!teacher) return;
+    if (own.x !== 0 || own.y !== 0) teacher.doing('move', dt, LESSON.moving);
+    if (this.ate) teacher.doing('eat', dt, LESSON.eating);
+    if (activity.name === 'sensing') teacher.doing('sense', dt, LESSON.sensing);
+    // Waking under cover after being cornered is not the player's doing.
+    if (activity.tucked && app.actions.isDown('hide')) {
+      teacher.did(activity.name === 'burrowing' ? 'burrow' : 'hide');
+    }
+    if (darted) teacher.did('dart');
+    const free = !locked && activity.name === 'free' && !this.leaving;
+    teacher.update(
+      dt,
+      free ? this.teachable(teacher) : NOTHING,
+      free ? this.urgent(teacher) : null,
+    );
+  }
+
+  private teachable(teacher: KeyTeacher): ReadonlySet<LessonId> {
+    const can = new Set<LessonId>(['move']);
+    const { activity } = this;
+    const { x, y } = this.motion;
+    const input = this.activityInput(0, { x: 0, y: 0 }, false);
+    const fed = teacher.knows('eat');
+    // A prompt that asks for another button is not covered by a lesson.
+    const clear = (prompt: string) => this.promptNow === null || this.promptNow === prompt;
+    if (!fed && activity.grazeable(input, this.edible)) can.add('eat');
+    if (this.teller?.wantsSense || (this.explore && fed && clear('prompt.sense'))) can.add('sense');
+    if (fed && clear('prompt.hide') && activity.canHide(x, y, this.loaded.covers)) can.add('hide');
+    if (this.teller?.wantsBurrow && activity.canBurrow(x, y, this.shelters, this.onSand)) {
+      can.add('burrow');
+    }
+    if (clear('prompt.greet') && activity.greetable(x, y, this.greetable)) can.add('greet');
+    // What nothing asks for yet waits for a quiet moment.
+    if (fed && this.promptNow === null && this.threats.director.stage === 'idle') {
+      can.add('pause');
+      if (teacher.knows('sense')) can.add('dart').add('journal');
+    }
+    return can;
+  }
+
+  /** A hunter is there, and the button that would help is not known yet: to hide here, or to get away. */
+  private urgent(teacher: KeyTeacher): LessonId | null {
+    const { stage, ring } = this.threats.director;
+    if (stage !== 'presence' && stage !== 'chase') return null;
+    const { x, y } = this.motion;
+    if (this.activity.canHide(x, y, this.loaded.covers)) return 'hide';
+    return !teacher.knows('dart') && (ring !== null || stage === 'chase') ? 'dart' : null;
   }
 
   /** In "Another pond", the key of what is asked, once it can be done here (D51). */
@@ -1896,21 +2127,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.report(this.feelings.step(dt, context));
   }
 
-  /** One step of the molt: its phases, and the body backing out of the old shell. */
+  /** One step of the molt: its phases, and the body getting out of the old shell. */
   private stepMolt(dt: number): void {
-    const { events, back } = this.molting.step(dt, this.moltSheltered(), this.motion);
-    if (back > 0) {
-      const heading = this.motion.heading;
-      const after = this.mover(
-        this.motion.x,
-        this.motion.y,
-        -Math.cos(heading) * back,
-        -Math.sin(heading) * back,
-      );
-      this.motion.x = after.x;
-      this.motion.y = after.y;
-    }
-    this.answerMolt(events);
+    const cover = this.activity.cover;
+    const sheltered = this.moltSheltered();
+    this.answerMolt(this.molting.step(dt, sheltered, this.motion, this.mover, cover));
+  }
+
+  /** The shell has become too small. Only a life's first molt is explained (T327). */
+  private beginMolt(): void {
+    this.answerMolt(this.molting.signal(this.life.molts > 0 || this.farm !== null));
   }
 
   /**
@@ -2098,6 +2324,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         }
         continue;
       }
+      if (event.type === 'moment') {
+        this.bus.emit('molt:moment', { who: PLAYER, moment: event.moment });
+        const old = this.molting.left;
+        if (event.moment === 'free' && old) this.silt?.kick(old.x, old.y);
+        continue;
+      }
       const phase = event.phase;
       this.feelings.setPremolt(phase === 'signal' || phase === 'shelter');
       if (phase === 'molt' || phase === 'soft') {
@@ -2106,9 +2338,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         if (cover) this.activity.tuckInto(cover, { x: this.motion.x, y: this.motion.y });
       }
       if (phase === 'soft') {
-        this.feelings.setSoft(MOLT.soft);
+        this.feelings.setSoft(this.molting.molt.softFor);
         this.unsteady.begin();
         this.pondStory?.softened();
+        // The old shell is off: its card comes now, while it lies there (T326).
+        this.keeper.count('shellsLeft');
       }
       if (phase === 'hardened') this.feelings.hungerUp(MOLT.hunger);
       if (phase !== 'none' && phase !== 'hardened') {
@@ -2166,14 +2400,22 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       vx: this.motion.vx,
       vy: this.motion.vy,
       mode: this.motion.mode,
-      hidden: this.activity.tucked || this.inCave,
+      // Among the others gathered in the blue, a hunter does not tell her apart (T321).
+      hidden: this.activity.tucked || this.inCave || this.amongMany,
       underCover: underCover || this.inCave,
       darted,
       // No threat may start from the shelter of a molt until the shell is hard, a companion's too.
       soft: this.feelings.has('soft') || this.molting.molt.guarded || this.shoal.moltGuarded,
       // On sand, shelter is everywhere: the shrimp can dig in where it is.
       coverGap: this.onSand ? 0 : coverGap / this.bodyLengthPx,
-      shoal: this.shoal.middleNear(x, y, FISH.sight * this.bodyLengthPx),
+      // Over open water the fish comes for her and not for the others, and heads her off (T321).
+      shoal:
+        this.motion.bed < AFLOAT_BELOW
+          ? {
+              x: x + this.motion.vx * SEA.fishAhead,
+              y: y + this.motion.vy * SEA.fishAhead,
+            }
+          : this.shoal.middleNear(x, y, FISH.sight * this.bodyLengthPx),
       sinceFlip: this.clock - this.lastFlip,
       inCrevice: this.activity.tucked && this.activity.cover?.def.kind === 'crevice',
     };
@@ -2312,6 +2554,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     const away = Math.hypot(x - blowhole.rule.at.x, y - blowhole.rule.at.y) / bl;
     if (blowhole.update(frame, level, bl)) {
+      this.audio.near('blowhole', away);
       if (away <= BLOWHOLE.startle) this.feelings.stimulus('startle');
       if (away <= BLOWHOLE.seen && this.discovery.add(discovery)) this.found(discovery);
     }
@@ -2352,7 +2595,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       gentle: app.settings.gentleMode,
       view: { x: seen.x, y: seen.y, w: seen.width, h: seen.height },
     });
-    const { plunged, moved, push } = did;
+    const { wave, rasped, plunged, moved, push } = did;
+    if (wave !== null) this.audio.near('wave', wave);
+    if (rasped !== null) this.audio.near('rasp', rasped);
     if (plunged !== null) {
       this.audio.splash();
       if (plunged <= PLUNGE.startle) this.feelings.stimulus('startle');
@@ -2582,7 +2827,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
    * every one is open, and they lead both ways (T163).
    */
   private leaveBy(): void {
-    if (this.explore || this.leaving) return;
+    if (this.explore || this.leaving || this.teller?.tellsFound) return;
     const { x, y } = this.motion;
     const exit = (this.area.exits ?? []).find(
       (one) =>
@@ -2617,8 +2862,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     return true;
   }
 
-  /** Cornered, in the dark: the shrimp wakes tucked in the nearest safe shelter. */
-  private wake(): void {
+  /**
+   * Cornered, in the dark: the shrimp wakes tucked in the nearest safe
+   * shelter, or in open water, carried on. Returns whether it is in cover.
+   */
+  private wake(): boolean {
     const shelter = this.threats.shelter({ x: this.motion.x, y: this.motion.y }, this.shelters);
     this.motion.x = shelter.x;
     this.motion.y = shelter.y;
@@ -2629,6 +2877,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.view = { x: shelter.x, y: shelter.y };
     this.lead = { x: 0, y: 0 };
     this.aim();
+    return shelter.cover !== null;
   }
 
   private report(change: FeelingsChange): void {
@@ -2811,7 +3060,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (water.vx === 0 && water.vy === 0) return;
     const { dx, dy } = carried(
       water,
-      { mode: this.motion.mode, tucked: this.activity.tucked },
+      {
+        mode: this.motion.mode,
+        tucked: this.activity.tucked,
+        afloat: this.motion.bed < AFLOAT_BELOW,
+      },
       dt,
       CURRENT,
     );
@@ -2861,6 +3114,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const most = t.most * this.bodyLengthPx;
     const share = away * t.share > most ? most / away : t.share;
     return { x: dx * share, y: dy * share };
+  }
+
+  /** How far the view draws back while the hunting fish is about, as a share of its zoom (T318). */
+  private get chaseZoom(): number {
+    return this.chaseView.zoom;
   }
 
   /** How much nearer the view is as the water falls (T157). */
@@ -2919,10 +3177,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // Scraping the liner, the front legs work and the body dips with each stroke (T155).
       grazing: eating || scraping,
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
-      arch: Math.max(
-        this.molting.molt.arch,
-        scraping ? Math.sin(scrape * Math.PI) * FARM.pond.scrape.arch : 0,
-      ),
+      arch: scraping ? Math.sin(scrape * Math.PI) * FARM.pond.scrape.arch : 0,
+      emerge: this.molting.emerge,
+      close: this.moltView.amount > CLOSE,
       scratch: this.molting.molt.scratching,
       unsteady: this.unsteady.active,
       downstream: has('inCurrent') ? this.downstream() : null,
@@ -3101,8 +3358,48 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const bed = this.area.bed;
     const coast = bed ? bed.zone.x + bed.zone.w / 2 - this.motion.x : 1;
     this.eggs = new EggCloud(this, this.bodyLengthPx, this.motion, coast);
-    this.hud?.endHints();
     this.answerSpawn(phases);
+  }
+
+  /** The share of the place's currents that is to run: all of it, but where the story brings them on. */
+  private get flowGoal(): number {
+    const { currentsAfter } = this.area;
+    if (!currentsAfter || this.explore) return 1;
+    if (this.free) return SEA.current.free;
+    return this.life.stepsDone.has(currentsAfter) ? 1 : 0;
+  }
+
+  /** How far back the view is to be: over open water it sees further, and closes in again for the eggs. */
+  private get seaZoomGoal(): number {
+    if (this.area.gathering === undefined || this.spawning.running) return 1;
+    return 1 - (1 - SEA.view.share) * (1 - overBed(this.area.bed, this.motion.x, this.motion.y));
+  }
+
+  /**
+   * Whether she has joined the others gathered in the blue. Once among them
+   * she stays one of them until she leaves, though a charge scatters them (T321).
+   */
+  private stepAmong(gathering: string): void {
+    const there = this.zones.current.has(gathering);
+    this.amongMany =
+      there &&
+      (this.amongMany ||
+        amongOthers(this.motion, this.shoal.members, this.bodyLengthPx, SEA.among));
+  }
+
+  /** The open sea: its current coming on, the view drawing back, the others seen from far off. */
+  private stepSea(dt: number): void {
+    const { area } = this;
+    if (this.flow < this.flowGoal) {
+      this.flow = Math.min(this.flowGoal, this.flow + dt / SEA.current.come);
+      runAt(area.currents ?? [], this.fullCurrents, this.flow);
+    }
+    if (area.gathering === undefined) return;
+    this.stepAmong(area.gathering);
+    this.seaZoom += (this.seaZoomGoal - this.seaZoom) * approach(dt, SEA.view.seconds);
+    // Before the last molt, only the rock matters. Through the spawning, only the eggs.
+    const share = this.spawning.running ? 0 : Math.min(1, this.flow / SEA.current.free);
+    this.farOthers?.update(dt, this.cameras.main.worldView, this.shoal.travellers, share);
   }
 
   /** One step of the spawning: the eggs, the view closing in, and its end. */
@@ -3116,7 +3413,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     else if (waits && this.free && !this.toldNotYet) this.teller?.notYetGrown();
     this.toldNotYet = waits;
     if (!this.spawning.running) return;
-    // The egg is followed until the facts of this moment have been heard (T254).
+    // The egg is followed until the fact of this moment has been heard (T254, T323).
     this.narrator?.holdFacts(!this.spawning.takesFacts);
     this.answerSpawn(this.spawning.step(dt, this.narrator?.tellsFacts));
     const { phase, through } = this.spawning;
@@ -3134,7 +3431,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         this.keeper.count('spawned');
         this.bus.emit('spawned', { generation: this.life.generation });
         if (this.discovery.add('thing.eggs')) this.found('thing.eggs');
+        // One fact is heard here. The next life begins with the others (T323).
+        this.untold = this.narrator?.leaveFacts('nextOnes') ?? [];
       }
+      // It had no time to begin, behind the lines before it: it is left with the others.
+      if (phase === 'hatch') this.untold.unshift(...(this.narrator?.leaveFacts() ?? []));
       if (phase === 'fade') this.cameras.main.fadeOut(SPAWN.fade * 1000, 0, 0, 0);
       if (phase === 'done') this.nextGeneration();
     }
@@ -3153,7 +3454,10 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.scene.start('Drift', { explore: true });
       return;
     }
-    this.scene.start('Drift', { life: lifeAfter(this.life, this.life.generation + 1) });
+    this.scene.start('Drift', {
+      life: lifeAfter(this.life, this.life.generation + 1),
+      facts: this.untold,
+    });
   }
 
   /**
@@ -3211,6 +3515,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.lead.x += (leadX - this.lead.x) * ease;
     this.lead.y += (leadY - this.lead.y) * ease;
 
+    this.chaseView.step(dt, motion, {
+      fish: this.threats.fishAbout,
+      chasing: this.threats.director.stage === 'chase',
+      steady: app.settings.reducedMotion,
+    });
+    const chase = this.chaseView.lean;
     const lean = this.presenter.lean;
     // Through the spawning, the view leaves her and follows one egg, slowly.
     const focus = this.spawnFocus;
@@ -3225,8 +3535,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     }
     const follow = approach(dt, CAMERA.followTime);
     const gate = this.gateLean();
-    this.view.x += (motion.x + this.lead.x + lean.x + gate.x - this.view.x) * follow;
-    this.view.y += (motion.y + this.lead.y + lean.y + gate.y - this.view.y) * follow;
+    const molt = this.moltView.lean(motion, this.cameras.main.zoom);
+    const leanX = lean.x + gate.x + chase.x + molt.x;
+    const leanY = lean.y + gate.y + chase.y + molt.y;
+    this.view.x += (motion.x + this.lead.x + leanX - this.view.x) * follow;
+    this.view.y += (motion.y + this.lead.y + leanY - this.view.y) * follow;
 
     this.aim();
   }
@@ -3235,20 +3548,28 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private aim(): void {
     // Fear zooms in a little (MoodPresenter).
     const zoom =
-      CAMERA.zoom * this.presenter.zoom * this.molting.view * this.spawnZoom * this.drainZoom;
+      CAMERA.zoom *
+      this.presenter.zoom *
+      this.molting.view *
+      this.moltView.zoom *
+      this.spawnZoom *
+      this.drainZoom *
+      Math.min(this.seaZoom, this.chaseZoom);
     this.cameras.main.setZoom(zoom);
     const halfW = GAME_WIDTH / zoom / 2;
     const halfH = GAME_HEIGHT / zoom / 2;
     const { w, h } = this.area.size;
     this.view.x = Phaser.Math.Clamp(this.view.x, halfW, Math.max(halfW, w - halfW));
     this.view.y = Phaser.Math.Clamp(this.view.y, halfH, Math.max(halfH, h - halfH));
-    this.cameras.main.centerOn(this.view.x, this.view.y);
+    // The bed shakes as the net comes, and the view with it (T331).
+    const shake = this.threats.viewShake;
+    this.cameras.main.centerOn(this.view.x + shake.x, this.view.y + shake.y);
 
     // The bed is one repeating image the size of the view. It moves with the
     // view and its pattern is slid the other way, so the sand stays put.
     const seen = {
-      x: this.view.x - halfW - 2,
-      y: this.view.y - halfH - 2,
+      x: this.view.x + shake.x - halfW - 2,
+      y: this.view.y + shake.y - halfH - 2,
       w: halfW * 2 + 4,
       h: halfH * 2 + 4,
     };

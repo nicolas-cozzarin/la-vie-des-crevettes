@@ -1,4 +1,4 @@
-import { Aims, type AimShown } from '../core/farm/aims';
+import { Aims, type AimShown } from '../core/progress/aims';
 import type { Life } from '../core/progress/life';
 import { FARM } from '../data/tuning';
 import { t } from '../i18n';
@@ -11,7 +11,7 @@ export type AimId = keyof typeof FARM.aims.longest;
 /**
  * The farm's aims as the player meets them (D50, T190): the narrator says the
  * aim, it stays small on the screen, and once done it is struck through and
- * its fact is said. The rules are in `core/farm/aims.ts`.
+ * its fact is said. The rules are in `core/progress/aims.ts`.
  */
 export class FarmGuide {
   private readonly aims = new Aims(FARM.aims);

@@ -5,6 +5,7 @@ import { FeelingsModel } from '../../src/core/feelings/FeelingsModel';
 import { QUIET_CONTEXT } from '../../src/core/feelings/types';
 import { DriftMotion } from '../../src/core/movement/DriftMotion';
 import { seededRandom } from '../../src/core/random';
+import { DRIFT_AREA } from '../../src/data/drift';
 import { DRIFT, FEELINGS, MOOD } from '../../src/data/tuning';
 
 const DT = 1 / 30;
@@ -123,7 +124,7 @@ describe('motes', () => {
 /** The player crossing the Drift at the speed of the flow, with the view on it. */
 function cross(seed: number) {
   const random = seededRandom(seed);
-  const start = { x: 700, y: 900 };
+  const { start, landfall, haze } = DRIFT_AREA;
   const bl = DRIFT.length.mid;
   const larvae = new Larvae(
     {
@@ -132,7 +133,7 @@ function cross(seed: number) {
       apart: DRIFT.larvae.apart * bl,
     },
     start,
-    { start: 1500, haze: 7000, end: 8600 },
+    { start: DRIFT.larvae.thinFrom, haze: haze.from, end: landfall },
     H,
     FLOW,
     random,
@@ -141,7 +142,7 @@ function cross(seed: number) {
   const view = { x: 0, y: 0, w: 1372, h: 772 };
   const missing: { id: string; seen: boolean }[] = [];
   let atHaze = 0;
-  while (player.x < 8600) {
+  while (player.x < landfall) {
     player.x += FLOW * DT;
     view.x = player.x - view.w / 2 + 200;
     view.y = player.y - view.h / 2;
@@ -156,7 +157,7 @@ function cross(seed: number) {
         was.y < view.y + view.h;
       missing.push({ id, seen });
     }
-    if (atHaze === 0 && player.x >= 7000) atHaze = larvae.larvae.length;
+    if (atHaze === 0 && player.x >= haze.from) atHaze = larvae.larvae.length;
   }
   const near = larvae.larvae.filter(
     (larva) => larva.settler && Math.hypot(larva.x - player.x, larva.y - player.y) < 8 * bl,

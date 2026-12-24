@@ -82,35 +82,35 @@ Each is a watercolour stroke 0.15 BL wide that runs from the shrimp toward its s
 
 ## Chapter 0. Drift
 
-**Mood:** vast, weightless. **Size:** 9000 by 1800. **Light:** starts almost black, opens to pale green, ends in brown haze. **Threats:** none.
+**Mood:** vast, weightless. **Size:** 4900 by 1800. **Light:** starts almost black, opens to pale green, ends in brown haze. **Threats:** none.
 
-The water carries the larva from left to right at about 75 px per second. The player steers up and down and can lean with or against the flow. Crossing takes about two minutes.
+The water carries the larva from left to right at about 100 px per second. The player steers up and down and can lean with or against the flow. Crossing takes about 40 s, and the landing a few more: about 45 s in all (D58, T305).
 
 ```
-x:   0        1500              5000           7000        8600  9000
+x:   0        1300              2800           3900        4500  4900
      +---------+-----------------+--------------+-----------+----+
      |   A     |        B        |      C       |     D     | E  |
      | the dark|    the green    |  the shafts  | the haze  |land|
      +---------+-----------------+--------------+-----------+----+
        no food   motes in clouds   light from     brown water  roots
-       10 s      other larvae      above, bells   leaf shadows above
+       6 s       other larvae      above, bells   leaf shadows above
 ```
 
 | Zone | What is there | What happens |
 |------|---------------|--------------|
 | A. The dark | Black-teal water, a few pale specks | "The tide carries you. You are very small." The larva cannot eat yet. Light rises |
-| B. The green | Clouds of microalgae motes. Other larvae. Copepods | First hunger. First taste. Story step: eat 5 motes |
+| B. The green | Clouds of microalgae motes, the first two on the way of a larva that is not steered. Other larvae. Copepods | First hunger. First taste. Story step: eat 5 motes |
 | C. The shafts | Soft bars of light from above. Drifting bells. More motes | The larva changes shape. Challenges: 15 motes, touch another larva |
 | D. The haze | The water turns tea-brown. Long soft shadows cross: leaves, then roots | Story step: reach the brown water |
-| E. Landfall | Dark root shapes all around | The larva settles. The view sinks to the mud. Chapter 1 begins |
+| E. Landfall | Dark root shapes all around | The larva settles. The view sinks to the mud. Chapter 1 begins once the landing's line has been heard. A fact not yet said is said in the mangrove |
 
 | Id | Kind | Size | Look from above | Does |
 |----|------|------|-----------------|------|
-| `larva.early` | The player, first 10 s | 44 px | A pale pear-shaped speck with three pairs of feathery limbs and one dark eye spot | Jerks forward with each beat of its limbs |
+| `larva.early` | The player, first 6 s | 44 px | A pale pear-shaped speck with three pairs of feathery limbs and one dark eye spot | Jerks forward with each beat of its limbs |
 | `larva.mid` | The player, zones B and C | 56 px | A translucent comma: a long thin body, a forked tail, two dark eye spots, feathery limbs along the front | Swims in small pulses |
 | `larva.late` | The player, zones D and E | 70 px | A miniature shrimp: glassy, with short antennae and a tiny tail fan | Swims steadily |
 | `food.microalgae` | Food | 14 to 36 px | Glowing green: single beads, short chains of beads, small discs. `#9BE564` with a soft halo | Drifts in clouds of 6 to 12. Brightens when the larva is within 1.5 BL. Eaten on touch with a soft chime |
-| `drift.larva` | Creature | 40 to 70 px | Other larvae of the same kind, at the same stage as the player | Drift, pulse, sometimes bump gently. Touching one is the first meeting |
+| `drift.larva` | Creature | 40 to 70 px | Other larvae of the same kind, at the same stage as the player, fainter. A soft light lies round the player's own (T305) | Drift, pulse, sometimes bump gently. Touching one is the first meeting |
 | `drift.copepod` | Creature, *added* | 30 px | A clear teardrop with two long feelers held out sideways and one red-brown eye spot | Hangs still, then hops a short way. Cannot be eaten or harmed |
 | `drift.bell` | Creature, *added* | 120 to 200 px | A glassy bell seen from above: a pale ring with a faint cross inside | Opens and closes slowly as it drifts. Harmless here. The larva slides around it |
 | `drift.shaft` | Effect | 300 by 1800 | A slanted bar of paler water | Sways slowly |
@@ -170,7 +170,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 | `mangrove.mud` | Ground | Repeating tile | Warm brown mud `#5C4630`. Soft darker and lighter patches. Fine silt streaks, small pits, scraps of leaf | Still |
 | `mangrove.sandmud` | Ground, creek mouth | Repeating tile | Paler, greyer, grainier. Blends into the mud | Still |
 | `mangrove.root.a` to `.f` | Obstacle | 1 to 1.7 BL across | A prop root where it enters the mud: a thick dark limb `#3B2A1E` that comes down from the tree and ends, rounded, in the mud. Fine roots spread from the end. A skirt of green-brown algae and a ring of scoured mud lie round it. The limb fades as it rises toward the tree, out of sight above the water. Six pictures, one for each way the limb can come down | Solid at the rounded end. The shrimp slides round it |
-| `mangrove.root.barnacled` | Obstacle | 1 to 1.5 BL | A root foot with clusters of small pale grey rings: barnacles | Solid. The barnacles are the discovery `creature.barnacles`, *added* |
+| `mangrove.root.barnacled` | Obstacle | 1 to 1.5 BL | A root foot with clusters of small pale grey rings: barnacles | Solid. The barnacles are the discovery `creature.barnacles`, *added*. Three stand nearest the creek mouth, in zone B, at (1010, 1260), (1280, 2080) and (900, 2480) (T296) |
 | `mangrove.wall` | Obstacle, area edge | Strips | A row of root limbs standing in the mud in front of a dark mass of roots with no gaps | Solid. The left, right and bottom edges |
 | `mangrove.bank` | Obstacle, area edge | A strip along the whole top | The mud bank, out of the water: paler and drier than the bed, with fine cracks. The waterline runs along its foot as a pale broken line | Solid. The fiddler crabs live on it |
 | `mangrove.clump` | Obstacle | 4 BL across | The roots of one tree: a dozen limbs come down all round and stand in a ring, with shade between them | Solid. One stands at each side of the creek mouth, at (120, 1240) and (130, 2770), and closes the end of the edge there |
@@ -183,7 +183,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 | `mangrove.litter` | Scatter | 0.3 to 1 BL | Leaf scraps, twigs, bits of bark | Still |
 | `thing.seedPod` | Landmark, startle | Standing: 0.5 BL circle. Lying: 3 BL long | A mangrove seedling: a long green-brown pencil, thicker at one end. Standing ones are seen end on, with a long thin shadow | One drops from above with a plop and a ring, and stands in the mud |
 | `thing.sunkenBranch` | Landmark, obstacle and cover | 12 BL long | A grey-brown branch with stubs of side branches, lying across the mud, half sunk at one end, lifted at the other. Algae on top, dark beneath | Solid where it lies on the mud. Cover where it is lifted |
-| `thing.breathingRoots` | Obstacle field, *added* | Each 0.25 BL. A field 8 by 6 BL | Dozens of dark pegs standing out of the mud, each with a tiny shadow | Solid. A slalom between zones D and G. Discovery |
+| `thing.breathingRoots` | Obstacle field, *added* | Each tuft 0.25 to 0.35 BL. A field 8 by 6 BL, its middle at (4290, 1070) | Dozens of dark pegs standing out of the mud in small tufts, each with a tiny shadow. The tufts stand in short rows along the long roots under the mud | Solid. A slalom between zones D and G: the way through is between the rows, at least 0.8 BL wide. Discovery, by the middle tuft of any row (T297) |
 | `light.dapple` | Effect | Repeating tile | Warm patches `#F2D58A`, soft-edged, like light through leaves | Slides and breathes slowly |
 | `mangrove.murk` | Effect | Screen | Brown fog that thickens with distance from the shrimp: clear to 3 BL, thick by 8.5 BL | Centred on the shrimp and drawn at twice the size of the view, so it covers the screen when the shrimp is near its edge |
 
@@ -196,7 +196,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 - Toward the player: none. It is above the waterline. A threat cue sends every crab down its burrow at once. They come back out one by one after 8 s of calm.
 - Watching one wave for 5 s from within 3 BL completes a challenge.
 
-**Mud balls** `thing.crabPellets`, *added*. A scatter of tiny balls of mud around each burrow: what the crab leaves behind as it feeds. A discovery by going near.
+**Mud balls** `thing.crabPellets`, *added*. A scatter of tiny balls of mud around each burrow: what the crab leaves behind as it feeds. A discovery by going near: the bank is out of the water, so it is found by looking at it for 1 s from within 2.6 BL, a little more than the water leaves between them (T295).
 
 **Snail** `creature.snail`. 0.8 BL long.
 - Look: a long narrow cone of a shell, dark grey-brown with paler ridges winding round it, tip trailing behind. Two short feelers in front. A faint smooth trail behind it in the mud.
@@ -213,6 +213,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 - Does: its tentacles sway a little. A shrimp whose head brushes them is stung (doc 18, "One item apart: the sting"; doc 10, "Body"), and the anemone folds in to a small knob, stays shut 12 s and opens over 3 s. Shut, it stings nothing.
 
 **Barnacles** `creature.barnacles`, *added*. Part of some root feet. Small pale rings that open and sweep the water with a tiny feathered hand when the player is still, and shut when anything moves fast nearby.
+- Does (T296): eight on each root open and comb the water, each in its own time. They all shut when the player walks within 1.6 BL, or swims or darts within 3 BL, and at a threat's cue. After 2 s of calm they open again one after another, over 2 s.
 
 **Young fish** `creature.smallFish`. 0.7 BL each, in groups of 12 to 20.
 - Look: slim silver-olive spindles with a pale stripe, in mid-water, their shadows on the mud below.
@@ -309,7 +310,7 @@ Beats: arrive by day, burrow, rest until dusk. At dusk the shoal comes out: graz
 
 **Hunting fish** `creature.huntingFish`. 4.5 BL long.
 - Look: from above, a long narrow spindle, dark olive-grey on the back, a pointed head, two side fins held out a little, a forked tail. A thin dark line runs the length of each side. In mid-water, with its shadow on the sand half a BL away.
-- Does: see doc 10. Its tail beats slowly on patrol, fast in the pause before a charge.
+- Does: see doc 10. Its tail beats slowly on patrol, faster as it follows the shrimp, fastest in the pause before a charge. A charge stirs the silt beneath it (T318).
 - Species for the drawing: a snook. The black snook, *Centropomus nigrescens*, lives on this coast, from Baja California to Peru, and enters mangroves and lagoons (FISHBASESNOOK).
 
 **Sea star** `creature.seaStar`, *added*. 1.5 BL. A fat five-armed star, tan with a net of raised orange-brown knobs, on the sand in zone H. Moves too slowly to see. 
@@ -375,7 +376,11 @@ x:  0        1500        3000        4500        6000    7000
 |----|------|------|------|------|
 | `shadow.hull` | Effect | 30 by 8 BL | One long dark shape, pointed at one end, edges soft | Crosses in 6 s |
 | `shadow.grid` | Effect | Band of 14 by 6 BL | A grid of dark blurred lines, cells of 0.5 BL, at half strength `#0E1420`. The band's edges are a little ragged | Sweeps along the bed at 2.2 BL per second |
-| `fx.silt` | Effect | Clouds of 3 to 6 BL | Pale grey-brown soft puffs | Hang for 20 s after the grid has passed, then thin |
+| `fx.dust` | Effect | A wall 14 BL across and more, of billows of 1.8 to 3.4 BL | Pale grey-brown lumps of stirred silt, rolling one out of another | Rises at the grid's front edge, hides who is in it, hangs for 20 s, then thins (T330) |
+| `fx.grain.bed` | Effect | Under 0.1 BL | Grains of the bed | Jump as the bed shakes (T331) |
+| `shadow.rope` | Effect | 14 BL | The dark line of the net's weighted rope, along the grid's front edge | Goes with the grid |
+| `shadow.tuft` | Plant | 1.5 to 2 BL | A small tuft of seagrass, streaming toward the sea; torn, a stub with a few short ends | Leans as the net comes and is torn off. Too small to hide in, and no food (T333) |
+| Runners | Animals | 0.55 to 0.9 BL | Shrimp like the strangers of the channel | Run ahead of the net and are lost from sight in its dust, or get out by the side (T332) |
 | `shadow.furrow` | Ground, a strip | 0.8 BL wide | A groove cut along the bed, its near wall in shade and its far wall lit, with a low bank of thrown sand and small clods on each side | Two, 14 BL apart, along the net's whole way (T250). They stay |
 | `shadow.swept` | Ground, a strip | 14 BL wide | The bed between the furrows: no ripples, long low scrapes the way the net went, a little see-through | As the furrows |
 | `shadow.outcrop` | Obstacle with cover | 4 BL | A cluster of rocks with one dark crevice | The only shelter |
@@ -384,26 +389,33 @@ Nothing here has a journal text. The place has an entry with a drawing and a nam
 
 ## Chapter 5. Open sea
 
-**Mood:** deep, quiet. **Size:** 6000 by 6000. **Threats:** none.
+**Mood:** deep, quiet, then a fright, then quiet again. **Size:** 14000 by 6000. **Threats:** the hunting fish, once, on the way across (D61). From arriving to the next life, 1 min 20 s for whoever goes straight there, and about two minutes for whoever looks around.
 
 The bed is visible only along the right edge and fades into blue. Beyond it the shrimp swims in open water: it does not walk, and its shadow fades out.
 
 ```
-       0        1500       3000       4500      6000
-     0 +---------+----------+----------+---------+
-       |                                         |
-  1500 |    C the deep        B the blue    A    <
-       |      (darkest)                    shelf <
-  3000 |    x deepest     D the gathering   edge <
-       |      point                              |
-  4500 |                                         |
-       +---------+----------+----------+---------+
+       0      2200  2400   4000 4300                    10600   12700  14000
+     0 +--------+-----+------+---+-------------------------+------+------+
+       |        |            |   the water draws in, down         |      |
+       |        |     +------+                                    |      <
+       | C the  |     | D    |  <  <  <  the current  <  <  <  <  |  A   <
+  3000 | x deep |     | the  |       the fish crosses here |      | shelf<
+       |        |     | gath.|          B the blue                | edge <
+       |        |     +------+                                    |      |
+       |        |            |   the water draws in, up           |      |
+  6000 +--------+-----+------+---+-------------------------+------+------+
 ```
+
+**Current** (T320). Still until the last molt, then it comes on in 3 s. From the shelf to the gathering it runs left at up to 200 pixels a second, a little under half of a swim, and carries even a shrimp at rest: there is no bed to hold on to. Above y 2100 and below y 4000 it also draws in to the middle. In the gathering it is nearly still. In the free life it runs at half, so that the way back is easy. Swimming, the way across takes about 20 s; with no key held, about 50 s.
+
+**Seen from far** (T322). Over the blue the view draws back to 0.62 of its zoom. The others show as pale shapes near the edge of the view, on their side, small; they grow and slide to their true place as she nears.
+
+**The fish** (T321). It comes from ahead, a little below or above, once she is past x 10600, turns and follows, in view nearly all the time. Nothing there to hide under: a tail flip or the others are the way out, and from the moment she is among them until she leaves the gathering it does not tell her apart. Caught, she wakes 8 BL further along the current. The numbers are those of doc 10.
 
 | Zone | What is there | What happens |
 |------|---------------|--------------|
-| A. Shelf edge | The last sand, fading. One rock ledge | The third molt, under the ledge. Full grown |
-| B. The blue | Nothing but blue and slow specks | "There is no edge here." |
+| A. Shelf edge | The last sand, fading. One rock ledge, at (13420, 3150) | The third molt, under the ledge. Full grown |
+| B. The blue | Blue, slow specks, floating litter. The current. The fish | "The current carries you out to sea. The others are ahead." |
 | C. The deep | The darkest water. Specks sinking | Challenge: find the deepest point, at (1200, 3000) |
 | D. The gathering | Other adults, loosely together | Spawning |
 
@@ -411,12 +423,13 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 |----|------|------|------|
 | `sea.blue` | Ground | A smooth wash from `#0A2E6E` at the shelf to `#061A40` in the deep. No bed | Still |
 | `fx.snow` | Effect | Pale specks `#DCE9FF` in three layers, the far ones small and dim | Sink slowly. They give the feeling of depth |
+| `fx.farShrimp` | Effect | One shrimp from very far off: a pale shape with no limbs, `#B9CFEF` | Fourteen of them stand for the others until they come into view (T322) |
 | `sea.ledge` | Cover | The last rock, with a shadowed underside | The molt shelter |
 | `shrimp.adult` | Creature | Other adults, strangers and companions | Gather, drift, part |
 | `thing.eggs` | Effect, discovery | A cloud of thousands of pale points | Rises from the player and spreads, like dust in light |
 | `thing.longSound` | Sound, discovery, *added* | No image. A long low call, far away | Once, in the deep. Never explained |
 
-Spawning: the eggs rise. The view follows one point of light as it drifts, for 8 s or until the facts that come with the spawning have been said, about 32 s the first time (T254). It becomes `larva.early`. The drift begins again, with the generation count one higher.
+Spawning: the eggs rise, 7 s. The view follows one point of light as it drifts, for 8 s or until the one fact said here is over. It becomes `larva.early`. The drift begins again, with the generation count one higher, and the two other facts of the spawning are said there (T323). About 25 s in all.
 
 ## The coast after the story (D52)
 

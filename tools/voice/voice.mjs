@@ -28,6 +28,7 @@ const SILENCE = -50;
 const texts = {
   en: read(join(root, 'src/locales/en.json')),
   fr: read(join(root, 'src/locales/fr.json')),
+  es: read(join(root, 'src/locales/es.json')),
 };
 const spoken = read(join(root, 'tools/voice/spoken.json'));
 /** Lines whose words are not settled, and why: they are not recorded yet, and show as text alone. */
@@ -159,6 +160,6 @@ else if (command === 'list' && known) toRecord(lang);
 else if (command === 'add' && known && folder) add(lang, resolve(folder));
 else if (command === 'prune') prune();
 else {
-  console.error('Use: npm run voice [-- list <en|fr> | add <en|fr> <folder> | prune]');
+  console.error('Use: npm run voice [-- list <en|fr|es> | add <en|fr|es> <folder> | prune]');
   process.exitCode = 1;
 }

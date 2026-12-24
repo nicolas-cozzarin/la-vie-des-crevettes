@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { voiceFile } from '../../src/core/audio/voice';
 import { VOICE } from '../../src/data/voice';
 import en from '../../src/locales/en.json';
+import es from '../../src/locales/es.json';
 import fr from '../../src/locales/fr.json';
 import waiting from '../../tools/voice/waiting.json';
 
@@ -21,7 +22,7 @@ const audio = join(
 );
 
 describe("the narrator's files", () => {
-  for (const lang of Object.keys({ en, fr })) {
+  for (const lang of Object.keys({ en, fr, es })) {
     const folder = join(audio, 'voice', lang);
     const there = existsSync(folder) ? readdirSync(folder).sort() : [];
     const listed = Object.keys(VOICE[lang] ?? {})

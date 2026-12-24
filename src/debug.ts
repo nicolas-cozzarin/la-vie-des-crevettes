@@ -34,6 +34,8 @@ export interface PlayerSnapshot {
   /** Where a molt is, and how many molts this life has had. */
   molt: string;
   molts: number;
+  /** How near the view has come for it, 0 to 1 (T325). */
+  near: number;
   /** Swaying after a molt, until it has stood 2 s (doc 18, `unsteady`; T132). */
   unsteady: boolean;
   /** Leaves drifting overhead now (doc 18, `habit`; T133). */
@@ -64,8 +66,17 @@ export interface PlayerSnapshot {
   slept: number;
   /** The story steps done in this life. */
   steps: string[];
+  /** The story's aim now, and those struck through in this place (D57). */
+  aim: string | null;
+  aimsDone: string[];
+  /** Where the arrow for a player who is lost points, while it can be seen (T304). */
+  wayShown: { id: string; x: number; y: number } | null;
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */
   spawning: string;
+  /** Seconds this life has been played, by the game's own clock. */
+  seconds: number;
+  /** The open sea: the share of its current that runs, how far off the others show, and being one among them (T320 to T322). */
+  sea: { flow: number; zoom: number; afar: number; among: boolean } | null;
   /** The line of narration on screen, by its key, or null. */
   narration: string | null;
   /** The place the shrimp is on its way to, or null. */
@@ -236,11 +247,16 @@ export interface TagSnapshot {
 
 /** What the browser test can ask about the lines in the top corners (T168). */
 export interface HudSnapshot {
+  /** The button being taught, and whether the player has just done it (D58). */
+  lesson: string | null;
+  lessonDone: boolean;
   /** The small line at the right, and the mood's name at the left, or null while they do not show. */
   line: TagSnapshot | null;
   word: TagSnapshot | null;
   /** The farm's aim, at the left (D50). */
   aim: TagSnapshot | null;
+  /** The labels on the picture now (T326). */
+  labels: string[];
 }
 
 /** What the browser test can ask about the open journal. */
@@ -295,6 +311,8 @@ export interface DriftSnapshot {
   against: number;
   explore: boolean;
   steps: string[];
+  aim: string | null;
+  aimsDone: string[];
   narration: string | null;
   nearestMote: { x: number; y: number; distance: number } | null;
 }
@@ -324,8 +342,14 @@ export interface ThreatSnapshot {
     wayOut: string | null;
     gone: boolean;
   } | null;
-  /** Clouds of silt the net has left hanging, and how loud its engine is, 0 to 1. */
-  silt: number;
+  /** Heaps of the net's dust in view, and how hard the bed shakes, 0 to 1 (T330, T331). */
+  dust: number;
+  shake: number;
+  /** The shrimp running ahead of the net, and how much of each is seen through its dust (T332). */
+  runners: { x: number; y: number; seen: number }[];
+  /** How many plants a net has torn here (T333). */
+  torn: number;
+  /** How loud the net's engine is, 0 to 1. */
   throb: number;
   /** The strips of bed the nets have passed over, from one x to another (T250). */
   netPasses: { way: 1 | -1; lane: number; from: number; to: number }[];

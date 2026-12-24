@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { app } from '../app';
 import { loadBody } from '../art/paintedFiles';
 import { isPondChange } from '../core/farm/changes';
+import { LANG_TAGS } from '../core/i18n';
 import { isPlayableArea } from '../data/areas';
 import { PAINTED_BODY, paintedFile } from '../data/painted';
 import { drawnRequested, exploreChanges, exploreRequest, exploreStart } from '../platform/address';
@@ -17,7 +18,7 @@ export class BootScene extends Phaser.Scene {
   }
 
   create(): void {
-    document.documentElement.lang = app.settings.lang;
+    document.documentElement.lang = LANG_TAGS[app.settings.lang];
     const body = drawnRequested() ? [] : PAINTED_BODY;
     void Promise.all([loadFonts(WAIT_MS), loadBody(this, body, paintedFile, WAIT_MS)]).then(() =>
       this.next(),

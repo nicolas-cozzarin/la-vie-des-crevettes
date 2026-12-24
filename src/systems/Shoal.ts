@@ -14,7 +14,7 @@ import { AlarmNet, type Alarm } from '../core/npc/alarm';
 import { AlarmAnswers } from '../core/npc/answers';
 import { leadTo, sidestepNow, type Charge } from '../core/npc/close';
 import { pickMolter, StayingClose } from '../core/npc/companionMolt';
-import { overBed } from '../core/movement/openWater';
+import { AFLOAT_BELOW, overBed } from '../core/movement/openWater';
 import { along, pointBeyond, shoalGoal } from '../core/npc/journey';
 import { NpcMind, type SeenShrimp } from '../core/npc/NpcMind';
 import { seenDoing, type NoteId } from '../core/journal/fieldNotes';
@@ -72,6 +72,8 @@ export interface ShoalThreat {
   ongoing?(x: number, y: number, dt: number): { kind: StimulusKind; amount: number }[];
   /** Whether (x, y) is under the net's grid. */
   underGrid?(x: number, y: number): boolean;
+  /** How much of a shrimp at (x, y) shows through the net's dust, 1 all to 0 none (T330). */
+  seen?(x: number, y: number): number;
 }
 
 /** The player, as the other shrimp need to know it on each step. */
@@ -229,7 +231,7 @@ export class Shoal {
   private gathering: Point | null = null;
   /** Where the strangers passing through make for, beyond the shoal's (T114). */
   private travellersGoal: Point | null = null;
-  /** Where strangers who stay keep together, where there is no journey: the gathering (T123). */
+  /** Where strangers who stay keep together, whatever the shoal's journey: the gathering (T123). */
   private strangersAt: Point | null = null;
   /** Passing a pond's gate: Brise goes to the mesh, Nacre stops short (doc 18, "Level 3"; T118). */
   private readonly gate: GateMoment | null;
@@ -401,11 +403,23 @@ export class Shoal {
     return this.addTravellers(scene, 0, places, heading);
   }
 
-  /** The strangers passing through now (T114). */
-  get travellers(): { id: string; x: number; y: number; bodyLengthPx: number }[] {
+  /** The strangers passing through now (T114), or gathered here (T123). */
+  get travellers(): {
+    id: string;
+    x: number;
+    y: number;
+    heading: number;
+    bodyLengthPx: number;
+  }[] {
     return this.members
       .filter((npc) => npc.traveller)
-      .map((npc) => ({ id: npc.id, x: npc.x, y: npc.y, bodyLengthPx: npc.bodyLengthPx }));
+      .map((npc) => ({
+        id: npc.id,
+        x: npc.x,
+        y: npc.y,
+        heading: npc.motion.heading,
+        bodyLengthPx: npc.bodyLengthPx,
+      }));
   }
 
   /** The bond's stage with a shrimp, for company and for how it treats the player. */
@@ -434,15 +448,17 @@ export class Shoal {
       (route && route.length > 1
         ? shoalGoal(route, player, JOURNEY.ahead * this.options.bodyLengthPx)
         : null);
-    // Strangers keep their own way, a little ahead of their own middle and on past the end.
+    // Strangers who stay have their place. Those who pass keep their own way, a little
+    // ahead of their own middle and on past the end.
     const middle = this.middleOf(this.members.filter((npc) => npc.traveller));
     this.travellersGoal =
-      route && route.length > 1 && middle
+      this.strangersAt ??
+      (route && route.length > 1 && middle
         ? pointBeyond(
             route,
             along(route, middle.x, middle.y) + PASSING.ahead * this.options.bodyLengthPx,
           )
-        : this.strangersAt;
+        : null);
     this.gate?.step(dt, player);
     this.watchClose(dt, player);
     for (const alarm of this.alarm.due(time)) this.deliver(alarm);
@@ -690,6 +706,7 @@ export class Shoal {
         this.options.bus.emit('molt:done', { who: npc.id, molts: npc.molts });
         continue;
       }
+      if (event.type === 'moment') continue;
       const phase = event.phase;
       if (phase !== 'none' && phase !== 'hardened') {
         this.options.bus.emit('molt:phase', { who: npc.id, phase });
@@ -907,7 +924,11 @@ export class Shoal {
     npc.downstream = Math.atan2(water.vy, water.vx);
     const { dx, dy } = carried(
       water,
-      { mode: npc.motion.mode, tucked: npc.activity.tucked },
+      {
+        mode: npc.motion.mode,
+        tucked: npc.activity.tucked,
+        afloat: npc.motion.bed < AFLOAT_BELOW,
+      },
       dt,
       CURRENT,
     );
@@ -1157,7 +1178,8 @@ export class Shoal {
       // Its heart shows within 2 BL of the player (doc 18, `pulse`).
       const away = player ? Math.hypot(npc.x - player.x, npc.y - player.y) / bl : Infinity;
       const heart = Math.min(1, Math.max(0, (PULSE.seen + PULSE.fade - away) / PULSE.fade));
-      npc.draw(dt, visible, lift, target, heart);
+      const seen = this.threat?.seen?.(npc.x, npc.y) ?? 1;
+      npc.draw(dt, visible && seen > 0, lift, target, heart, seen);
     }
   }
 
@@ -1200,6 +1222,7 @@ export class Shoal {
           view.contains(npc.x - npc.bodyLengthPx, npc.y) ||
           view.contains(npc.x, npc.y + npc.bodyLengthPx) ||
           view.contains(npc.x, npc.y - npc.bodyLengthPx),
+        inDust: this.threat?.seen?.(npc.x, npc.y) === 0,
       }));
   }
 

@@ -1,8 +1,9 @@
 /**
  * Who goes missing from the shoal when a threat leaves (doc 10, "Losses",
  * D42). Only unnamed shrimp, never one the player can see or one close by,
- * and never below the floor. Nothing is shown: the shrimp is simply not
- * there any more. Nothing here knows about the engine.
+ * and never below the floor. One the net's dust has come over cannot be seen,
+ * however close (D63). Nothing is shown: the shrimp is simply not there any
+ * more. Nothing here knows about the engine.
  */
 
 import type { ThreatKind } from '../gameEvents';
@@ -26,6 +27,8 @@ export interface LossCandidate {
   y: number;
   /** In the player's view now. */
   inView: boolean;
+  /** Lost from sight in the net's dust, wherever it is (D63). */
+  inDust?: boolean;
 }
 
 /**
@@ -45,7 +48,9 @@ export function pickMissing(
   if (room <= 0) return [];
   if (random() >= tuning.chance[kind]) return [];
   const out = unnamed.filter(
-    (one) => !one.inView && Math.hypot(one.x - player.x, one.y - player.y) > tuning.away * bl,
+    (one) =>
+      one.inDust === true ||
+      (!one.inView && Math.hypot(one.x - player.x, one.y - player.y) > tuning.away * bl),
   );
   if (out.length === 0) return [];
   let count = 1;

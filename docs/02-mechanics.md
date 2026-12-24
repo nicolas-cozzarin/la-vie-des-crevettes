@@ -52,7 +52,7 @@ Notes:
 - **Swim.** Starts by itself when the player keeps moving. The shrimp lifts slightly off the bed, its shadow separates, and the swimmerets flutter along its sides. Letting go settles it back down.
 - **Dart.** Real tail flips throw the animal backward. The dart goes in the held direction and the shrimp is drawn travelling tail first. With no direction held it goes straight back from where it faces. The shadow drops away for a moment, which reads as a jump.
 - **Tiring.** Tail flips cost real shrimp energy. Three in a row escape anything in the game.
-- **Current.** Some areas push the shrimp. In the channel the tide helps travel seaward.
+- **Current.** Some areas push the shrimp. In the channel the tide helps travel seaward. In the open sea it carries her to the others, even at rest (T320).
 - **Larva.** In chapter 0 the player only steers a drifting body.
 
 ## Sense
@@ -138,7 +138,7 @@ No bars. Each mood changes four things at once, so it cannot be missed.
 | Afraid | Antennae pinned back, body flat, tail fan shut | Short jerky bursts | Music drops to a low drone, sound muffled | Edges darken, view narrows |
 
 Also:
-- The first time each mood occurs, one line of narration names it. "Your body pulls tight. You are afraid."
+- The first time each mood occurs, one line of narration names it. "You are afraid. Your whole body is tense."
 - A change of mood takes at least 0.5 s, so the player always sees it happen.
 - Body colour follows the ground the shrimp is on, as in life. Mood colour belongs to the screen, not the body.
 
@@ -150,8 +150,8 @@ Happens at fixed story points, three times in a life.
 
 1. **Signal.** The narration says the shell feels tight. The shrimp fidgets.
 2. **Shelter.** The player finds cover and holds Hide.
-3. **Molt.** The shrimp slips backward out of its old shell.
-4. **Soft.** For 30 s it moves at half speed and fear rises twice as fast. Bonded companions come close and stay.
+3. **Molt.** The view comes close. The shell of the head comes off, and the shrimp pulls itself out of the rest (D62).
+4. **Soft.** For 15 s the first time, 10 s later, it moves at half speed and fear rises twice as fast. Bonded companions come close and stay.
 5. **Hardened.** The shrimp is larger. BL increases, so speed and sense range grow with it.
 
 The old shell drifts away. Nothing eats it.
@@ -186,22 +186,22 @@ Stages:
 
 1. **Cue**, 2 to 3 s. A shadow, a low note, companions freeze. No danger yet.
 2. **Presence**, 5 to 10 s. The predator searches. Cover or stillness ends it here.
-3. **Chase**, at most 12 s. The predator comes for the player. Ends when the player reaches cover or gets 8 BL clear.
+3. **Chase.** The predator comes for the player. The bird: at most 12 s, until the player reaches cover or gets 8 BL clear. The fish follows for as long as it sees the player, at most 24 s (D60).
 4. **Release.** It leaves. Music returns. The shrimp gives a small shake.
 
 | Predator | Chapters | How it hunts, seen from above | How to get away |
 |----------|----------|-------------------------------|-----------------|
 | Wading bird | 1, free life | A wide shadow, then two legs standing in the water. A ring of ripples marks where the beak will strike, 1 s before it does | Leave the ring, or be under cover |
-| Hunting fish | 2, 3, free life | A dark shape circling. It turns to face the player, pauses, then charges in a straight line | Dart sideways as it charges, then reach cover or burrow |
-| Net | 4 | A hull shadow and engine throb, then a wide grid of shadow sweeping along the bed | Dart out past its edge, or press into a rock crevice until it passes |
+| Hunting fish | 2, 3, free life | A dark shape circling. Once it sees the player move it follows, a little faster than a shrimp swims, holds still for a moment, then charges in a straight line, and follows again | Hide, dig in, or leave it behind with three tail flips. Sidestep when it holds still |
+| Net | 4 | A hull shadow and engine throb, the bed shaking, then a wide grid of shadow sweeping along the bed behind a wall of dust | Dart out past its edge, or press into a rock crevice until it passes |
 
 During Presence a hidden number, notice, rises with the player's movement. Hiding, keeping still or getting far away each end the visit without a chase (T28). While a predator is present, fear cannot fall below 0.5 (T30). Every distance and timing is in doc 10.
 
 Rules:
 - The player should escape about four times out of five without having played before.
-- **Cornered.** If a strike or charge lands: blur, an automatic dart, and the player wakes in the nearest shelter with fear at 0.9. Nothing is lost.
-- At least 60 s between threats. Never two at once. Never during the soft phase of a molt.
-- No predator and no net ever catches any animal on screen. Named companions always get away. Unnamed shrimp of the shoal can go missing off-screen (D42, doc 10).
+- **Cornered.** If a strike or charge lands: blur, an automatic dart, and the player wakes in the nearest shelter with fear at 0.9; in the open sea, further along the current. Nothing is lost.
+- At least 60 s between threats, or 18 s before one that the story calls (T319). Never two at once. Never during the soft phase of a molt.
+- No predator and no net ever catches any animal on screen. Named companions always get away. Unnamed shrimp of the shoal can go missing off-screen, or be lost from sight in the net's dust (D42, D63, doc 10).
 - Gentle mode: stages 1 and 2 only.
 
 Startles with no danger: a sudden current, a seed pod dropping into the water, a rain squall on the surface.
@@ -241,7 +241,7 @@ One value from 0 to 1 per companion. It never goes down.
 
 ## Story steps
 
-Needed to move the life forward. Shown one at a time as a line of narration, never as a list.
+Needed to move the life forward. Shown one at a time, as a line of narration and as a small aim at the top left (D57; doc 12, "The aim"), never as a list.
 
 | Chapter | Steps |
 |---------|-------|
@@ -324,7 +324,7 @@ Three more are proposed in doc 12 (D36): Clean antennae, Stone still and Gentle.
 | A companion page | Bond reaches Familiar. More text at each stage |
 | A "What shrimp feel" card | The event listed for that card in [07-science-and-message.md](07-science-and-message.md) |
 
-A new entry shows as one short line at the edge of the screen and a low bell. The first card ever found also says which key opens the carnet (T167). The journal never opens by itself.
+A new entry shows as one short line at the edge of the screen and a low bell. Which key opens the carnet is taught by a lesson, in a quiet moment (doc 03, "Lessons"; T306). The journal never opens by itself.
 
 ## Free life
 

@@ -32,14 +32,17 @@ function finds(area: AreaDef): Set<string> {
   const some = (list: readonly unknown[] | undefined, id: string) =>
     list && list.length > 0 ? [id] : [];
   const placed = [
+    ...area.obstacles,
     ...(area.landmarks ?? []),
     ...(area.cover ?? []),
     ...(area.zones ?? []),
     area.pond,
     area.blowhole,
   ];
+  const crabs = area.creatures?.filter((one) => one.kind === 'fiddlerCrab');
   return new Set([
     ...(area.creatures ?? []).map((one) => `creature.${one.kind}`),
+    ...some(crabs, 'thing.crabPellets'),
     ...[...(area.food ?? []), ...(area.drifting ?? [])].map((one) => `food.${one.kind}`),
     ...placed.flatMap((one) => (one?.discovery ? [one.discovery] : [])),
     ...some(area.shedShells, 'thing.shedShell'),

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { FoodSpot } from '../../src/core/food/FoodPatch';
 import { EMPTY_WORLD, RibbonMemory, ribbons } from '../../src/core/scent/ribbons';
 
-const TUNING = { maxUnknown: 3, maxDanger: 3, fade: 0.65, dangerFade: 0.25 };
+const TUNING = { maxUnknown: 3, maxDanger: 3, fade: 0.65, dangerFade: 0.25, aimReach: 0.6 };
 const RANGE = 800;
 
 function food(id: string, kind: FoodSpot['kind'], x: number, amount = 1): FoodSpot {
@@ -101,6 +101,19 @@ describe('ribbons', () => {
     expect(same).toHaveLength(3);
     const far = { id: 'pinned.c1.crab', x: 0, y: 900 };
     expect(ribbons(0, 0, { ...EMPTY_WORLD, pinned: far }, RANGE, TUNING)).toEqual([]);
+  });
+
+  it("leads the way of the story's aim, part of the way when it is far (T302)", () => {
+    const aim = { id: 'aim.deeper', x: 0, y: 4000 };
+    const [far] = ribbons(0, 0, { ...EMPTY_WORLD, aim }, RANGE, TUNING);
+    expect(far).toMatchObject({ kind: 'unknown', id: 'aim.deeper', x: 0, y: 480 });
+    expect(far?.strength).toBeGreaterThan(0.8);
+    const [near] = ribbons(0, 0, { ...EMPTY_WORLD, aim: { ...aim, y: 300 } }, RANGE, TUNING);
+    expect(near?.y).toBe(300);
+    // Where another ribbon already leads there, one is enough.
+    const world = { ...EMPTY_WORLD, foods: [food('film', 'algaeFilm', 300)] };
+    const both = ribbons(0, 0, { ...world, aim: { id: 'aim.fill', x: 300, y: 0 } }, RANGE, TUNING);
+    expect(both.map((ribbon) => ribbon.id)).toEqual(['film']);
   });
 
   it('one ribbon per shrimp and per danger mark', () => {

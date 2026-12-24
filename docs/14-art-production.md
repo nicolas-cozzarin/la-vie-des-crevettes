@@ -214,10 +214,10 @@ Applied after the mood's values.
 | First-taste wiggle | 0.8 s | The abdomen waves side to side twice. The tail fan flares |
 | Premolt scratch | 0.6 s, every 3 to 5 s | A rear leg reaches up over the carapace and rubs |
 | Shake | 0.5 s | After a threat leaves: one quick shiver down the body, head to tail |
-| Molt | 6 s | The body arches. A second, pale copy of every part stays behind while the shrimp backs out of it |
+| Molt | 8 s, or 6 s for a later one | A second, pale copy of every part lies over the body. Its head shell lifts off to one side; the head and legs are pulled out to the other, the abdomen bending while the tail stays held; the last flick folds the tail out (`emerging`, T325). Seen from close, legs and antennae are drawn as outlines with round joints and tapering ends (`ribbon`), in place of plain strokes |
 | Eyes turn | 0.08 s to turn | Each eye swivels on its stalk toward a threat from its first sign until it leaves, else toward what the shrimp is looking at, up to 0.5 radians either way from its rest, then back (T145) |
 
-The pale copy left by a molt is the same rig drawn once more at 35% opacity with no gut line. It is also the image of `thing.shedShell`.
+The pale copy left by a molt is the same rig drawn once more at 35% opacity with no gut line, 60% while it is seen from close. Its head shell is `shrimp.carapace.empty`, with nothing under it, lying apart; it has no eyes, which go with the body. It is also the image of `thing.shedShell`.
 
 ### Life stages
 
@@ -256,12 +256,13 @@ This table is the checklist for the art. Update it in the same commit as a paint
 
 | Name | Size | Status |
 |------|------|--------|
-| `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built. Painted files (T271), `src/atelier/painted/shrimp.ts` |
+| `shrimp.carapace`, `shrimp.carapace.empty`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built. Painted files (T271), `src/atelier/painted/shrimp.ts` |
 | `shrimp.heart` | 38 by 32 | Built |
 | `shrimp.gut` | 36 by 26 | Built |
 | `shrimp.dot` | 29 | Built |
 | `shadow.soft` | 128 | Built |
 | `fx.vignette` | 480 by 270 | Built |
+| `fx.way` | 208 by 128 | Built. Added (T304). The arrow that shows the way to a player who is lost, pointing right: one brush stroke and two for its head, the white of the unknown ribbon, dark around so that it reads on sand and in the blue |
 | `fx.glare` | 480 by 270 | Built. Added (T137). The edges washed pale, in the colour of sunlit sand, reaching further in than `fx.vignette`: glare on open sand by day. Stretched to the screen in the HUD, in place of the usual edges as it comes. In `src/art/painters/world.ts` |
 | `fx.cloud` | 512 by 320 | Built (T138). A cloud's shadow on the bed: soft blue-grey puffs, `#182834` at most, fading to nothing at the rim. Stretched to each passing cloud and laid along the wind. In `src/art/painters/world.ts` |
 | `fx.grain` | 256, tile | Built |
@@ -296,7 +297,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `mangrove.mud` | 1024, tile | Built |
 | `mangrove.sandmud` | 1024, tile | Built |
 | `mangrove.root.a` to `.f` | 320 | Built. Six limbs, each coming down a different way |
-| `mangrove.root.barnacled` | 320 | Built. Added. A seventh root, its limb coming down from the upper right, with barnacles above the mud |
+| `mangrove.root.barnacled` | 320 | Built. Added. A seventh root, its limb coming down from the upper right, with barnacles above the mud. The eight that open in the game are at `LIVE_BARNACLES` (`painters/mangrove.ts`), the same in the drawn picture and the painted one. Painted file (T299), `src/atelier/painted/mangrove.ts` |
 | `mangrove.clump` | 640 | Built |
 | `mangrove.wall` | 1024 by 420, repeats sideways | Built |
 | `mangrove.bank` | 1024 by 420, repeats sideways | Built |
@@ -309,7 +310,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 | `thing.seedPod.standing` | 96 | Built |
 | `thing.seedPod.lying` | 420 by 96 | Built. The cap is on the left, the thick end and the tip on the right |
 | `thing.sunkenBranch` | 1800 by 520 | Built. The left end is sunk, the right end is lifted |
-| `thing.breathingRoot` | 64 | Built. Added. One peg. A field is many of them, each a small round obstacle |
+| `thing.breathingRoot` | 64 | Built. Added. Drawn, one peg from above; painted, a tuft of five that lean a little, so that their sides show. A field is many of them, each a small round obstacle. Painted file (T299), `src/atelier/painted/mangrove.ts` |
 | `light.dapple` | 1024, tile | Built |
 | `mangrove.murk` | 512 by 288 | Built. Drawn at twice the size of the view |
 | `crab.body` | 220 by 190 | Built. Painted file (T290), `src/atelier/painted/mangroveAnimals.ts` |
@@ -386,7 +387,11 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `channel.murk` | 512 by 288 | Built. Added. Blue-black water at night, the eye reaching a little way |
 | `shadow.hull` | 1024 by 280, shown four times larger | Built. One long dark shape, darkest along the keel, blunt at the stern and drawn out to a point at the bow, on the right. Blurred, with a faint halo. No light painted in, so it may be turned any way |
 | `shadow.grid` | 440 by 1024 | Built. Changed (T119): the whole band, not a tile, shown 6 by 14 BL and moving toward its right. A diamond mesh drawn out along the pull, cells about half a BL, its strands blurred and sagging a little; a faint shade over all; ragged soft edges; at half strength |
-| `fx.silt` | 256 | Built. A lumpy soft puff of pale grey-brown silt, thinning to nothing at its rim |
+| `shadow.rope` | 128 by 1024 | Built. Added (T330). The net's weighted rope along the front edge of the grid, bowed a little, with a weight at even distances, blurred as the grid is |
+| `fx.dust.a`, `.b`, `.c` | 320 | Built. Added (T330), in place of `fx.silt`. A billow of stirred silt: lumps on lumps, lit from the upper left, thinning to wisps at its rim. Worked out pixel by pixel, since brush strokes read as bubbles and stretched noise as cloth |
+| `fx.grain.bed` | 24 | Built. Added (T331). A grain of the bed that jumps as it shakes |
+| `shadow.tuft.a`, `.b` | 320 | Built. Added (T333). A small tuft of seagrass on the shadow's bed, its root at the left, streaming to the right. Painted file (T333), `src/atelier/painted/shadow.ts` |
+| `shadow.tuft.a.torn`, `shadow.tuft.b.torn` | 320 | Built. Added (T333). The same tuft torn off: its stubs, with frayed ends. Painted file (T333), `src/atelier/painted/shadow.ts` |
 | `shadow.furrow` | 1024 by 160, repeats sideways | Built. Added (T250). One furrow along the bed: a dark groove, its lower wall lit, a bank of thrown sand on each side with clods that each have a small shade. Lit from the upper left, so never flipped |
 | `shadow.swept` | 1024, tile | Built. Added (T250). The channel's bed with its ripples dragged flat: soft patches of `#2B3A55` and `#454C59`, about 46 long scrapes that thin out at both ends, grit. Laid over the bed at 80% |
 | `sea.blue` | 1024, tile | Built. The open sea's water, `#0A2E6E`, with very large, very faint patches a little lighter and darker. No bed |
@@ -395,6 +400,7 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `fx.snow` | 32 | Built. One speck of marine snow, `#DCE9FF`, soft, brighter in the middle. Shown in three layers that sink, the far ones small and dim |
 | `channel.seaFan` | 360 by 300 | Built. Added. Its foot, where it holds the rock, is at the left middle. It sways about that point |
 | `fx.egg` | 16 | Built. One egg from above: a pale clear sphere `#EEF2E0`, a little warmer than the snow, its rim catching the light, its middle dimmer, a fleck of light at the upper left |
+| `fx.farShrimp` | 160 by 56 | Built. Added (T322). A shrimp from very far off, facing right: a soft pale body `#B9CFEF`, a hint of the tail fan and of two long antennae, no legs and no eyes. Shown small and at 85%, for the others of the open sea before they come into view |
 | `thing.eggs` | 512 | Built. Added (T123). A cloud of 1600 fine pale points, denser toward the middle, a faint haze among them. Shown several times over, turned and spread, behind the loose eggs, so the cloud holds thousands. Also the journal's picture of the eggs |
 | `pond.wall` | 1024 by 360, repeats sideways | Built. D39. A straight dike of packed earth, pebbles pressed in, a dark band of grass on its crest leaning over, cracked mud at a dead straight foot. Solid to 0.7 of its height |
 | `pond.outlet` | 588 by 560 | Built. D39. Drawn 420 wide, the gate's width. Two concrete cheeks with board grooves, stained green-brown from the water up; between them the pond's green water, darker toward the pond; the mesh across the mouth, 340 of 400 down, silt caught on it; the water pouring out below |
@@ -541,6 +547,7 @@ Release 1.1. Realistic and bare, without gloss and without horror (D41). The shr
 | `icon.do.walk`, `.swim`, `.tailFlip`, `.holdCurrent`, `.rideTide`, `.flick`, `.pick`, `.favourite`, `.clean`, `.molt`, `.hideSoft`, `.burrow`, `.sleep`, `.freeze`, `.hide`, `.startle`, `.wary`, `.keepAway`, `.stopMinding`, `.touch`, `.follow`, `.grazeTogether`, `.alarm`, `.spawn` | 192 | Built. Added (T130). The figures of "What shrimp do", one for each entry: a shrimp from above in the journal's hand and one or two marks that say what it does (legs on the bed, a wave, current arrows, an arch of root, a sea anemone, a cloud of eggs). `.stopMinding` (T133): a leaf on the surface and its shadow over a shrimp that goes on. `.sleep` (T136): a shrimp lying still on the sand, its antennae laid back past its tail, and a small sun above. In `src/art/painters/notes.ts` |
 | `body.antennae`, `.antennules`, `.balance`, `.eyes`, `.rostrum`, `.shell`, `.heart`, `.gills`, `.gut`, `.pincers`, `.walkingLegs`, `.swimmingLegs`, `.tailMuscle`, `.tailFan`, `.colourCells` | each its part's box in a frame of 520 by 720 | Built. Added (T131). "Your body": a shrimp from above, head up, in pencil-ink, one layer for each of the fifteen parts. The journal lays them in one frame, `BODY_FRAME`, each at `BODY_LAYERS[id]`: faint until the part is used, then inked. The rostrum has eight teeth above and three below (FAO), the colour cells are small brown stars. In `src/art/painters/body.ts` |
 | `touch.stick` | 256 | Built. Added (T162). For a finger (doc 03): the stick's ring with an arrowhead each way. This and the next two rows are in the journal's hand, in `src/art/painters/touch.ts`. The buttons themselves use `icon.do.pick`, `.tailFlip`, `.hide`, `.flick`, `.touch` and `icon.tab.discoveries` |
+| `touch.stick.small` | 96 | Built. Added (T307). A stick as small as a key, on the lessons and in the list of commands: a knob with an arrowhead each way |
 | `touch.pause`, `.back` | 96 | Built. Added (T162). Two bars; an arrow to the left |
 | `touch.turn` | 320 | Built. Added (T162). A phone upright in a thin line, and the same phone on its side |
 
@@ -623,13 +630,14 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | Where in `src/atelier/painted/` | What |
 |---|---|
 | `kit.ts` | What the places share: the colours of mud, bark and algae, bent and sunk roots, beds that repeat, strips that repeat sideways, small things on their own |
-| `mangrove.ts` | The mud, the sand, the roots, the tangles, the litter, the algae film, the snail |
+| `mangrove.ts` | The mud, the sand, the roots, the one with barnacles, the breathing roots, the tangles, the litter, the algae film, the snail |
 | `mangroveEdges.ts` | The wall of roots, the bank, the clumps at the creek's mouth, the hollow |
 | `mangroveThings.ts` | The green leaves on the surface, the fallen ones, the golden film, the seedlings, the sunken branch |
 | `lagoon.ts` | The lagoon's sand, the seagrass and the fuzz on it, the beach, the small things on the bed |
 | `rocks.ts` | Boulders, the flat rock with a gap under it, the lagoon's rocky edge, pebbles. `addStone` lays one stone, of any kind of rock (`RockSkin`) |
 | `channel.ts` | The channel's bed, its walls, boulders and crevices of slate, the sea fan, drifting seaweed, and the moon's light (`MOON`) |
 | `sea.ts` | The last rock at the shelf's edge |
+| `shadow.ts` | The tufts of seagrass that the net tears |
 | `pondBank.ts` | The farm pond's bank and gate as the channel sees them |
 | `farmPond.ts` | The farm's pond from inside: the liner, its bank, the sludge, a wheel, the gate with its boards and screen, and the sand, the mound and the sheet of "Another pond". `alongFolds` turns the brush along folds |
 | `farmRooms.ts` | The hatchery's tank and the inside of the bag |
@@ -647,7 +655,7 @@ The first version's pictures are drawn by code when the game asks for them, so e
 | `shrimp.ts` | The parts of the shrimp's body |
 | `index.ts` | All of them by name, for `npm run paint` |
 
-`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 40 for the mangrove, 1.5 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's and the lagoon's rope, and the open sea the channel's bed, one rock of its own, three pieces of litter and the larva of the next life. The Drift has eight, under 0.1 MB. The farm has ten for the tank, five for the bag and 11 for the pond, 0.8 MB in all. The Drift, the tank and the bag have scenes of their own, so `DriftScene` and `FarmRoomScene` load theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. The coast's five places have 30 to 37 pictures each, 1 to 1.5 MB, and share many: 156 files in all, 5.9 MB. The blue edge has none of its own. Its cold water, its blue and the dark of the caves are light, and stay drawn. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
+`PAINTED_IN` in `src/data/painted.ts` lists each place's pictures: 42 for the mangrove, 1.6 MB, 42 for the lagoon, 1.2 MB, 13 of them the mangrove's too, and 17 for the channel, 0.9 MB, six of them the lagoon's too. The place where the net passes shows nine of the channel's, the lagoon's rope and litter, and four tufts of seagrass of its own, and the open sea the channel's bed, one rock of its own, three pieces of litter and the larva of the next life. The Drift has eight, under 0.1 MB. The farm has ten for the tank, five for the bag and 11 for the pond, 0.8 MB in all. The Drift, the tank and the bag have scenes of their own, so `DriftScene` and `FarmRoomScene` load theirs. The title loads the lagoon's sand (`PAINTED_TITLE`). `loadPainted` (`src/art/paintedFiles.ts`) loads them before the place opens and puts away those of the place before, so that a picture two places share looks the same whichever way the player came. The coast's five places have 30 to 37 pictures each, 1 to 1.5 MB, and share many: 163 files in all, 6 MB. The blue edge has none of its own. Its cold water, its blue and the dark of the caves are light, and stay drawn. A place that lists nothing is drawn by code. The painters of the same names stay in place, and stand in if a file does not come.
 
 The shrimp is in every scene, so its six parts (`PAINTED_BODY`, 9 KB) are loaded once, by `loadBody`, while the game starts. All of them or none: a body half painted and half drawn would look like two animals. If they take more than three seconds, the drawn ones are used. The parts keep the exact size and origin of `shrimpParts.ts`, by which the rig places them. They are lit from straight above and pale: the rig turns them every way and tints them. The legs, the antennae and the swimmerets are still lines that the rig draws in each frame.
 

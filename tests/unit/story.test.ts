@@ -14,6 +14,8 @@ const LINES: Record<string, NarrationLine> = {
   plain2: {},
   again: { must: true, each: true, every: 40 },
   often: { each: true },
+  warn: { must: true, now: true },
+  warn2: { must: true, now: true },
 };
 
 /** Every line is 10 letters: 0.6 + 4 + 0.6 + 0.8 = 6 s on screen. */
@@ -24,6 +26,20 @@ function run(narration: NarrationQueue, seconds: number): void {
 }
 
 describe('narration', () => {
+  it('sets aside the facts that wait, but one, and tells which (T323)', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    narration.say('fact2');
+    narration.say('must2');
+    expect(narration.setAside('fact2')).toEqual(['fact']);
+    run(narration, 13);
+    expect(narration.shown.has('must2')).toBe(true);
+    run(narration, 13);
+    expect(narration.shown.has('fact2')).toBe(true);
+    expect(narration.shown.has('fact')).toBe(false);
+  });
+
   it('begins no line that yields while they are held, and shows the others (T253)', () => {
     const narration = queue();
     narration.holdYielding = true;
@@ -36,6 +52,30 @@ describe('narration', () => {
     run(narration, 5);
     expect(narration.current?.key).toBe('must');
     run(narration, 2);
+    expect(narration.current?.key).toBe('fact');
+  });
+
+  it('names the lines it holds back, so that the next place can say them (T305)', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    expect(narration.heldBack).toEqual([]);
+    narration.holdYielding = true;
+    expect(narration.heldBack).toEqual(['fact']);
+    run(narration, 10);
+    // Held for good: nothing shows, and it is still named.
+    expect(narration.current).toBeNull();
+    expect(narration.heldBack).toEqual(['fact']);
+  });
+
+  it('gives the line of the same moment 2 s to go ahead of a fact (T310)', () => {
+    const narration = queue();
+    narration.say('fact');
+    run(narration, 1.5);
+    expect(narration.current).toBeNull();
+    narration.say('must');
+    expect(narration.current?.key).toBe('must');
+    run(narration, 6.2);
     expect(narration.current?.key).toBe('fact');
   });
 
@@ -105,6 +145,57 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('fact');
   });
 
+  it('hurries the line on screen: it goes once its words are read, or at once if they are (T326)', () => {
+    // Ten letters: 0.6 s to come, 0.6 s to read, 0.8 s to go.
+    const early = queue();
+    early.say('must');
+    run(early, 0.3);
+    early.hurry();
+    run(early, 1.5);
+    expect(early.current?.key).toBe('must');
+    run(early, 0.3);
+    expect(early.current).toBeNull();
+
+    const late = queue();
+    late.say('must');
+    run(late, 3);
+    late.hurry();
+    run(late, 0.4);
+    expect(late.current?.alpha).toBeLessThan(0.6);
+    run(late, 0.5);
+    expect(late.current).toBeNull();
+  });
+
+  it('lets a voice end before a hurried line goes', () => {
+    const spoken = new NarrationQueue(
+      LINES,
+      NARRATION,
+      () => 10,
+      new Set(),
+      () => 3,
+    );
+    spoken.say('must');
+    run(spoken, 1);
+    spoken.hurry();
+    run(spoken, 1.9);
+    expect(spoken.current?.alpha).toBe(1);
+    run(spoken, 1);
+    expect(spoken.current).toBeNull();
+  });
+
+  it('knows which line it still has to tell, and for how long it has told one', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    run(narration, 1);
+    expect(narration.age).toBeCloseTo(1);
+    expect(narration.tells('must')).toBe(true);
+    expect(narration.tells('fact')).toBe(true);
+    run(narration, 14);
+    expect(narration.tells('fact')).toBe(false);
+    expect(narration.age).toBe(0);
+  });
+
   it('drops any other line within 20 s of the last, and lets it try again later', () => {
     const narration = queue();
     narration.say('must');
@@ -148,6 +239,67 @@ describe('narration', () => {
   it('remembers what was shown in an earlier part of the life', () => {
     const narration = new NarrationQueue(LINES, NARRATION, () => 10, new Set(['must']));
     expect(narration.say('must')).toBe(false);
+  });
+
+  it('leaves out a line whose moment has passed when its turn comes (T310)', () => {
+    const narration = queue();
+    let still = true;
+    narration.say('must');
+    expect(narration.say('must2', () => still)).toBe(true);
+    still = false;
+    run(narration, 7);
+    expect(narration.busy).toBe(false);
+    // It has not been said, so it may be another time.
+    still = true;
+    expect(narration.say('must2', () => still)).toBe(true);
+    expect(narration.current?.key).toBe('must2');
+  });
+
+  it('lets a warning go first, as soon as the words on screen have been read (T311)', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('must2');
+    run(narration, 0.5);
+    narration.say('warn');
+    // 0.6 s to come in and 0.6 s to read ten letters, then 0.8 s to go.
+    run(narration, 1.7);
+    expect(narration.current?.key).toBe('warn');
+    // A warning does not cut another short.
+    narration.say('warn2');
+    run(narration, 5);
+    expect(narration.current?.key).toBe('warn');
+    run(narration, 1.1);
+    expect(narration.current?.key).toBe('warn2');
+    run(narration, 6);
+    expect(narration.current?.key).toBe('must2');
+  });
+
+  it("lets a line's voice end before a warning, and cuts a fact at once (T311)", () => {
+    const voiced = new NarrationQueue(
+      LINES,
+      NARRATION,
+      () => 10,
+      new Set(),
+      () => 4,
+    );
+    voiced.say('must');
+    voiced.say('warn');
+    run(voiced, 4.6);
+    expect(voiced.current?.key).toBe('must');
+    run(voiced, 0.4);
+    expect(voiced.current?.key).toBe('warn');
+
+    const narration = queue();
+    narration.say('fact');
+    run(narration, 2);
+    narration.say('warn');
+    expect(narration.current).toMatchObject({ key: 'fact', cut: true });
+    run(narration, 0.9);
+    expect(narration.current?.key).toBe('warn');
+    // The fact is told again, from its start.
+    run(narration, 6.1);
+    expect(narration.current?.key).toBe('fact');
+    expect(narration.current?.cut).toBeUndefined();
   });
 
   it('knows nothing of a line it was not given', () => {

@@ -9,16 +9,20 @@ import {
   LESSONS,
   SOURCE_LINKS,
   TEACHERS_FILE,
+  TEACHERS_FROM,
+  type TeachersLang,
   UNLINKED,
 } from '../../src/data/teachers';
 import en from '../../src/locales/en.json';
+import es from '../../src/locales/es.json';
 import fr from '../../src/locales/fr.json';
 import { teachersPage, typeset } from '../../src/teachers/page';
 
 /** The page for teachers (D56): the same facts as the carnet, in both languages, each with its source. */
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-const locales: Record<'fr' | 'en', Record<string, string>> = { fr, en };
+const PAGE_LANGS = Object.keys(TEACHERS_FILE) as TeachersLang[];
+const locales: Record<TeachersLang, Record<string, string>> = { fr, en };
 const facts = FACT_GROUPS.flatMap((group) => group.cards);
 const cardOf = (id: string) => CARDS.find((card) => card.id === id);
 /** The page's words alone, as a reader sees them. */
@@ -51,7 +55,7 @@ describe('the page for teachers', () => {
     }
   });
 
-  it.each(LANGS)('in %s, says what the carnet says, with every text it has', (lang) => {
+  it.each(PAGE_LANGS)('in %s, says what the carnet says, with every text it has', (lang) => {
     const { head, body } = teachersPage(lang);
     const words = read(body);
     const texts = locales[lang];
@@ -73,7 +77,7 @@ describe('the page for teachers', () => {
     expect(words).not.toMatch(/[{}]|teach\.|undefined/);
   });
 
-  it.each(LANGS)('in %s, has its file, which leads to the other language', (lang) => {
+  it.each(PAGE_LANGS)('in %s, has its file, which leads to the other language', (lang) => {
     const file = join(root, TEACHERS_FILE[lang]);
     expect(existsSync(file)).toBe(true);
     const shell = readFileSync(file, 'utf8');
@@ -82,6 +86,12 @@ describe('the page for teachers', () => {
     expect(shell).toContain('<!--teachers:body-->');
     const other = lang === 'fr' ? 'en' : 'fr';
     expect(teachersPage(lang).body).toContain(`href="./${TEACHERS_FILE[other]}"`);
+  });
+
+  it('opens from every language the game has, and in Spanish says which it is in', () => {
+    for (const lang of LANGS) expect(PAGE_LANGS).toContain(TEACHERS_FROM[lang]);
+    expect(TEACHERS_FROM.es).toBe('en');
+    expect(es['teach.title']).toContain('en inglés');
   });
 
   it('sets quotes and spaces as each language does', () => {

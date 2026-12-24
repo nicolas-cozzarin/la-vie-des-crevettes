@@ -18,6 +18,7 @@ import { REEF } from './reef';
 import { REEF_ANIMALS } from './reefAnimals';
 import { ROCKS } from './rocks';
 import { SEA } from './sea';
+import { SHADOW_BED } from './shadow';
 import { SHRIMP_PARTS } from './shrimp';
 
 /** Every painted picture, by the name the game asks for. */
@@ -31,6 +32,7 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...LAGOON,
   ...LAGOON_ANIMALS,
   ...CHANNEL,
+  ...SHADOW_BED,
   ...POND_BANK,
   ...SEA,
   ...FARM_POND,

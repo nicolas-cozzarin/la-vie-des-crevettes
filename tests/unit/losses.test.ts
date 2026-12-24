@@ -34,6 +34,14 @@ describe('losses from the shoal (doc 10, "Losses", D42)', () => {
     }
   });
 
+  it("may take one lost from sight in the net's dust, however close, never a named one (D63)", () => {
+    const near = { x: 300, y: 0, inView: true, inDust: true };
+    const all = shoal([near, near, near, { inView: true }, { inView: true }, { inView: true }]);
+    for (let seed = 1; seed <= 200; seed++) {
+      expect(pickMissing('net', all, PLAYER, BL, seededRandom(seed), LOSSES)).toEqual(['young.1']);
+    }
+  });
+
   it('keeps at least two unnamed shrimp', () => {
     const three = shoal().slice(0, 5);
     for (let seed = 1; seed <= 200; seed++) {

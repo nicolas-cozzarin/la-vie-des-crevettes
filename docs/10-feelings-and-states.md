@@ -211,7 +211,7 @@ Company moves toward the target with a time of 2 s when rising and 20 s when fal
 | `startled` | For 0.35 s after any fear gain of 0.15 or more | A flinch. See below |
 | `wary` | After a fright has passed. See below | Sensitivity times 1.5. Alert posture. No grooming |
 | `premolt` | From the molt signal until the molt begins | Fidgeting. Scratching at the shell |
-| `soft` | For 30 s after a molt | Half speed. Sensitivity times 2. Paler. No threat may start |
+| `soft` | For 15 s after a life's first molt, 10 s after a later one | Half speed. Sensitivity times 2. Paler. No threat may start |
 | `inCurrent` | Standing in a current zone | Antennae and tail fan trail downstream |
 | `breathless` | In thin water, where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126) | Comfort target 0.2 lower. Nothing can be eaten and the Eat prompt does not show. Swimming out while it is still thin gives 0.15 comfort at once |
 | `asleep` | By day, 5 s tucked in, dug in or resting, with fear under 0.1, no hunter about and no key but Hide (doc 18, `sleep`; T136) | A fright worth less than 0.15 fear does not reach it. Antennae laid back and still, heart 0.6 beats a second, the screen 15% darker, music and ambience at 0.6. Any other key wakes it; a hunter wakes it with a start |
@@ -221,7 +221,7 @@ Company moves toward the target with a time of 2 s when rising and 20 s when fal
 
 In the farm pond (doc 18, "Feelings in the pond life"; T155), comfort's target goes no higher than 0.25, whatever else holds, and hunger rises no higher than 0.3, starting at 0.2: farmed shrimp are fed several times a day. Company counts every stranger within 4 BL, so it is full; none is ever known.
 
-Its days are 60 s, and there are three (T192). A part of the day waits until what it brought is over. On the second night the water thins over the whole pond, through dawn: `breathless` as in the lagoon, except within 3.2 BL of a paddle wheel. On the third day the molt is signalled. With no cover, it begins where the shrimp is, 12 s after the signal. While it is soft, a stranger walks into it every 5 s or so, each bump a startle, which the soft body feels twice as hard (`softFactor`). On the last night, once the gate opens, fear is held at 0.8 at least, reached over 8 s, hidden or not, and stays there to the end (T157; the context's `fearAtLeast`).
+Its days are 60 s, and there are three (T192). A part of the day waits until what it brought is over. On the second night the water thins over the whole pond, through dawn: `breathless` as in the lagoon, except within 3.2 BL of a paddle wheel. On the third day the molt is signalled. With no cover, it begins where the shrimp is, 12 s after the signal. While it is soft, a stranger walks into it every 4 s or so, each bump a startle, which the soft body feels twice as hard (`softFactor`). On the last night, once the gate opens, fear is held at 0.8 at least, reached over 8 s, hidden or not, and stays there to the end (T157; the context's `fearAtLeast`).
 
 In "Another pond" (D51, T210), comfort's target may go 0.16 higher for each change made, from 0.25 to 0.89. Fewer shrimp: never `crowded`, and nobody walks into it. Sand: it can dig in, as in the wild. Sheets: it can tuck in under one, as under a root. More air: the water never thins, and it eats by night. What has not been changed holds as before.
 
@@ -375,7 +375,7 @@ Rules:
 - `hiding` and `burrowing` both set the `hidden` or `burrowed` condition after the body has finished tucking in.
 - With Sense or Hide set to toggle, a second press ends it, and so does a tail flip.
 
-Prompts: a prompt for an activity appears only when it can start, and only the first three times (doc 03).
+Prompts: a prompt for an activity appears only when it can start, and only the first three times (doc 03), or each time while an aim of the story asks for it (T301).
 
 ## Threats
 
@@ -393,18 +393,18 @@ idle -> cue -> presence -> release -> idle
 
 | Stage | Length | What is true |
 |-------|--------|--------------|
-| `idle` | At least 60 s after the last release | Nothing |
+| `idle` | At least 60 s after the last release, or 18 s for a threat that a trigger or the story calls (T319) | Nothing |
 | `cue` | 2 to 3 s. The net: 4 s | Signs only. Nothing can hurt. Other shrimp freeze |
 | `presence` | 5 to 10 s | The predator is there and searching. It notices movement |
-| `chase` | At most 12 s | It comes for the player |
+| `chase` | The bird: at most 12 s. The fish: for as long as it sees the player, at most 24 s | It comes for the player |
 | `cornered` | About 4 s | See "Cornered" |
 | `release` | 3 to 4 s | It leaves. Relief |
 
-Never two threats at once. Never during `soft`. Never in Drift or in the open sea. In gentle mode there is no `chase`: `presence` always ends in `release`.
+Never two threats at once. Never during `soft`. Never in Drift. In gentle mode there is no `chase`: `presence` always ends in `release`.
 
 ### When a threat starts
 
-- **Scripted.** The first bird in chapter 1, the dawn fish in chapter 2, the fish in the channel and the net are started by area triggers.
+- **Scripted.** The first bird in chapter 1, the dawn fish in chapter 2, the fish in the channel and the net are started by area triggers. So is the fish of the open sea, once the last molt is done (T321).
 - **Ambient.** In the mangrove, lagoon and channel, once the 60 s gap has passed, the director rolls every 10 s. The chance is set so the average wait is about 150 s. In the lagoon the chance doubles by day and at dawn and halves at night.
 - In the story, the mangrove has at most one ambient bird after the scripted one.
 
@@ -421,7 +421,9 @@ During `presence` the predator holds a hidden number, **notice**, from 0 to 1. A
 | Tail flipping within range | +0.5 at once |
 | Beyond range, or beyond sight in murk | 0 |
 
-Range is 6 BL for the bird and 7 BL for the fish. Beyond half the range, gains are halved.
+These are the bird's numbers. Range is 6 BL for it. Beyond half the range, gains are halved.
+
+The fish has sharper eyes (T315): a range of 8 BL, +0.9 per second for walking, +1.6 for swimming, +0.8 at once for a tail flip, and gains beyond half the range are 0.8 of that. A shrimp that moves while the fish is in view is chased about nine times in ten. One that hides or keeps still is not.
 
 So there are three honest ways through a visit: hide, keep still, or get far away. All three are things shrimp do.
 
@@ -456,34 +458,36 @@ Walking out of the ring takes 0.7 s. A tail flip clears it at once. Standing sti
 
 ### The hunting fish
 
-Lagoon and channel. A long dark spindle in mid-water, 4.5 BL, with its shadow on the bed beneath it.
+Lagoon, channel and, once, the open sea. A long dark spindle in mid-water, 4.5 BL, with its shadow on the bed beneath it.
 
 | Part | Numbers |
 |------|---------|
-| Patrol | Circles at 2 BL per second, 5 BL out from the middle of the shoal |
-| Face | Turns to point at the player. 0.6 s. Tail beats speed up |
-| Pause | 0.5 s, dead straight. This is the warning |
-| Charge | A straight line through where the player was when the pause ended. 9 BL per second, up to 10 BL |
+| Patrol | Circles at 2 BL per second, 5 BL out from the middle of the shoal, or from a point 3 BL from the player on the way there when the shoal is farther, so that it is seen (T315). Left behind, it catches up at 3.2 BL per second |
+| Follow | Swims after the player at 3.2 BL per second, a little faster than a shrimp swims, turning as it turns, and keeps about 4 BL behind. At least 2.4 s before each charge (T316) |
+| Sees | A shrimp that moves within 7 BL, or that keeps still within 5 BL. Not one that is hidden, burrowed or anywhere under a cover's spread, nor for 0.5 s after a tail flip begins |
+| Loses it | It swims on, slower, to where it saw the player last, and circles there. A shrimp that moves within 5 BL is seen again |
+| Pause | 0.6 s, dead straight, from 5.2 BL or nearer. This is the warning. The first one in a place lasts 1 s |
+| Charge | A straight line through where the player was when the pause began. 9 BL per second, up to 10 BL. The first one in a place goes 1.2 BL wide: it shows what a charge is (T317) |
 | Hit | The player's centre is within 0.7 BL of the line as the head passes, and not hidden |
 | Recover | Overshoots, turns in a wide slow arc. 1.6 s |
-| Charges | At most 3 per chase |
-| Gives up | The player is hidden or burrowed for 2 s, or 8 BL away after a recovery, or after the third charge, or after 12 s |
+| Charges | At most 4 per chase |
+| Gives up | It has not seen the player for 3 s, or after the fourth charge, or after 24 s |
 | Cannot enter | Cover, root tangles, seagrass clumps, crevices |
 
 How it plays:
 
 1. **Cue.** A low swell. The small schooling fish scatter. The shoal freezes. A long shadow enters at the edge of the view.
 2. **Presence.** It circles. Shrimp that are burrowed, hidden or still are not seen.
-3. **Chase.** Face, pause, charge. Swimming straight away along its line does not work: it is nearly four times faster. Moving sideways does. A sideways tail flip clears the line with room to spare. A companion that is with the player sidesteps a beat earlier, which shows the move.
+3. **Chase.** It has seen the player, and follows (`narr.c2.faces`). Close behind, it stops for a moment, dead straight, then charges, turns back, and follows again. The view draws back and looks a little toward it, so that whoever flees can see it (T318). Swimming straight away along its line does not work: it is nearly four times faster. Moving sideways as it holds still does. A sideways tail flip clears the line with room to spare, and three flips in a row leave it behind, in open water too. Digging in or going under cover loses it: it passes over, looks about, and goes. If a charge lands, "Cornered" below: the player wakes in a shelter. A companion that is with the player sidesteps a beat earlier, which shows the move.
 4. **Release.** It circles once, wider, and leaves the view.
 
 In the channel the same fish follows the travelling shoal. Cover is scarcer there and the current helps anything that swims with it.
 
-"Sidestep a charge" (challenge) means a charge passed within 1.5 BL of the player during or just after a tail flip, and missed.
+"Sidestep a charge" (challenge) means a charge passed within 4 BL of the player and missed, with a tail flip begun in the 0.9 s before: at any moment of the warning, or during the charge (T317).
 
 ### The net
 
-Chapter 4 only. It is never drawn as an object. It is a sound and two shadows.
+Chapter 4 only. It is never drawn as an object. It is a sound, two shadows, and what it does to the place (D63).
 
 | Part | Numbers |
 |------|---------|
@@ -491,18 +495,28 @@ Chapter 4 only. It is never drawn as an object. It is a sound and two shadows.
 | Hull shadow | 30 BL long, 8 BL wide. Crosses the view in 6 s |
 | Grid | A band of grid shadow 14 BL across and 6 BL deep. It follows the hull by 3 s and sweeps the bed at 2.2 BL per second |
 | Mesh | Cells of 0.5 BL, slightly blurred |
+| Shaking | From the cue on, 0.45 of its hardest; 0.6 under the hull; hardest under the grid, felt from 9 BL. The view shakes up to 6 px and grains jump on the bed (T331) |
+| Dust | A wall that rises at the grid's front edge, full in 1.5 s, and reaches 1.4 BL past its side edges. It hangs 20 s, then thins over 7 s (T330) |
 | Under the grid | Fear +0.15 per second. The screen darkens |
 | Caught up | Under the grid for 2.5 s without a break and not in a crevice: cornered |
 | Ways out | Past either side edge. Or into a rock crevice, held with Hide, until it has gone |
 
 How it plays:
 
-1. **Cue.** The throb. The specks in the water start to tremble. Companions stop.
+1. **Cue.** The throb. The specks in the water start to tremble, and the bed with them. Companions stop.
 2. **Hull.** The long shadow crosses. Fear +0.3.
-3. **Grid.** It comes on. Everyone scatters. The grid is slower than a swimming shrimp along its path, so the player has time, but running ahead of it only delays things. The way out is to the side, or down into rock.
-4. **Release.** The throb fades. A cloud of stirred silt hangs for 20 s. The marks on the bed stay (below). The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
+3. **Grid.** It comes on behind its wall of dust. Everyone scatters. The grid is slower than a swimming shrimp along its path, so the player has time, but running ahead of it only delays things. The way out is to the side, or down into rock.
+4. **Release.** The throb fades. The dust hangs for 20 s. The marks on the bed stay (below). The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
 
 No animal is inside the grid when it leaves. Nothing is explained (D4).
+
+**The shrimp that run ahead of it** (T332). Twelve unnamed shrimp come out of the dark before the grid, from out of view, none in the 0.8 BL either side of the player. They swim along its way at 2.8 BL per second, tire after 0.7 to 2.3 s, turn and flip away up to twice, and the dust comes over them. About one in three makes for the side edge and gets out. In gentle mode all of them do. A shrimp fades from sight about 1.5 BL into the dust and is taken away only once nothing of it can be seen. No contact, no body and nothing left behind. They are not of the shoal and `stats.missing` does not count them.
+
+**The dust hides** (T330). Any shrimp in it is lost from sight, companions too: those come out of it. The player sees what is close to her, up to 2.4 BL.
+
+**The plants it tears** (T333). Small tufts of seagrass stand on the open bed, too small to hide in. Those in the net's way lean as it comes, then are torn off: a stub stays, and three to six blades tumble in the dust for 6 to 13 s and come to lie on the bed. They are torn on every later visit, as the marks are there.
+
+**Reduced motion.** The view and the grains do not shake, the specks do not tremble, nothing rolls or tumbles. The dust only comes, hangs and thins.
 
 **The marks it leaves** (T250). Behind the grid's back edge the bed is no longer the same: its ripples are dragged flat, with long scrapes the way the net went, between two furrows 14 BL apart. The strip begins at the edge of the place the net came in by, grows with the net and goes on to the far edge once the net is out of sight. It passes under the rocks, which stand as they were. It stays for the whole visit, and it is there on every later visit once the net has passed in the story. It changes nothing for the shrimp: she walks over it as over any bed.
 
@@ -515,7 +529,7 @@ The same for every threat. No contact is ever drawn.
 | 0.00 s | The instant before contact. The picture blurs and darkens over 0.25 s. With reduced motion: a plain fade |
 | 0.25 s | The shrimp darts away by itself, one tail flip (T79), already half lost in the blur |
 | 0.60 s | Dark. Sound drops out |
-| 1.80 s | The picture returns over 1.5 s. The shrimp is tucked in the nearest shelter that the predator is not within 6 BL of. Sound returns slowly |
+| 1.80 s | The picture returns over 1.5 s. The shrimp is tucked in the nearest shelter that the predator is not within 6 BL of. In the open sea, where there is none, the current has carried her 8 BL further along the way (T321). Sound returns slowly |
 | 3.30 s | Control returns. Fear is 0.9 and holds for 3 s. `wary` will last 40 s |
 
 Nothing is lost: no progress, no bond, no food. The save counts it in `stats.cornered`.
@@ -536,10 +550,12 @@ They use the cue stage only and can happen at any time outside a threat. At most
 
 The target is that a person who has never played gets away about four times in five. The numbers that set this, in the order to tune them:
 
-1. The warning times: 1.0 s ring, 0.5 s pause.
+1. The warning times: 1.0 s ring, 0.6 s pause.
 2. The hit sizes: 0.7 BL.
 3. The notice gains.
 4. Distance to the nearest cover when a threat may start: never more than 5 BL in the mangrove.
+
+The fish, over thousands of chases played by a program with a person's slowness, the first in a place (T316): digging in at once is never caught. Tail flips away, one time in ten. Running to the nearest seagrass, one in five. Only swimming straight away, one in three. Swimming on as if nothing had come, more than half.
 
 ## Other shrimp
 
@@ -605,15 +621,15 @@ In life, many young shrimp are taken. The game lets the shoal grow smaller, and 
 |------|-------|
 | Who can go missing | Only unnamed shrimp: `who: 'young'` and strangers. Never Brise, Nacre or Écume |
 | When | At the moment a threat reaches its release stage: the bird leaves, the fish gives up, the net has passed |
-| Which one | Chosen among the unnamed shrimp that are outside the view and more than 10 BL from the player at that moment. Never one the player can see. If there is none, nobody goes missing |
+| Which one | Chosen among the unnamed shrimp that are outside the view and more than 10 BL from the player at that moment. Never one the player can see. One lost from sight in the net's dust counts as unseen, however close (D63). If there is none, nobody goes missing |
 | How many | The bird: one, one time in three. The fish: one, one time in two. The net: one or two, always at least one while four or more unnamed shrimp remain |
 | Floor | The shoal keeps at least two unnamed shrimp. Below that, nobody more goes missing |
-| What is seen | Nothing. The shrimp is removed while out of view. No sound, no trace, no body. The player finds out only by counting when the shoal is together again |
+| What is seen | Nothing. The shrimp is removed while out of view, or hidden by the net's dust. No sound, no trace, no body. The player finds out only by counting when the shoal is together again |
 | New members | At the start of chapters 3 and 5, zero to two strangers join the shoal, as shoals mix in life |
 | The save | `stats.missing` counts them. Nothing else changes |
 | Narration | Once, the first time the regrouped shoal is smaller, a "may" line: `narr.fewer`, "Fewer than before." / "Moins nombreuses qu'avant." (T56) |
 
-Tests: a named companion is never removed. A shrimp in view is never removed. The floor of two holds. The draws use the game's seeded random so a run can be replayed.
+Tests: a named companion is never removed. A shrimp that can be seen is never removed. The floor of two holds. The draws use the game's seeded random so a run can be replayed.
 
 ## Molting
 
@@ -622,10 +638,18 @@ Three times in a life, at story points. In the free life, when enough has been e
 | Phase | Length | What happens |
 |-------|--------|--------------|
 | Signal | Until the player shelters | `premolt`. Narration: the shell is too small. The body fidgets and scratches |
-| Shelter | 2 s of Hide in any cover | The molt begins. No threat may start from here until `soft` ends |
-| Molt | 6 s, no input | The body arches. The old shell splits behind the carapace. The shrimp backs out of it. The empty shell stays, pale and whole |
-| Soft | 30 s | Half speed. Sensitivity times 2. Paler and more see-through. Companions at Close come within 3 BL and stay |
-| Hardened | 3 s | The body takes on its colour. It grows by 12%. The view eases out. Hunger +0.2 |
+| Shelter | 1.2 s of Hide in any cover | The view comes close. The molt begins. No threat may start from here until `soft` ends |
+| Molt | 8 s for a life's first, 6 s for a later one, no input | The shell of the head comes off, apart from the rest. Two pulls draw out the head and the legs while the tail stays where it was. A last flick folds the tail out, and the body lands about half a length away, beside the old shell. The empty shell stays, pale, in its two parts |
+| Soft | 15 s, or 10 s for a later molt | Half speed. Sensitivity times 2. Paler and more see-through. Companions at Close come within 3 BL and stay |
+| Hardened | 2 s | The body takes on its colour. It grows by 12%. The view eases out. Hunger +0.2 |
+
+How it gets out is what has been seen in prawns of the same family (VIJAYAN1997, WASSENBERG1984, doc 07): the shell of the head first and apart, then flicks that lift the body out of the rest, which comes off in one piece; then the prawn swims or walks a little way. It comes out on the side with more room. If something pushes it while its tail is still held, the old shell goes with it (T325).
+
+**From close.** The view comes to 2.6 times nearer as the shrimp shelters, 1.4 times with reduced motion, and what covers it clears. It looks at the place where the shrimp will lie beside the old shell, so it does not move while the shrimp comes out. It goes back 2.5 s after the shell is off, or once the narrator has explained it, or as soon as the player moves (T325).
+
+**Explained as it is seen.** `narr.c1.molt` is said as the molt begins, and names the old shell with a label. The card's fact, `fact.molt`, comes at once as the shell is off, without the wait of the other facts, and its second sentence names the new one. Then `narr.c1.soft`, whose words are over before the shell is hard (T328), and `narr.c1.hard` as the body hardens. A line that is still on the screen when the next phase begins goes as soon as it has been said (T326).
+
+**The waits** (T327). From Hide to a hard shell, a life's first molt takes 26 s and every later one 19 s; both were 41 s. The later ones have nothing left to explain. The signal comes 12 s after the first greeting and 10 s after the dawn fish, and what follows the molt comes 4 s after it.
 
 From the start of `soft` the shrimp is unsteady (doc 18, `unsteady`; T132): it sways as it moves, its body turning up to 0.14 rad and shifting 0.05 BL to the side 1.3 times a second, less when slower. Once it has moved, 2 s standing still on the bed (under 0.15 BL a second, not swimming) find its balance again. A stand before the first move does not count, so the sway is always seen. Finding it counts `afterMolt`, which brings the card "A grain of sand" and inks the balance organ on "Your body". The keys work as usual.
 
@@ -665,7 +689,7 @@ From chapter 2. The cycle is in doc 02. Its effect on feelings:
 
 ## The larva
 
-In Drift the model is smaller. Hunger and curiosity run. Company runs with other larvae. There is no fear, no predator and no startle. The first 10 s have no feeding at all: the youngest larvae live on their yolk (FAO).
+In Drift the model is smaller. Hunger and curiosity run. Company runs with other larvae. There is no fear, no predator and no startle. The first 6 s have no feeding at all: the youngest larvae live on their yolk (FAO). Of the first words for each mood, only hungry and content are said here: the Drift is short, and the others wait for the mangrove (T305).
 
 ## A scene, second by second
 
@@ -676,11 +700,11 @@ The first bird, chapter 1. The player walks into the clearing.
 | 0.0 | Trigger `first-bird`. Stage: cue | Calm | A low swell begins |
 | 0.5 | The shadow enters from the north-east | | A wide soft shadow sliding over the mud |
 | 1.5 | The shadow crosses the player | Fear 0 to 0.30. Startle flinch | Other shrimp freeze. Edges begin to darken |
-| 2.5 | Stage: presence. First leg lands 5 BL away | Predator in sight: fear 0.80. Mood: afraid | A leg, a ring of ripples. Music drops to the drone. Narration: "Your body pulls tight. You are afraid." |
+| 2.5 | Stage: presence. First leg lands 5 BL away | Predator in sight: fear 0.80. Mood: afraid | A leg, a ring of ripples. Music drops to the drone. Narration: "A shadow is hunting you. Hide, quickly.", unless she is hidden already |
 | 3.7 | Second leg lands | | A second ring |
 | 2.5 to 10.5 | The head shadow searches. Gains are halved | If the player tucks under a tangle: `hidden`, notice falls, fear eases to 0.5 and holds there | The tangle turns see-through. Sound muffles. The edges ease a little |
 | 10.5 | Presence ends unnoticed. Stage: release | Fear falls at 0.2 per second | The legs lift. The shadow slides off. A settling tone |
-| 11.0 | | Fear below 0.4. Mood leaves afraid. `wary` for 20 s | Edges ease. Narration: "The shadow is gone. Your legs loosen." Card "Fear" unlocks |
+| 11.0 | | Fear below 0.4. Mood leaves afraid. `wary` for 20 s | Edges ease. Narration: "The shadow is gone. You can move again." Card "Fear" unlocks |
 | 14.5 on | Stage: idle. No threat for 60 s | Wary. Antennae high | The uneasy track thins away |
 
 If the player runs about in the open instead, notice reaches 1 at about 6 s, the ring appears with its long first warning of 1.3 s, and nearly everyone walks out of it.
@@ -720,7 +744,7 @@ Conditions:
 
 Threat director:
 - Stages run in order and each lasts within its limits.
-- No threat starts within 60 s of the last release.
+- No ambient threat starts within 60 s of the last release, and no called one within 18 s.
 - No threat starts while the player is soft.
 - Never two threats at once.
 - Notice rises when walking, falls when still, cannot rise when hidden.
@@ -729,6 +753,7 @@ Threat director:
 - A bird strike hits only if the player is within 0.7 BL of the ring centre and not under cover.
 - The first strike aims at the player, later ones 0.25 s ahead.
 - A fish charge hits only within 0.7 BL of its line.
+- The fish follows a shrimp it sees, loses one in cover, dug in or flipping away, looks about, and gives up after 3 s.
 - Under the grid for 2.5 s gives cornered. A crevice prevents it. Leaving the grid resets the count.
 - Cornered sets fear to 0.9, holds it 3 s, and places the shrimp in the nearest shelter that is 6 BL or more from the predator.
 - The same seed gives the same sequence of threats.
@@ -763,6 +788,6 @@ One object per group in `src/data/tuning.ts`, passed into `core` as arguments.
 Listed with the others in [09-decisions.md](09-decisions.md).
 
 1. Does the player's shrimp get a favourite food chosen at random for each life?
-2. After the net passes, is a hanging cloud of silt the only trace?
+2. Answered: after the net passes there are its dust, its marks on the bed (T250) and the torn plants (T333).
 3. Should a tail flip beside a stranger startle it?
 4. Is 40 s of wariness after being cornered too long for a calm game?

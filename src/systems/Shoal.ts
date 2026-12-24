@@ -72,6 +72,8 @@ export interface ShoalThreat {
   ongoing?(x: number, y: number, dt: number): { kind: StimulusKind; amount: number }[];
   /** Whether (x, y) is under the net's grid. */
   underGrid?(x: number, y: number): boolean;
+  /** How much of a shrimp at (x, y) shows through the net's dust, 1 all to 0 none (T330). */
+  seen?(x: number, y: number): number;
 }
 
 /** The player, as the other shrimp need to know it on each step. */
@@ -1157,7 +1159,8 @@ export class Shoal {
       // Its heart shows within 2 BL of the player (doc 18, `pulse`).
       const away = player ? Math.hypot(npc.x - player.x, npc.y - player.y) / bl : Infinity;
       const heart = Math.min(1, Math.max(0, (PULSE.seen + PULSE.fade - away) / PULSE.fade));
-      npc.draw(dt, visible, lift, target, heart);
+      const seen = this.threat?.seen?.(npc.x, npc.y) ?? 1;
+      npc.draw(dt, visible && seen > 0, lift, target, heart, seen);
     }
   }
 
@@ -1200,6 +1203,7 @@ export class Shoal {
           view.contains(npc.x - npc.bodyLengthPx, npc.y) ||
           view.contains(npc.x, npc.y + npc.bodyLengthPx) ||
           view.contains(npc.x, npc.y - npc.bodyLengthPx),
+        inDust: this.threat?.seen?.(npc.x, npc.y) === 0,
       }));
   }
 

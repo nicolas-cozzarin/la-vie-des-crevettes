@@ -336,6 +336,16 @@ export interface LightDef {
   drain?: number;
 }
 
+/** A small plant on the bed, by its foot. `turn` is the way its blades stream. */
+export interface TuftDef {
+  x: number;
+  y: number;
+  /** Pixels across its picture. */
+  width: number;
+  turn: number;
+  image: 'shadow.tuft.a' | 'shadow.tuft.b';
+}
+
 export interface AreaDef {
   id: AreaId | 'sandFlat' | 'pond';
   size: { w: number; h: number };
@@ -412,6 +422,8 @@ export interface AreaDef {
   /** The other life's pond, from inside (T155). */
   farmPond?: FarmPondDef;
   zones?: NamedZone[];
+  /** Small plants that shelter nothing, which the net tears off (doc 11, `shadow.tuft`; T333). */
+  tufts?: readonly TuftDef[];
   /** Shed shells on the bed. Each is found as `thing.shedShell`. */
   shedShells?: ShedShellDef[];
   triggers?: TriggerDef[];

@@ -4,8 +4,11 @@ import {
   hex,
   mix,
   rgba,
+  sampleCurve,
+  softFill,
   speckle,
   traceLine,
+  traceRibbon,
   wrapped,
   type Painter,
   type Point,
@@ -14,9 +17,10 @@ import {
 
 /**
  * The net (doc 10, "The net"; doc 11, "Chapter 4"). It is never drawn as an
- * object: a long hull's shadow, then a band of grid shadow sweeping the bed,
- * the silt it stirs, and the marks it leaves on the bed. The shadows have no
- * light painted in, so they may be turned any way.
+ * object: a long hull's shadow, then a band of grid shadow sweeping the bed
+ * behind the shadow of its weighted rope, the wall of dust it raises (D63),
+ * the plants it tears, and the marks it leaves on the bed. The shadows have
+ * no light painted in, so they may be turned any way.
  */
 
 const TAU = Math.PI * 2;
@@ -24,7 +28,8 @@ const TAU = Math.PI * 2;
 const SHADE = hex('#0E1420');
 /** Stirred silt: pale grey-brown, a little cooler than the lagoon's sand. */
 const SILT = mix(hex('#B4A88E'), hex('#9AA3AE'), 0.3);
-const SILT_DARK = mix(SILT, SHADE, 0.25);
+const SILT_DARK = mix(SILT, SHADE, 0.42);
+const SILT_LIT = mix(SILT, hex('#E6E0D0'), 0.62);
 
 /** Half the hull's width, along its length from the stern (0) to the bow (1). */
 function hullHalf(t: number): number {
@@ -158,34 +163,204 @@ const grid: Painter = {
   },
 };
 
-/** A pale soft puff of stirred silt, lumpy, thinning to nothing at its rim. */
-const silt: Painter = {
-  width: 256,
-  height: 256,
-  paint(ctx, size) {
-    const random = seededRandom(1802);
-    const mid = size / 2;
-    for (let index = 0; index < 14; index++) {
-      const angle = random() * TAU;
-      const out = random() * size * 0.18;
-      const r = size * (0.16 + random() * 0.16);
-      glow(
-        ctx,
-        mid + Math.cos(angle) * out,
-        mid + Math.sin(angle) * out,
-        r,
-        random() < 0.3 ? SILT_DARK : SILT,
-        0.16 + random() * 0.1,
-      );
-    }
-    glow(ctx, mid, mid, size * 0.42, SILT, 0.22, 0.1);
+/**
+ * A billow of the dust the net raises: lobe upon lobe of stirred silt, each
+ * lit on its upper left and shaded away from it, thinning at the rim. It is
+ * drawn close to upright, so its light holds. Three of them, so that the wall
+ * does not repeat.
+ */
+function billow(seed: number): Painter {
+  return {
+    width: 320,
+    height: 320,
+    paint(ctx, size) {
+      const random = seededRandom(seed);
+      const mid = size / 2;
+      // What hangs round it: fine silt with no shape.
+      glow(ctx, mid, mid, size * 0.5, SILT_DARK, 0.34, 0.15);
+      const lobes = Array.from({ length: 34 }, (_, index) => {
+        const angle = random() * TAU;
+        const out = Math.sqrt(random()) * size * 0.27;
+        return {
+          x: mid + Math.cos(angle) * out,
+          y: mid + Math.sin(angle) * out,
+          r: size * (index < 9 ? 0.15 + random() * 0.07 : 0.055 + random() * 0.075),
+          tone: random(),
+        };
+      });
+      // The far side first, the lit side over it; large ones under small ones.
+      lobes.sort((one, two) => two.r - one.r + (two.x + two.y - one.x - one.y) * 0.12);
+      for (const { x, y, r, tone } of lobes) {
+        const base = mix(SILT, SILT_DARK, tone * 0.5);
+        // The shade it throws on the ones behind it.
+        glow(ctx, x + r * 0.28, y + r * 0.34, r * 1.12, SHADE, 0.13, 0.4);
+        const body = ctx.createRadialGradient(x - r * 0.38, y - r * 0.46, r * 0.06, x, y, r);
+        body.addColorStop(0, rgba(mix(base, SILT_LIT, 0.8), 0.74));
+        body.addColorStop(0.42, rgba(mix(base, SILT_LIT, 0.22), 0.6));
+        body.addColorStop(0.78, rgba(mix(base, SILT_DARK, 0.6), 0.42));
+        body.addColorStop(1, rgba(SILT_DARK, 0));
+        ctx.fillStyle = body;
+        ctx.beginPath();
+        ctx.arc(x, y, r, 0, TAU);
+        ctx.fill();
+      }
+      // Coarser grains, thrown up with it.
+      const all = { x: size * 0.2, y: size * 0.2, w: size * 0.6, h: size * 0.6 };
+      speckle(ctx, random, 90, all, [0.5, 1.5], SILT_LIT, [0.2, 0.5]);
+      speckle(ctx, random, 70, all, [0.5, 1.4], SHADE, [0.12, 0.3]);
+      // Nothing of it ends in a line.
+      ctx.save();
+      ctx.globalCompositeOperation = 'destination-in';
+      const rim = ctx.createRadialGradient(mid, mid, size * 0.24, mid, mid, size * 0.5);
+      rim.addColorStop(0, 'rgba(0,0,0,1)');
+      rim.addColorStop(0.55, 'rgba(0,0,0,0.72)');
+      rim.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = rim;
+      ctx.fillRect(0, 0, size, size);
+      ctx.restore();
+    },
+  };
+}
+
+/** A grain of the bed: pale, with its own small shade. */
+const grain: Painter = {
+  width: 24,
+  height: 24,
+  paint(ctx) {
+    glow(ctx, 13.5, 14, 8, SHADE, 0.5, 0.2);
+    ctx.fillStyle = rgba(SILT, 0.95);
+    ctx.beginPath();
+    ctx.ellipse(11, 11, 6, 4.8, 0.5, 0, TAU);
+    ctx.fill();
+    glow(ctx, 9.5, 9.5, 3.4, SILT_LIT, 0.9);
   },
 };
+
+/**
+ * The shadow of the weighted rope at the net's mouth, where it drags along the
+ * bed: a thick dark line with a roller every so often, the middle lagging
+ * behind the ends. It moves toward the picture's right. Shown 14 BL tall.
+ */
+const rope: Painter = {
+  width: 128,
+  height: 1024,
+  paint(ctx, width, height) {
+    const random = seededRandom(1811);
+    const at = (y: number): number => {
+      const t = (y / height) * 2 - 1;
+      return width * (0.36 + 0.3 * t * t);
+    };
+    // Its weight pressed into the sand, darkest just ahead of it.
+    ctx.save();
+    ctx.filter = 'blur(12px)';
+    ctx.strokeStyle = rgba(SHADE, 0.5);
+    ctx.lineWidth = 34;
+    ctx.beginPath();
+    for (let y = 24; y <= height - 24; y += 16) ctx.lineTo(at(y) + 10, y);
+    ctx.stroke();
+    ctx.restore();
+    ctx.save();
+    ctx.filter = 'blur(2.2px)';
+    ctx.lineCap = 'round';
+    ctx.strokeStyle = rgba(SHADE, 0.72);
+    ctx.lineWidth = 9;
+    ctx.beginPath();
+    for (let y = 18; y <= height - 18; y += 12) ctx.lineTo(at(y), y);
+    ctx.stroke();
+    ctx.fillStyle = rgba(SHADE, 0.8);
+    for (let y = 30; y < height - 20; y += 40 + random() * 8) {
+      ctx.beginPath();
+      ctx.ellipse(at(y), y, 11 + random() * 2, 8 + random() * 2, 0, 0, TAU);
+      ctx.fill();
+    }
+    ctx.restore();
+  },
+};
+
+/** The middle of the patch a tuft's blades leave the sand from, as shares of the image. */
+export const TUFT_ROOT = { x: 0.27, y: 0.5 };
+/** Seeds and counts of the two tufts on the bed where the net passes. */
+export const TUFTS = { a: [1821, 13], b: [1823, 10] } as const;
+
+/** One blade of a tuft: its line, how wide it is, and how it lies over the others, 0 to 1. */
+export interface TuftBlade {
+  line: Point[];
+  width: number;
+  depth: number;
+}
+
+/**
+ * The blades of a small tuft: few and thin, streaming toward the right. Torn,
+ * each is cut short, no two at the same length, and a few are gone.
+ */
+export function tuftBlades(seed: number, count: number, size: number, torn: boolean): TuftBlade[] {
+  const random = seededRandom(seed);
+  const cut = seededRandom(seed + 7);
+  const blades: TuftBlade[] = [];
+  for (let index = 0; index < count; index++) {
+    const around = random() * TAU;
+    const out = Math.sqrt(random()) * size * 0.1;
+    const x = size * TUFT_ROOT.x + Math.cos(around) * out * 0.8;
+    const y = size * TUFT_ROOT.y + Math.sin(around) * out * 1.3;
+    const angle = ((y - size * TUFT_ROOT.y) / (size * 0.13)) * 0.42 + (random() - 0.5) * 0.4;
+    const long = size * (0.34 + random() * 0.28);
+    const sway = (random() - 0.5) * 0.8;
+    const width = 6 + random() * 3.4;
+    const depth = random();
+    const line = sampleCurve(
+      [
+        { x, y },
+        { x: x + Math.cos(angle) * long * 0.5, y: y + Math.sin(angle) * long * 0.5 },
+        {
+          x: x + Math.cos(angle) * long * 0.5 + Math.cos(angle * 0.4 + sway) * long * 0.5,
+          y: y + Math.sin(angle) * long * 0.5 + Math.sin(angle * 0.4 + sway) * long * 0.5,
+        },
+      ],
+      18,
+    );
+    const left = cut();
+    if (torn && left < 0.12) continue;
+    blades.push({
+      line: torn ? line.slice(0, 3 + Math.floor(left * 4)) : line,
+      width,
+      depth,
+    });
+  }
+  return blades.sort((one, two) => one.depth - two.depth);
+}
+
+/** A tuft as drawn by code, for when its painted file does not come. */
+function tuft([seed, count]: readonly [number, number], torn: boolean): Painter {
+  return {
+    width: 320,
+    height: 320,
+    paint(ctx, size) {
+      const random = seededRandom(seed + 3);
+      glow(ctx, size * TUFT_ROOT.x, size * TUFT_ROOT.y, size * 0.17, BED_DARK, 0.5, 0.3);
+      for (const { line, width, depth } of tuftBlades(seed, count, size, torn)) {
+        const tone = mix(GRASS_DARK, GRASS_LIT, 0.2 + depth * 0.6);
+        // A whole blade is rounded at its tip; a torn one ends as it broke, paler inside.
+        const wide = (t: number): number =>
+          width * (t < 0.1 ? 0.6 + t * 4 : !torn && t > 0.8 ? Math.sqrt((1.01 - t) / 0.21) : 1);
+        traceRibbon(ctx, line, wide);
+        softFill(ctx, rgba(tone, 0.95), GRASS_DARK, 3, 0.5);
+        if (!torn) continue;
+        const end = line[line.length - 1] as Point;
+        glow(ctx, end.x, end.y, width * 0.8, SILT_LIT, 0.6);
+      }
+      const foot = { x: size * 0.16, y: size * 0.36, w: size * 0.22, h: size * 0.28 };
+      speckle(ctx, random, 40, foot, [0.7, 1.7], BED_LIT, [0.2, 0.5]);
+    },
+  };
+}
 
 /** The bed the net runs over: the channel's, its colours a little evened out. */
 const BED = mix(hex('#2B3A55'), hex('#454C59'), 0.5);
 const BED_DARK: Rgb = [26, 31, 43];
 const BED_LIT = mix(hex('#454C59'), hex('#C9D6E8'), 0.38);
+/** The small plants on it, seagrass as the lagoon's. */
+const GRASS_DARK: Rgb = [30, 64, 44];
+const GRASS_LIT: Rgb = [104, 144, 92];
 
 /**
  * A line across the picture that meets itself at the ends, so that the strip
@@ -329,7 +504,15 @@ const swept: Painter = {
 export const shadowPainters: Record<string, Painter> = {
   'shadow.hull': hull,
   'shadow.grid': grid,
-  'fx.silt': silt,
+  'shadow.rope': rope,
+  'fx.dust.a': billow(1802),
+  'fx.dust.b': billow(1806),
+  'fx.dust.c': billow(1808),
+  'fx.grain.bed': grain,
+  'shadow.tuft.a': tuft(TUFTS.a, false),
+  'shadow.tuft.b': tuft(TUFTS.b, false),
+  'shadow.tuft.a.torn': tuft(TUFTS.a, true),
+  'shadow.tuft.b.torn': tuft(TUFTS.b, true),
   'shadow.furrow': furrow,
   'shadow.swept': swept,
 };

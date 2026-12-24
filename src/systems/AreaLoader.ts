@@ -18,7 +18,7 @@ import type {
   SeaBedDef,
   WallDef,
 } from '../data/areas/types';
-import { CAMERA, COVER, SEA, SHADE, SWAY, WORLD } from '../data/tuning';
+import { CAMERA, COVER, MOLT, SEA, SHADE, SWAY, WORLD } from '../data/tuning';
 import { LIVE_KINDS, THREAT_KINDS } from './Creatures';
 import { SwayingGrass, type SwayingClump } from './Swaying';
 
@@ -73,7 +73,13 @@ export interface LoadedArea {
   /** Whether the bed lies under all of this rectangle, for the browser test. */
   bedUnder(view: Phaser.Geom.Rectangle): boolean;
   /** Fade the cover the player is under, move the drifting leaves, sway the seagrass. */
-  update(dt: number, playerX: number, playerY: number): void;
+  update(
+    dt: number,
+    playerX: number,
+    playerY: number,
+    /** The molt from close (T325): what lies over her and over this point clears further, by `amount`. */
+    clear?: { amount: number; x: number; y: number } | null,
+  ): void;
   /** How far the seagrass has given way round the shrimp, 0 to 1, for the browser test. */
   readonly parted: number;
   /** The shade on the bed under the roots and ledges, to fade with the light (T147). */
@@ -450,7 +456,7 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
       ground.setPosition(x, y).setTilePosition(x / groundScale, y / groundScale);
     },
     bedUnder: (view) => Phaser.Geom.Rectangle.ContainsRect(ground.getBounds(), view),
-    update(dt, playerX, playerY) {
+    update(dt, playerX, playerY, clear = null) {
       for (const one of floating) {
         const drift = one.def.drift;
         if (drift) {
@@ -472,8 +478,11 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
           for (const image of cover.images) image.setPosition(cover.x, cover.y);
           cover.shadow?.setPosition(cover.x + 0.3 * bl, cover.y + 0.4 * bl);
         }
-        const beneath = Math.hypot(playerX - cover.x, playerY - cover.y) < cover.r;
-        const target = beneath ? COVER.fadedAlpha : 1;
+        const over = (x: number, y: number) => Math.hypot(x - cover.x, y - cover.y) < cover.r;
+        const beneath = over(playerX, playerY) || (clear !== null && over(clear.x, clear.y));
+        const faded =
+          COVER.fadedAlpha + (MOLT.near.cover - COVER.fadedAlpha) * (clear?.amount ?? 0);
+        const target = beneath ? faded : 1;
         if (cover.alpha !== target) {
           const step = fadeRate * dt;
           cover.alpha =

@@ -185,6 +185,7 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
 /** The shrimp's own body, seen in every place and in the journal: loaded once, as the game starts. */
 export const PAINTED_BODY: readonly string[] = [
   'shrimp.carapace',
+  'shrimp.carapace.empty',
   'shrimp.segment',
   'shrimp.telson',
   'shrimp.uropod',

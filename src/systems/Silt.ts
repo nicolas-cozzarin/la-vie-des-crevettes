@@ -55,6 +55,11 @@ export class Silt {
     });
   }
 
+  /** A puff as from a flip, here. */
+  kick(x: number, y: number): void {
+    this.field.kick(x, y);
+  }
+
   /** How many puffs are in the water now. For the browser test. */
   get count(): number {
     return this.field.puffs.length;

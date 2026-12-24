@@ -1652,9 +1652,9 @@ export const STORY = {
   /** After the shrimp is full, the Sense hint and its prompt. */
   senseHint: 5,
   /** After the first greeting, once the bird has gone, the molt signal. */
-  moltAfterGreet: 60,
+  moltAfterGreet: 12,
   /** After the molt hardens, the taste of salt. */
-  saltAfterHard: 10,
+  saltAfterHard: 4,
   /** The first calm must last this long to be named. */
   calmFor: 10,
   /** Into the first wary time, its line. */
@@ -1666,11 +1666,11 @@ export const STORY = {
   /** The first shrimp this close is met. BL. */
   meet: 4,
   /** Into the wait for the molt, out in the open, the body asks for cover. */
-  notHere: 20,
+  notHere: 12,
   /** Chapter 2: after the dawn fish has gone, the molt signal (T100). */
-  moltAfterFish: 20,
+  moltAfterFish: 10,
   /** Chapter 2: after the molt, the water leans toward the sea. */
-  leanAfterMolt: 10,
+  leanAfterMolt: 4,
   /** Shoal members this close count as grazing with the shrimp. BL. */
   shoalNear: 4,
   /** Shoal members within `shoalNear` BL for the shoal to count as together again. */
@@ -1749,13 +1749,35 @@ export const AIM_ARROW = {
 
 /** Molting (doc 10, "Molting"). Seconds unless said. */
 export const MOLT = {
-  shelter: 2,
-  molt: 6,
-  soft: 30,
-  hardened: 3,
+  shelter: 1.2,
+  /** A life's first molt, which the narrator explains, and every later one (T327). */
+  molt: 8,
+  soft: 14,
+  later: { molt: 6, soft: 10 },
+  hardened: 2,
   scratch: 0.6,
   scratchGap: [3, 5] as [number, number],
   softSpeed: 0.5,
+  /** How the body gets out of the old shell, as `emerging` takes it (T325). */
+  emerge: {
+    lift: [0.14, 0.36] as [number, number],
+    draw: [0.34, 0.76] as [number, number],
+    free: [0.78, 0.98] as [number, number],
+    pulls: 2,
+    pull: 0.55,
+    turn: 1.15,
+    leap: 0.55,
+    rise: 0.7,
+  },
+  /** Where the shell of the head comes to lie: BL ahead and to the far side, and its turn in radians. */
+  lid: { ahead: 0.1, aside: 0.2, turn: 0.75 },
+  /**
+   * The closer view (T325), as `CloseView` takes it: how much nearer, how much
+   * with reduced motion, and how much of a cover over her is left to be seen.
+   */
+  near: { zoom: 2.6, reduced: 1.4, in: 1.6, out: 1.6, hold: 2.5, cover: 0.22 },
+  /** The labels on the picture (T326), as `MoltNotes` takes them. */
+  notes: { fade: 0.4, gap: 2.5 },
   /** The body grows by this share at each molt. */
   growth: 0.12,
   /** Hunger added as the new shell hardens. */
@@ -1766,13 +1788,13 @@ export const MOLT = {
   grown: 3,
   /** In the free life, a molt comes after this many full meals (T37). */
   meals: 12,
-  /** How far the body backs out of the old shell, in BL. */
-  backOut: 0.9,
   /** Seconds the empty shell takes to drift off, and how far it goes, in BL. */
   shellDrift: 60,
   shellAway: 3,
   /** How see-through the empty shell is. */
   shellAlpha: 0.35,
+  /** The player's own, still beside her in the closer view. */
+  shellNear: 0.6,
   /** How see-through the soft body is. */
   softAlpha: 0.85,
   /**
@@ -2153,7 +2175,7 @@ export const FARM = {
     /** "Find room to rest": one walks into the shrimp every so many seconds while it lies still, and so many are enough. */
     rest: { every: 2.6, bumps: 3 },
     /** Soft after the molt: one walks into it every so many seconds. */
-    softEvery: 5,
+    softEvery: 4,
     /**
      * "Find water you can breathe" (T192): the water within `reach` BL of a
      * turning wheel is not thin. When none is within `near` BL, one turns at

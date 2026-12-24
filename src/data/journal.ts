@@ -203,7 +203,17 @@ const CARD_SPECS: readonly CardSpec[] = [
     when: { count: { stat: 'stingRubs' }, atLeast: 1 },
     sources: ['LEVINE1980', 'CRAWFORD1992', 'BARR2008', 'BARR2024'],
   },
-  { id: 'molt', when: { count: { stat: 'molts' }, atLeast: 1 }, sources: ['SCHAFER'] },
+  // As the old shell comes off, while it lies there to be seen (T326). In a life kept before, once molted.
+  {
+    id: 'molt',
+    when: {
+      any: [
+        { count: { stat: 'shellsLeft' }, atLeast: 1 },
+        { count: { stat: 'molts' }, atLeast: 1 },
+      ],
+    },
+    sources: ['SCHAFER'],
+  },
   // The sand is read, and the grains replaced at each molt in crawfish (HUNER1991); Kreidl at second hand (D48).
   {
     id: 'balance',

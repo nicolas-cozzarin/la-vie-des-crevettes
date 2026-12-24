@@ -242,6 +242,8 @@
   "narr.cornered": "Tu t'es échappée. Tu es cachée, et tu n'as rien.",
   "name.place.drift": "La dérive",
   "name.place.mangrove": "La mangrove",
+  "label.molt.old": "L'ancienne carapace",
+  "label.molt.new": "La nouvelle, encore molle",
   "prompt.sense": "{how} {key} pour sentir l'eau",
   "prompt.burrow": "{how} {key} pour t'enfouir dans le sable",
   "prompt.rest": "{key} pour te reposer jusqu'au soir",

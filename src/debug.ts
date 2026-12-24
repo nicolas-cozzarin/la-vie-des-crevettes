@@ -34,6 +34,8 @@ export interface PlayerSnapshot {
   /** Where a molt is, and how many molts this life has had. */
   molt: string;
   molts: number;
+  /** How near the view has come for it, 0 to 1 (T325). */
+  near: number;
   /** Swaying after a molt, until it has stood 2 s (doc 18, `unsteady`; T132). */
   unsteady: boolean;
   /** Leaves drifting overhead now (doc 18, `habit`; T133). */
@@ -249,6 +251,8 @@ export interface HudSnapshot {
   word: TagSnapshot | null;
   /** The farm's aim, at the left (D50). */
   aim: TagSnapshot | null;
+  /** The labels on the picture now (T326). */
+  labels: string[];
 }
 
 /** What the browser test can ask about the open journal. */

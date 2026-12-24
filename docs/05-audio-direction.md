@@ -88,7 +88,7 @@ All small and soft.
 | Greeting | Two light taps |
 | Hiding under cover | A rustle |
 | Burrowing | Sand hiss, while digging in or out |
-| Molting | A soft crack, then a long breath-like release |
+| Molting | A soft crack as the shell of the head comes off, then a long breath-like release as the tail comes free (T325) |
 | Discovery, challenge done | A single low bell |
 | Achievement | Two low bells |
 | Threat cue | A low swell. Not a sting |

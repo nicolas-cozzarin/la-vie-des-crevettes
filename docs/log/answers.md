@@ -10,6 +10,8 @@ A log, to search and not to read through: the questions once open in [09-decisio
 
 2026-12-23, every open pull request to be merged: the coast after the story, the four facts, the sources of the last "to check", the page for teachers, the gamepad, the voice of "Another pond", the painted art and the five facts of the coast. The questions still open on them (80 to 83, 85, 87 to 89, 110 to 112, 115 to 119) were not answered one by one, so their defaults stand.
 
+2026-12-23, after playing the wild life: a better change of shell, seen from closer, with the shrimp sliding out of the old one and the explanation on the screen while the narrator says it (D62).
+
 2026-12-23: the four facts that said more than their sources (`feel`, `withThem`, `howMany`, `wildVirus`), corrected as sent, with the question of the card "Around the farms" (T200, T201). This was item 30.
 
 2026-12-23: the 24 texts of the pieces dropped from the plan, accepted as sent: nineteen notes under discoveries, four cards with their facts and questions, and two lines in play (T165 to T167). Two of the cards then lost "In a 2020 study" and "In a 2013 study", by the author's own rule of 2026-11-28 (D48).
@@ -46,3 +48,9 @@ A log, to search and not to read through: the questions once open in [09-decisio
 
 
 2026-12-23, after playing: yes to a fish that follows for as long as it sees the shrimp, and to waking in a shelter when it catches her (D60).
+
+2026-11-16, spoken narration, as first written down (D47, shortened in doc 09 on 2026-12-24): The narration is spoken as well as shown, in English and in French. A deep, calm woman's voice, the same in both languages and as human as possible, made with a free voice tool. The text shows while she speaks. The voice is on from the start and has its own volume. The game plays a line's recording when there is one, and shows the text alone when there is not. The author's own recordings may take the place of any line. As simple as possible, never glitchy. See doc 05, "Voice".
+
+2026-11-16, litter, as first written down (D43, shortened in doc 09 on 2026-12-24): Human litter lies in the wild, as on real coasts: rare in the mangrove, more in the lagoon, most along the channel and at the pond's outlet. A bottle, a bag, rope, a sandal, broken foam, and near the farm an empty sack and a length of pipe. Worn and silted, with no print, word or mark. Never mentioned: no text, journal card, narration or sound refers to it. The shrimp never eats from it and is never caught in it. Changes D35. See doc 11, "Litter".
+
+2026-11-16, what people do to shrimp, as first written down (D39, shortened in doc 09 on 2026-12-24): Level 4 of doc 18, which holds levels 2 and 3. A journal page, "Among humans", with neutral sourced facts. The pond's wall and outlet passed in the channel, with others behind the mesh. After the story, a second and separate life in a farm pond, from the hatchery tank to the draining, ending in a cut to white before anything is shown. Play still never preaches (D3) and no animal product is eaten (rule 1). The design is in doc 18.

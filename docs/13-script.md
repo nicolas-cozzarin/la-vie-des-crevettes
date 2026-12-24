@@ -226,6 +226,15 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 
 `narr.cornered` is the one line that must always show. It tells the player that nothing was lost.
 
+## Labels on the picture
+
+Shown beside what they name while the narrator explains it (doc 12, "What shows over play"; T326). Not spoken.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `label.molt.old` | The old shell | L'ancienne carapace | The first molt, from `narr.c1.molt` until `fact.molt` is over |
+| `label.molt.new` | The new one, still soft | La nouvelle, encore molle | The first molt, from the second sentence of `fact.molt` |
+
 ## Prompts
 
 Shown the first three times an action is possible, and each time while an aim asks for it (T301). `{how}` is `how.hold` or `how.press`, as the settings say for Hide and Sense (T307).

@@ -11,6 +11,7 @@ import { t } from '../i18n';
 import type { SmallLine } from '../core/progress/SmallLines';
 import type { LessonCard } from '../systems/KeyTeacher';
 import { KeyCaps } from '../ui/KeyCaps';
+import { PictureLabels, type PictureLabel } from '../ui/PictureLabels';
 import { textStyle } from '../ui/text';
 
 const HINT_Y = GAME_HEIGHT - 90;
@@ -37,6 +38,8 @@ const CAPTION_ALPHA = 0.85;
 const promptY = (scale: number): number => HINT_Y - 72 * scale;
 /** The narration sits above the prompt (T82). */
 const narrationY = (scale: number): number => promptY(scale) - 100 * Math.sqrt(scale);
+/** Pixels the labels on the picture keep above the middle of the narration, for two lines of it. */
+const ABOVE_LINE = 78;
 /** The carnet's mark beside a fact the narrator says (D48). */
 const MARK_SIZE = 44;
 /** A place's name, alone, high in the view. */
@@ -105,6 +108,8 @@ export class HudScene extends Phaser.Scene {
   private aimHeld = false;
   private captionText!: Phaser.GameObjects.Text;
   private place!: Phaser.GameObjects.Text;
+  /** What names things on the picture while the narrator explains it (T326). */
+  private labels!: PictureLabels;
   private lineText!: Phaser.GameObjects.Text;
   private lineIcon!: Phaser.GameObjects.Image;
   private linePlate!: Phaser.GameObjects.Graphics;
@@ -229,6 +234,7 @@ export class HudScene extends Phaser.Scene {
       .setShadow(0, 2, '#000000', 12, false, true)
       .setAlpha(0);
 
+    this.labels = new PictureLabels(this);
     this.linePlate = this.add.graphics().setAlpha(0);
     this.lineIcon = this.add.image(0, LINE_Y, ensureTexture(this, 'icon.type.find')).setAlpha(0);
     this.lineText = this.add
@@ -260,6 +266,7 @@ export class HudScene extends Phaser.Scene {
           this.wordAge < 0
             ? null
             : { ...word, left: word.edge + atWord, right: word.edge + this.wordWidth + atWord },
+        labels: this.labels.texts,
         aim: !this.aimShown
           ? null
           : { ...aim, left: aim.edge + atAim, right: aim.edge + this.aimText.width + 48 + atAim },
@@ -466,6 +473,16 @@ export class HudScene extends Phaser.Scene {
     // Once lowered, it stays there until it goes, rather than jumping back.
     this.captionLow = text !== null && (this.captionLow || clash);
     this.captionText.setY(this.captionLow ? CAPTION_Y + 80 * this.textScale : CAPTION_Y);
+  }
+
+  /** Labels on the picture, each with a line to what it names (T326). None hides them. */
+  label(labels: readonly PictureLabel[]): void {
+    if (!this.ready) return;
+    this.labels.show(
+      labels,
+      this.textScale,
+      narrationY(this.textScale) - ABOVE_LINE * this.textScale,
+    );
   }
 
   /** A place's name, or null, and how visible it is. */

@@ -242,6 +242,8 @@
   "narr.cornered": "You got away. You are hidden, and not hurt.",
   "name.place.drift": "The drift",
   "name.place.mangrove": "The mangrove",
+  "label.molt.old": "The old shell",
+  "label.molt.new": "The new one, still soft",
   "prompt.sense": "{how} {key} to smell the water",
   "prompt.burrow": "{how} {key} to dig into the sand",
   "prompt.rest": "{key} to rest until dusk",

@@ -1,6 +1,7 @@
 import { seededRandom } from '../../core/random';
 import { rgba, sampleProfile, speckle, traceSymmetric, type Painter, type Rgb } from '../paint';
 import {
+  EMPTY_HEAD,
   EYE,
   MARKS,
   PARTS,
@@ -67,51 +68,55 @@ function painterFor(
   return { width, height, paint };
 }
 
-const carapace = painterFor(PARTS.carapace, (ctx, width, height) => {
-  const part = PARTS.carapace;
-  const mid = height / 2;
-  const random = seededRandom(31);
-  wash(ctx, part, height, 0.93);
+/** The shell of the head: over the living body, or `empty`, off it (T325). */
+const head = (empty: boolean): Painter =>
+  painterFor(PARTS.carapace, (ctx, width, height) => {
+    const part = PARTS.carapace;
+    const mid = height / 2;
+    const random = seededRandom(31);
+    wash(ctx, part, height, empty ? 0.7 : 0.93);
 
-  ctx.save();
-  tracePart(ctx, part, height);
-  ctx.clip();
+    ctx.save();
+    tracePart(ctx, part, height);
+    ctx.clip();
 
-  // Organs show through the shell as a soft darker patch toward the rear.
-  const organX = M + 0.115 * PX;
-  const organ = ctx.createRadialGradient(organX, mid, 2, organX, mid, 0.085 * PX);
-  organ.addColorStop(0, rgba(ORGAN, 0.42));
-  organ.addColorStop(1, rgba(ORGAN, 0));
-  ctx.save();
-  ctx.translate(0, mid);
-  ctx.scale(1, 0.55);
-  ctx.translate(0, -mid);
-  ctx.fillStyle = organ;
-  ctx.fillRect(0, 0, width, height);
-  ctx.restore();
+    // Organs show through the shell as a soft darker patch toward the rear.
+    if (!empty) {
+      const organX = M + 0.115 * PX;
+      const organ = ctx.createRadialGradient(organX, mid, 2, organX, mid, 0.085 * PX);
+      organ.addColorStop(0, rgba(ORGAN, 0.42));
+      organ.addColorStop(1, rgba(ORGAN, 0));
+      ctx.save();
+      ctx.translate(0, mid);
+      ctx.scale(1, 0.55);
+      ctx.translate(0, -mid);
+      ctx.fillStyle = organ;
+      ctx.fillRect(0, 0, width, height);
+      ctx.restore();
+    }
 
-  // Fine pigment spots.
-  speckle(
-    ctx,
-    random,
-    70,
-    { x: M, y: M, w: 0.33 * PX, h: height - 2 * M },
-    [0.5, 1.3],
-    LINE,
-    [0.12, 0.3],
-  );
+    // Fine pigment spots.
+    speckle(
+      ctx,
+      random,
+      70,
+      { x: M, y: M, w: 0.33 * PX, h: height - 2 * M },
+      [0.5, 1.3],
+      LINE,
+      [0.12, 0.3],
+    );
 
-  // The ridge that runs forward into the rostrum.
-  ctx.strokeStyle = rgba(LINE, 0.32);
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(M + 0.15 * PX, mid);
-  ctx.lineTo(M + 0.41 * PX, mid);
-  ctx.stroke();
-  ctx.restore();
+    // The ridge that runs forward into the rostrum.
+    ctx.strokeStyle = rgba(LINE, 0.32);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(M + 0.15 * PX, mid);
+    ctx.lineTo(M + 0.41 * PX, mid);
+    ctx.stroke();
+    ctx.restore();
 
-  outline(ctx, part, height, 0.55);
-});
+    outline(ctx, part, height, 0.55);
+  });
 
 const segment = painterFor(PARTS.segment, (ctx, width, height) => {
   const part = PARTS.segment;
@@ -286,7 +291,8 @@ const dot: Painter = {
 };
 
 export const shrimpPainters: Record<string, Painter> = {
-  [PARTS.carapace.name]: carapace,
+  [PARTS.carapace.name]: head(false),
+  [EMPTY_HEAD]: head(true),
   [PARTS.segment.name]: segment,
   [PARTS.telson.name]: telson,
   [PARTS.uropod.name]: uropod,

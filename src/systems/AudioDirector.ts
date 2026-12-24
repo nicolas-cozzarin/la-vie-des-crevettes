@@ -109,10 +109,8 @@ export class AudioDirector {
     on('cover:entered', ({ who }) => {
       if (who === PLAYER) this.play('rustle');
     });
-    on('molt:phase', ({ who, phase }) => {
-      if (who !== PLAYER) return;
-      if (phase === 'molt') this.play('moltCrack');
-      else if (phase === 'soft') this.play('moltRelease');
+    on('molt:moment', ({ who, moment }) => {
+      if (who === PLAYER) this.play(moment === 'opens' ? 'moltCrack' : 'moltRelease');
     });
     on('condition:changed', ({ who, condition, on: now }) => {
       if (who === PLAYER && condition === 'startled' && now) this.play('startle');

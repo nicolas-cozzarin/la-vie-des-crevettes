@@ -1065,6 +1065,10 @@ test.describe('the story', () => {
       timeout: 30_000,
     });
     await page.keyboard.up('ShiftLeft');
+    // Seen from close until the player moves (doc 10, "Molting"; T325).
+    await page.waitForFunction(() => window.__lvdc?.player()?.near === 1, null, {
+      timeout: 20_000,
+    });
     await page.waitForFunction(() => window.__lvdc?.player()?.molt === 'soft', null, {
       timeout: 40_000,
     });
@@ -1080,8 +1084,71 @@ test.describe('the story', () => {
       timeout: 20_000,
     });
     expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.afterMolt).toBe(1);
+    await page.waitForFunction(() => window.__lvdc?.player()?.near === 0, null, {
+      timeout: 20_000,
+    });
     await page.waitForFunction(() => window.__lvdc?.player()?.molts === 1, null, {
       timeout: 90_000,
     });
+  });
+
+  test('the first molt is explained as it is seen: two labels go with the words (T326)', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    // A life in the mangrove, the bird gone and a shrimp greeted: the molt comes next.
+    await openTitle(page);
+    await page.evaluate((save) => localStorage.setItem('lvdc.save.v1', JSON.stringify(save)), {
+      v: 1,
+      generation: 1,
+      area: 'mangrove',
+      stage: 'juvenile',
+      at: { x: 2700, y: 1900 },
+      stepsDone: ['s0.motes', 's0.brown', 's1.fill', 's1.sense', 's1.bird', 's1.greet'],
+      bonds: {},
+      discoveries: ['place.drift', 'place.mangrove'],
+      challenges: {},
+      achievements: [],
+      stats: {},
+      playSeconds: 900,
+      pinned: null,
+      moodsNamed: ['calm', 'hungry', 'content', 'curious', 'social', 'afraid'],
+      promptsShown: {},
+      cardsUnlocked: [],
+      narrated: ['narr.c1.arrive', 'narr.c1.meet', 'narr.c1.greet', 'narr.c1.cover', 'narr.groom'],
+      placesSeen: ['drift', 'mangrove'],
+      molts: 0,
+      hunger: 0.3,
+      favourite: null,
+      journalSeen: [],
+    });
+    await page.reload();
+    await waitForScene(page, 'Title');
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => window.__lvdc?.player()?.molt === 'signal', null, {
+      timeout: 60_000,
+    });
+    await page.keyboard.down('ShiftLeft');
+    const labels = (count: number, line: string) =>
+      page.waitForFunction(
+        ([want, said]) =>
+          window.__lvdc?.hud()?.labels.length === want &&
+          window.__lvdc?.player()?.narration === said,
+        [count, line] as const,
+        { timeout: 60_000 },
+      );
+    await labels(1, 'narr.c1.molt');
+    // The old shell is named before the fact begins, and the new one with its second sentence.
+    await labels(1, 'fact.molt');
+    await labels(2, 'fact.molt');
+    await page.keyboard.up('ShiftLeft');
+    await page.waitForFunction(
+      () =>
+        window.__lvdc?.hud()?.labels.length === 0 && window.__lvdc?.player()?.narration !== null,
+      null,
+      { timeout: 60_000 },
+    );
+    const progress = await page.evaluate(() => window.__lvdc?.progress());
+    expect(progress?.stats.shellsLeft).toBe(1);
   });
 });

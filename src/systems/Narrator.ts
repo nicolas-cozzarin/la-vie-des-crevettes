@@ -102,6 +102,21 @@ export class Narrator {
     return this.queue.heldBack.map((key) => key.slice('fact.'.length));
   }
 
+  /** The line on screen goes as soon as it has been said, or read once: the next has more to do with now. */
+  hurry(): void {
+    this.queue.hurry();
+  }
+
+  /** How far through its words the line on screen is, 0 to 1: as the voice says them, or as they are read. */
+  get said(): number {
+    const key = this.showing;
+    if (key === null) return 0;
+    const take = this.take(key);
+    const from = take ? SOUND.voice.lead : NARRATION.fadeIn;
+    const length = take ? take.seconds : NARRATION.perLetter * this.text(key).length;
+    return Math.max(0, Math.min(1, (this.queue.age - from) / length));
+  }
+
   /** The key of the line on screen, or null. */
   get showing(): string | null {
     return this.queue.current?.key ?? null;

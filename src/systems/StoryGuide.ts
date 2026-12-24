@@ -38,6 +38,7 @@ export class StoryGuide {
   /** Where the aim leads, worked out a few times a second. */
   private way: ScentSource | null = null;
   private sinceWay = 0;
+  private hunted = false;
 
   constructor(private readonly hud: () => HudScene | null) {}
 
@@ -72,7 +73,7 @@ export class StoryGuide {
     this.way = place();
     const away = this.way && Math.hypot(this.way.x - x, this.way.y - y) / bl;
     const { current } = this;
-    const hurry = current !== null && isUrgent(current);
+    const hurry = this.hunted || (current !== null && isUrgent(current));
     this.hint.step(this.sinceWay, current, away, { busy, hurry });
     this.sinceWay = 0;
   }
@@ -80,6 +81,7 @@ export class StoryGuide {
   /** Once a frame. `dark`: how far the picture has gone dark, 0 to 1, as when cornered. */
   update(dt: number, now: StoryMoment, dark = 0): void {
     const next = storyAim(now);
+    this.hunted = now.hunter !== null;
     const { current } = this;
     if (current !== next) {
       if (current && isAimDone(current, now)) this.aims.finish(current);

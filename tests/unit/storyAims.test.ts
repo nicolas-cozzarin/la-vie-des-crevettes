@@ -64,6 +64,10 @@ describe("the story's aims (doc 12, D57)", () => {
     expect(isAimDone('shadow', at(1))).toBe(true);
     expect(storyAim(at(3, [], { hunter: 'fish' }))).toBe('fish');
     expect(storyAim(at(4, [], { hunter: 'net' }))).toBe('net');
+    // In the blue there is nowhere to hide, and the others are the way out.
+    const grown = ['s5.molt', 's5.blue'];
+    expect(storyAim(at(5, grown, { hunter: 'fish' }))).toBe('join');
+    expect(storyAim(at(5, grown, { hunter: 'fish', zones: new Set(['D']) }))).toBe('still');
     expect(isUrgent('shadow')).toBe(true);
     expect(isUrgent('greet')).toBe(false);
   });

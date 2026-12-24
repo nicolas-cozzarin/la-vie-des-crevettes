@@ -54,13 +54,13 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D35 | Man-made things | In the wild: the hull and the net (D4), and the pond's wall and outlet seen from the channel (D39). Litter, rare in the mangrove and growing toward the farm (D43). In the pond life: the farm itself, its tanks, bags, pond, aerators and gate | Changed by D39 and D43, 2026-11-16 | 11, 18 |
 | D36 | New goals | Two challenges (walk up to a hermit crab, find a shed shell) and three achievements (Clean antennae, Stone still, Gentle) | Decided 2026-11-16 by the author | 12 |
 | D37 | Size of the world | As large as possible, with as much to explore and find as possible, above all after the story. Proposed form: the long coast, a map of places that grows release by release. See doc 17 | Goal decided 2026-11-15. Form proposed | 17 |
-| D38 | Learning | The player learns as much as possible about shrimp biology, behaviour and suffering during the story, by playing. Each item rests on a source. Play still never preaches (D3). Form and accepted cards: doc 18. In full: [log/answers.md](log/answers.md) | Goal decided 2026-11-15. Form decided 2026-11-16 | 18 |
+| D38 | Learning | The player learns as much as possible about shrimp biology, behaviour and suffering during the story, by playing. Each item rests on a source. Play still never preaches (D3). Form: doc 18. The author said yes on 2026-11-16 to its thirty cards, `pulse`, `gutLine`, `fewArrive` and `card.wildVirus`, and "ok for now" to the texts of "Among humans" | Goal decided 2026-11-15. Form decided 2026-11-16 | 18 |
 | D39 | What people do to shrimp | Level 4 of doc 18: a journal page of neutral sourced facts, "Among humans"; the pond's wall and outlet passed in the channel; after the story, a second and separate life in a farm pond, ending in a cut to white before anything is shown. Play still never preaches (D3) and no animal product is eaten (rule 1) | Decided 2026-11-16 by the author | 07, 11, 18 |
 | D40 | Guardrails | It must be easy to change things later without breaking others. Each kind of change has one place to make it and a test that says what broke. See doc 19. Built: content tests for the art list, the documents, the script and the hard rules, and `npm run check`. The coast's mirror setting comes with step 3 | Decided 2026-11-15 | 19 |
 | D41 | Tone | Realistic. Calm in how it plays, not a calm life: neither the wild nor the farm is shown as idyllic. Hunger, murk, crowding, fear and loss are shown as they are. Nothing gory, and never so hard that people stop playing. Rule 2 of `CLAUDE.md` stands unless D42 changes it | Decided 2026-11-16 by the author | 01, 04, 07, 18 |
 | D42 | Losses in the shoal | Unnamed shrimp of the shoal can go missing off-screen, as happens in life: after the bird, the hunting fish or the net, the shoal is a few smaller. It is never shown and never explained. Named companions always come back. Rules in doc 10, "The shoal" | Decided 2026-11-16 by the author | 01, 10, `CLAUDE.md` |
 | D43 | Litter | Human litter lies in the wild, as on real coasts, most of it along the channel and at the pond's outlet. Worn and silted, with no print, word or mark. Never mentioned: no text, card, narration or sound refers to it. The shrimp never eats from it and is never caught in it. Changes D35. See doc 11, "Litter" | Decided 2026-11-16 by the author | 04, 11, 14, 17 |
-| D44 | Hunters of the long coast | All eight come in: ray, octopus, swimming crab, mantis shrimp, spoonbill, skimmer, fishing bat, paws. For now they never catch anyone, as rule 2 says. Later they may catch other shrimp on screen, not the one the player lives. Rule 2 stands until that is designed. In full: [log/answers.md](log/answers.md) | Decided 2026-11-16 by the author. How they catch: later | 17, `CLAUDE.md` |
+| D44 | Hunters of the long coast | All eight come in: ray, octopus, swimming crab, mantis shrimp, spoonbill, skimmer, fishing bat, paws. For now they never catch anyone, as rule 2 says. The author on 2026-11-16: "we will make them catch lives later on", meaning other shrimp, on screen, not the one the player lives. How is not designed yet, and rule 2 stands until it is | Decided 2026-11-16 by the author. How they catch: later | 17, `CLAUDE.md` |
 | D45 | Foods of the long coast | Sea lettuce, turf on rock and the film on drifting wood join `FoodKind` when the long coast is built. All three are algae. Nothing else is added | Decided 2026-11-16 by the author | 02, 17 |
 | D46 | The sting | Built (the author, 2026-11-16: yes, with the journal naming the animal each step was seen in). A sea anemone's tentacles sting the shrimp when it brushes them: a jolt, a tail flip, then long grooming of the touched antenna. It hurts for a few seconds and leaves no wound. Each step rests on a source, each in another animal. See doc 18, "One item apart: the sting" | Decided 2026-11-16 by the author | 18, `CLAUDE.md` |
 | D47 | Spoken narration | The narration is spoken as well as shown. A deep, calm woman's voice, as human as possible, made with a free voice tool. On from the start, with its own volume. A line with no recording is shown alone. The author's own recordings may take the place of any line. See doc 05, "Voice". In full: [log/answers.md](log/answers.md) | Decided 2026-11-16 by the author. Changed 2026-12-22 by the author: until then the author was to record every line, with no generated voice | 05, 12, 13 |
@@ -77,8 +77,9 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D58 | A short start, buttons taught | The Drift takes about 45 s. Each button is taught the first time it is of use, by a small card that goes once it is done, and the pause menu lists them all | Decided 2026-12-23 by the author, after playing | 03, 11, 13 |
 | D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
 | D60 | A real chase | The hunting fish follows the shrimp for as long as it sees her. She loses it by hiding, digging in or flipping away; caught, she wakes in a shelter. Gentle mode stays without chases | Decided 2026-12-23 | 02, 10 |
-| D63 | What the net does | A wall of dust, a shaking bed, torn plants, and unnamed shrimp that run ahead of it and are lost from sight in the dust. Nobody is touched and no body is shown | Decided 2026-12-23 by the author | 10, `CLAUDE.md` |
+| D61 | A livelier open sea | About two minutes long: once she is full grown a current carries her to the others, who are seen from far, and one fish chases her on the way. Changes "no threat in the open sea" | Decided 2026-12-23 by the author, after playing | 10, 11 |
 | D62 | The change of shell from close | The view comes near while she leaves her old shell, and two labels name both shells as the narrator explains them. The waits are shorter | Decided 2026-12-23 by the author, after playing | 10, 12 |
+| D63 | What the net does | A wall of dust, a shaking bed, torn plants, and unnamed shrimp that run ahead of it and are lost from sight in the dust. Nobody is touched and no body is shown | Decided 2026-12-23 by the author | 10, `CLAUDE.md` |
 | D64 | Spanish | A third language, as spoken in Argentina: "vos" and its words. Its narrator is Argentine too; the French and English ones keep their voice | Decided 2026-12-23 by the author | 20 |
 
 ## Smaller choices
@@ -113,20 +114,14 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 |---|----------------|
 | 1 | T49: the pond's pellets are shown and never eaten |
 | 4 | T58: hiding walks in at its own pace, about 1 to 1.6 s |
-| 5 | T88: the French titles Vers la lumière, Douze stades, Portée par la marée, Un battement manqué, Un grain de sable |
-| 6 | T90: Sea star, Étoile de mer |
+| 5, 6, 10 to 14, 16, 17 | T88, T90, T129 to T137: names, titles, questions and texts, in both languages, as written |
 | 7 | T89: New life keeps the carnet, and the counts with it |
-| 10, 11 | T129 to T131: the questions in pencil, "What shrimp do" and "Your body", in both languages |
-| 12 to 14, 16, 17 | T133 to T137: the texts of "Getting used to it", "Weighing it up", "The far engine", "The first sleep" and "The first dusk" |
-| 18 to 20 | T149, T150: rain, cloud shadows only seen, brown water after rain |
-| 21, 22 | T151: the bag floats before it opens. "Another life" shows once a life has ended in spawning |
-| 23 to 27 | T151 to T157: the farm life's five cards, their fact lines, their questions and when they come, and how the last night goes |
-| 28 | T158: the farm's sounds as made by code, and a quiet title |
-| 29 | T159: the five challenges that teach, and "With the tide" in place of "Carried in" |
+| 18 to 22 | T149 to T151: rain, cloud shadows only seen, brown water after rain, a bag that floats before it opens, "Another life" once a life has ended in spawning |
+| 23 to 29 | T151 to T159: the farm life's cards, sounds made by code and last night, the five challenges that teach, "With the tide" in place of "Carried in" |
 | 70 to 72 | D51: "Another pond" is its own line on the title, once the farm's life has been lived to its end, and that life stays as it is; four changes, in any order, which add up; the same gate at the end, after one calm day |
-| 80 to 83, 85 | D52: the coast is made of named places, by hand, not drawn by chance (80); its way in is a creek at the bottom of the mangrove, in the free life only (81); one clock runs in every place of the free life, and the tide shows on the rocky coast alone (82); a tide of 2 minutes, with 26 s of low water, and a pool joined to nothing holds the shrimp until the sea is back (83); the tide pools borrow music and ambience until they have their own (85) |
-| 87 to 89 | The octopus's arm frightens and never takes hold, and stays in its den in gentle mode (87, T227); the gardener fish leaves its lawn for 9 to 13 s, and its bump does not hurt (88, T226); a cave hides her from the hunting fish (89, T230) |
-| 90 to 92 | D53: the net's marks stay on the bed for the visit and on later ones (90); the mangrove's edges do not drain at low tide, since the new coast's tide pools show it (91); the shoal does not drift with the rain, and fear lasts no longer after the net than after any other fright (92) |
+| 80 to 83, 85 | D52: the coast's places are made by hand (80); its way in is a creek of the mangrove, in the free life only (81); one clock for every place, the tide on the rocky coast alone (82); a tide of 2 minutes (83); borrowed music in the tide pools (85) |
+| 87 to 89 | The octopus never takes hold (87, T227); the gardener fish's bump does not hurt (88, T226); a cave hides her from the hunting fish (89, T230) |
+| 90 to 92 | D53: the net's marks stay on the bed on later visits (90); the mangrove does not drain at low tide (91); the shoal does not drift with the rain, nor fear last longer after the net (92) |
 | 110 to 112 | D55: what each button of a gamepad does, as in doc 03 (110); they cannot be changed in the game (111); its five texts, as written (112, T276, T278) |
 | 115 to 119 | D56: the words of the page for teachers, as in doc 13 (115); its button on About, which changes D5a (116); it does not say that whiteleg shrimp also eat small animals (117); its link opens the farm life at once (118); from about 12 years old (119) |
 | 137 | D62: the words of the two labels, "The old shell" and "The new one, still soft" (doc 13) |
@@ -138,13 +133,14 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 | 40 | The narrator's voice: one of three (T177) | The first, the deepest |
 | 41 | T177: the About page says that the voice is generated, and with what (`about.voice`) | It says so |
 | 51 | D50: the five new facts and cards of the farm (`greenWater`, `paleDark`, `shortAntennae`, `softAmong`, `howYoung`). Shown to the author, who answered the other questions and not this one | As shown |
-| 93 | T254: at the first spawning, the view follows the egg about 24 s longer, so that its three facts are heard before the next life begins. The author has not seen it yet, and judges it when playing | Longer |
 | 100 | T260: `card.grooming` and `fact.grooming` say "far less" under an anaesthetic. The abstract of the 2008 paper says "inhibited", not by how much. "Less" in place of "far less". The spoken line is then recorded again | As it was |
 | 101 | T260: `card.balance` names common prawns beside crayfish, with LOVELL2007 in place of KREIDL1893, known at second hand only | As it was |
 | 102 | T260: `card.whereMangrove` says since when: the 1970s | As it was |
 | 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
 | 125 | D58: the words of the lessons and of the list of commands (doc 13) | As written |
 | 128 | D59: the narrator's lines in plain words, both languages (doc 13) | As written |
+| 134 | T323: the first ending is 25 s long, not 50. One of its three facts is said there, the two others as the next life begins. Replaces 93 | So |
+| 135 | T321: caught in the open sea, with no shelter there, she wakes further along the current | So |
 | 143 | D64: the Spanish words, such as "camarón" and "cuaderno" (doc 20) | As written |
 
 ### Answered

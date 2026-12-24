@@ -122,7 +122,7 @@ test.describe('chapter 5, the open sea', () => {
     test.setTimeout(300_000);
     const errors = watchErrors(page);
     // Beside the ledge's open side. The molt signal comes a while after arriving.
-    await continueLife(page, lifeAt(5420, 3250));
+    await continueLife(page, lifeAt(13420, 3250));
     await narrationIs(page, 'narr.c5.last', 60_000);
     await page.keyboard.down('ShiftLeft');
     await hasStep(page, 's5.molt', 150_000);
@@ -135,13 +135,18 @@ test.describe('chapter 5, the open sea', () => {
     await hasStep(page, 's5.blue', 30_000);
     await page.keyboard.up('ArrowLeft');
     await narrationIs(page, 'narr.c5.edge', 30_000);
+    // The current runs now, and takes her toward the others with no key held (T320).
+    const before = await page.evaluate(() => window.__lvdc?.player()?.x ?? 0);
+    await page.waitForFunction((x) => (window.__lvdc?.player()?.x ?? x) < x - 300, before, {
+      timeout: 30_000,
+    });
     expect(errors).toEqual([]);
   });
 
   test('still in the gathering, she spawns; one egg opens, and the next life begins in the Drift', async ({
     page,
   }) => {
-    // The spawning is 50 s of the game's time, which runs at about half speed on CI.
+    // The spawning is about 25 s of the game's time, which runs at about half speed on CI.
     test.setTimeout(240_000);
     const errors = watchErrors(page);
     await continueLife(
@@ -157,11 +162,17 @@ test.describe('chapter 5, the open sea', () => {
     await hasStep(page, 's5.spawn', 30_000);
     await narrationIs(page, 'narr.c5.spawn', 30_000);
     expect((await page.evaluate(() => window.__lvdc?.progress()))?.stats.spawned).toBe(1);
-    // The egg is followed until the facts of this moment have been said (T254).
-    for (const id of SPAWN_CARDS) await narrationIs(page, `fact.${id}`);
+    // One of the three facts is said here (T323).
+    await narrationIs(page, 'fact.nextOnes');
     await narrationIs(page, 'narr.c5.one', 60_000);
     await waitForScene(page, 'Drift');
     await page.waitForFunction(() => window.__lvdc?.drift() != null, null, { timeout: 30_000 });
+    // The two others open the next life.
+    for (const id of ['howMany', 'oneEye']) {
+      await page.waitForFunction((key) => window.__lvdc?.drift()?.narration === key, `fact.${id}`, {
+        timeout: 90_000,
+      });
+    }
     const kept = await page.evaluate(() =>
       JSON.parse(localStorage.getItem('lvdc.save.v1') ?? '{}'),
     );

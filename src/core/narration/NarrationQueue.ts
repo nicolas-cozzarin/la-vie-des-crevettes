@@ -86,6 +86,15 @@ export class NarrationQueue {
     private readonly spoken: (key: string) => number = () => 0,
   ) {}
 
+  /** Takes the lines that yield and still wait out of the queue, but for `kept`. Returns them. */
+  setAside(kept: string): string[] {
+    const aside = this.waiting.filter(
+      ({ key }) => key !== kept && this.lines[key]?.yields === true,
+    );
+    for (const one of aside) this.waiting.splice(this.waiting.indexOf(one), 1);
+    return aside.map(({ key }) => key);
+  }
+
   /**
    * A line's moment has come. Returns whether it will show. `fits` is asked
    * again when its turn comes: a line whose moment has passed is left out.

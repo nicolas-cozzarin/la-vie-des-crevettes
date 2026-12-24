@@ -389,26 +389,33 @@ Nothing here has a journal text. The place has an entry with a drawing and a nam
 
 ## Chapter 5. Open sea
 
-**Mood:** deep, quiet. **Size:** 6000 by 6000. **Threats:** none.
+**Mood:** deep, quiet, then a fright, then quiet again. **Size:** 14000 by 6000. **Threats:** the hunting fish, once, on the way across (D61). From arriving to the next life, 1 min 20 s for whoever goes straight there, and about two minutes for whoever looks around.
 
 The bed is visible only along the right edge and fades into blue. Beyond it the shrimp swims in open water: it does not walk, and its shadow fades out.
 
 ```
-       0        1500       3000       4500      6000
-     0 +---------+----------+----------+---------+
-       |                                         |
-  1500 |    C the deep        B the blue    A    <
-       |      (darkest)                    shelf <
-  3000 |    x deepest     D the gathering   edge <
-       |      point                              |
-  4500 |                                         |
-       +---------+----------+----------+---------+
+       0      2200  2400   4000 4300                    10600   12700  14000
+     0 +--------+-----+------+---+-------------------------+------+------+
+       |        |            |   the water draws in, down         |      |
+       |        |     +------+                                    |      <
+       | C the  |     | D    |  <  <  <  the current  <  <  <  <  |  A   <
+  3000 | x deep |     | the  |       the fish crosses here |      | shelf<
+       |        |     | gath.|          B the blue                | edge <
+       |        |     +------+                                    |      |
+       |        |            |   the water draws in, up           |      |
+  6000 +--------+-----+------+---+-------------------------+------+------+
 ```
+
+**Current** (T320). Still until the last molt, then it comes on in 3 s. From the shelf to the gathering it runs left at up to 200 pixels a second, a little under half of a swim, and carries even a shrimp at rest: there is no bed to hold on to. Above y 2100 and below y 4000 it also draws in to the middle. In the gathering it is nearly still. In the free life it runs at half, so that the way back is easy. Swimming, the way across takes about 20 s; with no key held, about 50 s.
+
+**Seen from far** (T322). Over the blue the view draws back to 0.62 of its zoom. The others show as pale shapes near the edge of the view, on their side, small; they grow and slide to their true place as she nears.
+
+**The fish** (T321). It comes from below or above, a little ahead of her, once she is past x 10600. Nothing there to hide under: a tail flip or the others are the way out, and from the moment she is among them until she leaves the gathering it does not tell her apart. Caught, she wakes 8 BL further along the current. The numbers are those of doc 10.
 
 | Zone | What is there | What happens |
 |------|---------------|--------------|
-| A. Shelf edge | The last sand, fading. One rock ledge | The third molt, under the ledge. Full grown |
-| B. The blue | Nothing but blue and slow specks | "The current carries you out to sea. The others are ahead." |
+| A. Shelf edge | The last sand, fading. One rock ledge, at (13420, 3150) | The third molt, under the ledge. Full grown |
+| B. The blue | Blue, slow specks, floating litter. The current. The fish | "The current carries you out to sea. The others are ahead." |
 | C. The deep | The darkest water. Specks sinking | Challenge: find the deepest point, at (1200, 3000) |
 | D. The gathering | Other adults, loosely together | Spawning |
 
@@ -416,12 +423,13 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 |----|------|------|------|
 | `sea.blue` | Ground | A smooth wash from `#0A2E6E` at the shelf to `#061A40` in the deep. No bed | Still |
 | `fx.snow` | Effect | Pale specks `#DCE9FF` in three layers, the far ones small and dim | Sink slowly. They give the feeling of depth |
+| `fx.farShrimp` | Effect | One shrimp from very far off: a pale shape with no limbs, `#B9CFEF` | Fourteen of them stand for the others until they come into view (T322) |
 | `sea.ledge` | Cover | The last rock, with a shadowed underside | The molt shelter |
 | `shrimp.adult` | Creature | Other adults, strangers and companions | Gather, drift, part |
 | `thing.eggs` | Effect, discovery | A cloud of thousands of pale points | Rises from the player and spreads, like dust in light |
 | `thing.longSound` | Sound, discovery, *added* | No image. A long low call, far away | Once, in the deep. Never explained |
 
-Spawning: the eggs rise. The view follows one point of light as it drifts, for 8 s or until the facts that come with the spawning have been said, about 32 s the first time (T254). It becomes `larva.early`. The drift begins again, with the generation count one higher.
+Spawning: the eggs rise, 7 s. The view follows one point of light as it drifts, for 8 s or until the one fact said here is over. It becomes `larva.early`. The drift begins again, with the generation count one higher, and the two other facts of the spawning are said there (T323). About 25 s in all.
 
 ## The coast after the story (D52)
 

@@ -147,7 +147,7 @@ test('the open sea, where nothing shows it, says where it ends', async ({ page }
   await continueAt(page, {
     area: 'openSea',
     at: { x: 700, y: 2300 },
-    steps: ['s1.sense', 's2.molt', 's3.fish2', 's4.net', 's4.shoal'],
+    steps: ['s1.sense', 's2.molt', 's3.fish2', 's4.net', 's4.shoal', 's5.molt', 's5.blue'],
   });
   await page.keyboard.down('ArrowLeft');
   await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.c1.closed', null, {

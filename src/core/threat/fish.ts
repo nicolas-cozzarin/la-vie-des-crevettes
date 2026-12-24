@@ -165,6 +165,20 @@ export class HuntingFish {
     return { x: this.x + Math.cos(this.heading) * half, y: this.y + Math.sin(this.heading) * half };
   }
 
+  /**
+   * The water takes it along by (dx, dy), and with it the place it circles,
+   * the one where it last saw the shrimp, and the line of its charge (T321).
+   */
+  carry(dx: number, dy: number): void {
+    this.x += dx;
+    this.y += dy;
+    for (const point of [this.centre, this.last, this.line?.from]) {
+      if (!point) continue;
+      point.x += dx;
+      point.y += dy;
+    }
+  }
+
   /** In the cue: swims in toward its circle round `centre`. */
   arrive(dt: number, centre: Point): void {
     this.patrol(dt, centre, this.tuning.arrive.speed);

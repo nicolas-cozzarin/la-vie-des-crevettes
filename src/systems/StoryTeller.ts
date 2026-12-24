@@ -132,7 +132,8 @@ export class StoryTeller {
   private softDue = false;
   private premoltFor = 0;
   private moltSignalled = false;
-  private wokeNow = false;
+  /** The line for waking after being cornered, until it is said. */
+  private wokeNow: string | null = null;
   readonly chapter: number;
   /** The free life: no steps, and no way out closed. */
   private readonly free: boolean;
@@ -214,6 +215,10 @@ export class StoryTeller {
       this.hear({ kind: 'bond', value });
     });
     on('threat:stage', ({ kind, stage }) => {
+      // In the blue there is nothing to hide under: the way out is said as the chase begins (T321).
+      if (this.chapter === 5 && kind === 'fish' && stage === 'chase') {
+        this.sayWhile('narr.c5.fish', (now) => now.hunter === 'fish');
+      }
       this.hear({ kind: 'threat', threat: kind, stage, area: this.area });
     });
     on('molt:done', ({ who }) => {
@@ -288,6 +293,7 @@ export class StoryTeller {
 
   /** The fish turned to face the shrimp and held still: the warning. */
   fishFaced(): void {
+    if (this.chapter === 5) return;
     this.narrator.say('narr.c2.faces', undefined, () => this.now?.hunter === 'fish');
   }
 
@@ -385,10 +391,17 @@ export class StoryTeller {
       }
     }
     if (frame.coast) this.tellCoast(frame.coast);
+    // Full grown and over open water, the current has her (T320).
+    if (this.chapter === 5 && this.story.has('s5.molt') && frame.zones?.has('B')) {
+      this.sayWhile('narr.c5.edge', (now) => now.zones?.has('B') && !now.zones.has('D'));
+    }
     const zoneLines = ZONE_LINES[this.chapter];
     for (const zone of frame.zones ?? []) {
       const line = zoneLines?.[zone];
-      if (line) this.sayWhile(line, (now) => now.zones?.has(zone));
+      // Not once the eggs have left her: what it asks is done.
+      if (line) {
+        this.sayWhile(line, (now) => now.zones?.has(zone) && !this.story.has('s5.spawn'));
+      }
     }
     if (this.sinceFish !== null) this.sinceFish += dt;
     if (this.sinceMolt !== null) {
@@ -461,8 +474,8 @@ export class StoryTeller {
       this.sayWhile(open ? 'end.continued' : 'narr.c1.closed', (now) => now.atWayOut);
     }
     if (this.wokeNow) {
-      this.narrator.say('narr.cornered');
-      this.wokeNow = false;
+      this.narrator.say(this.wokeNow);
+      this.wokeNow = null;
     }
   }
 
@@ -500,9 +513,9 @@ export class StoryTeller {
     }
   }
 
-  /** The shrimp woke in cover after being cornered. */
-  woke(): void {
-    this.wokeNow = true;
+  /** The shrimp woke after being cornered: in cover, or in open water, carried on (T321). */
+  woke(inCover: boolean): void {
+    this.wokeNow = inCover || this.chapter !== 5 ? 'narr.cornered' : 'narr.c5.carried';
   }
 
   /** Nacre noticed a threat first, and the player felt her alarm (doc 13, `narr.c2.alarm`). */
@@ -597,8 +610,6 @@ export class StoryTeller {
       this.narrator.say(this.lostHere ? 'narr.c4.some' : 'narr.c4.all');
       this.fewerDue = false;
       this.sinceNet = null;
-    } else if (id === 's5.blue') {
-      this.sayOf('narr.c5.edge');
     }
   }
 }

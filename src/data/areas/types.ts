@@ -228,6 +228,12 @@ export interface TriggerDef {
   id: string;
   zone: Zone;
   once: boolean;
+  /**
+   * The way a fish comes: from upstream, behind whoever goes with the water,
+   * or from the side and a little ahead, across their way (T321). Left out,
+   * from upstream.
+   */
+  from?: 'upstream' | 'aside';
 }
 
 export interface ExitDef {
@@ -374,6 +380,8 @@ export interface AreaDef {
   creatures?: CreatureDef[];
   shrimp?: ShrimpSpawnDef[];
   currents?: CurrentDef[];
+  /** In the story, the currents run once this step is done, coming on over a few seconds (T320). */
+  currentsAfter?: string;
   /** Food that rides the currents. */
   drifting?: DriftingDef[];
   /**

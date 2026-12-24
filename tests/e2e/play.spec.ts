@@ -261,7 +261,7 @@ test.describe('explore', () => {
   test('in the open sea Hide under the ledge tucks the shrimp; the deepest point is found, then the long call (T122, T123)', async ({
     page,
   }) => {
-    await explore(page, 'openSea&at=5420,3250');
+    await explore(page, 'openSea&at=13420,3250');
     await page.keyboard.down('ShiftLeft');
     await page.waitForFunction(() => window.__lvdc?.player()?.tucked === true);
     await page.keyboard.up('ShiftLeft');

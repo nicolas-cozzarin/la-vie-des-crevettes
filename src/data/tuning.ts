@@ -294,10 +294,26 @@ export const SEA = {
   },
   /** The others gathered in the blue, strangers all (doc 11, zone D; T123). */
   gathering: {
-    count: 10,
+    count: 14,
     /** Kept this far inside the zone's edge, as they first come. BL. */
     inset: 2,
   },
+  /**
+   * The current that carries the shrimp to them (T320): the seconds it takes
+   * to come on once she is full grown, and its share in the free life, where
+   * the way back against it must stay easy.
+   */
+  current: { come: 3, free: 0.5 },
+  /** Over open water the view draws back to this share of its usual zoom, in about so many seconds (T322). */
+  view: { share: 0.62, seconds: 1.6 },
+  /** The others seen from far off (T322): see `AfarTuning`. Their size and how they spread are shares of the true ones. */
+  afar: { edge: 0.76, from: 1.5, full: 2.3, least: 0.34, alpha: 0.6, size: 1, spread: 0.8 },
+  /** With this many others this close, a hunter no longer tells her apart (T321). BL. */
+  among: { near: 3, count: 4 },
+  /** Caught where there is no shelter, she wakes this much further along the way. BL. */
+  carriedOn: 8,
+  /** Radians off the way the water runs, for a fish that comes from ahead. */
+  fishAside: 0.6,
 };
 
 /** The spawning (doc 11, `thing.eggs`; doc 12, `s5.spawn`; T123). Seconds, BL and world pixels. */
@@ -305,13 +321,13 @@ export const SPAWN = {
   /** No key held this long, in the gathering, once full grown. */
   still: 3,
   /** The eggs rise from her, the view on her. Long enough for the line to be read. */
-  rise: 9,
-  /** The view leaves her and follows one egg, for this long or until the facts have been said (T254). */
+  rise: 7,
+  /** The view leaves her and follows one egg, for this long or until the fact of this moment has been said (T254, T323). */
   follow: 8,
-  /** No fact begins later than this into the following. Three fit in both languages, the last at about 20. */
-  lastFact: 24,
+  /** That fact begins no later than this into the following. */
+  lastFact: 6,
   /** That one opens into a larva. */
-  hatch: 7,
+  hatch: 6,
   /** The view fades into the Drift. */
   fade: 2.5,
   /** How much the view closes in on the one followed, by the end of the following. */
@@ -1538,10 +1554,10 @@ export const STORY = {
   coastPassing: 75,
   /**
    * Chapter 5: seconds after arriving at the shelf's edge, the last molt's
-   * signal (T123). It comes sooner if the shrimp leaves the shelf, while its
-   * only shelter is still close (T303).
+   * signal (T123, T320). It comes sooner if the shrimp leaves the shelf, while
+   * its only shelter is still close (T303).
    */
-  moltAfterArrive: 20,
+  moltAfterArrive: 4,
   /** This close to a side where a place ends with nothing to see, it is said (T303). Pixels. */
   openEdge: 90,
 };

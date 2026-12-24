@@ -120,7 +120,8 @@ export class StoryTeller {
   private sinceHard: number | null = null;
   private premoltFor = 0;
   private moltSignalled = false;
-  private wokeNow = false;
+  /** The line for waking after being cornered, until it is said. */
+  private wokeNow: string | null = null;
   readonly chapter: number;
   /** The free life: no steps, and no way out closed. */
   private readonly free: boolean;
@@ -199,6 +200,10 @@ export class StoryTeller {
       this.hear({ kind: 'bond', value });
     });
     on('threat:stage', ({ kind, stage }) => {
+      // In the blue there is nothing to hide under: the way out is said as the fish shows (T321).
+      if (this.chapter === 5 && kind === 'fish' && stage === 'presence') {
+        this.narrator.say('narr.c5.fish');
+      }
       this.hear({ kind: 'threat', threat: kind, stage, area: this.area });
     });
     on('molt:done', ({ who }) => {
@@ -273,7 +278,7 @@ export class StoryTeller {
 
   /** The fish turned to face the shrimp and held still: the warning. */
   fishFaced(): void {
-    this.narrator.say('narr.c2.faces');
+    if (this.chapter !== 5) this.narrator.say('narr.c2.faces');
   }
 
   /** Sense has been hinted and not yet used: its prompt shows. */
@@ -358,6 +363,10 @@ export class StoryTeller {
       }
     }
     if (frame.coast) this.tellCoast(frame.coast);
+    // Full grown and over open water, the current has her (T320).
+    if (this.chapter === 5 && this.story.has('s5.molt') && frame.zones?.has('B')) {
+      this.narrator.say('narr.c5.current');
+    }
     const zoneLines = ZONE_LINES[this.chapter];
     for (const zone of frame.zones ?? []) {
       const line = zoneLines?.[zone];
@@ -413,8 +422,8 @@ export class StoryTeller {
       this.narrator.say(open ? 'end.continued' : 'narr.c1.closed');
     }
     if (this.wokeNow) {
-      this.narrator.say('narr.cornered');
-      this.wokeNow = false;
+      this.narrator.say(this.wokeNow);
+      this.wokeNow = null;
     }
   }
 
@@ -429,9 +438,9 @@ export class StoryTeller {
     }
   }
 
-  /** The shrimp woke in cover after being cornered. */
-  woke(): void {
-    this.wokeNow = true;
+  /** The shrimp woke after being cornered: in cover, or in open water, carried on (T321). */
+  woke(inCover: boolean): void {
+    this.wokeNow = inCover || this.chapter !== 5 ? 'narr.cornered' : 'narr.c5.carried';
   }
 
   /** Nacre noticed a threat first, and the player felt her alarm (doc 13, `narr.c2.alarm`). */

@@ -42,15 +42,33 @@ export function inCurrent(currents: readonly Current[], x: number, y: number): b
   return currents.some((current) => inRect(x, y, current.zone));
 }
 
-/** How far the water carries a shrimp in `dt` seconds. */
+/**
+ * Sets a place's currents to a share of their full run, in place, so that all
+ * who hold them follow: the open sea's come on as the shrimp is full grown
+ * (T320).
+ */
+export function runAt(currents: Current[], full: readonly Current[], share: number): void {
+  currents.forEach((current, index) => {
+    const own = full[index];
+    if (!own) return;
+    current.vx = own.vx * share;
+    current.vy = own.vy * share;
+  });
+}
+
+/**
+ * How far the water carries a shrimp in `dt` seconds. `afloat`: there is no
+ * bed under it to hold on to, so it goes with all of the water even at rest (T320).
+ */
 export function carried(
   water: { vx: number; vy: number },
-  body: { mode: MotionMode; tucked: boolean },
+  body: { mode: MotionMode; tucked: boolean; afloat?: boolean },
   dt: number,
   tuning: CurrentTuning,
 ): { dx: number; dy: number } {
   if (body.tucked) return { dx: 0, dy: 0 };
-  const offTheBed = body.mode === 'swim' || body.mode === 'dart' || body.mode === 'glide';
+  const offTheBed =
+    body.afloat === true || body.mode === 'swim' || body.mode === 'dart' || body.mode === 'glide';
   const share = offTheBed ? 1 : tuning.onBed;
   return { dx: water.vx * share * dt, dy: water.vy * share * dt };
 }

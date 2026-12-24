@@ -43,6 +43,8 @@ export interface DriftData {
   at?: { x: number; y: number };
   /** The life so far, from a save. A new one when left out. */
   life?: Life;
+  /** Cards whose facts the life before had no time to say (T323). */
+  facts?: readonly string[];
 }
 
 const PLAYER = 'player';
@@ -68,6 +70,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   private explore = false;
   private at: { x: number; y: number } | null = null;
   private life: Life = newLife();
+  private facts: readonly string[] = [];
   private motion!: DriftMotion;
   private shape: LarvaShape = 'early';
   /** How visible each shape's picture is, crossfading as the larva changes. */
@@ -124,6 +127,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.explore = data.explore === true;
     this.at = this.explore && data.at ? driftPoint(data.at.x, data.at.y) : null;
     this.life = !this.explore && data.life ? data.life : newLife();
+    this.facts = data.facts ?? [];
   }
 
   preload(): void {
@@ -336,6 +340,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       narrator.prepare('drift');
       this.teller = new DriftTeller(this.bus, narrator, this.life);
       this.teller.begin();
+      for (const card of this.facts) narrator.fact(card);
       // The free life has no steps, and so no aims (T163, T300).
       if (!isFree(this.life)) this.guide = new StoryGuide(() => this.hud);
     }

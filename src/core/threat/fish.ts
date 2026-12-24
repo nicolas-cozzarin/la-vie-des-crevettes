@@ -126,6 +126,15 @@ export class HuntingFish {
     return { x: this.x + Math.cos(this.heading) * half, y: this.y + Math.sin(this.heading) * half };
   }
 
+  /** The water takes it along by (dx, dy), with the line of its charge (T321). */
+  carry(dx: number, dy: number): void {
+    this.x += dx;
+    this.y += dy;
+    if (!this.line) return;
+    this.line.from.x += dx;
+    this.line.from.y += dy;
+  }
+
   /** In the cue: swims in toward its circle round `centre`. */
   arrive(dt: number, centre: Point): void {
     this.patrol(dt, centre, this.tuning.arrive.speed);

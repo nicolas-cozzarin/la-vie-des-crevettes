@@ -80,6 +80,11 @@ export class Narrator {
     return this.say(`fact.${card}`);
   }
 
+  /** The cards whose facts wait to be said, but for `kept`, are left for later. Returns them (T323). */
+  leaveFacts(kept: string): string[] {
+    return this.queue.setAside(`fact.${kept}`).map((key) => key.slice('fact.'.length));
+  }
+
   /** While held, no card's fact begins: the life is about to end. */
   holdFacts(held: boolean): void {
     this.queue.holdYielding = held;

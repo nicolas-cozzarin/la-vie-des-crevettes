@@ -1,5 +1,5 @@
 import { waste } from '../waste';
-import type { AreaDef, CoverDef, ObstacleDef } from './types';
+import type { AreaDef, CoverDef, ObstacleDef, TuftDef } from './types';
 
 /**
  * Chapter 4. The shadow: the open bed just outside the bar, where the
@@ -70,6 +70,55 @@ const OUTCROPS = [
   outcrop('crevice.5', 5850, 2100, -0.3),
 ];
 
+/**
+ * A few tufts of seagrass, too small to hide in, on the open bed between the
+ * rows of rock. They stream as the channel's water runs, toward the sea. The
+ * net tears those in its way (T333).
+ */
+const tuft = (x: number, y: number, width: number, which: 'a' | 'b', turn: number): TuftDef => ({
+  x,
+  y,
+  width,
+  turn: Math.PI + turn,
+  image: `shadow.tuft.${which}`,
+});
+
+const TUFTS = [
+  tuft(6420, 1220, 230, 'a', 0.1),
+  tuft(6290, 1960, 210, 'b', -0.2),
+  tuft(6080, 1390, 250, 'b', 0.2),
+  tuft(5930, 1080, 220, 'a', -0.1),
+  tuft(5790, 1690, 260, 'a', 0.05),
+  tuft(5660, 1310, 230, 'b', -0.25),
+  tuft(5480, 1810, 240, 'b', 0.3),
+  tuft(5390, 1450, 270, 'a', -0.05),
+  tuft(5210, 1140, 220, 'b', 0.15),
+  tuft(5130, 1920, 230, 'a', -0.2),
+  tuft(4960, 1560, 250, 'b', 0.1),
+  tuft(4700, 1840, 260, 'a', 0.25),
+  tuft(4610, 1480, 220, 'a', -0.15),
+  tuft(4360, 1250, 250, 'b', 0.2),
+  tuft(4180, 1690, 240, 'a', 0),
+  tuft(3930, 1370, 260, 'b', -0.2),
+  tuft(3690, 1650, 230, 'a', 0.15),
+  tuft(3400, 1290, 250, 'a', -0.1),
+  tuft(3310, 1880, 220, 'b', 0.2),
+  tuft(3010, 1700, 260, 'b', -0.05),
+  tuft(2780, 1470, 230, 'a', 0.25),
+  tuft(2450, 1790, 250, 'b', 0.1),
+  tuft(2140, 1430, 240, 'a', -0.2),
+  tuft(1790, 1540, 220, 'b', 0.05),
+  // Out of the net's usual way: these stay standing beside what it leaves.
+  tuft(6050, 2790, 240, 'a', 0.1),
+  tuft(5320, 2700, 250, 'b', -0.1),
+  tuft(5480, 380, 230, 'a', 0.2),
+  tuft(4500, 2760, 220, 'b', 0.15),
+  tuft(4250, 430, 260, 'b', -0.2),
+  tuft(3350, 2740, 240, 'a', 0),
+  tuft(3080, 360, 230, 'a', 0.1),
+  tuft(1900, 2780, 250, 'b', -0.15),
+];
+
 export const shadow: AreaDef = {
   id: 'shadow',
   size: { w: 7000, h: 3200 },
@@ -98,6 +147,8 @@ export const shadow: AreaDef = {
     { id: 'film.2', kind: 'algaeFilm', x: 3980, y: 1880, size: 220, rotation: -0.4 },
     { id: 'film.3', kind: 'algaeFilm', x: 5080, y: 1330, size: 200, rotation: 1.2 },
   ],
+
+  tufts: TUFTS,
 
   // Litter caught along the bottom where the net passes (doc 11, "Litter").
   landmarks: [

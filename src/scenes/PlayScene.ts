@@ -1258,7 +1258,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.stepSleep(frame, locked, stirring);
     this.stepGlare();
     this.threats.enter(this.motion.x, this.motion.y);
-    this.threats.draw(frame);
+    this.threats.draw(frame, this.motion);
     this.loaded.update(frame, this.motion.x, this.motion.y);
     this.pond?.update(frame, this.motion);
     // Passing the pond's gate finds its place in the journal (doc 11, `place.wall`).
@@ -1321,6 +1321,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const pull = this.lastNight.pull / FARM.pond.last.drain.pull.to;
       this.audio.rush(pull > 0 ? Math.pow(pull, SOUND.farm.drainCurve) : 0);
     }
+    this.audio.netDrag(this.threats.drag);
     this.scrapeLiner(frame, locked, own);
     this.stepPondStory(frame);
     this.showScent(frame);
@@ -3433,13 +3434,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { w, h } = this.area.size;
     this.view.x = Phaser.Math.Clamp(this.view.x, halfW, Math.max(halfW, w - halfW));
     this.view.y = Phaser.Math.Clamp(this.view.y, halfH, Math.max(halfH, h - halfH));
-    this.cameras.main.centerOn(this.view.x, this.view.y);
+    // The bed shakes as the net comes, and the view with it (T331).
+    const shake = this.threats.viewShake;
+    this.cameras.main.centerOn(this.view.x + shake.x, this.view.y + shake.y);
 
     // The bed is one repeating image the size of the view. It moves with the
     // view and its pattern is slid the other way, so the sand stays put.
     const seen = {
-      x: this.view.x - halfW - 2,
-      y: this.view.y - halfH - 2,
+      x: this.view.x + shake.x - halfW - 2,
+      y: this.view.y + shake.y - halfH - 2,
       w: halfW * 2 + 4,
       h: halfH * 2 + 4,
     };

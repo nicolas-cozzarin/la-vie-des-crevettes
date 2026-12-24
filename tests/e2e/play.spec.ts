@@ -229,7 +229,10 @@ test.describe('explore', () => {
     });
     const threat = await page.evaluate(() => window.__lvdc?.threat());
     expect(threat?.net?.wasUnder).toBe(true);
-    expect(threat?.silt).toBeGreaterThan(0);
+    // Its dust stands in the water, the bed still shakes, and the plants in its way are torn (D63).
+    expect(threat?.dust).toBeGreaterThan(0);
+    expect(threat?.shake).toBeGreaterThan(0);
+    expect(threat?.torn).toBeGreaterThan(0);
     expect((await player(page)).tucked).toBe(true);
     await page.keyboard.up('ShiftLeft');
     expect(errors).toEqual([]);

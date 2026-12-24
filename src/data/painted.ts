@@ -133,6 +133,12 @@ export const PAINTED_IN: Partial<Record<PlaceId, readonly string[]>> = {
     'channel.crevice',
     'food.algaeFilm',
     'lagoon.bed',
+    // The torn blades, and the tufts they come from, whole and torn (T333).
+    'lagoon.litter.a',
+    'shadow.tuft.a',
+    'shadow.tuft.b',
+    'shadow.tuft.a.torn',
+    'shadow.tuft.b.torn',
     'waste.bottle',
     'waste.bag',
     'waste.rope',

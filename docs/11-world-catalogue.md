@@ -376,7 +376,11 @@ x:  0        1500        3000        4500        6000    7000
 |----|------|------|------|------|
 | `shadow.hull` | Effect | 30 by 8 BL | One long dark shape, pointed at one end, edges soft | Crosses in 6 s |
 | `shadow.grid` | Effect | Band of 14 by 6 BL | A grid of dark blurred lines, cells of 0.5 BL, at half strength `#0E1420`. The band's edges are a little ragged | Sweeps along the bed at 2.2 BL per second |
-| `fx.silt` | Effect | Clouds of 3 to 6 BL | Pale grey-brown soft puffs | Hang for 20 s after the grid has passed, then thin |
+| `fx.dust` | Effect | A wall 14 BL across and more, of billows of 1.8 to 3.4 BL | Pale grey-brown lumps of stirred silt, rolling one out of another | Rises at the grid's front edge, hides who is in it, hangs for 20 s, then thins (T330) |
+| `fx.grain.bed` | Effect | Under 0.1 BL | Grains of the bed | Jump as the bed shakes (T331) |
+| `shadow.rope` | Effect | 14 BL | The dark line of the net's weighted rope, along the grid's front edge | Goes with the grid |
+| `shadow.tuft` | Plant | 1.5 to 2 BL | A small tuft of seagrass, streaming toward the sea; torn, a stub with a few short ends | Leans as the net comes and is torn off. Too small to hide in, and no food (T333) |
+| Runners | Animals | 0.55 to 0.9 BL | Shrimp like the strangers of the channel | Run ahead of the net and are lost from sight in its dust, or get out by the side (T332) |
 | `shadow.furrow` | Ground, a strip | 0.8 BL wide | A groove cut along the bed, its near wall in shade and its far wall lit, with a low bank of thrown sand and small clods on each side | Two, 14 BL apart, along the net's whole way (T250). They stay |
 | `shadow.swept` | Ground, a strip | 14 BL wide | The bed between the furrows: no ripples, long low scrapes the way the net went, a little see-through | As the furrows |
 | `shadow.outcrop` | Obstacle with cover | 4 BL | A cluster of rocks with one dark crevice | The only shelter |

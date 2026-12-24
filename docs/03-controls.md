@@ -154,7 +154,7 @@ The whole game can be played with a gamepad, menus and carnet included (D55, T27
 
 Notes:
 - **Captions for sounds** show a short line for sounds that carry meaning: "[a shadow passes]", "[an engine, far off]".
-- **Reduced motion** removes camera sway, the narrowing view when afraid and the blur when cornered. Darkened edges stay.
+- **Reduced motion** removes camera sway, the shaking and the tumbling as the net passes, the narrowing view when afraid and the blur when cornered. Darkened edges stay.
 - **Name feelings on screen** shows the mood as one word in a corner whenever it changes. For players who want the feelings spelled out.
 
 ## Input code contract

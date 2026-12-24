@@ -34,6 +34,8 @@ export const AMBIENCE_NAMES = [
   /** Laid over a place's own bed: rain on the surface, and an engine far off or overhead. */
   'amb.rain',
   'amb.engine',
+  /** The net's weight dragged along the bed, laid over the engine (D63). */
+  'amb.netDrag',
   /** The other life's beds, made by code (T158). `amb.drain` lies over the pond's as it drains. */
   'amb.tank',
   'amb.bag',

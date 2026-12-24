@@ -487,7 +487,7 @@ In the channel the same fish follows the travelling shoal. Cover is scarcer ther
 
 ### The net
 
-Chapter 4 only. It is never drawn as an object. It is a sound and two shadows.
+Chapter 4 only. It is never drawn as an object. It is a sound, two shadows, and what it does to the place (D63).
 
 | Part | Numbers |
 |------|---------|
@@ -495,18 +495,28 @@ Chapter 4 only. It is never drawn as an object. It is a sound and two shadows.
 | Hull shadow | 30 BL long, 8 BL wide. Crosses the view in 6 s |
 | Grid | A band of grid shadow 14 BL across and 6 BL deep. It follows the hull by 3 s and sweeps the bed at 2.2 BL per second |
 | Mesh | Cells of 0.5 BL, slightly blurred |
+| Shaking | From the cue on, 0.45 of its hardest; 0.6 under the hull; hardest under the grid, felt from 9 BL. The view shakes up to 6 px and grains jump on the bed (T331) |
+| Dust | A wall that rises at the grid's front edge, full in 1.5 s, and reaches 1.4 BL past its side edges. It hangs 20 s, then thins over 7 s (T330) |
 | Under the grid | Fear +0.15 per second. The screen darkens |
 | Caught up | Under the grid for 2.5 s without a break and not in a crevice: cornered |
 | Ways out | Past either side edge. Or into a rock crevice, held with Hide, until it has gone |
 
 How it plays:
 
-1. **Cue.** The throb. The specks in the water start to tremble. Companions stop.
+1. **Cue.** The throb. The specks in the water start to tremble, and the bed with them. Companions stop.
 2. **Hull.** The long shadow crosses. Fear +0.3.
-3. **Grid.** It comes on. Everyone scatters. The grid is slower than a swimming shrimp along its path, so the player has time, but running ahead of it only delays things. The way out is to the side, or down into rock.
-4. **Release.** The throb fades. A cloud of stirred silt hangs for 20 s. The marks on the bed stay (below). The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
+3. **Grid.** It comes on behind its wall of dust. Everyone scatters. The grid is slower than a swimming shrimp along its path, so the player has time, but running ahead of it only delays things. The way out is to the side, or down into rock.
+4. **Release.** The throb fades. The dust hangs for 20 s. The marks on the bed stay (below). The shoal is scattered: finding it again is the next story step. When it is found, it may be one or two smaller ("Losses", below).
 
 No animal is inside the grid when it leaves. Nothing is explained (D4).
+
+**The shrimp that run ahead of it** (T332). Twelve unnamed shrimp come out of the dark before the grid, from out of view, none in the 0.8 BL either side of the player. They swim along its way at 2.8 BL per second, tire after 0.7 to 2.3 s, turn and flip away up to twice, and the dust comes over them. About one in three makes for the side edge and gets out. In gentle mode all of them do. A shrimp fades from sight about 1.5 BL into the dust and is taken away only once nothing of it can be seen. No contact, no body and nothing left behind. They are not of the shoal and `stats.missing` does not count them.
+
+**The dust hides** (T330). Any shrimp in it is lost from sight, companions too: those come out of it. The player sees what is close to her, up to 2.4 BL.
+
+**The plants it tears** (T333). Small tufts of seagrass stand on the open bed, too small to hide in. Those in the net's way lean as it comes, then are torn off: a stub stays, and three to six blades tumble in the dust for 6 to 13 s and come to lie on the bed. They are torn on every later visit, as the marks are there.
+
+**Reduced motion.** The view and the grains do not shake, the specks do not tremble, nothing rolls or tumbles. The dust only comes, hangs and thins.
 
 **The marks it leaves** (T250). Behind the grid's back edge the bed is no longer the same: its ripples are dragged flat, with long scrapes the way the net went, between two furrows 14 BL apart. The strip begins at the edge of the place the net came in by, grows with the net and goes on to the far edge once the net is out of sight. It passes under the rocks, which stand as they were. It stays for the whole visit, and it is there on every later visit once the net has passed in the story. It changes nothing for the shrimp: she walks over it as over any bed.
 
@@ -611,15 +621,15 @@ In life, many young shrimp are taken. The game lets the shoal grow smaller, and 
 |------|-------|
 | Who can go missing | Only unnamed shrimp: `who: 'young'` and strangers. Never Brise, Nacre or Écume |
 | When | At the moment a threat reaches its release stage: the bird leaves, the fish gives up, the net has passed |
-| Which one | Chosen among the unnamed shrimp that are outside the view and more than 10 BL from the player at that moment. Never one the player can see. If there is none, nobody goes missing |
+| Which one | Chosen among the unnamed shrimp that are outside the view and more than 10 BL from the player at that moment. Never one the player can see. One lost from sight in the net's dust counts as unseen, however close (D63). If there is none, nobody goes missing |
 | How many | The bird: one, one time in three. The fish: one, one time in two. The net: one or two, always at least one while four or more unnamed shrimp remain |
 | Floor | The shoal keeps at least two unnamed shrimp. Below that, nobody more goes missing |
-| What is seen | Nothing. The shrimp is removed while out of view. No sound, no trace, no body. The player finds out only by counting when the shoal is together again |
+| What is seen | Nothing. The shrimp is removed while out of view, or hidden by the net's dust. No sound, no trace, no body. The player finds out only by counting when the shoal is together again |
 | New members | At the start of chapters 3 and 5, zero to two strangers join the shoal, as shoals mix in life |
 | The save | `stats.missing` counts them. Nothing else changes |
 | Narration | Once, the first time the regrouped shoal is smaller, a "may" line: `narr.fewer`, "Fewer than before." / "Moins nombreuses qu'avant." (T56) |
 
-Tests: a named companion is never removed. A shrimp in view is never removed. The floor of two holds. The draws use the game's seeded random so a run can be replayed.
+Tests: a named companion is never removed. A shrimp that can be seen is never removed. The floor of two holds. The draws use the game's seeded random so a run can be replayed.
 
 ## Molting
 
@@ -770,6 +780,6 @@ One object per group in `src/data/tuning.ts`, passed into `core` as arguments.
 Listed with the others in [09-decisions.md](09-decisions.md).
 
 1. Does the player's shrimp get a favourite food chosen at random for each life?
-2. After the net passes, is a hanging cloud of silt the only trace?
+2. Answered: after the net passes there are its dust, its marks on the bed (T250) and the torn plants (T333).
 3. Should a tail flip beside a stranger startle it?
 4. Is 40 s of wariness after being cornered too long for a calm game?

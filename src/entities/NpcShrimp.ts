@@ -216,7 +216,8 @@ export class NpcShrimp {
 
   /**
    * Draws it, or hides it when it is out of sight. `lift` brightens it.
-   * `heart` is 0 to 1: how much its heart can be seen from the player.
+   * `heart` is 0 to 1: how much its heart can be seen from the player. `seen`
+   * is how much of it shows through the net's dust.
    */
   draw(
     dt: number,
@@ -224,6 +225,7 @@ export class NpcShrimp {
     lift: number,
     target: { x: number; y: number } | null,
     heart = 0,
+    seen = 1,
   ): void {
     this.rig.setVisible(visible);
     this.molting?.draw(dt);
@@ -238,7 +240,7 @@ export class NpcShrimp {
     const molt = this.molting?.molt;
     this.pulse.step(dt, { mood: feelings.mood, wary: has('wary'), startled: has('startled') });
     this.rig.setLift(lift);
-    this.rig.setAlpha(molt?.stage === 'soft' ? MOLT.softAlpha : 1);
+    this.rig.setAlpha((molt?.stage === 'soft' ? MOLT.softAlpha : 1) * seen);
     this.rig.update(dt, this.motion, {
       downstream: this.downstream,
       expression: withConditions(MOOD_EXPRESSIONS[mood], has),

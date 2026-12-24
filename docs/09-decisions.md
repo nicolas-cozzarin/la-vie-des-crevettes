@@ -77,6 +77,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D58 | A short start, buttons taught | The Drift takes about 45 s. Each button is taught the first time it is of use, by a small card that goes once it is done, and the pause menu lists them all | Decided 2026-12-23 by the author, after playing | 03, 11, 13 |
 | D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
 | D60 | A real chase | The hunting fish follows the shrimp for as long as it sees her. She loses it by hiding, digging in or flipping away; caught, she wakes in a shelter. Gentle mode stays without chases | Decided 2026-12-23 | 02, 10 |
+| D63 | What the net does | A wall of dust, a shaking bed, torn plants, and unnamed shrimp that run ahead of it and are lost from sight in the dust. Nobody is touched and no body is shown | Decided 2026-12-23 by the author | 10, `CLAUDE.md` |
 
 ## Smaller choices
 

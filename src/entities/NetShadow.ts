@@ -7,38 +7,43 @@ import { NET } from '../data/tuning';
 
 /** Seconds the throb takes to fade once the net has gone. */
 const FADE = 3;
-
-interface Cloud {
-  image: Phaser.GameObjects.Image;
-  /** Seconds since it was stirred up. */
-  age: number;
-}
+/** The rope's picture is 128 by 1024: BL along the net's way when it is 14 BL across. */
+const ROPE_DEEP = NET.grid.across / 8;
 
 /**
- * The net, drawn from what the director says (doc 10, "The net"; doc 11,
- * `shadow.hull`, `shadow.grid`, `fx.silt`). It is never an object: the hull's
- * long shadow crossing, the band of grid shadow sweeping the bed, the silt
- * it leaves hanging, and the specks in the water trembling with the throb.
+ * The net itself, drawn from what the director says (doc 10, "The net"; doc
+ * 11, `shadow.hull`, `shadow.grid`, `shadow.rope`). It is never an object: the
+ * hull's long shadow crossing, the shadow of the weighted rope at its mouth
+ * dragging and knocking along the bed, the band of mesh behind it, pulled in
+ * surges, the specks in the water trembling with the throb, and the grains
+ * that jump on the bed (T331). With reduced motion, only what crosses moves.
  */
 export class NetShadow {
   private readonly hull: Phaser.GameObjects.Image;
   private readonly grid: Phaser.GameObjects.Image;
+  private readonly rope: Phaser.GameObjects.Image;
   private readonly specks: {
     image: Phaser.GameObjects.Image;
     x: number;
     y: number;
     phase: number;
-  }[];
-  private readonly clouds: Cloud[] = [];
+  }[] = [];
+  private readonly grains: {
+    image: Phaser.GameObjects.Image;
+    x: number;
+    y: number;
+    size: number;
+    /** Its place among the grains: one jumps once the bed shakes harder than this. */
+    heavy: number;
+    phase: number;
+  }[] = [];
   private readonly random = seededRandom(1803);
   private time = 0;
   /** How loud the engine is, 0 to 1: the specks tremble with it. */
   throb = 0;
-  /** Where along its way the grid's back edge last left a cloud. */
-  private lastSilt: number | null = null;
 
   constructor(
-    private readonly scene: Phaser.Scene,
+    scene: Phaser.Scene,
     private readonly bl: number,
   ) {
     this.hull = scene.add
@@ -51,8 +56,13 @@ export class NetShadow {
       .setDisplaySize(NET.grid.deep * bl, NET.grid.across * bl)
       .setDepth(DEPTH.surfaceLight + 0.1)
       .setVisible(false);
+    // On the bed, under the dust it raises.
+    this.rope = scene.add
+      .image(0, 0, ensureTexture(scene, 'shadow.rope'))
+      .setDisplaySize(ROPE_DEEP * bl, NET.grid.across * bl)
+      .setDepth(DEPTH.overCover + 0.5)
+      .setVisible(false);
     const speck = ensureTexture(scene, 'fx.speck');
-    this.specks = [];
     for (let index = 0; index < NET.specks.count; index++) {
       const size = 5 + this.random() * 9;
       this.specks.push({
@@ -66,9 +76,31 @@ export class NetShadow {
         phase: this.random() * Math.PI * 2,
       });
     }
+    const grain = ensureTexture(scene, 'fx.grain.bed');
+    const { count, size } = NET.shake.grains;
+    for (let index = 0; index < count; index++) {
+      this.grains.push({
+        image: scene.add
+          .image(0, 0, grain)
+          .setDepth(DEPTH.groundObjects + 0.7)
+          .setVisible(false),
+        x: this.random(),
+        y: this.random(),
+        size: size[0] + this.random() * (size[1] - size[0]),
+        heavy: index / count,
+        phase: this.random(),
+      });
+    }
   }
 
-  update(dt: number, threat: ThreatDirector, view: Phaser.Geom.Rectangle): void {
+  /** `shake` is how hard the bed shakes where the shrimp is, 0 to 1. */
+  update(
+    dt: number,
+    threat: ThreatDirector,
+    view: Phaser.Geom.Rectangle,
+    shake: number,
+    still: boolean,
+  ): void {
     this.time += dt;
     const net = threat.net;
     const isNet = threat.kind === 'net';
@@ -79,94 +111,84 @@ export class NetShadow {
     this.throb += (want - this.throb) * Math.min(1, dt * 2);
 
     this.hull.setVisible(net !== null);
-    this.grid.setVisible(net?.band != null);
-    if (net) {
-      this.hull.setPosition(net.hull.x, net.hull.y).setRotation(net.hull.heading);
-      const band = net.band;
-      if (band) {
-        this.grid.setPosition(band.x + band.w / 2, band.y + band.h / 2).setFlipX(net.way < 0);
-        this.stir(net.back ?? 0, net.way, band, view);
-      }
-    } else {
-      this.lastSilt = null;
+    const band = net?.band ?? null;
+    this.grid.setVisible(band !== null);
+    this.rope.setVisible(band !== null);
+    if (net) this.hull.setPosition(net.hull.x, net.hull.y).setRotation(net.hull.heading);
+    if (net && band && net.front !== null) {
+      const { bl } = this;
+      const { far, every } = NET.surge;
+      // It is hauled, not carried: a pull, a slack, and the mesh stretches and closes with it.
+      const pull = still ? 0 : Math.sin((this.time / every) * Math.PI * 2);
+      const lag = still ? 0 : Math.sin((this.time / every) * Math.PI * 2 - 0.9);
+      const deep = NET.grid.deep * bl;
+      this.grid
+        .setPosition(
+          band.x + band.w / 2 + net.way * lag * far * bl,
+          band.y + band.h / 2 + (still ? 0 : Math.sin(this.time * 1.7) * 0.06 * bl),
+        )
+        .setDisplaySize(deep * (1 + 0.035 * pull), NET.grid.across * bl * (1 - 0.012 * pull))
+        .setFlipX(net.way < 0);
+      // The rope knocks over the bed, a little out of time with the pull.
+      const knock = still ? 0 : Math.abs(Math.sin(this.time * 9.7)) * 0.05 * bl;
+      this.rope
+        .setPosition(
+          net.front - net.way * (ROPE_DEEP * 0.3 * bl - pull * far * 0.5 * bl - knock),
+          this.grid.y,
+        )
+        .setFlipX(net.way < 0);
     }
-    this.drawSpecks(view);
-    this.settle(dt);
-  }
-
-  /** The grid stirs the bed as it goes: a cloud now and then at its back edge, where it can be seen. */
-  private stir(
-    back: number,
-    way: 1 | -1,
-    band: { y: number; h: number },
-    view: Phaser.Geom.Rectangle,
-  ): void {
-    const every = NET.silt.every * this.bl;
-    if (this.lastSilt === null) this.lastSilt = back;
-    if ((back - this.lastSilt) * way < every) return;
-    this.lastSilt = back;
-    const margin = 3 * this.bl;
-    if (back < view.x - margin || back > view.right + margin) return;
-    for (let index = 0; index < 2; index++) {
-      const y = band.y + this.random() * band.h;
-      if (y < view.y - margin || y > view.bottom + margin) continue;
-      const [small, large] = NET.silt.size;
-      const size = (small + this.random() * (large - small)) * this.bl;
-      const image = this.scene.add
-        .image(back - way * this.random() * this.bl, y, ensureTexture(this.scene, 'fx.silt'))
-        .setDisplaySize(size, size)
-        .setRotation(this.random() * Math.PI * 2)
-        .setAlpha(0)
-        .setDepth(DEPTH.cover - 0.5);
-      this.clouds.push({ image, age: 0 });
-    }
-  }
-
-  /** Clouds come up quickly, hang, then thin to nothing. */
-  private settle(dt: number): void {
-    const { hang, thin, alpha } = NET.silt;
-    for (let index = this.clouds.length - 1; index >= 0; index--) {
-      const cloud = this.clouds[index];
-      if (!cloud) continue;
-      cloud.age += dt;
-      const rise = Math.min(1, cloud.age / 1.2);
-      const fade = cloud.age <= hang ? 1 : Math.max(0, 1 - (cloud.age - hang) / thin);
-      cloud.image.setAlpha(alpha * rise * fade);
-      if (fade <= 0) {
-        cloud.image.destroy();
-        this.clouds.splice(index, 1);
-      }
-    }
+    this.drawSpecks(view, still);
+    this.drawGrains(view, still ? 0 : shake);
   }
 
   /**
    * Specks held in the water, each trembling with the throb. They stay where
    * they are in the place and wrap round the view, so they pass as it moves.
    */
-  private drawSpecks(view: Phaser.Geom.Rectangle): void {
-    const shake = this.throb * NET.specks.tremble;
-    const wrap = (value: number, size: number): number => ((value % size) + size) % size;
-    const w = view.width;
-    const h = view.height;
+  private drawSpecks(view: Phaser.Geom.Rectangle, still: boolean): void {
+    const shake = still ? 0 : this.throb * NET.specks.tremble;
     for (const speck of this.specks) {
       const jitter = Math.sin(this.time * 31 + speck.phase) * shake;
       const jitterY = Math.cos(this.time * 27 + speck.phase * 1.7) * shake;
-      speck.image.setPosition(
-        view.x + wrap(speck.x * w - view.x, w) + jitter,
-        view.y + wrap(speck.y * h - view.y, h) + jitterY,
-      );
+      const at = wrapped(view, speck.x, speck.y);
+      speck.image.setPosition(at.x + jitter, at.y + jitterY);
     }
   }
 
-  /** The silt still hanging, for the browser test. */
-  get silt(): number {
-    return this.clouds.length;
+  /** Grains of the bed, jumping as it shakes: more of them, and higher, the harder it does. */
+  private drawGrains(view: Phaser.Geom.Rectangle, shake: number): void {
+    const { hop, lasts } = NET.shake.grains;
+    for (const grain of this.grains) {
+      const jumps = shake > 0.04 + grain.heavy * 0.8;
+      if (grain.image.visible !== jumps) grain.image.setVisible(jumps);
+      if (!jumps) continue;
+      const turns = this.time / (lasts * (0.8 + grain.phase * 0.5)) + grain.phase;
+      const through = turns - Math.floor(turns);
+      const up = 4 * through * (1 - through) * shake;
+      const at = wrapped(view, grain.x, grain.y);
+      const side = Math.sin(grain.phase * 40 + Math.floor(turns) * 2.4) * hop * 0.7 * this.bl;
+      const size = grain.size * (1 + up * 0.8);
+      grain.image
+        .setPosition(at.x + side * through * shake, at.y - up * hop * this.bl)
+        .setDisplaySize(size, size)
+        .setAlpha(0.35 + 0.6 * up);
+    }
   }
 
   destroy(): void {
     this.hull.destroy();
     this.grid.destroy();
-    for (const speck of this.specks) speck.image.destroy();
-    for (const cloud of this.clouds) cloud.image.destroy();
+    this.rope.destroy();
+    for (const { image } of [...this.specks, ...this.grains]) image.destroy();
   }
+}
+
+/** Where something that stays in its place, and comes round again past the view's edge, is now. */
+function wrapped(view: Phaser.Geom.Rectangle, x: number, y: number): { x: number; y: number } {
+  const wrap = (value: number, size: number): number => ((value % size) + size) % size;
+  return {
+    x: view.x + wrap(x * view.width - view.x, view.width),
+    y: view.y + wrap(y * view.height - view.y, view.height),
+  };
 }

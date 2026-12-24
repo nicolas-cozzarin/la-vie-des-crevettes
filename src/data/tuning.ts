@@ -1369,8 +1369,77 @@ export const NET = {
   engineGrow: 0.05,
   /** How much the screen darkens under the grid, as Sense dims it. */
   dim: 0.22,
-  /** Stirred silt (doc 11, `fx.silt`): a cloud every so many BL the grid goes, in BL across, hanging 20 s. */
-  silt: { every: 1.6, size: [3, 6] as [number, number], hang: 20, thin: 4, alpha: 0.85 },
+  /**
+   * The wall of dust (doc 10, "The net"; T330), as `DustTuning` says: thick
+   * soon after the front has passed, hanging 20 s, then thinning. A shrimp is lost
+   * from sight about 1.5 BL into it.
+   */
+  dust: {
+    lead: 0.5,
+    rise: 1.5,
+    hang: 20,
+    thin: 7,
+    spill: 1.4,
+    spread: 5,
+    soft: 1.6,
+    hides: [0.08, 0.55] as [number, number],
+    billow: { gap: 1.3, size: [1.8, 3.4] as [number, number], late: 0.45 },
+    /** How dense a billow is. */
+    alpha: 0.95,
+    /** The shrimp sees what is near: BL within which the dust is at its thinnest, and beyond which it is whole. */
+    clear: { from: 0.7, to: 2.4, left: 0.28 },
+    /**
+     * The front of it, boiling up off the bed, in rows one behind the other: BL
+     * between two in a row, BL from new to old, BL it is left behind by, seconds.
+     */
+    boil: {
+      rows: 2,
+      gap: 0.6,
+      size: [0.7, 2.5] as [number, number],
+      behind: 1.7,
+      lasts: [0.9, 1.6] as [number, number],
+      alpha: 1,
+      /** At each side edge it is this many times larger. */
+      corner: 1.6,
+    },
+    /** The wall's own shade on the bed before it: BL deep, and how dark. */
+    shade: { deep: 3.4, alpha: 0.6 },
+  },
+  /** How the bed shakes (T331), and the grains that jump on it: how many in view, pixels, and how high, in BL. */
+  shake: {
+    cue: 0.45,
+    hull: 0.6,
+    hullReach: 8,
+    gridReach: 9,
+    ease: 0.5,
+    view: { px: 6, often: 7.5 },
+    grains: { count: 70, size: [4, 9] as [number, number], hop: 0.13, lasts: 0.32 },
+  },
+  /** The shrimp that run ahead of it (T332), as `RunnerTuning` says. */
+  runners: {
+    count: 12,
+    from: [0.4, 2] as [number, number],
+    beyond: 6.2,
+    wide: 2.9,
+    apart: 0.8,
+    fresh: 2.8,
+    tired: 0.75,
+    stamina: [0.7, 2.3] as [number, number],
+    flip: { near: 1.1, far: 1.2, lasts: 0.24, most: 2, rest: 0.45 },
+    aside: 0.35,
+    slant: 0.75,
+  },
+  /** The plants it tears off (T333), as `GrassTuning` says. A torn blade is this many BL long. */
+  grass: {
+    leans: 2.4,
+    turn: 0.5,
+    blades: [3, 6] as [number, number],
+    speed: [0.5, 1.3] as [number, number],
+    settle: [6, 13] as [number, number],
+    blade: 0.62,
+  },
+  /** The net's shadow pulls in surges: BL to and fro, and seconds from one to the next. Not with reduced motion. */
+  surge: { far: 0.16, every: 1.3 },
   /**
    * What it leaves on the bed (T250): swept sand at this strength between two
    * furrows this many BL wide, thinning out over so many BL under the grid. A

@@ -334,8 +334,14 @@ export interface ThreatSnapshot {
     wayOut: string | null;
     gone: boolean;
   } | null;
-  /** Clouds of silt the net has left hanging, and how loud its engine is, 0 to 1. */
-  silt: number;
+  /** Heaps of the net's dust in view, and how hard the bed shakes, 0 to 1 (T330, T331). */
+  dust: number;
+  shake: number;
+  /** The shrimp running ahead of the net, and how much of each is seen through its dust (T332). */
+  runners: { x: number; y: number; seen: number }[];
+  /** How many plants a net has torn here (T333). */
+  torn: number;
+  /** How loud the net's engine is, 0 to 1. */
   throb: number;
   /** The strips of bed the nets have passed over, from one x to another (T250). */
   netPasses: { way: 1 | -1; lane: number; from: number; to: number }[];

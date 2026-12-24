@@ -387,7 +387,11 @@ Worn, faded and silted, never shiny. No print, word or mark. Each has a soft con
 | `channel.murk` | 512 by 288 | Built. Added. Blue-black water at night, the eye reaching a little way |
 | `shadow.hull` | 1024 by 280, shown four times larger | Built. One long dark shape, darkest along the keel, blunt at the stern and drawn out to a point at the bow, on the right. Blurred, with a faint halo. No light painted in, so it may be turned any way |
 | `shadow.grid` | 440 by 1024 | Built. Changed (T119): the whole band, not a tile, shown 6 by 14 BL and moving toward its right. A diamond mesh drawn out along the pull, cells about half a BL, its strands blurred and sagging a little; a faint shade over all; ragged soft edges; at half strength |
-| `fx.silt` | 256 | Built. A lumpy soft puff of pale grey-brown silt, thinning to nothing at its rim |
+| `shadow.rope` | 128 by 1024 | Built. Added (T330). The net's weighted rope along the front edge of the grid, bowed a little, with a weight at even distances, blurred as the grid is |
+| `fx.dust.a`, `.b`, `.c` | 320 | Built. Added (T330), in place of `fx.silt`. A billow of stirred silt: lumps on lumps, lit from the upper left, thinning to wisps at its rim. Worked out pixel by pixel, since brush strokes read as bubbles and stretched noise as cloth |
+| `fx.grain.bed` | 24 | Built. Added (T331). A grain of the bed that jumps as it shakes |
+| `shadow.tuft.a`, `.b` | 320 | Built. Added (T333). A small tuft of seagrass on the shadow's bed, its root at the left, streaming to the right. Painted file (T333), `src/atelier/painted/shadow.ts` |
+| `shadow.tuft.a.torn`, `shadow.tuft.b.torn` | 320 | Built. Added (T333). The same tuft torn off: its stubs, with frayed ends. Painted file (T333), `src/atelier/painted/shadow.ts` |
 | `shadow.furrow` | 1024 by 160, repeats sideways | Built. Added (T250). One furrow along the bed: a dark groove, its lower wall lit, a bank of thrown sand on each side with clods that each have a small shade. Lit from the upper left, so never flipped |
 | `shadow.swept` | 1024, tile | Built. Added (T250). The channel's bed with its ripples dragged flat: soft patches of `#2B3A55` and `#454C59`, about 46 long scrapes that thin out at both ends, grit. Laid over the bed at 80% |
 | `sea.blue` | 1024, tile | Built. The open sea's water, `#0A2E6E`, with very large, very faint patches a little lighter and darker. No bed |

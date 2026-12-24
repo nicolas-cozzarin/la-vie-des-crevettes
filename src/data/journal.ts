@@ -24,7 +24,7 @@ export const SOURCES: Readonly<Record<string, Standing>> = {
   GUTIERREZ2024: 'read',
   CRIALES2011: 'read',
   SCHAPKER2002: 'read',
-  KREIDL1893: 'secondHand',
+  LOVELL2007: 'read',
   GILMAN2020: 'read',
   HAMILTON2013: 'read',
   MACIAS2014: 'read',
@@ -214,12 +214,11 @@ const CARD_SPECS: readonly CardSpec[] = [
     },
     sources: ['SCHAFER'],
   },
-  // The sand is read, and the grains replaced at each molt in crawfish (HUNER1991); Kreidl at second hand (D48).
+  // The sand is read (FINLEY2000), and new sand after each molt, in crawfish (HUNER1991) and in a prawn (LOVELL2007).
   {
     id: 'balance',
     when: { count: { stat: 'afterMolt' }, atLeast: 1 },
-    sources: ['FINLEY2000', 'HUNER1991', 'KREIDL1893'],
-    byAuthor: true,
+    sources: ['FINLEY2000', 'HUNER1991', 'LOVELL2007'],
   },
   {
     id: 'seeThrough',

@@ -478,7 +478,7 @@ One line under the name of a discovery, in the carnet, once it is found, with it
 
 | Key | English | Français |
 |-----|---------|----------|
-| `note.drift.copepod` | A copepod, a crustacean like you. Startled, it jumps at half a metre a second. | Un copépode, un crustacé comme toi. Surpris, il bondit à un demi-mètre par seconde. |
+| `note.drift.copepod` | A copepod, a crustacean like you. Startled, it can jump at half a metre a second. | Un copépode, un crustacé comme toi. Surpris, il peut bondir à un demi-mètre par seconde. |
 | `note.drift.bell` | A small jellyfish. It has no brain and no heart, yet it senses light. | Une petite méduse. Elle n'a ni cerveau ni cœur, et pourtant elle sent la lumière. |
 | `note.creature.fiddlerCrab` | The male waves his large claw to court the females. | Le mâle agite sa grande pince pour séduire les femelles. |
 | `note.creature.smallFish` | Sensors along their sides let them feel their neighbours move, and stay together. | Des capteurs le long de leurs flancs leur font sentir les mouvements des voisins, et rester ensemble. |
@@ -750,7 +750,7 @@ The titles of the five cards from doc 18 are proposed: doc 18 gives English name
 | `card.molt.name` | A new shell | Une nouvelle carapace |
 | `card.molt.text` | To grow, a shrimp leaves its shell behind. In pink shrimp the new one is very soft at first, and takes about three days to harden. | Pour grandir, une crevette quitte sa carapace. Chez la crevette rose, la nouvelle est très molle au début, et met environ trois jours à durcir. |
 | `card.balance.name` | A grain of sand | Un grain de sable |
-| `card.balance.text` | Crayfish keep their balance with grains of sand held in a small pocket at the base of the short antennae. The grains leave with the old shell, and new ones are put in after each molt. | Les écrevisses tiennent leur équilibre grâce à des grains de sable logés dans une petite poche à la base des antennules. Ils partent avec l'ancienne carapace, et de nouveaux sont remis après chaque mue. |
+| `card.balance.text` | Crayfish and common prawns keep their balance with grains of sand held in a small pocket at the base of the short antennae. The grains leave with the old shell, and new ones are put in after each molt. | Les écrevisses et les crevettes bouquet tiennent leur équilibre grâce à des grains de sable logés dans une petite poche à la base des antennules. Ils partent avec l'ancienne carapace, et de nouveaux sont remis après chaque mue. |
 | `card.seeThrough.name` | See-through | Presque transparente |
 | `card.seeThrough.text` | A whiteleg shrimp is nearly transparent. Its tint shifts with the ground beneath it and the water around it. | La crevette à pattes blanches est presque transparente. Sa teinte change selon le fond et l'eau qui l'entoure. |
 | `card.gut.name` | Seen from outside | Vu du dehors |
@@ -788,7 +788,7 @@ The cards of the page "Among humans" (D39), copied word for word from doc 18, "L
 | `card.wildYoung.name` | Caught on the coast | Pêchées sur la côte |
 | `card.wildYoung.text` | In Ecuador, 61% of the ponds surveyed were stocked with young wild shrimp in 1995, and 6% in 2000. In Bangladesh, about 2 billion young tiger prawns were netted for farms in one year, 1989 to 1990, and with them about 187 billion other small creatures. | En Équateur, 61 % des bassins étudiés étaient peuplés de jeunes crevettes sauvages en 1995, et 6 % en 2000. Au Bangladesh, environ 2 milliards de jeunes crevettes tigrées ont été pêchées pour les élevages en un an, de 1989 à 1990, et avec elles environ 187 milliards d'autres petits êtres. |
 | `card.whereMangrove.name` | Where the mangrove was | Là où était la mangrove |
-| `card.whereMangrove.text` | About half of the mangrove of eight countries has gone. Ponds for aquaculture account for 28% of that loss. | Dans huit pays, environ la moitié de la mangrove a disparu. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
+| `card.whereMangrove.text` | Since the 1970s, eight countries have lost about half of their mangrove. Ponds for aquaculture account for 28% of that loss. | Depuis les années 1970, huit pays ont perdu environ la moitié de leur mangrove. Les bassins d'aquaculture comptent pour 28 % de cette perte. |
 | `card.inPonds.name` | In ponds | Dans les bassins |
 | `card.inPonds.text` | About 230 billion shrimp are alive in farm ponds at any moment. | À tout moment, environ 230 milliards de crevettes vivent dans des bassins d'élevage. |
 | `card.wildVirus.name` | Around the farms | Autour des élevages |
@@ -1029,7 +1029,7 @@ The line under a card, `journal.source`, names its sources. Each is `source.<key
 | `source.GUTIERREZ2024` | Gutiérrez-Vera and others (2024), Animals | Gutiérrez-Vera et al. (2024), Animals |
 | `source.CRIALES2011` | Criales and others (2011), Journal of Crustacean Biology | Criales et al. (2011), Journal of Crustacean Biology |
 | `source.SCHAPKER2002` | Schapker and others (2002), Comparative Biochemistry and Physiology | Schapker et al. (2002), Comparative Biochemistry and Physiology |
-| `source.KREIDL1893` | Kreidl (1893) | Kreidl (1893) |
+| `source.LOVELL2007` | Lovell and others (2007), Proceedings of the Institute of Acoustics | Lovell et al. (2007), Proceedings of the Institute of Acoustics |
 | `source.GILMAN2020` | Gilman and others (2020), Scientific Reports | Gilman et al. (2020), Scientific Reports |
 | `source.HAMILTON2013` | Hamilton (2013), Bulletin of Marine Science | Hamilton (2013), Bulletin of Marine Science |
 | `source.MACIAS2014` | Macías-Rodríguez and others (2014), Journal of Invertebrate Pathology | Macías-Rodríguez et al. (2014), Journal of Invertebrate Pathology |

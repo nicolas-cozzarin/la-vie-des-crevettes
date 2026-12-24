@@ -90,6 +90,11 @@ export class Narrator {
     return this.queue.yielding;
   }
 
+  /** The cards whose facts are held and not yet said: the next place says them (T305). */
+  get heldFacts(): readonly string[] {
+    return this.queue.heldBack.map((key) => key.slice('fact.'.length));
+  }
+
   /** The key of the line on screen, or null. */
   get showing(): string | null {
     return this.queue.current?.key ?? null;

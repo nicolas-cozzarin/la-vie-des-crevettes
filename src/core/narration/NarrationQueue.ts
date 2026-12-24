@@ -123,6 +123,12 @@ export class NarrationQueue {
     return this.showing !== null || this.waiting.length > 0;
   }
 
+  /** The lines `holdYielding` keeps waiting, in their order. */
+  get heldBack(): readonly string[] {
+    if (!this.holdYielding) return [];
+    return this.waiting.filter((key) => this.lines[key]?.yields === true);
+  }
+
   /**
    * Seconds a line stays, from the start of its fade in to the end of its fade
    * out: time to read it, or until its voice has ended when that is longer.

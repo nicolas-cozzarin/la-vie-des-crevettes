@@ -12,6 +12,7 @@ import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { DriftMotion, type LarvaShape } from '../core/movement/DriftMotion';
 import { isFree, newLife, type Life } from '../core/progress/life';
+import type { LessonId } from '../core/progress/lessons';
 import { WithTheTide } from '../core/progress/teach';
 import { debugRequested, drawnRequested } from '../platform/address';
 import { onPageLeave } from '../platform/pageLeave';
@@ -21,10 +22,21 @@ import { inRect } from '../core/world/zones';
 import { driftFor, driftPoint, type DriftDef } from '../data/drift';
 import { FOODS } from '../data/foods';
 import { paintedFile, paintedIn } from '../data/painted';
-import { CAMERA, CURIOSITY, DRIFT, FEELINGS, FRAME, HUNGER, MOOD, TEACH } from '../data/tuning';
+import {
+  CAMERA,
+  CURIOSITY,
+  DRIFT,
+  FEELINGS,
+  FRAME,
+  HUNGER,
+  LESSON,
+  MOOD,
+  TEACH,
+} from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import { DriftTeller } from '../systems/DriftTeller';
+import { KeyTeacher } from '../systems/KeyTeacher';
 import { AudioDirector } from '../systems/AudioDirector';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
@@ -104,13 +116,16 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   private teller: DriftTeller | null = null;
   /** The story's aim, small on the screen. None in the free life (D57). */
   private guide: StoryGuide | null = null;
+  /** The first two things to learn: steering, and what the green grains are (D58). */
+  private teacher: KeyTeacher | null = null;
   private keeper!: ProgressKeeper;
   /** The yolk was still there on the last frame. */
   private hadYolk = true;
   private hud: HudScene | null = null;
   private view = { x: 0, y: 0 };
-  /** Landfall: seconds since it began, or null before. */
+  /** Landfall: seconds since it began, or null before, and since its line came on screen. */
   private landing: number | null = null;
+  private landSaid = 0;
   private leaving = false;
   private sink = 1;
   /** "With the tide" (T159): how long the larva has swum against the flow. */
@@ -138,6 +153,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     const random = seededRandom(Date.now() >>> 0);
     this.clock = 0;
     this.landing = null;
+    this.landSaid = 0;
     this.leaving = false;
     this.sink = 1;
     this.tide = new WithTheTide(TEACH.tide);
@@ -318,7 +334,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.view = { x: this.lookAt().x, y: start.y };
     this.aim();
 
-    this.scene.launch('Hud', { larva: true });
+    this.scene.launch('Hud');
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: 'drift',
@@ -327,6 +343,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       walkSpeed: 1,
     });
 
+    const teacher = new KeyTeacher(() => this.hud, this.life);
+    this.teacher = teacher.finished ? null : teacher;
     this.narrator = null;
     this.teller = null;
     this.guide = null;
@@ -405,10 +423,12 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   override update(_time: number, deltaMs: number): void {
     const actions = app.actions;
     if (!this.leaving && actions.justPressed('pause')) {
+      this.teacher?.did('pause');
       this.openPause();
       return;
     }
     if (!this.leaving && actions.justPressed('journal')) {
+      this.teacher?.did('journal');
       this.openJournal();
       return;
     }
@@ -498,8 +518,27 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       activity: 'free',
     });
     this.follow(frame);
-    this.hud?.track(frame, axis.y !== 0 || axis.x !== 0, false);
-    this.land();
+    this.teach(frame, axis);
+    this.land(frame);
+  }
+
+  /**
+   * What the larva can be taught now (doc 03, "Lessons"; T306): to steer, then
+   * to touch the green grains once some are near, then where the menu is.
+   */
+  private teach(dt: number, axis: { x: number; y: number }): void {
+    const { teacher } = this;
+    if (!teacher) return;
+    if (axis.x !== 0 || axis.y !== 0) teacher.doing('steer', dt, LESSON.steering);
+    if (this.eaten >= LESSON.grains) teacher.did('grains');
+    const can = new Set<LessonId>();
+    if (this.landing === null) {
+      can.add('steer');
+      const near = this.motes.nearest(this.motion.x, this.motion.y)?.distance ?? Infinity;
+      if (!this.yolk && near <= DRIFT.motes.taught) can.add('grains');
+      if (this.zone !== 'A' && this.zone !== 'B') can.add('pause');
+    }
+    teacher.update(dt, can);
   }
 
   /** How far along the Drift a point is, the way the water runs. */
@@ -808,11 +847,16 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     return nearest ? { x: nearest.mote.x, y: nearest.mote.y, distance: nearest.distance } : null;
   }
 
-  /** Landfall: the larva settles, the view sinks, and the mangrove begins. */
-  private land(): void {
+  /**
+   * Landfall: the larva settles, the view sinks, and the mangrove begins. Its
+   * line is heard. A card's fact that has not been said yet does not keep the
+   * player waiting here: the mangrove says it (T305).
+   */
+  private land(dt: number): void {
     if (this.landing === null) {
       if (this.along(this.motion.x) >= this.along(this.def.landfall)) {
         this.landing = 0;
+        this.narrator?.holdFacts(true);
         this.teller?.landed();
         this.keeper.count('landfalls');
         if (this.tide.carried) this.keeper.count('landfallsCarried');
@@ -820,7 +864,11 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       return;
     }
     const settled = this.landing >= DRIFT.landfall.settle;
-    const told = !this.narrator?.busy;
+    const { narrator } = this;
+    const facts = narrator?.heldFacts ?? [];
+    if (narrator?.showing === 'narr.c0.land') this.landSaid += dt;
+    // Only held facts can still be waiting while nothing shows.
+    const told = (narrator?.showing ?? null) === null || this.landSaid >= DRIFT.landfall.longest;
     if (this.leaving || !settled || !told) return;
     this.leaving = true;
     const camera = this.cameras.main;
@@ -832,6 +880,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
         area: 'mangrove',
         explore: this.explore,
         life: this.explore ? undefined : this.life,
+        facts,
       });
     });
   }

@@ -2,7 +2,7 @@ import type { EventBus } from '../core/events';
 import type { Mood } from '../core/feelings/mood';
 import type { GameEvents } from '../core/gameEvents';
 import { Story, type StoryEvent } from '../core/progress/Story';
-import type { Life } from '../core/progress/life';
+import { hasEaten, type Life } from '../core/progress/life';
 import { STORY_STEPS } from '../data/story';
 import { STORY } from '../data/tuning';
 import type { Narrator } from './Narrator';
@@ -48,7 +48,7 @@ export class DriftTeller {
       this.stops.push(bus.on(type, handler));
     on('mood:changed', ({ who, to }) => {
       if (who !== PLAYER) return;
-      if (to === 'content' && !life.narrated.has('narr.c0.taste')) return;
+      if (to === 'content' && !hasEaten(life)) return;
       if (to !== 'calm') this.narrator.say(`narr.mood.${to}`);
     });
     on('card:unlocked', ({ id }) => this.narrator.fact(id));

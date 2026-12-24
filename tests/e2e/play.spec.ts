@@ -951,7 +951,7 @@ test.describe('the Drift', () => {
 
   test('a mote the larva touches is eaten, and microalgae are found', async ({ page }) => {
     test.setTimeout(120_000);
-    await exploreDrift(page, '1900,900');
+    await exploreDrift(page, '1400,900');
     let held: string | null = null;
     // Steer toward the nearest mote until one is eaten.
     await expect
@@ -992,7 +992,7 @@ test.describe('the Drift', () => {
 
   test('at landfall the larva settles and the mangrove begins', async ({ page }) => {
     test.setTimeout(120_000);
-    await exploreDrift(page, '8300,900');
+    await exploreDrift(page, '4200,900');
     await page.waitForFunction(() => window.__lvdc?.drift()?.landing === true, null, {
       timeout: 30_000,
     });
@@ -1012,7 +1012,7 @@ test.describe('the Drift', () => {
     page,
   }) => {
     test.setTimeout(120_000);
-    await exploreDrift(page, '8100,900');
+    await exploreDrift(page, '3600,900');
     await page.keyboard.down('ArrowLeft');
     await page.waitForFunction(() => (window.__lvdc?.drift()?.against ?? 0) > 1.5, null, {
       timeout: 30_000,

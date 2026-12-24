@@ -324,7 +324,7 @@ Three more are proposed in doc 12 (D36): Clean antennae, Stone still and Gentle.
 | A companion page | Bond reaches Familiar. More text at each stage |
 | A "What shrimp feel" card | The event listed for that card in [07-science-and-message.md](07-science-and-message.md) |
 
-A new entry shows as one short line at the edge of the screen and a low bell. The first card ever found also says which key opens the carnet (T167). The journal never opens by itself.
+A new entry shows as one short line at the edge of the screen and a low bell. Which key opens the carnet is taught by a lesson, in a quiet moment (doc 03, "Lessons"; T306). The journal never opens by itself.
 
 ## Free life
 

@@ -82,35 +82,35 @@ Each is a watercolour stroke 0.15 BL wide that runs from the shrimp toward its s
 
 ## Chapter 0. Drift
 
-**Mood:** vast, weightless. **Size:** 9000 by 1800. **Light:** starts almost black, opens to pale green, ends in brown haze. **Threats:** none.
+**Mood:** vast, weightless. **Size:** 4900 by 1800. **Light:** starts almost black, opens to pale green, ends in brown haze. **Threats:** none.
 
-The water carries the larva from left to right at about 75 px per second. The player steers up and down and can lean with or against the flow. Crossing takes about two minutes.
+The water carries the larva from left to right at about 100 px per second. The player steers up and down and can lean with or against the flow. Crossing takes about 40 s, and the landing a few more: about 45 s in all (D58, T305).
 
 ```
-x:   0        1500              5000           7000        8600  9000
+x:   0        1300              2800           3900        4500  4900
      +---------+-----------------+--------------+-----------+----+
      |   A     |        B        |      C       |     D     | E  |
      | the dark|    the green    |  the shafts  | the haze  |land|
      +---------+-----------------+--------------+-----------+----+
        no food   motes in clouds   light from     brown water  roots
-       10 s      other larvae      above, bells   leaf shadows above
+       6 s       other larvae      above, bells   leaf shadows above
 ```
 
 | Zone | What is there | What happens |
 |------|---------------|--------------|
 | A. The dark | Black-teal water, a few pale specks | "The tide carries you. You are very small." The larva cannot eat yet. Light rises |
-| B. The green | Clouds of microalgae motes. Other larvae. Copepods | First hunger. First taste. Story step: eat 5 motes |
+| B. The green | Clouds of microalgae motes, the first two on the way of a larva that is not steered. Other larvae. Copepods | First hunger. First taste. Story step: eat 5 motes |
 | C. The shafts | Soft bars of light from above. Drifting bells. More motes | The larva changes shape. Challenges: 15 motes, touch another larva |
 | D. The haze | The water turns tea-brown. Long soft shadows cross: leaves, then roots | Story step: reach the brown water |
-| E. Landfall | Dark root shapes all around | The larva settles. The view sinks to the mud. Chapter 1 begins |
+| E. Landfall | Dark root shapes all around | The larva settles. The view sinks to the mud. Chapter 1 begins once the landing's line has been heard. A fact not yet said is said in the mangrove |
 
 | Id | Kind | Size | Look from above | Does |
 |----|------|------|-----------------|------|
-| `larva.early` | The player, first 10 s | 44 px | A pale pear-shaped speck with three pairs of feathery limbs and one dark eye spot | Jerks forward with each beat of its limbs |
+| `larva.early` | The player, first 6 s | 44 px | A pale pear-shaped speck with three pairs of feathery limbs and one dark eye spot | Jerks forward with each beat of its limbs |
 | `larva.mid` | The player, zones B and C | 56 px | A translucent comma: a long thin body, a forked tail, two dark eye spots, feathery limbs along the front | Swims in small pulses |
 | `larva.late` | The player, zones D and E | 70 px | A miniature shrimp: glassy, with short antennae and a tiny tail fan | Swims steadily |
 | `food.microalgae` | Food | 14 to 36 px | Glowing green: single beads, short chains of beads, small discs. `#9BE564` with a soft halo | Drifts in clouds of 6 to 12. Brightens when the larva is within 1.5 BL. Eaten on touch with a soft chime |
-| `drift.larva` | Creature | 40 to 70 px | Other larvae of the same kind, at the same stage as the player | Drift, pulse, sometimes bump gently. Touching one is the first meeting |
+| `drift.larva` | Creature | 40 to 70 px | Other larvae of the same kind, at the same stage as the player, fainter. A soft light lies round the player's own (T305) | Drift, pulse, sometimes bump gently. Touching one is the first meeting |
 | `drift.copepod` | Creature, *added* | 30 px | A clear teardrop with two long feelers held out sideways and one red-brown eye spot | Hangs still, then hops a short way. Cannot be eaten or harmed |
 | `drift.bell` | Creature, *added* | 120 to 200 px | A glassy bell seen from above: a pale ring with a faint cross inside | Opens and closes slowly as it drifts. Harmless here. The larva slides around it |
 | `drift.shaft` | Effect | 300 by 1800 | A slanted bar of paler water | Sways slowly |

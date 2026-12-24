@@ -665,7 +665,7 @@ From chapter 2. The cycle is in doc 02. Its effect on feelings:
 
 ## The larva
 
-In Drift the model is smaller. Hunger and curiosity run. Company runs with other larvae. There is no fear, no predator and no startle. The first 10 s have no feeding at all: the youngest larvae live on their yolk (FAO).
+In Drift the model is smaller. Hunger and curiosity run. Company runs with other larvae. There is no fear, no predator and no startle. The first 6 s have no feeding at all: the youngest larvae live on their yolk (FAO). Of the first words for each mood, only hungry and content are said here: the Drift is short, and the others wait for the mangrove (T305).
 
 ## A scene, second by second
 

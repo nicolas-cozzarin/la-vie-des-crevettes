@@ -1,23 +1,11 @@
 import type Phaser from 'phaser';
 import { app, type Device } from '../app';
 import { COLORS, FONTS } from '../config';
-import type { Action } from '../core/input/actions';
+import { COMMANDS } from '../data/commands';
 import { t } from '../i18n';
 import { actionKeys, moveKeys } from './commandKeys';
 import { KeyCaps, type CapGroup } from './KeyCaps';
 import { textStyle } from './text';
-
-/** Every command, by the end of its key `command.<id>` (doc 13), the ones used most first. */
-const COMMANDS: readonly { id: string; action: Action | null }[] = [
-  { id: 'move', action: null },
-  { id: 'eat', action: 'interact' },
-  { id: 'sense', action: 'sense' },
-  { id: 'hide', action: 'hide' },
-  { id: 'dart', action: 'tailFlip' },
-  { id: 'greet', action: 'greet' },
-  { id: 'journal', action: 'journal' },
-  { id: 'pause', action: 'pause' },
-];
 
 /** At the usual text size: a key, a command's name, what it does, and the space round them. */
 const KEY = 42;

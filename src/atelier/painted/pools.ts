@@ -23,7 +23,6 @@ import {
   algae,
   bed,
   BED_LIGHT,
-  BED_PASSES,
   blend,
   crumbs,
   dim,
@@ -37,17 +36,7 @@ import {
   TAU,
   type AlgaeTones,
 } from './kit';
-import {
-  addTube,
-  cells,
-  clamp,
-  ease,
-  layered,
-  lightUp,
-  makeRelief,
-  noise,
-  type Relief,
-} from './relief';
+import { addTube, clamp, ease, layered, lightUp, makeRelief, noise, type Relief } from './relief';
 import { addStone, ROCK_PASSES } from './rocks';
 
 /**

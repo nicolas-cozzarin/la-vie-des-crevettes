@@ -291,12 +291,16 @@ const hollow: Painter = {
   },
 };
 
-/** The turtle asleep in it: the lagoon's own turtle, flippers folded back along its shell, head low. */
-const turtleAsleep: Painter = {
+/**
+ * The turtle asleep in it: the lagoon's own turtle, flippers folded back along
+ * its shell, head low. Made of the parts it is given, so that the painted one
+ * lies in the same way.
+ */
+export const turtleAsleepOf = (parts: Readonly<Record<string, Painter>>): Painter => ({
   width: 1000,
   height: 720,
   paint(ctx, _width, height) {
-    const part = (name: string) => lagoonAnimalPainters[name] as Painter;
+    const part = (name: string) => parts[name] as Painter;
     const shell = part('turtle.shell');
     const scale = 0.94;
     const left = 40;
@@ -347,7 +351,7 @@ const turtleAsleep: Painter = {
       [0.12, 0.4],
     );
   },
-};
+});
 
 /** The pelican from below, on the bed as a shadow: long bent wings, a long bill. It faces right. */
 const pelican: Painter = {
@@ -392,7 +396,7 @@ export const covePainters: Readonly<Record<string, Painter>> = {
   'cove.sandCrab': sandCrab,
   'cove.sandCrab.feathers': feathers,
   'cove.hollow': hollow,
-  'cove.turtleAsleep': turtleAsleep,
+  'cove.turtleAsleep': turtleAsleepOf(lagoonAnimalPainters),
   'fx.surf': surf,
   'pelican.shadow': pelican,
 };

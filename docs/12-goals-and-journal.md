@@ -53,6 +53,7 @@ During the story, one small aim shows at the top left, as on the farm (D57, T300
 | When | Aim | Struck through when |
 |------|-----|---------------------|
 | Leaving the place, landed, or spawning | None | |
+| Open sea, full grown, whatever is about: nowhere to hide there | As below | |
 | The bird's visit, from its shadow to its release | `shadow` | It goes |
 | The fish's visit | `fish` | It goes |
 | The net, from the hull on. Its sound alone changes nothing | `net` | It has passed |
@@ -68,7 +69,7 @@ During the story, one small aim shows at the top left, as on the farm (D57, T300
 | Lagoon at dusk, before `s2.dusk` | `dusk` | `s2.dusk` |
 | Lagoon, before `s2.bond` | `bond` | `s2.bond` |
 | Lagoon at dusk or by night, all done | `dawn` | Never |
-| Channel, before the pool | `tide` | `s3.tide` |
+| Channel, until the fish has gone twice, which opens the way out | `tide` | `s3.fish2` |
 | Shadow, the net gone, before `s4.shoal` | `others` | `s4.shoal` |
 | Channel and Shadow, otherwise | `sea` | Leaving |
 | Open sea, before the molt | `look` | Never |
@@ -78,7 +79,8 @@ During the story, one small aim shows at the top left, as on the farm (D57, T300
 - Only what opens the way out blocks anything. In the lagoon that is the fish and the molt, so nothing else is asked once they have come.
 - A hunter's aim does not wait for the stroke of the one before.
 - **Prompts.** While an aim asks for a key, its prompt comes each time it can be used, not only the first three times (T301): eat, Sense, hide, greet, burrow. `prompt.hide` shows in the wild only then.
-- **Sense.** A white ribbon leads the way of the aim, if it has one (`AIM_LEADS` in `src/data/aims.ts`; T302): to the nearest food, cover or shrimp, to the clearing, to the way out. From far it reaches 0.6 of the Sense range, pointing there. Not in the pond's water, where nothing can be tasted.
+- **Sense.** A white ribbon leads the way of the aim, if it has one (`AIM_LEADS` in `src/data/aims.ts`; T302): to the nearest food, cover or shrimp, to food that others are eating, to the clearing, to where the shoal gathers after the net, to the way out. From far it reaches 0.6 of the Sense range, pointing there. Not in the pond's water, where nothing can be tasted.
+- **The arrow.** A player who has not come 2 BL nearer to that place for 20 s sees an arrow beside the shrimp, pointing there, with nothing to press (T304). Eating, hiding and digging in do not count as being lost. It stays until the aim is done, and rests within 3 BL of the place. With a hunter about it comes after 2 s, and points to the nearest cover. None in the Drift, where the water does the carrying.
 - None in the free life, which has no steps, nor in explore mode. The narrator says no aim. The texts are in doc 13, "The aims of the wild life".
 - While the picture is dark from being cornered, the aim is too.
 

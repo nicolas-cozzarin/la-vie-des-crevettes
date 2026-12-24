@@ -1732,6 +1732,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       covers: this.loaded.covers,
       shrimp,
       companions: shrimp.filter(({ id }) => id in COMPANIONS),
+      beside: STORY.shoalNear * this.bodyLengthPx,
     });
   }
 

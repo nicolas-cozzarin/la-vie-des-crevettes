@@ -24,6 +24,8 @@ export interface AimAround {
   covers: readonly CoverSpot[];
   shrimp: readonly ScentSource[];
   companions: readonly ScentSource[];
+  /** How far from food others count as eating there. Pixels. */
+  beside: number;
 }
 
 /**
@@ -120,6 +122,18 @@ export class StoryGuide {
         return at(nearestCover(x, y, around.covers, Infinity));
       case 'shrimp':
         return at(nearest(x, y, around.shrimp));
+      case 'meal': {
+        const { foods, shrimp, beside } = around;
+        const eating = (food: ScentSource) =>
+          shrimp.filter((one) => Math.hypot(one.x - food.x, one.y - food.y) <= beside).length;
+        return at(
+          nearest(
+            x,
+            y,
+            foods.filter((food) => eating(food) >= 2),
+          ) ?? nearest(x, y, shrimp),
+        );
+      }
       case 'companion':
         return at(nearest(x, y, around.companions));
       case 'wayOut': {

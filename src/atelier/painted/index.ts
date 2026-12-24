@@ -1,4 +1,5 @@
 import type { Painter } from '../../art/paint';
+import { BOULDERS } from './boulders';
 import { CHANNEL } from './channel';
 import { COVE } from './cove';
 import { DRIFT_LIFE } from './drift';
@@ -40,4 +41,5 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...COVE,
   ...REEF,
   ...REEF_ANIMALS,
+  ...BOULDERS,
 };

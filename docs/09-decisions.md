@@ -73,6 +73,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D54 | Painted art | The game's pictures are painted ahead of time, stroke by stroke, by a program of the project's own, and kept as files. No image generator and nobody else's pictures (D26a). Tried first on the landing roots of the mangrove, which the author saw before and after. One place at a time: each is shown to the author, and players see it once the author merges it. A picture whose file does not come is drawn by code | Decided 2026-12-23 | 04, 14 |
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
+| D63 | What the net does | A wall of dust, a shaking bed, torn plants, and unnamed shrimp that run ahead of it and are lost from sight in the dust. Nobody is touched and no body is shown | Decided 2026-12-23 by the author | 10, `CLAUDE.md` |
 
 ## Smaller choices
 

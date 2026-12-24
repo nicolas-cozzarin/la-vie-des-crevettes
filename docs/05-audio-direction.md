@@ -54,7 +54,7 @@ One bed per area, looping, always on under the music.
 | Mangrove | Close water, muffled birds and insects from above the surface, drips |
 | Lagoon | Light surf far off, and the crackle of snapping shrimp, which is the real sound of warm shallow seas |
 | Channel | Moving water, a low rush |
-| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it |
+| The shadow | The channel, plus a trawler's engine that grows with the net and fades after it. As the net passes, its weight dragged along the bed (`amb.netDrag`, T331; its file still to come) |
 | Open sea | Wide, very low, almost silent |
 | The tank (the other life) | A pump's steady hum, the hiss of air, bubbles breaking. Made by code (T158) |
 | The bag | Water heard through plastic, sloshing as the bag sways. Made by code (T158) |

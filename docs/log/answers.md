@@ -2,6 +2,8 @@
 
 A log, to search and not to read through: the questions once open in [09-decisions.md](../09-decisions.md), by the date of their answer. A decision that came of one has its D row there.
 
+2026-12-23, after the author's first full play: a better net, with what it does to the place. Asked "a wall of dust, a shaking floor, torn plants and shrimp disappearing in the cloud, but no bodies shown?", the author said yes (D63).
+
 2026-12-23, every open pull request to be merged: the coast after the story, the four facts, the sources of the last "to check", the page for teachers, the gamepad, the voice of "Another pond", the painted art and the five facts of the coast. The questions still open on them (80 to 83, 85, 87 to 89, 110 to 112, 115 to 119) were not answered one by one, so their defaults stand.
 
 2026-12-23: the four facts that said more than their sources (`feel`, `withThem`, `howMany`, `wildVirus`), corrected as sent, with the question of the card "Around the farms" (T200, T201). This was item 30.

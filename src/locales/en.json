@@ -217,6 +217,8 @@
   "narr.cornered": "Dark. Still. You are all here.",
   "name.place.drift": "The drift",
   "name.place.mangrove": "The mangrove",
+  "label.molt.old": "The old shell",
+  "label.molt.new": "The new one, still soft",
   "prompt.steer": "{up} {down} to steer",
   "prompt.sense": "Hold {key} to sense the water",
   "prompt.burrow": "Hold {key} to burrow",

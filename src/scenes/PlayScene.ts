@@ -134,6 +134,7 @@ import { MoodPresenter } from '../systems/MoodPresenter';
 import { Rim } from '../systems/Rim';
 import { keepLife, keepOtherLife } from '../systems/keep';
 import { Molting } from '../systems/Molting';
+import { MoltView } from '../systems/MoltView';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
 import { LeafShadows } from '../systems/LeafShadows';
@@ -385,6 +386,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private threats!: Threats;
   /** The player's molt (step 8), and how far the view has eased out with it. */
   private molting!: Molting;
+  /** The molt from close, and its labels (T325, T326). */
+  private moltView!: MoltView;
   /** Clumsy after the molt, until the balance is found again (doc 18, `unsteady`; T132). */
   private unsteady!: Unsteady;
   /** Leaves drifting overhead, and getting used to their shadows (doc 18, `habit`; T133). */
@@ -753,6 +756,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     );
     // The body has the size of its molts, and the view with it.
     if (place) this.molting.restore(life.molts, DRAWN_FOR[this.areaId]);
+    this.moltView = new MoltView(this.molting, this.bodyLengthPx, () => app.settings.reducedMotion);
     camera.setBackgroundColor(COLORS.deepTeal);
     this.presenter = new MoodPresenter(camera, {
       hud: () => this.hud,
@@ -849,9 +853,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       );
       this.pondStory = this.changes
         ? new ChangedPondStory(guide, this.nights, this.farm, this.changes)
-        : new PondStory(guide, this.nights, this.farm, () =>
-            this.answerMolt(this.molting.signal()),
-          );
+        : new PondStory(guide, this.nights, this.farm, () => this.beginMolt());
     }
     this.answerDay([]);
 
@@ -871,6 +873,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       zones: [...this.zones.current],
       molt: this.molting.molt.stage,
       molts: this.life.molts,
+      near: this.moltView.amount,
       unsteady: this.unsteady.active,
       leaves: this.leaves?.count ?? 0,
       farEngine: this.farEngine?.on === true,
@@ -976,7 +979,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           else if (key === 'leaf') this.leaves?.send(this.motion);
           else if (key === 'travellers') this.travellers?.now();
           else if (key === 'rain') this.rain?.showers.now();
-          else this.answerMolt(this.molting.signal());
+          else this.beginMolt();
         })
       : null;
 
@@ -1208,7 +1211,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.stepGlare();
     this.threats.enter(this.motion.x, this.motion.y);
     this.threats.draw(frame);
-    this.loaded.update(frame, this.motion.x, this.motion.y);
+    this.moltView.update(frame, own.x !== 0 || own.y !== 0 || darted, this.narrator);
+    this.loaded.update(frame, this.motion.x, this.motion.y, this.moltView.clear);
     this.pond?.update(frame, this.motion);
     // Passing the pond's gate finds its place in the journal (doc 11, `place.wall`).
     const passed = this.area.pond?.discovery;
@@ -1243,7 +1247,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     for (const [patch, image] of this.foodImages) image.setAlpha(0.15 + 0.85 * patch.amount);
     this.stepUnderfoot(frame);
     this.wiggleLeft = Math.max(0, this.wiggleLeft - frame);
-    this.molting.draw(frame);
+    this.molting.draw(frame, this.moltView.amount);
     this.rig.setGrowth(this.molting.growth);
     this.rig.setAlpha(this.feelings.has('soft') ? MOLT.softAlpha : 1);
     const beats = this.pulse.step(frame, {
@@ -1298,6 +1302,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       depth: this.activity.burrowDepth,
     });
     this.follow(frame);
+    this.hud?.label(this.moltView.labels(this.motion, this.cameras.main));
     this.hud?.track(frame, own.x !== 0 || own.y !== 0, darted && !locked);
     this.keep(frame, own, locked);
   }
@@ -1431,8 +1436,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       x: this.motion.x,
       y: this.motion.y,
       heading: this.motion.heading,
-      // Through the molt itself the body stays tucked in, whatever the keys do.
-      hide: held('hide') || this.molting.molt.locked,
+      // Through the molt itself no key does anything: under cover it stays as it was put
+      // there, and dug in it comes out, since a prawn molts on the sand (WASSENBERG1984; T325).
+      hide: held('hide'),
       interact: held('interact'),
       sense: held('sense'),
       tailFlip: dart,
@@ -1443,7 +1449,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // One press greets, so a tap that begins and ends between two frames counts too.
       greet: held('greet') || (!locked && actions.justPressed('greet')),
       others: this.greetable,
-      sand: this.onSand,
+      // Soft, it stays on the sand and does not dig (WASSENBERG1984).
+      sand: this.onSand && this.molting.molt.stage !== 'soft',
       // Any key wakes a resting shrimp, except the one that just chose to rest.
       wake:
         !locked &&
@@ -1648,7 +1655,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           : undefined,
         coast: this.free || this.tidal ? this.coastSeen(x, y) : undefined,
       });
-      if (teller.takeMoltDue()) this.answerMolt(this.molting.signal());
+      if (teller.takeMoltDue()) this.beginMolt();
       // Together again after the net, the shoal goes on with the player.
       const together = this.shoal.near(
         this.motion.x,
@@ -1896,21 +1903,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.report(this.feelings.step(dt, context));
   }
 
-  /** One step of the molt: its phases, and the body backing out of the old shell. */
+  /** One step of the molt: its phases, and the body getting out of the old shell. */
   private stepMolt(dt: number): void {
-    const { events, back } = this.molting.step(dt, this.moltSheltered(), this.motion);
-    if (back > 0) {
-      const heading = this.motion.heading;
-      const after = this.mover(
-        this.motion.x,
-        this.motion.y,
-        -Math.cos(heading) * back,
-        -Math.sin(heading) * back,
-      );
-      this.motion.x = after.x;
-      this.motion.y = after.y;
-    }
-    this.answerMolt(events);
+    const cover = this.activity.cover;
+    const sheltered = this.moltSheltered();
+    this.answerMolt(this.molting.step(dt, sheltered, this.motion, this.mover, cover));
+  }
+
+  /** The shell has become too small. Only a life's first molt is explained (T327). */
+  private beginMolt(): void {
+    this.answerMolt(this.molting.signal(this.life.molts > 0 || this.farm !== null));
   }
 
   /**
@@ -2098,6 +2100,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         }
         continue;
       }
+      if (event.type === 'moment') {
+        this.bus.emit('molt:moment', { who: PLAYER, moment: event.moment });
+        const old = this.molting.left;
+        if (event.moment === 'free' && old) this.silt?.kick(old.x, old.y);
+        continue;
+      }
       const phase = event.phase;
       this.feelings.setPremolt(phase === 'signal' || phase === 'shelter');
       if (phase === 'molt' || phase === 'soft') {
@@ -2106,9 +2114,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
         if (cover) this.activity.tuckInto(cover, { x: this.motion.x, y: this.motion.y });
       }
       if (phase === 'soft') {
-        this.feelings.setSoft(MOLT.soft);
+        this.feelings.setSoft(this.molting.molt.softFor);
         this.unsteady.begin();
         this.pondStory?.softened();
+        // The old shell is off: its card comes now, while it lies there (T326).
+        this.keeper.count('shellsLeft');
       }
       if (phase === 'hardened') this.feelings.hungerUp(MOLT.hunger);
       if (phase !== 'none' && phase !== 'hardened') {
@@ -2919,10 +2929,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       // Scraping the liner, the front legs work and the body dips with each stroke (T155).
       grazing: eating || scraping,
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
-      arch: Math.max(
-        this.molting.molt.arch,
-        scraping ? Math.sin(scrape * Math.PI) * FARM.pond.scrape.arch : 0,
-      ),
+      arch: scraping ? Math.sin(scrape * Math.PI) * FARM.pond.scrape.arch : 0,
+      emerge: this.molting.emerge,
       scratch: this.molting.molt.scratching,
       unsteady: this.unsteady.active,
       downstream: has('inCurrent') ? this.downstream() : null,
@@ -3225,8 +3233,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     }
     const follow = approach(dt, CAMERA.followTime);
     const gate = this.gateLean();
-    this.view.x += (motion.x + this.lead.x + lean.x + gate.x - this.view.x) * follow;
-    this.view.y += (motion.y + this.lead.y + lean.y + gate.y - this.view.y) * follow;
+    const molt = this.moltView.lean(motion);
+    this.view.x += (motion.x + this.lead.x + lean.x + gate.x + molt.x - this.view.x) * follow;
+    this.view.y += (motion.y + this.lead.y + lean.y + gate.y + molt.y - this.view.y) * follow;
 
     this.aim();
   }
@@ -3235,7 +3244,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private aim(): void {
     // Fear zooms in a little (MoodPresenter).
     const zoom =
-      CAMERA.zoom * this.presenter.zoom * this.molting.view * this.spawnZoom * this.drainZoom;
+      CAMERA.zoom *
+      this.presenter.zoom *
+      this.molting.view *
+      this.moltView.zoom *
+      this.spawnZoom *
+      this.drainZoom;
     this.cameras.main.setZoom(zoom);
     const halfW = GAME_WIDTH / zoom / 2;
     const halfH = GAME_HEIGHT / zoom / 2;

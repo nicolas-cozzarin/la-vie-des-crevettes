@@ -119,6 +119,11 @@ export class SiltField {
     }
   }
 
+  /** A puff as from a flip, where the tail of a molting shrimp comes free (T325). */
+  kick(x: number, y: number): void {
+    this.add({ x, y }, this.tuning.kick);
+  }
+
   /** How a puff looks now: its size in body lengths and how thick, 0 to 1. */
   static look(puff: SiltPuff): { size: number; alpha: number } {
     const done = Math.min(1, puff.age / puff.kind.life);

@@ -111,6 +111,16 @@ export class NarrationQueue {
     return { key: showing.key, alpha };
   }
 
+  /** Seconds since the line on screen began, or 0. */
+  get age(): number {
+    return this.showing?.age ?? 0;
+  }
+
+  /** Whether this line is showing, or waits its turn. */
+  tells(key: string): boolean {
+    return this.showing?.key === key || this.waiting.includes(key);
+  }
+
   /** Whether a line that yields is showing, or waits and may begin. */
   get yielding(): boolean {
     const yields = (key: string) => this.lines[key]?.yields === true;

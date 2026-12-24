@@ -1,37 +1,52 @@
 import type Phaser from 'phaser';
 import { MOOD_EXPRESSIONS, withConditions, type RigLook } from '../art/expressions';
+import { SHRIMP } from '../art/shrimpParts';
+import { emerging, type Emerging } from '../core/molt/emerge';
 import { bodyScale, viewShare } from '../core/molt/growth';
 import { Molt, type MoltEvent } from '../core/molt/Molt';
 import { seededRandom } from '../core/random';
-import type { RigPose } from '../entities/ShrimpRig';
+import type { RigFeel, RigPose } from '../entities/ShrimpRig';
 import { MOLT } from '../data/tuning';
 import { ShrimpRig } from '../entities/ShrimpRig';
+
+/** The body where it can be moved: the player's motion, or another shrimp's. */
+type Body = RigPose;
+type Mover = (x: number, y: number, dx: number, dy: number) => { x: number; y: number };
 
 /** The empty shell, a pale copy of the body, still and drifting slowly off. */
 interface Shell {
   rig: ShrimpRig;
   pose: RigPose;
   age: number;
-  away: { x: number; y: number };
+  /** Seconds since the molt began: it comes to be seen as it loosens. */
+  since: number;
+  /** The side the body comes out on: 1 to the right of its heading, -1 to the left. */
+  side: 1 | -1;
 }
 
 const STILL = withConditions(MOOD_EXPRESSIONS.calm, (condition) => condition === 'frozen');
+const SEGMENTS = SHRIMP.segmentLengths;
+/** Seconds the old shell takes to be told apart from the body as the molt begins. */
+const LOOSENS = 0.8;
 
 /**
- * The player's molt on screen (doc 10, "Molting"; doc 14, "Molt"): the
- * scratching while it waits, the body arching and backing out of its old
- * shell, the pale shell left behind, the soft body, and the growth as it
- * hardens. The rules are `Molt` in `core`.
+ * A shrimp's molt on screen (doc 10, "Molting"; doc 14, "Molt"): the
+ * scratching while it waits, the shell of the head coming off, the body
+ * lifting itself out of the rest, the pale shell left behind, the soft body,
+ * and the growth as it hardens. The rules are `Molt` and `emerging` in `core`.
  */
 export class Molting {
   readonly molt: Molt;
   private shell: Shell | null = null;
+  /** How the body holds itself as it gets out, or null when it is not molting. */
+  private now: Emerging | null = null;
   /** How much larger the body is drawn than the place's own shrimp, and how far the view eases out with it. */
   growth = 1;
   view = 1;
   /** Molts in this life, and how many the shrimp the place is drawn for has had (T163). */
   private molts = 0;
   private drawnFor = 0;
+  private readonly random: () => number;
 
   constructor(
     private readonly scene: Phaser.Scene,
@@ -40,11 +55,13 @@ export class Molting {
     private readonly look: Partial<RigLook>,
     seed: number,
   ) {
-    this.molt = new Molt(MOLT, seededRandom(seed));
+    this.random = seededRandom(seed);
+    this.molt = new Molt(MOLT, this.random);
   }
 
-  signal(): MoltEvent[] {
-    return this.molt.signal();
+  /** `later`: not this life's first, so there is nothing to explain (T327). */
+  signal(later: boolean): MoltEvent[] {
+    return this.molt.signal(later);
   }
 
   /** Coming into a place: the body has the size its molts gave it, at the place's scale. */
@@ -65,31 +82,69 @@ export class Molting {
   }
 
   /**
-   * One step. `pose` is the player's now. Returns the events, and how far to
-   * move the body back along its heading on this step, in pixels.
+   * One step. `body` is moved and turned as it gets out of its shell, by
+   * `mover`, so that nothing solid is crossed. It comes out on the side with
+   * more room, or else on the side of `toward`, the middle of its cover.
    */
-  step(dt: number, tucked: boolean, pose: RigPose): { events: MoltEvent[]; back: number } {
+  step(
+    dt: number,
+    tucked: boolean,
+    body: Body,
+    mover: Mover,
+    toward: { x: number; y: number } | null = null,
+  ): MoltEvent[] {
     const before = this.molt.through;
     const events = this.molt.step(dt, tucked);
     for (const event of events) {
-      if (event.type === 'phase' && event.phase === 'molt') this.leaveShell(pose);
+      if (event.type === 'phase' && event.phase === 'molt') this.leaveShell(body, mover, toward);
       if (event.type === 'done') {
         this.molts += 1;
         this.growTo(0);
       }
     }
     if (this.molt.stage === 'hardened') this.growTo(this.molt.hardening);
-    // The body backs out of the old shell over the second half of the molt.
-    const after = this.molt.through;
-    const share = (value: number) => Math.max(0, Math.min(1, (value - 0.5) / 0.5));
-    const back = (share(after) - share(before)) * MOLT.backOut * this.bodyLengthPx;
-    return { events, back: this.molt.stage === 'molt' ? back : 0 };
+    const shell = this.shell;
+    if (this.molt.stage === 'molt' && shell) {
+      const after = this.molt.through;
+      this.now = emerging(after, SEGMENTS, MOLT.emerge);
+      const step = this.from(shell, emerging(before, SEGMENTS, MOLT.emerge), this.now);
+      const at = mover(body.x, body.y, step.x, step.y);
+      body.x = at.x;
+      body.y = at.y;
+      body.heading = shell.pose.heading + shell.side * this.now.turn;
+      const passed = (share: number) => before < share && after >= share;
+      if (passed(MOLT.emerge.lift[0])) events.push({ type: 'moment', moment: 'opens' });
+      if (passed(MOLT.emerge.free[0])) events.push({ type: 'moment', moment: 'free' });
+    } else {
+      this.now = null;
+    }
+    return events;
   }
 
-  /** Draws the empty shell, still, then drifting off and fading. */
-  draw(dt: number): void {
+  /** What the rig needs to draw the body getting out of its shell, or nothing. */
+  get emerge(): RigFeel['emerge'] {
+    const { now, shell } = this;
+    if (!now || !shell) return undefined;
+    return { bend: shell.side * now.bend, fold: now.fold, rise: now.rise, legsIn: now.legsIn };
+  }
+
+  /** Where the empty shell lies, for the view and its label, or null when there is none. */
+  get left(): { x: number; y: number; heading: number; side: 1 | -1 } | null {
+    const shell = this.shell;
+    if (!shell) return null;
+    return { ...this.drifted(shell), heading: shell.pose.heading, side: shell.side };
+  }
+
+  /** The old shell has opened, in this molt or since. */
+  get opened(): boolean {
+    return this.shell !== null && (this.now?.lid ?? 1) > 0.2;
+  }
+
+  /** Draws the empty shell, still, then drifting off and fading. `near`: how close the view is, 0 to 1. */
+  draw(dt: number, near = 0): void {
     const shell = this.shell;
     if (!shell) return;
+    shell.since += dt;
     // It lies still through the molt, then drifts off over a minute.
     if (this.molt.stage !== 'molt') shell.age += dt;
     const through = shell.age / MOLT.shellDrift;
@@ -98,16 +153,26 @@ export class Molting {
       this.shell = null;
       return;
     }
-    const away = through * MOLT.shellAway * this.bodyLengthPx;
-    shell.rig.setAlpha(MOLT.shellAlpha * (1 - through));
+    const seen = MOLT.shellAlpha + (MOLT.shellNear - MOLT.shellAlpha) * near;
+    shell.rig.setAlpha(seen * Math.min(1, shell.since / LOOSENS) * (1 - through));
+    // Over the body while it is inside, under it once it is out.
+    const out = this.now ? this.now.legsIn < 0.5 && this.now.lid === 1 : true;
+    shell.rig.setDepth(this.depth + (out ? -1 : 0.5));
+    const lid = this.now?.lid ?? 1;
     shell.rig.update(
       dt,
+      { ...shell.pose, ...this.drifted(shell) },
       {
-        ...shell.pose,
-        x: shell.pose.x + shell.away.x * away,
-        y: shell.pose.y + shell.away.y * away,
+        expression: STILL,
+        afraid: false,
+        target: null,
+        startled: false,
+        lid: {
+          ahead: MOLT.lid.ahead * lid,
+          aside: -shell.side * MOLT.lid.aside * lid,
+          turn: -shell.side * MOLT.lid.turn * lid,
+        },
       },
-      { expression: STILL, afraid: false, target: null, startled: false },
     );
   }
 
@@ -116,15 +181,57 @@ export class Molting {
     this.shell = null;
   }
 
-  private leaveShell(pose: RigPose): void {
-    this.shell?.rig.destroy();
-    const rig = new ShrimpRig(this.scene, this.bodyLengthPx, this.depth - 1, this.look);
-    rig.setGrowth(this.growth);
-    rig.setAlpha(MOLT.shellAlpha);
-    const still: RigPose = { ...pose, vx: 0, vy: 0, mode: 'rest', height: 0 };
-    rig.update(0, still);
-    // It drifts off sideways, as the water takes it.
-    const side = pose.heading + Math.PI / 2;
-    this.shell = { rig, pose: still, age: 0, away: { x: Math.cos(side), y: Math.sin(side) } };
+  /** It drifts off to the side the body did not take, as the water carries it. */
+  private drifted({ pose, side, age }: Shell): { x: number; y: number } {
+    const away = (age / MOLT.shellDrift) * MOLT.shellAway * this.bodyLengthPx * -side;
+    return {
+      x: pose.x - Math.sin(pose.heading) * away,
+      y: pose.y + Math.cos(pose.heading) * away,
+    };
   }
+
+  /** From one moment of getting out to another, in the place's pixels. */
+  private from(
+    { pose, side }: { pose: RigPose; side: 1 | -1 },
+    was: Emerging,
+    is: Emerging,
+  ): { x: number; y: number } {
+    const bl = this.bodyLengthPx * this.growth;
+    const ahead = (is.ahead - was.ahead) * bl;
+    const aside = (is.aside - was.aside) * bl * side;
+    const cos = Math.cos(pose.heading);
+    const sin = Math.sin(pose.heading);
+    return { x: cos * ahead - sin * aside, y: sin * ahead + cos * aside };
+  }
+
+  private leaveShell(body: Body, mover: Mover, toward: { x: number; y: number } | null): void {
+    this.shell?.rig.destroy();
+    const rig = new ShrimpRig(this.scene, this.bodyLengthPx, this.depth + 0.5, this.look);
+    rig.setGrowth(this.growth);
+    rig.setAlpha(0);
+    const pose: RigPose = { ...copy(body), vx: 0, vy: 0, mode: 'rest', height: 0 };
+    rig.update(0, pose);
+    this.shell = { rig, pose, age: 0, since: 0, side: this.roomier(pose, mover, toward) };
+  }
+
+  /** The side to come out on: where the body can go further, then where its cover is, then either. */
+  private roomier(pose: RigPose, mover: Mover, toward: { x: number; y: number } | null): 1 | -1 {
+    const start = emerging(0, SEGMENTS, MOLT.emerge);
+    const end = emerging(1, SEGMENTS, MOLT.emerge);
+    const cost = (side: 1 | -1): number => {
+      const { x, y } = this.from({ pose, side }, start, end);
+      const at = mover(pose.x, pose.y, x, y);
+      const short = Math.hypot(pose.x + x - at.x, pose.y + y - at.y);
+      const off = toward ? Math.hypot(at.x - toward.x, at.y - toward.y) : 0;
+      return short * 10 + off;
+    };
+    const [right, left] = [cost(1), cost(-1)];
+    if (Math.abs(right - left) < 1) return this.random() < 0.5 ? 1 : -1;
+    return right < left ? 1 : -1;
+  }
+}
+
+/** The pose alone, out of a motion that holds much more. */
+function copy({ x, y, heading, mode, vx, vy, height, bed }: RigPose): RigPose {
+  return { x, y, heading, mode, vx, vy, height, bed };
 }

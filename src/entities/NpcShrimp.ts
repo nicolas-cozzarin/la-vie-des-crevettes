@@ -105,7 +105,7 @@ export class NpcShrimp {
   /** Its shell has grown too small: the molt begins with its signal. */
   beginMolt(seed: number): MoltEvent[] {
     this.molting ??= new Molting(this.scene, this.bodyLengthPx, this.depth, this.look, seed);
-    const events = this.molting.signal();
+    const events = this.molting.signal(true);
     this.answerMolt(events);
     return events;
   }
@@ -172,24 +172,13 @@ export class NpcShrimp {
     return { darted: moved.darted, greeted: result.greeted, mood: change.mood, molt };
   }
 
-  /** One step of its molt, as the player's: sheltered, it molts and backs out of its shell. */
+  /** One step of its molt, as the player's: sheltered, it molts and gets out of its shell. */
   private stepMolt(dt: number, moving: boolean, mover: Mover): MoltEvent[] | undefined {
     const molting = this.molting;
     if (!molting || molting.molt.stage === 'none') return undefined;
     // In cover it must be tucked in; with none close by, keeping still is enough.
     const sheltered = this.activity.tucked || (this.mind.moltInOpen && !moving);
-    const { events, back } = molting.step(dt, sheltered, this.motion);
-    if (back > 0) {
-      const heading = this.motion.heading;
-      const after = mover(
-        this.motion.x,
-        this.motion.y,
-        -Math.cos(heading) * back,
-        -Math.sin(heading) * back,
-      );
-      this.motion.x = after.x;
-      this.motion.y = after.y;
-    }
+    const events = molting.step(dt, sheltered, this.motion, mover, this.activity.cover);
     this.answerMolt(events);
     return events.length > 0 ? events : undefined;
   }
@@ -203,13 +192,14 @@ export class NpcShrimp {
         this.molting?.restore(0, 0);
         continue;
       }
+      if (event.type === 'moment') continue;
       const phase = event.phase;
       this.feelings.setPremolt(phase === 'signal' || phase === 'shelter');
       const cover = this.activity.cover;
       if ((phase === 'molt' || phase === 'soft') && cover && this.activity.name === 'hiding') {
         this.activity.tuckInto(cover, { x: this.motion.x, y: this.motion.y });
       }
-      if (phase === 'soft') this.feelings.setSoft(MOLT.soft);
+      if (phase === 'soft') this.feelings.setSoft(this.molting?.molt.softFor ?? MOLT.later.soft);
       if (phase === 'hardened') this.feelings.hungerUp(MOLT.hunger);
     }
   }
@@ -247,7 +237,7 @@ export class NpcShrimp {
       startled: has('startled'),
       grazing: this.eating,
       grooming: this.intent?.grooming === true,
-      arch: molt?.arch ?? 0,
+      emerge: this.molting?.emerge,
       scratch: molt?.scratching ?? false,
       pulse: { swell: this.pulse.swell, shown: heart },
       gut: gutFullness(feelings.values.hunger, GUT),

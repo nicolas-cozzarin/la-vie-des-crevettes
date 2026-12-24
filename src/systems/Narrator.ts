@@ -90,6 +90,21 @@ export class Narrator {
     return this.queue.yielding;
   }
 
+  /** Whether this line is on screen, or waits its turn. */
+  tells(key: string): boolean {
+    return this.queue.tells(key);
+  }
+
+  /** How far through its words the line on screen is, 0 to 1: as the voice says them, or as they are read. */
+  get said(): number {
+    const key = this.showing;
+    if (key === null) return 0;
+    const take = this.take(key);
+    const from = take ? SOUND.voice.lead : NARRATION.fadeIn;
+    const length = take ? take.seconds : NARRATION.perLetter * this.text(key).length;
+    return Math.max(0, Math.min(1, (this.queue.age - from) / length));
+  }
+
   /** The key of the line on screen, or null. */
   get showing(): string | null {
     return this.queue.current?.key ?? null;

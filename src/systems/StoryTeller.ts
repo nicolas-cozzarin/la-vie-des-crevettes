@@ -118,6 +118,8 @@ export class StoryTeller {
   /** Seconds since the first greeting, or null before. */
   private sinceGreet: number | null = null;
   private sinceHard: number | null = null;
+  /** The shell is off, and its line waits until its fact has been said (T326). */
+  private softDue = false;
   private premoltFor = 0;
   private moltSignalled = false;
   private wokeNow = false;
@@ -383,6 +385,10 @@ export class StoryTeller {
       }
     }
     if (this.sinceGreet !== null && this.story.has('s1.bird')) this.sinceGreet += dt;
+    if (this.softDue && !this.narrator.tellsFacts) {
+      this.softDue = false;
+      this.narrator.say('narr.c1.soft');
+    }
     if (this.sinceHard !== null) {
       const before = this.sinceHard;
       this.sinceHard += dt;
@@ -460,8 +466,10 @@ export class StoryTeller {
       this.narrator.say(last && !this.free ? 'narr.c5.last' : 'narr.c1.tight');
     }
     if (phase === 'molt') this.narrator.say('narr.c1.molt');
-    if (phase === 'soft') this.narrator.say('narr.c1.soft');
+    // The card's fact first, while the empty shell is seen from close.
+    if (phase === 'soft') this.softDue = true;
     if (phase === 'hardened') {
+      this.softDue = false;
       if (last) {
         this.narrator.say('narr.c5.grown');
         return;

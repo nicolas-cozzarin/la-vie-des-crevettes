@@ -217,6 +217,8 @@
   "narr.cornered": "Du noir. Du calme. Tu es entière.",
   "name.place.drift": "La dérive",
   "name.place.mangrove": "La mangrove",
+  "label.molt.old": "L'ancienne carapace",
+  "label.molt.new": "La nouvelle, encore molle",
   "prompt.steer": "{up} {down} pour te diriger",
   "prompt.sense": "Maintiens {key} pour sentir l'eau",
   "prompt.burrow": "Maintiens {key} pour t'enfouir",

@@ -690,6 +690,7 @@ export class Shoal {
         this.options.bus.emit('molt:done', { who: npc.id, molts: npc.molts });
         continue;
       }
+      if (event.type === 'moment') continue;
       const phase = event.phase;
       if (phase !== 'none' && phase !== 'hardened') {
         this.options.bus.emit('molt:phase', { who: npc.id, phase });

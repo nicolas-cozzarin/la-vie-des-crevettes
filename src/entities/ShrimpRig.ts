@@ -55,8 +55,16 @@ export interface RigFeel {
   wiggle?: number | null;
   /** One antenna is drawn down through the front legs, then the other (doc 10, "grooming"). */
   grooming?: boolean;
-  /** 0 to 1: the body arches, as in the molt (doc 14, "Molt"). */
+  /** 0 to 1: the body arches, as when the legs scrape the liner. */
   arch?: number;
+  /**
+   * Getting out of the old shell (doc 10, "Molting"; T325), as `emerging`
+   * gives it: the bend of the abdomen in radians, from the head to the tail;
+   * how far it is folded; how high it rises; how far the legs are drawn in.
+   */
+  emerge?: { bend: number; fold: number; rise: number; legsIn: number };
+  /** An empty shell: where the shell of the head lies, apart from the rest, in BL and radians. */
+  lid?: { ahead: number; aside: number; turn: number };
   /** A rear leg reaches up over the carapace and rubs (doc 14, "Premolt scratch"). */
   scratch?: boolean;
   /** In a current: the way the water runs, which antennae and tail fan lean toward (doc 10, `inCurrent`). */
@@ -196,6 +204,8 @@ export class ShrimpRig {
   private readonly segments: Phaser.GameObjects.Image[] = [];
   private readonly scales: Phaser.GameObjects.Image[] = [];
   private readonly carapace: Phaser.GameObjects.Image;
+  /** Under the shell of the head, what is left of an empty shell once that has come off. */
+  private floor: Phaser.GameObjects.Image | null = null;
   private readonly eyes: Phaser.GameObjects.Image[] = [];
   private readonly heart: Phaser.GameObjects.Image;
   private readonly gutPieces: Phaser.GameObjects.Image[] = [];
@@ -259,6 +269,9 @@ export class ShrimpRig {
   /** 0 to 1: how far the body arches, and how far the rear leg reaches up to scratch. */
   private arch = 0;
   private scratch = 0;
+  /** As asked for on this frame (`RigFeel.emerge`, `RigFeel.lid`), or null. */
+  private emerge: NonNullable<RigFeel['emerge']> | null = null;
+  private lid: NonNullable<RigFeel['lid']> | null = null;
   /** 0 to 1: how far the antennae and tail fan lean the way the water runs, and that way. */
   private stream = 0;
   private streamAngle = 0;
@@ -393,6 +406,11 @@ export class ShrimpRig {
     if (this.root.alpha !== alpha) this.root.setAlpha(alpha);
   }
 
+  /** Where the whole shrimp lies among the layers of the picture. */
+  setDepth(depth: number): void {
+    if (this.root.depth !== depth) this.root.setDepth(depth);
+  }
+
   /** Drawn larger by this factor: the growth of a molt (doc 10, "Molting"). */
   setGrowth(factor: number): void {
     this.growth = factor;
@@ -411,10 +429,8 @@ export class ShrimpRig {
     this.wobble += ((feel?.unsteady === true ? 1 : 0) - this.wobble) * approach(dt, 0.4);
     this.wobblePhase += TAU * dt * MOLT.unsteady.rate;
     const leaning = this.lean(motionPose);
-    const pose =
-      this.pant > 0.001
-        ? { ...leaning, height: leaning.height + BREATHLESS.lift * this.pant }
-        : leaning;
+    const rise = BREATHLESS.lift * this.pant + (this.emerge?.rise ?? 0);
+    const pose = rise > 0.001 ? { ...leaning, height: leaning.height + rise } : leaning;
     const speed = Math.hypot(pose.vx, pose.vy);
     const darting = pose.mode === 'dart';
     const gliding = pose.mode === 'glide';
@@ -422,9 +438,12 @@ export class ShrimpRig {
 
     this.clock += dt;
     this.swim += ((swimming ? 1 : 0) - this.swim) * approach(dt, 0.18);
-    this.tuck += ((swimming || darting || gliding ? 1 : 0) - this.tuck) * approach(dt, 0.12);
+    const tucked = swimming || darting || gliding ? 1 : (this.emerge?.legsIn ?? 0);
+    this.tuck += (tucked - this.tuck) * approach(dt, 0.12);
     const folded = Math.max(darting ? 1 : 0, 0.55 * this.arch);
     this.fold += (folded - this.fold) * approach(dt, darting ? 0.03 : 0.14);
+    // Getting out of the old shell, the fold is given: the head goes where it leaves it.
+    if (this.emerge) this.fold = this.emerge.fold;
 
     let spreadTarget = 0.5 + 0.08 * Math.sin(this.clock * 0.9);
     if (darting) spreadTarget = 1;
@@ -514,6 +533,8 @@ export class ShrimpRig {
     this.pickPhase += (TAU / 0.5) * dt;
     this.wiggle = feel?.wiggle ?? -1;
     this.arch += ((feel?.arch ?? 0) - this.arch) * approach(dt, 0.4);
+    this.emerge = feel?.emerge ?? null;
+    this.lid = feel?.lid ?? null;
     this.scratch += ((feel?.scratch ? 1 : 0) - this.scratch) * approach(dt, 0.08);
     const downstream = feel?.downstream ?? null;
     if (downstream !== null) this.streamAngle = downstream;
@@ -571,6 +592,7 @@ export class ShrimpRig {
       .setPosition(pose.x, pose.y)
       .setRotation(heading)
       .setScale(scale, scale * swell);
+    this.placeLid(pose, bl, scale);
     this.placeHeart(pose, bl, scale);
     const gut = this.gutFull;
     this.lookOfGut(gut, scale);
@@ -593,8 +615,10 @@ export class ShrimpRig {
       this.angles[index] = angle;
       // The first-taste wiggle: the abdomen waves side to side twice.
       const wave = this.wiggle >= 0 ? WIGGLE_BEND * Math.sin(this.wiggle * 2 * TAU) : 0;
+      // In the old shell the tail stays as it was, and the abdomen bends round to it.
+      const bend = (this.emerge?.bend ?? 0) * Math.min(1, (index + 1) / SEGMENTS);
       const drawn =
-        angle + wave * Math.sin(Math.PI * Math.max(0, this.wiggle)) * (index / SEGMENTS);
+        angle + bend + wave * Math.sin(Math.PI * Math.max(0, this.wiggle)) * (index / SEGMENTS);
       const joint = this.joints[index] as Point;
       joint.x = x;
       joint.y = y;
@@ -651,6 +675,37 @@ export class ShrimpRig {
         .setRotation(fan + angle)
         .setScale(scale * (1 - 0.25 * this.fold), scale);
     });
+  }
+
+  /**
+   * An empty shell: the shell of the head lies apart, and under where it was
+   * the narrow floor the legs hang from (T325). The eyes went with the body.
+   */
+  private placeLid(pose: RigPose, bl: number, scale: number): void {
+    const lid = this.lid;
+    if (!lid) return;
+    const { heading } = pose;
+    const fx = Math.cos(heading);
+    const fy = Math.sin(heading);
+    this.carapace
+      .setPosition(
+        pose.x + (fx * lid.ahead - fy * lid.aside) * bl,
+        pose.y + (fy * lid.ahead + fx * lid.aside) * bl,
+      )
+      .setRotation(heading + lid.turn);
+    if (!this.floor) {
+      const { scene } = this.root;
+      this.floor = scene.add
+        .image(0, 0, ensureTexture(scene, PARTS.carapace.name))
+        .setOrigin(partOriginX(PARTS.carapace), 0.5)
+        .setAlpha(0.55);
+      this.root.addAt(this.floor, this.root.getIndex(this.telson));
+      for (const eye of this.eyes) eye.setVisible(false);
+    }
+    this.floor
+      .setPosition(pose.x, pose.y)
+      .setRotation(heading)
+      .setScale(scale * 0.8, scale * 0.62);
   }
 
   /** The heart, under the back of the carapace, swelling on each beat (doc 18, `pulse`). */

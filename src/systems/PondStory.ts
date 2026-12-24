@@ -153,7 +153,7 @@ export class PondStory {
         return;
       case 'molt':
         this.tight = 0;
-        this.ask('molt', 'narr.c1.tight');
+        this.ask('molt', 'tight');
         this.signal();
         return;
       default:

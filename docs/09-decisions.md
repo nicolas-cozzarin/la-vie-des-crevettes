@@ -13,7 +13,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D1 | Audience | General public, teens and adults | Decided | 01 |
 | D2 | Aim | Players see shrimp differently and learn as much as they can about them by playing (D38). No pledge, no appeal | Decided | 01, 07, 18 |
 | D3 | Message | Play never preaches. Little written text. Facts sit in an optional journal, and since D48 the narrator says each one in short when it comes. No closing card | Decided. Changed by D48 | 01, 07 |
-| D4 | Fishing | One short chapter: an engine and a net shadow that the player escapes. Nothing more is shown or explained | Decided | 01, 02 |
+| D4 | Fishing | One short chapter: an engine and a net shadow that the player escapes. Nothing more is shown or explained | Decided. The narrator names the net since D59 | 01, 02 |
 | D5 | Ownership and timing | The author's personal project, tied to no organisation. None is named anywhere, the About page included. Wanted as soon as possible, so it ships in stages | Decided | 01, 07, 08 |
 | D5a | About page | Sources, credits and the visit-count note. Nothing else, but for the way to the page for teachers (D56, open 116) | Decided. The last part proposed | 01, 07 |
 | D6 | Species | Whiteleg shrimp | Decided | 01 |
@@ -73,6 +73,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D54 | Painted art | The game's pictures are painted ahead of time, stroke by stroke, by a program of the project's own, and kept as files. No image generator and nobody else's pictures (D26a). Tried first on the landing roots of the mangrove, which the author saw before and after. One place at a time: each is shown to the author, and players see it once the author merges it. A picture whose file does not come is drawn by code | Decided 2026-12-23 | 04, 14 |
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
+| D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
 
 ## Smaller choices
 
@@ -135,6 +136,7 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 | 101 | T260: `card.balance` names common prawns beside crayfish, with LOVELL2007 in place of KREIDL1893, known at second hand only | As it was |
 | 102 | T260: `card.whereMangrove` says since when: the 1970s | As it was |
 | 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
+| 128 | D59: the narrator's lines in plain words, both languages (doc 13) | As written |
 
 ### Answered
 

@@ -126,3 +126,32 @@ test('the free life has no aim', async ({ page }) => {
   expect((await player(page))?.aim).toBeNull();
   expect(await page.evaluate(() => window.__lvdc?.hud()?.aim ?? null)).toBeNull();
 });
+
+test('to a player who does not get nearer, an arrow shows the way out', async ({ page }) => {
+  await continueAt(page, {
+    area: 'mangrove',
+    at: { x: 2600, y: 1950 },
+    steps: ['s1.fill', 's1.sense', 's1.bird', 's1.greet', 's1.molt'],
+  });
+  expect((await player(page))?.aim).toBe('salt');
+  expect((await player(page))?.wayShown).toBeNull();
+  // Nothing is pressed.
+  await page.waitForFunction(() => window.__lvdc?.player()?.wayShown != null, null, {
+    timeout: 50_000,
+  });
+  const lost = await player(page);
+  expect(lost?.wayShown?.x).toBeLessThan(100);
+});
+
+test('the open sea, where nothing shows it, says where it ends', async ({ page }) => {
+  await continueAt(page, {
+    area: 'openSea',
+    at: { x: 700, y: 2300 },
+    steps: ['s1.sense', 's2.molt', 's3.fish2', 's4.net', 's4.shoal'],
+  });
+  await page.keyboard.down('ArrowLeft');
+  await page.waitForFunction(() => window.__lvdc?.player()?.narration === 'narr.c1.closed', null, {
+    timeout: 45_000,
+  });
+  await page.keyboard.up('ArrowLeft');
+});

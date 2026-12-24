@@ -372,6 +372,23 @@ export const PAINTED_BODY: readonly string[] = [
 /** The water behind the title lies over the lagoon's sand. */
 export const PAINTED_TITLE: readonly string[] = ['lagoon.bed'];
 
+/**
+ * The carnet's map of the coast, one small picture for each place (T345).
+ * The carnet asks for each when it first shows it.
+ */
+export const PAINTED_MAP: readonly string[] = [
+  'map.mangrove',
+  'map.lagoon',
+  'map.channel',
+  'map.shadow',
+  'map.openSea',
+  'map.tidePools',
+  'map.cove',
+  'map.reef',
+  'map.boulders',
+  'map.blueEdge',
+];
+
 /** The painted pictures of one place. None, if it is not painted yet. */
 export const paintedIn = (place: string): readonly string[] =>
   (PAINTED_IN as Readonly<Record<string, readonly string[] | undefined>>)[place] ?? [];
@@ -380,6 +397,7 @@ export const paintedIn = (place: string): readonly string[] =>
 export const PAINTED_FILES: readonly string[] = [
   ...new Set([
     ...PAINTED_BODY,
+    ...PAINTED_MAP,
     ...Object.values(PAINTED_IN).flatMap((names) => [...(names ?? [])]),
   ]),
 ];

@@ -32,7 +32,7 @@ interface Vignette {
   ground: string;
   tile?: number;
   /** Laid on the ground before the stamps: another bed, or deeper water. */
-  under?: (ctx: CanvasRenderingContext2D) => void;
+  under?: (ctx: CanvasRenderingContext2D, from: Pictures) => void;
   stamps: readonly Stamp[];
   /** Laid over the stamps: the water. */
   over?: (ctx: CanvasRenderingContext2D) => void;
@@ -40,7 +40,7 @@ interface Vignette {
   rim: Rgb;
 }
 
-const SOURCES: Readonly<Record<string, Painter>> = {
+const SOURCES: Pictures = {
   ...mangrovePainters,
   ...lagoonPainters,
   ...lagoonAnimalPainters,
@@ -54,9 +54,11 @@ const SOURCES: Readonly<Record<string, Painter>> = {
   ...effectPainters,
 };
 
+type Pictures = Readonly<Record<string, Painter>>;
+
 /** A picture on a sheet of its own, so that its soft edges shrink with it. */
-function sheetOf(name: string): HTMLCanvasElement {
-  const painter = SOURCES[name];
+function sheetOf(from: Pictures, name: string): HTMLCanvasElement {
+  const painter = from[name];
   if (!painter) throw new Error(`The map has no picture "${name}"`);
   const canvas = document.createElement('canvas');
   canvas.width = painter.width;
@@ -90,6 +92,7 @@ function across(
 /** Another bed inside an outline, its edge softened. */
 function bedInside(
   ctx: CanvasRenderingContext2D,
+  from: Pictures,
   name: string,
   size: number,
   outline: readonly Point[],
@@ -105,7 +108,7 @@ function bedInside(
   sheet.fill();
   sheet.shadowBlur = 0;
   sheet.globalCompositeOperation = 'source-in';
-  const tile = sheetOf(name);
+  const tile = sheetOf(from, name);
   const one = document.createElement('canvas');
   one.width = W;
   one.height = H;
@@ -130,7 +133,7 @@ function washEdge(random: () => number): Point[] {
   return points;
 }
 
-function vignette(def: Vignette): Painter {
+function vignette(def: Vignette, from: Pictures): Painter {
   return {
     ...MAP_SIZE,
     paint: (ctx) => {
@@ -139,11 +142,12 @@ function vignette(def: Vignette): Painter {
       ctx.save();
       tracePath(ctx, edge);
       ctx.clip();
-      tiled(ctx, sheetOf(def.ground), def.tile ?? 420);
-      def.under?.(ctx);
+      ctx.imageSmoothingQuality = 'high';
+      tiled(ctx, sheetOf(from, def.ground), def.tile ?? 420);
+      def.under?.(ctx, from);
       const sheets = new Map<string, HTMLCanvasElement>();
       for (const [name, x, y, width, turn = 0] of def.stamps) {
-        const sheet = sheets.get(name) ?? sheetOf(name);
+        const sheet = sheets.get(name) ?? sheetOf(from, name);
         sheets.set(name, sheet);
         const height = (width * sheet.height) / sheet.width;
         ctx.save();
@@ -171,8 +175,8 @@ function vignette(def: Vignette): Painter {
 const DEEP: Rgb = [10, 46, 110];
 const TEAL: Rgb = [30, 92, 96];
 
-export const mapPainters: Readonly<Record<string, Painter>> = {
-  'map.mangrove': vignette({
+const VIGNETTES: Readonly<Record<string, Vignette>> = {
+  'map.mangrove': {
     seed: 501,
     ground: 'mangrove.mud',
     rim: [58, 42, 26],
@@ -190,8 +194,8 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['food.mangroveLeaf', 96, 356, 58, 0.7],
       ['mangrove.leaf.floating.a', 96, 62, 96, -0.4],
     ],
-  }),
-  'map.lagoon': vignette({
+  },
+  'map.lagoon': {
     seed: 502,
     ground: 'lagoon.bed',
     rim: [120, 104, 60],
@@ -208,8 +212,8 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['cove.turtleAsleep', 196, 344, 128, 0.5],
     ],
     over: (ctx) => across(ctx, { x: W, y: 0 }, { x: 0, y: 0 }, TEAL, [0, 0.2]),
-  }),
-  'map.channel': vignette({
+  },
+  'map.channel': {
     seed: 503,
     ground: 'channel.bed',
     rim: [30, 44, 50],
@@ -223,8 +227,8 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['food.seaweed', 226, 238, 66, 0.4],
     ],
     over: (ctx) => across(ctx, { x: 0, y: 0 }, { x: W, y: 0 }, DEEP, [0.22, 0.05]),
-  }),
-  'map.shadow': vignette({
+  },
+  'map.shadow': {
     seed: 504,
     ground: 'channel.bed',
     rim: [22, 30, 36],
@@ -234,13 +238,13 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['shadow.hull', 180, 190, 620, -0.28],
     ],
     over: (ctx) => across(ctx, { x: 0, y: 0 }, { x: 0, y: H }, [24, 32, 38], [0.45, 0.1]),
-  }),
-  'map.openSea': vignette({
+  },
+  'map.openSea': {
     seed: 505,
     ground: 'sea.blue',
     rim: [8, 32, 74],
-    under: (ctx) => {
-      bedInside(ctx, 'channel.bed', 420, [
+    under: (ctx, from) => {
+      bedInside(ctx, from, 'channel.bed', 420, [
         { x: 400, y: 330 },
         { x: 290, y: 380 },
         { x: 226, y: 430 },
@@ -254,13 +258,13 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['food.seaweed', 92, 282, 44, 2],
     ],
     over: (ctx) => across(ctx, { x: W, y: H * 0.7 }, { x: 0, y: 0 }, DEEP, [0, 0.55]),
-  }),
-  'map.tidePools': vignette({
+  },
+  'map.tidePools': {
     seed: 506,
     ground: 'pools.rock',
     rim: [70, 60, 50],
-    under: (ctx) => {
-      bedInside(ctx, 'pools.bed', 420, [
+    under: (ctx, from) => {
+      bedInside(ctx, from, 'pools.bed', 420, [
         { x: 40, y: 40 },
         { x: 170, y: 20 },
         { x: 246, y: 96 },
@@ -268,7 +272,7 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
         { x: 84, y: 214 },
         { x: 20, y: 130 },
       ]);
-      bedInside(ctx, 'pools.bed', 420, [
+      bedInside(ctx, from, 'pools.bed', 420, [
         { x: 150, y: 300 },
         { x: 280, y: 270 },
         { x: 336, y: 370 },
@@ -289,8 +293,8 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['pools.barnacles', 296, 196, 62],
       ['pools.barnacles', 58, 470, 54, 1],
     ],
-  }),
-  'map.cove': vignette({
+  },
+  'map.cove': {
     seed: 507,
     ground: 'lagoon.bed',
     rim: [150, 128, 80],
@@ -305,8 +309,8 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['lagoon.seagrass.a', 306, 480, 130],
     ],
     over: (ctx) => across(ctx, { x: 0, y: 0 }, { x: 0, y: H }, [70, 160, 168], [0.02, 0.26]),
-  }),
-  'map.reef': vignette({
+  },
+  'map.reef': {
     seed: 508,
     ground: 'reef.bed',
     rim: [110, 88, 60],
@@ -323,8 +327,8 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['reef.gardener', 188, 214, 38, 0.6],
     ],
     over: (ctx) => across(ctx, { x: W, y: 0 }, { x: 0, y: 0 }, [40, 110, 130], [0.02, 0.2]),
-  }),
-  'map.boulders': vignette({
+  },
+  'map.boulders': {
     seed: 509,
     ground: 'pools.bed',
     rim: [48, 46, 48],
@@ -337,13 +341,13 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
       ['reef.crust.b', 196, 344, 36, 1],
     ],
     over: (ctx) => across(ctx, { x: W, y: 0 }, { x: 0, y: H }, [24, 50, 66], [0.08, 0.34]),
-  }),
-  'map.blueEdge': vignette({
+  },
+  'map.blueEdge': {
     seed: 510,
     ground: 'sea.blue',
     rim: [8, 40, 84],
-    under: (ctx) => {
-      bedInside(ctx, 'pools.bed', 420, [
+    under: (ctx, from) => {
+      bedInside(ctx, from, 'pools.bed', 420, [
         { x: 420, y: -40 },
         { x: 236, y: -30 },
         { x: 206, y: 90 },
@@ -362,5 +366,15 @@ export const mapPainters: Readonly<Record<string, Painter>> = {
     ],
     over: (ctx) =>
       across(ctx, { x: W * 0.7, y: 0 }, { x: 0, y: H }, mix(DEEP, [0, 20, 60], 0.4), [0, 0.5]),
-  }),
+  },
 };
+
+/** The ten small pictures, made of these pictures, or of the drawn ones where there is none. */
+export function mapOf(pictures: Pictures = {}): Pictures {
+  const from = { ...SOURCES, ...pictures };
+  return Object.fromEntries(
+    Object.entries(VIGNETTES).map(([name, def]) => [name, vignette(def, from)]),
+  );
+}
+
+export const mapPainters = mapOf();

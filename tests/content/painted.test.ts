@@ -62,6 +62,8 @@ describe('the painted files', () => {
       'fish.hunter.tail',
       'pistol.body',
       'pistol.claw',
+      'reef.lobster',
+      'reef.lobster.antenna',
     ];
     for (const name of [...jointed, ...PAINTED_BODY]) {
       const { width: w, height: h } = PAINTERS[name] ?? {};

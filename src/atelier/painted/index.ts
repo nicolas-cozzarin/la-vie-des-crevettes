@@ -1,5 +1,7 @@
 import type { Painter } from '../../art/paint';
+import { BOULDERS } from './boulders';
 import { CHANNEL } from './channel';
+import { COVE } from './cove';
 import { DRIFT_LIFE } from './drift';
 import { FARM_POND } from './farmPond';
 import { FARM_ROOMS } from './farmRooms';
@@ -11,6 +13,9 @@ import { MANGROVE_ANIMALS } from './mangroveAnimals';
 import { MANGROVE_EDGES } from './mangroveEdges';
 import { MANGROVE_THINGS } from './mangroveThings';
 import { POND_BANK } from './pondBank';
+import { POOLS } from './pools';
+import { REEF } from './reef';
+import { REEF_ANIMALS } from './reefAnimals';
 import { ROCKS } from './rocks';
 import { SEA } from './sea';
 import { SHADOW_BED } from './shadow';
@@ -34,4 +39,9 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...DRIFT_LIFE,
   ...FARM_ROOMS,
   ...LITTER,
+  ...POOLS,
+  ...COVE,
+  ...REEF,
+  ...REEF_ANIMALS,
+  ...BOULDERS,
 };

@@ -398,6 +398,12 @@ export interface AreaDef {
    */
   regroup?: string;
   /**
+   * Sides where the place ends in open water with nothing to see there. In
+   * the story the narrator says that it is too far, as at a way out that is
+   * still closed (T303).
+   */
+  openEdges?: readonly WallDef['side'][];
+  /**
    * The named zone where other adults, strangers, are gathered when the
    * place opens, and stay, loosely together (doc 11, `shrimp.adult`; T123).
    */

@@ -64,7 +64,7 @@ The must lines: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.sens
 | `narr.c1.soft` | Everything touches you. You are soft. | Tout te touche. Tu es toute molle. | Soft begins |
 | `narr.c1.hard` | You are firm again. And larger. | Tu es ferme à nouveau. Et plus grande. | Hardened |
 | `narr.c1.salt` | That way, the water tastes of salt. | Par là, l'eau a un goût de sel. | 10 s after hardened |
-| `narr.c1.closed` | Too open, out there. Not yet. | Trop ouvert, là-bas. Pas encore. | At the way out before the molt. Each time, at most every 40 s |
+| `narr.c1.closed` | Too open, out there. Not yet. | Trop ouvert, là-bas. Pas encore. | At the way out before the molt, and at the edges of the open sea, which nothing shows (T303). Each time, at most every 40 s |
 
 ### Chapter 2. Lagoon
 
@@ -217,7 +217,7 @@ In the free life only (doc 17; T229). Each is said once in a line of shrimp. The
 
 ## Prompts
 
-Shown the first three times an action is possible.
+Shown the first three times an action is possible, and each time while an aim asks for it (T301).
 
 | Key | English | Français |
 |-----|---------|----------|
@@ -254,7 +254,7 @@ The first three exist already. Check the existing French against these before ch
 
 ## The aims of the farm
 
-Shown small at the top left while an aim holds, on the farm only, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
+Shown small at the top left while an aim holds, and never spoken (D50, T190). Worded like the goals: a thing a shrimp does.
 
 | Key | English | Français |
 |-----|---------|----------|
@@ -269,6 +269,35 @@ Shown small at the top left while an aim holds, on the farm only, and never spok
 | `line.aim.molt` | Find room to change shell | Trouver la place de muer |
 | `line.aim.gate` | Go to the gate | Aller à la vanne |
 | `line.aim.hold` | Hold against the water | Résister au courant |
+
+## The aims of the wild life
+
+Shown small at the top left during the story, one at a time, and never spoken (D57, T300). None in the free life. Doc 12, "The aim", says when each comes. `line.aim.greet`, above, is used here too.
+
+| Key | English | Français | When |
+|-----|---------|----------|------|
+| `line.aim.brown` | Follow the tide to the brown water | Suivre la marée jusqu'à l'eau brune | Drift: from the start |
+| `line.aim.roots` | Reach the roots | Atteindre les racines | Drift: in the brown water, until landfall |
+| `line.aim.fill` | Eat your fill | Manger à sa faim | Mangrove: arriving |
+| `line.aim.sense` | Sense the water | Sentir l'eau | Mangrove: full |
+| `line.aim.deeper` | Go further in, to the clearing | S'avancer jusqu'à la clairière | Mangrove: Sense used, until the bird comes |
+| `line.aim.shadow` | Hide from the shadow | Se cacher de l'ombre | While the bird is there |
+| `line.aim.look` | Look around while you grow | Explorer le temps de grandir | While there is only to wait, before a molt |
+| `line.aim.shell` | Hide under cover to change shell | Se cacher sous un abri pour muer | From the molt's signal |
+| `line.aim.soft` | Stay hidden until you are firm | Rester à l'abri le temps de durcir | Soft after the molt |
+| `line.aim.salt` | Follow the taste of salt | Suivre le goût du sel | Mangrove: after the molt |
+| `line.aim.sand` | Dig into the sand until dusk | S'enfouir dans le sable jusqu'au soir | Lagoon: by day |
+| `line.aim.dusk` | Eat with the others | Manger avec les autres | Lagoon: at dusk |
+| `line.aim.bond` | Spend time with another shrimp | Passer du temps avec une autre crevette | Lagoon: at night, until one is a companion |
+| `line.aim.dawn` | Look around until dawn | Explorer jusqu'à l'aube | Lagoon: at night, once one is |
+| `line.aim.fish` | Hide from the fish | Se cacher du poisson | While the hunting fish is there |
+| `line.aim.sea` | Go toward the sea | Aller vers le large | When the way on is all that is left |
+| `line.aim.tide` | Follow the tide with the others | Suivre la marée avec les autres | Channel: arriving, until the fish has gone twice |
+| `line.aim.net` | Swim aside, or hide in the rock | S'écarter, ou se cacher dans la roche | The shadow: from the hull until the net has passed |
+| `line.aim.others` | Find the others again | Retrouver les autres | The shadow: after the net |
+| `line.aim.blue` | Swim down into the blue | Descendre dans le bleu | Open sea: full grown |
+| `line.aim.join` | Join the others | Rejoindre les autres | Open sea: in the blue |
+| `line.aim.still` | Stay still among them | Rester immobile parmi elles | Open sea: among them, until the spawning |
 
 ## Captions
 

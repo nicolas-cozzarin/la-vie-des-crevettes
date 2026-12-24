@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { Aims } from '../../src/core/farm/aims';
+import { Aims } from '../../src/core/progress/aims';
 import { Bag } from '../../src/core/farm/bag';
 import { Crowd, scatterCrowd } from '../../src/core/farm/crowd';
 import { Drawdown } from '../../src/core/farm/drawdown';

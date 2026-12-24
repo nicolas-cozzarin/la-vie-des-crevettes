@@ -11,7 +11,7 @@ import type { BondStage, FeelingsContext } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { DriftMotion, type LarvaShape } from '../core/movement/DriftMotion';
-import { newLife, type Life } from '../core/progress/life';
+import { isFree, newLife, type Life } from '../core/progress/life';
 import { WithTheTide } from '../core/progress/teach';
 import { debugRequested, drawnRequested } from '../platform/address';
 import { onPageLeave } from '../platform/pageLeave';
@@ -31,6 +31,7 @@ import { Narrator } from '../systems/Narrator';
 import { keepCarnet, keepLife } from '../systems/keep';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { Rim } from '../systems/Rim';
+import { StoryGuide } from '../systems/StoryGuide';
 import type { GameHost } from './games';
 import type { HudScene } from './HudScene';
 import type { JournalHost } from './JournalScene';
@@ -45,6 +46,7 @@ export interface DriftData {
 }
 
 const PLAYER = 'player';
+const NO_ZONES: ReadonlySet<string> = new Set();
 const SHAPES: readonly LarvaShape[] = ['early', 'mid', 'late'];
 /** Mote pictures are drawn this much wider than the mote, for the halo. */
 const MOTE_HALO = 1.6;
@@ -100,6 +102,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   private rim!: Rim;
   private narrator: Narrator | null = null;
   private teller: DriftTeller | null = null;
+  /** The story's aim, small on the screen. None in the free life (D57). */
+  private guide: StoryGuide | null = null;
   private keeper!: ProgressKeeper;
   /** The yolk was still there on the last frame. */
   private hadYolk = true;
@@ -325,12 +329,15 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
 
     this.narrator = null;
     this.teller = null;
+    this.guide = null;
     if (!this.explore) {
       const narrator = new Narrator(() => this.hud, this.life.narrated, this.life.placesSeen);
       this.narrator = narrator;
       narrator.prepare('drift');
       this.teller = new DriftTeller(this.bus, narrator, this.life);
       this.teller.begin();
+      // The free life has no steps, and so no aims (T163, T300).
+      if (!isFree(this.life)) this.guide = new StoryGuide(() => this.hud);
     }
     // What the journal counts. Explore mode counts too, in a life of its own that is never kept.
     this.keeper = new ProgressKeeper(this.bus, this.life, 'drift', () => this.hud, {
@@ -361,6 +368,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       against: this.tide.secondsAgainst,
       explore: this.explore,
       steps: [...this.life.stepsDone],
+      aim: this.guide?.current ?? null,
+      aimsDone: [...(this.guide?.done ?? [])],
       narration: this.narrator?.showing ?? null,
       nearestMote: this.nearestMote(),
     });
@@ -453,6 +462,15 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       yolk: this.yolk,
       zone: this.zone,
       veryHungry: this.feelings.has('veryHungry'),
+    });
+    this.guide?.update(frame, {
+      chapter: 0,
+      done: this.life.stepsDone,
+      hunter: null,
+      molt: 'none',
+      phase: null,
+      zones: NO_ZONES,
+      over: this.landing !== null,
     });
     this.narrator?.update(frame);
     if (this.hadYolk && !this.yolk) this.keeper.count('yolkEnded');

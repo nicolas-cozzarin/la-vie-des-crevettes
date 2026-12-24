@@ -241,7 +241,7 @@ One value from 0 to 1 per companion. It never goes down.
 
 ## Story steps
 
-Needed to move the life forward. Shown one at a time as a line of narration, never as a list.
+Needed to move the life forward. Shown one at a time, as a line of narration and as a small aim at the top left (D57; doc 12, "The aim"), never as a list.
 
 | Chapter | Steps |
 |---------|-------|

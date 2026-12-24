@@ -375,7 +375,7 @@ Rules:
 - `hiding` and `burrowing` both set the `hidden` or `burrowed` condition after the body has finished tucking in.
 - With Sense or Hide set to toggle, a second press ends it, and so does a tail flip.
 
-Prompts: a prompt for an activity appears only when it can start, and only the first three times (doc 03).
+Prompts: a prompt for an activity appears only when it can start, and only the first three times (doc 03), or each time while an aim of the story asks for it (T301).
 
 ## Threats
 

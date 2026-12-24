@@ -21,7 +21,7 @@ const WORD_Y = 70;
 const CAPTION_Y = 70;
 /** Seconds at most that a line says how to start the sound (T278). */
 const SOUND_HINT = 8;
-/** How far below its place the mood's name goes while an aim of the farm shows (D50). */
+/** How far below its place the mood's name goes while an aim shows (D50, D57). */
 const WORD_BELOW_AIM = 76;
 /** The aim's paper, from top to bottom. */
 const AIM_TALL = 56;
@@ -87,13 +87,15 @@ export class HudScene extends Phaser.Scene {
   private narration!: Phaser.GameObjects.Text;
   private narrationPlate!: Phaser.GameObjects.Graphics;
   private narrationMark!: Phaser.GameObjects.Image;
-  /** The farm's aim, small at the top left, and the stroke through it once done (D50). */
+  /** The aim of the farm or of the story, small at the top left, and its stroke once done (D50, D57). */
   private aimText!: Phaser.GameObjects.Text;
   private aimPlate!: Phaser.GameObjects.Graphics;
   private aimStroke!: Phaser.GameObjects.Graphics;
   /** All three, moved in from the corner button as the mood's name is (T168). */
   private aimTag!: Phaser.GameObjects.Container;
   private aimStruck = 0;
+  /** An aim holds the corner, even at the moment one gives way to the next. */
+  private aimHeld = false;
   private captionText!: Phaser.GameObjects.Text;
   private place!: Phaser.GameObjects.Text;
   private lineText!: Phaser.GameObjects.Text;
@@ -127,6 +129,7 @@ export class HudScene extends Phaser.Scene {
 
   create(): void {
     this.textScale = app.settings.textScale;
+    this.aimHeld = false;
     const centerX = GAME_WIDTH / 2;
     const centerY = GAME_HEIGHT / 2;
 
@@ -312,12 +315,14 @@ export class HudScene extends Phaser.Scene {
   }
 
   /**
-   * The farm's aim, or null, how visible it is, and how far the pencil stroke
-   * is through it, 0 to 1 (D50). The mood's name makes room for it.
+   * The aim of the farm or of the story, or null, how visible it is, and how
+   * far the pencil stroke is through it, 0 to 1 (D50, D57). The mood's name
+   * makes room for it.
    */
   aim(text: string | null, alpha: number, struck: number): void {
     if (!this.ready) return;
     const shown = text === null ? 0 : alpha;
+    this.aimHeld = text !== null;
     if (text !== null && text !== this.aimText.text) {
       this.aimText.setText(text);
       const width = this.aimText.width + 48;
@@ -346,7 +351,7 @@ export class HudScene extends Phaser.Scene {
 
   /** How far down the mood's name stands, to leave room for an aim. */
   private get wordDown(): number {
-    return this.aimShown ? WORD_BELOW_AIM * this.textScale : 0;
+    return this.aimHeld ? WORD_BELOW_AIM * this.textScale : 0;
   }
 
   /** One pencil stroke through the words, a little uneven, as far as `share` of the way. */
@@ -534,7 +539,7 @@ export class HudScene extends Phaser.Scene {
     this.lineTag.setX(-moveIn(line, app.touch.boxOf('journal'), picture, TOUCH.beside));
     this.aimTag.setX(moveIn(aim, pause, picture, TOUCH.beside));
     // Under an aim, the mood's name stands in line with it.
-    const inLine = this.aimShown ? this.aimTag.x : 0;
+    const inLine = this.aimHeld ? this.aimTag.x : 0;
     this.wordTag.setX(Math.max(inLine, moveIn(word, pause, picture, TOUCH.beside)));
   }
 

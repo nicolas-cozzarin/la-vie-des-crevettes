@@ -994,6 +994,8 @@ export const SENSE = {
   fade: 0.65,
   /** The same for a violet ribbon: a place remembered thins less than a scent (T205). */
   dangerFade: 0.25,
+  /** The way of the story's aim, when it is far: its ribbon ends this far along the range (T302). */
+  aimReach: 0.6,
   /** Seconds for the ribbons to come and to go. */
   fadeTime: 0.4,
   /** A hungry shrimp sees food ribbons this close without Sense, BL, and how faint. */
@@ -1534,8 +1536,14 @@ export const STORY = {
   coastDoor: 6,
   /** Seconds in the tide pools before the shrimp is told it is passing through (`narr.coast.passing`). */
   coastPassing: 75,
-  /** Chapter 5: seconds after arriving at the shelf's edge, the last molt's signal (T123). */
+  /**
+   * Chapter 5: seconds after arriving at the shelf's edge, the last molt's
+   * signal (T123). It comes sooner if the shrimp leaves the shelf, while its
+   * only shelter is still close (T303).
+   */
   moltAfterArrive: 20,
+  /** This close to a side where a place ends with nothing to see, it is said (T303). Pixels. */
+  openEdge: 90,
 };
 
 /** Saving at rest (doc 02, "Saving"). Seconds. */
@@ -1552,6 +1560,40 @@ export const SMALL_LINE = {
   /** The first card's line, which also says how the carnet opens (T167). */
   firstCard: 7,
   fade: 0.4,
+};
+
+/**
+ * The tag of an aim at the top left, on the farm (T190) and in the story of
+ * the wild life (T300): how it comes, is struck through and goes. Seconds.
+ */
+export const AIM = {
+  come: 0.6,
+  stroke: 0.5,
+  stay: 1.4,
+  go: 0.8,
+};
+
+/** The arrow that shows the way of an aim to a player who is lost (T304). */
+export const AIM_ARROW = {
+  /** Seconds without getting nearer. */
+  after: 20,
+  /** The same with a hunter about, when shelter cannot wait. */
+  hurry: 2,
+  /** What counts as nearer. BL. */
+  step: 2,
+  /** Closer than this, it rests. BL. */
+  near: 3,
+  /** How often the way is worked out again. Seconds. */
+  every: 0.25,
+  /** Its length, and how far from the shrimp's middle it stands. Pixels. */
+  size: 104,
+  away: 185,
+  /** It moves this far back and forth, in this many seconds. */
+  sway: 9,
+  swayTime: 1.8,
+  alpha: 0.92,
+  /** Seconds to come and to go. */
+  fade: 0.6,
 };
 
 /** Molting (doc 10, "Molting"). Seconds unless said. */
@@ -1823,10 +1865,7 @@ export const LIVES = {
 export const FARM = {
   open: true,
   aims: {
-    come: 0.6,
-    stroke: 0.5,
-    stay: 1.4,
-    go: 0.8,
+    ...AIM,
     settle: 4,
     breath: 12,
     longest: {

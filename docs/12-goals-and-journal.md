@@ -8,7 +8,7 @@ Names and texts in both languages are in [13-script.md](13-script.md). Condition
 
 | Kind | How many | Needed to go on? | Where the player sees it |
 |------|----------|------------------|--------------------------|
-| Story step | 19 | Yes | One line of narration at a time. Never a list |
+| Story step | 19 | Yes | One line of narration at a time, and one small aim (D57). Never a list |
 | Challenge | 21, plus 2 new | No | The journal, by chapter. A small line when one moves forward |
 | Achievement | 21, plus 3 new | No | The journal's last page. A small line and two bells when earned |
 
@@ -45,6 +45,44 @@ A step is done the moment its condition is true, even if an earlier step is stil
 | `s5.spawn` | Spawn | In the gathering, no input for 3 s | The spawning scene. The next generation |
 
 Spawning has no button. The player arrives among the others and is still, and it happens.
+
+### The aim
+
+During the story, one small aim shows at the top left, as on the farm (D57, T300). It is chosen on each frame by `storyAim` in `src/core/progress/storyAims.ts`, from the steps done and from what is happening. The first line of this table that is true is the one shown:
+
+| When | Aim | Struck through when |
+|------|-----|---------------------|
+| Leaving the place, landed, or spawning | None | |
+| Open sea, full grown, whatever is about: nowhere to hide there | As below | |
+| The bird's visit, from its shadow to its release | `shadow` | It goes |
+| The fish's visit | `fish` | It goes |
+| The net, from the hull on. Its sound alone changes nothing | `net` | It has passed |
+| The shell is too small | `shell` | The molt begins |
+| Soft | `soft` | The shell hardens |
+| Drift | `brown`, then `roots` | `s0.brown`; landfall |
+| Mangrove, by the first step not done: `s1.fill`, `s1.sense`, `s1.bird`, `s1.greet` | `fill`, `sense`, `deeper`, `greet` | The step. `deeper` gives way to the bird |
+| Mangrove, all four done, until the molt | `look` | Never: it gives way |
+| Mangrove, after the molt | `salt` | Leaving |
+| Lagoon, after the molt | `sea` | Leaving |
+| Lagoon, once the dawn's fish has gone | `look` | Never |
+| Lagoon by day, before `s2.burrow` | `sand` | `s2.burrow` |
+| Lagoon at dusk, before `s2.dusk` | `dusk` | `s2.dusk` |
+| Lagoon, before `s2.bond` | `bond` | `s2.bond` |
+| Lagoon at dusk or by night, all done | `dawn` | Never |
+| Channel, until the fish has gone twice, which opens the way out | `tide` | `s3.fish2` |
+| Shadow, the net gone, before `s4.shoal` | `others` | `s4.shoal` |
+| Channel and Shadow, otherwise | `sea` | Leaving |
+| Open sea, before the molt | `look` | Never |
+| Open sea, full grown | `blue`, then `join`, then `still` once among the others | `s5.blue`; among them; `s5.spawn` |
+
+- The Drift does not ask for motes, though eating five is a step: the water carries the larva to the coast whatever it eats, and an aim that is not needed would mislead.
+- Only what opens the way out blocks anything. In the lagoon that is the fish and the molt, so nothing else is asked once they have come.
+- A hunter's aim does not wait for the stroke of the one before.
+- **Prompts.** While an aim asks for a key, its prompt comes each time it can be used, not only the first three times (T301): eat, Sense, hide, greet, burrow. `prompt.hide` shows in the wild only then.
+- **Sense.** A white ribbon leads the way of the aim, if it has one (`AIM_LEADS` in `src/data/aims.ts`; T302): to the nearest food, cover or shrimp, to food that others are eating, to the clearing, to where the shoal gathers after the net, to the way out. From far it reaches 0.6 of the Sense range, pointing there. Not in the pond's water, where nothing can be tasted.
+- **The arrow.** A player who has not come 2 BL nearer to that place for 20 s sees an arrow beside the shrimp, pointing there, with nothing to press (T304). Eating, hiding and digging in do not count as being lost. It stays until the aim is done, and rests within 3 BL of the place. With a hunter about it comes after 2 s, and points to the nearest cover. None in the Drift, where the water does the carrying.
+- None in the free life, which has no steps, nor in explore mode. The narrator says no aim. The texts are in doc 13, "The aims of the wild life".
+- While the picture is dark from being cornered, the aim is too.
 
 ## Challenges
 
@@ -273,8 +311,9 @@ Almost nothing. Design positions:
 | Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s, or 7 s for the first card ever, which also says the key of the carnet (T167). One at a time, queued. A low bell, two for an achievement |
 | Caption | "Captions for sounds" is on | Atkinson 26 px in square brackets, at 85% | As long as the sound, at least 2 s |
 | Mood word | "Name feelings on screen" is on | Atkinson 28 px | 3 s at each change of mood |
+| Aim | During the story, and on the farm | Atkinson on a small paper tag at x 60, y 70. The mood word stands below it | In 0.6 s. Done: a pencil stroke in 0.5 s, 1.4 s more, out 0.8 s |
 
-On a touch screen, the mood word, the farm's aim and the small line move in beside the button of their corner where it would cover them (doc 03; T168).
+On a touch screen, the mood word, the aim and the small line move in beside the button of their corner where it would cover them (doc 03; T168).
 
 Nothing else: no map, no meters, no counters, no markers over anything's head.
 

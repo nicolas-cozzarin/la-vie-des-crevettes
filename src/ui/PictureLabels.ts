@@ -26,8 +26,9 @@ interface Shown {
 const SIZE = 28;
 const TALL = 54;
 const PAD = 24;
-/** Where the tags may stand: between the top lines and the narration. */
-const BAND: Band = { left: 60, right: GAME_WIDTH - 60, top: 170, bottom: 740 };
+/** The sides and the top of the band the tags may stand in; its foot is the narration. */
+const SIDE = 60;
+const TOP = 170;
 
 /**
  * Labels on the picture while the narrator explains what it shows (doc 12,
@@ -44,8 +45,10 @@ export class PictureLabels {
     return this.shown.filter(({ text }) => text.alpha > 0).map(({ text }) => text.text);
   }
 
-  show(labels: readonly PictureLabel[], scale: number): void {
-    labels.forEach((label, index) => this.draw(this.at(index), label, scale));
+  /** `scale`: of the text. `bottom`: how low the tags may stand. */
+  show(labels: readonly PictureLabel[], scale: number, bottom: number): void {
+    const band = { left: SIDE, right: GAME_WIDTH - SIDE, top: TOP, bottom };
+    labels.forEach((label, index) => this.draw(this.at(index), label, scale, band));
     for (const shown of this.shown.slice(labels.length)) {
       if (shown.text.alpha > 0) shown.line.clear();
       shown.text.setAlpha(0);
@@ -61,7 +64,7 @@ export class PictureLabels {
     });
   }
 
-  private draw(shown: Shown, label: PictureLabel, scale: number): void {
+  private draw(shown: Shown, label: PictureLabel, scale: number, band: Band): void {
     const { line, text } = shown;
     if (label.alpha === 0) {
       if (text.alpha > 0) line.clear();
@@ -78,11 +81,11 @@ export class PictureLabels {
     const h = TALL * scale;
     const { to } = label;
     if (!shown.off) {
-      const at = labelPlace(to, label.side, label.apart, { w, h }, label.bodies, BAND);
+      const at = labelPlace(to, label.side, label.apart, { w, h }, label.bodies, band);
       shown.off = { x: at.x - to.x, y: at.y - to.y };
     }
-    const x = Phaser.Math.Clamp(to.x + shown.off.x, BAND.left + w / 2, BAND.right - w / 2);
-    const y = Phaser.Math.Clamp(to.y + shown.off.y, BAND.top + h / 2, BAND.bottom - h / 2);
+    const x = Phaser.Math.Clamp(to.x + shown.off.x, band.left + w / 2, band.right - w / 2);
+    const y = Phaser.Math.Clamp(to.y + shown.off.y, band.top + h / 2, band.bottom - h / 2);
     text.setPosition(x, y);
     // From the tag's edge, on the side of what it names.
     const dx = to.x - x;

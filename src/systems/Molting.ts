@@ -24,6 +24,8 @@ interface Shell {
   side: 1 | -1;
   /** Where the body will be once it is out. */
   end: Place;
+  /** Where the last step of the molt put the body. */
+  was: { x: number; y: number };
 }
 
 interface Place {
@@ -116,11 +118,13 @@ export class Molting {
     const shell = this.shell;
     if (this.molt.stage === 'molt' && shell) {
       const after = this.molt.through;
+      if (before < MOLT.emerge.free[0]) this.carry(shell, body);
       this.now = emerging(after, SEGMENTS, MOLT.emerge);
       const step = this.from(shell, emerging(before, SEGMENTS, MOLT.emerge), this.now);
       const at = mover(body.x, body.y, step.x, step.y);
       body.x = at.x;
       body.y = at.y;
+      shell.was = at;
       body.heading = shell.pose.heading + shell.side * this.now.turn;
       const passed = (share: number) => before < share && after >= share;
       if (passed(MOLT.emerge.lift[0])) events.push({ type: 'moment', moment: 'opens' });
@@ -226,7 +230,18 @@ export class Molting {
     rig.setAlpha(0);
     const pose: RigPose = { ...copy(body), vx: 0, vy: 0, mode: 'rest', height: 0 };
     rig.update(0, pose);
-    this.shell = { rig, pose, age: 0, since: 0, ...this.roomier(pose, mover, toward) };
+    const was = { x: pose.x, y: pose.y };
+    this.shell = { rig, pose, was, age: 0, since: 0, ...this.roomier(pose, mover, toward) };
+  }
+
+  /** What pushes the body, such as others in a crowd, pushes the shell it is still in. */
+  private carry({ pose, end, was }: Shell, body: Body): void {
+    const x = body.x - was.x;
+    const y = body.y - was.y;
+    pose.x += x;
+    pose.y += y;
+    end.x += x;
+    end.y += y;
   }
 
   /** The side to come out on: where the body can go further, then where its cover is, then either. */

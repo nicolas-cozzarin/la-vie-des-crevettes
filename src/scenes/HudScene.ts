@@ -32,6 +32,8 @@ const CAPTION_ALPHA = 0.85;
 const promptY = (scale: number): number => HINT_Y - 72 * scale;
 /** The narration sits above the prompt (T82). */
 const narrationY = (scale: number): number => promptY(scale) - 100 * Math.sqrt(scale);
+/** Pixels the labels on the picture keep above the middle of the narration, for two lines of it. */
+const ABOVE_LINE = 78;
 /** The carnet's mark beside a fact the narrator says (D48). */
 const MARK_SIZE = 44;
 /** A place's name, alone, high in the view. */
@@ -419,7 +421,12 @@ export class HudScene extends Phaser.Scene {
 
   /** Labels on the picture, each with a line to what it names (T326). None hides them. */
   label(labels: readonly PictureLabel[]): void {
-    if (this.ready) this.labels.show(labels, this.textScale);
+    if (!this.ready) return;
+    this.labels.show(
+      labels,
+      this.textScale,
+      narrationY(this.textScale) - ABOVE_LINE * this.textScale,
+    );
   }
 
   /** A place's name, or null, and how visible it is. */

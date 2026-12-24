@@ -1,4 +1,5 @@
 import type { Painter } from '../../art/paint';
+import { mapOf } from '../../art/painters/map';
 import { BOULDERS } from './boulders';
 import { CHANNEL } from './channel';
 import { COVE } from './cove';
@@ -21,8 +22,7 @@ import { SEA } from './sea';
 import { SHADOW_BED } from './shadow';
 import { SHRIMP_PARTS } from './shrimp';
 
-/** Every painted picture, by the name the game asks for. */
-export const PAINTED: Readonly<Record<string, Painter>> = {
+const PLACES: Readonly<Record<string, Painter>> = {
   ...MANGROVE_LANDING,
   ...MANGROVE_EDGES,
   ...MANGROVE_THINGS,
@@ -45,3 +45,9 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...REEF_ANIMALS,
   ...BOULDERS,
 };
+
+/**
+ * Every painted picture, by the name the game asks for. The carnet's map of
+ * the coast is made of the places' own, drawn small (T345).
+ */
+export const PAINTED: Readonly<Record<string, Painter>> = { ...PLACES, ...mapOf(PLACES) };

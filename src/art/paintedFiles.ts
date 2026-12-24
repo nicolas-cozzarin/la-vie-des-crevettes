@@ -30,6 +30,32 @@ export function loadPainted(
   }
 }
 
+/** The files on their way, so that a picture shown twice is asked for once. */
+const coming = new Map<string, Promise<boolean>>();
+
+/**
+ * One painted picture, brought while a scene is open: the carnet shows things
+ * from every place (T345). Says whether it is there. The next place puts it
+ * away again, as it does all those it does not list. One that comes after the
+ * scene has closed is not kept, since a place may be loading its own by then.
+ */
+export function bringPainted(scene: Phaser.Scene, name: string, address: string): Promise<boolean> {
+  const known = coming.get(name);
+  if (known) return known;
+  const one = fetchImage(address)
+    .then((image) => {
+      if (scene.scene.isActive() && !scene.textures.exists(name)) {
+        scene.textures.addImage(name, image);
+        fromFile.add(name);
+      }
+      return true;
+    })
+    .catch(() => false)
+    .finally(() => coming.delete(name));
+  coming.set(name, one);
+  return one;
+}
+
 /**
  * The shrimp's own body, once, as the game starts: every scene shows it. All
  * of its parts or none, so that it is never half painted and half drawn. If

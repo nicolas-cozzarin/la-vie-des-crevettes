@@ -46,6 +46,7 @@ All recorded by people and given to the public domain (CC0). Each file is made f
 | cove-bed.ogg, cove-bed.m4a | Gentle small waves lapping on shore.wav; Underwater Ambience | Alex_hears_things; Kinoton | freesound.org/s/352356; freesound.org/s/393819 | CC0 1.0 | Mixed, cut, filtered, looped |
 | rain.ogg, rain.m4a | R30-25-Strange Rain into Water.wav; Underwater Beneath Waterfall or Rain (Loopable).wav | craigsmith; Osiruswaltz | freesound.org/s/486271; freesound.org/s/530167 | CC0 1.0 | Mixed, cut, filtered, looped |
 | engine.ogg, engine.m4a | Fishing trawler engine.wav | itinerantmonk108 | freesound.org/s/558764 | CC0 1.0 | Cut, filtered, looped |
+| net-drag.ogg, net-drag.m4a | Rock sliding; dekk_fractanimal_dragging_brick_concrete.wav; Sand on Paper, Dragged - Long; Boulder Roll | Throndronis; johnnydekk; crashoverride6; sound368 | freesound.org/s/799521; freesound.org/s/581338; freesound.org/s/146408; freesound.org/s/807186 | CC0 1.0 | Mixed, cut, filtered, looped |
 | tap-1.ogg, tap-1.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
 | tap-2.ogg, tap-2.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
 | tap-3.ogg, tap-3.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |

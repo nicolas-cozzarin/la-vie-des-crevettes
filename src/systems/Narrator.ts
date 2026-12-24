@@ -107,9 +107,12 @@ export class Narrator {
     return this.queue.heldBack.map((key) => key.slice('fact.'.length));
   }
 
-  /** The line on screen goes as soon as it has been said, or read once: the next has more to do with now. */
-  hurry(): void {
-    this.queue.hurry();
+  /**
+   * The line on screen goes as soon as it has been said, or read once: the
+   * next has more to do with now. With `aloud`, only a line that has a voice.
+   */
+  hurry(aloud = false): void {
+    this.queue.hurry(aloud);
   }
 
   /** How far through its words the line on screen is, 0 to 1: as the voice says them, or as they are read. */

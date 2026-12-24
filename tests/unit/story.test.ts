@@ -183,6 +183,31 @@ describe('narration', () => {
     expect(spoken.current).toBeNull();
   });
 
+  it('hurries only a line with a voice when asked to, and leaves the others their time (T186)', () => {
+    const stays = (voice: number): number => {
+      const one = new NarrationQueue(
+        LINES,
+        NARRATION,
+        () => 40,
+        new Set(),
+        () => voice,
+      );
+      one.say('must');
+      let time = 0;
+      while (one.current && time < 20) {
+        one.hurry(true);
+        one.step(0.1);
+        time += 0.1;
+      }
+      return time;
+    };
+    expect(stays(3)).toBeCloseTo(3 + NARRATION.fadeOut, 0);
+    expect(stays(0)).toBeCloseTo(
+      NARRATION.fadeIn + NARRATION.hold + 40 * NARRATION.perLetter + NARRATION.fadeOut,
+      0,
+    );
+  });
+
   it('knows which line it still has to tell, and for how long it has told one', () => {
     const narration = queue();
     narration.say('must');

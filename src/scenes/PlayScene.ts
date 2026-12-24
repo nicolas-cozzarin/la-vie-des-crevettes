@@ -35,6 +35,7 @@ import { pickMissing } from '../core/npc/losses';
 import { seededRandom, seedOf } from '../core/random';
 import { RibbonMemory, ribbons, type Ribbon, type ScentSource } from '../core/scent/ribbons';
 import { ShrimpMotion, type Mover } from '../core/movement/ShrimpMotion';
+import { ChaseView } from '../core/threat/chaseView';
 import type { ThreatEvent } from '../core/threat/ThreatDirector';
 import { distanceToCover, isUnder, nearestCover } from '../core/world/cover';
 import { underRock } from '../core/coast/cave';
@@ -79,6 +80,7 @@ import {
   BOND,
   BURROW,
   CAMERA,
+  CHASE_VIEW,
   CREATURES,
   CLOUDS,
   CURIOSITY,
@@ -276,6 +278,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private mover!: Mover;
   private view = { x: 0, y: 0 };
   private lead = { x: 0, y: 0 };
+  /** The view drawn back while the hunting fish is about (T318). */
+  private chaseView!: ChaseView;
 
   private bus!: EventBus<GameEvents>;
   private feelings!: FeelingsModel;
@@ -804,6 +808,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     });
     this.view = { x: spawn.x, y: spawn.y };
     this.lead = { x: 0, y: 0 };
+    this.chaseView = new ChaseView(CHASE_VIEW, this.bodyLengthPx);
     this.aim();
     if (this.arriving) {
       const { r, g, b } = this.arrivingFrom;
@@ -1290,13 +1295,17 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.streaks.update(frame, this.cameras.main.worldView);
     this.snow?.update(frame, this.cameras.main.worldView);
     this.specks?.update(frame, this.cameras.main.worldView);
-    this.silt?.update(frame, {
-      x: this.motion.x,
-      y: this.motion.y,
-      heading: this.motion.heading,
-      mode: this.motion.mode,
-      burrowDepth: this.activity.burrowDepth,
-    });
+    this.silt?.update(
+      frame,
+      {
+        x: this.motion.x,
+        y: this.motion.y,
+        heading: this.motion.heading,
+        mode: this.motion.mode,
+        burrowDepth: this.activity.burrowDepth,
+      },
+      this.threats.rushing,
+    );
     this.bubbles?.update(frame, this.motion);
     this.stepClouds(frame);
     this.stepRain(frame);
@@ -2998,6 +3007,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     return { x: dx * share, y: dy * share };
   }
 
+  /** How far the view draws back while the hunting fish is about, as a share of its zoom (T318). */
+  private get chaseZoom(): number {
+    return this.chaseView.zoom;
+  }
+
   /** How much nearer the view is as the water falls (T157). */
   private get drainZoom(): number {
     return 1 + FARM.pond.last.drain.zoom * (this.lastNight?.fallen ?? 0);
@@ -3387,6 +3401,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.lead.x += (leadX - this.lead.x) * ease;
     this.lead.y += (leadY - this.lead.y) * ease;
 
+    this.chaseView.step(dt, motion, {
+      fish: this.threats.fishAbout,
+      chasing: this.threats.director.stage === 'chase',
+      steady: app.settings.reducedMotion,
+    });
+    const chase = this.chaseView.lean;
     const lean = this.presenter.lean;
     // Through the spawning, the view leaves her and follows one egg, slowly.
     const focus = this.spawnFocus;
@@ -3401,8 +3421,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     }
     const follow = approach(dt, CAMERA.followTime);
     const gate = this.gateLean();
-    this.view.x += (motion.x + this.lead.x + lean.x + gate.x - this.view.x) * follow;
-    this.view.y += (motion.y + this.lead.y + lean.y + gate.y - this.view.y) * follow;
+    this.view.x += (motion.x + this.lead.x + lean.x + gate.x + chase.x - this.view.x) * follow;
+    this.view.y += (motion.y + this.lead.y + lean.y + gate.y + chase.y - this.view.y) * follow;
 
     this.aim();
   }
@@ -3416,7 +3436,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.molting.view *
       this.spawnZoom *
       this.drainZoom *
-      this.seaZoom;
+      Math.min(this.seaZoom, this.chaseZoom);
     this.cameras.main.setZoom(zoom);
     const halfW = GAME_WIDTH / zoom / 2;
     const halfH = GAME_HEIGHT / zoom / 2;

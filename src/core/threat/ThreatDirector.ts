@@ -20,7 +20,7 @@ import {
   type BirdWorld,
   type LegEvent,
 } from './bird';
-import { HuntingFish, type FishTuning } from './fish';
+import { HuntingFish, type FishTuning, type NoticeTuning } from './fish';
 import { Net, type NetTuning } from './net';
 
 export type DirectorStage = 'idle' | 'cue' | 'presence' | 'chase' | 'cornered' | 'release';
@@ -45,16 +45,7 @@ export interface ThreatTuning {
   /** Seconds from the instant before contact until control returns. */
   cornered: number;
   release: Span;
-  /** Notice, per second, and at once for a tail flip. `far` scales gains beyond half the range; `first` scales them for the first scripted bird. */
-  notice: {
-    hidden: number;
-    still: number;
-    walk: number;
-    swim: number;
-    flip: number;
-    far: number;
-    first: number;
-  };
+  notice: NoticeTuning;
 }
 
 /** What the director needs from the player on each step. */
@@ -151,6 +142,8 @@ export class ThreatDirector {
   private queued: Request | null = null;
   private first = false;
   private rungBefore = false;
+  /** The fish has chased here before: its first charge gives a longer warning. */
+  private chasedBefore = false;
   private lastStrike = -Infinity;
   private hiddenFor = 0;
   private moved = false;
@@ -366,6 +359,7 @@ export class ThreatDirector {
             heading: this.fish.heading,
             phase: this.fish.phase,
             charges: this.fish.charges,
+            unseenFor: this.fish.unseenFor,
           }
         : null,
       net: this.net
@@ -440,7 +434,7 @@ export class ThreatDirector {
     if (request.kind === 'fish' && this.fishTuning) {
       // The fish comes in from the edge of the view toward the shoal it will circle.
       const way = this.random() < 0.5 ? 1 : -1;
-      this.fish = new HuntingFish(this.fishTuning, this.world.bl, centreOf(player), from, way);
+      this.fish = new HuntingFish(this.fishTuning, this.world.bl, this.centreOf(player), from, way);
       this.enter('cue', this.between(this.tuning.cue), events);
       this.followFish();
       return;
@@ -476,7 +470,7 @@ export class ThreatDirector {
       return;
     }
     if (this.fish) {
-      this.fish.arrive(dt, centreOf(player));
+      this.fish.arrive(dt, this.centreOf(player));
       this.followFish();
       if (this.stageTime >= this.stageLength) {
         this.enter('presence', this.between(this.tuning.presence), events);
@@ -520,15 +514,18 @@ export class ThreatDirector {
     }
     if (this.fish && this.fishTuning) {
       // It circles. Shrimp that are burrowed, hidden or still are not seen.
-      this.fish.circle(dt, centreOf(player));
+      this.fish.circle(dt, this.centreOf(player));
       this.followFish();
       if (player.mode !== 'rest' || player.darted) this.moved = true;
       const distance = Math.hypot(player.x - this.fish.x, player.y - this.fish.y);
-      const change = this.noticeChange(dt, player, distance, this.fishTuning.range);
+      const { range, notice, giveUp } = this.fishTuning;
+      const change = this.noticeChange(dt, player, distance, range, notice);
       this.notice = Math.max(0, Math.min(1, this.notice + change));
       if (this.notice >= 1 && !this.gentle) {
-        this.fish.hunt();
-        this.enter('chase', this.tuning.chase, events);
+        this.fish.hunt(player, !this.chasedBefore);
+        this.chasedBefore = true;
+        this.enter('chase', giveUp.seconds, events);
+        events.push({ type: 'faced', x: this.fish.x, y: this.fish.y });
       } else if (this.stageTime >= this.stageLength) {
         this.release(events);
       }
@@ -549,7 +546,7 @@ export class ThreatDirector {
         ? Math.atan2(player.y - middle.y, player.x - middle.x)
         : legs.heading + 0.6 * Math.sin(this.time * 0.5);
     this.headAim = rotateToward(this.headAim, aim, this.bird.headTurn * dt);
-    const change = this.noticeChange(dt, player, distance, this.bird.range);
+    const change = this.noticeChange(dt, player, distance, this.bird.range, this.tuning.notice);
     this.notice = Math.max(0, Math.min(1, this.notice + change));
     if (this.notice >= 1 && !this.gentle) {
       this.enter('chase', this.tuning.chase, events);
@@ -564,8 +561,8 @@ export class ThreatDirector {
     player: ThreatPlayer,
     distance: number,
     rangeBl: number,
+    n: NoticeTuning,
   ): number {
-    const n = this.tuning.notice;
     if (player.hidden) return n.hidden * dt;
     const range = rangeBl * this.world.bl;
     if (distance > range) return 0;
@@ -647,10 +644,10 @@ export class ThreatDirector {
   }
 
   /**
-   * Face, pause, charge, recover, and again (doc 10, "The hunting fish").
-   * It gives up, between charges, once the player has hidden for 2 s or
-   * after 12 s, and after a recovery with the player 8 BL away or the third
-   * charge made.
+   * It follows the shrimp while it sees it, and charges from close by (doc
+   * 10, "The hunting fish"). It gives up once it has not seen the shrimp for
+   * 3 s, after its last charge, or when the chase has lasted long enough, but
+   * never in the middle of a charge.
    */
   private chaseFish(
     dt: number,
@@ -660,13 +657,12 @@ export class ThreatDirector {
   ): void {
     const t = this.fishTuning;
     if (!t) return;
-    const bl = this.world.bl;
-    if (player.mode !== 'rest' || player.darted) this.moved = true;
-    this.hiddenFor = player.hidden ? this.hiddenFor + dt : 0;
+    const moving = player.mode !== 'rest' || player.darted;
+    if (moving) this.moved = true;
     if (
       fish.phase !== 'charge' &&
-      (this.hiddenFor >= t.giveUp.hidden ||
-        this.stageTime >= Math.min(this.stageLength, t.giveUp.seconds))
+      fish.phase !== 'pause' &&
+      (fish.unseenFor >= t.giveUp.unseen || this.stageTime >= this.stageLength)
     ) {
       this.release(events);
       return;
@@ -675,10 +671,11 @@ export class ThreatDirector {
       x: player.x,
       y: player.y,
       safe: player.hidden || player.underCover,
+      moving,
       sinceFlip: player.sinceFlip ?? Infinity,
     };
     for (const event of fish.chase(dt, prey, this.world.covers, this.world.bounds)) {
-      if (event.type === 'faced' || event.type === 'charge') {
+      if (event.type === 'charge') {
         events.push(event);
       } else if (event.type === 'passed') {
         this.strikes = fish.charges;
@@ -693,16 +690,25 @@ export class ThreatDirector {
           return;
         }
         this.miss = { seq: (this.miss?.seq ?? 0) + 1, x: event.x, y: event.y };
-      } else {
-        const far = Math.hypot(player.x - fish.x, player.y - fish.y) > t.giveUp.far * bl;
-        if (fish.charges >= t.charges || far) {
-          this.followFish();
-          this.release(events);
-          return;
-        }
+      } else if (fish.charges >= t.charges) {
+        this.followFish();
+        this.release(events);
+        return;
       }
     }
     this.followFish();
+  }
+
+  /**
+   * What the fish circles: the shoal close by, or the player. Never so far
+   * from the player that it hunts out of view.
+   */
+  private centreOf({ x, y, shoal }: ThreatPlayer): Point {
+    if (!shoal) return { x, y };
+    const near = (this.fishTuning?.near ?? 0) * this.world.bl;
+    const away = Math.hypot(shoal.x - x, shoal.y - y);
+    const share = away > near ? near / away : 1;
+    return { x: x + (shoal.x - x) * share, y: y + (shoal.y - y) * share };
   }
 
   /** The shadow and the head's aim, for whatever draws the threat, follow the fish. */
@@ -812,9 +818,4 @@ const NET_LONGEST = 90;
 /** The player, as the net needs it. */
 function netPrey(player: ThreatPlayer): { x: number; y: number; inCrevice: boolean } {
   return { x: player.x, y: player.y, inCrevice: player.inCrevice === true };
-}
-
-/** What the fish circles: the shoal close by, or the player. */
-function centreOf(player: ThreatPlayer): Point {
-  return player.shoal ?? { x: player.x, y: player.y };
 }

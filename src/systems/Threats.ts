@@ -196,6 +196,18 @@ export class Threats {
     return fish?.phase === 'charge' ? { head: fish.head, heading: fish.heading } : null;
   }
 
+  /** The fish while its visit can be seen, or null: the view draws back for it (T318). */
+  get fishAbout(): Point | null {
+    const { fish, stage } = this.director;
+    return fish && (stage === 'presence' || stage === 'chase') ? { x: fish.x, y: fish.y } : null;
+  }
+
+  /** Where the fish rushes over the bed, fast enough to stir it, or null (T318). */
+  get rushing(): Point | null {
+    const fish = this.director.fish;
+    return fish && fish.speed >= FISH.wash ? { x: fish.x, y: fish.y } : null;
+  }
+
   /** Where a shrimp at (x, y) flees from: across the net's lane, or from the predator. */
   fleeFrom(x: number, y: number): Point {
     return this.director.fleeFrom(x, y);

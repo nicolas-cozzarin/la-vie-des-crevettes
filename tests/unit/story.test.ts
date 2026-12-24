@@ -26,6 +26,20 @@ function run(narration: NarrationQueue, seconds: number): void {
 }
 
 describe('narration', () => {
+  it('sets aside the facts that wait, but one, and tells which (T323)', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    narration.say('fact2');
+    narration.say('must2');
+    expect(narration.setAside('fact2')).toEqual(['fact']);
+    run(narration, 13);
+    expect(narration.shown.has('must2')).toBe(true);
+    run(narration, 13);
+    expect(narration.shown.has('fact2')).toBe(true);
+    expect(narration.shown.has('fact')).toBe(false);
+  });
+
   it('begins no line that yields while they are held, and shows the others (T253)', () => {
     const narration = queue();
     narration.holdYielding = true;

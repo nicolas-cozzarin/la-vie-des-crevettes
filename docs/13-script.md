@@ -123,8 +123,8 @@ The pond's three lines come from doc 18, "Level 3" (T124), in plainer words sinc
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c5.edge` | The current carries you out to sea. The others are ahead. | Le courant te porte au large. Les autres sont devant toi. | Entering the blue, where the current takes hold |
-| `narr.c5.fish` | A fish is after you. Swim to the others. | Un poisson te poursuit. Nage vers les autres. | The hunting fish begins to chase her in the open sea. A warning |
+| `narr.c5.edge` | The current carries you out to sea. The others are ahead. | Le courant te porte au large. Les autres sont devant toi. | Entering the blue, full grown, where the current takes hold (T320) |
+| `narr.c5.fish` | A fish is after you. Swim to the others. | Un poisson te poursuit. Nage vers les autres. | The hunting fish begins to chase her in the open sea. A warning (T321) |
 | `narr.c5.carried` | You got away. The current has carried you on. | Tu t'es échappée. Le courant t'a portée plus loin. | She wakes further along the current, caught in the blue. Each time |
 | `narr.c5.last` | One last time, hide to change your shell. | Une dernière fois, cache-toi pour changer de carapace. | Molt signal |
 | `narr.c5.grown` | You are an adult now. | Tu es adulte, maintenant. | Hardened |

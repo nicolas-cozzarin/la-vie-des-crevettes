@@ -400,11 +400,11 @@ idle -> cue -> presence -> release -> idle
 | `cornered` | About 4 s | See "Cornered" |
 | `release` | 3 to 4 s | It leaves. Relief |
 
-Never two threats at once. Never during `soft`. Never in Drift or in the open sea. In gentle mode there is no `chase`: `presence` always ends in `release`.
+Never two threats at once. Never during `soft`. Never in Drift. In gentle mode there is no `chase`: `presence` always ends in `release`.
 
 ### When a threat starts
 
-- **Scripted.** The first bird in chapter 1, the dawn fish in chapter 2, the fish in the channel and the net are started by area triggers.
+- **Scripted.** The first bird in chapter 1, the dawn fish in chapter 2, the fish in the channel and the net are started by area triggers. So is the fish of the open sea, once the last molt is done (T321).
 - **Ambient.** In the mangrove, lagoon and channel, once the 60 s gap has passed, the director rolls every 10 s. The chance is set so the average wait is about 150 s. In the lagoon the chance doubles by day and at dawn and halves at night.
 - In the story, the mangrove has at most one ambient bird after the scripted one.
 
@@ -458,7 +458,7 @@ Walking out of the ring takes 0.7 s. A tail flip clears it at once. Standing sti
 
 ### The hunting fish
 
-Lagoon and channel. A long dark spindle in mid-water, 4.5 BL, with its shadow on the bed beneath it.
+Lagoon, channel and, once, the open sea. A long dark spindle in mid-water, 4.5 BL, with its shadow on the bed beneath it.
 
 | Part | Numbers |
 |------|---------|
@@ -519,7 +519,7 @@ The same for every threat. No contact is ever drawn.
 | 0.00 s | The instant before contact. The picture blurs and darkens over 0.25 s. With reduced motion: a plain fade |
 | 0.25 s | The shrimp darts away by itself, one tail flip (T79), already half lost in the blur |
 | 0.60 s | Dark. Sound drops out |
-| 1.80 s | The picture returns over 1.5 s. The shrimp is tucked in the nearest shelter that the predator is not within 6 BL of. Sound returns slowly |
+| 1.80 s | The picture returns over 1.5 s. The shrimp is tucked in the nearest shelter that the predator is not within 6 BL of. In the open sea, where there is none, the current has carried her 8 BL further along the way (T321). Sound returns slowly |
 | 3.30 s | Control returns. Fear is 0.9 and holds for 3 s. `wary` will last 40 s |
 
 Nothing is lost: no progress, no bond, no food. The save counts it in `stats.cornered`.

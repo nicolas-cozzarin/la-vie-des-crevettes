@@ -29,3 +29,5 @@ A log, to search and not to read through: the questions once open in [09-decisio
 2026-12-22: the review's ten choices. Yes to the fixes (T160), shorter documents, sound made by code, the title's shrimp and link picture, touch controls, the free life and the pieces dropped from the plan (doc 08, "Next").
 
 2026-12-23, after playing: yes to a fish that follows for as long as it sees the shrimp, and to waking in a shelter when it catches her (D60).
+
+2026-12-23, the open sea: too long and too boring. Yes to about two minutes, a current that carries her, one danger on the way and the others seen from far (D61). The longer ending of open 93 is shortened again with it (T323).

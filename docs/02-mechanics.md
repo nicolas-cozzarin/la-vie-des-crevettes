@@ -52,7 +52,7 @@ Notes:
 - **Swim.** Starts by itself when the player keeps moving. The shrimp lifts slightly off the bed, its shadow separates, and the swimmerets flutter along its sides. Letting go settles it back down.
 - **Dart.** Real tail flips throw the animal backward. The dart goes in the held direction and the shrimp is drawn travelling tail first. With no direction held it goes straight back from where it faces. The shadow drops away for a moment, which reads as a jump.
 - **Tiring.** Tail flips cost real shrimp energy. Three in a row escape anything in the game.
-- **Current.** Some areas push the shrimp. In the channel the tide helps travel seaward.
+- **Current.** Some areas push the shrimp. In the channel the tide helps travel seaward. In the open sea it carries her to the others, even at rest (T320).
 - **Larva.** In chapter 0 the player only steers a drifting body.
 
 ## Sense
@@ -199,7 +199,7 @@ During Presence a hidden number, notice, rises with the player's movement. Hidin
 
 Rules:
 - The player should escape about four times out of five without having played before.
-- **Cornered.** If a strike or charge lands: blur, an automatic dart, and the player wakes in the nearest shelter with fear at 0.9. Nothing is lost.
+- **Cornered.** If a strike or charge lands: blur, an automatic dart, and the player wakes in the nearest shelter with fear at 0.9; in the open sea, further along the current. Nothing is lost.
 - At least 60 s between threats, or 18 s before one that the story calls (T319). Never two at once. Never during the soft phase of a molt.
 - No predator and no net ever catches any animal on screen. Named companions always get away. Unnamed shrimp of the shoal can go missing off-screen (D42, doc 10).
 - Gentle mode: stages 1 and 2 only.

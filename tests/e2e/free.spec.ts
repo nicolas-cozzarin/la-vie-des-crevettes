@@ -76,7 +76,7 @@ test.describe('the free life', () => {
     test.setTimeout(240_000);
     const errors = watchErrors(page);
     const legs = [
-      { from: 'openSea', x: 5760, y: 2300, to: 'shadow', key: 'ArrowRight' },
+      { from: 'openSea', x: 13760, y: 2300, to: 'shadow', key: 'ArrowRight' },
       { from: 'shadow', x: 6760, y: 1600, to: 'channel', key: 'ArrowRight' },
       { from: 'channel', x: 11760, y: 1300, to: 'lagoon', key: 'ArrowRight' },
       { from: 'lagoon', x: 7760, y: 2650, to: 'mangrove', key: 'ArrowRight' },

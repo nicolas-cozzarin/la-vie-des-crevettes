@@ -313,7 +313,7 @@ export const SEA = {
   /** Caught where there is no shelter, she wakes this much further along the way. BL. */
   carriedOn: 8,
   /** Radians off the way the water runs, for a fish that comes across it: from the side, a little ahead. */
-  fishAside: 1.3,
+  fishAside: 1.1,
   /** Seconds of her swim ahead of her that the fish makes for over open water, so that it meets her. */
   fishAhead: 1.2,
 };

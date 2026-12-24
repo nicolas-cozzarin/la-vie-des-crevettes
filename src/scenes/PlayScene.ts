@@ -3316,7 +3316,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     else if (waits && this.free && !this.toldNotYet) this.teller?.notYetGrown();
     this.toldNotYet = waits;
     if (!this.spawning.running) return;
-    // The egg is followed until the facts of this moment have been heard (T254).
+    // The egg is followed until the fact of this moment has been heard (T254, T323).
     this.narrator?.holdFacts(!this.spawning.takesFacts);
     this.answerSpawn(this.spawning.step(dt, this.narrator?.tellsFacts));
     const { phase, through } = this.spawning;

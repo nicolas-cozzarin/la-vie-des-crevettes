@@ -213,8 +213,8 @@ export class StoryTeller {
       this.hear({ kind: 'bond', value });
     });
     on('threat:stage', ({ kind, stage }) => {
-      // In the blue there is nothing to hide under: the way out is said as the fish shows (T321).
-      if (this.chapter === 5 && kind === 'fish' && stage === 'presence') {
+      // In the blue there is nothing to hide under: the way out is said as the chase begins (T321).
+      if (this.chapter === 5 && kind === 'fish' && stage === 'chase') {
         this.sayWhile('narr.c5.fish', (now) => now.hunter === 'fish');
       }
       this.hear({ kind: 'threat', threat: kind, stage, area: this.area });

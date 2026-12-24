@@ -13,6 +13,8 @@ import { MANGROVE_EDGES } from './mangroveEdges';
 import { MANGROVE_THINGS } from './mangroveThings';
 import { POND_BANK } from './pondBank';
 import { POOLS } from './pools';
+import { REEF } from './reef';
+import { REEF_ANIMALS } from './reefAnimals';
 import { ROCKS } from './rocks';
 import { SEA } from './sea';
 import { SHRIMP_PARTS } from './shrimp';
@@ -36,4 +38,6 @@ export const PAINTED: Readonly<Record<string, Painter>> = {
   ...LITTER,
   ...POOLS,
   ...COVE,
+  ...REEF,
+  ...REEF_ANIMALS,
 };

@@ -503,138 +503,203 @@ const FAN: Rgb = [156, 76, 54];
 const FAN_DARK: Rgb = [84, 34, 26];
 const FAN_PALE: Rgb = [212, 150, 118];
 
+interface FanTones {
+  mid: Rgb;
+  dark: Rgb;
+  pale: Rgb;
+}
+
 /** The rind of a sea fan: knobbly, with the small pale mouths of what lives in it. */
 const fanSkin =
-  (seed: number): Skin =>
+  (seed: number, tones: FanTones): Skin =>
   (along, round, radius, _height, out) => {
     const rough = noise(along / 9, round * 2, seed);
     const cups = ease(0.18, 0.45, noise(along / 5.5, round * 2.6 + 9, seed + 3));
-    out.r = FAN[0] / 255;
-    out.g = FAN[1] / 255;
-    out.b = FAN[2] / 255;
-    blend(out, FAN_DARK, ease(0, 0.5, -rough) * 0.6);
-    blend(out, FAN_PALE, cups * 0.62);
+    out.r = tones.mid[0] / 255;
+    out.g = tones.mid[1] / 255;
+    out.b = tones.mid[2] / 255;
+    blend(out, tones.dark, ease(0, 0.5, -rough) * 0.6);
+    blend(out, tones.pale, cups * 0.62);
     return radius * (rough * 0.14 + cups * 0.16);
   };
 
 /**
- * A sea fan growing out from the rock: a flat net of rust-red branches, all in
- * one plane, that hardly ever cross. Its foot is at the left middle.
+ * A sea fan growing out from the rock: a flat net of branches, all in one
+ * plane, that hardly ever cross. Its foot is at the left middle.
  */
-const seaFan: Painter = shrunk(
-  {
-    width: 720,
-    height: 600,
-    paint(ctx) {
-      const w = 720;
-      const h = 600;
-      const random = seededRandom(911);
-      const relief = makeRelief(w, h);
-      const foot = { x: 34, y: h / 2 };
-      const taken: { x: number; y: number; own: number }[] = [];
-      let made = 0;
-      const free = (x: number, y: number, own: number, from: number): boolean =>
-        taken.every((t) => t.own === own || t.own === from || Math.hypot(t.x - x, t.y - y) > 10.5);
-      interface Tip {
-        x: number;
-        y: number;
-        heading: number;
-        r: number;
-        from: number;
-        age: number;
-      }
-      let tips: Tip[] = [
-        { ...foot, heading: -0.62, r: 11, from: -1, age: 0 },
-        { ...foot, heading: -0.05, r: 13, from: -1, age: 0 },
-        { ...foot, heading: 0.55, r: 11, from: -1, age: 0 },
-      ];
-      const lines: { points: TubePoint[]; id: number }[] = [];
-      // Every branch grows a little, forks, and stops when it meets another.
-      while (tips.length > 0 && made < 900) {
-        const next: Tip[] = [];
-        for (const tip of tips) {
-          const id = made++;
-          const points: TubePoint[] = [{ x: tip.x, y: tip.y, z: tip.r * 0.4 + 3, r: tip.r }];
-          let { x, y, heading } = tip;
-          const steps = 5 + Math.floor(random() * 4);
-          let open = true;
-          for (let step = 1; step <= steps; step++) {
-            // Out from the foot, each at its own slant.
-            const outward = Math.atan2(y - foot.y, x - foot.x + 60);
-            heading += (outward - heading) * 0.1 + (random() - 0.5) * 0.3;
-            x += Math.cos(heading) * 7;
-            y += Math.sin(heading) * 7;
-            const far = Math.hypot((x - foot.x) / 650, (y - foot.y) / 285);
-            const rim = 0.93 + noise(Math.atan2(y - foot.y, x - foot.x) * 4, 1, 913) * 0.14;
-            const inside = x > 16 && y > 16 && y < h - 16;
-            if (!inside || far > rim || (step > 2 && !free(x, y, id, tip.from))) {
-              open = false;
-              break;
+export const seaFanOf = (how: {
+  seed: number;
+  height: number;
+  /** Where it holds on, from the left edge. */
+  footX: number;
+  /** How far it spreads: out from its foot, and to each side. */
+  spread: { x: number; y: number };
+  tones: FanTones;
+  light: Lighting;
+  kept: number;
+  /** Whether a point is on the blade, for one that does not simply spread from its foot. */
+  within?: (x: number, y: number) => boolean;
+  /** How thick its thinnest branches are, and how close two of them may grow. */
+  twig?: number;
+  close?: number;
+  /** Threads across, from branch to branch, that make it a net. */
+  net?: boolean;
+}): Painter => {
+  const { seed, tones, height: h, twig = 2.1, close = 10.5 } = how;
+  const w = 720;
+  return shrunk(
+    {
+      width: w,
+      height: h,
+      paint(ctx) {
+        const random = seededRandom(seed);
+        const relief = makeRelief(w, h);
+        const foot = { x: how.footX, y: h / 2 };
+        const taken: { x: number; y: number; own: number }[] = [];
+        let made = 0;
+        const free = (x: number, y: number, own: number, from: number): boolean =>
+          taken.every(
+            (t) => t.own === own || t.own === from || Math.hypot(t.x - x, t.y - y) > close,
+          );
+        interface Tip {
+          x: number;
+          y: number;
+          heading: number;
+          r: number;
+          from: number;
+          age: number;
+        }
+        let tips: Tip[] = [
+          { ...foot, heading: -0.62, r: 11, from: -1, age: 0 },
+          { ...foot, heading: -0.05, r: 13, from: -1, age: 0 },
+          { ...foot, heading: 0.55, r: 11, from: -1, age: 0 },
+        ];
+        const lines: { points: TubePoint[]; id: number }[] = [];
+        // Every branch grows a little, forks, and stops when it meets another.
+        while (tips.length > 0 && made < 900) {
+          const next: Tip[] = [];
+          for (const tip of tips) {
+            const id = made++;
+            const points: TubePoint[] = [{ x: tip.x, y: tip.y, z: tip.r * 0.4 + 3, r: tip.r }];
+            let { x, y, heading } = tip;
+            const steps = 5 + Math.floor(random() * 4);
+            let open = true;
+            for (let step = 1; step <= steps; step++) {
+              // Out from the foot, each at its own slant.
+              const outward = Math.atan2(y - foot.y, x - foot.x + 60);
+              heading += (outward - heading) * 0.1 + (random() - 0.5) * 0.3;
+              x += Math.cos(heading) * 7;
+              y += Math.sin(heading) * 7;
+              const far = Math.hypot((x - foot.x) / how.spread.x, (y - foot.y) / how.spread.y);
+              const rim = 0.93 + noise(Math.atan2(y - foot.y, x - foot.x) * 4, 1, seed + 2) * 0.14;
+              const inside =
+                x > 16 && y > 16 && y < h - 16 && (step < 3 || how.within?.(x, y) !== false);
+              if (!inside || far > rim || (step > 2 && !free(x, y, id, tip.from))) {
+                open = false;
+                break;
+              }
+              points.push({
+                x,
+                y,
+                z: tip.r * 0.4 + 3,
+                r: Math.max(twig, tip.r * (1 - step * 0.012)),
+              });
             }
-            points.push({ x, y, z: tip.r * 0.4 + 3, r: Math.max(2.1, tip.r * (1 - step * 0.012)) });
-          }
-          if (points.length < 2) continue;
-          for (const p of points) taken.push({ x: p.x, y: p.y, own: id });
-          lines.push({ points, id });
-          if (!open || tip.age > 14) continue;
-          const spread = 0.3 + random() * 0.3;
-          const lead = random() < 0.5 ? 1 : -1;
-          next.push({
-            x,
-            y,
-            heading: heading + lead * 0.08,
-            r: Math.max(2.3, tip.r * 0.87),
-            from: id,
-            age: tip.age + 1,
-          });
-          next.push({
-            x,
-            y,
-            heading: heading - lead * (spread + 0.35),
-            r: Math.max(2.1, tip.r * 0.56),
-            from: id,
-            age: tip.age + 1,
-          });
-          if (random() < 0.45) {
-            const mid = points[Math.floor(points.length / 2)] as TubePoint;
+            if (points.length < 2) continue;
+            for (const p of points) taken.push({ x: p.x, y: p.y, own: id });
+            lines.push({ points, id });
+            if (!open || tip.age > 14) continue;
+            const spread = 0.3 + random() * 0.3;
+            const lead = random() < 0.5 ? 1 : -1;
             next.push({
-              x: mid.x,
-              y: mid.y,
-              heading: heading + lead * (spread + 0.5),
-              r: Math.max(2.1, tip.r * 0.45),
+              x,
+              y,
+              heading: heading + lead * 0.08,
+              r: Math.max(twig + 0.2, tip.r * 0.87),
               from: id,
               age: tip.age + 1,
             });
+            next.push({
+              x,
+              y,
+              heading: heading - lead * (spread + 0.35),
+              r: Math.max(twig, tip.r * 0.56),
+              from: id,
+              age: tip.age + 1,
+            });
+            if (random() < 0.45) {
+              const mid = points[Math.floor(points.length / 2)] as TubePoint;
+              next.push({
+                x: mid.x,
+                y: mid.y,
+                heading: heading + lead * (spread + 0.5),
+                r: Math.max(twig, tip.r * 0.45),
+                from: id,
+                age: tip.age + 1,
+              });
+            }
+          }
+          tips = next;
+        }
+        for (const line of lines) addTube(relief, line.points, fanSkin(seed + line.id, tones));
+        if (how.net) {
+          // A thread to the nearest branch on either side, about square to this one.
+          for (const { points, id } of lines) {
+            const mid = points[Math.floor(points.length / 2)] as TubePoint;
+            const near = taken
+              .filter(
+                (t) => t.own !== id && Math.abs(t.x - mid.x) < 24 && Math.abs(t.y - mid.y) < 24,
+              )
+              .map((t) => ({ t, far: Math.hypot(t.x - mid.x, t.y - mid.y) }))
+              .filter(({ far }) => far > 6 && far < 24)
+              .sort((a, b) => a.far - b.far);
+            const first = near[0]?.t;
+            const other = near.find(
+              ({ t }) =>
+                first !== undefined &&
+                (t.x - mid.x) * (first.x - mid.x) + (t.y - mid.y) * (first.y - mid.y) < 0,
+            )?.t;
+            for (const to of [first, other]) {
+              if (!to) continue;
+              const thread = [
+                { x: mid.x, y: mid.y, z: 1.5, r: twig * 0.72 },
+                { x: to.x, y: to.y, z: 1.5, r: twig * 0.72 },
+              ];
+              addTube(relief, thread, fanSkin(seed + id, tones));
+            }
           }
         }
-        tips = next;
-      }
-      for (const line of lines) addTube(relief, line.points, fanSkin(911 + line.id));
-      // The holdfast, spread on the rock.
-      addStone(relief, {
-        x: foot.x - 2,
-        y: foot.y,
-        r: 26,
-        squash: 0.9,
-        turn: 1.4,
-        high: 16,
-        lift: 0,
-        tone: FAN_DARK,
-        seed: 915,
-        skin: { ...SLATE, pale: FAN, dust: FAN_DARK },
-      });
-      const lit = lightUp(relief, {
-        ...MOON,
-        reach: 24,
-        light: [1.05, 1.03, 1.04],
-        shade: [0.84, 0.84, 0.98],
-      });
-      shadeOnBed(ctx, relief, lit, 0.36, 911);
-      layDown(ctx, random, relief, lit, TWIG_PASSES, 911, undefined, false);
+        // The holdfast, spread on the rock.
+        addStone(relief, {
+          x: foot.x - 2,
+          y: foot.y,
+          r: 26,
+          squash: 0.9,
+          turn: 1.4,
+          high: 16,
+          lift: 0,
+          tone: tones.dark,
+          seed: seed + 4,
+          skin: { ...SLATE, pale: tones.mid, dust: tones.dark },
+        });
+        const lit = lightUp(relief, { ...how.light, reach: 24 });
+        shadeOnBed(ctx, relief, lit, 0.36, seed);
+        layDown(ctx, random, relief, lit, TWIG_PASSES, seed, undefined, false);
+      },
     },
-  },
-  450,
-);
+    how.kept,
+  );
+};
+
+const seaFan: Painter = seaFanOf({
+  seed: 911,
+  height: 600,
+  footX: 34,
+  spread: { x: 650, y: 285 },
+  tones: { mid: FAN, dark: FAN_DARK, pale: FAN_PALE },
+  light: { ...MOON, light: [1.05, 1.03, 1.04], shade: [0.84, 0.84, 0.98] },
+  kept: 450,
+});
 
 const WRACK: Rgb = [128, 112, 58];
 const WRACK_DARK: Rgb = [62, 50, 24];

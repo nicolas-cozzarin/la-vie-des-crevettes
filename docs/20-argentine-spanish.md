@@ -26,6 +26,7 @@ npm run spanish -- done all          every line does
 
 - "Vos", with its verbs: *podés, tenés, seguí, buscá, escondete*. "Ustedes" for several. Never *tú, ti, aquí*: *vos, acá*.
 - Never *coger*. *Agarrar*.
+- A line is understood the first time it is heard, by someone who has not read the English (T189). Say who does what: *Si algo le irrita una antena, un camarón se la frota*, not *Con un irritante en una antena*. Say what a thing is before what happens to it: *Un cangrejo ermitaño vive en un caracol vacío*.
 - Short, plain, in the present. What has just happened is in the simple past: *Creciste*, not *Has crecido*.
 - The narrator speaks to a female shrimp, and her companions are female: *Estás escondida*. A fact speaks of the species: *un camarón*.
 - An aim is an order to "vos": *Buscá comida*. A challenge or a control is an infinitive: *Encontrar un caparazón vacío*.
@@ -64,4 +65,4 @@ A browser set to any Spanish opens the game in this one, and it can be chosen in
 
 ## The voice
 
-The Spanish narrator has an Argentine accent (D64): an older, husky woman from Buenos Aires, chosen by the author (T184). A line whose words change shows as text alone until it is recorded again. `npm run voice -- list es` prints what there is to say, with the numbers in words.
+The Spanish narrator has an Argentine accent (D64): a gentle grandmother from Buenos Aires, chosen by the author out of five calmer voices (T188). A line whose words change shows as text alone until it is recorded again. `npm run voice -- list es` prints what there is to say, with the numbers in words.

@@ -62,3 +62,5 @@ A log, to search and not to read through: the questions once open in [09-decisio
 2026-12-24, four small corrections of wording (T260): no to "less" in place of "far less" in `card.grooming` and `fact.grooming`, which stay as they were, with "remember it's a game!". The other three go in, as the author had been told that a number not answered counts as a yes: common prawns in `card.balance`, "since the 1970s" in `card.whereMangrove`, "can jump" in `note.drift.copepod` (T261). These were items 100 to 103.
 
 2026-12-24, the Argentine narrator's voice, of three to listen to: the second, older and husky (T184).
+
+2026-12-24, after hearing the Argentine narrator in the game: not liked, too agitated and aggressive. Of five calmer voices, the fourth, D, a gentle grandmother (T188). Some Spanish lines are odd or not understood, such as the clearing of the mangrove, the active shrimp that stay active, and the hermit crabs and the electricity: written again (T189). "Seres sintientes, capaces de tener experiencias subjetivas" is the author's wording. Nothing else to change.

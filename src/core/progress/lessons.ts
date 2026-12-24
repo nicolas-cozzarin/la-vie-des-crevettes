@@ -30,7 +30,7 @@ export interface LessonsTuning {
   linger: number;
   /**
    * The lessons nothing in the story waits for: seconds each stays if the
-   * player lets it be, and how many times it comes.
+   * player lets it be, and how many times it comes, once in each place.
    */
   optional: Readonly<Partial<Record<LessonId, { stay: number; times: number }>>>;
 }
@@ -51,6 +51,8 @@ export class Lessons {
   private now: { id: LessonId; age: number; away: number; doneFor: number | null } | null = null;
   /** Seconds since the last lesson went. The first waits as the others do. */
   private rested = 0;
+  /** Let be in this place: they come back in another. */
+  private readonly letBeHere = new Set<LessonId>();
 
   constructor(
     private readonly tuning: LessonsTuning,
@@ -103,6 +105,7 @@ export class Lessons {
     const optional = this.tuning.optional[now.id];
     if (optional && wanted !== now.id && now.age >= optional.stay) {
       this.record[letBeKey(now.id)] = this.letBe(now.id) + 1;
+      this.letBeHere.add(now.id);
       this.end();
     }
   }
@@ -113,7 +116,8 @@ export class Lessons {
 
   private givenUp(id: LessonId): boolean {
     const optional = this.tuning.optional[id];
-    return optional !== undefined && this.letBe(id) >= optional.times;
+    if (!optional) return false;
+    return this.letBeHere.has(id) || this.letBe(id) >= optional.times;
   }
 
   /** How many times the player let it be. */

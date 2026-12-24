@@ -1704,12 +1704,20 @@ export const DRIFT = {
     steer: 40,
     /** BL two larvae keep apart. */
     apart: 1.2,
+    /** How far along the Drift they begin to thin out. */
+    thinFrom: 1300,
     reachHaze: 1 / 3,
     /** Their length, as a share of the player's: 40 to 70 px at the middle shape. */
     size: [0.8, 1.2] as [number, number],
     /** BL: touching another larva. */
     touch: 0.8,
   },
+  /**
+   * How the player's own larva is told from the others: a soft light round it,
+   * `size` times its length across, at rest and while steering is taught, and
+   * how much of the others shows.
+   */
+  you: { size: 3.6, steady: 0.28, taught: 0.7, others: 0.6 },
   copepod: { every: [2, 4] as [number, number], hop: 84, hopTime: 0.25, drift: 0.35 },
   bell: { breathe: 5, drift: 0.25, open: 0.12 },
   /** Specks: how many, and the share of the flow each of the three layers drifts at. */

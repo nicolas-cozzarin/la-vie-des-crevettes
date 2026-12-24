@@ -53,16 +53,18 @@ describe('the lessons', () => {
     expect(new Lessons(LESSON, record).knows('hide')).toBe(true);
   });
 
-  it('let what is not needed be, after a while, and only so many times', () => {
+  it('let what is not needed be, after a while, once in each place and only so many times', () => {
     for (const [id, optional] of Object.entries(LESSON.optional)) {
-      const lessons = begun([id as LessonId]);
-      for (let time = 1; time <= optional.times; time++) {
+      const record: Record<string, number> = {};
+      for (let place = 1; place <= optional.times; place++) {
+        const lessons = begun([id as LessonId], record);
         expect(lessons.shown?.id, id).toBe(id);
         run(lessons, optional.stay + DT, [id as LessonId]);
         expect(lessons.shown, id).toBeNull();
-        run(lessons, LESSON.rest + DT, [id as LessonId]);
+        run(lessons, LESSON.rest * 4, [id as LessonId]);
+        expect(lessons.shown, id).toBeNull();
       }
-      expect(lessons.shown, id).toBeNull();
+      expect(begun([id as LessonId], record).shown, id).toBeNull();
     }
   });
 

@@ -85,6 +85,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   /** How visible each shape's picture is, crossfading as the larva changes. */
   private shapeAlpha: Record<LarvaShape, number> = { early: 1, mid: 0, late: 0 };
   private bodies!: Record<LarvaShape, Phaser.GameObjects.Image>;
+  /** A soft light round the player's larva, so it is told from the others at a glance. */
+  private light!: Phaser.GameObjects.Image;
   private clock = 0;
   private zone = 'A';
 
@@ -228,7 +230,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
         apart: larvae.apart * bl,
       },
       start,
-      { start: this.atAlong(1500), haze: def.haze.from, end: def.landfall },
+      { start: this.atAlong(larvae.thinFrom), haze: def.haze.from, end: def.landfall },
       def.size.h,
       flow,
       random,
@@ -239,7 +241,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       const image = this.add
         .image(larva.x, larva.y, ensureTexture(this, `larva.${this.shape}`))
         .setDepth(DEPTH.midWater + 4)
-        .setAlpha(0.85);
+        .setAlpha(DRIFT.you.others);
       this.larvaImages.set(larva, image);
       const [least, most] = larvae.size;
       this.larvaSize.set(larva, least + (most - least) * random());
@@ -252,6 +254,11 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       late: this.add.image(start.x, start.y, ensureTexture(this, 'larva.late')),
     };
     for (const shape of SHAPES) this.bodies[shape].setDepth(DEPTH.midWater + 6);
+    this.light = this.add
+      .image(start.x, start.y, ensureTexture(this, 'fx.glow'))
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(DEPTH.midWater + 5)
+      .setAlpha(0);
 
     // Light from above in the shafts; shadows of leaves and roots in the haze.
     this.shafts = def.shafts.map((shaft, index) => {
@@ -472,6 +479,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.enterZone();
     this.changeShape(frame);
     this.drawLarva();
+    this.drawLight(frame);
     this.drawWater(frame);
     this.rim.set(this.rimmed());
     this.rim.update(frame);
@@ -524,7 +532,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
 
   /**
    * What the larva can be taught now (doc 03, "Lessons"; T306): to steer, then
-   * to touch the green grains once some are near, then where the menu is.
+   * to touch the green grains once some are near, then, in the light, where the menu is.
    */
   private teach(dt: number, axis: { x: number; y: number }): void {
     const { teacher } = this;
@@ -536,7 +544,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       can.add('steer');
       const near = this.motes.nearest(this.motion.x, this.motion.y)?.distance ?? Infinity;
       if (!this.yolk && near <= DRIFT.motes.taught) can.add('grains');
-      if (this.zone !== 'A' && this.zone !== 'B') can.add('pause');
+      if (this.zone === 'C') can.add('pause');
     }
     teacher.update(dt, can);
   }
@@ -583,6 +591,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     if (zone === this.zone) return;
     this.zone = zone;
     this.bus.emit('zone:entered', { area: 'drift', zone });
+    // A card's fact begun from here on would still be told at landfall (T305).
+    if (zone === 'D') this.narrator?.holdFacts(true);
   }
 
   /** The larva changes shape: the first after its yolk, the last early in the shafts. */
@@ -754,6 +764,17 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
         .setRotation(this.def.direction > 0 ? tilt : Math.PI - tilt)
         .setScale(scale * (1 + 0.03 * pulse));
     }
+  }
+
+  /** The light round the player's larva: brighter while it is taught to steer. */
+  private drawLight(dt: number): void {
+    const { size, steady, taught } = DRIFT.you;
+    const steering = this.teacher?.shown?.id === 'steer';
+    const want = steering ? taught : steady;
+    this.light
+      .setPosition(this.motion.x, this.motion.y)
+      .setScale((size * this.length) / this.light.width)
+      .setAlpha(this.light.alpha + (want - this.light.alpha) * approach(dt, 0.5));
   }
 
   /** The water and what floats in it, for this frame. */

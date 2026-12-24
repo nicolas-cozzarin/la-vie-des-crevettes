@@ -286,7 +286,7 @@ export class StoryTeller {
   }
 
   /**
-   * The molt signal is due: 60 s after the first greeting, once the bird has
+   * The molt signal is due: a moment after the first greeting, once the bird has
    * gone; in the lagoon after the dawn fish; in the open sea a while after
    * arriving, at the shelf's edge (T123). In the free life, after enough full
    * meals since the last (T37). True once, on the frame it comes due.
@@ -477,7 +477,7 @@ export class StoryTeller {
         return;
       }
       this.narrator.say('narr.c1.hard');
-      // The taste of salt comes 10 s later.
+      // The taste of salt comes a moment later.
       this.sinceHard = 0;
     }
   }

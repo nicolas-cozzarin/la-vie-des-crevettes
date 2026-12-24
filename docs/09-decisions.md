@@ -73,6 +73,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D54 | Painted art | The game's pictures are painted ahead of time, stroke by stroke, by a program of the project's own, and kept as files. No image generator and nobody else's pictures (D26a). Tried first on the landing roots of the mangrove, which the author saw before and after. One place at a time: each is shown to the author, and players see it once the author merges it. A picture whose file does not come is drawn by code | Decided 2026-12-23 | 04, 14 |
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
+| D62 | The change of shell from close | The view comes near while she leaves her old shell, and two labels name both shells as the narrator explains them. The waits are shorter | Decided 2026-12-23 by the author, after playing | 10, 12 |
 
 ## Smaller choices
 
@@ -122,6 +123,7 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 | 90 to 92 | D53: the net's marks stay on the bed for the visit and on later ones (90); the mangrove's edges do not drain at low tide, since the new coast's tide pools show it (91); the shoal does not drift with the rain, and fear lasts no longer after the net than after any other fright (92) |
 | 110 to 112 | D55: what each button of a gamepad does, as in doc 03 (110); they cannot be changed in the game (111); its five texts, as written (112, T276, T278) |
 | 115 to 119 | D56: the words of the page for teachers, as in doc 13 (115); its button on About, which changes D5a (116); it does not say that whiteleg shrimp also eat small animals (117); its link opens the farm life at once (118); from about 12 years old (119) |
+| 137 | D62: the words of the two labels, "The old shell" and "The new one, still soft" (doc 13) |
 
 ### Asked on 2026-12-23, waiting
 

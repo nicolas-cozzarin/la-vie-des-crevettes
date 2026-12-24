@@ -29,7 +29,7 @@ A step is done the moment its condition is true, even if an earlier step is stil
 | `s1.fill` | Eat your fill | Hunger falls to 0.15 or below | The Sense prompt |
 | `s1.sense` | Use Sense | Sense held for 1.5 s | The clearing's trigger is armed |
 | `s1.bird` | Get away from the bird | The first bird visit reaches release, however it went | |
-| `s1.greet` | Greet a shrimp | Any `greeting` | 60 s later, the molt signal |
+| `s1.greet` | Greet a shrimp | Any `greeting` | 12 s later, the molt signal |
 | `s1.molt` | Molt | `molt:done` | The creek mouth opens |
 | `s2.burrow` | Burrow through a day | Hidden or burrowed when dusk begins, or "Rest until dusk" chosen | |
 | `s2.dusk` | Graze with the shoal at dusk | One full graze at dusk with 2 shoal members within 4 BL | |
@@ -272,6 +272,7 @@ Almost nothing. Design positions:
 | Prompt | An action is possible, first three times | Atkinson 30 px on a paper pill, as built | Stays while possible. In and out 0.5 s |
 | Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s, or 7 s for the first card ever, which also says the key of the carnet (T167). One at a time, queued. A low bell, two for an achievement |
 | Caption | "Captions for sounds" is on | Atkinson 26 px in square brackets, at 85% | As long as the sound, at least 2 s |
+| Labels on the picture | The molt seen from close, while the narrator explains the shell (T326) | Atkinson 28 px on a paper tag, beside what it names, with a thin pale line to it. Never on a body, nor on the narration | `label.molt.old` from `narr.c1.molt`, `label.molt.new` from the second sentence of `fact.molt`. Both go once the fact is said. In and out 0.4 s |
 | Mood word | "Name feelings on screen" is on | Atkinson 28 px | 3 s at each change of mood |
 
 On a touch screen, the mood word, the farm's aim and the small line move in beside the button of their corner where it would cover them (doc 03; T168).
@@ -296,7 +297,7 @@ From doc 07, with ids for the code.
 | `card.sleep` | The first sleep | The first time the shrimp falls asleep by day (doc 18, `sleep`; T136) |
 | `card.nightEyes` | The first dusk | The first dusk after a day with glare on open sand (doc 18, `nightEyes`; T137) |
 | `card.grooming` | More than a reflex | The first time the shrimp rubs an antenna after a sting (D46, T127) |
-| `card.molt` | A new shell | First molt |
+| `card.molt` | A new shell | First molt, as the old shell comes off (T326) |
 | `card.seeThrough` | See-through | Standing on three kinds of ground |
 | `card.highTide` | Only at high tide | On the way out to the creek mouth, after the first molt (doc 18, "Five facts of the coast"; D53) |
 | `card.ebb` | When the tide runs out | Reaching the bar, at the channel's far end (doc 18; T166) |

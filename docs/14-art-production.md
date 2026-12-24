@@ -214,10 +214,10 @@ Applied after the mood's values.
 | First-taste wiggle | 0.8 s | The abdomen waves side to side twice. The tail fan flares |
 | Premolt scratch | 0.6 s, every 3 to 5 s | A rear leg reaches up over the carapace and rubs |
 | Shake | 0.5 s | After a threat leaves: one quick shiver down the body, head to tail |
-| Molt | 6 s | The body arches. A second, pale copy of every part stays behind while the shrimp backs out of it |
+| Molt | 8 s, or 6 s for a later one | A second, pale copy of every part lies over the body. Its head shell lifts off to one side; the head and legs are pulled out to the other, the abdomen bending while the tail stays held; the last flick folds the tail out (`emerging`, T325). Seen from close, legs and antennae are drawn as outlines with round joints and tapering ends (`ribbon`), in place of plain strokes |
 | Eyes turn | 0.08 s to turn | Each eye swivels on its stalk toward a threat from its first sign until it leaves, else toward what the shrimp is looking at, up to 0.5 radians either way from its rest, then back (T145) |
 
-The pale copy left by a molt is the same rig drawn once more at 35% opacity with no gut line. It is also the image of `thing.shedShell`.
+The pale copy left by a molt is the same rig drawn once more at 35% opacity with no gut line, 60% while it is seen from close. Its head shell is `shrimp.carapace.empty`, with nothing under it, lying apart; it has no eyes, which go with the body. It is also the image of `thing.shedShell`.
 
 ### Life stages
 

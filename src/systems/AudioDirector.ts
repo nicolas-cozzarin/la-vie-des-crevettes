@@ -4,6 +4,7 @@ import { CaptionLine, type Caption } from '../core/audio/captions';
 import {
   engineLevel,
   ownLoops,
+  ownPace,
   RELIEF,
   stageCue,
   strikeCue,
@@ -11,6 +12,8 @@ import {
   type OwnDoing,
 } from '../core/audio/cues';
 import { SoundMix, type MixInput, type MixLevels } from '../core/audio/mix';
+import { heardFrom } from '../core/audio/near';
+import { Patter } from '../core/audio/patter';
 import { LOOP_NAMES, type EffectName } from '../core/audio/sounds';
 import type { EventBus } from '../core/events';
 import type { GameEvents } from '../core/gameEvents';
@@ -34,8 +37,8 @@ export interface AudioDirectorOptions {
   area: PlaceId;
   bus: EventBus<GameEvents>;
   hud: () => CaptionView | null;
-  /** Pixels per second at a walk, to set how fast the walking ticks come. */
-  walkSpeed: number;
+  /** Pixels per second at a full walk and a full swim, to set how fast her legs are heard. */
+  pace?: { walk: number; swim: number };
   /** The food the shrimp likes best, for its warm note. */
   favourite?: () => FoodKind | null;
   /** False: no music at all, not even the uneasy track or the layers (the other life; doc 18, level 4). */
@@ -58,6 +61,8 @@ export interface AudioSnapshot {
   heard: string[];
   /** Heartbeats asked for so far (doc 18, `pulse`; T128). */
   heartbeats: number;
+  /** Feet heard to come down so far, and beats of the swimmerets (T181). */
+  steps: { taps: number; beats: number };
 }
 
 /**
@@ -74,6 +79,9 @@ export class AudioDirector {
   private bellLeft = -1;
   private paused = false;
   private heartbeats = 0;
+  private readonly feet = new Patter(SOUND.steps);
+  private readonly swimmerets = new Patter(SOUND.strokes);
+  private readonly steps = { taps: 0, beats: 0 };
   /** The engine's level now, and the one it is going to. */
   private engine = { now: 0, to: 0 };
 
@@ -137,7 +145,8 @@ export class AudioDirector {
     app.sound.setMix(
       this.options.music === false ? { ...levels, uneasy: 0, chime: 0, shimmer: 0 } : levels,
     );
-    const loops = ownLoops(state, this.options.walkSpeed);
+    this.patter(dt, state);
+    const loops = ownLoops(state);
     for (const name of LOOP_NAMES) app.sound.setLoop(name, loops[name]);
     this.stepEngine(dt);
     if (this.bellLeft >= 0) {
@@ -174,6 +183,12 @@ export class AudioDirector {
   /** Something strikes the water close by, and it is no threat: the pelican (doc 17; T225). */
   splash(): void {
     this.caption({ key: 'caption.strike', params: {} }, this.play('splash'));
+  }
+
+  /** A sound that comes from one spot, this many BL away: louder the nearer it is (T180). */
+  near(name: keyof typeof SOUND.reach, away: number): void {
+    const share = heardFrom(away, SOUND.reach[name]);
+    if (share > 0) this.play(name, share);
   }
 
   /**
@@ -229,6 +244,7 @@ export class AudioDirector {
       caption: app.settings.captions ? (this.captions.showing?.key ?? null) : null,
       heard: [...this.heard],
       heartbeats: this.heartbeats,
+      steps: { ...this.steps },
     };
   }
 
@@ -255,6 +271,21 @@ export class AudioDirector {
     app.sound.setBed('amb.engine', 0);
   }
 
+  /** Her legs, one by one. Not kept with the last sounds: they would push every other one out. */
+  private patter(dt: number, doing: OwnDoing): void {
+    const { pace: full } = this.options;
+    if (!full) return;
+    const pace = ownPace(doing, full);
+    for (const { after, level } of this.feet.step(dt, pace.walk)) {
+      this.steps.taps += 1;
+      app.sound.play('tap', level, after);
+    }
+    for (const { after, level } of this.swimmerets.step(dt, pace.swim)) {
+      this.steps.beats += 1;
+      app.sound.play('beat', level, after);
+    }
+  }
+
   private stepEngine(dt: number): void {
     const { engine } = this;
     if (engine.now === engine.to) return;
@@ -269,10 +300,10 @@ export class AudioDirector {
     if (cue.caption) this.caption({ key: cue.caption, params: {} }, seconds);
   }
 
-  private play(name: EffectName): number | null {
+  private play(name: EffectName, share = 1): number | null {
     this.heard.push(name);
     if (this.heard.length > HEARD_KEPT) this.heard.shift();
-    return app.sound.play(name);
+    return app.sound.play(name, share);
   }
 
   private caption(caption: Caption, seconds: number | null): void {

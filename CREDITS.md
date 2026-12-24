@@ -26,6 +26,7 @@ By people, never generated. The pieces are by Scott Buckley, released under CC B
 | music-lagoon.ogg, music-lagoon.m4a | Petrichor | Scott Buckley | www.scottbuckley.com.au/library/petrichor | CC BY 4.0 | Cut, looped |
 | music-channel.ogg, music-channel.m4a | Permafrost | Scott Buckley | www.scottbuckley.com.au/library/permafrost | CC BY 4.0 | Cut, looped |
 | music-sea.ogg, music-sea.m4a | Aurora | Scott Buckley | www.scottbuckley.com.au/library/aurora | CC BY 4.0 | Cut, looped |
+| music-coast.ogg, music-coast.m4a | Ephemera | Scott Buckley | www.scottbuckley.com.au/library/ephemera | CC BY 4.0 | Cut, looped |
 | music-uneasy.ogg, music-uneasy.m4a | Computations in a Snowstorm (No Cello) | Scott Buckley | www.scottbuckley.com.au/library/computations | CC BY 4.0 | Cut, looped |
 | layer-chime.ogg, layer-chime.m4a | Wind Chimes 02.wav | Adelantemos | freesound.org/s/222893 | CC0 1.0 | Cut, filtered, looped |
 | layer-shimmer.ogg, layer-shimmer.m4a | Glass Harp.wav | BeeProductive | freesound.org/s/382286 | CC0 1.0 | Cut, filtered, looped |
@@ -41,10 +42,20 @@ All recorded by people and given to the public domain (CC0). Each file is made f
 | lagoon-bed.ogg, lagoon-bed.m4a | Underwater crackling sounds_Hydrophone.wav; Sea light surf_distant.wav | KaleidacousticsAudio; denkmal | freesound.org/s/630436; freesound.org/s/539808 | CC0 1.0 | Mixed, cut, filtered, looped |
 | channel-bed.ogg, channel-bed.m4a | Hydrophone under North Saskatchewan River, Edmonton; Underwater crackling sounds_Hydrophone.wav | darren154; KaleidacousticsAudio | freesound.org/s/148319; freesound.org/s/630436 | CC0 1.0 | Mixed, cut, filtered, looped |
 | sea-bed.ogg, sea-bed.m4a | Underwater Ambience; OCEAN_FAR.aif | Kinoton; muse88 | freesound.org/s/393819; freesound.org/s/490339 | CC0 1.0 | Mixed, cut, filtered, looped |
+| pools-bed.ogg, pools-bed.m4a | Sea waves underwater, back and forth, close to the rocks with water bubbles; Sea waves in a cave; Sea Snails in a rockpool.wav | felix.blume; Eelke; sertuser | freesound.org/s/705058; freesound.org/s/279048; freesound.org/s/661853 | CC0 1.0 | Mixed, cut, filtered, looped |
+| cove-bed.ogg, cove-bed.m4a | Gentle small waves lapping on shore.wav; Underwater Ambience | Alex_hears_things; Kinoton | freesound.org/s/352356; freesound.org/s/393819 | CC0 1.0 | Mixed, cut, filtered, looped |
 | rain.ogg, rain.m4a | R30-25-Strange Rain into Water.wav; Underwater Beneath Waterfall or Rain (Loopable).wav | craigsmith; Osiruswaltz | freesound.org/s/486271; freesound.org/s/530167 | CC0 1.0 | Mixed, cut, filtered, looped |
 | engine.ogg, engine.m4a | Fishing trawler engine.wav | itinerantmonk108 | freesound.org/s/558764 | CC0 1.0 | Cut, filtered, looped |
-| walk.ogg, walk.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered, looped |
-| swim.ogg, swim.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered, looped |
+| tap-1.ogg, tap-1.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
+| tap-2.ogg, tap-2.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
+| tap-3.ogg, tap-3.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
+| tap-4.ogg, tap-4.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
+| tap-5.ogg, tap-5.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
+| tap-6.ogg, tap-6.m4a | crab walking; bug legs tapping | stuniverso; c64cosmin | freesound.org/s/761559; freesound.org/s/828623 | CC0 1.0 | Mixed, cut, filtered |
+| beat-1.ogg, beat-1.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
+| beat-2.ogg, beat-2.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
+| beat-3.ogg, beat-3.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
+| beat-4.ogg, beat-4.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
 | graze.ogg, graze.m4a | tadpole munching on hydrophone | acs272 | freesound.org/s/194712 | CC0 1.0 | Cut, filtered, looped |
 | sense.ogg, sense.m4a | Glass Aquaphone Drone 2; Wine Glass Sustained Note F#6 | be-steele; spectral9 | freesound.org/s/322990; freesound.org/s/256251 | CC0 1.0 | Mixed, cut, filtered, looped |
 | burrow.ogg, burrow.m4a | sandfall5.wav | Wagna | freesound.org/s/326304 | CC0 1.0 | Cut, filtered, looped |
@@ -65,6 +76,13 @@ All recorded by people and given to the public domain (CC0). Each file is made f
 | startle.ogg, startle.m4a | Underwater Motion | NapierFreesound | freesound.org/s/760849 | CC0 1.0 | Cut, filtered |
 | step.ogg, step.m4a | Water Impact | Kastenfrosch | freesound.org/s/521950 | CC0 1.0 | Cut, filtered |
 | long-sound.ogg, long-sound.m4a | whale | cera.stes | freesound.org/s/695925 | CC0 1.0 | Cut, filtered |
+| blowhole-1.ogg, blowhole-1.m4a | Sea blowhole, splashing. Bufador de mar, salpica. | SonoRec | freesound.org/s/824088 | CC0 1.0 | Cut, filtered |
+| blowhole-2.ogg, blowhole-2.m4a | Sea blowhole, splashing. Bufador de mar, salpica. | SonoRec | freesound.org/s/824088 | CC0 1.0 | Cut, filtered |
+| blowhole-3.ogg, blowhole-3.m4a | Sea blowhole, splashing. Bufador de mar, salpica. | SonoRec | freesound.org/s/824088 | CC0 1.0 | Cut, filtered |
+| wave-1.ogg, wave-1.m4a | Waves on a sand bar | plantmonkey | freesound.org/s/459813 | CC0 1.0 | Cut, filtered |
+| wave-2.ogg, wave-2.m4a | Waves on a sand bar | plantmonkey | freesound.org/s/459813 | CC0 1.0 | Cut, filtered |
+| wave-3.ogg, wave-3.m4a | Waves on a sand bar | plantmonkey | freesound.org/s/459813 | CC0 1.0 | Cut, filtered |
+| rasp.ogg, rasp.m4a | LITTLE GUIRO "ANIMAL" - 4 | SamuelGremaud | freesound.org/s/517614 | CC0 1.0 | Cut, filtered |
 | menu-tap.ogg, menu-tap.m4a | Tiny_Soft_Lay_Down_Wood_Table_12.wav | Joao_Janz | freesound.org/s/551921 | CC0 1.0 | Cut, filtered |
 | menu-page.ogg, menu-page.m4a | Page Turn Free | AardsReal | freesound.org/s/842183 | CC0 1.0 | Cut, filtered |
 

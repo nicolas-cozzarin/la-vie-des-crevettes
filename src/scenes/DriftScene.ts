@@ -348,7 +348,6 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       area: 'drift',
       bus: this.bus,
       hud: () => this.hud,
-      walkSpeed: 1,
     });
 
     const teacher = new KeyTeacher(() => this.hud, this.life);

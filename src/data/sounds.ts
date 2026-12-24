@@ -18,6 +18,7 @@ export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>>
   'music.lagoon': 'music-lagoon',
   'music.channel': 'music-channel',
   'music.sea': 'music-sea',
+  'music.coast': 'music-coast',
   'music.uneasy': 'music-uneasy',
   'layer.chime': 'layer-chime',
   'layer.shimmer': 'layer-shimmer',
@@ -26,10 +27,12 @@ export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>>
   'amb.lagoon': 'lagoon-bed',
   'amb.channel': 'channel-bed',
   'amb.sea': 'sea-bed',
+  'amb.pools': 'pools-bed',
+  'amb.cove': 'cove-bed',
   'amb.rain': 'rain',
   'amb.engine': 'engine',
-  walk: 'walk',
-  swim: 'swim',
+  tap: ['tap-1', 'tap-2', 'tap-3', 'tap-4', 'tap-5', 'tap-6'],
+  beat: ['beat-1', 'beat-2', 'beat-3', 'beat-4'],
   graze: 'graze',
   sense: 'sense',
   burrow: 'burrow',
@@ -47,6 +50,9 @@ export const SOUND_FILES: Partial<Record<SoundName, string | readonly string[]>>
   startle: 'startle',
   step: 'step',
   longSound: 'long-sound',
+  blowhole: ['blowhole-1', 'blowhole-2', 'blowhole-3'],
+  wave: ['wave-1', 'wave-2', 'wave-3'],
+  rasp: 'rasp',
   menuTap: 'menu-tap',
   menuPage: 'menu-page',
 };
@@ -71,7 +77,7 @@ export const SILENT: Partial<Record<SoundName, string>> = {};
 
 /**
  * How many semitones the two layers are moved to sound in the key of a track
- * (T175). They are in D; the tracks are in B, F, E flat, and G with D.
+ * (T175). They are in D; the tracks are in B, F, E flat, G with D, and E minor.
  */
 export const LAYER_TUNE: Partial<Record<MusicName, number>> = {
   'music.drift': -3,
@@ -79,6 +85,7 @@ export const LAYER_TUNE: Partial<Record<MusicName, number>> = {
   'music.lagoon': 1,
   'music.channel': 0,
   'music.sea': -3,
+  'music.coast': 5,
 };
 
 /** The files of a name, none when it has none. */
@@ -99,12 +106,13 @@ export const AREA_SOUND: Record<
   // The channel's water and track go on, with the engine over them when the net comes.
   shadow: { music: 'music.channel', ambience: 'amb.channel' },
   openSea: { music: 'music.sea', ambience: 'amb.sea' },
-  // The coast plays what is nearest to it until its own is made (doc 17; T223).
-  tidePools: { music: 'music.lagoon', ambience: 'amb.sea' },
-  cove: { music: 'music.lagoon', ambience: 'amb.sea' },
-  reef: { music: 'music.lagoon', ambience: 'amb.sea' },
-  boulders: { music: 'music.lagoon', ambience: 'amb.sea' },
-  blueEdge: { music: 'music.lagoon', ambience: 'amb.sea' },
+  // The coast after the story shares one piece, and each place has its own water (doc 17; T180).
+  tidePools: { music: 'music.coast', ambience: 'amb.pools' },
+  cove: { music: 'music.coast', ambience: 'amb.cove' },
+  // A reef crackles with snapping shrimp, as the lagoon does.
+  reef: { music: 'music.coast', ambience: 'amb.lagoon' },
+  boulders: { music: 'music.coast', ambience: 'amb.pools' },
+  blueEdge: { music: 'music.coast', ambience: 'amb.sea' },
   // The other life has no music (doc 18, level 4); its beds are made by code (T158).
   tank: { music: null, ambience: 'amb.tank' },
   bag: { music: null, ambience: 'amb.bag' },

@@ -19,7 +19,7 @@ import {
 import { ensureTexture } from '../art/TextureFactory';
 import { angleDiff, approach, TAU, wrapAngle } from '../core/movement/angles';
 import type { MotionMode } from '../core/movement/ShrimpMotion';
-import { MOLT, MOOD, SHADOW } from '../data/tuning';
+import { LEGS, MOLT, MOOD, SHADOW } from '../data/tuning';
 
 /** What the rig needs to know about the shrimp on this frame. */
 export interface RigPose {
@@ -437,7 +437,7 @@ export class ShrimpRig {
     if (this.wiggle >= 0) spreadTarget = Math.max(spreadTarget, 0.95);
     this.spread += (spreadTarget - this.spread) * approach(dt, 0.12);
 
-    this.gait += (speed / (0.4 * this.bodyLengthPx)) * TAU * dt;
+    this.gait += (speed / (LEGS.stride * this.bodyLengthPx)) * TAU * dt;
     this.flutter += TAU * dt * lerp(1.1, 8.5, Math.max(this.swim, BREATHLESS.beat * this.pant));
 
     // Rising off the bed brings the shrimp a little closer to the eye.
@@ -787,7 +787,7 @@ export class ShrimpRig {
         const rootY = pose.y + fy * along + Math.sin(out) * 0.05 * bl;
 
         // Neighbouring legs, and the two legs of a pair, step out of time.
-        const phase = this.gait + index * 2.4 + (side > 0 ? Math.PI : 0);
+        const phase = this.gait + index * LEGS.apart + (side > 0 ? Math.PI : 0);
         const swing = Math.sin(phase) * 0.42 * stepping;
         // Grazing: the two front pairs reach down and in, one after the other.
         const front = index >= LEG_ROOTS.length - 2;

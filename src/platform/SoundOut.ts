@@ -72,6 +72,8 @@ interface Graph {
 }
 
 const OWN_EFFECTS: ReadonlySet<EffectName> = new Set([
+  'tap',
+  'beat',
   'tailFlip',
   'greeting',
   'rustle',
@@ -215,8 +217,11 @@ export class SoundOut {
     }
   }
 
-  /** Play a sound once. Returns its length in seconds, or null when it has no file yet. */
-  play(name: EffectName): number | null {
+  /**
+   * Play a sound once, at this share of its level, `after` so many seconds.
+   * Returns its length in seconds, or null when it has no file yet.
+   */
+  play(name: EffectName, share = 1, after = 0): number | null {
     const buffer = this.buffer(name, this.nextTake(name));
     const context = this.context;
     const graph = this.graph;
@@ -225,16 +230,16 @@ export class SoundOut {
     source.buffer = buffer;
     const into = OWN_EFFECTS.has(name) ? graph.own : graph.effects;
     const vary = this.tuning.vary[name];
-    if (vary) {
-      const stray = (share: number) => 1 + (Math.random() * 2 - 1) * share;
-      source.playbackRate.value = stray(vary.pitch);
+    if (vary || share !== 1) {
+      const stray = (most = 0) => 1 + (Math.random() * 2 - 1) * most;
+      source.playbackRate.value = stray(vary?.pitch);
       const gain = context.createGain();
-      gain.gain.value = stray(vary.level);
+      gain.gain.value = share * stray(vary?.level);
       source.connect(gain).connect(into);
     } else {
       source.connect(into);
     }
-    source.start();
+    source.start(after > 0 ? context.currentTime + after : 0);
     return buffer.duration / source.playbackRate.value;
   }
 

@@ -45,6 +45,20 @@ export const MOTION: MotionTuning = {
   liftTime: 0.22,
 };
 
+/** The walking legs: BL walked in one stride, and radians of it between a leg and the next one forward. */
+export const LEGS = { stride: 0.4, apart: 2.4 };
+
+/**
+ * The feet heard on the bed (doc 05, "Steps"; T181): those of the three back
+ * pairs, each when the rig sets it down, which is when it is furthest forward.
+ */
+const FEET = [0, 1, 2].flatMap((pair) =>
+  [0, 0.5].map((side) => {
+    const at = 0.25 - (pair * LEGS.apart) / (2 * Math.PI) - side;
+    return { at: at - Math.floor(at), level: 1 - 0.15 * pair };
+  }),
+);
+
 /** Water that runs (doc 02, "Current"; T110). Each area's currents are in its data file, in pixels per second. */
 export const CURRENT = {
   /** Share of the current that carries a shrimp walking or resting on the bed: its legs hold on. */
@@ -1785,6 +1799,7 @@ export const SOUND = {
     shimmer: 0.4,
     open: 20000,
     hidden: 900,
+    cave: 1100,
     soft: { level: 0.5, bright: 1500 },
     frozenAmbience: 1.4,
     /** Asleep (doc 18, `sleep`; T136): the music and the ambience at this share. */
@@ -1795,7 +1810,7 @@ export const SOUND = {
    * the ambience under the music. The voice files are all as loud as each
    * other (`tools/voice/`). The limiter after `ceiling` keeps every peak below -6 dBFS.
    */
-  bus: { music: 0.5, ambience: 0.35, effects: 1, voice: 1, ceiling: 0.9 },
+  bus: { music: 0.5, ambience: 0.35, effects: 0.4, voice: 1, ceiling: 0.9 },
   /** Seconds a new area's music and ambience take to cross over. */
   crossfade: 2.5,
   /** Seconds a lasting sound of the shrimp's own takes to come and go. */
@@ -1806,15 +1821,35 @@ export const SOUND = {
    * seconds it takes to grow and to fade.
    */
   engine: { far: 0.3, cue: 0.5, near: 1, ease: 4 },
+  /** Her feet on the bed, one by one, as fast as the rig's legs go (doc 05, "Steps"; T181). */
+  steps: { strides: MOTION.walkSpeed / LEGS.stride, feet: FEET, gentle: 0.55 },
+  /** Her five pairs of swimmerets, the last first, a beat running forward along them. */
+  strokes: {
+    strides: 4,
+    feet: [
+      { at: 0, level: 1 },
+      { at: 0.15, level: 0.85 },
+      { at: 0.3, level: 0.7 },
+      { at: 0.45, level: 0.6 },
+      { at: 0.6, level: 0.5 },
+    ],
+    gentle: 0.5,
+  },
   /** The small sounds heard often stray a little each time, in speed and level, so that none sounds stamped (T171). */
   vary: {
+    tap: { pitch: 0.16, level: 0.35 },
+    beat: { pitch: 0.12, level: 0.25 },
     tailFlip: { pitch: 0.06, level: 0.12 },
     greeting: { pitch: 0.05, level: 0.15 },
     rustle: { pitch: 0.08, level: 0.2 },
     splash: { pitch: 0.06, level: 0.1 },
     rush: { pitch: 0.06, level: 0.1 },
     menuTap: { pitch: 0.04, level: 0.1 },
+    blowhole: { pitch: 0.05, level: 0.1 },
+    wave: { pitch: 0.05, level: 0.15 },
   },
+  /** BL. How far off the sounds that come from one spot are still heard (doc 05, "Near and far"; T180). */
+  reach: { blowhole: 24, wave: 28, rasp: 14 },
   /**
    * The narrator's voice (doc 05, "Voice"; T170), in seconds. It begins
    * `lead` after its line starts to show. The line stays at least `rest` after

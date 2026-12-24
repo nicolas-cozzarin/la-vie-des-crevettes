@@ -12,8 +12,12 @@ import type { Narrator } from './Narrator';
 /** The lines that explain the shell (doc 13): as it comes off, then the card's fact. */
 const LEAVING = 'narr.c1.molt';
 const FACT = 'fact.molt';
-/** How far from the middle of the two bodies a label stands, in screen pixels. */
-const APART = { x: 500, y: 270 };
+/** How far a label's edge stands from what it names, in BL as seen. */
+const APART = 0.42;
+/** Half as wide as a body with its legs, and as the shell of the head alone, in BL. */
+const WIDE = { body: 0.18, lid: 0.09 };
+/** Screen pixels the two bodies stand above the middle, clear of the narration. */
+const ABOVE = 70;
 
 interface At {
   x: number;
@@ -60,12 +64,19 @@ export class MoltView {
     return 1 + (nearest - 1) * this.amount;
   }
 
-  /** How far the view leaves the body, to have the empty shell in it too. */
-  lean(body: At): { x: number; y: number } {
+  /**
+   * How far the view leaves the body: to have the empty shell in it too, and
+   * both above the narration. `zoom`: the camera's.
+   */
+  lean(body: At, zoom: number): { x: number; y: number } {
     const shell = this.molting.left;
-    if (!shell || this.amount === 0) return { x: 0, y: 0 };
-    const middle = this.middle(body, shell);
-    return { x: (middle.x - body.x) * this.amount, y: (middle.y - body.y) * this.amount };
+    if (this.amount === 0) return { x: 0, y: 0 };
+    // Where the two will lie, from the start, so that the view is still while she comes out.
+    const middle = shell ? this.middle(shell.end ?? body, shell) : body;
+    return {
+      x: (middle.x - body.x) * this.amount,
+      y: (middle.y - body.y + ABOVE / zoom) * this.amount,
+    };
   }
 
   /** The cover over the old shell clears with the one over the body. */
@@ -82,23 +93,37 @@ export class MoltView {
       x: (x - camera.midPoint.x) * camera.zoom + GAME_WIDTH / 2,
       y: (y - camera.midPoint.y) * camera.zoom + GAME_HEIGHT / 2,
     });
-    // The body comes out ahead of the old shell, to its side: each label on its own side.
-    const way = shell.heading + shell.side * (Math.PI / 2 - 0.35);
-    const middle = this.middle(body, shell);
-    const centre = screen(middle.x, middle.y);
-    const label = (key: string, alpha: number, side: 1 | -1, of: At, back: number) => {
-      const along = back * this.bodyLengthPx * this.molting.growth;
-      return {
-        text: t(key),
-        alpha,
-        x: centre.x + Math.cos(way) * APART.x * side,
-        y: centre.y + Math.sin(way) * APART.y * side,
-        to: screen(of.x + Math.cos(of.heading) * along, of.y + Math.sin(of.heading) * along),
-      };
+    const bl = this.bodyLengthPx * this.molting.growth;
+    /** A point of a body, in BL along it from where the abdomen begins, and across. */
+    const on = (of: At, along: number, across = 0) => {
+      const cos = Math.cos(of.heading);
+      const sin = Math.sin(of.heading);
+      return screen(
+        of.x + (cos * along - sin * across) * bl,
+        of.y + (sin * along + cos * across) * bl,
+      );
     };
+    const wide = (share: number) => share * bl * camera.zoom;
+    const { ahead, aside } = MOLT.lid;
+    const lid = -shell.side * aside;
+    const out = shell.end ?? body;
+    const bodies = [
+      { from: on(shell, 0.4), to: on(shell, -0.55), wide: wide(WIDE.body) },
+      { from: on(shell, ahead, lid), to: on(shell, ahead + 0.3, lid * 1.6), wide: wide(WIDE.lid) },
+      { from: on(out, 0.4), to: on(out, -0.55), wide: wide(WIDE.body) },
+    ];
+    // The body comes out to one side of the old shell: each label on its own, outer side.
+    const label = (key: string, alpha: number, of: At, along: number, outer: number) => ({
+      text: t(key),
+      alpha,
+      to: on(of, along),
+      side: of.heading + outer * (Math.PI / 2),
+      apart: APART * bl * camera.zoom,
+      bodies,
+    });
     return [
-      label('label.molt.old', this.notes.old, -1, shell, -0.12),
-      label('label.molt.new', this.notes.fresh, 1, body, 0.1),
+      label('label.molt.old', this.notes.old, shell, -0.12, -shell.side),
+      label('label.molt.new', this.notes.fresh, body, 0.1, shell.side),
     ];
   }
 

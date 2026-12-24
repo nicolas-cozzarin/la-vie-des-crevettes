@@ -90,6 +90,11 @@ export class Narrator {
     return this.queue.yielding;
   }
 
+  /** The line on screen goes as soon as it has been said, or read once: the next has more to do with now. */
+  hurry(): void {
+    this.queue.hurry();
+  }
+
   /** Whether this line is on screen, or waits its turn. */
   tells(key: string): boolean {
     return this.queue.tells(key);

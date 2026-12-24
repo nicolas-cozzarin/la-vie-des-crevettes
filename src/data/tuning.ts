@@ -1951,7 +1951,7 @@ export const FARM = {
     /** "Find room to rest": one walks into the shrimp every so many seconds while it lies still, and so many are enough. */
     rest: { every: 2.6, bumps: 3 },
     /** Soft after the molt: one walks into it every so many seconds. */
-    softEvery: 5,
+    softEvery: 4,
     /**
      * "Find water you can breathe" (T192): the water within `reach` BL of a
      * turning wheel is not thin. When none is within `near` BL, one turns at

@@ -22,10 +22,20 @@ interface Shell {
   since: number;
   /** The side the body comes out on: 1 to the right of its heading, -1 to the left. */
   side: 1 | -1;
+  /** Where the body will be once it is out. */
+  end: Place;
+}
+
+interface Place {
+  x: number;
+  y: number;
+  heading: number;
 }
 
 const STILL = withConditions(MOOD_EXPRESSIONS.calm, (condition) => condition === 'frozen');
 const SEGMENTS = SHRIMP.segmentLengths;
+/** From here on the closer view shows the limbs of the body and of its shell in full (`RigFeel.close`). */
+export const CLOSE = 0.3;
 /** Seconds the old shell takes to be told apart from the body as the molt begins. */
 const LOOSENS = 0.8;
 
@@ -128,11 +138,15 @@ export class Molting {
     return { bend: shell.side * now.bend, fold: now.fold, rise: now.rise, legsIn: now.legsIn };
   }
 
-  /** Where the empty shell lies, for the view and its label, or null when there is none. */
-  get left(): { x: number; y: number; heading: number; side: 1 | -1 } | null {
+  /**
+   * Where the empty shell lies, for the view and its label, or null when there
+   * is none. `end`: where the body is on its way to, null once it is out.
+   */
+  get left(): (Place & { side: 1 | -1; end: Place | null }) | null {
     const shell = this.shell;
     if (!shell) return null;
-    return { ...this.drifted(shell), heading: shell.pose.heading, side: shell.side };
+    const end = this.molt.stage === 'molt' ? shell.end : null;
+    return { ...this.drifted(shell), heading: shell.pose.heading, side: shell.side, end };
   }
 
   /** The old shell has opened, in this molt or since. */
@@ -167,6 +181,7 @@ export class Molting {
         afraid: false,
         target: null,
         startled: false,
+        close: near > CLOSE,
         lid: {
           ahead: MOLT.lid.ahead * lid,
           aside: -shell.side * MOLT.lid.aside * lid,
@@ -211,23 +226,29 @@ export class Molting {
     rig.setAlpha(0);
     const pose: RigPose = { ...copy(body), vx: 0, vy: 0, mode: 'rest', height: 0 };
     rig.update(0, pose);
-    this.shell = { rig, pose, age: 0, since: 0, side: this.roomier(pose, mover, toward) };
+    this.shell = { rig, pose, age: 0, since: 0, ...this.roomier(pose, mover, toward) };
   }
 
   /** The side to come out on: where the body can go further, then where its cover is, then either. */
-  private roomier(pose: RigPose, mover: Mover, toward: { x: number; y: number } | null): 1 | -1 {
+  private roomier(
+    pose: RigPose,
+    mover: Mover,
+    toward: { x: number; y: number } | null,
+  ): Pick<Shell, 'side' | 'end'> {
     const start = emerging(0, SEGMENTS, MOLT.emerge);
-    const end = emerging(1, SEGMENTS, MOLT.emerge);
-    const cost = (side: 1 | -1): number => {
-      const { x, y } = this.from({ pose, side }, start, end);
+    const out = emerging(1, SEGMENTS, MOLT.emerge);
+    const way = (side: 1 | -1) => {
+      const { x, y } = this.from({ pose, side }, start, out);
       const at = mover(pose.x, pose.y, x, y);
       const short = Math.hypot(pose.x + x - at.x, pose.y + y - at.y);
       const off = toward ? Math.hypot(at.x - toward.x, at.y - toward.y) : 0;
-      return short * 10 + off;
+      const end = { ...at, heading: pose.heading + side * out.turn };
+      return { side, end, cost: short * 10 + off };
     };
-    const [right, left] = [cost(1), cost(-1)];
-    if (Math.abs(right - left) < 1) return this.random() < 0.5 ? 1 : -1;
-    return right < left ? 1 : -1;
+    const [right, left] = [way(1), way(-1)];
+    const either = Math.abs(right.cost - left.cost) < 1;
+    const { side, end } = (either ? this.random() < 0.5 : right.cost < left.cost) ? right : left;
+    return { side, end };
   }
 }
 

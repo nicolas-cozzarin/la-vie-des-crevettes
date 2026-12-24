@@ -133,7 +133,7 @@ import { DayNight } from '../systems/DayNight';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Rim } from '../systems/Rim';
 import { keepLife, keepOtherLife } from '../systems/keep';
-import { Molting } from '../systems/Molting';
+import { CLOSE, Molting } from '../systems/Molting';
 import { MoltView } from '../systems/MoltView';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
@@ -2931,6 +2931,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       wiggle: this.wiggleLeft > 0 ? 1 - this.wiggleLeft / GRAZE.wiggle : null,
       arch: scraping ? Math.sin(scrape * Math.PI) * FARM.pond.scrape.arch : 0,
       emerge: this.molting.emerge,
+      close: this.moltView.amount > CLOSE,
       scratch: this.molting.molt.scratching,
       unsteady: this.unsteady.active,
       downstream: has('inCurrent') ? this.downstream() : null,
@@ -3233,7 +3234,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     }
     const follow = approach(dt, CAMERA.followTime);
     const gate = this.gateLean();
-    const molt = this.moltView.lean(motion);
+    const molt = this.moltView.lean(motion, this.cameras.main.zoom);
     this.view.x += (motion.x + this.lead.x + lean.x + gate.x + molt.x - this.view.x) * follow;
     this.view.y += (motion.y + this.lead.y + lean.y + gate.y + molt.y - this.view.y) * follow;
 

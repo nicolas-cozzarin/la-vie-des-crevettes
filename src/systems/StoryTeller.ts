@@ -465,6 +465,8 @@ export class StoryTeller {
     if (phase === 'signal') {
       this.narrator.say(last && !this.free ? 'narr.c5.last' : 'narr.c1.tight');
     }
+    // Each line goes with what is seen: the one before it does not hold it up (T326).
+    if (phase !== 'signal') this.narrator.hurry();
     if (phase === 'molt') this.narrator.say('narr.c1.molt');
     // The card's fact first, while the empty shell is seen from close.
     if (phase === 'soft') this.softDue = true;

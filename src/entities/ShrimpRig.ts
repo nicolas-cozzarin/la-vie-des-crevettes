@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import {
+  EMPTY_HEAD,
   EYE,
   MARKS,
   PARTS,
@@ -16,6 +17,7 @@ import {
   type RigExpression,
   type RigLook,
 } from '../art/expressions';
+import { ribbon, rounded, type LimbPoint } from '../art/ribbon';
 import { ensureTexture } from '../art/TextureFactory';
 import { angleDiff, approach, TAU, wrapAngle } from '../core/movement/angles';
 import type { MotionMode } from '../core/movement/ShrimpMotion';
@@ -65,6 +67,8 @@ export interface RigFeel {
   emerge?: { bend: number; fold: number; rise: number; legsIn: number };
   /** An empty shell: where the shell of the head lies, apart from the rest, in BL and radians. */
   lid?: { ahead: number; aside: number; turn: number };
+  /** Seen from close, as through its molt: legs and antennae are drawn round and tapering. */
+  close?: boolean;
   /** A rear leg reaches up over the carapace and rubs (doc 14, "Premolt scratch"). */
   scratch?: boolean;
   /** In a current: the way the water runs, which antennae and tail fan lean toward (doc 10, `inCurrent`). */
@@ -272,6 +276,8 @@ export class ShrimpRig {
   /** As asked for on this frame (`RigFeel.emerge`, `RigFeel.lid`), or null. */
   private emerge: NonNullable<RigFeel['emerge']> | null = null;
   private lid: NonNullable<RigFeel['lid']> | null = null;
+  /** Seen from close on this frame (`RigFeel.close`). */
+  private close = false;
   /** 0 to 1: how far the antennae and tail fan lean the way the water runs, and that way. */
   private stream = 0;
   private streamAngle = 0;
@@ -535,6 +541,7 @@ export class ShrimpRig {
     this.arch += ((feel?.arch ?? 0) - this.arch) * approach(dt, 0.4);
     this.emerge = feel?.emerge ?? null;
     this.lid = feel?.lid ?? null;
+    this.close = feel?.close === true;
     this.scratch += ((feel?.scratch ? 1 : 0) - this.scratch) * approach(dt, 0.08);
     const downstream = feel?.downstream ?? null;
     if (downstream !== null) this.streamAngle = downstream;
@@ -679,7 +686,8 @@ export class ShrimpRig {
 
   /**
    * An empty shell: the shell of the head lies apart, and under where it was
-   * the narrow floor the legs hang from (T325). The eyes went with the body.
+   * the narrow floor the legs hang from (T325). The eyes went with the body,
+   * and so did all that shows through the shell of a living one.
    */
   private placeLid(pose: RigPose, bl: number, scale: number): void {
     const lid = this.lid;
@@ -696,9 +704,10 @@ export class ShrimpRig {
     if (!this.floor) {
       const { scene } = this.root;
       this.floor = scene.add
-        .image(0, 0, ensureTexture(scene, PARTS.carapace.name))
+        .image(0, 0, ensureTexture(scene, EMPTY_HEAD))
         .setOrigin(partOriginX(PARTS.carapace), 0.5)
         .setAlpha(0.55);
+      this.carapace.setTexture(ensureTexture(scene, EMPTY_HEAD));
       this.root.addAt(this.floor, this.root.getIndex(this.telson));
       for (const eye of this.eyes) eye.setVisible(false);
     }
@@ -863,6 +872,18 @@ export class ShrimpRig {
         const shin = direction + side * 0.55;
         const footX = kneeX + Math.cos(shin) * legReach * 0.5;
         const footY = kneeY + Math.sin(shin) * legReach * 0.5;
+        if (this.close) {
+          this.limb(
+            [
+              [rootX, rootY, width * 1.25],
+              [kneeX, kneeY, width * 0.9],
+              [footX, footY, width * 0.3],
+            ],
+            this.legColor,
+            alpha,
+          );
+          continue;
+        }
         this.stroke([kneeX, kneeY, footX, footY], width * FOOT_WIDTH, this.footColor, alpha);
         this.stroke([rootX, rootY, kneeX, kneeY], width, this.legColor, alpha);
       }
@@ -893,17 +914,20 @@ export class ShrimpRig {
         const rootY = midY + Math.sin(out) * halfWidth * 0.8;
         // Swept back from straight out.
         const direction = angle + side * (Math.PI / 2 + 0.6);
-        this.stroke(
-          [
-            rootX,
-            rootY,
-            rootX + Math.cos(direction) * length,
-            rootY + Math.sin(direction) * length,
-          ],
-          width,
-          this.swimmeretColor,
-          alpha,
-        );
+        const endX = rootX + Math.cos(direction) * length;
+        const endY = rootY + Math.sin(direction) * length;
+        if (this.close) {
+          this.limb(
+            [
+              [rootX, rootY, width],
+              [endX, endY, width * 0.45],
+            ],
+            this.swimmeretColor,
+            alpha,
+          );
+          continue;
+        }
+        this.stroke([rootX, rootY, endX, endY], width, this.swimmeretColor, alpha);
       }
     }
   }
@@ -926,19 +950,27 @@ export class ShrimpRig {
       const direction = pose.heading + side * (0.24 + flick);
       const forkX = baseX + Math.cos(direction) * 0.075 * bl;
       const forkY = baseY + Math.sin(direction) * 0.075 * bl;
+      const tips = [-0.16, 0.16].map((fork): Point => ({
+        x: forkX + Math.cos(direction + fork) * 0.09 * bl,
+        y: forkY + Math.sin(direction + fork) * 0.09 * bl,
+      }));
+      if (this.close) {
+        for (const tip of tips) {
+          this.limb(
+            [
+              [baseX, baseY, width * 1.2],
+              [forkX, forkY, width * 0.9],
+              [tip.x, tip.y, width * 0.3],
+            ],
+            FEELER_COLOR,
+            0.8,
+          );
+        }
+        continue;
+      }
       this.stroke([baseX, baseY, forkX, forkY], width, FEELER_COLOR, 0.85);
-      for (const fork of [-0.16, 0.16]) {
-        this.stroke(
-          [
-            forkX,
-            forkY,
-            forkX + Math.cos(direction + fork) * 0.09 * bl,
-            forkY + Math.sin(direction + fork) * 0.09 * bl,
-          ],
-          width,
-          FEELER_COLOR,
-          0.75,
-        );
+      for (const tip of tips) {
+        this.stroke([forkX, forkY, tip.x, tip.y], width, FEELER_COLOR, 0.75);
       }
     }
   }
@@ -1029,6 +1061,17 @@ export class ShrimpRig {
         }
       }
 
+      if (this.close) {
+        this.limb(
+          chain.map((point, index): LimbPoint => {
+            const along = index / (ANTENNA_POINTS - 1);
+            return [point.x, point.y, lerp(1.9, 0.5, along) * stroke];
+          }),
+          FEELER_COLOR,
+          0.8,
+        );
+        return;
+      }
       // Thinner and fainter toward the tip.
       const runs: [number, number, number, number][] = [
         [0, 5, 1.7, 0.9],
@@ -1046,6 +1089,21 @@ export class ShrimpRig {
     });
 
     this.lastHeading = pose.heading;
+  }
+
+  /** Draw a limb seen from close, round at its joints and tapering, and its shadow on the bed. */
+  private limb(points: readonly LimbPoint[], color: number, alpha: number): void {
+    const edge = ribbon(rounded(points));
+    this.lineShadows.fillStyle(SHADOW_COLOR, this.shadowAlpha);
+    this.lineShadows.fillPoints(
+      edge.map(({ x, y }) => new Phaser.Math.Vector2(x + this.shadowX, y + this.shadowY)),
+      true,
+    );
+    this.lines.fillStyle(color, alpha);
+    this.lines.fillPoints(
+      edge.map(({ x, y }) => new Phaser.Math.Vector2(x, y)),
+      true,
+    );
   }
 
   /** Draw a thin line through the points (x, y, x, y, ...) and its shadow on the bed. */

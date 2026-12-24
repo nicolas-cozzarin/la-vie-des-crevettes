@@ -256,7 +256,7 @@ This table is the checklist for the art. Update it in the same commit as a paint
 
 | Name | Size | Status |
 |------|------|--------|
-| `shrimp.carapace`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built. Painted files (T271), `src/atelier/painted/shrimp.ts` |
+| `shrimp.carapace`, `shrimp.carapace.empty`, `shrimp.segment`, `shrimp.telson`, `shrimp.uropod`, `shrimp.scale`, `shrimp.eye` | from `shrimpParts.ts` | Built. Painted files (T271), `src/atelier/painted/shrimp.ts` |
 | `shrimp.heart` | 38 by 32 | Built |
 | `shrimp.gut` | 36 by 26 | Built |
 | `shrimp.dot` | 29 | Built |

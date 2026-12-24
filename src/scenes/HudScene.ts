@@ -9,12 +9,18 @@ import { COLORS, FONTS, GAME_HEIGHT, GAME_WIDTH, TINTS } from '../config';
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import type { SmallLine } from '../core/progress/SmallLines';
+import type { LessonCard } from '../systems/KeyTeacher';
+import { KeyCaps } from '../ui/KeyCaps';
 import { textStyle } from '../ui/text';
 
-/** The larva of the Drift only steers: its first hint is that, and it has no tail flip. */
-type Hint = 'sound' | 'move' | 'steer' | 'dart' | 'pause' | 'done';
-
 const HINT_Y = GAME_HEIGHT - 90;
+/** The foot of a lesson's paper, the space inside it, and between the keys and the words (T307). */
+const LESSON_FOOT = GAME_HEIGHT - 28;
+const LESSON_PAD = { x: 34, y: 18 };
+const LESSON_KEY = 58;
+const LESSON_WORDS = 36;
+/** Seconds a lesson takes to come and to go. */
+const LESSON_FADE = 0.3;
 /** The mood's name at the top left, the caption at the top middle (doc 12, "What shows over play"). */
 const WORD_X = 60;
 const WORD_Y = 70;
@@ -49,22 +55,24 @@ const FEAR_EDGE = 0x0a1418;
 
 /**
  * What lies over the play scene and stays with the screen: the colour of the
- * water, darker edges, paper grain, one line of prompt at the bottom, and,
- * with "Name feelings on screen", the mood's name at the top. The mood sets
- * how dark the edges are (`MoodPresenter`).
+ * water, darker edges, paper grain, one prompt or one lesson at the bottom,
+ * and, with "Name feelings on screen", the mood's name at the top. The mood
+ * sets how dark the edges are (`MoodPresenter`).
  */
 export class HudScene extends Phaser.Scene {
   private ready = false;
-  private larva = false;
-  /** Whether the first hints show: not in the other life, where the keys are known. */
-  private hints = true;
   /** Whether the narrator's words are dark, over a white floor (T191). */
   private dark = false;
-  private hint: Hint = 'move';
+  /** How to start the sound, for a gamepad (T278): its line, and the seconds it has shown, or null. */
   private hintText!: Phaser.GameObjects.Text;
   private hintPlate!: Phaser.GameObjects.Graphics;
-  private movedFor = 0;
-  private hintClock = 0;
+  private soundHint: number | null = null;
+  /** The lesson on screen (D58), its card as drawn, and how far it has come in, 0 to 1. */
+  private lessonNow: LessonCard | null = null;
+  private lessonDone = false;
+  private lessonTag!: Phaser.GameObjects.Container;
+  private lessonCaps: KeyCaps | null = null;
+  private lessonShown = 0;
   private edges!: Phaser.GameObjects.Image;
   /** Glare's pale edges (doc 18, `nightEyes`; T137). */
   private glareEdges!: Phaser.GameObjects.Image;
@@ -77,12 +85,11 @@ export class HudScene extends Phaser.Scene {
   private promptText!: Phaser.GameObjects.Text;
   private promptPlate!: Phaser.GameObjects.Graphics;
   /** For a finger, a button's picture stands in the line where a key would be named (T162). */
-  private hintPicture!: Phaser.GameObjects.Image;
   private promptPicture!: Phaser.GameObjects.Image;
   private promptAction: Action | null = null;
   /** What the prompt says, asked again when the player takes up another device (T276). */
   private promptSays: (() => string) | null = null;
-  /** The device the hint and the prompt speak of now. */
+  /** The device the lesson and the prompt speak of now. */
   private device: Device = 'keys';
   private narration!: Phaser.GameObjects.Text;
   private narrationPlate!: Phaser.GameObjects.Graphics;
@@ -105,7 +112,7 @@ export class HudScene extends Phaser.Scene {
   /** Where the small line's plate begins, for the caption to keep clear of it. */
   private lineLeft = GAME_WIDTH;
   private captionLow = false;
-  /** The hints and the prompt, together, so the dark of being cornered can take them away. */
+  /** The lesson and the prompt, together, so the dark of being cornered can take them away. */
   private lines!: Phaser.GameObjects.Container;
   /** The prompt's alpha, eased toward 1 while one is asked for. */
   private promptShown = 0;
@@ -121,10 +128,8 @@ export class HudScene extends Phaser.Scene {
     super('Hud');
   }
 
-  init(data: { larva?: boolean; hints?: boolean; dark?: boolean }): void {
-    this.larva = data.larva === true;
+  init(data: { dark?: boolean }): void {
     this.dark = data.dark === true;
-    this.hints = data.hints !== false;
   }
 
   create(): void {
@@ -157,15 +162,18 @@ export class HudScene extends Phaser.Scene {
       .setTileScale(2)
       .setAlpha(0.07);
 
-    this.hint = !this.hints ? 'done' : this.silent ? 'sound' : this.firstHint;
-    this.movedFor = 0;
-    this.hintClock = 0;
-    this.hintPlate = this.add.graphics();
+    this.soundHint = this.silent ? 0 : null;
+    this.hintPlate = this.add.graphics().setAlpha(0);
     this.hintText = this.add
       .text(centerX, HINT_Y, '', textStyle(30 * this.textScale, COLORS.deepTeal))
-      .setOrigin(0.5);
-    this.hintPicture = this.add.image(0, HINT_Y, ensureTexture(this, 'touch.pause')).setAlpha(0);
-    if (this.hint !== 'done') this.showHint();
+      .setOrigin(0.5)
+      .setAlpha(0);
+    if (this.soundHint !== null) this.showSoundHint();
+    this.lessonTag = this.add.container(0, 0).setAlpha(0);
+    this.lessonNow = null;
+    this.lessonDone = false;
+    this.lessonCaps = null;
+    this.lessonShown = 0;
 
     this.wordPlate = this.add.graphics().setAlpha(0);
     this.word = this.add
@@ -236,8 +244,8 @@ export class HudScene extends Phaser.Scene {
       this.hintText,
       this.promptPlate,
       this.promptText,
-      this.hintPicture,
       this.promptPicture,
+      this.lessonTag,
     ]);
 
     this.ready = true;
@@ -245,6 +253,8 @@ export class HudScene extends Phaser.Scene {
       const { line, word, aim } = this.corners();
       const [atLine, atWord, atAim] = [this.lineTag.x, this.wordTag.x, this.aimTag.x];
       return {
+        lesson: this.lessonNow?.id ?? null,
+        lessonDone: this.lessonDone,
         line: this.lineNow && { ...line, left: this.lineLeft + atLine, right: line.edge + atLine },
         word:
           this.wordAge < 0
@@ -261,30 +271,71 @@ export class HudScene extends Phaser.Scene {
     });
   }
 
-  /** The keys are named one line at a time, moving first. */
-  private get firstHint(): Hint {
-    return this.larva ? 'steer' : 'move';
-  }
-
   /** Played with a gamepad, in a browser that does not start the sound for one (T278). */
   private get silent(): boolean {
     return app.device === 'pad' && !app.sound.started;
   }
 
-  /** Told by the play scene what the player did on this frame. */
-  track(dt: number, moving: boolean, darted: boolean): void {
+  /**
+   * The button being taught, or null (D58, T306): its keys as drawn keys, and
+   * a few words. `done`: the player has just done it. While one shows, the
+   * prompt waits, so that only one thing is asked at a time.
+   */
+  lesson(card: LessonCard | null, done: boolean): void {
     if (!this.ready) return;
-    this.hintClock += dt;
-    if (this.hint === 'sound') {
-      if (!this.silent || this.hintClock > SOUND_HINT) this.nextHint(this.firstHint);
-    } else if (this.hint === 'move' || this.hint === 'steer') {
-      if (moving) this.movedFor += dt;
-      if (this.movedFor > 2.5) this.nextHint(this.larva ? 'pause' : 'dart');
-    } else if (this.hint === 'dart') {
-      if (darted && this.hintClock > 1) this.nextHint('pause');
-    } else if (this.hint === 'pause') {
-      if (this.hintClock > 6) this.nextHint('done');
-    }
+    if (card === this.lessonNow && done === this.lessonDone) return;
+    const another = card !== null && card !== this.lessonNow;
+    this.lessonNow = card;
+    this.lessonDone = done;
+    if (another) this.lessonShown = 0;
+    if (card) this.drawLesson(card);
+    this.askTouch();
+  }
+
+  /** The card: the keys on the left, the words on the right, and a tick at its corner once done. */
+  private drawLesson(card: LessonCard): void {
+    const scale = this.textScale;
+    this.lessonTag.removeAll(true);
+    const plate = this.add.graphics();
+    this.lessonTag.add(plate);
+    const caps = new KeyCaps(this, this.lessonTag, card.keys(), LESSON_KEY * scale, t('lesson.or'));
+    const words = this.add
+      .text(0, 0, card.words(), textStyle(LESSON_WORDS * scale, COLORS.ink))
+      .setOrigin(0, 0.5);
+    this.lessonTag.add(words);
+    const pad = { x: LESSON_PAD.x * scale, y: LESSON_PAD.y * scale };
+    const between = caps.width > 0 ? 24 * scale : 0;
+    const width = pad.x * 2 + caps.width + between + words.width;
+    const height = pad.y * 2 + Math.max(caps.height, words.height);
+    words.setX(caps.width + between);
+    plate.fillStyle(this.lessonDone ? TINTS.paleGreen : TINTS.paper, 0.94);
+    const corner = 22 * scale;
+    plate.fillRoundedRect(-pad.x, -height / 2, width, height, corner);
+    if (this.lessonDone) this.drawTick(width - pad.x, -height / 2);
+    this.lessonCaps = caps;
+    this.lessonTag.setPosition((GAME_WIDTH - width) / 2 + pad.x, LESSON_FOOT - height / 2);
+  }
+
+  /** A tick in a small round of paper, about (x, y). */
+  private drawTick(x: number, y: number): void {
+    const r = 24 * this.textScale;
+    const tick = this.add.graphics();
+    tick.fillStyle(TINTS.paper, 1);
+    tick.fillCircle(x, y, r);
+    tick.lineStyle(r * 0.2, TINTS.deepTeal, 1);
+    tick.strokeCircle(x, y, r);
+    tick.beginPath();
+    tick.moveTo(x - r * 0.42, y + r * 0.04);
+    tick.lineTo(x - r * 0.1, y + r * 0.36);
+    tick.lineTo(x + r * 0.46, y - r * 0.34);
+    tick.strokePath();
+    this.lessonTag.add(tick);
+  }
+
+  /** On a touch screen, the button that the lesson or the prompt speaks of lights up. */
+  private askTouch(): void {
+    if (this.lessonNow) app.touch.ask(this.lessonDone ? null : this.lessonNow.action);
+    else app.touch.ask(this.promptWanted ? this.promptAction : null);
   }
 
   /**
@@ -456,7 +507,7 @@ export class HudScene extends Phaser.Scene {
     this.lineText.setAlpha(shown);
   }
 
-  /** How dark the picture is, from 0 to 1: the hints and the prompt go with it. */
+  /** How dark the picture is, from 0 to 1: the lesson and the prompt go with it. */
   hush(dark: number): void {
     if (!this.ready) return;
     this.lines.setAlpha(1 - dark);
@@ -469,12 +520,13 @@ export class HudScene extends Phaser.Scene {
   prompt(says: (() => string) | null, action: Action | null = null): void {
     if (!this.ready) return;
     this.promptWanted = says !== null;
-    app.touch.ask(says === null ? null : action);
+    const before = this.promptAction;
+    if (says !== null) this.promptAction = action;
+    this.askTouch();
     if (says === null) return;
     this.promptSays = says;
     const text = says();
-    if (text === this.promptText.text && action === this.promptAction) return;
-    this.promptAction = action;
+    if (text === this.promptText.text && action === before) return;
     this.promptText.setText(text);
     this.layPicture(this.promptPicture, this.promptText, action);
     const width = this.promptText.width + 56;
@@ -495,8 +547,11 @@ export class HudScene extends Phaser.Scene {
     if (app.settings.textScale !== this.textScale) this.rescale(app.settings.textScale);
     if (app.device !== this.device) this.speakOf(app.device);
     this.keepClear();
+    this.standAside();
     const dt = deltaMs / 1000;
-    const prompt = this.promptWanted ? 1 : 0;
+    this.stepSoundHint(dt);
+    this.stepLesson(dt);
+    const prompt = this.promptWanted && !this.lessonNow ? 1 : 0;
     if (this.promptShown !== prompt) {
       const step = dt / 0.3;
       this.promptShown =
@@ -515,6 +570,34 @@ export class HudScene extends Phaser.Scene {
     this.word.setAlpha(alpha);
     this.wordPlate.setAlpha(alpha);
     if (out >= WORD_FADE) this.wordAge = -1;
+  }
+
+  /** Over the paused game stand the menu and all the commands: what is told below them would show through. */
+  private standAside(): void {
+    const paused = this.scene.isActive('Pause') || this.scene.isActive('Settings');
+    const told = [
+      this.lines,
+      this.lineTag,
+      this.narration,
+      this.narrationPlate,
+      this.narrationMark,
+    ];
+    for (const one of told) {
+      one.setVisible(!paused);
+    }
+  }
+
+  /** The lesson comes and goes, and its keys go down as they are pressed. */
+  private stepLesson(dt: number): void {
+    // The line about the sound stands in the same place, and comes first.
+    const want = this.lessonNow && this.soundHint === null ? 1 : 0;
+    const step = dt / LESSON_FADE;
+    this.lessonShown =
+      want > this.lessonShown
+        ? Math.min(1, this.lessonShown + step)
+        : Math.max(want, this.lessonShown - step);
+    this.lessonTag.setAlpha(this.lessonShown);
+    if (this.lessonShown > 0) this.lessonCaps?.light((action) => app.actions.isDown(action));
   }
 
   /** Where the lines of the top corners stand with nothing in their way. */
@@ -547,7 +630,7 @@ export class HudScene extends Phaser.Scene {
   private speakOf(device: Device): void {
     this.device = device;
     if (this.promptWanted) this.prompt(this.promptSays, this.promptAction);
-    if (this.hint !== 'done') this.writeHint();
+    if (this.lessonNow) this.drawLesson(this.lessonNow);
   }
 
   /** "Text size" changed from the pause menu's settings: every line takes its new size. */
@@ -568,48 +651,27 @@ export class HudScene extends Phaser.Scene {
     this.lineNow = null;
     this.promptText.setText('');
     if (this.promptWanted) this.prompt(this.promptSays, this.promptAction);
-    if (this.hint !== 'done') this.showHint();
+    if (this.lessonNow) this.drawLesson(this.lessonNow);
   }
 
-  /** Prompts always name the player's own keys, or the buttons of their gamepad. */
-  private hintLine(): string {
-    if (this.hint === 'sound') return t('hint.sound');
-    if (this.hint === 'move') {
-      return t('play.hint.move', {
-        up: app.actionKey('moveUp'),
-        left: app.actionKey('moveLeft'),
-        down: app.actionKey('moveDown'),
-        right: app.actionKey('moveRight'),
-      });
-    }
-    if (this.hint === 'steer') {
-      return t('prompt.steer', { up: app.actionKey('moveUp'), down: app.actionKey('moveDown') });
-    }
-    if (this.hint === 'dart') return t('play.hint.dart', { key: app.actionKey('tailFlip') });
-    if (this.hint === 'pause') return t('play.hint.pause', { key: app.actionKey('pause') });
-    return '';
-  }
-
-  private showHint(): void {
-    this.writeHint();
-    const shown = [this.hintText, this.hintPlate, this.hintPicture];
-    for (const one of shown) one.setAlpha(0);
-    this.tweens.add({ targets: shown, alpha: 1, duration: 600 });
-  }
-
-  private writeHint(): void {
-    const line = this.hintLine();
+  private showSoundHint(): void {
+    const line = t('hint.sound');
     this.hintText.setText(line);
     this.hintPlate.clear();
-    if (line !== '') {
-      const width = this.hintText.width + 56;
-      this.hintPlate.fillStyle(TINTS.paper, 0.72);
-      const h = 56 * this.textScale;
-      this.hintPlate.fillRoundedRect(GAME_WIDTH / 2 - width / 2, HINT_Y - h / 2, width, h, h / 2);
-    }
-    const action = this.hint === 'dart' ? 'tailFlip' : this.hint === 'pause' ? 'pause' : null;
-    this.layPicture(this.hintPicture, this.hintText, action);
-    app.touch.ask(action);
+    const width = this.hintText.width + 56;
+    this.hintPlate.fillStyle(TINTS.paper, 0.72);
+    const h = 56 * this.textScale;
+    this.hintPlate.fillRoundedRect(GAME_WIDTH / 2 - width / 2, HINT_Y - h / 2, width, h, h / 2);
+    this.tweens.add({ targets: [this.hintText, this.hintPlate], alpha: 1, duration: 600 });
+  }
+
+  /** The line about the sound goes once the sound has started, or after a while. */
+  private stepSoundHint(dt: number): void {
+    if (this.soundHint === null) return;
+    this.soundHint += dt;
+    if (this.silent && this.soundHint <= SOUND_HINT) return;
+    this.soundHint = null;
+    this.tweens.add({ targets: [this.hintText, this.hintPlate], alpha: 0, duration: 500 });
   }
 
   /** Lays a button's picture in the room a line keeps for it, or hides it where there is none. */
@@ -630,25 +692,5 @@ export class HudScene extends Phaser.Scene {
       .setTexture(ensureTexture(this, image))
       .setDisplaySize(size, size)
       .setPosition(line.x - line.width / 2 + before + gap / 2, line.y);
-  }
-
-  /** The first hints end now, as the spawning begins: nothing is asked of the player there. */
-  endHints(): void {
-    if (!this.ready || this.hint === 'done') return;
-    this.nextHint('done');
-  }
-
-  private nextHint(next: Hint): void {
-    this.hint = next;
-    this.hintClock = 0;
-    app.touch.ask(null);
-    this.tweens.add({
-      targets: [this.hintText, this.hintPlate, this.hintPicture],
-      alpha: 0,
-      duration: 500,
-      onComplete: () => {
-        if (next !== 'done') this.showHint();
-      },
-    });
   }
 }

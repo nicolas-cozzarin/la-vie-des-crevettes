@@ -69,16 +69,39 @@ describe('the Drift', () => {
         expect([e.x, e.x + e.w]).toContain(drift.landfall);
       });
 
-      it('takes about two minutes to cross, with about ten seconds of the dark', () => {
+      it('takes about forty seconds to cross, with about six seconds of the dark (T305)', () => {
         const along = (x: number) => (drift.direction > 0 ? x : w - x);
         const flow = DRIFT.motion.flow;
         const crossing = (along(drift.landfall) - along(drift.start.x)) / flow;
-        expect(crossing).toBeGreaterThan(90);
-        expect(crossing).toBeLessThan(150);
+        expect(crossing).toBeGreaterThan(33);
+        expect(crossing).toBeLessThan(42);
         const b = drift.zones.find((zone) => zone.id === 'B')?.zone;
         if (!b) throw new Error('No zone B');
         const dark = Math.min(Math.abs(b.x - drift.start.x), Math.abs(b.x + b.w - drift.start.x));
         expect(dark / flow).toBeGreaterThanOrEqual(DRIFT.yolk);
+        expect(dark / flow).toBeLessThan(8);
+      });
+
+      it('puts motes on the way of a larva that is not steered, once it can eat', () => {
+        const first = drift.clouds.filter(({ zone }) => {
+          const { start } = drift;
+          return start.y > zone.y && start.y < zone.y + zone.h && zone.h < h / 3;
+        });
+        expect(first.length).toBeGreaterThan(0);
+      });
+
+      it('has what lies along the way before the larva lands', () => {
+        const along = (x: number) => (drift.direction > 0 ? x : w - x);
+        const from = along(drift.start.x);
+        const to = along(drift.landfall);
+        for (const one of [...drift.copepods, ...drift.bells, ...drift.shafts]) {
+          expect(along(one.x)).toBeGreaterThan(from);
+          expect(along(one.x)).toBeLessThan(to);
+        }
+        expect(DRIFT.lateAt).toBeGreaterThan(from);
+        expect(DRIFT.lateAt).toBeLessThan(along(drift.haze.from));
+        expect(along(drift.haze.from)).toBeLessThan(to);
+        expect(along(drift.haze.to)).toBeGreaterThanOrEqual(to);
       });
 
       it('keeps everything in the water', () => {

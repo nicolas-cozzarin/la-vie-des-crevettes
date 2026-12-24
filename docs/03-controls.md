@@ -55,6 +55,34 @@ Prompts in the game always show the player's current binding. They never hard-co
 
 A prompt for an action appears the first three times the action is possible, then stops. While an aim of the story asks for the action, its prompt comes each time (doc 12, "The aim"; T301).
 
+## Lessons
+
+The buttons are taught one at a time, each the first time it is of use (D58, T306). A lesson is a small card at the foot of the picture: the keys, drawn as keys, and a few words. The keys go down as the player presses them. Once it has been done the card turns green with a tick, and goes.
+
+| Lesson | Comes when | Is learned by |
+|--------|------------|---------------|
+| `steer` | The Drift begins. The player's own larva is lit more brightly meanwhile | Steering for 1 s |
+| `grains` | The larva can eat, and green grains are near | Eating three |
+| `move` | The mangrove begins | Moving for 1.5 s |
+| `eat` | Food is in reach | Eating for 0.8 s |
+| `sense` | The story asks for it | Sensing for 0.8 s |
+| `hide` | Beside cover, once she has eaten. At once when a hunter is there | Tucking in |
+| `burrow` | The story asks for it, on sand | Digging in |
+| `greet` | Another shrimp is close enough | Greeting one |
+| `dart` | A quiet moment. At once when a hunter chases her in the open | One tail flip |
+| `journal`, `pause` | A quiet moment. `pause` first in the light of the Drift | Opening it |
+
+- Doing it unasked counts, so nobody is taught what they already do.
+- A lesson stays until it is learned, or until it cannot be done here any more. Those that nothing in the story needs (`steer`, `grains`, `dart`, `journal`, `pause`) go by themselves after 8 to 16 s, and come once more at most, in another place.
+- One at a time, with 1.5 s between two. A hunter's lesson takes the place of any other. While a prompt asks for another button, no lesson covers it. While a lesson shows, the prompt waits.
+- They come in the free life and in explore mode too, and not on the farm, where each aim brings its own key.
+- What has been learned is kept with the life, and the next generation keeps it. "New life" teaches again: it may be someone else's turn.
+- For a finger the card shows the picture on the button, and the button lights up. For a gamepad it shows its button.
+
+**All the commands.** The pause menu lists every command beside its lines: its keys, its name and what it is for (T308). It follows the player's own keys, the device in hand, and Hold or Toggle.
+
+A key held to eat goes on to the next patch in reach when one is eaten bare (T309).
+
 ## Keyboard behaviour in the page
 
 - The game takes keyboard focus after the player clicks "Play". The same click unlocks audio, which browsers block until a first interaction.

@@ -241,6 +241,9 @@ export interface TagSnapshot {
 
 /** What the browser test can ask about the lines in the top corners (T168). */
 export interface HudSnapshot {
+  /** The button being taught, and whether the player has just done it (D58). */
+  lesson: string | null;
+  lessonDone: boolean;
   /** The small line at the right, and the mood's name at the left, or null while they do not show. */
   line: TagSnapshot | null;
   word: TagSnapshot | null;

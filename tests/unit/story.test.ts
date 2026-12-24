@@ -39,6 +39,19 @@ describe('narration', () => {
     expect(narration.current?.key).toBe('fact');
   });
 
+  it('names the lines it holds back, so that the next place can say them (T305)', () => {
+    const narration = queue();
+    narration.say('must');
+    narration.say('fact');
+    expect(narration.heldBack).toEqual([]);
+    narration.holdYielding = true;
+    expect(narration.heldBack).toEqual(['fact']);
+    run(narration, 10);
+    // Held for good: nothing shows, and it is still named.
+    expect(narration.current).toBeNull();
+    expect(narration.heldBack).toEqual(['fact']);
+  });
+
   it('tells whether a line that yields is on screen, or waits and may begin (T254)', () => {
     const narration = queue();
     expect(narration.yielding).toBe(false);

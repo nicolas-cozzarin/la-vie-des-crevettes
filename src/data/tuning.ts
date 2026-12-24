@@ -1371,6 +1371,29 @@ export const PLACE_NAME = {
  */
 export const HABIT = { halve: 0.5, forget: 180, unminded: 0.02 };
 
+/**
+ * The buttons taught as they are first needed (doc 03, "Lessons"; T306).
+ * Seconds, but `grains`: how many are eaten before that lesson is done.
+ */
+export const LESSON = {
+  rest: 1.5,
+  tick: 1.2,
+  linger: 1,
+  optional: {
+    steer: { stay: 12, times: 1 },
+    grains: { stay: 16, times: 1 },
+    dart: { stay: 10, times: 2 },
+    journal: { stay: 10, times: 2 },
+    pause: { stay: 8, times: 2 },
+  },
+  /** How long each has to be done before it counts as learned. */
+  steering: 1,
+  moving: 1.5,
+  eating: 0.8,
+  sensing: 0.8,
+  grains: 3,
+};
+
 /** The controls for a finger, in CSS pixels (doc 03; T162). The buttons are in `src/data/touch.ts`. */
 export const TOUCH = {
   /** The stick: its width, how far its knob goes, the still middle, and where it waits for a thumb. */
@@ -1637,10 +1660,10 @@ export const MOLT = {
 /** The Drift, chapter 0 (doc 11, "Chapter 0. Drift"; doc 10, "The larva"). Pixels and seconds. */
 export const DRIFT = {
   motion: {
-    /** About 75 px per second: the crossing takes about two minutes. */
-    flow: 75,
-    steer: 110,
-    lean: 45,
+    /** The crossing takes about 38 s, and the whole level about 45 (T305). */
+    flow: 100,
+    steer: 150,
+    lean: 50,
     response: 0.35,
     /** Jerks for the first shape, small pulses for the second, a steady swim for the last. */
     beat: {
@@ -1652,19 +1675,21 @@ export const DRIFT = {
     tilt: 0.5,
   },
   /** Seconds the larva lives on its yolk: it cannot eat and hunger waits (FAO). */
-  yolk: 10,
+  yolk: 6,
   /** The larva's length in each shape (doc 11). */
   length: { early: 44, mid: 56, late: 70 },
   /** Seconds one shape takes to become the next. */
   change: 1.2,
   /** How far along the Drift the larva takes its last shape: early in the shafts. */
-  lateAt: 5300,
+  lateAt: 3000,
   motes: {
     cloud: [6, 12] as [number, number],
     spread: 110,
     size: [14, 36] as [number, number],
     drift: 0.35,
     wobble: 18,
+    /** Pixels: the lesson on the green grains comes with one this near. */
+    taught: 480,
   },
   /** BL: motes brighten within this of the larva. */
   brighten: 1.5,
@@ -1679,12 +1704,20 @@ export const DRIFT = {
     steer: 40,
     /** BL two larvae keep apart. */
     apart: 1.2,
+    /** How far along the Drift they begin to thin out. */
+    thinFrom: 1300,
     reachHaze: 1 / 3,
     /** Their length, as a share of the player's: 40 to 70 px at the middle shape. */
     size: [0.8, 1.2] as [number, number],
     /** BL: touching another larva. */
     touch: 0.8,
   },
+  /**
+   * How the player's own larva is told from the others: a soft light round it,
+   * `size` times its length across, at rest and while steering is taught, and
+   * how much of the others shows.
+   */
+  you: { size: 3.6, steady: 0.28, taught: 0.7, others: 0.6 },
   copepod: { every: [2, 4] as [number, number], hop: 84, hopTime: 0.25, drift: 0.35 },
   bell: { breathe: 5, drift: 0.25, open: 0.12 },
   /** Specks: how many, and the share of the flow each of the three layers drifts at. */
@@ -1693,8 +1726,11 @@ export const DRIFT = {
   ahead: 0.16,
   /** The brown haze at its thickest. */
   haze: 0.55,
-  /** Landfall: seconds to settle, how much nearer the view sinks, seconds of the fade. */
-  landfall: { settle: 3, sink: 1.15, fade: 1.5 },
+  /**
+   * Landfall: seconds to settle, how much nearer the view sinks, seconds of the
+   * fade, and the longest it waits for the narrator before the fade (T305).
+   */
+  landfall: { settle: 3, sink: 1.15, fade: 1.2, longest: 6 },
 };
 
 /**

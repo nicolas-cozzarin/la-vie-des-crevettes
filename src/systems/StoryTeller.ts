@@ -4,7 +4,7 @@ import type { DayPhase } from '../core/feelings/types';
 import type { GameEvents } from '../core/gameEvents';
 import type { GateMomentStage } from '../core/pond/moment';
 import { Story, type StoryEvent } from '../core/progress/Story';
-import { isFree, type Life } from '../core/progress/life';
+import { hasEaten, isFree, type Life } from '../core/progress/life';
 import type { AreaId, FoodKind } from '../core/world/kinds';
 import { CHAPTERS } from '../data/challenges';
 import { STORY_STEPS } from '../data/story';
@@ -171,7 +171,7 @@ export class StoryTeller {
 
     on('mood:changed', ({ who, to }) => {
       if (who !== PLAYER) return;
-      if (to === 'content' && !life.narrated.has('narr.c0.taste')) return;
+      if (to === 'content' && !hasEaten(life)) return;
       if (to !== 'calm') this.narrator.say(`narr.mood.${to}`);
     });
     on('card:unlocked', ({ id }) => this.narrator.fact(id));

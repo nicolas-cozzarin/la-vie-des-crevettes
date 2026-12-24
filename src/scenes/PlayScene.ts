@@ -48,6 +48,7 @@ import { inThin, thinPlaces } from '../core/world/thinWater';
 import { sideToward, Stung, type Anemone } from '../core/creatures/anemone';
 import { atSide, gapToRect, inRect, ZoneTracker, type Rect } from '../core/world/zones';
 import { isFree, lifeAfter, newLife, type Life } from '../core/progress/life';
+import type { LessonId } from '../core/progress/lessons';
 import type { StoryMoment } from '../core/progress/storyAims';
 import { isWayOpen } from '../core/progress/wayOut';
 import { Spawning, type SpawnPhase } from '../core/spawn/Spawning';
@@ -96,6 +97,7 @@ import {
   HABIT,
   HIDE,
   HUNGER,
+  LESSON,
   LOSSES,
   MOLT,
   MOOD,
@@ -139,6 +141,7 @@ import { keepLife, keepOtherLife } from '../systems/keep';
 import { Molting } from '../systems/Molting';
 import { ProgressKeeper } from '../systems/ProgressKeeper';
 import { FieldNotes } from '../systems/FieldNotes';
+import { KeyTeacher } from '../systems/KeyTeacher';
 import { LeafShadows } from '../systems/LeafShadows';
 import { Narrator } from '../systems/Narrator';
 import { StoryGuide } from '../systems/StoryGuide';
@@ -191,12 +194,15 @@ export interface PlayData {
   from?: PlayableArea;
   /** The colour it fades in from: black, unless the place before ended in light, as the bag does. */
   arrivingFrom?: { r: number; g: number; b: number };
+  /** Cards found in the place before whose facts were not said there: said here, after the first line (T305). */
+  facts?: readonly string[];
   /** "Another pond" (D51): what has changed in the farm's pond so far. Left out, the farm's own life. */
   changes?: readonly PondChange[];
 }
 
 /** The player's shrimp on the event bus. */
 const PLAYER = 'player';
+const NOTHING: ReadonlySet<LessonId> = new Set();
 /** How firmly the antennae turn to where the pond draws the shrimp, 0 to 1. */
 const CALLED = 0.75;
 /** BL from the gate within which the wild one at its screen can be seen. */
@@ -260,6 +266,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   /** The free life: every way out open, and no story steps (doc 02; T163). */
   private free = false;
   private arrivingFrom = { r: 0, g: 0, b: 0 };
+  private factsBefore: readonly string[] = [];
   private start: { x: number; y: number } | null = null;
   private area!: AreaDef;
   private loaded!: LoadedArea;
@@ -449,6 +456,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private teller: StoryTeller | null = null;
   /** The story's aim, small on the screen. None in the free life, nor on the farm, which has its own (D57). */
   private guide: StoryGuide | null = null;
+  /** The buttons, taught as they are first of use (D58). None on the farm, where they are known. */
+  private teacher: KeyTeacher | null = null;
   private arrow: WayArrow | null = null;
 
   constructor() {
@@ -468,6 +477,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.from = data.from;
     this.free = !this.explore && storyArea(this.areaId) !== null && isFree(this.life);
     this.arrivingFrom = data.arrivingFrom ?? { r: 0, g: 0, b: 0 };
+    this.factsBefore = data.facts ?? [];
   }
 
   preload(): void {
@@ -777,8 +787,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       camera.fadeIn(STORY.leaveFade * 1000, r, g, b);
     }
 
-    // In the other life's pond the keys are known: no first hints.
-    this.scene.launch('Hud', { larva: false, hints: !farmPlace(this.areaId) });
+    // Said each time: a scene launched with nothing keeps what it was launched with before.
+    this.scene.launch('Hud', { dark: false });
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: this.areaId,
@@ -816,6 +826,11 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.narrator = null;
     this.teller = null;
     this.guide = story ? new StoryGuide(() => this.hud) : null;
+    const teacher = new KeyTeacher(() => this.hud, life);
+    this.teacher = farmPlace(this.areaId) || teacher.finished ? null : teacher;
+    this.bus.on('greeting', ({ a, b }) => {
+      if (a === PLAYER || b === PLAYER) this.teacher?.did('greet');
+    });
     this.arrow = story ? new WayArrow(this) : null;
     if (place) {
       const narrator = new Narrator(() => this.hud, life.narrated, life.placesSeen);
@@ -843,8 +858,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       }
       narrator.enter(place);
       this.teller.arrive();
-      // Cards that arriving unlocked: their facts follow the place's first line (D48).
-      for (const id of this.keeper.cardsOnArrival) narrator.fact(id);
+      // Cards that arriving unlocked, or the last moments of the place before: their facts follow the place's first line (D48).
+      for (const id of [...this.factsBefore, ...this.keeper.cardsOnArrival]) narrator.fact(id);
       if (this.day) this.teller.dayPhase(this.day.phase, false);
     }
     // The other life: an aim at a time, what comes of it, and the facts (D48, D50).
@@ -1042,10 +1057,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     if (this.white) return;
 
     if (actions.justPressed('pause')) {
+      this.teacher?.did('pause');
       this.openPause();
       return;
     }
     if (actions.justPressed('journal')) {
+      this.teacher?.did('journal');
       this.openJournal();
       return;
     }
@@ -1313,7 +1330,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       depth: this.activity.burrowDepth,
     });
     this.follow(frame);
-    this.hud?.track(frame, own.x !== 0 || own.y !== 0, darted && !locked);
+    this.teach(frame, own, locked, darted && !locked);
     this.keep(frame, own, locked);
   }
 
@@ -1818,10 +1835,65 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       this.promptNow = key;
       const says = key;
       this.hud?.prompt(
-        says === null ? null : () => t(says, { key: app.actionKey(action) }),
+        says === null ? null : () => t(says, { key: app.actionKey(action), how: app.how(action) }),
         action,
       );
     }
+  }
+
+  /**
+   * The buttons, one at a time, each the first time it is of use (doc 03,
+   * "Lessons"; T306): what the player has done now, and what could be done.
+   */
+  private teach(dt: number, own: { x: number; y: number }, locked: boolean, darted: boolean): void {
+    const { teacher, activity } = this;
+    if (!teacher) return;
+    if (own.x !== 0 || own.y !== 0) teacher.doing('move', dt, LESSON.moving);
+    if (this.ate) teacher.doing('eat', dt, LESSON.eating);
+    if (activity.name === 'sensing') teacher.doing('sense', dt, LESSON.sensing);
+    // Waking under cover after being cornered is not the player's doing.
+    if (activity.tucked && app.actions.isDown('hide')) {
+      teacher.did(activity.name === 'burrowing' ? 'burrow' : 'hide');
+    }
+    if (darted) teacher.did('dart');
+    const free = !locked && activity.name === 'free' && !this.leaving;
+    teacher.update(
+      dt,
+      free ? this.teachable(teacher) : NOTHING,
+      free ? this.urgent(teacher) : null,
+    );
+  }
+
+  private teachable(teacher: KeyTeacher): ReadonlySet<LessonId> {
+    const can = new Set<LessonId>(['move']);
+    const { activity } = this;
+    const { x, y } = this.motion;
+    const input = this.activityInput(0, { x: 0, y: 0 }, false);
+    const fed = teacher.knows('eat');
+    // A prompt that asks for another button is not covered by a lesson.
+    const clear = (prompt: string) => this.promptNow === null || this.promptNow === prompt;
+    if (!fed && activity.grazeable(input, this.edible)) can.add('eat');
+    if (this.teller?.wantsSense || (this.explore && fed && clear('prompt.sense'))) can.add('sense');
+    if (fed && clear('prompt.hide') && activity.canHide(x, y, this.loaded.covers)) can.add('hide');
+    if (this.teller?.wantsBurrow && activity.canBurrow(x, y, this.shelters, this.onSand)) {
+      can.add('burrow');
+    }
+    if (clear('prompt.greet') && activity.greetable(x, y, this.greetable)) can.add('greet');
+    // What nothing asks for yet waits for a quiet moment.
+    if (fed && this.promptNow === null && this.threats.director.stage === 'idle') {
+      can.add('pause');
+      if (teacher.knows('sense')) can.add('dart').add('journal');
+    }
+    return can;
+  }
+
+  /** A hunter is there, and the button that would help is not known yet: to hide here, or to get away. */
+  private urgent(teacher: KeyTeacher): LessonId | null {
+    const { stage, ring } = this.threats.director;
+    if (stage !== 'presence' && stage !== 'chase') return null;
+    const { x, y } = this.motion;
+    if (this.activity.canHide(x, y, this.loaded.covers)) return 'hide';
+    return !teacher.knows('dart') && (ring !== null || stage === 'chase') ? 'dart' : null;
   }
 
   /** In "Another pond", the key of what is asked, once it can be done here (D51). */
@@ -3172,7 +3244,6 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const bed = this.area.bed;
     const coast = bed ? bed.zone.x + bed.zone.w / 2 - this.motion.x : 1;
     this.eggs = new EggCloud(this, this.bodyLengthPx, this.motion, coast);
-    this.hud?.endHints();
     this.answerSpawn(phases);
   }
 

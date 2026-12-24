@@ -204,8 +204,8 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
     camera.centerOn(this.view.x, this.view.y);
     camera.fadeIn(FARM.fade * 1000, 0, 0, 0);
 
-    // The player knows the keys by now: no first hints here.
-    this.scene.launch('Hud', { larva: true, hints: false, dark: look.lightFloor });
+    // The player knows the keys by now: nothing is taught here.
+    this.scene.launch('Hud', { dark: look.lightFloor });
     this.hud = this.scene.get('Hud') as HudScene;
     this.narrator = new Narrator(
       () => this.hud,
@@ -312,7 +312,6 @@ export abstract class FarmRoomScene extends Phaser.Scene implements JournalHost,
       activity: 'free',
     });
     this.follow(frame);
-    this.hud?.track(frame, axis.x !== 0 || axis.y !== 0, false);
   }
 
   /** What the browser test can ask. A room adds its own. */

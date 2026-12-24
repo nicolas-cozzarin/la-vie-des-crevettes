@@ -308,7 +308,8 @@ Almost nothing. Design positions:
 |------|------|------|--------|
 | Narration | Story moments, first moods | Fraunces 36 px, paper colour, soft dark shadow, no plate | In 0.6 s. Holds 4 s plus 0.06 s per letter, or until its spoken line ends plus 1 s if that is longer (D47). Out 0.8 s. At least 20 s between lines, except a first-mood line, which may come at once |
 | Prompt | An action is possible, first three times | Atkinson 30 px on a paper pill, as built | Stays while possible. In and out 0.5 s |
-| Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s, or 7 s for the first card ever, which also says the key of the carnet (T167). One at a time, queued. A low bell, two for an achievement |
+| Lesson | A button is of use for the first time (doc 03, "Lessons"; T306) | A paper card in the prompt's place: the keys, drawn, and a few words. Green with a tick once done | Until it is done. In and out 0.3 s |
+| Small line | A discovery, a challenge moving, an achievement | A paper tag with a 48 px icon and Atkinson 26 px | 4 s, or 7 s for the first card ever (T167). One at a time, queued. A low bell, two for an achievement |
 | Caption | "Captions for sounds" is on | Atkinson 26 px in square brackets, at 85% | As long as the sound, at least 2 s |
 | Mood word | "Name feelings on screen" is on | Atkinson 28 px | 3 s at each change of mood |
 | Aim | During the story, and on the farm | Atkinson on a small paper tag at x 60, y 70. The mood word stands below it | In 0.6 s. Done: a pencil stroke in 0.5 s, 1.4 s more, out 0.8 s |

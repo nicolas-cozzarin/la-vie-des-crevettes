@@ -12,6 +12,7 @@ import type { GameEvents } from '../core/gameEvents';
 import { approach } from '../core/movement/angles';
 import { DriftMotion, type LarvaShape } from '../core/movement/DriftMotion';
 import { isFree, newLife, type Life } from '../core/progress/life';
+import type { LessonId } from '../core/progress/lessons';
 import { WithTheTide } from '../core/progress/teach';
 import { debugRequested, drawnRequested } from '../platform/address';
 import { onPageLeave } from '../platform/pageLeave';
@@ -21,10 +22,21 @@ import { inRect } from '../core/world/zones';
 import { driftFor, driftPoint, type DriftDef } from '../data/drift';
 import { FOODS } from '../data/foods';
 import { paintedFile, paintedIn } from '../data/painted';
-import { CAMERA, CURIOSITY, DRIFT, FEELINGS, FRAME, HUNGER, MOOD, TEACH } from '../data/tuning';
+import {
+  CAMERA,
+  CURIOSITY,
+  DRIFT,
+  FEELINGS,
+  FRAME,
+  HUNGER,
+  LESSON,
+  MOOD,
+  TEACH,
+} from '../data/tuning';
 import { debugState } from '../debug';
 import { t } from '../i18n';
 import { DriftTeller } from '../systems/DriftTeller';
+import { KeyTeacher } from '../systems/KeyTeacher';
 import { AudioDirector } from '../systems/AudioDirector';
 import { MoodPresenter } from '../systems/MoodPresenter';
 import { Narrator } from '../systems/Narrator';
@@ -73,6 +85,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   /** How visible each shape's picture is, crossfading as the larva changes. */
   private shapeAlpha: Record<LarvaShape, number> = { early: 1, mid: 0, late: 0 };
   private bodies!: Record<LarvaShape, Phaser.GameObjects.Image>;
+  /** A soft light round the player's larva, so it is told from the others at a glance. */
+  private light!: Phaser.GameObjects.Image;
   private clock = 0;
   private zone = 'A';
 
@@ -104,13 +118,16 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   private teller: DriftTeller | null = null;
   /** The story's aim, small on the screen. None in the free life (D57). */
   private guide: StoryGuide | null = null;
+  /** The first two things to learn: steering, and what the green grains are (D58). */
+  private teacher: KeyTeacher | null = null;
   private keeper!: ProgressKeeper;
   /** The yolk was still there on the last frame. */
   private hadYolk = true;
   private hud: HudScene | null = null;
   private view = { x: 0, y: 0 };
-  /** Landfall: seconds since it began, or null before. */
+  /** Landfall: seconds since it began, or null before, and since its line came on screen. */
   private landing: number | null = null;
+  private landSaid = 0;
   private leaving = false;
   private sink = 1;
   /** "With the tide" (T159): how long the larva has swum against the flow. */
@@ -138,6 +155,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     const random = seededRandom(Date.now() >>> 0);
     this.clock = 0;
     this.landing = null;
+    this.landSaid = 0;
     this.leaving = false;
     this.sink = 1;
     this.tide = new WithTheTide(TEACH.tide);
@@ -212,7 +230,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
         apart: larvae.apart * bl,
       },
       start,
-      { start: this.atAlong(1500), haze: def.haze.from, end: def.landfall },
+      { start: this.atAlong(larvae.thinFrom), haze: def.haze.from, end: def.landfall },
       def.size.h,
       flow,
       random,
@@ -223,7 +241,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       const image = this.add
         .image(larva.x, larva.y, ensureTexture(this, `larva.${this.shape}`))
         .setDepth(DEPTH.midWater + 4)
-        .setAlpha(0.85);
+        .setAlpha(DRIFT.you.others);
       this.larvaImages.set(larva, image);
       const [least, most] = larvae.size;
       this.larvaSize.set(larva, least + (most - least) * random());
@@ -236,6 +254,11 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       late: this.add.image(start.x, start.y, ensureTexture(this, 'larva.late')),
     };
     for (const shape of SHAPES) this.bodies[shape].setDepth(DEPTH.midWater + 6);
+    this.light = this.add
+      .image(start.x, start.y, ensureTexture(this, 'fx.glow'))
+      .setBlendMode(Phaser.BlendModes.ADD)
+      .setDepth(DEPTH.midWater + 5)
+      .setAlpha(0);
 
     // Light from above in the shafts; shadows of leaves and roots in the haze.
     this.shafts = def.shafts.map((shaft, index) => {
@@ -318,7 +341,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.view = { x: this.lookAt().x, y: start.y };
     this.aim();
 
-    this.scene.launch('Hud', { larva: true });
+    // Said each time: a scene launched with nothing keeps what it was launched with before.
+    this.scene.launch('Hud', { dark: false });
     this.hud = this.scene.get('Hud') as HudScene;
     this.audio = new AudioDirector(this, {
       area: 'drift',
@@ -327,6 +351,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       walkSpeed: 1,
     });
 
+    const teacher = new KeyTeacher(() => this.hud, this.life);
+    this.teacher = teacher.finished ? null : teacher;
     this.narrator = null;
     this.teller = null;
     this.guide = null;
@@ -405,10 +431,12 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
   override update(_time: number, deltaMs: number): void {
     const actions = app.actions;
     if (!this.leaving && actions.justPressed('pause')) {
+      this.teacher?.did('pause');
       this.openPause();
       return;
     }
     if (!this.leaving && actions.justPressed('journal')) {
+      this.teacher?.did('journal');
       this.openJournal();
       return;
     }
@@ -452,6 +480,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     this.enterZone();
     this.changeShape(frame);
     this.drawLarva();
+    this.drawLight(frame);
     this.drawWater(frame);
     this.rim.set(this.rimmed());
     this.rim.update(frame);
@@ -498,8 +527,27 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       activity: 'free',
     });
     this.follow(frame);
-    this.hud?.track(frame, axis.y !== 0 || axis.x !== 0, false);
-    this.land();
+    this.teach(frame, axis);
+    this.land(frame);
+  }
+
+  /**
+   * What the larva can be taught now (doc 03, "Lessons"; T306): to steer, then
+   * to touch the green grains once some are near, then, in the light, where the menu is.
+   */
+  private teach(dt: number, axis: { x: number; y: number }): void {
+    const { teacher } = this;
+    if (!teacher) return;
+    if (axis.x !== 0 || axis.y !== 0) teacher.doing('steer', dt, LESSON.steering);
+    if (this.eaten >= LESSON.grains) teacher.did('grains');
+    const can = new Set<LessonId>();
+    if (this.landing === null) {
+      can.add('steer');
+      const near = this.motes.nearest(this.motion.x, this.motion.y)?.distance ?? Infinity;
+      if (!this.yolk && near <= DRIFT.motes.taught) can.add('grains');
+      if (this.zone === 'C') can.add('pause');
+    }
+    teacher.update(dt, can);
   }
 
   /** How far along the Drift a point is, the way the water runs. */
@@ -544,6 +592,8 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     if (zone === this.zone) return;
     this.zone = zone;
     this.bus.emit('zone:entered', { area: 'drift', zone });
+    // A card's fact begun from here on would still be told at landfall (T305).
+    if (zone === 'D') this.narrator?.holdFacts(true);
   }
 
   /** The larva changes shape: the first after its yolk, the last early in the shafts. */
@@ -717,6 +767,17 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     }
   }
 
+  /** The light round the player's larva: brighter while it is taught to steer. */
+  private drawLight(dt: number): void {
+    const { size, steady, taught } = DRIFT.you;
+    const steering = this.teacher?.shown?.id === 'steer';
+    const want = steering ? taught : steady;
+    this.light
+      .setPosition(this.motion.x, this.motion.y)
+      .setScale((size * this.length) / this.light.width)
+      .setAlpha(this.light.alpha + (want - this.light.alpha) * approach(dt, 0.5));
+  }
+
   /** The water and what floats in it, for this frame. */
   private drawWater(dt: number): void {
     const camera = this.cameras.main;
@@ -808,11 +869,16 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
     return nearest ? { x: nearest.mote.x, y: nearest.mote.y, distance: nearest.distance } : null;
   }
 
-  /** Landfall: the larva settles, the view sinks, and the mangrove begins. */
-  private land(): void {
+  /**
+   * Landfall: the larva settles, the view sinks, and the mangrove begins. Its
+   * line is heard. A card's fact that has not been said yet does not keep the
+   * player waiting here: the mangrove says it (T305).
+   */
+  private land(dt: number): void {
     if (this.landing === null) {
       if (this.along(this.motion.x) >= this.along(this.def.landfall)) {
         this.landing = 0;
+        this.narrator?.holdFacts(true);
         this.teller?.landed();
         this.keeper.count('landfalls');
         if (this.tide.carried) this.keeper.count('landfallsCarried');
@@ -820,7 +886,11 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
       return;
     }
     const settled = this.landing >= DRIFT.landfall.settle;
-    const told = !this.narrator?.busy;
+    const { narrator } = this;
+    const facts = narrator?.heldFacts ?? [];
+    if (narrator?.showing === 'narr.c0.land') this.landSaid += dt;
+    // Only held facts can still be waiting while nothing shows.
+    const told = (narrator?.showing ?? null) === null || this.landSaid >= DRIFT.landfall.longest;
     if (this.leaving || !settled || !told) return;
     this.leaving = true;
     const camera = this.cameras.main;
@@ -832,6 +902,7 @@ export class DriftScene extends Phaser.Scene implements JournalHost, GameHost {
         area: 'mangrove',
         explore: this.explore,
         life: this.explore ? undefined : this.life,
+        facts,
       });
     });
   }

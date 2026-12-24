@@ -410,7 +410,7 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
 
 **Seen from far** (T322). Over the blue the view draws back to 0.62 of its zoom. The others show as pale shapes near the edge of the view, on their side, small; they grow and slide to their true place as she nears.
 
-**The fish** (T321). It comes from below or above, a little ahead of her, once she is past x 10600. Nothing there to hide under: a tail flip or the others are the way out, and from the moment she is among them until she leaves the gathering it does not tell her apart. Caught, she wakes 8 BL further along the current. The numbers are those of doc 10.
+**The fish** (T321). It comes from ahead, a little below or above, once she is past x 10600, turns and follows, in view nearly all the time. Nothing there to hide under: a tail flip or the others are the way out, and from the moment she is among them until she leaves the gathering it does not tell her apart. Caught, she wakes 8 BL further along the current. The numbers are those of doc 10.
 
 | Zone | What is there | What happens |
 |------|---------------|--------------|

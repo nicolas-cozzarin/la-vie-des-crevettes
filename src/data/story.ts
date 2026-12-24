@@ -199,6 +199,8 @@ export const NARRATION_LINES: Readonly<Record<string, NarrationLine>> = {
   // card comes on a moment that has its own line; they yield, so that the
   // moment's own lines come first.
   ...Object.fromEntries(CARDS.map((card) => [`fact.${card.id}`, { must: true, yields: true }])),
+  // `narr.c1.molt` has just told what brings this one, and the shell is soon hard (T328).
+  'fact.molt': { must: true, yields: true, told: true },
 };
 
 /**

@@ -180,7 +180,9 @@ describe('the cards of What shrimp feel', () => {
     for (const card of CARDS) {
       const key = `fact.${card.id}`;
       both(key);
-      expect(NARRATION_LINES[key], key).toEqual({ must: true, yields: true });
+      // The shell's alone begins at once: a line has just told what brings it (T328).
+      const told = card.id === 'molt' ? { told: true } : {};
+      expect(NARRATION_LINES[key], key).toEqual({ must: true, yields: true, ...told });
       const words = (en as Record<string, string>)[key]?.split(/\s+/).length ?? 0;
       expect(words, key).toBeLessThanOrEqual(18);
       // A fact is said plainly: no "in a study" (the author, 2026-11-28).

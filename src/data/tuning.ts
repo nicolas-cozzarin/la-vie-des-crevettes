@@ -321,13 +321,13 @@ export const SEA = {
   /** Over open water the view draws back to this share of its usual zoom, in about so many seconds (T322). */
   view: { share: 0.62, seconds: 1.6 },
   /** The others seen from far off (T322): see `AfarTuning`. Their size and how they spread are shares of the true ones. */
-  afar: { edge: 0.76, from: 1.5, full: 2.3, least: 0.34, alpha: 0.6, size: 1, spread: 0.8 },
+  afar: { edge: 0.76, from: 1.5, full: 2.3, least: 0.34, alpha: 0.85, size: 1.6, spread: 1 },
   /** With this many others this close, a hunter no longer tells her apart (T321). BL. */
   among: { near: 4, count: 3 },
   /** Caught where there is no shelter, she wakes this much further along the way. BL. */
   carriedOn: 8,
-  /** Radians off the way the water runs, for a fish that comes across it: from the side, a little ahead. */
-  fishAside: 1.1,
+  /** Radians off the way the water runs, for a fish that comes across it: from ahead, to one side, so that it stays in view. */
+  fishAside: 0.5,
   /** Seconds of her swim ahead of her that the fish makes for over open water, so that it meets her. */
   fishAhead: 1.2,
 };
@@ -1770,7 +1770,7 @@ export const MOLT = {
   shelter: 1.2,
   /** A life's first molt, which the narrator explains, and every later one (T327). */
   molt: 8,
-  soft: 14,
+  soft: 15,
   later: { molt: 6, soft: 10 },
   hardened: 2,
   scratch: 0.6,

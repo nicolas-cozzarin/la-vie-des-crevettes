@@ -1868,13 +1868,15 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { x, y } = this.motion;
     const input = this.activityInput(0, { x: 0, y: 0 }, false);
     const fed = teacher.knows('eat');
+    // A prompt that asks for another button is not covered by a lesson.
+    const clear = (prompt: string) => this.promptNow === null || this.promptNow === prompt;
     if (!fed && activity.grazeable(input, this.edible)) can.add('eat');
-    if (this.teller?.wantsSense || (this.explore && fed)) can.add('sense');
-    if (fed && activity.canHide(x, y, this.loaded.covers)) can.add('hide');
+    if (this.teller?.wantsSense || (this.explore && fed && clear('prompt.sense'))) can.add('sense');
+    if (fed && clear('prompt.hide') && activity.canHide(x, y, this.loaded.covers)) can.add('hide');
     if (this.teller?.wantsBurrow && activity.canBurrow(x, y, this.shelters, this.onSand)) {
       can.add('burrow');
     }
-    if (activity.greetable(x, y, this.greetable)) can.add('greet');
+    if (clear('prompt.greet') && activity.greetable(x, y, this.greetable)) can.add('greet');
     // What nothing asks for yet waits for a quiet moment.
     if (fed && this.promptNow === null && this.threats.director.stage === 'idle') {
       can.add('pause');

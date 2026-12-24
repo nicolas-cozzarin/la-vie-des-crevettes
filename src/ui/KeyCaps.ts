@@ -19,6 +19,8 @@ export interface CapGroup {
 /** Between two keys, and between two groups with the word "or" in the middle, as shares of a key. */
 const GAP = 0.12;
 const APART = 0.3;
+/** A round button with a picture is this much larger than a key, so that its picture can be read. */
+const PICTURE = 1.4;
 /** How far a key stands out from its paper, and goes down when pressed. */
 const TALL = 0.08;
 
@@ -30,6 +32,7 @@ interface Drawn {
   x: number;
   y: number;
   w: number;
+  h: number;
   down: boolean;
 }
 
@@ -53,7 +56,10 @@ export class KeyCaps {
     or: string,
   ) {
     const cross = groups.some((group) => group.shape === 'cross');
-    this.height = cross ? size * (2 + GAP) : size;
+    const picture = groups.some((group) =>
+      group.caps.some(({ cap }) => cap.kind === 'picture' && !cap.bare),
+    );
+    this.height = cross ? size * (2 + GAP) : picture ? size * PICTURE : size;
     let x = 0;
     groups.forEach((group, index) => {
       if (index > 0) {
@@ -111,8 +117,10 @@ export class KeyCaps {
     const face = scene.add.graphics();
     let mark: Drawn['mark'];
     let w = size;
+    let h = size;
     if (cap.kind === 'picture') {
-      const wide = size * (cap.bare ? 0.9 : 0.74);
+      if (!cap.bare) w = h = size * PICTURE;
+      const wide = cap.bare ? size * 0.9 : w * 0.76;
       mark = scene.add.image(0, 0, ensureTexture(scene, cap.image)).setDisplaySize(wide, wide);
     } else {
       const text = scene.add
@@ -124,7 +132,7 @@ export class KeyCaps {
       mark = text;
     }
     const round = cap.kind !== 'key';
-    const one: Drawn = { action, face, mark, round, x, y, w, down: false };
+    const one: Drawn = { action, face, mark, round, x, y, w, h, down: false };
     face.setVisible(cap.kind !== 'picture' || !cap.bare);
     this.parent.add([face, mark]);
     this.drawn.push(one);
@@ -132,17 +140,17 @@ export class KeyCaps {
     return one;
   }
 
-  private draw({ face, mark, round, x, y, w, down }: Drawn): void {
+  private draw({ face, mark, round, x, y, w, h: whole, down }: Drawn): void {
     const { size } = this;
     const tall = size * TALL;
     const sunk = down ? tall * 0.8 : 0;
-    const h = size - tall;
-    const top = y - size / 2 + sunk;
+    const h = whole - tall;
+    const top = y - whole / 2 + sunk;
     const corner = round ? h / 2 : size * 0.18;
     face.clear();
     // The side of the key, under its face.
     face.fillStyle(TINTS.ink, 0.5);
-    face.fillRoundedRect(x, y - size / 2 + tall, w, h, corner);
+    face.fillRoundedRect(x, y - whole / 2 + tall, w, h, corner);
     face.fillStyle(down ? TINTS.paleGreen : 0xffffff, 1);
     face.lineStyle(Math.max(2, size * 0.04), TINTS.ink, 0.75);
     face.fillRoundedRect(x, top, w, h, corner);

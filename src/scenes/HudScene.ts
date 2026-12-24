@@ -547,6 +547,7 @@ export class HudScene extends Phaser.Scene {
     if (app.settings.textScale !== this.textScale) this.rescale(app.settings.textScale);
     if (app.device !== this.device) this.speakOf(app.device);
     this.keepClear();
+    this.standAside();
     const dt = deltaMs / 1000;
     this.stepSoundHint(dt);
     this.stepLesson(dt);
@@ -569,6 +570,21 @@ export class HudScene extends Phaser.Scene {
     this.word.setAlpha(alpha);
     this.wordPlate.setAlpha(alpha);
     if (out >= WORD_FADE) this.wordAge = -1;
+  }
+
+  /** Over the paused game stand the menu and all the commands: what is told below them would show through. */
+  private standAside(): void {
+    const paused = this.scene.isActive('Pause') || this.scene.isActive('Settings');
+    const told = [
+      this.lines,
+      this.lineTag,
+      this.narration,
+      this.narrationPlate,
+      this.narrationMark,
+    ];
+    for (const one of told) {
+      one.setVisible(!paused);
+    }
   }
 
   /** The lesson comes and goes, and its keys go down as they are pressed. */

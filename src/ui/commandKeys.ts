@@ -7,7 +7,7 @@ const MOVES = ['moveUp', 'moveLeft', 'moveDown', 'moveRight'] as const;
 /** What a stick is drawn as, for a finger and for a gamepad. */
 const STICK: CapGroup = {
   shape: 'row',
-  caps: [{ cap: { kind: 'picture', image: 'touch.stick' }, action: null }],
+  caps: [{ cap: { kind: 'picture', image: 'touch.stick.small' }, action: null }],
 };
 
 /** The keys that move the shrimp, one cross for each slot: or a stick. */

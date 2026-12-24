@@ -49,6 +49,13 @@ export const touchPainters: Record<string, Painter> = {
       head(pen, Math.cos(angle) * 0.8, Math.sin(angle) * 0.8, angle, 0.13, 1.4);
     }
   }),
+  // The same in few strokes, to be read as small as a key: a knob, and an arrowhead each way.
+  'touch.stick.small': painter(96, 0.1, 505, (pen) => {
+    pen.arc(0, 0, 0.2, 0, TAU, 1.2);
+    for (const angle of [0, Math.PI / 2, Math.PI, -Math.PI / 2]) {
+      head(pen, Math.cos(angle) * 0.86, Math.sin(angle) * 0.86, angle, 0.32, 1);
+    }
+  }),
   'touch.pause': painter(96, 0.11, 502, (pen) => {
     pen.line(
       [

@@ -143,6 +143,26 @@ test.describe('chapter 5, the open sea', () => {
     expect(errors).toEqual([]);
   });
 
+  test('leaving with the last shell still to change, the water holds her by the ledge, and the arrow leads back (T324)', async ({
+    page,
+  }) => {
+    test.setTimeout(180_000);
+    const errors = watchErrors(page);
+    await continueLife(page, lifeAt(13720, 2780));
+    await page.keyboard.down('ArrowLeft');
+    await page.waitForFunction(() => window.__lvdc?.player()?.aim === 'shell');
+    await narrationIs(page, 'narr.c1.closed', 60_000);
+    // 20 s without getting nearer to the ledge.
+    await page.waitForFunction(() => window.__lvdc?.player()?.wayShown != null, null, {
+      timeout: 90_000,
+    });
+    const held = await page.evaluate(() => window.__lvdc?.player());
+    await page.keyboard.up('ArrowLeft');
+    expect(held?.x).toBeGreaterThan(11_800);
+    expect(held?.wayShown?.x).toBeGreaterThan(13_000);
+    expect(errors).toEqual([]);
+  });
+
   test('still in the gathering, she spawns; one egg opens, and the next life begins in the Drift', async ({
     page,
   }) => {

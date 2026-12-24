@@ -412,6 +412,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private farOthers: FarOthers | null = null;
   /** The place's currents at their full run, and the share of it that runs now (T320). */
   private fullCurrents: readonly Current[] = [];
+  /** Those that run until the story brings the others on, as they run now (T324). */
+  private holding: Current[] = [];
   private flow = 1;
   /** The facts that the spawning left unsaid, for the next life's Drift (T323). */
   private untold: string[] = [];
@@ -531,6 +533,9 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.area = area;
     this.fullCurrents = placed.currents ?? [];
     this.flow = this.flowGoal;
+    this.holding =
+      this.flow === 0 ? (placed.currentsBefore ?? []).map((current) => ({ ...current })) : [];
+    area.currents?.push(...this.holding);
     this.setClock(cameBack);
     this.tidal = area.shore
       ? new TidalShore(this, area, area.shore, coastSeconds(this.life))
@@ -565,7 +570,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       : null;
     this.streaks = new Streaks(this, area, this.bodyLengthPx);
     // Only now, as the streaks look for water that can run fast.
-    if (area.currentsAfter) runAt(area.currents ?? [], this.fullCurrents, this.flow);
+    if (area.currentsAfter) this.runSea();
     this.snow = area.snow ? new SeaSnow(this, area.snow === 'rises') : null;
     this.specks = area.snow ? null : new WaterSpecks(this, area, this.cameras.main.worldView);
     this.silt = area.silt ? new Silt(this, area, this.loaded.bodyLengthPx, area.silt) : null;
@@ -1745,7 +1750,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
           ((this.area.exits ?? []).some(
             (exit) => !exit.back && !exit.coast && inRect(x, y, exit.zone),
           ) ||
-            atSide(x, y, this.area.size, this.area.openEdges ?? [], STORY.openEdge)),
+            atSide(x, y, this.area.size, this.area.openEdges ?? [], STORY.openEdge) ||
+            (this.flow === 0 && inCurrent(this.holding, x, y))),
         premolt: this.molting.molt.premolt,
         shoalNear: this.shoal.near(x, y, STORY.shoalNear * this.bodyLengthPx),
         burrowed: this.activity.name === 'burrowing' && this.activity.tucked,
@@ -3369,6 +3375,12 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     return this.life.stepsDone.has(currentsAfter) ? 1 : 0;
   }
 
+  /** Sets the currents to their share, and those that hold her back to what is left of it (T320, T324). */
+  private runSea(): void {
+    runAt(this.area.currents ?? [], this.fullCurrents, this.flow);
+    runAt(this.holding, this.area.currentsBefore ?? [], 1 - this.flow);
+  }
+
   /** How far back the view is to be: over open water it sees further, and closes in again for the eggs. */
   private get seaZoomGoal(): number {
     if (this.area.gathering === undefined || this.spawning.running) return 1;
@@ -3392,7 +3404,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     const { area } = this;
     if (this.flow < this.flowGoal) {
       this.flow = Math.min(this.flowGoal, this.flow + dt / SEA.current.come);
-      runAt(area.currents ?? [], this.fullCurrents, this.flow);
+      this.runSea();
     }
     if (area.gathering === undefined) return;
     this.stepAmong(area.gathering);

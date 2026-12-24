@@ -382,6 +382,11 @@ export interface AreaDef {
   currents?: CurrentDef[];
   /** In the story, the currents run once this step is done, coming on over a few seconds (T320). */
   currentsAfter?: string;
+  /**
+   * In the story, currents that run until that step is done and give way as
+   * the others come on: they hold the shrimp back near what the step needs (T324).
+   */
+  currentsBefore?: CurrentDef[];
   /** Food that rides the currents. */
   drifting?: DriftingDef[];
   /**

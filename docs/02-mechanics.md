@@ -151,7 +151,7 @@ Happens at fixed story points, three times in a life.
 1. **Signal.** The narration says the shell feels tight. The shrimp fidgets.
 2. **Shelter.** The player finds cover and holds Hide.
 3. **Molt.** The view comes close. The shell of the head comes off, and the shrimp pulls itself out of the rest (D62).
-4. **Soft.** For 14 s the first time, 10 s later, it moves at half speed and fear rises twice as fast. Bonded companions come close and stay.
+4. **Soft.** For 15 s the first time, 10 s later, it moves at half speed and fear rises twice as fast. Bonded companions come close and stay.
 5. **Hardened.** The shrimp is larger. BL increases, so speed and sense range grow with it.
 
 The old shell drifts away. Nothing eats it.

@@ -211,7 +211,7 @@ Company moves toward the target with a time of 2 s when rising and 20 s when fal
 | `startled` | For 0.35 s after any fear gain of 0.15 or more | A flinch. See below |
 | `wary` | After a fright has passed. See below | Sensitivity times 1.5. Alert posture. No grooming |
 | `premolt` | From the molt signal until the molt begins | Fidgeting. Scratching at the shell |
-| `soft` | For 14 s after a life's first molt, 10 s after a later one | Half speed. Sensitivity times 2. Paler. No threat may start |
+| `soft` | For 15 s after a life's first molt, 10 s after a later one | Half speed. Sensitivity times 2. Paler. No threat may start |
 | `inCurrent` | Standing in a current zone | Antennae and tail fan trail downstream |
 | `breathless` | In thin water, where the water runs short of oxygen at the end of the night (doc 18, `thinWater`; T126) | Comfort target 0.2 lower. Nothing can be eaten and the Eat prompt does not show. Swimming out while it is still thin gives 0.15 comfort at once |
 | `asleep` | By day, 5 s tucked in, dug in or resting, with fear under 0.1, no hunter about and no key but Hide (doc 18, `sleep`; T136) | A fright worth less than 0.15 fear does not reach it. Antennae laid back and still, heart 0.6 beats a second, the screen 15% darker, music and ambience at 0.6. Any other key wakes it; a hunter wakes it with a start |
@@ -640,16 +640,16 @@ Three times in a life, at story points. In the free life, when enough has been e
 | Signal | Until the player shelters | `premolt`. Narration: the shell is too small. The body fidgets and scratches |
 | Shelter | 1.2 s of Hide in any cover | The view comes close. The molt begins. No threat may start from here until `soft` ends |
 | Molt | 8 s for a life's first, 6 s for a later one, no input | The shell of the head comes off, apart from the rest. Two pulls draw out the head and the legs while the tail stays where it was. A last flick folds the tail out, and the body lands about half a length away, beside the old shell. The empty shell stays, pale, in its two parts |
-| Soft | 14 s, or 10 s for a later molt | Half speed. Sensitivity times 2. Paler and more see-through. Companions at Close come within 3 BL and stay |
+| Soft | 15 s, or 10 s for a later molt | Half speed. Sensitivity times 2. Paler and more see-through. Companions at Close come within 3 BL and stay |
 | Hardened | 2 s | The body takes on its colour. It grows by 12%. The view eases out. Hunger +0.2 |
 
 How it gets out is what has been seen in prawns of the same family (VIJAYAN1997, WASSENBERG1984, doc 07): the shell of the head first and apart, then flicks that lift the body out of the rest, which comes off in one piece; then the prawn swims or walks a little way. It comes out on the side with more room. If something pushes it while its tail is still held, the old shell goes with it (T325).
 
 **From close.** The view comes to 2.6 times nearer as the shrimp shelters, 1.4 times with reduced motion, and what covers it clears. It looks at the place where the shrimp will lie beside the old shell, so it does not move while the shrimp comes out. It goes back 2.5 s after the shell is off, or once the narrator has explained it, or as soon as the player moves (T325).
 
-**Explained as it is seen.** `narr.c1.molt` is said as the molt begins, and names the old shell with a label. The card's fact, `fact.molt`, comes as the shell is off, and its second sentence names the new one. Then `narr.c1.soft`, and `narr.c1.hard` as the body hardens. A line that is still on the screen when the next phase begins goes as soon as it has been said (T326).
+**Explained as it is seen.** `narr.c1.molt` is said as the molt begins, and names the old shell with a label. The card's fact, `fact.molt`, comes at once as the shell is off, without the wait of the other facts, and its second sentence names the new one. Then `narr.c1.soft`, whose words are over before the shell is hard (T328), and `narr.c1.hard` as the body hardens. A line that is still on the screen when the next phase begins goes as soon as it has been said (T326).
 
-**The waits** (T327). From Hide to a hard shell, a life's first molt takes 25 s and every later one 19 s; both were 41 s. The later ones have nothing left to explain. The signal comes 12 s after the first greeting and 10 s after the dawn fish, and what follows the molt comes 4 s after it.
+**The waits** (T327). From Hide to a hard shell, a life's first molt takes 26 s and every later one 19 s; both were 41 s. The later ones have nothing left to explain. The signal comes 12 s after the first greeting and 10 s after the dawn fish, and what follows the molt comes 4 s after it.
 
 From the start of `soft` the shrimp is unsteady (doc 18, `unsteady`; T132): it sways as it moves, its body turning up to 0.14 rad and shifting 0.05 BL to the side 1.3 times a second, less when slower. Once it has moved, 2 s standing still on the bed (under 0.15 BL a second, not swimming) find its balance again. A stand before the first move does not count, so the sway is always seen. Finding it counts `afterMolt`, which brings the card "A grain of sand" and inks the balance organ on "Your body". The keys work as usual.
 

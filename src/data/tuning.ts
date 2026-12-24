@@ -1167,6 +1167,18 @@ export const CREATURES = {
     outTime: 1,
     gentle: 1,
   },
+  /** Doc 11, "Barnacles" (T296). BL and seconds. */
+  barnacles: {
+    near: 1.6,
+    rushed: 3,
+    calm: 2,
+    spread: 2,
+    shut: 0.2,
+    open: 0.8,
+    beat: { min: 1.6, max: 2.6 },
+  },
+  /** The mud balls round a crab's burrow (T295): how wide they lie, and how far off they are seen, BL. */
+  pellets: { width: 1.15, seen: 2.6 },
   fish: {
     spread: 1.9,
     wide: 1.3,

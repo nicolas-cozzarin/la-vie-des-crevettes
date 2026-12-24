@@ -15,6 +15,8 @@ export interface Discoverable {
   y: number;
   /** Found by going under it, as the hollow is: the radius of the cover. */
   under?: number;
+  /** For what can only be looked at from further off, as on the bank: BL, in place of its kind's distance. */
+  within?: number;
   /** For an animal that moves: its id in the area file, so its place can follow it. */
   ref?: string;
   /** Out of sight now, as the goby down its burrow: it cannot be found until it is back. */
@@ -126,7 +128,7 @@ export class DiscoveryTracker {
         continue;
       }
       const rule = this.tuning.find[thing.kind];
-      if (distance > rule.distance * this.bodyLengthPx) {
+      if (distance > (thing.within ?? rule.distance) * this.bodyLengthPx) {
         this.near.delete(thing);
         continue;
       }

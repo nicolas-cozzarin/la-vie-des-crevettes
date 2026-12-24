@@ -170,7 +170,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 | `mangrove.mud` | Ground | Repeating tile | Warm brown mud `#5C4630`. Soft darker and lighter patches. Fine silt streaks, small pits, scraps of leaf | Still |
 | `mangrove.sandmud` | Ground, creek mouth | Repeating tile | Paler, greyer, grainier. Blends into the mud | Still |
 | `mangrove.root.a` to `.f` | Obstacle | 1 to 1.7 BL across | A prop root where it enters the mud: a thick dark limb `#3B2A1E` that comes down from the tree and ends, rounded, in the mud. Fine roots spread from the end. A skirt of green-brown algae and a ring of scoured mud lie round it. The limb fades as it rises toward the tree, out of sight above the water. Six pictures, one for each way the limb can come down | Solid at the rounded end. The shrimp slides round it |
-| `mangrove.root.barnacled` | Obstacle | 1 to 1.5 BL | A root foot with clusters of small pale grey rings: barnacles | Solid. The barnacles are the discovery `creature.barnacles`, *added* |
+| `mangrove.root.barnacled` | Obstacle | 1 to 1.5 BL | A root foot with clusters of small pale grey rings: barnacles | Solid. The barnacles are the discovery `creature.barnacles`, *added*. Three stand nearest the creek mouth, in zone B, at (1010, 1260), (1280, 2080) and (900, 2480) (T296) |
 | `mangrove.wall` | Obstacle, area edge | Strips | A row of root limbs standing in the mud in front of a dark mass of roots with no gaps | Solid. The left, right and bottom edges |
 | `mangrove.bank` | Obstacle, area edge | A strip along the whole top | The mud bank, out of the water: paler and drier than the bed, with fine cracks. The waterline runs along its foot as a pale broken line | Solid. The fiddler crabs live on it |
 | `mangrove.clump` | Obstacle | 4 BL across | The roots of one tree: a dozen limbs come down all round and stand in a ring, with shade between them | Solid. One stands at each side of the creek mouth, at (120, 1240) and (130, 2770), and closes the end of the edge there |
@@ -183,7 +183,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 | `mangrove.litter` | Scatter | 0.3 to 1 BL | Leaf scraps, twigs, bits of bark | Still |
 | `thing.seedPod` | Landmark, startle | Standing: 0.5 BL circle. Lying: 3 BL long | A mangrove seedling: a long green-brown pencil, thicker at one end. Standing ones are seen end on, with a long thin shadow | One drops from above with a plop and a ring, and stands in the mud |
 | `thing.sunkenBranch` | Landmark, obstacle and cover | 12 BL long | A grey-brown branch with stubs of side branches, lying across the mud, half sunk at one end, lifted at the other. Algae on top, dark beneath | Solid where it lies on the mud. Cover where it is lifted |
-| `thing.breathingRoots` | Obstacle field, *added* | Each 0.25 BL. A field 8 by 6 BL | Dozens of dark pegs standing out of the mud, each with a tiny shadow | Solid. A slalom between zones D and G. Discovery |
+| `thing.breathingRoots` | Obstacle field, *added* | Each tuft 0.25 to 0.35 BL. A field 8 by 6 BL, its middle at (4290, 1070) | Dozens of dark pegs standing out of the mud in small tufts, each with a tiny shadow. The tufts stand in short rows along the long roots under the mud | Solid. A slalom between zones D and G: the way through is between the rows, at least 0.8 BL wide. Discovery, by the middle tuft of any row (T297) |
 | `light.dapple` | Effect | Repeating tile | Warm patches `#F2D58A`, soft-edged, like light through leaves | Slides and breathes slowly |
 | `mangrove.murk` | Effect | Screen | Brown fog that thickens with distance from the shrimp: clear to 3 BL, thick by 8.5 BL | Centred on the shrimp and drawn at twice the size of the view, so it covers the screen when the shrimp is near its edge |
 
@@ -196,7 +196,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 - Toward the player: none. It is above the waterline. A threat cue sends every crab down its burrow at once. They come back out one by one after 8 s of calm.
 - Watching one wave for 5 s from within 3 BL completes a challenge.
 
-**Mud balls** `thing.crabPellets`, *added*. A scatter of tiny balls of mud around each burrow: what the crab leaves behind as it feeds. A discovery by going near.
+**Mud balls** `thing.crabPellets`, *added*. A scatter of tiny balls of mud around each burrow: what the crab leaves behind as it feeds. A discovery by going near: the bank is out of the water, so it is found by looking at it for 1 s from within 2.6 BL, a little more than the water leaves between them (T295).
 
 **Snail** `creature.snail`. 0.8 BL long.
 - Look: a long narrow cone of a shell, dark grey-brown with paler ridges winding round it, tip trailing behind. Two short feelers in front. A faint smooth trail behind it in the mud.
@@ -213,6 +213,7 @@ Beats, in order: arrive at A, walk and graze in B, sense, wander to C or D. Ente
 - Does: its tentacles sway a little. A shrimp whose head brushes them is stung (doc 18, "One item apart: the sting"; doc 10, "Body"), and the anemone folds in to a small knob, stays shut 12 s and opens over 3 s. Shut, it stings nothing.
 
 **Barnacles** `creature.barnacles`, *added*. Part of some root feet. Small pale rings that open and sweep the water with a tiny feathered hand when the player is still, and shut when anything moves fast nearby.
+- Does (T296): eight on each root open and comb the water, each in its own time. They all shut when the player walks within 1.6 BL, or swims or darts within 3 BL, and at a threat's cue. After 2 s of calm they open again one after another, over 2 s.
 
 **Young fish** `creature.smallFish`. 0.7 BL each, in groups of 12 to 20.
 - Look: slim silver-olive spindles with a pale stripe, in mid-water, their shadows on the mud below.

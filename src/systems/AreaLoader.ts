@@ -66,7 +66,7 @@ export interface LoadedArea {
   covers: CoverHandle[];
   foods: FoodHandle[];
   zones: NamedZone[];
-  /** The foods, landmarks, covers and still animals that have a journal entry, for the pale rim. */
+  /** The foods, landmarks, obstacles, covers and still animals that have a journal entry, for the pale rim. */
   spots: RimSpot[];
   /** Keep the bed under the view. Call after the camera moves. */
   placeGround(view: ViewRect): void;
@@ -293,7 +293,9 @@ export function loadArea(scene: Phaser.Scene, area: AreaDef): LoadedArea {
         0.5,
         DEPTH.groundObjects,
       );
-      centred(obstacle.image, obstacle.x, obstacle.y, size, DEPTH.groundObjects, obstacle.rotation);
+      const { x, y, discovery } = obstacle;
+      const picture = centred(obstacle.image, x, y, size, DEPTH.groundObjects, obstacle.rotation);
+      if (discovery) spots.push({ id: discovery, x, y, images: [picture] });
     } else {
       addSlab(scene, obstacle.image, obstacle, shadow);
     }

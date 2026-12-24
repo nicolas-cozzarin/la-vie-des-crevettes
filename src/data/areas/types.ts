@@ -30,6 +30,8 @@ export type ObstacleDef = Obstacle & {
    * another picture of the same thing.
    */
   rotation?: number;
+  /** The journal entry found by coming near it. */
+  discovery?: string;
 };
 
 /** Small things on the bed that are only looked at. */
@@ -155,7 +157,14 @@ export interface LandmarkDef {
 }
 
 export type CreatureKind =
-  'fiddlerCrab' | 'snail' | 'hermitCrab' | 'smallFish' | 'turtle' | 'pistolAndGoby' | 'huntingFish';
+  | 'fiddlerCrab'
+  | 'snail'
+  | 'hermitCrab'
+  | 'barnacles'
+  | 'smallFish'
+  | 'turtle'
+  | 'pistolAndGoby'
+  | 'huntingFish';
 
 export interface CreatureDef {
   id: string;

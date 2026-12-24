@@ -7,9 +7,10 @@ import {
   TURTLE_JOINTS,
   TURTLE_PART_JOINTS,
 } from './painters/lagoonAnimals';
+import { burrowOf } from '../core/creatures/crab';
 import { seededRandom } from '../core/random';
 import type { CreatureDef } from '../data/areas/types';
-import { WORLD } from '../data/tuning';
+import { CREATURES, WORLD } from '../data/tuning';
 import { imageFit } from './fit';
 
 /**
@@ -37,6 +38,7 @@ export const STILL_REACH: Readonly<Record<CreatureDef['kind'], number>> = {
   fiddlerCrab: 1.7,
   snail: 0.7,
   hermitCrab: 0.8,
+  barnacles: 1,
   smallFish: 3.4,
   turtle: 5.6,
   huntingFish: 3.2,
@@ -105,11 +107,14 @@ export function makeStills(paintImage: ImageOf): Stills {
     ctx.restore();
   }
 
+  /** Barnacles are in the picture of their root, shut: there is nothing to add. */
   function drawCreature(ctx: Ctx, creature: CreatureDef, bl: number): void {
     const heading = creature.heading ?? 0;
     if (creature.kind === 'fiddlerCrab') {
       // Its burrow, beside it.
-      drawCentred(ctx, 'crab.burrow', creature.x - 0.75 * bl, creature.y - 0.15 * bl, 0.62 * bl);
+      const hole = burrowOf(creature, bl);
+      drawCentred(ctx, 'crab.burrow', hole.x, hole.y, 0.62 * bl);
+      drawCentred(ctx, 'thing.crabPellets', hole.x, hole.y, CREATURES.pellets.width * bl);
       const body = paintImage('crab.body');
       const scale = (1.1 * bl) / body.height;
       softShadow(ctx, creature.x + 4, creature.y + 6, 1.0 * bl, 0.9 * bl, 0.4);

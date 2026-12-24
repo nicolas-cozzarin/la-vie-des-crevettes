@@ -137,10 +137,10 @@ describe('the narrator says what is happening (D59)', () => {
     const story = telling('mangrove', ['narr.mood.calm']);
     const long = STORY.late + 1;
     story.queue.say('narr.c5.others');
-    story.queue.say('narr.c5.spawn');
+    story.queue.say('narr.c5.one');
     story.bus.emit('bond:changed', { with: 'nacre', stage: 'familiar', value: 0.2 });
     story.run(long + 10);
-    expect(story.order).toEqual(['narr.c5.others', 'narr.c5.spawn']);
+    expect(story.order).toEqual(['narr.c5.others', 'narr.c5.one']);
     expect(story.life.narrated.has('narr.c1.nacre')).toBe(false);
   });
 });

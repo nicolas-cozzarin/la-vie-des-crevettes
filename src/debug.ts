@@ -73,6 +73,10 @@ export interface PlayerSnapshot {
   wayShown: { id: string; x: number; y: number } | null;
   /** Where the spawning is: not begun, under way by its phase, or over (T123). */
   spawning: string;
+  /** Seconds this life has been played, by the game's own clock. */
+  seconds: number;
+  /** The open sea: the share of its current that runs, how far off the others show, and being one among them (T320 to T322). */
+  sea: { flow: number; zoom: number; afar: number; among: boolean } | null;
   /** The line of narration on screen, by its key, or null. */
   narration: string | null;
   /** The place the shrimp is on its way to, or null. */

@@ -14,7 +14,7 @@ import { AlarmNet, type Alarm } from '../core/npc/alarm';
 import { AlarmAnswers } from '../core/npc/answers';
 import { leadTo, sidestepNow, type Charge } from '../core/npc/close';
 import { pickMolter, StayingClose } from '../core/npc/companionMolt';
-import { overBed } from '../core/movement/openWater';
+import { AFLOAT_BELOW, overBed } from '../core/movement/openWater';
 import { along, pointBeyond, shoalGoal } from '../core/npc/journey';
 import { NpcMind, type SeenShrimp } from '../core/npc/NpcMind';
 import { seenDoing, type NoteId } from '../core/journal/fieldNotes';
@@ -231,7 +231,7 @@ export class Shoal {
   private gathering: Point | null = null;
   /** Where the strangers passing through make for, beyond the shoal's (T114). */
   private travellersGoal: Point | null = null;
-  /** Where strangers who stay keep together, where there is no journey: the gathering (T123). */
+  /** Where strangers who stay keep together, whatever the shoal's journey: the gathering (T123). */
   private strangersAt: Point | null = null;
   /** Passing a pond's gate: Brise goes to the mesh, Nacre stops short (doc 18, "Level 3"; T118). */
   private readonly gate: GateMoment | null;
@@ -403,11 +403,23 @@ export class Shoal {
     return this.addTravellers(scene, 0, places, heading);
   }
 
-  /** The strangers passing through now (T114). */
-  get travellers(): { id: string; x: number; y: number; bodyLengthPx: number }[] {
+  /** The strangers passing through now (T114), or gathered here (T123). */
+  get travellers(): {
+    id: string;
+    x: number;
+    y: number;
+    heading: number;
+    bodyLengthPx: number;
+  }[] {
     return this.members
       .filter((npc) => npc.traveller)
-      .map((npc) => ({ id: npc.id, x: npc.x, y: npc.y, bodyLengthPx: npc.bodyLengthPx }));
+      .map((npc) => ({
+        id: npc.id,
+        x: npc.x,
+        y: npc.y,
+        heading: npc.motion.heading,
+        bodyLengthPx: npc.bodyLengthPx,
+      }));
   }
 
   /** The bond's stage with a shrimp, for company and for how it treats the player. */
@@ -436,15 +448,17 @@ export class Shoal {
       (route && route.length > 1
         ? shoalGoal(route, player, JOURNEY.ahead * this.options.bodyLengthPx)
         : null);
-    // Strangers keep their own way, a little ahead of their own middle and on past the end.
+    // Strangers who stay have their place. Those who pass keep their own way, a little
+    // ahead of their own middle and on past the end.
     const middle = this.middleOf(this.members.filter((npc) => npc.traveller));
     this.travellersGoal =
-      route && route.length > 1 && middle
+      this.strangersAt ??
+      (route && route.length > 1 && middle
         ? pointBeyond(
             route,
             along(route, middle.x, middle.y) + PASSING.ahead * this.options.bodyLengthPx,
           )
-        : this.strangersAt;
+        : null);
     this.gate?.step(dt, player);
     this.watchClose(dt, player);
     for (const alarm of this.alarm.due(time)) this.deliver(alarm);
@@ -910,7 +924,11 @@ export class Shoal {
     npc.downstream = Math.atan2(water.vy, water.vx);
     const { dx, dy } = carried(
       water,
-      { mode: npc.motion.mode, tucked: npc.activity.tucked },
+      {
+        mode: npc.motion.mode,
+        tucked: npc.activity.tucked,
+        afloat: npc.motion.bed < AFLOAT_BELOW,
+      },
       dt,
       CURRENT,
     );

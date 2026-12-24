@@ -4,7 +4,8 @@ import { approach } from '../core/movement/angles';
 import type { Point } from '../core/movement/collision';
 import { currentAt } from '../core/movement/currents';
 import { seededRandom } from '../core/random';
-import { shelterFor, type Shelter } from '../core/threat/cornered';
+import { AFLOAT_BELOW, overBed } from '../core/movement/openWater';
+import { carriedOn, shelterFor, type Shelter } from '../core/threat/cornered';
 import { DangerMemory, type DangerMark } from '../core/threat/memory';
 import { NetDust } from '../core/threat/dust';
 import { Net } from '../core/threat/net';
@@ -15,7 +16,7 @@ import { ThreatDirector, type ThreatEvent, type ThreatPlayer } from '../core/thr
 import { TornGrass } from '../core/threat/tornGrass';
 import { ZoneTracker } from '../core/world/zones';
 import type { AreaDef } from '../data/areas/types';
-import { BIRD, CORNERED, DANGER_MEMORY, FISH, HIDE, NET, THREAT, WORLD } from '../data/tuning';
+import { BIRD, CORNERED, DANGER_MEMORY, FISH, HIDE, NET, SEA, THREAT, WORLD } from '../data/tuning';
 import { Bird } from '../entities/Bird';
 import { Hunter } from '../entities/Hunter';
 import { NetFurrows } from '../entities/NetFurrows';
@@ -132,6 +133,7 @@ export class Threats {
   /** One step of the rules. The events are kept for the drawing at the end of the frame. */
   step(dt: number, player: ThreatPlayer): ThreatEvent[] {
     const events = this.director.step(dt, player);
+    this.carryFish(dt);
     this.frameEvents.push(...events);
     this.memory.step(dt, events, this.director.standing);
     if (this.wall) this.stepNet(dt, player);
@@ -198,6 +200,18 @@ export class Threats {
   }
 
   /**
+   * Over open water the current carries the fish as it carries the shrimp:
+   * neither sees a bed to hold its place by (T321).
+   */
+  private carryFish(dt: number): void {
+    const { area } = this.options;
+    const fish = this.director.fish;
+    if (!fish || overBed(area.bed, fish.x, fish.y) >= AFLOAT_BELOW) return;
+    const water = currentAt(area.currents ?? [], fish.x, fish.y);
+    fish.carry(water.vx * dt, water.vy * dt);
+  }
+
+  /**
    * The player walked to (x, y): a trigger may start a scripted threat. A
    * trigger armed while the player is already inside it fires at once.
    */
@@ -215,11 +229,18 @@ export class Threats {
         const from = WORLD.mirror ? Math.PI - BIRD.firstFrom : BIRD.firstFrom;
         this.director.request('bird', true, from);
       }
-      // The fish that follows the shoal down the channel comes from upstream (T115).
+      // The fish that follows the shoal down the channel comes from upstream (T115). In the
+      // blue it comes from the side, or she would be gone before it reached her (T321).
       if (id.startsWith('fish.')) {
         const water = currentAt(this.options.area.currents ?? [], x, y);
         const still = water.vx === 0 && water.vy === 0;
-        this.director.request('fish', false, still ? null : Math.atan2(-water.vy, -water.vx));
+        // Aside, it comes from where there is the more water.
+        const side = y < this.options.area.size.h / 2 === water.vx > 0 ? 1 : -1;
+        const from =
+          def.from === 'aside'
+            ? Math.atan2(water.vy, water.vx) + side * SEA.fishAside
+            : Math.atan2(-water.vy, -water.vx);
+        this.director.request('fish', false, still ? null : from);
       }
       // The net comes from the sea, the way the shoal's journey leads (doc 11, "Chapter 4").
       if (id === 'net') this.director.request('net', false, this.seaward(x, y));
@@ -311,8 +332,15 @@ export class Threats {
     return this.director.felt(id, x, y);
   }
 
-  /** Where the player wakes after being cornered: under one of these. */
+  /** Where the player wakes after being cornered: under one of these, or further on in open water. */
   shelter(from: Point, covers: readonly CoverHandle[]): Shelter<CoverHandle> {
+    const { bed, journey } = this.options.area;
+    if (journey && overBed(bed, from.x, from.y) < AFLOAT_BELOW) {
+      return {
+        cover: null,
+        ...carriedOn(journey, from, SEA.carriedOn * this.options.bodyLengthPx),
+      };
+    }
     return shelterFor(
       from,
       this.director.predator,

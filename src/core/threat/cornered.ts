@@ -5,6 +5,7 @@
  */
 
 import type { Point } from '../movement/collision';
+import { along, pointAlong } from '../npc/journey';
 import { distanceToCover, tuckPoint, type CoverSpot } from '../world/cover';
 
 export interface CorneredTuning {
@@ -49,4 +50,13 @@ export function shelterFor<T extends CoverSpot>(
   if (!best) return { cover: null, x: start.x, y: start.y };
   const point = tuckPoint(shrimp.x, shrimp.y, best, tuck);
   return { cover: best, x: point.x, y: point.y };
+}
+
+/**
+ * Where a shrimp caught in open water wakes, with nothing to hide under: the
+ * current has carried it on, `on` pixels further along the shoal's journey
+ * than where it was, at most to its end (T321).
+ */
+export function carriedOn(journey: readonly Point[], shrimp: Point, on: number): Point {
+  return pointAlong(journey, along(journey, shrimp.x, shrimp.y) + on);
 }

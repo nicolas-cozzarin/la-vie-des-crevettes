@@ -29,11 +29,11 @@ There are more lines here than a life has room for, on purpose. Lines are of two
 
 - **Must** lines carry the story or name a mood for the first time. They wait their turn and always show.
 - Every other line is dropped if another line showed in the last 20 s. A dropped line gets another chance the next time its event happens.
-- **Warnings** are must lines that go ahead of all others: `narr.c1.bird`, `narr.c2.faces`, `narr.c4.hull`, `narr.c5.fish`, `narr.coast.arm` and `narr.cornered`. So are `narr.c4.all` and `narr.c4.some`, and the way to the open sea waits until they have been said. A card's fact on the screen is cut short for one, and told again from its start afterwards. Any other line goes as soon as its voice has ended, or once there has been time to read it (T311).
+- **Warnings** are must lines that go ahead of all others: `narr.c1.bird`, `narr.c2.faces`, `narr.c4.hull`, `narr.c5.fish`, `narr.coast.arm` and `narr.cornered`. So are `narr.c4.all` and `narr.c4.some`, and the way to the open sea waits until they have been said. So are `narr.c5.edge` and `narr.c5.spawn`, whose moments are short (T320, T323). A card's fact on the screen is cut short for one, and told again from its start afterwards. Any other line goes as soon as its voice has ended, or once there has been time to read it (T311).
 
 A line that has to wait is left out if its moment has passed when its turn comes, and may be said another time (T310). A card's fact waits 2 s, so that the line of what brought it goes first. While a hunter is there, no card's fact begins.
 
-The must lines, besides the warnings below and those of the farm: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.sensed`, `narr.c1.cover`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.greet`, `narr.c1.nacre`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.molt`, `narr.c1.soft`, `narr.c1.hard`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.burrowed`, `narr.c2.dusk`, `narr.c2.glow`, `narr.c2.brise`, `narr.c2.ecume`, `narr.c2.turtle`, `narr.c2.door`, `narr.c2.call`, `narr.c2.fishGone`, `narr.c2.alarm`, `narr.c2.herMolt`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay`, `narr.c4.sound`, `narr.c4.after`, `narr.c4.alone`, `narr.c5.edge`, `narr.c5.last`, `narr.c5.carried`, `narr.c5.grown`, `narr.c5.others`, `narr.c5.notYet`, `narr.c5.spawn`, `narr.c5.one`, `narr.frozen`, `narr.favourite`, `narr.tooFast`, `narr.sensedDanger`, and the six `narr.mood.*` lines.
+The must lines, besides the warnings below and those of the farm: `narr.c0.start`, `narr.c0.land`, `narr.c1.arrive`, `narr.c1.senseHint`, `narr.c1.sensed`, `narr.c1.cover`, `narr.c1.birdGone`, `narr.c1.meet`, `narr.c1.greet`, `narr.c1.nacre`, `narr.c1.tight`, `narr.c1.notHere`, `narr.c1.molt`, `narr.c1.soft`, `narr.c1.hard`, `narr.c1.salt`, `narr.c1.closed`, `narr.c2.arrive`, `narr.c2.sand`, `narr.c2.burrowed`, `narr.c2.dusk`, `narr.c2.glow`, `narr.c2.brise`, `narr.c2.ecume`, `narr.c2.turtle`, `narr.c2.door`, `narr.c2.call`, `narr.c2.fishGone`, `narr.c2.alarm`, `narr.c2.herMolt`, `narr.c2.lean`, `narr.c3.start`, `narr.c3.taste`, `narr.c3.many`, `narr.c3.stay`, `narr.c4.sound`, `narr.c4.after`, `narr.c4.alone`, `narr.c5.last`, `narr.c5.carried`, `narr.c5.grown`, `narr.c5.others`, `narr.c5.notYet`, `narr.c5.one`, `narr.frozen`, `narr.favourite`, `narr.tooFast`, `narr.sensedDanger`, and the six `narr.mood.*` lines.
 
 ### Chapter 0. Drift
 
@@ -123,8 +123,8 @@ The pond's three lines come from doc 18, "Level 3" (T124), in plainer words sinc
 
 | Key | English | Français | When |
 |-----|---------|----------|------|
-| `narr.c5.edge` | The current carries you out to sea. The others are ahead. | Le courant te porte au large. Les autres sont devant toi. | Entering the blue, where the current takes hold |
-| `narr.c5.fish` | A fish is after you. Swim to the others. | Un poisson te poursuit. Nage vers les autres. | The hunting fish begins to chase her in the open sea. A warning |
+| `narr.c5.edge` | The current carries you out to sea. The others are ahead. | Le courant te porte au large. Les autres sont devant toi. | Entering the blue, full grown, where the current takes hold (T320) |
+| `narr.c5.fish` | A fish is after you. Swim to the others. | Un poisson te poursuit. Nage vers les autres. | The hunting fish begins to chase her in the open sea. A warning (T321) |
 | `narr.c5.carried` | You got away. The current has carried you on. | Tu t'es échappée. Le courant t'a portée plus loin. | She wakes further along the current, caught in the blue. Each time |
 | `narr.c5.last` | One last time, hide to change your shell. | Une dernière fois, cache-toi pour changer de carapace. | Molt signal |
 | `narr.c5.grown` | You are an adult now. | Tu es adulte, maintenant. | Hardened |

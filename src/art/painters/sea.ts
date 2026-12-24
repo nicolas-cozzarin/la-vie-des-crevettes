@@ -121,6 +121,54 @@ const snow: Painter = {
   },
 };
 
+/** Shrimp too far off to have legs or eyes: the snow's colour, dimmed by the water between. */
+const AFAR = mix(SNOW, LIGHT, 0.45);
+
+/**
+ * One of the others seen from far off (T322): a long soft body held out
+ * straight, narrower toward the tail, its fan open and two faint antennae
+ * ahead. It faces right, as the rig does.
+ */
+const farShrimp: Painter = {
+  width: 160,
+  height: 56,
+  paint(ctx, width, height) {
+    const mid = height / 2;
+    // The body, as a row of soft rounds from the head to the tail, with a slight bend.
+    const from = width * 0.7;
+    const to = width * 0.2;
+    for (let index = 0; index <= 22; index++) {
+      const through = index / 22;
+      const x = from + (to - from) * through;
+      const y = mid + Math.sin(through * Math.PI) * 2.5;
+      const r = 11 * (1 - 0.6 * through) * (index < 3 ? 0.7 + index * 0.1 : 1);
+      glow(ctx, x, y, r, AFAR, 0.3, 0.35);
+    }
+    // The tail fan.
+    for (const turn of [-0.55, 0, 0.55]) {
+      ctx.save();
+      ctx.translate(to, mid);
+      ctx.rotate(Math.PI + turn);
+      ctx.scale(1, 0.4);
+      glow(ctx, 9, 0, 11, AFAR, 0.4, 0.2);
+      ctx.restore();
+    }
+    // The antennae, long and barely there.
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = 'round';
+    for (const side of [-1, 1]) {
+      const line = ctx.createLinearGradient(from, 0, width - 4, 0);
+      line.addColorStop(0, rgba(AFAR, 0.4));
+      line.addColorStop(1, rgba(AFAR, 0));
+      ctx.strokeStyle = line;
+      ctx.beginPath();
+      ctx.moveTo(from + 6, mid + side * 3);
+      ctx.quadraticCurveTo(from + 26, mid + side * 8, width - 4, mid + side * 18);
+      ctx.stroke();
+    }
+  },
+};
+
 /** The eggs: pale, a little warmer than the snow, so the eye tells them apart. */
 const EGG = hex('#EEF2E0');
 
@@ -175,5 +223,6 @@ export const seaPainters: Record<string, Painter> = {
   'sea.ledge': ledge,
   'fx.snow': snow,
   'fx.egg': egg,
+  'fx.farShrimp': farShrimp,
   'thing.eggs': eggs,
 };

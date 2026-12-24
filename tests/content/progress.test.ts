@@ -173,7 +173,7 @@ describe('the cards of What shrimp feel', () => {
     }
     // The author released every card on 2026-11-28 (D48). Those not read in full say so.
     expect(CARDS.filter((one) => !one.released).map((one) => one.id)).toEqual([]);
-    expect(CARDS.filter((one) => one.byAuthor).map((one) => one.id)).toEqual(['balance']);
+    expect(CARDS.filter((one) => one.byAuthor).map((one) => one.id)).toEqual([]);
   });
 
   it('each have a fact, said short by the narrator when the card comes (D48)', () => {

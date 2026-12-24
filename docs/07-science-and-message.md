@@ -199,7 +199,7 @@ First drafts in both languages. Each unlocks from the event listed. Doc 13 holds
 One line under the name of a discovery, with its source (T165). The author accepted the texts on 2026-12-23. They are in doc 13, "Notes", and each entry names its sources in `src/data/discoveries.ts`. Every page was opened and compared with its line on the same day; the table above says what each supports.
 
 - A note follows the rules above, but for the copepod's, which says "like you" by the author's yes.
-- `drift.copepod`: the speed is within those of the paper, which go from 0.2 to 0.63 m a second with the species (doc 09, open 103).
+- `drift.copepod`: the speed is within those of the paper, which go from 0.2 to 0.63 m a second with the species, so the note says "can jump" (T261).
 - `thing.crackle`: "warm, shallow seas" rests on PMELSNAPPING, and the rest on HATCH2021.
 
 ## Narration

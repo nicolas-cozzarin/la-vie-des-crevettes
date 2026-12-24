@@ -69,7 +69,7 @@ The must lines, besides the warnings below and those of the farm: `narr.c0.start
 | `narr.c1.soft` | Your new shell is still soft. Stay hidden. | Ta nouvelle carapace est encore molle. Reste cachée. | Soft begins |
 | `narr.c1.hard` | Your shell is hard again. You have grown. | Ta carapace est dure de nouveau. Tu as grandi. | Hardened |
 | `narr.c1.salt` | Now you can leave. Follow the taste of salt. | Tu peux partir, maintenant. Suis le goût du sel. | 10 s after hardened, in the mangrove's story |
-| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt, and at the edges of the open sea, which nothing shows (T303). Each time, at most every 40 s |
+| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt, at the edges of the open sea, which nothing shows (T303), and where its water holds her back before the last molt (T324). Each time, at most every 40 s |
 
 ### Chapter 2. Lagoon
 

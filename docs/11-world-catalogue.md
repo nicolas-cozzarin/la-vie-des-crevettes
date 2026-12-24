@@ -406,7 +406,9 @@ The bed is visible only along the right edge and fades into blue. Beyond it the 
   6000 +--------+-----+------+---+-------------------------+------+------+
 ```
 
-**Current** (T320). Still until the last molt, then it comes on in 3 s. From the shelf to the gathering it runs left at up to 200 pixels a second, a little under half of a swim, and carries even a shrimp at rest: there is no bed to hold on to. Above y 2100 and below y 4000 it also draws in to the middle. In the gathering it is nearly still. In the free life it runs at half, so that the way back is easy. Swimming, the way across takes about 20 s; with no key held, about 50 s.
+**Before the last molt** the water beyond the shelf pushes back toward it, faster than she swims past x 12450, so that she stays in sight of the ledge, the only shelter. There the narrator says `narr.c1.closed` (T324). Not in the free life.
+
+**Current** (T320). After the last molt that push gives way and the current comes on, in 3 s. From the shelf to the gathering it runs left at up to 200 pixels a second, a little under half of a swim, and carries even a shrimp at rest: there is no bed to hold on to. Above y 2100 and below y 4000 it also draws in to the middle. In the gathering it is nearly still. In the free life it runs at half, so that the way back is easy. Swimming, the way across takes about 20 s; with no key held, about 50 s.
 
 **Seen from far** (T322). Over the blue the view draws back to 0.62 of its zoom. The others show as pale shapes near the edge of the view, on their side, small; they grow and slide to their true place as she nears.
 

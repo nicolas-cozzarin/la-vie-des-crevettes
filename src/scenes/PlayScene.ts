@@ -1266,6 +1266,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       const pull = this.lastNight.pull / FARM.pond.last.drain.pull.to;
       this.audio.rush(pull > 0 ? Math.pow(pull, SOUND.farm.drainCurve) : 0);
     }
+    this.audio.netDrag(this.threats.drag);
     this.scrapeLiner(frame, locked, own);
     this.stepPondStory(frame);
     this.showScent(frame);

@@ -105,6 +105,10 @@ test.describe('chapter 4, the shadow', () => {
     await page.waitForFunction(() => window.__lvdc?.threat()?.net?.band != null, null, {
       timeout: 60_000,
     });
+    // Others run ahead of it (T332).
+    expect(
+      (await page.evaluate(() => window.__lvdc?.threat()?.runners.length)) ?? 0,
+    ).toBeGreaterThan(0);
     // Down and out past the grid's side edge.
     await page.keyboard.down('ArrowDown');
     await page.waitForFunction(() => (window.__lvdc?.player()?.y ?? 0) > 2750, null, {
@@ -149,6 +153,10 @@ test.describe('chapter 4, the shadow', () => {
     expect(await page.evaluate(() => window.__lvdc?.threat()?.netPasses)).toMatchObject([
       { from: 0, to: 7000, lane: 1600 },
     ]);
+    // So are the plants it tore, and its dust has settled (T333).
+    const before = await page.evaluate(() => window.__lvdc?.threat());
+    expect(before?.torn).toBeGreaterThan(0);
+    expect(before?.dust).toBe(0);
     // The shoal is not here: it has gone on ahead.
     expect((await page.evaluate(() => window.__lvdc?.player()))?.steps).not.toContain('s4.shoal');
     await page.keyboard.down('ArrowLeft');

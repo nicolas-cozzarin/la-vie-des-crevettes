@@ -10,7 +10,7 @@ import { NetDust } from '../core/threat/dust';
 import { Net } from '../core/threat/net';
 import { NetTrail } from '../core/threat/netTrail';
 import { Runners } from '../core/threat/runners';
-import { shakeAt, shakeOffset } from '../core/threat/shake';
+import { dragAt, shakeAt, shakeOffset } from '../core/threat/shake';
 import { ThreatDirector, type ThreatEvent, type ThreatPlayer } from '../core/threat/ThreatDirector';
 import { TornGrass } from '../core/threat/tornGrass';
 import { ZoneTracker } from '../core/world/zones';
@@ -68,6 +68,8 @@ export class Threats {
   private readonly runnerViews: NetRunners | null;
   /** How hard the bed shakes where the player is, 0 to 1 (T331). */
   private shaking = 0;
+  /** How loud the net drags along the bed, 0 to 1. */
+  private dragging = 0;
   private shakeTime = 0;
   /** The net these came for. */
   private lastNet: Net | null = null;
@@ -145,6 +147,9 @@ export class Threats {
     const cue = isCue ? director.stageTime / director.stageLength : null;
     const shake = shakeAt(NET.shake, bl, { net, cue }, player.x, player.y);
     this.shaking += (shake - this.shaking) * approach(dt, NET.shake.ease);
+    const drag = dragAt(NET.shake, bl, net, player.x, player.y);
+    this.dragging += (drag - this.dragging) * approach(dt, NET.shake.ease);
+    if (!net && this.dragging < 0.001) this.dragging = 0;
     this.shakeTime += dt;
     this.dust.step(dt, net);
     this.torn.step(dt, net);
@@ -166,8 +171,7 @@ export class Threats {
     this.runners.step(
       dt,
       (x, y) => this.dust.seen(x, y),
-      (x, y) =>
-        x > view.x - bl && x < view.right + bl && y > view.y - bl && y < view.bottom + bl,
+      (x, y) => x > view.x - bl && x < view.right + bl && y > view.y - bl && y < view.bottom + bl,
     );
     if (this.runners.done) this.runners = null;
   }
@@ -180,6 +184,11 @@ export class Threats {
   /** How hard the bed shakes under the player, 0 to 1. */
   get shake(): number {
     return this.shaking;
+  }
+
+  /** How loud the net drags along the bed, 0 to 1. */
+  get drag(): number {
+    return this.dragging;
   }
 
   /** Where the shaking pushes the view to, in design pixels. Nowhere with reduced motion. */

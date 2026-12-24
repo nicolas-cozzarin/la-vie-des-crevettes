@@ -169,7 +169,8 @@ export class NetDust {
           billow.x = x + (after + Math.sin(time * 0.9 + phase) * roll) * this.bl;
           billow.y = y + (out + Math.cos(time * 0.7 + phase * 1.7) * roll) * this.bl;
           billow.size =
-            (size[0] + (size[1] - size[0]) * (0.75 * grown + 0.25 * clamp(age / this.tuning.hang))) *
+            (size[0] +
+              (size[1] - size[0]) * (0.75 * grown + 0.25 * clamp(age / this.tuning.hang))) *
             (0.85 + chance(column, row, 5) * 0.3) *
             this.bl;
           billow.turn =

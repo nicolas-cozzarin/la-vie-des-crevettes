@@ -473,6 +473,7 @@ describe('the mirror', () => {
       ...(each.creatures ?? []),
       ...(each.shrimp ?? []),
       ...(each.shedShells ?? []),
+      ...(each.tufts ?? []),
     ];
     const before = points(area);
     const after = points(twice);
@@ -482,6 +483,9 @@ describe('the mirror', () => {
       expect(after[index]?.y).toBeCloseTo(point.y);
     });
     expect(twice.walls).toEqual(area.walls);
+    (area.tufts ?? []).forEach((tuft, index) => {
+      expect(twice.tufts?.[index]?.turn).toBeCloseTo(tuft.turn);
+    });
     (area.zones ?? []).forEach((zone, index) => {
       expect(twice.zones?.[index]?.zone.x).toBeCloseTo(zone.zone.x);
     });

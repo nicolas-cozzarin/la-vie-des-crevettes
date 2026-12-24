@@ -67,7 +67,9 @@ export const MADE_SOUNDS: Partial<Record<SoundName, (sampleRate: number) => Floa
  * The names that play nothing yet, and what each waits for. A new name goes
  * here, or gets a sound: a test sees to it that none is silent by oversight.
  */
-export const SILENT: Partial<Record<SoundName, string>> = {};
+export const SILENT: Partial<Record<SoundName, string>> = {
+  'amb.netDrag': 'its recording (T331)',
+};
 
 /**
  * How many semitones the two layers are moved to sound in the key of a track

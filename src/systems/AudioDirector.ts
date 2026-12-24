@@ -76,6 +76,7 @@ export class AudioDirector {
   private heartbeats = 0;
   /** The engine's level now, and the one it is going to. */
   private engine = { now: 0, to: 0 };
+  private drag = 0;
 
   constructor(
     scene: Phaser.Scene,
@@ -210,6 +211,13 @@ export class AudioDirector {
     app.sound.setBed('amb.drain', level);
   }
 
+  /** The net dragged along the bed, 0 far off to 1 overhead (D63). */
+  netDrag(level: number): void {
+    if (level === this.drag) return;
+    this.drag = level;
+    app.sound.setBed('amb.netDrag', level);
+  }
+
   /** The white at the end of the other life: nothing is heard (doc 18, level 4). */
   silence(): void {
     this.hush();
@@ -252,6 +260,7 @@ export class AudioDirector {
     this.engine = { now: 0, to: 0 };
     this.rush(0);
     this.rain(0);
+    this.netDrag(0);
     app.sound.setBed('amb.engine', 0);
   }
 

@@ -1367,7 +1367,7 @@ export const NET = {
     beyond: 6.2,
     wide: 2.9,
     fresh: 2.8,
-    tired: 1.2,
+    tired: 0.75,
     stamina: [0.7, 2.3] as [number, number],
     flip: { near: 1.1, far: 1.2, lasts: 0.24, most: 2, rest: 0.45 },
     aside: 0.35,

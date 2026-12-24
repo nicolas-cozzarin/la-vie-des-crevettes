@@ -106,7 +106,5 @@ export class NetGrass {
 }
 
 function seenIn(view: Phaser.Geom.Rectangle, x: number, y: number, size: number): boolean {
-  return (
-    x > view.x - size && x < view.right + size && y > view.y - size && y < view.bottom + size
-  );
+  return x > view.x - size && x < view.right + size && y > view.y - size && y < view.bottom + size;
 }

@@ -26,6 +26,19 @@ export interface Shaking {
   cue: number | null;
 }
 
+const near = (gap: number, reach: number): number => Math.max(0, 1 - gap / reach);
+
+/** How close the grid drags to (x, y), 0 to 1: as loud as it is heard. */
+export function dragAt(
+  tuning: ShakeTuning,
+  bl: number,
+  net: Net | null,
+  x: number,
+  y: number,
+): number {
+  return net ? near(net.gapToBand(x, y), tuning.gridReach * bl) : 0;
+}
+
 /** How hard the bed shakes at (x, y), 0 to 1. */
 export function shakeAt(
   tuning: ShakeTuning,
@@ -36,11 +49,8 @@ export function shakeAt(
 ): number {
   if (cue !== null) return tuning.cue * Math.max(0, Math.min(1, cue));
   if (!net) return 0;
-  const near = (gap: number, reach: number): number => Math.max(0, 1 - gap / (reach * bl));
-  return Math.max(
-    tuning.hull * near(net.gapToHull(x, y), tuning.hullReach),
-    near(net.gapToBand(x, y), tuning.gridReach),
-  );
+  const hull = tuning.hull * near(net.gapToHull(x, y), tuning.hullReach * bl);
+  return Math.max(hull, dragAt(tuning, bl, net, x, y));
 }
 
 /** Where the view is pushed to at a time, in design pixels: a rumble, never a swing. */

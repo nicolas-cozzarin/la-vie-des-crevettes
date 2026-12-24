@@ -157,12 +157,12 @@ Search words that help: ambient, underwater, lofi, calm, drone, pad, kalimba, fe
 
 Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is spoken as well as shown, in English and in French, by a deep, calm woman's voice, as human as possible, made with a free voice tool. "As simple as possible without being glitchy."
 
-- One voice for all narration, the same in English and in French. The Spanish narrator is another woman, older, from Buenos Aires (D64, T184). Low, close, unhurried, as if from inside. Never acted.
+- One voice for all narration, the same in English and in French. The Spanish narrator is another woman, a gentle grandmother from Buenos Aires (D64, T188). Low, close, unhurried, as if from inside. Never acted.
 - The text shows while she speaks. It holds until the voice ends, plus 1 s (doc 12).
 - The "Voice" volume is in the settings beside music and effects. At zero, the text shows alone, for its usual time.
 - The music and the ambience stand back while she speaks. Fear and hiding muffle the shrimp's world, not her.
 - Never two voices at once. A new line waits for the one being spoken. She stops with the pause menu and goes on from the same word.
-- The voice is generated with VoxCPM2 from a description, not from anyone's voice (T177). `tools/voice/speak.py` says new lines as the same woman, by the reference kept in `tools/voice/reference/`. Spanish lines are given to it with "ll" and "y" written "sh", as Buenos Aires says them (`tools/voice/spoken.json`). The About page says that the voice is generated.
+- The voice is generated with VoxCPM2 from a description, not from anyone's voice (T177). `tools/voice/speak.py` says new lines as the same woman, by the reference kept in `tools/voice/reference/`. Spanish lines are given to it with "ll" and "y" written "sh", as Buenos Aires says them (`tools/voice/spoken.json`). A voice described with a Spanish text comes out tense, so hers was described with an English one, and that recording then said the Spanish (T188). The About page says that the voice is generated.
 - A recording made by a person can take the place of any line, in the same way.
 
 **When a line changes.** Each recording keeps a mark of the exact words it says (`src/data/voice.json`). Change the words in the locale files and the recording is no longer played: the line shows as text alone until it is recorded again. Nothing else has to be done, and nothing breaks. A new line needs nothing either.

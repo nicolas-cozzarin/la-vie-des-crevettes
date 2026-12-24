@@ -309,11 +309,13 @@ export const SEA = {
   /** The others seen from far off (T322): see `AfarTuning`. Their size and how they spread are shares of the true ones. */
   afar: { edge: 0.76, from: 1.5, full: 2.3, least: 0.34, alpha: 0.6, size: 1, spread: 0.8 },
   /** With this many others this close, a hunter no longer tells her apart (T321). BL. */
-  among: { near: 3, count: 4 },
+  among: { near: 4, count: 3 },
   /** Caught where there is no shelter, she wakes this much further along the way. BL. */
   carriedOn: 8,
   /** Radians off the way the water runs, for a fish that comes across it: from the side, a little ahead. */
   fishAside: 1.3,
+  /** Seconds of her swim ahead of her that the fish makes for over open water, so that it meets her. */
+  fishAhead: 1.2,
 };
 
 /** The spawning (doc 11, `thing.eggs`; doc 12, `s5.spawn`; T123). Seconds, BL and world pixels. */

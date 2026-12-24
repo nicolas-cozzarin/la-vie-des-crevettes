@@ -389,6 +389,8 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
   private spawnZoom = 1;
   /** How far the view has drawn back over open water (T322). */
   private seaZoom = 1;
+  /** One among the others gathered in the blue: a hunter no longer tells her apart (T321). */
+  private amongMany = false;
   /** The others seen from far off, where some are gathered (T322). */
   private farOthers: FarOthers | null = null;
   /** The place's currents at their full run, and the share of it that runs now (T320). */
@@ -726,6 +728,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     this.gather(area, obstacles);
     this.farOthers = area.gathering ? new FarOthers(this, SEA.gathering.count) : null;
     this.seaZoom = this.seaZoomGoal;
+    this.amongMany = false;
     this.pond = area.pond ? new Pond(this, area.pond, this.bodyLengthPx, area.id) : null;
     this.farm =
       area.farmPond && farmPlace(this.areaId)
@@ -2309,10 +2312,13 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       soft: this.feelings.has('soft') || this.molting.molt.guarded || this.shoal.moltGuarded,
       // On sand, shelter is everywhere: the shrimp can dig in where it is.
       coverGap: this.onSand ? 0 : coverGap / this.bodyLengthPx,
-      // Over open water the fish comes for her, however far behind the others are (T321).
+      // Over open water the fish comes for her and not for the others, and heads her off (T321).
       shoal:
         this.motion.bed < AFLOAT_BELOW
-          ? null
+          ? {
+              x: x + this.motion.vx * SEA.fishAhead,
+              y: y + this.motion.vy * SEA.fishAhead,
+            }
           : this.shoal.middleNear(x, y, FISH.sight * this.bodyLengthPx),
       sinceFlip: this.clock - this.lastFlip,
       inCrevice: this.activity.tucked && this.activity.cover?.def.kind === 'crevice',
@@ -3272,11 +3278,16 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
     return 1 - (1 - SEA.view.share) * (1 - overBed(this.area.bed, this.motion.x, this.motion.y));
   }
 
-  /** Whether enough of the others gathered here are close about her (T321). */
-  private get amongMany(): boolean {
-    const { gathering } = this.area;
-    if (gathering === undefined || !this.zones.current.has(gathering)) return false;
-    return amongOthers(this.motion, this.shoal.members, this.bodyLengthPx, SEA.among);
+  /**
+   * Whether she has joined the others gathered in the blue. Once among them
+   * she stays one of them until she leaves, though a charge scatters them (T321).
+   */
+  private stepAmong(gathering: string): void {
+    const there = this.zones.current.has(gathering);
+    this.amongMany =
+      there &&
+      (this.amongMany ||
+        amongOthers(this.motion, this.shoal.members, this.bodyLengthPx, SEA.among));
   }
 
   /** The open sea: its current coming on, the view drawing back, the others seen from far off. */
@@ -3287,6 +3298,7 @@ export class PlayScene extends Phaser.Scene implements JournalHost, GameHost {
       runAt(area.currents ?? [], this.fullCurrents, this.flow);
     }
     if (area.gathering === undefined) return;
+    this.stepAmong(area.gathering);
     this.seaZoom += (this.seaZoomGoal - this.seaZoom) * approach(dt, SEA.view.seconds);
     // Before the last molt, only the rock matters. Through the spawning, only the eggs.
     const share = this.spawning.running ? 0 : Math.min(1, this.flow / SEA.current.free);

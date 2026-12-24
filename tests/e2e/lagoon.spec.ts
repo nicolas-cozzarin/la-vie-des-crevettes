@@ -244,7 +244,10 @@ test.describe('burrowing and resting', () => {
           { timeout: 40_000 },
         )
         .then((text) => text.jsonValue());
-    expect(await line('card.whereMangrove')).toMatch(/^A new page in the carnet: .+ J to open\.$/);
+    // The first card names its page; the key to open the carnet has its own lesson (T306).
+    expect(await line('card.whereMangrove')).toBe(
+      'A new page in the carnet: Where the mangrove was.',
+    );
     // Dug in by day: the card of the right sand (T166).
     expect(await line('card.rightSand')).toBe('A new page: The right sand');
     await page.keyboard.up('ShiftLeft');

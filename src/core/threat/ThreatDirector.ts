@@ -31,8 +31,9 @@ interface Span {
 }
 
 export interface ThreatTuning {
-  /** Seconds from one release to the next threat, at the least. */
+  /** Seconds from one release to the next threat, at the least, and to one that the story calls. */
   gap: number;
+  calledGap: number;
   /** Seconds between two rolls for an ambient threat, and the average wait they give. */
   roll: number;
   meanWait: number;
@@ -380,7 +381,8 @@ export class ThreatDirector {
   private idle(player: ThreatPlayer, events: ThreatEvent[]): void {
     const queued = this.queued;
     const allowed = !player.soft;
-    if (queued && allowed && (queued.force || this.time - this.lastRelease >= this.tuning.gap)) {
+    const rested = this.time - this.lastRelease >= this.tuning.calledGap;
+    if (queued && allowed && (queued.force || rested)) {
       this.queued = null;
       this.begin(queued, player, events);
       return;

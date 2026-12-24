@@ -1245,6 +1245,8 @@ export const CREATURES = {
 /** The threat director (doc 10, "Threats"). Seconds unless said. */
 export const THREAT = {
   gap: 60,
+  /** One that a trigger or the story calls need not wait as long: a way out may wait for it (T319). */
+  calledGap: 18,
   roll: 10,
   meanWait: 150,
   /** BL. */

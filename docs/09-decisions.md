@@ -75,6 +75,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
 | D57 | Aims in the wild life | During the story, one small aim at the top left, as on the farm, with its key. After 20 s without progress an arrow shows the way, with nothing to press. None in the free life. Changes D50 | Decided 2026-12-23 | 02, 03, 12, 13 |
 | D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
+| D60 | A real chase | The hunting fish follows the shrimp for as long as it sees her. She loses it by hiding, digging in or flipping away; caught, she wakes in a shelter. Gentle mode stays without chases | Decided 2026-12-23 | 02, 10 |
 
 ## Smaller choices
 

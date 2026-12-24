@@ -186,13 +186,13 @@ Stages:
 
 1. **Cue**, 2 to 3 s. A shadow, a low note, companions freeze. No danger yet.
 2. **Presence**, 5 to 10 s. The predator searches. Cover or stillness ends it here.
-3. **Chase**, at most 12 s. The predator comes for the player. Ends when the player reaches cover or gets 8 BL clear.
+3. **Chase.** The predator comes for the player. The bird: at most 12 s, until the player reaches cover or gets 8 BL clear. The fish follows for as long as it sees the player, at most 24 s (D60).
 4. **Release.** It leaves. Music returns. The shrimp gives a small shake.
 
 | Predator | Chapters | How it hunts, seen from above | How to get away |
 |----------|----------|-------------------------------|-----------------|
 | Wading bird | 1, free life | A wide shadow, then two legs standing in the water. A ring of ripples marks where the beak will strike, 1 s before it does | Leave the ring, or be under cover |
-| Hunting fish | 2, 3, free life | A dark shape circling. It turns to face the player, pauses, then charges in a straight line | Dart sideways as it charges, then reach cover or burrow |
+| Hunting fish | 2, 3, free life | A dark shape circling. Once it sees the player move it follows, a little faster than a shrimp swims, holds still for a moment, then charges in a straight line, and follows again | Hide, dig in, or leave it behind with three tail flips. Sidestep when it holds still |
 | Net | 4 | A hull shadow and engine throb, then a wide grid of shadow sweeping along the bed | Dart out past its edge, or press into a rock crevice until it passes |
 
 During Presence a hidden number, notice, rises with the player's movement. Hiding, keeping still or getting far away each end the visit without a chase (T28). While a predator is present, fear cannot fall below 0.5 (T30). Every distance and timing is in doc 10.
@@ -200,7 +200,7 @@ During Presence a hidden number, notice, rises with the player's movement. Hidin
 Rules:
 - The player should escape about four times out of five without having played before.
 - **Cornered.** If a strike or charge lands: blur, an automatic dart, and the player wakes in the nearest shelter with fear at 0.9. Nothing is lost.
-- At least 60 s between threats. Never two at once. Never during the soft phase of a molt.
+- At least 60 s between threats, or 18 s before one that the story calls (T319). Never two at once. Never during the soft phase of a molt.
 - No predator and no net ever catches any animal on screen. Named companions always get away. Unnamed shrimp of the shoal can go missing off-screen (D42, doc 10).
 - Gentle mode: stages 1 and 2 only.
 

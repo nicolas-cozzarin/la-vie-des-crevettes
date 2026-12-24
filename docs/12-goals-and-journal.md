@@ -107,7 +107,7 @@ Progress is a number toward a target. The line on screen reads "Three tastes 2/3
 | `c2.turtle` | 2 | Follow the turtle | Watch | Seconds within 4 BL of the turtle, without a break | 20 |
 | `c2.favourites` | 2 | Learn each companion's favourite food | Meet | Companions seen eating their favourite from within 4 BL | 3 |
 | `c2.molt` | 2 | Stay with a companion through its molt | Meet | Within 3 BL for the whole of a companion's molt and soft time | 1 |
-| `c2.sidestep` | 2 | Sidestep a charge | Escape | A charge that misses within 1.5 BL during or just after a tail flip | 1 |
+| `c2.sidestep` | 2 | Sidestep a charge | Escape | A charge that misses within 4 BL, with a tail flip begun in the 0.9 s before (T317) | 1 |
 | `c2.shell` | 2 | **New.** Find a shed shell | Find | Discovery of `thing.shedShell` | 1 |
 | `c2.daySleep` | 2 | Sleep in the sand from dawn to dusk | Escape | One sleep, dug in throughout, that lasts until dusk and covers 85% of the day phase. Resting until dusk counts as asleep | 1 |
 | `c2.breath` | 2 | Leave thin water three times | Escape | Leaving thin water while it is there (`thinWaterLeft`) | 3 |

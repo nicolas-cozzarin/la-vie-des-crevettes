@@ -69,7 +69,7 @@ The must lines, besides the warnings below and those of the farm: `narr.c0.start
 | `narr.c1.soft` | Your new shell is still soft. Stay hidden. | Ta nouvelle carapace est encore molle. Reste cachée. | Soft begins |
 | `narr.c1.hard` | Your shell is hard again. You have grown. | Ta carapace est dure de nouveau. Tu as grandi. | Hardened |
 | `narr.c1.salt` | Now you can leave. Follow the taste of salt. | Tu peux partir, maintenant. Suis le goût du sel. | 10 s after hardened, in the mangrove's story |
-| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt. Each time, at most every 40 s |
+| `narr.c1.closed` | Not yet. You still have something to do here. | Pas encore. Il te reste quelque chose à faire ici. | At the way out before the molt, and at the edges of the open sea, which nothing shows (T303). Each time, at most every 40 s |
 
 ### Chapter 2. Lagoon
 
@@ -303,7 +303,7 @@ Shown small at the top left during the story, one at a time, and never spoken (D
 | `line.aim.dawn` | Look around until dawn | Explorer jusqu'à l'aube | Lagoon: at night, once one is |
 | `line.aim.fish` | Hide from the fish | Se cacher du poisson | While the hunting fish is there |
 | `line.aim.sea` | Go toward the sea | Aller vers le large | When the way on is all that is left |
-| `line.aim.tide` | Follow the tide with the others | Suivre la marée avec les autres | Channel: arriving, until the pool |
+| `line.aim.tide` | Follow the tide with the others | Suivre la marée avec les autres | Channel: arriving, until the fish has gone twice |
 | `line.aim.net` | Swim aside, or hide in the rock | S'écarter, ou se cacher dans la roche | The shadow: from the hull until the net has passed |
 | `line.aim.others` | Find the others again | Retrouver les autres | The shadow: after the net |
 | `line.aim.blue` | Swim down into the blue | Descendre dans le bleu | Open sea: full grown |

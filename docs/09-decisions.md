@@ -73,7 +73,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D54 | Painted art | The game's pictures are painted ahead of time, stroke by stroke, by a program of the project's own, and kept as files. No image generator and nobody else's pictures (D26a). Tried first on the landing roots of the mangrove, which the author saw before and after. One place at a time: each is shown to the author, and players see it once the author merges it. A picture whose file does not come is drawn by code | Decided 2026-12-23 | 04, 14 |
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
-| D57 | Aims in the wild life | During the story, one small aim at the top left, as on the farm, with its key, and Sense leads the way. Never said, and none in the free life. Changes D50 | Decided 2026-12-23. The lines: open 120 | 02, 03, 12, 13 |
+| D57 | Aims in the wild life | During the story, one small aim at the top left, as on the farm, with its key. After 20 s without progress an arrow shows the way, with nothing to press. None in the free life. Changes D50 | Decided 2026-12-23 | 02, 03, 12, 13 |
 | D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
 
 ## Smaller choices
@@ -137,7 +137,6 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 | 101 | T260: `card.balance` names common prawns beside crayfish, with LOVELL2007 in place of KREIDL1893, known at second hand only | As it was |
 | 102 | T260: `card.whereMangrove` says since when: the 1970s | As it was |
 | 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
-| 120 | D57: the lines of the aims (doc 13), and Sense's part | As sent |
 | 128 | D59: the narrator's lines in plain words, both languages (doc 13) | As written |
 
 ### Answered

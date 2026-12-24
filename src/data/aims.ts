@@ -10,6 +10,8 @@ export type AimLead =
   | 'food'
   | 'cover'
   | 'shrimp'
+  /** The nearest food that at least two others are close to, or the nearest shrimp. */
+  | 'meal'
   /** The nearest of Nacre, Brise and Écume. */
   | 'companion'
   /** The way on to the next place. */
@@ -44,10 +46,10 @@ export const AIM_LEADS: Readonly<Partial<Record<StoryAimId, AimLead>>> = {
   greet: 'shrimp',
   shell: 'cover',
   salt: 'wayOut',
-  dusk: 'shrimp',
+  dusk: 'meal',
   bond: 'companion',
   sea: 'wayOut',
-  tide: 'shrimp',
+  tide: 'wayOut',
   // Where the shoal gathers again: none of them can be tasted from afar.
   others: { zone: 'after' },
   blue: { zone: 'B' },

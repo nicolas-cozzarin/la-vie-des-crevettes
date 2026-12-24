@@ -140,7 +140,7 @@ Search words that help: ambient, underwater, lofi, calm, drone, pad, kalimba, fe
 
 Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is spoken as well as shown, in English and in French, by a deep, calm woman's voice, as human as possible, made with a free voice tool. "As simple as possible without being glitchy."
 
-- One voice for all narration, the same in both languages. Low, close, unhurried, as if from inside. Never acted.
+- One voice for all narration, the same in English and in French. The Spanish narrator is from Argentina (D64), and is not recorded yet. Low, close, unhurried, as if from inside. Never acted.
 - The text shows while she speaks. It holds until the voice ends, plus 1 s (doc 12).
 - The "Voice" volume is in the settings beside music and effects. At zero, the text shows alone, for its usual time.
 - The music and the ambience stand back while she speaks. Fear and hiding muffle the shrimp's world, not her.
@@ -151,7 +151,7 @@ Decided by the author on 2026-11-16 and changed on 2026-12-22: the narration is 
 **When a line changes.** Each recording keeps a mark of the exact words it says (`src/data/voice.json`). Change the words in the locale files and the recording is no longer played: the line shows as text alone until it is recorded again. Nothing else has to be done, and nothing breaks. A new line needs nothing either.
 
 ```
-npm run voice                      what is recorded, changed or missing, in both languages
+npm run voice                      what is recorded, changed or missing, in each language
 npm run voice -- list fr           what is left to record in French, with numbers in words
 npm run voice -- add fr <folder>   take in a folder of recordings, one file per line
 npm run voice -- prune             drop the recordings of lines that are gone

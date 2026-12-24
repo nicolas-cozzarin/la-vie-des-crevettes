@@ -29,5 +29,18 @@
     "2": "deux",
     "%": "pour cent",
     "chaluts": "chalus"
+  },
+  "es": {
+    "250.000": "doscientos cincuenta mil",
+    "230.000": "doscientos treinta mil",
+    "440.000": "cuatrocientos cuarenta mil",
+    "2022": "dos mil veintidós",
+    "2020": "dos mil veinte",
+    "300": "trescientos",
+    "95": "noventa y cinco",
+    "25": "veinticinco",
+    "4": "cuatro",
+    "2": "dos",
+    "%": " por ciento"
   }
 }

@@ -4,7 +4,7 @@ Status: draft 0.1, 2026-11-14. Every line of text the player can read, with its 
 
 Journal fact cards are not here. Their texts and sources stay in doc 07, and they are not to be written or changed without the author.
 
-To build: copy a key and its two texts into `src/locales/en.json` and `fr.json`. The content test checks that both files have the same keys and the same `{placeholders}`, and that no text has an exclamation mark.
+To build: copy a key and its two texts into `src/locales/en.json` and `fr.json`. The content test checks that both files have the same keys and the same `{placeholders}`, and that no text has an exclamation mark. The Spanish has no column here: it is written from the two others in `src/locales/es.json`, its only home (doc 20).
 
 ## Rules for the words
 

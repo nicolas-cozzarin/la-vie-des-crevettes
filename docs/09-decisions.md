@@ -42,7 +42,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D26a | AI-generated images | Avoid | Proposed | 04 |
 | D27 | Asset licences | Free licences only: CC0 and CC BY | Decided | 04, 05 |
 | D27a | Code licence | MIT, in the name the author gave: Nicolas. See `LICENSE` | Decided 2026-11-15 | 06 |
-| D28 | Languages | French and English | Decided | 06, 07 |
+| D28 | Languages | French and English, then Spanish (D64) | Decided | 06, 07 |
 | D29 | Who builds | The author, with Claude Code, from these documents | Decided | 08 |
 | D30 | Engine | Phaser with TypeScript and Vite | Decided | 06 |
 | D31 | Repository | Public, on the author's personal GitHub account: `nicolas-cozzarin/la-vie-des-crevettes` | Decided | 06 |
@@ -63,7 +63,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D44 | Hunters of the long coast | All eight come in: ray, octopus, swimming crab, mantis shrimp, spoonbill, skimmer, fishing bat, paws. For now they never catch anyone, as rule 2 says. The author on 2026-11-16: "we will make them catch lives later on", meaning other shrimp, on screen, not the one the player lives. How is not designed yet, and rule 2 stands until it is | Decided 2026-11-16 by the author. How they catch: later | 17, `CLAUDE.md` |
 | D45 | Foods of the long coast | Sea lettuce, turf on rock and the film on drifting wood join `FoodKind` when the long coast is built. All three are algae. Nothing else is added | Decided 2026-11-16 by the author | 02, 17 |
 | D46 | The sting | Built (the author, 2026-11-16: yes, with the journal naming the animal each step was seen in). A sea anemone's tentacles sting the shrimp when it brushes them: a jolt, a tail flip, then long grooming of the touched antenna. It hurts for a few seconds and leaves no wound. Each step rests on a source, each in another animal. See doc 18, "One item apart: the sting" | Decided 2026-11-16 by the author | 18, `CLAUDE.md` |
-| D47 | Spoken narration | The narration is spoken as well as shown, in English and in French. A deep, calm woman's voice, the same in both languages and as human as possible, made with a free voice tool. The text shows while she speaks. The voice is on from the start and has its own volume. The game plays a line's recording when there is one, and shows the text alone when there is not. The author's own recordings may take the place of any line. As simple as possible, never glitchy. See doc 05, "Voice" | Decided 2026-11-16 by the author. Changed 2026-12-22 by the author: until then the author was to record every line, with no generated voice | 05, 12, 13 |
+| D47 | Spoken narration | The narration is spoken as well as shown. A deep, calm woman's voice, as human as possible, made with a free voice tool, the same in English and in French. The voice is on from the start and has its own volume. The rest: doc 05, "Voice" | Decided 2026-11-16 by the author. Changed 2026-12-22: until then, no generated voice | 05, 12, 13 |
 | D48 | Facts said in play | Players leave knowing about shrimp biology, how shrimp feel and live, the hardships of a wild life and those of farms and fishing, even without opening the journal. When a card comes, the narrator says its fact in short, as a subtitle now and as voice later (D47); the card in the journal keeps the full text and its reference. Card texts state the fact plainly, without "in a study". Numbers and the word "suffering" may be said where a source supports them. Still no appeals, no telling the player what to do, and rule 2 is unchanged. Play stays somewhat fun, and nature is not shown as idyllic (D41). Every card held back is released, its sources checked online first and its text fixed where they did not support it. Changes D3 and rule 3 of `CLAUDE.md` | Decided 2026-11-28 by the author | 07, 13, 18, `CLAUDE.md` |
 | D49 | Touch | The whole game can be played with fingers, on a tablet or on a phone held sideways, with a stick and painted buttons over the picture (T162) | Decided 2026-12-22 | 03 |
 | D50 | The farm life made clear | Each place of the farm has one aim. The narrator says it, and it stays small on the screen until it is done, on the farm only. Each aim done ends with a fact. The pond lasts three nights, and the whole life about six minutes. The pond is more crowded and better animated, and its shrimp are drawn like the wild ones, darker, with short broken antennae. The carnet has a double page, "Two lives", that sets the wild life beside the farm and opens by itself at the end. That about four in ten farmed shrimp die early is said in the carnet only, never in play. A pond that changes each night may come later. Changes D39, where the farm was lived and not told | Decided 2026-12-23. The author judges the double page once it can be seen (open 50) | 11, 12, 13, 18 |
@@ -74,6 +74,7 @@ Status: 2026-12-23. One row per decision. Change a decision here first, then in 
 | D55 | Gamepad | The whole game can be played with a gamepad, menus and carnet included. What each button does: Claude's default, open 110 | Ordered 2026-12-23 by the author, with the features planned for later | 03 |
 | D56 | A page for teachers | Beside the game, in French and in English: what it takes, what pupils will see, what is true and what is made up, two lessons, questions to talk about, and twelve of the carnet's questions with their answers and sources. It asks nothing of anyone, and names no organisation but as a source | Ordered 2026-12-23 by the author. Its text and form: open 115 to 119 | 07, 13 |
 | D59 | Plain narration | The narrator says in everyday words what is happening or what to do now, with no images. Each line is true on the screen when it is said, or left out | Decided 2026-12-23 by the author, after playing | 07, 13 |
+| D64 | Spanish | A third language, as spoken in Argentina: "vos" and its words. Its narrator is Argentine too; the French and English ones keep their voice | Decided 2026-12-23 by the author | 20 |
 
 ## Smaller choices
 
@@ -137,6 +138,7 @@ The author was asked, and said to go on, or to merge. Say so if any is wrong.
 | 102 | T260: `card.whereMangrove` says since when: the 1970s | As it was |
 | 103 | T260: `note.drift.copepod` says "can jump" in place of "jumps": the speed changes with the species | As it was |
 | 128 | D59: the narrator's lines in plain words, both languages (doc 13) | As written |
+| 143 | D64: the Spanish words, such as "camarón" and "cuaderno" (doc 20) | As written |
 
 ### Answered
 

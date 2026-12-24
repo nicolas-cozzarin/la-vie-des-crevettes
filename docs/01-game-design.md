@@ -40,7 +40,7 @@ These are not open for tuning.
 
 - General public, teens and adults, including people who rarely play games (D1).
 - Runs in a browser from a link, with a keyboard (D20), with a gamepad (D55), or with fingers on a phone or tablet (D49).
-- French and English (D28).
+- French, English and Spanish as spoken in Argentina (D28, D64).
 
 ## The player shrimp (D6)
 
